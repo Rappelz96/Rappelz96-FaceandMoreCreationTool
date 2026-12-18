@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.44 beta** · Windows 64-bit · PES 2021 / Football Life
+Version **0.48** · Windows 64-bit · PES 2021 / Football Life
 
 ## Download und Start / Download and start
 
@@ -13,6 +13,24 @@ Use a new writable folder for this beta, then select your face folders in Settin
 **Eigene PES-Face-Ordner sind erforderlich.** Game files, Player.bin and player photos
 are not included. Player.bin is optional. The program fits existing PES head and hair
 assets to photos. FLAME supports the head fit and does not replace the required PES assets.
+
+## Neu in 0.48 / Changes in 0.48
+
+- **Einstellungen → FaceForge-Updates → Update aus ZIP installieren** öffnet den Download-Ordner und übernimmt Prüfung, Sicherung, Installation und Neustart.
+- Passende GitHub-Release-Pakete lassen sich über dieselbe Oberfläche herunterladen und installieren.
+- Hinweise zur Bedienung und zum Paketformat stehen im [Update-Handbuch](docs/GitHub-Updates.md).
+
+## Neu in 0.47 / Changes in 0.47
+
+- Der Projekt-Tab übernimmt gebaute Faces samt Quellen, Assets und Editorzustand. Neue Projekte können mit einem Foto beginnen.
+- Automatisches Speichern, Versionen, Wiederherstellung und portable Projektarchive.
+- Bedienung, Projektformat und Testanleitung sind im [Projektmanager-Handbuch](docs/Face-Projekte-v047.md) beschrieben.
+
+## Neu in 0.46 / Changes in 0.46
+
+- Vorher–Nachher-Vergleich, synchrones Zoomen und Verschieben in der Nachbearbeitung.
+- Live-Farbkorrekturen, Undo/Redo für Regler und Retusche sowie wiederverwendbare Profile.
+- Editor controls, file formats and test commands are described in the [0.46 editor guide](docs/Face-Editor-v046.md).
 
 ## Neu in 0.44 beta / Changes
 

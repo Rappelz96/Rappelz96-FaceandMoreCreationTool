@@ -1,0 +1,208 @@
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import BadZipFile, ZipFile
+from zlib import error as ZlibError
+
+from faceforge import update_installer as installer
+from faceforge.updates import check_release, download_folder, download_release, _TEXT
+
+
+class UpdateTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        scratch = TemporaryDirectory()
+        cls.addClassCleanup(scratch.cleanup)
+        cls.package = Path(scratch.name) / 'FaceForge-v0.48-Update.zip'
+        installer.build_package(Path(__file__).resolve().parents[1], cls.package, notes='Neue Funktion')
+
+    def setUp(self):
+        scratch = TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.base = Path(scratch.name)
+        self.root = self.base / 'Ältere Installation'
+        self.root.mkdir()
+        (self.root / 'FaceForge.pyw').write_text("VERSION = '0.44-beta'\n", encoding='utf-8')
+        self.original = b'{"theme":"dark","faces":["Spielordner"]}'
+        (self.root / 'settings.json').write_bytes(self.original)
+        (self.root / 'Data' / 'Projects').mkdir(parents=True)
+        self.project = self.root / 'Data' / 'Projects' / 'Altes Projekt.json'
+        self.project.write_text('Project', encoding='utf-8')
+
+    def update_zip(self, changes=None, remove=(), add=None):
+        output = self.base / 'modified.zip'
+        with ZipFile(self.package) as source, ZipFile(output, 'w') as archive:
+            for name in source.namelist():
+                if name in remove:
+                    continue
+                value = source.read(name)
+                if name == installer.MANIFEST and changes:
+                    data = json.loads(value)
+                    data.update(changes)
+                    value = json.dumps(data).encode()
+                archive.writestr(name, value)
+            for name, value in (add or {}).items():
+                archive.writestr(name, value)
+        return output
+
+    def test_validate_install_and_restore_direct_jump(self):
+        validated = installer.prepare(self.root, self.package, 'v0.48')
+        self.assertEqual(validated['notes'], 'Neue Funktion')
+        phases = []
+        key = installer.apply(self.root, self.package, phases.append, verify_runtime=installer.verify_application)
+        self.assertEqual(phases, ['checking', 'prepare', 'backup', 'install', 'migrate', 'verify', 'complete'])
+        self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), '0.48')
+        self.assertEqual(json.loads((self.root / 'settings.json').read_text())['project_autosave'], 30)
+        self.assertEqual(self.project.read_text(encoding='utf-8'), 'Project')
+        self.assertTrue(self.package.exists())
+        path, backup = installer.check_backup(self.root, key)
+        self.assertEqual((path / 'objects' / backup['settings']['settings.json']).read_bytes(), self.original)
+        self.project.unlink()
+        installer.restore(self.root, key)
+        self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), '0.44b0')
+        self.assertEqual(self.project.read_text(encoding='utf-8'), 'Project')
+        self.assertEqual([event['event'] for event in installer.latest_history(self.root)], ['installed', 'restored'])
+
+    def test_invalid_archive_missing_file_and_bad_digest(self):
+        bad = self.base / 'invalid.zip'
+        bad.write_bytes(b'Not ZIP')
+        archives = [bad,
+                    self.update_zip(remove=('FaceForge.pyw',))]
+        for archive in archives:
+            with self.assertRaises((ValueError, OSError, BadZipFile)):
+                installer.prepare(self.root, archive)
+        with self.assertRaises(ValueError):
+            installer.prepare(self.root, self.update_zip(remove=('FaceForge.pyw',), add={
+                'FaceForge.pyw': b"VERSION = '0.48'\n# changed by somebody else"
+            }))
+
+    def test_crc_damage(self):
+        damaged = self.base / 'damaged.zip'
+        original = bytearray(self.package.read_bytes())
+        with ZipFile(io.BytesIO(original)) as archive:
+            header = archive.getinfo('FaceForge.pyw').header_offset
+        name_size = int.from_bytes(original[header + 26:header + 28], 'little')
+        extra_size = int.from_bytes(original[header + 28:header + 30], 'little')
+        original[header + 30 + name_size + extra_size + 30] ^= 0x40
+        damaged.write_bytes(original)
+        with self.assertRaises((BadZipFile, ZlibError)):
+            installer.prepare(self.root, damaged)
+
+    def test_version_errors_and_minimum(self):
+        for current, changes, code in [('0.48', {}, 'not_newer'), ('0.50', {}, 'not_newer'),
+                                       ('0.44', {'version': 'oops'}, 'invalid'),
+                                       ('0.44', {'minimum': '0.46'}, 'incompatible'),
+                                       ('0.44', {'migrations': []}, 'incompatible')]:
+            (self.root / 'FaceForge.pyw').write_text(f'VERSION = {current!r}')
+            with self.subTest(current=current, changes=changes), self.assertRaises(installer.InstallerError) as error:
+                installer.prepare(self.root, self.update_zip(changes))
+            self.assertEqual(error.exception.code, code)
+        (self.root / 'FaceForge.pyw').write_text("VERSION = '0.44'")
+        with self.assertRaises(installer.InstallerError):
+            installer.prepare(self.root, self.package, '0.50')
+
+    def test_path_traversal_and_protected_entries(self):
+        for path in ('../outside', 'C:/Windows/system.ini', 'tools/CON', 'tools/../settings.json',
+                     'settings.json', 'Data/Projects/project.json', 'tools/file.py:stream'):
+            with self.subTest(path=path), self.assertRaises(installer.InstallerError):
+                installer.prepare(self.root, self.update_zip(add={path: b'tamper'}))
+        self.assertEqual((self.root / 'settings.json').read_bytes(), self.original)
+        self.assertFalse((self.base / 'outside').exists())
+        with self.assertRaises(installer.InstallerError):
+            installer.program_path('Data/Assets/logo.png')
+
+    def test_failed_runtime_verification_recovers_and_retains_backup(self):
+        def fail(root):
+            raise OSError('simulated invalid runtime')
+        with self.assertRaisesRegex(OSError, 'simulated'):
+            installer.apply(self.root, self.package, verify_runtime=fail)
+        self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), '0.44b0')
+        self.assertEqual((self.root / 'settings.json').read_bytes(), self.original)
+        self.assertFalse((self.root / 'faceforge' / 'update_ui.py').exists())
+        history = installer.latest_history(self.root)
+        self.assertEqual(history[-1]['event'], 'failed')
+        installer.check_backup(self.root, history[-1]['backup'])
+
+    def test_interrupted_transaction_recovery(self):
+        names = ('FaceForge.pyw', 'tools/added.py')
+        _, data = installer.backup(self.root, names, installer.version('0.44b0'))
+        installer.write_json(self.root / installer.STATE / 'pending.json', {'backup': data['id']})
+        (self.root / 'FaceForge.pyw').write_text("VERSION = '0.48'")
+        (self.root / 'tools').mkdir()
+        (self.root / 'tools' / 'added.py').touch()
+        self.assertTrue(installer.recover_interrupted(self.root))
+        self.assertEqual(installer.app_version(self.root / 'FaceForge.pyw'), installer.version('0.44b0'))
+        self.assertFalse((self.root / 'tools' / 'added.py').exists())
+        self.assertFalse(installer.recover_interrupted(self.root))
+
+    def test_ordered_declarative_migrations_on_direct_jump(self):
+        older = {'id': 'rename-user-option', 'at': '0.50', 'rename': {'theme': 'skin'}}
+        newer = {'id': 'new-default', 'at': '0.60', 'defaults': {'skin': 'light', 'example': True}}
+        plan = installer.migration_steps(installer.version('0.44'), installer.version('0.60'),
+                                         [newer, 'project-settings-v1', older])
+        installer.migrate(self.root, plan)
+        values = json.loads((self.root / 'settings.json').read_text())
+        self.assertEqual(values['skin'], 'dark')
+        self.assertTrue(values['example'])
+        self.assertEqual(values['project_autosave'], 30)
+
+    def test_cancel_and_corrupted_backup(self):
+        with self.assertRaises(installer.InstallerError) as error:
+            installer.apply(self.root, self.package, cancelled=lambda: True)
+        self.assertEqual(error.exception.code, 'cancelled')
+        key = installer.apply(self.root, self.package)
+        folder, data = installer.check_backup(self.root, key)
+        (folder / 'objects' / data['settings']['settings.json']).write_bytes(b'bad')
+        with self.assertRaises(installer.InstallerError):
+            installer.restore(self.root, key)
+        self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), '0.48')
+
+
+class DownloadTests(unittest.TestCase):
+    def test_windows_profile_redirect_and_xdg(self):
+        with TemporaryDirectory() as working:
+            home = Path(working).resolve()
+            for name in ('Downloads', 'Mein Download-Ordner', '.config'):
+                (home / name).mkdir()
+            redirected = home / 'Mein Download-Ordner'
+            self.assertEqual(download_folder(home=home, windows=True, lookup=lambda: redirected), redirected)
+            self.assertEqual(download_folder(home=home, windows=True, lookup=lambda: None), home / 'Downloads')
+            self.assertEqual(download_folder(redirected, home=home, windows=True), redirected)
+            (home / '.config/user-dirs.dirs').write_text('XDG_DOWNLOAD_DIR="$HOME/Mein Download-Ordner"',
+                                                        encoding='utf-8')
+            self.assertEqual(download_folder(home=home, windows=False, environment={}), redirected)
+
+    def test_github_selects_stable_and_downloads_preserving_existing_zip(self):
+        repo = 'owner/faceforge'
+        name = 'FaceForge-v0.48-Update.zip'
+        url = f'https://github.com/{repo}/releases/download/v0.48/{name}'
+        data = [{'tag_name': 'v0.49b1', 'prerelease': True},
+                {'tag_name': 'v0.48', 'body': 'Notes', 'assets': [
+                    {'name': name, 'browser_download_url': 'https://other.invalid/file'},
+                    {'name': name, 'browser_download_url': url}]}]
+        result = check_release(repo, '0.44', False, opener=lambda *_, **_opts: io.BytesIO(json.dumps(data).encode()))
+        self.assertEqual(result['asset'], url)
+
+        class Download(io.BytesIO):
+            def geturl(self):
+                return url
+
+        with TemporaryDirectory() as working:
+            directory = Path(working)
+            existing = directory / name
+            existing.write_bytes(b'keep')
+            obtained = download_release(result, directory, repo, opener=lambda *_, **_opts: Download(b'zip'))
+            self.assertEqual(obtained.read_bytes(), b'zip')
+            self.assertEqual(existing.read_bytes(), b'keep')
+
+    def test_all_27_languages_have_matching_fields(self):
+        self.assertEqual(len(_TEXT), 27)
+        for language, texts in _TEXT.items():
+            self.assertEqual(set(texts), set(_TEXT['en']), language)
+            self.assertIn('0.48', texts['summary'].format(current='0.44', version='0.48', size='1'))
+
+
+if __name__ == '__main__':
+    unittest.main()

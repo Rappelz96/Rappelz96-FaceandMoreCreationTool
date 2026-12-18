@@ -1,3 +1,31 @@
+# v0.48
+
+- ZIP-Updates direkt aus den Einstellungen installieren. Die Windows-Dateiauswahl öffnet den konfigurierten Windows-Download-Ordner.
+- Stabile GitHub-Releases können passende Update-ZIPs herunterladen und durch dieselbe Prüfung und Installation führen.
+- Versioniertes Updateformat mit SHA-256, strikter Dateiliste und direkten Versionssprüngen ab 0.44 beta.
+- Verifiziertes Backup für Programmdateien und Benutzerdaten, Fortschrittsanzeige, Update-Verlauf, Wiederherstellung und Neustart.
+- Die Windows-Startdatei kann nach einem unterbrochenen Dateiaustausch die vorherige Installation wiederherstellen.
+- Neue Update-Oberfläche in 27 Sprachen und den drei vorhandenen Themes.
+
+# v0.47
+
+- Neuer Projekt-Tab mit Vorschau, Suche, Sortierung, Filtern und Projektmetadaten.
+- Face-Projekte übernehmen Fotos, FPK- und FTEX-Dateien, verwendete Donors, Regler, Retusche, Zoom, Bildposition und Editorhistorie.
+- Einstellbares Autosave ohne erneute Schreibvorgänge für unveränderte Stände und Wiederaufnahme des zuletzt geöffneten Projekts.
+- Benannte Versionen, automatische Versionsstände, Backups, Vergleich und Wiederherstellung mit Sicherung des aktuellen Stands.
+- Portables Projektarchiv (.ffproject), formatgeprüfter Import mit eigener ID sowie Integritätsprüfung und Reparatur anhand verifizierbarer Arbeitsdateien.
+- Projektverwaltung in allen 27 Sprachen und den vorhandenen drei Themes. Tests für Projektformat, Autosave, Dateizugriffe, Versionen und Editor-Regressionen.
+
+# v0.46
+
+- Vorher/Nachher nebeneinander oder mit beweglicher Trennlinie. Die Ansichten teilen Zoom, Position und Renderausschnitt.
+- Einpassen, 100 % sowie Zoom per Mausrad oder Schaltfläche. Die Vorschau verwendet für Ansichtsänderungen vorhandene Renderbilder.
+- Undo/Redo mit Strg+Z und Strg+Y für Farb- und Formregler und für Retusche. Reglerbewegungen per Maus zählen jeweils als eine Änderung.
+- Hautkontrast, Sättigung, Farbton und Schärfe ergänzen die vorhandene Helligkeit und Farbtemperatur. Farbwerte und Originalzustand sind separat rücksetzbar.
+- Bearbeitungsprofile für Farb- und Formwerte mit versionierter JSON-Datei, Namensverwaltung und Validierung.
+- Farb-, Form- und Retuschewerte werden beim Anwenden auf Basis der gesicherten Originaldateien verarbeitet. Unveränderte FTEX- und FPK-Dateien werden bytegenau übernommen.
+- Nachbearbeitung in allen 27 Sprachen und den drei vorhandenen Themes. Automatisierte Tests für Vorschau, Dateispeicherung, Profile, Eingabeprüfung und bestehende Retusche.
+
 # v0.45.1
 
 - Die automatische Frisurensuche berücksichtigt nur Spender aus den aktuell eingestellten Face-Ordnern. Alte Cache-Pfade blockieren den Build nicht mehr.

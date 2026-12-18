@@ -32,16 +32,28 @@ SKIN = 'face_bsm_alp'
 SIZE = 640
 
 
-def make_map(out_root, pid, size=SIZE):
-    head = Head(os.path.join(out_root, pid))
-    r = head.render(size, hair_layers=8)
+def make_map(out_root, pid, size=SIZE, editor=None):
+    if editor is None:
+        head = Head(os.path.join(out_root, pid))
+        textures = {}
+        clear = {}
+    else:
+        from touchup import adjusted_head, preview_textures
+        values = editor['values']
+        head = adjusted_head(out_root, pid, values)
+        original = os.path.join(out_root, '_original', pid)
+        clear = preview_textures(original, values, {})
+        textures = preview_textures(original, values, editor['strokes']) if any(editor['strokes'].values()) else clear
+    r = head.render(size, hair_layers=8, textures=textures)
+    clear_image = (head.render(size, hair_layers=8, textures=clear, frame=r['frame'])['image']
+                   if clear is not textures and editor is not None else r['image'])
     uv = interpolate(_uvs(head), r['faces'], r['tri_id'], r['bary'])
     skin_parts = {k for k, p in enumerate(head.parts) if p.texture == SKIN}
     owner = np.where(r['tri_id'] >= 0, r['owner'][np.maximum(r['tri_id'], 0)], -1)
     skin = np.isin(owner, list(skin_parts))
     uv[~skin] = np.nan
     # texels per screen pixel (for the brush size on the texture)
-    tex = head.texture(SKIN)
+    tex = textures[SKIN] if SKIN in textures else head.texture(SKIN)
     th, tw = tex.shape[:2]
     du = np.nanmedian(np.abs(np.diff(uv[..., 0], axis=1))) * tw
     dv = np.nanmedian(np.abs(np.diff(uv[..., 1], axis=0))) * th
@@ -63,11 +75,11 @@ def make_map(out_root, pid, size=SIZE):
         hid[owner == k] = stem_id[head.parts[k].texture]
     hair_tpp = []
     for stem in stems:
-        ht = head.texture(stem)
+        ht = textures[stem] if stem in textures else head.texture(stem)
         hh, hw = ht.shape[:2]
         hair_tpp.append(max(np.nanmedian(np.abs(np.diff(huv[..., 0], axis=1))) * hw,
                             np.nanmedian(np.abs(np.diff(huv[..., 1], axis=0))) * hh, 1e-3))
-    np.savez_compressed(os.path.join(d, pid + '.npz'), image=r['image'], uv=uv.astype(np.float32),
+    np.savez_compressed(os.path.join(d, pid + '.npz'), image=r['image'], clear_image=clear_image, uv=uv.astype(np.float32),
                         albedo=albedo.astype(np.uint8), texels_per_px=np.float32(max(du, dv, 1e-3)),
                         tex_size=np.array([tw, th]), hair_uv=huv.astype(np.float32), hair_id=hid,
                         hair_stems=np.asarray(stems), hair_tpp=np.asarray(hair_tpp, np.float32))
@@ -174,9 +186,14 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--id', required=True)
     ap.add_argument('--map', action='store_true', help='Ansicht und Zuordnung für das Pinsel-Fenster schreiben')
+    ap.add_argument('--editor', help='JSON file with the current editor draft')
     a = ap.parse_args()
+    editor = None
+    if a.editor:
+        with open(a.editor, encoding='utf-8') as stream:
+            editor = json.load(stream)
     if a.map:
-        print(make_map(a.out, a.id))
+        print(make_map(a.out, a.id, editor=editor))
 
 
 if __name__ == '__main__':

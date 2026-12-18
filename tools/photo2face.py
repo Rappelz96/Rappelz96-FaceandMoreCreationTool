@@ -578,10 +578,10 @@ def shape_percent(shp, dbg, before=False):
     return max(0.0, 100.0 - 100.0 * e / max(fh, 1.0))
 
 
-def save_preview(base_head, dst, photo, out_root, pid):
+def save_preview(base_head, dst, photo, out_root, pid, done=None):
     """<id>_vorschau.png: base head, the written folder read back (front, turned), photo."""
     a = base_head.render(512, hair_layers=8)['image']
-    done = Head(dst)
+    done = done if done is not None else Head(dst)
     b = done.render(512, hair_layers=8)['image']
     c = done.render(512, rotation=_yaw(35), hair_layers=8)['image']
     ph = load_photo(photo)
