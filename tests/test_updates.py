@@ -62,11 +62,37 @@ class UpdateTests(unittest.TestCase):
         self.assertTrue(self.package.exists())
         path, backup = installer.check_backup(self.root, key)
         self.assertEqual((path / 'objects' / backup['settings']['settings.json']).read_bytes(), self.original)
-        self.project.unlink()
+        self.assertEqual(set(backup['settings']), {'settings.json'})
+        self.assertEqual(backup['external'], {})
+        self.project.write_text('Project edited after upgrade', encoding='utf-8')
         installer.restore(self.root, key)
         self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), '0.44b0')
-        self.assertEqual(self.project.read_text(encoding='utf-8'), 'Project')
+        self.assertEqual(self.project.read_text(encoding='utf-8'), 'Project edited after upgrade')
         self.assertEqual([event['event'] for event in installer.latest_history(self.root)], ['installed', 'restored'])
+
+    def test_update_does_not_read_user_library_or_external_output(self):
+        external = self.base / 'external output'
+        external.mkdir()
+        (external / 'asset.bin').write_bytes(b'external')
+        asset = self.root / 'Faces' / 'large-library.ftx'
+        asset.parent.mkdir()
+        asset.write_bytes(b'local')
+        config = self.root / 'settings.json'
+        installer.write_json(config, {'out': str(external), 'theme': 'dark'})
+        with patch.object(installer, 'filesystem_files', side_effect=AssertionError('user scan')):
+            key = installer.apply(self.root, self.package)
+        _, data = installer.check_backup(self.root, key)
+        self.assertEqual(set(data['settings']), {'settings.json'})
+        self.assertEqual(data['external'], {})
+        self.assertEqual(asset.read_bytes(), b'local')
+        self.assertEqual((external / 'asset.bin').read_bytes(), b'external')
+
+    def test_legacy_full_backup_can_still_restore_a_project(self):
+        _, old = installer.backup(self.root, ['FaceForge.pyw'], installer.version('0.44b0'),
+                                  legacy_user_snapshot=True)
+        self.project.unlink()
+        installer.restore(self.root, old['id'])
+        self.assertEqual(self.project.read_text(encoding='utf-8'), 'Project')
 
     def test_invalid_archive_missing_file_and_bad_digest(self):
         bad = self.base / 'invalid.zip'

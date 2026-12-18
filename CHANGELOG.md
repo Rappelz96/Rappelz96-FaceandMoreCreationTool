@@ -1,3 +1,8 @@
+# v0.49.2
+
+- Update backups now cover only replaced program files and the settings file needed for rollback. Personal libraries, projects, models and output folders remain in place.
+- Update-Sicherungen enthalten nur ersetzte Programmdateien und die Einstellungsdatei für die Rücknahme.
+
 # v0.49.1
 
 ## Deutsch

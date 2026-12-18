@@ -13,11 +13,11 @@ Die Download-Datei bleibt erhalten. Während des Prüfens, Downloads und der Sic
 
 ## Backup und Wiederherstellung
 
-Vor der Installation wird in **.faceforge-update/backups/** eine Sicherung mit einem Manifest und SHA-256-geprüften Dateien erstellt. Sie umfasst ersetzte Programmdateien, Konfiguration samt Spielpfaden, Projekte, Profile, persönliche Assets und weitere geschützte Verzeichnisse. In den Einstellungen registrierte externe Projekt- und Ausgabeordner werden ebenfalls gesichert. Installierte Runtime, Cache und heruntergeladene Pakete verbleiben an ihrem Platz. Externe Spielordner werden über ihre Einstellungen referenziert.
+Ab v0.49.2 sichert der Updatehelfer nur die Programmdateien, die das ZIP ersetzen kann, und die vorhandene settings.json für eine mögliche Migration und Rücknahme. Bibliotheken, Projekte, persönliche Assets, Modelle und Ausgaben einschließlich konfigurierter externer Ordner werden beim Update weder kopiert noch ersetzt. Beim ersten Upgrade von einem älteren Stand den Starter v0.49.2 verwenden, um bereits für dieses Update die kleine Sicherung zu nutzen.
 
 Bei einem Fehler nach Beginn des Dateiaustauschs stellt der Helfer die vorherigen Programmdateien und Einstellungen wieder her. Ein Transaktionsmarker erlaubt dieselbe Wiederherstellung beim nächsten Start nach einem abrupten Abbruch. Sicherungen und technische Details stehen im **Update-Verlauf** beziehungsweise in **.faceforge-update/history.jsonl**.
 
-**Backup wiederherstellen** zeigt die Sicherungsordner. Die Sicherung wird vor der Bestätigung geprüft. Vor dem Wiederherstellen erstellt FaceForge eine weitere Sicherung des gegenwärtigen Stands. Die gewählte Sicherung kann Dateien und Einstellungen innerhalb der Installation zurücksetzen. Aus weiterhin konfigurierten externen Projekt- und Ausgabeordnern werden bei einer Wiederherstellung nur fehlende Dateien ergänzt.
+**Backup wiederherstellen** zeigt die Sicherungsordner. Die Sicherung wird vor der Bestätigung geprüft. Vor dem Wiederherstellen erstellt FaceForge eine weitere Sicherung des gegenwärtigen Stands. Neue Sicherungen stellen Programmdateien und Einstellungen wieder her. Frühere Vollsicherungen bleiben für die ausdrückliche Wiederherstellung verfügbar.
 
 ## Release-Paket erstellen
 

@@ -271,19 +271,19 @@ def user_roots(root):
     return roots
 
 
-def backup(root, names, current, cancelled=lambda: False):
+def backup(root, names, current, cancelled=lambda: False, *, legacy_user_snapshot=False):
     key = uuid.uuid4().hex
     target = inside(root, f'{STATE}/backups/{key}')
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.backup-', dir=target.parent.parent) as folder:
         working = Path(folder) / key
         working.mkdir()
-        data = _backup(root, working, key, names, current, cancelled)
+        data = _backup(root, working, key, names, current, cancelled, legacy_user_snapshot)
         working.rename(target)
     return target, data
 
 
-def _backup(root, target, key, names, current, cancelled):
+def _backup(root, target, key, names, current, cancelled, legacy_user_snapshot):
     objects = target / 'objects'
     objects.mkdir()
     program, settings, external = {}, {}, {}
@@ -307,20 +307,24 @@ def _backup(root, target, key, names, current, cancelled):
         if path.exists() and not path.is_file():
             raise InstallerError('backup_failed', name)
         program[name] = add(path) if path.is_file() else None
-    for entry in root.iterdir():
-        name = entry.name
-        # The runtime, caches and downloaded packages are preserved in place.
-        if (name.casefold() in PROTECTED - {'runtime', '.venv', 'cache', 'downloads'}
-                or name.casefold() == 'assets'):
-            path = inside(root, name)
-            if path.is_file():
-                settings[name] = add(path)
-            elif path.is_dir():
-                for source, relative in filesystem_files(path):
-                    settings[f'{name}/{relative}'] = add(source)
-    for index, path in enumerate(user_roots(root)):
-        external[str(index)] = {'source': str(path), 'files': {relative: add(file)
-                                                               for file, relative in filesystem_files(path)}}
+    config = inside(root, 'settings.json')
+    if config.is_file():
+        settings['settings.json'] = add(config)
+    if legacy_user_snapshot:
+        for entry in root.iterdir():
+            name = entry.name
+            # The runtime, caches and downloaded packages are preserved in place.
+            if (name.casefold() in PROTECTED - {'runtime', '.venv', 'cache', 'downloads'}
+                    or name.casefold() == 'assets'):
+                path = inside(root, name)
+                if path.is_file():
+                    settings[name] = add(path)
+                elif path.is_dir():
+                    for source, relative in filesystem_files(path):
+                        settings[f'{name}/{relative}'] = add(source)
+        for index, path in enumerate(user_roots(root)):
+            external[str(index)] = {'source': str(path), 'files': {relative: add(file)
+                                                                   for file, relative in filesystem_files(path)}}
     data = dict(format=1, id=key, version=str(current), date=stamp(), program=program, settings=settings,
                 external=external)
     write_json(target / 'backup.json', data)
@@ -547,7 +551,8 @@ def restore(root, key, progress=lambda _: None, verify_runtime=None):
         path, data = check_backup(root, key)
         current = app_version(root / 'FaceForge.pyw')
         progress('backup')
-        safety = backup(root, data['program'], current)
+        legacy = bool(data['external'] or set(data['settings']) - {'settings.json'})
+        safety = backup(root, data['program'], current, legacy_user_snapshot=legacy)
         journal = inside(root, STATE + '/pending.json')
         write_json(journal, {'backup': safety[1]['id'], 'restore_user': True})
         try:
