@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+runtime/
+settings.json
+cache/
+output/
+temp_build/
+faces/
+data/
+models/*.onnx
+models/*.npz
+models/*.task
+models/*.tflite
+*.zip

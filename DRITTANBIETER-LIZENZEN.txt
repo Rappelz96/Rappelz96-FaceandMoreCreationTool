@@ -1,0 +1,26 @@
+﻿Drittanbieter-Bestandteile / Third-party components
+====================================================
+
+runtime\            Python 3.12 – Python Software Foundation License (runtime\LICENSE.txt)
+assets\jingle.wav   own synthesised jingle (tools of this program, no samples)
+models\face_landmarker.task, models\selfie_multiclass_256x256.tflite
+                    MediaPipe models by Google – Apache License 2.0
+models\depth_anything_v2_small.onnx
+                    Depth Anything V2 Small (Yang et al., 2024), ONNX export by onnx-community –
+                    Apache License 2.0
+models\flame2023_open.npz (optional, imported separately)
+                    FLAME 2023 Open – Max Planck Institute for Intelligent Systems, CC BY 4.0.
+                    https://flame.is.tue.mpg.de/modellicense.html
+                    https://creativecommons.org/licenses/by/4.0/
+                    Li, Bolkart, Black, Li and Romero, Learning a model of facial shape and
+                    expression from 4D scans, ACM Transactions on Graphics, 2017.
+                    FaceForge converts the neutral mesh and a subset of the identity modes to
+                    NumPy arrays for the optional PES head fit.
+runtime\Lib\site-packages\
+                    mediapipe (Apache-2.0), numpy (BSD-3-Clause), Pillow (MIT-CMU),
+                    opencv-contrib-python (Apache-2.0), matplotlib (PSF-based), absl-py (Apache-2.0),
+                    flatbuffers (Apache-2.0), onnxruntime (MIT) and their dependencies.
+                    Each package's licence text is in its *.dist-info folder.
+
+Nicht enthalten / not included: game files, Player.bin, player photos.
+These belong to their owners; every user enters their own.

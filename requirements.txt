@@ -1,0 +1,8 @@
+# Rappelz96 FaceForge v0.44-beta - getestete Versionen / tested versions (Python 3.12, Windows 64-bit)
+mediapipe==1.4.0
+numpy==2.3.5
+Pillow==12.3.0
+opencv-contrib-python==5.1.0.95
+onnxruntime==1.32.0
+
+packaging>=24.0,<27

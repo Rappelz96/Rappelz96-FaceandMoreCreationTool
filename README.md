@@ -1,2 +1,69 @@
-# Rappelz96-FaceandMoreCreationTool
-Face creation and editing tool for PES with hair tools, FLAME support and flexible export.
+# Rappelz96 FaceandMoreCreationTool
+
+Version **0.44 beta** · Windows 64-bit · PES 2021 / Football Life
+
+## Download und Start / Download and start
+
+Das komplette Windows-Paket liegt unter [Releases](https://github.com/Rappelz96/Rappelz96-FaceandMoreCreationTool/releases).
+Download the Windows ZIP from Releases, extract the complete folder and start
+**Rappelz96-FaceandMoreCreationTool.exe** or **Start_FaceForge.bat**.
+The bundled Python runtime requires no separate Python installation.
+Use a new writable folder for this beta, then select your face folders in Settings.
+
+**Eigene PES-Face-Ordner sind erforderlich.** Game files, Player.bin and player photos
+are not included. Player.bin is optional. The program fits existing PES head and hair
+assets to photos. FLAME supports the head fit and does not replace the required PES assets.
+
+## Neu in 0.44 beta / Changes
+
+- GitHub release checks at startup, with a manual check and saved preferences.
+  New versions open the release page after confirmation. Download and installation are manual.
+- Improved hair donor validation, connected beard-card detection, hair recolouring
+  and scalp handling. Donor quality still depends on the user's installed face packs.
+- FLAME 2023 Open shape support and geometry-based light correction enabled by default.
+- Result rendering and hairstyle rendering can be disabled before building and are
+  disabled by default. Internal fitting renders remain part of the calculation.
+- Saved main-window options, consistent process completion, progress and completion dialogs.
+- Automatic base/hair selections work independently of the selected language,
+  including existing translated settings. Error explanations support all 27 languages.
+- Export selected faces to any folder, a game-folder ZIP or a Blender workspace ZIP.
+  Existing export targets are backed up before replacement.
+
+## Voraussetzungen / Requirements
+
+Windows 64-bit, a writable extracted folder, suitable player photos and compatible
+local PES face assets. Internet access is used for optional public GitHub update checks.
+No account or token is needed for checking releases.
+
+Normal face creation does not require Blender. To edit a Blender workspace, install
+**Blender 4.5+**, the **PES Face/Hair Modifier** add-on and its required Windows conversion
+helpers separately. The workspace ZIP includes instructions. A full Blender roundtrip
+and in-game validation are still pending.
+
+Folder/ZIP export works independently of Sider. Games loading only CPK archives need
+an external CPK tool and the appropriate game configuration. Export alone does not
+activate faces in the game.
+
+## Source and models
+
+Python source is supplied in this repository and in the source ZIP attached to the release.
+For a source installation use Python 3.12 and requirements.txt. Supply the models listed
+in models/README.md or copy the models folder from the complete Windows release.
+
+FLAME 2023 Open is developed by the Max Planck Institute for Intelligent Systems.
+The bundled converted model contains its neutral mesh and 40 identity shape modes.
+See [third-party notices](DRITTANBIETER-LIZENZEN.txt) and models/README.md for attribution
+and model licences. Other FLAME versions and the separately licensed albedo/texture
+models are not included.
+
+Li, Bolkart, Black, Li and Romero (2017), Learning a model of facial shape and expression
+from 4D scans, ACM Transactions on Graphics. https://doi.org/10.1145/3130800.3130813
+
+## Hinweise / Notes
+
+This is a beta. Back up your game and use suitable photos and assets you may use.
+Keep the previous version until your workflow has been checked.
+The Python source remains subject to its owners' rights; no additional blanket
+licence is granted by this repository. Third-party components retain their own licences.
+
+[Update guide](docs/GitHub-Updates.md) · [Export and Blender guide](docs/Update-und-Blender-Hinweise.md)
