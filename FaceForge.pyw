@@ -30,19 +30,19 @@ THEME_PALETTES = {
 }
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.44 beta'
+VERSION = '0.45'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
 DEFAULTS = {
     'lang': 'de',
-    'player_bin': os.path.join(HERE, 'data', 'Player.bin'),
+    'player_bin': os.path.join(HERE, 'Data', 'Player.bin'),
     'faces': [],
-    'out': os.path.join(os.path.expanduser('~'), 'Desktop', 'FaceForge-Ausgabe'),
+    'out': os.path.join(HERE, 'Output'),
     'base': 'auto',
     'hair': 'auto',
-    'hair_previews': 24,
+    'hair_previews': 6,
     'hair_colour': '',
     'scalp_mode': 'auto',
     'donor_beard': 'auto',
@@ -50,8 +50,8 @@ DEFAULTS = {
     'reshape': True,
     'use_flame': True,
     'geometry_light': True,
-    'render_result': False,
-    'render_hair': False,
+    'render_result': True,
+    'render_hair': True,
     'update_repository': 'Rappelz96/Rappelz96-FaceandMoreCreationTool',
     'check_updates_on_start': True,
     'update_prereleases': True,
@@ -479,6 +479,11 @@ def load_settings():
             cfg.update(json.load(open(SETTINGS, encoding='utf-8')))
         except (OSError, ValueError):
             pass
+    for folder in ('Data', 'Faces', 'Output', 'Downloads'):
+        os.makedirs(os.path.join(HERE, folder), exist_ok=True)
+    if not cfg['faces']:
+        from faceforge.setupcheck import find_face_roots
+        cfg['faces'] = find_face_roots(os.path.join(HERE, 'Faces'))
     cfg['base'] = base_key(str(cfg.get('base', 'auto')))
     hair = str(cfg.get('hair', 'auto'))
     for language, _ in LANGS:
@@ -639,7 +644,10 @@ class App:
         st.configure('HeadVer.TLabel', background=head_bg, foreground='#e2f2ff' if self.cfg.get('theme') == 'light' else C_DIM,
                      font=('Segoe UI', 9))
         st.configure('Hint.TLabel', foreground=C_DIM)
-        st.configure('Note.TLabel', foreground='#ffb347')
+        light_theme = self.cfg.get('theme') == 'light'
+        grade_colors = ('#166534', '#774600', '#a52727') if light_theme else ('#5be37d', '#ffc857', '#ff6b6b')
+        self.grade_colors = dict(zip(('good', 'ok', 'bad'), grade_colors))
+        st.configure('Note.TLabel', foreground=self.grade_colors['ok'])
         st.configure('Status.TLabel', foreground=C_GLOW, font=('Segoe UI Semibold', 10))
         st.configure('TLabelframe', background=C_BG, bordercolor=C_LINE, relief='solid')
         st.configure('TLabelframe.Label', background=C_BG, foreground=C_GLOW, font=('Segoe UI Semibold', 10))
@@ -649,7 +657,7 @@ class App:
         st.map('TNotebook.Tab', background=[('selected', C_ACCENT)], foreground=[('selected', 'white')])
         st.configure('TButton', background=C_PANEL, foreground=C_TEXT, bordercolor=C_LINE, padding=(10, 5),
                      focusthickness=0)
-        st.map('TButton', background=[('pressed', C_ACCENT), ('active', '#3a3a3d')])
+        st.map('TButton', background=[('pressed', C_FIELD), ('active', '#dce8f4' if light_theme else '#3a3a3d')])
         st.configure('Accent.TButton', background=C_ACCENT, foreground='white', font=('Segoe UI Semibold', 10),
                      padding=(14, 6))
         st.map('Accent.TButton', background=[('pressed', '#0967a7'), ('active', '#2999e4')])
@@ -666,7 +674,7 @@ class App:
                      bordercolor=C_LINE)
         st.configure('Treeview.Heading', background=C_PANEL, foreground=C_GLOW,
                      font=('Segoe UI Semibold', 9), relief='flat', padding=(8, 6))
-        st.map('Treeview.Heading', background=[('active', '#343438')])
+        st.map('Treeview.Heading', background=[('active', '#dce8f4' if light_theme else '#343438')])
         st.map('Treeview', background=[('selected', C_ACCENT)], foreground=[('selected', 'white')])
         st.configure('Treeview.Heading', background=C_PANEL, foreground=C_GLOW, font=('Segoe UI Semibold', 10),
                      bordercolor=C_LINE)
@@ -841,9 +849,9 @@ class App:
         hsb.pack(side='bottom', fill='x')
         self.tree.bind('<Double-1>', lambda e: self.edit_row())
         self.tree.bind('<<TreeviewSelect>>', lambda e: self.show_preview())
-        self.tree.tag_configure('good', foreground='#5be37d')
-        self.tree.tag_configure('ok', foreground='#ffc857')
-        self.tree.tag_configure('bad', foreground='#ff6b6b')
+        self.tree.tag_configure('good', foreground=self.grade_colors['good'])
+        self.tree.tag_configure('ok', foreground=self.grade_colors['ok'])
+        self.tree.tag_configure('bad', foreground=self.grade_colors['bad'])
         mid.add(left, weight=3)
         right = ttk.LabelFrame(mid, text=self.t('preview'))
         pbar = ttk.Frame(right)
@@ -1331,7 +1339,7 @@ class App:
 
     # ------------------------------------------------------------ photo list
     def add_row(self, photo, pid='', name='', status=None, check=None):
-        if any(r['photo'] == photo or photo in r.get('sides', []) for r in self.rows.values()):
+        if any(r.get('source_photo', r['photo']) == photo or photo in r.get('sides', []) for r in self.rows.values()):
             return
         owner = self.side_owner(photo)
         if owner:
@@ -1349,7 +1357,7 @@ class App:
             name = name or fname
         status = status or (self.t('ready') if pid else self.t('no_id'))
         item = self.tree.insert('', 'end', values=(os.path.basename(photo), pid, name, '', status))
-        self.rows[item] = {'photo': photo, 'id': pid, 'name': name, 'status': status, 'check': check}
+        self.rows[item] = {'source_photo': photo, 'photo': photo, 'id': pid, 'name': name, 'status': status, 'check': check}
         if check:
             self.set_row(item)
         else:
@@ -1520,7 +1528,13 @@ class App:
         if not club or not club.strip():
             return
         self.tree.selection_set(new)
-        self.start(True, club_name=club.strip())
+        def build_when_ready():
+            if any('photo_check:' + item in self.timed_tasks for item in new):
+                self.root.after(150, build_when_ready)
+            elif all(item in self.rows for item in new):
+                self.tree.selection_set(new)
+                self.start(True, club_name=club.strip())
+        build_when_ready()
 
     def add_folder(self):
         d = filedialog.askdirectory()
@@ -1594,7 +1608,7 @@ class App:
         self.show_check(sel[0])
         r = self.rows[sel[0]]
         p = os.path.join(r.get('out', self.cfg['out']), f"{r['id']}_vorschau.png")
-        src = p if self.cfg['render_result'] and r['id'] and os.path.exists(p) else r['photo']
+        src = p if r['id'] and os.path.exists(p) else r['photo']
         try:
             from PIL import Image, ImageTk
             im = Image.open(src).convert('RGB')
@@ -1651,11 +1665,9 @@ class App:
             self.q.put(('call', show))
         threading.Thread(target=work, daemon=True).start()
 
-    def hair_tiles(self, box, pid, info, hair_v, holder, rebuild):
+    def hair_tiles(self, box, pid, info, hair_v, holder, rebuild, out=None):
         """Display compatible hairstyles from the per-player preview sheet."""
-        if not self.cfg['render_hair']:
-            return
-        sheet = os.path.join(self.cfg['out'], f'{pid}_haar_vorschlaege.png')
+        sheet = os.path.join(out or self.cfg['out'], f'{pid}_haar_vorschlaege.png')
         sugg = info.get('suggestions', [])
         if not sugg or not os.path.exists(sheet):
             ttk.Label(box, text=self.t('hair_none'), style='Hint.TLabel').pack(anchor='w')
@@ -1704,7 +1716,18 @@ class App:
             if r is None:
                 continue
             try:
-                grade, reasons, _ = check(load_rgb(r['photo']), mini=os.path.splitext(r['photo'])[1].lower() == '.dds')
+                from PIL import Image
+                from faceforge.photocheck import open_source_image
+                source = r['photo']
+                with open_source_image(source) as image:
+                    mini = source.lower().endswith('.dds') or max(image.size) <= 320
+                if mini:
+                    from faceforge.imageprep import enhance_photo
+                    import hashlib
+                    key = hashlib.sha256(os.fsencode(source) + str(os.stat(source).st_mtime_ns).encode()).hexdigest()
+                    source = enhance_photo(source, os.path.join(HERE, 'cache', 'enhanced', key + '.png'))
+                grade, reasons, _ = check(load_rgb(source), mini=mini)
+                self.q.put(('enhanced_photo', item, source))
             except Exception as ex:            # noqa: BLE001 (unreadable file)
                 grade, reasons = 'bad', [('no_face', {})]
                 self.q.put(('log', f"{os.path.basename(r['photo'])}: {ex}"))
@@ -1716,7 +1739,7 @@ class App:
         if not c:
             self.check_lbl.configure(text=self.t('q_wait'), foreground=C_DIM)
             return
-        colour = {'good': '#5be37d', 'ok': '#ffc857', 'bad': '#ff6b6b'}[c[0]]
+        colour = self.grade_colors[c[0]]
         txt = describe(c[1], self.cfg['lang']) or self.t('q_all_good')
         self.check_lbl.configure(text=f"{self.t('q_' + c[0])}: {txt}", foreground=colour)
 
@@ -1732,7 +1755,8 @@ class App:
             self.root.bell()
 
     def open_out(self):
-        d = self.cfg.get('export_dir') or self.cfg['out']
+        selected = self.tree.selection()
+        d = self.rows[selected[0]].get('out', self.cfg['out']) if selected else self.cfg['out']
         os.makedirs(d, exist_ok=True)
         os.startfile(d)
 
@@ -1917,6 +1941,9 @@ class App:
         if not self.cfg['faces']:
             messagebox.showinfo(APP_NAME, self.t('no_faces'))
             return
+        if any('photo_check:' + item in self.timed_tasks for item in items):
+            messagebox.showinfo(APP_NAME, self.t('q_wait'))
+            return
         try:
             for item in items:
                 row = self.rows[item]
@@ -2072,7 +2099,7 @@ class App:
             p = os.path.join(player_out, f"{r['id']}_vorschau.png")
             try:
                 from PIL import Image, ImageTk
-                if self.cfg['render_result'] and os.path.isfile(p):
+                if os.path.isfile(p):
                     im = Image.open(p).convert('RGB')
                     im = im.crop((512, 0, im.width, 512))
                 else:
@@ -2158,21 +2185,68 @@ class App:
                 self.log(self.t('task_started'))
                 dlg.destroy()
 
-        def apply(reset=False):
+        live = {'timer': None, 'revision': 0, 'running': False}
+
+        def refresh_live(*_):
+            live['revision'] += 1
+            if live['timer'] is not None:
+                dlg.after_cancel(live['timer'])
+            live['timer'] = dlg.after(180, render_live)
+
+        def render_live():
+            live['timer'] = None
+            if live['running'] or (self.worker and self.worker.is_alive()):
+                return
+            revision = live['revision']
+            values = {key: round(var.get()) for key, var in vars_.items()}
+            live['running'] = True
+
+            def finish(image, error):
+                live['running'] = False
+                if not dlg.winfo_exists():
+                    return
+                if revision != live['revision']:
+                    if live['timer'] is None:
+                        refresh_live()
+                    return
+                if error:
+                    self.log(error)
+                    return
+                from PIL import ImageTk
+                holder['img'] = ImageTk.PhotoImage(image)
+                img_lbl.configure(image=holder['img'], text='')
+
+            def worker():
+                try:
+                    from tools.touchup import preview_adjustments
+                    image = preview_adjustments(player_out, r['id'], values)
+                except Exception as exc:
+                    self.q.put(('call', lambda error=str(exc): finish(None, error)))
+                else:
+                    self.q.put(('call', lambda: finish(image, None)))
+            threading.Thread(target=worker, daemon=True).start()
+
+        for var in vars_.values():
+            var.trace_add('write', refresh_live)
+
+        def apply(reset=False, sliders_only=False):
             if reset:
                 for v in vars_.values():
                     v.set(0)
+            if not sliders_only and rebuild_settings() != saved_settings:
+                rebuild()
+                return
+            live['revision'] += 1
             cmd = [self.python(), '-I', '-X', 'utf8', os.path.join(HERE, 'tools', 'touchup.py'),
                    '--out', player_out, '--id', r['id']]
-            if self.cfg['render_result']:
-                cmd.append('--render-result')
+            cmd.append('--render-result')
             for k, v in vars_.items():
                 cmd += ['--' + k.replace('_', '-'), str(int(v.get()))]
             run(cmd, f"--- {r['id']} {self.t('touchup')}")
         bb = ttk.Frame(box)
         bb.pack(fill='x', pady=(6, 0))
         ttk.Button(bb, text=self.t('apply'), command=apply).pack(side='left')
-        ttk.Button(bb, text=self.t('reset'), command=lambda: apply(True)).pack(side='left', padx=4)
+        ttk.Button(bb, text=self.t('reset'), command=lambda: apply(True, True)).pack(side='left', padx=4)
         ttk.Button(side, text=self.t('retouch_btn'), style='Accent.TButton',
                    command=lambda: self.open_retouch(r, dlg, apply)).pack(anchor='w', pady=(8, 0))
 
@@ -2244,7 +2318,7 @@ class App:
         search_entry.bind('<Return>', select_donor)
         filter_donors()
         ttk.Label(rb, text=self.t('suggest_hint'), style='Hint.TLabel', wraplength=260).pack(anchor='w')
-        self.hair_tiles(tiles_inner, r['id'], info, hair_v, holder, lambda: rebuild())
+        self.hair_tiles(tiles_inner, r['id'], info, hair_v, holder, lambda: rebuild(), player_out)
         ttk.Label(rb, text=self.t('colour')).pack(anchor='w', pady=(4, 0))
         col_v = tk.StringVar(value=colour_label(info.get('hair_colour', self.cfg.get('hair_colour', '')),
                                                 self.cfg['lang']))
@@ -2333,10 +2407,15 @@ class App:
 
         preview_btn = ttk.Button(rb, text=self.t('hair_donor_preview'), command=preview_donor)
         preview_btn.pack(anchor='w', pady=(6, 0))
-        if not self.cfg['render_hair']:
-            preview_btn.state(['disabled'])
+
+        def rebuild_settings():
+            return (base_v.get(), hair_v.get(), rec_v.get(), shp_v.get(), flame_v.get(),
+                    geometry_light_v.get(), scalp_v.get(), col_v.get(), db_v.get())
+
+        saved_settings = rebuild_settings()
 
         def rebuild():
+            nonlocal saved_settings
             value = hair_v.get().strip()
             h = modes[value] if value in modes else donor_folder(value) or value
             b = base_key(base_v.get())
@@ -2347,17 +2426,44 @@ class App:
                        geometry_light=geometry_light_v.get(),
                        scalp_mode=self.scalp_labels.get(scalp_v.get(), 'auto'),
                        hair_colour=colour_key(col_v.get()), donor_beard=beard_key(db_v.get()))
+            cfg['render_result'] = True
+            cfg['render_hair'] = cfg['render_hair'] or os.path.isfile(
+                os.path.join(player_out, r['id'] + '_haar_vorschlaege.png'))
+            options = rebuild_settings()
             cmd, title = self.build_cmd(r, cfg)
-            run(cmd, title, after=lambda: [v.set(0) for v in vars_.values()], close_on_start=True)
+
+            def restore_adjustments():
+                nonlocal saved_settings
+                saved_settings = options
+                # Let the completed worker return before starting the slider pass.
+                dlg.after(100, lambda: apply(sliders_only=True))
+            run(cmd, title, after=restore_adjustments)
         ttk.Button(rb, text=self.t('rebuild'), command=rebuild).pack(anchor='w', pady=(6, 0))
 
         def show_hair():
-            p = os.path.join(self.cfg['out'], f"{r['id']}_haar_vorschlaege.png")
-            if info.get('suggestions') and os.path.exists(p):
-                os.startfile(p)
+            path = os.path.join(player_out, f"{r['id']}_haar_vorschlaege.png")
+            if info.get('suggestions') and os.path.isfile(path):
+                os.startfile(path)
+                return
+            cmd = [self.python(), '-I', '-X', 'utf8', os.path.join(HERE, 'tools', 'hair_gallery.py'),
+                   '--out', player_out, '--id', r['id'], '--count', str(self.cfg['hair_previews'])]
+
+            def refresh_gallery():
+                with open(info_p, encoding='utf-8') as stream:
+                    updated = json.load(stream)
+                for key in ('suggestions', 'suggestion_dirs'):
+                    info[key] = updated[key]
+                known.update({os.path.basename(path): path for path in info['suggestion_dirs']})
+                all_ids[:] = list(dict.fromkeys([*info['suggestions'], *all_donors]))
+                filter_donors()
+                for widget in tiles_inner.winfo_children():
+                    widget.destroy()
+                self.hair_tiles(tiles_inner, r['id'], info, hair_v, holder, rebuild, player_out)
+            run(cmd, self.t('show_hair'), after=refresh_gallery)
         ttk.Button(side, text=self.t('show_hair'), command=show_hair).pack(anchor='w', pady=(10, 0))
         self.dlg_bar.pack(anchor='w', pady=(14, 2))
         status.pack(anchor='w', pady=2)
+        refresh_live()
 
     # ------------------------------------------------------------ retouch brushes
     def open_retouch(self, r, parent, apply):
@@ -2628,7 +2734,7 @@ class App:
                     if code != 0:
                         raise RuntimeError('Worker exit code ' + str(code))
                     row = dict(self.rows.get(item, {}))
-                    if row:
+                    if row and not any(str(arg).endswith('hair_gallery.py') for arg in cmd):
                         dst = self.export_face(row, cfg)
                         if dst:
                             self.q.put(('log', self.t('exported', p=dst)))
@@ -2677,18 +2783,20 @@ class App:
             except Exception as ex:
                 self.log(str(ex))
         messages = _MESSAGES.get(self.cfg['lang'], _MESSAGES['en'])
+        if done_cb and len(jobs) == 1 and not any(str(arg).endswith('photo2face.py') for arg in jobs[0][1][0]):
+            return
         if ok and not stopped:
             self.play_jingle()
         single = (len(jobs) == 1 and ok == 1 and bad == 0 and not stopped
                   and any(str(arg).endswith('photo2face.py') for arg in jobs[0][1][0]))
         text = self.t('all_done', ok=ok, bad=bad, out=cfg['out'])
-        if single:
+        if single and not done_cb:
             if messagebox.askyesno(messages['finished'], text + '\n\n' + messages['edit'], parent=self.root):
                 item = jobs[0][0]
                 if item in self.rows:
                     self.tree.selection_set(item)
                     self.touch_up()
-        else:
+        elif not (single and done_cb):
             messagebox.showinfo(messages['finished'], self.t('stopped_log') if stopped else text, parent=self.root)
 
     def update_elapsed(self):
@@ -2732,6 +2840,8 @@ class App:
                     if m[1] in self.rows:
                         self.rows[m[1]].update(out=m[3], status_key=m[2])
                         self.set_row(m[1], status=self.t(m[2]))
+                        if m[2] == 'done' and m[1] in self.tree.selection():
+                            self.show_preview()
                 elif m[0] == 'job_finished':
                     self.finish_jobs(*m[1:])
                 elif m[0] == 'build_progress':
@@ -2766,6 +2876,11 @@ class App:
                             bar.configure(value=1000 * m[1] / m[2])
                         if m[1] == m[2]:
                             self.status_lbl.configure(text=self.t('idle'))
+                elif m[0] == 'enhanced_photo':
+                    if m[1] in self.rows:
+                        self.rows[m[1]]['photo'] = m[2]
+                        if m[1] in self.tree.selection():
+                            self.show_preview()
                 elif m[0] == 'check':
                     self.end_activity('photo_check:' + m[1])
                     if m[1] in self.rows:

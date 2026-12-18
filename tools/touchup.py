@@ -47,6 +47,47 @@ SHAPE_KEYS = ('head_round', 'cheeks', 'chin', 'nose', 'ears', 'forehead_mm', 'ja
               'lip_projection_mm')
 
 
+def adjusted_head(out_root, pid, values):
+    from pesfmt import FaceFpk
+    from faceforge.sliders import apply_sliders
+    head = Head(os.path.join(out_root, pid))
+    baseline = os.path.join(out_root, '_original', pid, 'face.fpk')
+    if os.path.isfile(baseline):
+        head.face = FaceFpk.read(baseline)
+        head.refresh()
+    legacy = dict(head_round='round_pct', cheeks='cheeks_mm', chin='chin_mm',
+                  nose='nose_mm', ears='ears_mm')
+    shape = {legacy.get(key, key): values[key] for key in SHAPE_KEYS if key in values}
+    if any(shape.values()):
+        apply_sliders(head, **shape)
+    return head
+
+
+def preview_adjustments(out_root, pid, values):
+    head = adjusted_head(out_root, pid, values)
+    original = os.path.join(out_root, '_original', pid)
+    with open(os.path.join(out_root, pid + '_info.json'), encoding='utf-8') as stream:
+        info = json.load(stream)
+    textures = {}
+    for filename in os.listdir(original):
+        stem, ext = os.path.splitext(filename)
+        if ext != '.ftex':
+            continue
+        if stem in SKIN:
+            args = (values['skin_bright'], values['skin_warm'], 0)
+        elif stem.startswith(HAIR_PREFIX):
+            args = (values['hair_bright'], values['hair_warm'], values['hair_sat'])
+        else:
+            continue
+        img = adjust(Ftex.read(os.path.join(original, filename)).image(), *args)
+        if stem in SKIN and info.get('retouch'):
+            img = apply_strokes(img, info['retouch'])
+        elif stem.startswith(HAIR_PREFIX) and info.get('hair_retouch'):
+            img = apply_hair_strokes(img, info['hair_retouch'], stem)
+        textures[stem] = img
+    return Image.fromarray(head.render(320, hair_layers=4, textures=textures)['image'])
+
+
 def touch_up(out_root, pid, skin_bright=0, skin_warm=0, hair_bright=0, hair_warm=0, hair_sat=0,
              head_round=0, cheeks=0, chin=0, nose=0, ears=0, render_result=False, **shape_details):
     info_p = os.path.join(out_root, pid + '_info.json')
@@ -60,25 +101,9 @@ def touch_up(out_root, pid, skin_bright=0, skin_warm=0, hair_bright=0, hair_warm
     if not os.path.exists(fpk0):                      # built before the sliders existed
         import shutil
         shutil.copy2(fpk, fpk0)
-    shape = dict(round_pct=head_round, cheeks_mm=cheeks, chin_mm=chin, nose_mm=nose, ears_mm=ears,
-                 **{k: v for k, v in shape_details.items() if k in SHAPE_KEYS})
-    import shutil
-    work = os.path.join(out_root, '_original', pid + '_shape')
-    if os.path.isdir(work):
-        shutil.rmtree(work)
-    os.makedirs(os.path.join(work, '#Win'))
-    shutil.copy2(fpk0, os.path.join(work, '#Win', 'face.fpk'))
-    if any(shape.values()):
-        from faceforge.sliders import apply_sliders
-        h = Head(os.path.join(out_root, pid))
-        from pesfmt import FaceFpk
-        h.face = FaceFpk.read(fpk0)
-        h.refresh()
-        apply_sliders(h, **shape)
-        h.face.write(fpk)
-    else:
-        shutil.copy2(fpk0, fpk)
-    shutil.rmtree(work, ignore_errors=True)
+    h = adjusted_head(out_root, pid, dict(head_round=head_round, cheeks=cheeks,
+                      chin=chin, nose=nose, ears=ears, **shape_details))
+    h.face.write(fpk)
     for f in os.listdir(orig):
         stem = os.path.splitext(f)[0]
         if not f.endswith('.ftex'):

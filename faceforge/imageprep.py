@@ -14,6 +14,7 @@ def enhance_photo(src, dst):
     else:
         original = None
         rgb = im.convert('RGB')
+    rgb = Image.blend(rgb, rgb.filter(ImageFilter.MedianFilter(3)), 0.18)
     arr = np.asarray(rgb)
     lm = detect(np.ascontiguousarray(arr))
     if lm is not None:
