@@ -1,0 +1,646 @@
+"""Build a face folder from a photo on an existing head (steps 2 to 4).
+
+    .venv\\Scripts\\python -I tools\\photo2face.py --photo <bild> --base <Kopfordner oder ID> --id <Spieler-ID>
+                                                  [--hair <Spender>|auto] [--keep-hair-colour]
+                                                  [--out <Ausgabeordner>] [--no-reshape]
+
+The base head's shape is fitted to the photo first (step 3, --no-reshape
+skips it), the hair of a donor head is put on it (step 4, --hair), then the
+photo becomes the skin texture (step 2).
+The result is a complete face folder <out>\\<id> (#Win\\face.fpk, face.fpkd,
+sourceimages\\#windx11\\*.ftex) plus a preview <out>\\<id>_vorschau.png.
+Nothing is written to the game folder.
+"""
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+from zipfile import ZipFile
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pesfmt import FaceFpk  # noqa: E402
+from pesfmt.ftex import Ftex  # noqa: E402
+from faceforge.head import Head  # noqa: E402
+from faceforge.phototex import photo_texture, soften_features, SKIN_TEXTURE  # noqa: E402
+from faceforge.reshape import reshape_to_photo  # noqa: E402
+from faceforge.hair import HairError, transplant_hair, donor_skin_texture, shares_uv_layout, BEARD_PHOTO_MAX  # noqa: E402
+
+# folders with face/real/<id> heads (base heads and hair donors); FACEFORGE_FACES
+# (several separated by ";") overrides the default
+GAME_FACES = [p for p in os.environ.get('FACEFORGE_FACES', '').split(os.pathsep) if p.strip()] or []
+SMOOTHED_MAPS = ('face_nrm', 'face_srm')
+DEFAULT_OUT = os.path.join(os.path.expanduser('~'), 'Desktop', 'FaceForge-Ausgabe')
+HAIR_PREVIEW_COUNTS = (6, 24, 100)
+
+
+def load_photo(path):
+    """The photo as RGB.  Cut-out photos (with transparency) are put on a light
+    grey background: the colours under transparent pixels are often smeared
+    leftovers that would read as hair or skin."""
+    from faceforge.photocheck import open_source_image
+    im = open_source_image(path)
+    if im.mode in ('RGBA', 'LA', 'PA') or (im.mode == 'P' and 'transparency' in im.info):
+        im = im.convert('RGBA')
+        bg = Image.new('RGBA', im.size, (235, 235, 235, 255))
+        return Image.alpha_composite(bg, im).convert('RGB')
+    return im.convert('RGB')
+
+
+def find_base(base):
+    if os.path.isdir(base):
+        return base
+    for root in GAME_FACES:
+        d = os.path.join(root, base)
+        if os.path.exists(os.path.join(d, '#Win', 'face.fpk')):
+            return d
+    try:                                  # heads from face folders that were in the settings earlier
+        from faceforge.hairmatch import INDEX
+        for d in json.load(open(INDEX, encoding='utf-8')).get('heads', {}):
+            if os.path.basename(d) == base and os.path.exists(os.path.join(d, '#Win', 'face.fpk')):
+                return d
+    except (OSError, ValueError):
+        pass
+    raise SystemExit('Kopf nicht gefunden: ' + base)
+
+
+def auto_base(photo, pid, quiet=False):
+    """Base head for the photo from the face folders (skin tone, no beard)."""
+    from faceforge import hairmatch
+    ref = None
+    for hid in ('196381', None):                  # reference head for the index' UV points
+        for root in GAME_FACES:
+            if not os.path.isdir(root):
+                continue
+            names = [hid] if hid else sorted(os.listdir(root))
+            ref = next((os.path.join(root, n) for n in names
+                        if os.path.exists(os.path.join(root, n, '#Win', 'face.fpk'))), None)
+            if ref:
+                break
+        if ref:
+            break
+    if not ref:
+        raise SystemExit('Kein Kopf in den Gesichter-Ordnern gefunden')
+    idx = _index(ref, quiet)
+    pf = hairmatch.photo_features(np.asarray(load_photo(photo)))
+    best = hairmatch.suggest_base(pf, idx, n=15, exclude=[os.path.join(r, pid) for r in GAME_FACES])
+    # among the close skin tones, the smoothest skin (no tattoos, scars)
+    if best:
+        near = [t for t in best if t[0] <= best[0][0] + 4.0]
+        rest = [t for t in best if t not in near]
+        scored = []
+        for dist, d in near:
+            try:
+                tex = Ftex.read(os.path.join(d, 'sourceimages', '#windx11', SKIN_TEXTURE + '.ftex')).image()
+                scored.append((hairmatch.skin_busyness(tex, idx['ref_uv']) + dist * 0.004, dist, d))
+            except Exception:                      # noqa: BLE001
+                continue
+        best = [(dist, d) for _, dist, d in sorted(scored)] + rest
+    for dist, d in best:
+        try:
+            Head(d)
+            if not shares_uv_layout(d, ref):
+                continue                               # other UV layout: no donor hair would fit
+            tdir = os.path.join(d, 'sourceimages', '#windx11')
+            if Ftex.read(os.path.join(tdir, SKIN_TEXTURE + '.ftex')).format not in (2, 4, 11):
+                continue                               # skin texture in a format we cannot write
+            for n in os.listdir(tdir):                 # every texture must be readable
+                if n.endswith('.ftex'):
+                    Ftex.read(os.path.join(tdir, n)).image()
+        except Exception:                          # noqa: BLE001 - try the next one
+            continue
+        alts = []                                      # alternatives for the touch-up window
+        for _, x in best:
+            if x == d or len(alts) >= 12:
+                continue
+            try:
+                if shares_uv_layout(x, ref):
+                    alts.append(x)
+            except Exception:                      # noqa: BLE001
+                continue
+        BASES[pid] = [d] + alts
+        if not quiet:
+            print(f'{pid}: Basis-Kopf automatisch: {os.path.basename(d)} (Hautton-Abstand {dist:.1f}; '
+                  f'weitere: {", ".join(os.path.basename(x) for x in alts[:6])})', flush=True)
+        return d
+    return ref
+
+
+def _index(base_dir, quiet):
+    from faceforge import hairmatch
+
+    errors = []
+
+    def progress(i, total, d, err):
+        if err:
+            errors.append(os.path.basename(d))
+        if not quiet:
+            print(f'@@INDEX {i}/{total}', flush=True)
+            if i == total and errors:
+                print(f'  Haar-Index: {len(errors)} Ordner nicht lesbar und übersprungen', flush=True)
+    return hairmatch.build_index(GAME_FACES, base_dir, progress=progress)
+
+
+def hair_colour(img, hair_dir, skin_tex, idx, colour=None, photo_feats=None, donor_feats=None):
+    """{stem: texture} of the donor's hair textures recoloured to the photo's
+    hair (relative to the skin texture skin_tex), plus the numbers."""
+    from faceforge import hairmatch
+    pf = hairmatch.photo_features(img) if photo_feats is None else photo_feats
+    df = hairmatch.donor_features(hair_dir, idx['ref_uv']) if donor_feats is None else donor_feats
+    if not df or df['colour'] is None or (pf['colour'] is None and colour is None):
+        return {}, None
+    if colour is not None:                       # chosen by the user: name or (r, g, b)
+        target = np.asarray(hairmatch.HAIR_COLOURS.get(colour, colour), np.float64)
+    else:
+        target = hairmatch.texture_target(pf, hairmatch.texture_skin_colour(skin_tex, idx['ref_uv']))
+    return hairmatch.recoloured_hair_textures(hair_dir, df, target), (df['colour'], target)
+
+
+def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, buzz=False, colour=None,
+              tail=False, donor_beard='auto', undercut=False, geometry_light=False, render_hair=False):
+    """Rank up to n compatible donor heads; save a scrollable preview sheet
+    and return the best compatible donor's folder."""
+    import copy
+    from faceforge import hairmatch
+    from PIL import ImageDraw
+    photo_debug = {}
+    pf = hairmatch.photo_features(img, debug=photo_debug)
+    if colour is not None:
+        pf['colour'], pf['skin'] = list(map(float, hairmatch.HAIR_COLOURS.get(colour, colour))), None
+    exclude = [os.path.join(r, pid) for r in GAME_FACES]
+    best = hairmatch.suggest(pf, idx, n=4 * n, exclude=exclude, recolour=recolour, buzz=buzz, tail=tail,
+                             undercut=undercut)
+    if not best:
+        raise SystemExit('Kein Haar-Spender im Index gefunden')
+    overlaps = {}
+    if render_hair and not (buzz or tail or undercut):
+        if not quiet:
+            print(f'{pid}: Haarumrisse der besten Spender vergleichen', flush=True)
+        best, overlaps = hairmatch.rank_by_silhouette(best, photo_debug, idx['ref_uv'])
+    # the photo as skin once (on the base hair), so the tiles look like the result
+    skin_tex = np.asarray(photo_texture(head, img, geometry_light=geometry_light), np.float32) if render_hair else None
+    tiles, usable = [], []
+    rejected = []
+    for dist, d, f in best:
+        h = copy.deepcopy(head)
+        try:
+            transplant_hair(h, d, ref_uv=idx['ref_uv'], no_beard=drop_beard(pf, donor_beard))
+            if undercut:                               # preview as built: sides shaved
+                from faceforge.hair import shave_sides
+                shave_sides(h, idx['ref_uv'])
+            if not render_hair:
+                SUGGESTED[pid] = []
+                return d
+            texs = {SKIN_TEXTURE: skin_tex}
+            if recolour:
+                texs.update(hair_colour(img, d, skin_tex, idx, colour, photo_feats=pf, donor_feats=f)[0])
+            im = Image.fromarray(h.render(320, hair_layers=8, textures=texs)['image'])
+        except Exception as ex:
+            if len(rejected) < 3:
+                rejected.append(f'{os.path.basename(d)}: {ex}')
+            continue
+        usable.append(d)                               # this donor fits and renders on our head
+        dr = ImageDraw.Draw(im)
+        dr.rectangle((0, 0, 320, 22), fill=(0, 0, 0))
+        dr.text((6, 5), f'{len(usable)}. {os.path.basename(d)}   Abstand {dist:.2f}', fill=(255, 255, 255))
+        tiles.append(im)
+        if len(usable) == n:
+            break
+    if not usable:
+        raise SystemExit('Keiner der Haar-Vorschläge passt auf diesen Basis-Kopf. ' + ' | '.join(rejected))
+    ph = Image.fromarray(img)
+    ph = ph.resize((max(1, int(ph.width * 320 / ph.height)), 320))
+    cols = 4
+    rows = (len(tiles) + 1 + cols - 1) // cols
+    sheet = Image.new('RGB', (cols * 320, rows * 320), (128, 128, 128))
+    if ph.width > 320:
+        ph = ph.crop(((ph.width - 320) // 2, 0, (ph.width - 320) // 2 + 320, 320))
+    sheet.paste(ph, ((320 - ph.width) // 2, 0))
+    for k, t in enumerate(tiles, 1):
+        sheet.paste(t, ((k % cols) * 320, (k // cols) * 320))
+    sheet.save(os.path.join(out_root, pid + '_haar_vorschlaege.png'))
+    if not quiet:
+        print(f'{pid}: Haar-Vorschläge (Farbe, Höhe, Breite, Bart aus dem Foto): '
+              + ', '.join(os.path.basename(d) for d in usable))
+        if usable[0] in overlaps:
+            print(f'{pid}: Überlappung der Haarmaske beim gewählten Spender: {overlaps[usable[0]]:.0%}')
+        if rejected:
+            print('Übersprungene Haar-Spender (Auszug): ' + ' | '.join(rejected))
+    SUGGESTED[pid] = usable
+    return usable[0]
+
+
+SUGGESTED = {}      # pid -> donor folders of the last hair ranking
+BASES = {}          # pid -> base heads of the last automatic choice (chosen one first)
+
+
+STEPS = 8
+
+
+def step(k, text):
+    """Progress line for the window (not shown in its log)."""
+    print(f'@@STEP {k}/{STEPS} {text}', flush=True)
+
+
+def drop_beard(photo_feats, donor_beard):
+    """Leave the hair donor's beard out?  donor_beard: 'auto' (when the photo
+    shows no full beard), 'no' (always out), 'yes' (always keep)."""
+    if donor_beard in ('no', 'yes'):
+        return donor_beard == 'no'
+    return photo_feats['beard'] < BEARD_PHOTO_MAX
+
+
+def fit_key(base_dir, img, fit_sides, use_flame=False):
+    """Fingerprint the geometry, textures, models and photos used in the fit."""
+    root = Path(__file__).resolve().parents[1]
+    base = Path(base_dir).resolve()
+    files = [base / '#Win' / 'face.fpk']
+    files.extend(sorted((base / 'sourceimages' / '#windx11').glob('*.ftex')))
+    files.extend(sorted(p for p in (root / 'models').iterdir()
+                        if use_flame or p.name != 'flame2023_open.npz'))
+    inputs = []
+    for path in files:
+        if path.is_file():
+            stat = path.stat()
+            inputs.append((str(path), stat.st_size, stat.st_mtime_ns))
+    for rgb in (img, *(rgb for _, rgb in fit_sides)):
+        inputs.append((rgb.shape, hashlib.sha256(rgb.tobytes()).hexdigest()))
+    return hashlib.sha256(json.dumps([2 if use_flame else 1, inputs]).encode()).hexdigest()
+
+
+def load_head_fit(path, key, head):
+    """Read the pre-hair FPK and fit measurements from an earlier build."""
+    original = head.face
+    try:
+        with ZipFile(path) as cache:
+            meta = json.loads(cache.read('fit.json'))
+            if meta['key'] != key:
+                return None
+            data = cache.read('face.fpk')
+        measurements = meta['measurements']
+        for field in ('rigid_error_px', 'rigid_error_after_px', 'max_move_mm'):
+            float(measurements[field])
+        head.face = FaceFpk.from_bytes(data)
+        head.refresh()
+        return data, measurements
+    except Exception:  # an incomplete or unreadable cache is equivalent to a miss
+        if head.face is not original:
+            head.face = original
+            head.refresh()
+        return None
+
+
+def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=True, quiet=False,
+          colour=None, donor_beard='auto', sides=(), name='', extras=False, hair_previews=24, scalp_mode='auto',
+          use_flame=False, geometry_light=False, render_result=False, render_hair=False):
+    if reshape and use_flame:
+        from faceforge.flame_prior import load_prior
+        load_prior()
+    head = Head(base_dir)
+    base_head = Head(base_dir) if render_result else None
+    step(1, 'Foto lesen')
+    img = np.asarray(load_photo(photo))
+    dbg, shp, hr = {}, {}, {}
+    keep = os.path.join(out_root, '_original', pid)
+    fit_cache = os.path.join(keep, 'head-fit.zip')
+    fitted_fpk = None
+    # Validate once up front. Accepted oblique photos now help both the
+    # geometry fit and the later UV texture fill.
+    from faceforge.sidephoto import check as side_check, SidePhotoError
+    fit_sides = []
+    for sp in sides or ():
+        try:
+            side_img = np.asarray(load_photo(sp))
+            side_check(side_img)
+            fit_sides.append((sp, side_img))
+        except (SidePhotoError, OSError) as e:
+            print('Seitenfoto %s übersprungen: %s' % (os.path.basename(sp), e), flush=True)
+    if reshape:
+        key = fit_key(base_dir, img, fit_sides, use_flame=use_flame)
+        saved = load_head_fit(fit_cache, key, head)
+        if saved is not None:
+            fitted_fpk, shp = saved
+            step(2, 'Vorhandene Kopfform verwenden')
+            print(f'{pid}: Vorhandene Kopfform verwendet', flush=True)
+        else:
+            step(2, 'Kopfform anpassen')
+            reshape_to_photo(head, img, side_photos=[im for _, im in fit_sides], debug=shp, use_flame=use_flame)
+            fitted_fpk = head.face.to_bytes()
+            # Run both paths on the same FMDL precision before transferring hair.
+            head.face = FaceFpk.from_bytes(fitted_fpk)
+            head.refresh()
+        if use_flame:
+            print(f"{pid}: FLAME-Kopfform: {shp.get('flame_landmarks', 0)} angepasste Punkte", flush=True)
+    skin_base = None
+    mode = hair_dir if hair_dir in ('auto', 'buzz', 'tail', 'bald', 'undercut') else 'donor'
+    idx = _index(base_dir, quiet or mode == 'donor')
+    ref_uv = idx['ref_uv']
+    if mode == 'undercut':
+        hair_dir = 'tail'
+    if mode == 'bald':
+        hair_dir = None
+        from faceforge.hair import make_bald
+        make_bald(head)
+        step(3, f'Bis zu {hair_previews} Frisuren für die spätere Auswahl vorbereiten')
+        if render_hair:
+            try:
+                pick_hair(head, img, pid, out_root, idx, recolour, quiet, n=hair_previews,
+                          colour=colour, donor_beard=donor_beard, geometry_light=geometry_light, render_hair=True)
+            except (Exception, SystemExit) as ex:
+                print(f'{pid}: Frisurenkatalog übersprungen ({str(ex)[:180]})', flush=True)
+    if hair_dir in ('auto', 'buzz', 'tail'):
+        step(3, {'auto': 'Frisur suchen', 'buzz': 'Millimeterschnitt suchen', 'tail': 'Zopf / Dutt suchen'}[hair_dir] if mode != 'undercut' else 'Undercut-Frisur suchen')
+        hair_dir = pick_hair(head, img, pid, out_root, idx, recolour, quiet, n=hair_previews, buzz=hair_dir == 'buzz',
+                             colour=colour, tail=hair_dir == 'tail' and mode != 'undercut',
+                             donor_beard=donor_beard, undercut=mode == 'undercut', geometry_light=geometry_light,
+                             render_hair=render_hair)
+    if hair_dir:
+        step(4, 'Haare einsetzen')
+        from faceforge.hairmatch import photo_features
+        try:
+            transplant_hair(head, hair_dir, debug=hr, ref_uv=ref_uv,
+                            no_beard=drop_beard(photo_features(img), donor_beard))
+        except HairError as ex:
+            raise SystemExit(f'Haar-Spender nicht verwendbar: {ex}') from ex
+        skin_base = donor_skin_texture(hair_dir, base_dir, head.face.model('hair_high.fmdl'), ref_uv)
+    step(5, 'Foto-Textur')
+    tex = photo_texture(head, img, base=skin_base, debug=dbg, geometry_light=geometry_light)
+    if geometry_light and not quiet:
+        fit = dbg['geometry_light_fit']
+        if fit is None:
+            print(f'{pid}: 3D-Lichtschätzung unsicher; Standardkorrektur verwendet', flush=True)
+        else:
+            print(f"{pid}: 3D-Lichtschätzung aus {fit['skin_samples']} Hautpixeln", flush=True)
+    from faceforge.skinlight import blood, srm_gloss
+    tex = Image.fromarray(np.clip(blood(np.asarray(tex, np.float32), ref_uv) + 0.5,
+                                  0, 255).astype(np.uint8), 'RGBA')
+    # side photos: cheeks, temples and jaw the front photo does not show
+    used_sides = []
+    from faceforge.sidephoto import side_texture
+    good = [sp for sp, _ in fit_sides]
+    side_images = {sp: im for sp, im in fit_sides}
+    if sides:
+        step(5, 'Seitenfotos')
+    for sp in good:
+        sd = {}
+        try:
+            fw = dbg['weight']
+            if used_sides:
+                fw = np.maximum(np.asarray(fw, np.float32), np.asarray(dbg['side_weight'], np.float32))
+            tex = side_texture(head, side_images[sp], tex, fw, mirror=len(good) == 1, debug=sd,
+                               ref_uv=ref_uv)
+            dbg['side_weight'] = sd['side_weight'] if 'side_weight' not in dbg else Image.fromarray(
+                np.maximum(np.asarray(dbg['side_weight']), np.asarray(sd['side_weight'])))
+            used_sides.append(sp)
+            print('Seitenfoto %s: Kopf %.0f° gedreht, %d Punkte, Passfehler %.1f px, ergänzt %.0f%% der Haut'
+                  % (os.path.basename(sp), abs(sd['yaw']), sd['side_landmarks'], sd['side_error_px'],
+                     100 * sd['side_coverage']), flush=True)
+        except (SidePhotoError, OSError) as e:
+            print('Seitenfoto %s übersprungen: %s' % (os.path.basename(sp), e), flush=True)
+    hair_tex, colours = {}, None
+    if hair_dir and recolour:
+        hair_tex, colours = hair_colour(img, hair_dir, np.asarray(tex, np.float32), idx, colour)
+    step(6, 'Kopfhaut-Haartextur bereinigen' if mode == 'bald' else 'Haar- und Hauttexturen abstimmen')
+    # hair colour on the scalp of the skin texture, down to the photo's hairline
+    from faceforge import hairmatch
+    from faceforge.scalp import has_crown_hair, photo_hairline, paint_scalp
+    stubble = mode in ('buzz', 'undercut')
+    paint = mode != 'bald' and (scalp_mode == 'photo' or (
+        scalp_mode == 'auto' and (stubble or not has_crown_hair(head, ref_uv))))
+    hl, _ = photo_hairline(img) if paint else (None, 0.0)
+    if mode == 'bald':
+        skin = hairmatch.texture_skin_colour(np.asarray(tex, np.float32), ref_uv)
+        if skin is not None:
+            tex, _ = paint_scalp(tex, head.face.model('hair_high.fmdl'), ref_uv, 0.0, skin, density=0.97,
+                                 bald=True)
+    if mode == 'undercut':
+        from faceforge.hair import shave_sides
+        dbg['shaved'] = shave_sides(head, ref_uv)
+    if paint and stubble and hl is None:
+        hl = 0.15
+    if hl is not None:
+        if colour is not None:
+            target = np.asarray(hairmatch.HAIR_COLOURS.get(colour, colour), np.float64)
+        elif colours is not None:
+            target = np.asarray(colours[1], np.float64)
+        else:
+            pf = hairmatch.photo_features(img)
+            target = None if pf['colour'] is None else hairmatch.texture_target(
+                pf, hairmatch.texture_skin_colour(np.asarray(tex, np.float32), ref_uv))
+        if target is not None:
+            tex, painted = paint_scalp(tex, head.face.model('hair_high.fmdl'), ref_uv, max(hl, -0.05), target,
+                                       density=0.6 if stubble else 0.97,
+                                       photo_weight=np.asarray(dbg['weight'], np.float32) / 255.0
+                                       if 'weight' in dbg else None)
+            dbg['scalp_painted'] = painted
+    from faceforge.skinstage import texture_stage
+    dbg['skin_stage'], _ = texture_stage(tex, ref_uv)
+    if dbg['skin_stage']:
+        print('Körper-Hautfarbe: Stufe %d (1 hell … 6 dunkel) im Aussehen-Satz '
+              '(PlayerAppearance / Editor) einstellen, damit Arme und Hals zum Gesicht passen'
+              % dbg['skin_stage'], flush=True)
+    step(7, 'Dateien schreiben')
+    dst = os.path.join(out_root, pid)
+    if os.path.isdir(dst):
+        shutil.rmtree(dst)
+    os.makedirs(os.path.join(dst, '#Win'))
+    tdir = os.path.join(dst, 'sourceimages', '#windx11')
+    os.makedirs(tdir)
+    # models: the base head (reshaped), texture folder renamed to the player's id
+    face = head.face
+    face.set_face_id(pid)
+    face.write(os.path.join(dst, '#Win', 'face.fpk'))
+    src_fpkd = os.path.join(base_dir, '#Win', 'face.fpkd')
+    if os.path.exists(src_fpkd):
+        shutil.copy2(src_fpkd, os.path.join(dst, '#Win', 'face.fpkd'))
+    # textures: every one the models name in the player's folder, from the base
+    # head or the hair donor; the skin is the new one
+    needed = sorted({os.path.splitext(os.path.basename(p))[0] for ps in face.texture_paths().values()
+                     for p in ps if '/face/real/%s/' % pid in p} | {'eye_occlusion_alp'})
+    for stem in needed:
+        src = head.texture_path(stem)
+        if stem in SMOOTHED_MAPS and 'replaced' in dbg and os.path.exists(src) \
+                and Ftex.read(src).format in (2, 4, 11):          # others are copied as they are
+            # relief and shine of the base head's own features (brows, wrinkles, beard)
+            # would not match the photo: keep pores and broad shape only
+            ft = Ftex.read(src)
+            m = soften_features(np.asarray(ft.image(), np.float32), dbg['replaced'])
+            if stem == 'face_srm':
+                m = srm_gloss(m, ref_uv)
+            ft.write_with(Image.fromarray(np.clip(m + 0.5, 0, 255).astype(np.uint8), 'RGBA'),
+                          os.path.join(tdir, stem + '.ftex'))
+        elif stem in hair_tex and os.path.exists(src):
+            Ftex.read(src).write_with(Image.fromarray(np.clip(hair_tex[stem] + 0.5, 0, 255).astype(np.uint8), 'RGBA'),
+                                      os.path.join(tdir, stem + '.ftex'))
+        elif stem != SKIN_TEXTURE and os.path.exists(src):
+            shutil.copy2(src, os.path.join(tdir, stem + '.ftex'))
+    sdir = os.path.join(base_dir, 'sourceimages', '#windx11')
+    Ftex.read(os.path.join(sdir, SKIN_TEXTURE + '.ftex')).write_with(tex, os.path.join(tdir, SKIN_TEXTURE + '.ftex'))
+    missing = [s for s in needed if not os.path.exists(os.path.join(tdir, s + '.ftex'))]
+    # every texture must read back completely (each mip level as its table says)
+    for f in os.listdir(tdir):
+        try:
+            Ftex.read(os.path.join(tdir, f))
+        except Exception as ex:
+            raise SystemExit(f'Textur {f} ist fehlerhaft ({ex}) - nicht ins Spiel kopieren!')
+    step(8, 'Vorschau' if render_result else 'Abschließen')
+    preview = os.path.join(out_root, pid + '_vorschau.png')
+    if render_result:
+        save_preview(base_head, dst, photo, out_root, pid)
+    elif os.path.isfile(preview):
+        os.remove(preview)
+    hair_sheet = os.path.join(out_root, pid + '_haar_vorschlaege.png')
+    if not render_hair and os.path.isfile(hair_sheet):
+        os.remove(hair_sheet)
+    # what was used, for the touch-up window (and the original textures it starts from)
+    if os.path.isdir(keep):
+        shutil.rmtree(keep)
+    shutil.copytree(tdir, keep)
+    shutil.copy2(os.path.join(dst, '#Win', 'face.fpk'), os.path.join(keep, 'face.fpk'))   # for the shape sliders
+    if fitted_fpk is not None:
+        try:
+            with ZipFile(fit_cache, 'w') as cache:
+                cache.writestr('fit.json', json.dumps({'key': key, 'measurements': shp}))
+                cache.writestr('face.fpk', fitted_fpk)
+        except OSError as ex:
+            print(f'{pid}: Kopfform konnte nicht zwischengespeichert werden: {ex}', flush=True)
+    info_p = os.path.join(out_root, pid + '_info.json')
+    dirs = [os.path.abspath(d) for d in SUGGESTED.get(pid, [])]
+    if render_hair and not dirs and mode == 'donor' and os.path.exists(info_p):
+        try:
+            old = json.load(open(info_p, encoding='utf-8'))
+            dirs = old.get('suggestion_dirs', [])
+            if not dirs:                             # older info: numbers only
+                for s in old.get('suggestions', []):
+                    try:
+                        dirs.append(find_base(s))
+                    except SystemExit:
+                        pass
+        except (OSError, ValueError):
+            dirs = []
+    bases = [os.path.abspath(d) for d in BASES.get(pid, [])]
+    if not bases and os.path.exists(info_p):         # base chosen by hand: keep the old alternatives
+        try:
+            bases = json.load(open(info_p, encoding='utf-8')).get('base_dirs', [])
+        except (OSError, ValueError):
+            bases = []
+    info = {'photo': os.path.abspath(photo), 'base': os.path.abspath(base_dir), 'id': pid,
+            'hair_mode': mode,
+            'scalp_mode': scalp_mode,
+            'use_flame': use_flame,
+            'render_result': render_result, 'render_hair': render_hair,
+            'geometry_light': geometry_light,
+            'geometry_light_fit': dbg.get('geometry_light_fit'),
+            'scalp_painted': dbg.get('scalp_painted', 0.0),
+            'hair': os.path.abspath(hair_dir) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
+            'hair_colour': colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'),
+            'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
+            'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
+            'base_suggestions': [os.path.basename(d) for d in bases], 'base_dirs': bases, 'adjust': {}}
+    json.dump(info, open(info_p, 'w', encoding='utf-8'), indent=1)
+    if extras:
+        from faceforge.exports import write_miniface
+        try:
+            mini = write_miniface(np.asarray(load_photo(photo)), dbg['photo_landmarks'], out_root, pid)
+            if not quiet:
+                print(f'Miniface: {mini}')
+        except Exception as e:                      # the face itself is done
+            print(f'Miniface nicht erstellt: {e}')
+    if not quiet:
+        print(f'{pid}: Basis {os.path.basename(base_dir)}, Passfehler {dbg["landmark_error_warped_px"]:.2f} px, '
+              f'Foto deckt {dbg["coverage"]:.0%} der Haut ab'
+              + (f', Kopfform passt zu {shape_percent(shp, dbg):.0f} % (vorher {shape_percent(shp, dbg, True):.0f} %), '
+                 f'bis {shp["max_move_mm"]:.0f} mm verschoben' if shp else '')
+              + (f', Tiefe aus dem Foto (r={shp["depth_model_r"]:.2f})'
+                 if shp and (shp.get('depth_model_r') or 0) > 0.6 else '')
+              + (f', Haare von {os.path.basename(hair_dir)} (im Mittel {hr["hair_move_mm_mean"]:.1f} mm angepasst'
+                 + (f', Bart des Spenders entfernt' if hr.get('beard_hidden') else '') + ')'
+                 if hr else '')
+              + (f', Haarfarbe RGB {tuple(int(v) for v in colours[0])} -> {tuple(int(v) for v in colours[1])}'
+                 if colours else '')
+              + f' -> {dst}' + (f'  FEHLEN: {missing}' if missing else ''))
+    return dst, missing
+
+
+def shape_percent(shp, dbg, before=False):
+    """Head-shape fit in percent: 100 minus the mean landmark deviation in
+    percent of the face height (forehead top to chin) in the photo."""
+    L = dbg.get('photo_landmarks')
+    if L is None:
+        return float('nan')
+    fh = float(np.linalg.norm(L[10, :2] - L[152, :2]))
+    e = shp['rigid_error_px' if before else 'rigid_error_after_px']
+    return max(0.0, 100.0 - 100.0 * e / max(fh, 1.0))
+
+
+def save_preview(base_head, dst, photo, out_root, pid):
+    """<id>_vorschau.png: base head, the written folder read back (front, turned), photo."""
+    a = base_head.render(512, hair_layers=8)['image']
+    done = Head(dst)
+    b = done.render(512, hair_layers=8)['image']
+    c = done.render(512, rotation=_yaw(35), hair_layers=8)['image']
+    ph = load_photo(photo)
+    ph = ph.resize((max(1, int(ph.width * 512 / ph.height)), 512))
+    pv = Image.new('RGB', (512 * 3 + ph.width, 512), (128, 128, 128))
+    for i, im in enumerate((a, b, c)):
+        pv.paste(Image.fromarray(im), (512 * i, 0))
+    pv.paste(ph, (1536, 0))
+    pv.save(os.path.join(out_root, pid + '_vorschau.png'))
+
+
+def _yaw(deg):
+    a = np.radians(deg)
+    return np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--photo', required=True)
+    ap.add_argument('--side', action='append', default=[],
+                    help='Seitenfoto derselben Person (Kopf etwa 20-65 Grad gedreht), auch mehrmals')
+    ap.add_argument('--base', required=True, help='Kopfordner oder ID eines Gesichts im Spielordner, '
+                                                  'oder "auto": passender Hautton, ohne Bart')
+    ap.add_argument('--id', required=True, help='Spieler-ID für Ordner und Texturpfade')
+    ap.add_argument('--out', default=DEFAULT_OUT)
+    ap.add_argument('--name', default='', help='Spielername (nur für die Anzeige)')
+    ap.add_argument('--no-miniface', action='store_true', help='kein Miniface minifaces/player_<id>.dds')
+    ap.add_argument('--scalp-mode', choices=('auto', 'donor', 'photo'), default='auto',
+                    help='zusätzliche Kopfhautbemalung: automatisch, nur Vorlage, oder nach Foto')
+    ap.add_argument('--hair-previews', type=int, choices=HAIR_PREVIEW_COUNTS, default=24,
+                    help='Anzahl der Frisurenvorschauen bei automatischer Auswahl oder Glatze')
+    ap.add_argument('--no-reshape', action='store_true', help='Kopfform der Basis lassen (nur Schritt 2)')
+    ap.add_argument('--flame', action='store_true', help='FLAME 2023 Open bei der Kopfform-Anpassung verwenden')
+    ap.add_argument('--render-result', action='store_true', help='3D-Ergebnisvorschau erstellen')
+    ap.add_argument('--render-hair', action='store_true', help='Frisurenvorschauen und Haarumrissvergleich erstellen')
+    ap.add_argument('--geometry-light', action='store_true', help='Beleuchtung aus der 3D-Kopfform schätzen')
+    ap.add_argument('--hair', help='Kopfordner oder ID des Haar-Spenders (Schritt 4), "auto" für den '
+                                   'passendsten aus dem Spielordner, "buzz" für den passendsten '
+                                   'Millimeterschnitt, "tail" für Zopf / Dutt, "bald" für Glatze, "undercut" für Dutt mit rasierten Seiten; '
+                                   'ohne: Haare der Basis')
+    ap.add_argument('--keep-hair-colour', action='store_true',
+                    help='Haarfarbe des Spenders lassen (sonst auf die Farbe im Foto umgefärbt)')
+    ap.add_argument('--hair-colour', help='feste Haarfarbe statt aus dem Foto: schwarz, dunkelbraun, braun, '
+                                          'hellbraun, dunkelblond, blond, hellblond, rot, grau')
+    ap.add_argument('--donor-beard', choices=('auto', 'no', 'yes'), default='auto',
+                    help='Bart des Haar-Spenders: auto (nur wenn das Foto Vollbart zeigt), no, yes')
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    hair = a.hair if a.hair in (None, 'auto', 'buzz', 'tail', 'bald', 'undercut') else find_base(a.hair)
+    base = auto_base(a.photo, a.id) if a.base == 'auto' else find_base(a.base)
+    build(a.photo, base, a.id, a.out, reshape=not a.no_reshape, hair_dir=hair,
+          recolour=not a.keep_hair_colour, colour=a.hair_colour or None, donor_beard=a.donor_beard,
+          sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
+          scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
+          render_result=a.render_result, render_hair=a.render_hair)
+
+
+if __name__ == '__main__':
+    main()
+
+
+
