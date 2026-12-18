@@ -38,7 +38,7 @@ def make_map(out_root, pid, size=SIZE, editor=None):
         textures = {}
         clear = {}
     else:
-        from touchup import adjusted_head, preview_textures
+        from tools.touchup import adjusted_head, preview_textures
         values = editor['values']
         head = adjusted_head(out_root, pid, values)
         original = os.path.join(out_root, '_original', pid)

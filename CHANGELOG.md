@@ -1,3 +1,13 @@
+# v0.49.1
+
+## Deutsch
+
+- Radierer und Tupfer im Face-Editor funktionieren wieder. Der separat gestartete Vorschauprozess lädt das Retuschemodul auch im isolierten Python-Modus.
+
+## English
+
+- Restored the Eraser and Dab tools in the Face Editor. The separate preview process now loads the retouch module in isolated Python mode.
+
 # v0.49
 
 - Import and export multiple FaceForge projects as a named team archive, keeping their assets and saved project history.

@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pesfmt.ftex import Ftex  # noqa: E402
 from faceforge.head import Head  # noqa: E402
 from photo2face import save_preview  # noqa: E402
-from retouch import apply_strokes, apply_hair_strokes  # noqa: E402
+from tools.retouch import apply_strokes, apply_hair_strokes  # noqa: E402
 
 from faceforge.editor import COLOUR_CONTROLS, SHAPE_CONTROLS, write_json  # noqa: E402
 

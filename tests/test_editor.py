@@ -1,6 +1,8 @@
 import importlib.machinery
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -78,6 +80,19 @@ class ColourTests(unittest.TestCase):
                   'v': .5, 'r': 3, 'strength': .8}
         result = edited_texture(self.image, 'hair_parts_bsm', args, {'hair_retouch': [stroke]})
         self.assertLess(result[3, 3, 3], self.image[3, 3, 3])
+
+
+class RetouchTests(unittest.TestCase):
+    def test_isolated_preview_reaches_face_loading(self):
+        script = Path(__file__).resolve().parents[1] / 'tools' / 'retouch.py'
+        with TemporaryDirectory() as working:
+            draft = Path(working) / 'draft.json'
+            write_json(draft, {'values': {}, 'strokes': {'retouch': [], 'hair_retouch': []}})
+            result = subprocess.run([sys.executable, '-I', '-X', 'utf8', str(script),
+                                     '--out', working, '--id', '123', '--map', '--editor', str(draft)],
+                                    cwd=working, capture_output=True, text=True, timeout=30)
+        self.assertIn('FileNotFoundError', result.stderr)
+        self.assertIn('face.fpk', result.stderr)
 
 
 class PersistenceTests(unittest.TestCase):
