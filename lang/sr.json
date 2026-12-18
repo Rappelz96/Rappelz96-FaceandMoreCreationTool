@@ -391,5 +391,8 @@
   "ab_brown": "Smeđe",
   "ab_light": "Svetlo",
   "ab_red": "Crveno",
-  "ab_grey": "Sedo"
+  "ab_grey": "Sedo",
+  "team_import": "Uvezi tim",
+  "team_export": "Izvezi tim",
+  "team_name": "Naziv tima"
 }

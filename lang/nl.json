@@ -391,5 +391,8 @@
   "ab_brown": "Bruin",
   "ab_light": "Licht",
   "ab_red": "Rood",
-  "ab_grey": "Grijs"
+  "ab_grey": "Grijs",
+  "team_import": "Team importeren",
+  "team_export": "Team exporteren",
+  "team_name": "Teamnaam"
 }

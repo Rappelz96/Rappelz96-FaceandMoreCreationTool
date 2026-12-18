@@ -391,5 +391,8 @@
   "ab_brown": "Brun",
   "ab_light": "Ljus",
   "ab_red": "Röd",
-  "ab_grey": "Grå"
+  "ab_grey": "Grå",
+  "team_import": "Importera lag",
+  "team_export": "Exportera lag",
+  "team_name": "Lagnamn"
 }

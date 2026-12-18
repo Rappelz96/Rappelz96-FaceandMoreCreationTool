@@ -391,5 +391,8 @@
   "ab_brown": "Smeđe",
   "ab_light": "Svijetlo",
   "ab_red": "Crveno",
-  "ab_grey": "Sijedo"
+  "ab_grey": "Sijedo",
+  "team_import": "Uvezi momčad",
+  "team_export": "Izvezi momčad",
+  "team_name": "Naziv momčadi"
 }

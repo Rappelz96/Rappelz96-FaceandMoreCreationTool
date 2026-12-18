@@ -391,5 +391,8 @@
   "ab_brown": "Șaten",
   "ab_light": "Deschis",
   "ab_red": "Roșcat",
-  "ab_grey": "Cenușiu"
+  "ab_grey": "Cenușiu",
+  "team_import": "Importă echipa",
+  "team_export": "Exportă echipa",
+  "team_name": "Numele echipei"
 }

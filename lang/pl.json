@@ -391,5 +391,8 @@
   "ab_brown": "Brązowe",
   "ab_light": "Jasne",
   "ab_red": "Rude",
-  "ab_grey": "Siwe"
+  "ab_grey": "Siwe",
+  "team_import": "Importuj drużynę",
+  "team_export": "Eksportuj drużynę",
+  "team_name": "Nazwa drużyny"
 }

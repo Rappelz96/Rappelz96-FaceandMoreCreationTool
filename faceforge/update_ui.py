@@ -13,7 +13,7 @@ from .updates import download_folder, download_release
 
 def text_colours(widget):
     style = ttk.Style(widget)
-    return dict(background=style.lookup('TEntry', 'fieldbackground') or widget.winfo_toplevel().cget('background'),
+    return dict(background=style.lookup('TLabel', 'background') or widget.winfo_toplevel().cget('background'),
                 foreground=style.lookup('TLabel', 'foreground') or 'black')
 
 

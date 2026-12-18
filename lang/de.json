@@ -406,5 +406,8 @@
   "ab_brown": "Braun",
   "ab_light": "Hell",
   "ab_red": "Rot",
-  "ab_grey": "Grau"
+  "ab_grey": "Grau",
+  "team_import": "Team importieren",
+  "team_export": "Team exportieren",
+  "team_name": "Teamname"
 }

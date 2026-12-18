@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import BadZipFile, ZipFile
 from zlib import error as ZlibError
 
@@ -164,6 +165,14 @@ class UpdateTests(unittest.TestCase):
 
 
 class DownloadTests(unittest.TestCase):
+    def test_release_notes_use_matching_theme_colours(self):
+        from faceforge.update_ui import text_colours
+
+        lookup = {('TEntry', 'fieldbackground'): '#ffffff',
+                  ('TLabel', 'background'): '#101319', ('TLabel', 'foreground'): '#e9e9f2'}
+        with patch('faceforge.update_ui.ttk.Style') as style:
+            style.return_value.lookup.side_effect = lambda name, option: lookup[name, option]
+            self.assertEqual(text_colours(object()), {'background': '#101319', 'foreground': '#e9e9f2'})
     def test_windows_profile_redirect_and_xdg(self):
         with TemporaryDirectory() as working:
             home = Path(working).resolve()

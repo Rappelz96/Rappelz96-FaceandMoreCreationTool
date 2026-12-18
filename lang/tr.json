@@ -391,5 +391,8 @@
   "ab_brown": "Kahverengi",
   "ab_light": "Açık",
   "ab_red": "Kızıl",
-  "ab_grey": "Gri"
+  "ab_grey": "Gri",
+  "team_import": "Takımı içe aktar",
+  "team_export": "Takımı dışa aktar",
+  "team_name": "Takım adı"
 }

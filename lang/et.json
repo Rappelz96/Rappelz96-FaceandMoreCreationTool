@@ -391,5 +391,8 @@
   "ab_brown": "Pruun",
   "ab_light": "Hele",
   "ab_red": "Punane",
-  "ab_grey": "Hall"
+  "ab_grey": "Hall",
+  "team_import": "Impordi võistkond",
+  "team_export": "Ekspordi võistkond",
+  "team_name": "Võistkonna nimi"
 }

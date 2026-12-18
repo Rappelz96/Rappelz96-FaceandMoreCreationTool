@@ -391,5 +391,8 @@
   "ab_brown": "Brun",
   "ab_light": "Lys",
   "ab_red": "Rød",
-  "ab_grey": "Grå"
+  "ab_grey": "Grå",
+  "team_import": "Importér hold",
+  "team_export": "Eksportér hold",
+  "team_name": "Holdnavn"
 }

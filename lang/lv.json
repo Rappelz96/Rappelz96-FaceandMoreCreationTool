@@ -391,5 +391,8 @@
   "ab_brown": "Brūni",
   "ab_light": "Gaiši",
   "ab_red": "Rudi",
-  "ab_grey": "Sirmi"
+  "ab_grey": "Sirmi",
+  "team_import": "Importēt komandu",
+  "team_export": "Eksportēt komandu",
+  "team_name": "Komandas nosaukums"
 }

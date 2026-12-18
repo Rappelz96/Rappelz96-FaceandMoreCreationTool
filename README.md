@@ -18,6 +18,8 @@ assets to photos. FLAME supports the head fit and does not replace the required 
 
 - Der Tab **Assets** durchsucht vorhandene PES-Gesichter und Frisuren, zeigt Vorschauen und übernimmt passende Spender direkt in die Erstellung. [Anleitung zum Asset Browser](docs/Asset-Browser.md).
 
+- Im Tab **Projekte** lassen sich ausgewählte Projekte zusammen als Teamarchiv speichern und wieder importieren. [Teamarchive](docs/Teamarchive.md).
+
 ## Neu in 0.48 / Changes in 0.48
 
 - **Einstellungen → FaceForge-Updates → Update aus ZIP installieren** öffnet den Download-Ordner und übernimmt Prüfung, Sicherung, Installation und Neustart.

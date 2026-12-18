@@ -391,5 +391,8 @@
   "ab_brown": "Rudi",
   "ab_light": "Šviesūs",
   "ab_red": "Raudoni",
-  "ab_grey": "Žili"
+  "ab_grey": "Žili",
+  "team_import": "Importuoti komandą",
+  "team_export": "Eksportuoti komandą",
+  "team_name": "Komandos pavadinimas"
 }

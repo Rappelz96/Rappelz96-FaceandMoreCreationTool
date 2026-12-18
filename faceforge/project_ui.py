@@ -12,6 +12,7 @@ from PIL import ImageTk
 
 from .project_faces import adopt, copy_photo, rebase_info, sync, thumbnail
 from .projects import Project, compare, local_path
+from .teams import export_team, import_team
 
 
 class ProjectManager:
@@ -56,6 +57,7 @@ class ProjectManager:
         menu_button.configure(menu=menu)
         for label, fn in (('pm_edit', self.edit), ('pm_duplicate', self.duplicate), ('pm_delete', self.delete),
                           ('pm_folder', self.folder), ('add_files', self.add_photo), ('pm_export', self.export), ('pm_versions', self.history),
+                          ('team_import', self.import_team), ('team_export', self.export_team),
                           ('pm_check', self.check), ('pm_repair', self.repair), ('pm_settings', self.settings)):
             menu.add_command(label=self.t(label), command=fn)
         filters = ttk.Frame(frame, padding=(8, 0, 8, 6))
@@ -69,7 +71,7 @@ class ProjectManager:
         table = ttk.Frame(panes)
         panes.add(table, weight=3)
         self.tree = ttk.Treeview(table, columns=('name', 'modified', 'state'), show='headings',
-                                 height=11, selectmode='browse')
+                                 height=11, selectmode='extended')
         for column, key, width in (('name', 'pm_title', 170), ('modified', 'pm_recent', 135),
                                    ('state', 'col_status', 85)):
             self.tree.heading(column, text=self.t(key))
@@ -185,8 +187,7 @@ class ProjectManager:
             item = hashlib.sha256(os.fsencode(path)).hexdigest()
             self.item_paths[item] = path
             self.tree.insert('', 'end', iid=item, values=(data['name'], data['modified'][:16].replace('T', ' '), state))
-        if selected and self.tree.exists(selected[0]):
-            self.tree.selection_set(selected[0])
+        self.tree.selection_set([item for item in selected if self.tree.exists(item)])
 
     def selected(self):
         selected = self.tree.selection()
@@ -563,6 +564,32 @@ class ProjectManager:
                 self.set_status('pm_saved')
                 self.refresh()
             self.submit(lambda: Project.import_archive(folder, file), done)
+
+    def export_team(self):
+        projects = [self.rows[self.item_paths[item]][0] for item in self.tree.selection()]
+        if not projects or not self.available():
+            return
+        name = simpledialog.askstring(self.t('team_export'), self.t('team_name'), parent=self.app.root)
+        if not name or not name.strip():
+            return
+        path = filedialog.asksaveasfilename(defaultextension='.ffteam', parent=self.app.root,
+                                          filetypes=[('FaceForge', '*.ffteam')])
+        if path:
+            self.flush_then(lambda: export_team(projects, name, path), lambda _: self.set_status('pm_saved'))
+
+    def import_team(self):
+        if not self.available():
+            return
+        file = filedialog.askopenfilename(filetypes=[('FaceForge', '*.ffteam')], parent=self.app.root)
+        if not file:
+            return
+
+        def done(folder):
+            self.register(folder)
+            self.set_status('pm_saved')
+            self.refresh()
+
+        self.submit(lambda: import_team(self.default.parent / 'Teams', file), done)
 
     def check(self):
         selection = self.selected()

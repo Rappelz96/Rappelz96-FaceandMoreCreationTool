@@ -391,5 +391,8 @@
   "ab_brown": "Castano",
   "ab_light": "Chiaro",
   "ab_red": "Rosso",
-  "ab_grey": "Grigio"
+  "ab_grey": "Grigio",
+  "team_import": "Importa squadra",
+  "team_export": "Esporta squadra",
+  "team_name": "Nome della squadra"
 }

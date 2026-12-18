@@ -391,5 +391,8 @@
   "ab_brown": "Barna",
   "ab_light": "Világos",
   "ab_red": "Vörös",
-  "ab_grey": "Ősz"
+  "ab_grey": "Ősz",
+  "team_import": "Csapat importálása",
+  "team_export": "Csapat exportálása",
+  "team_name": "Csapat neve"
 }

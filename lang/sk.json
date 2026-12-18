@@ -391,5 +391,8 @@
   "ab_brown": "Hnedé",
   "ab_light": "Svetlé",
   "ab_red": "Ryšavé",
-  "ab_grey": "Sivé"
+  "ab_grey": "Sivé",
+  "team_import": "Importovať tím",
+  "team_export": "Exportovať tím",
+  "team_name": "Názov tímu"
 }

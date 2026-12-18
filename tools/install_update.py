@@ -193,7 +193,10 @@ def bootstrap(args):
                 root.after(100, poll)
 
     updater.handoff = launch
-    root.after(50, updater.choose)
+    if args.archive:
+        root.after(50, lambda: updater.validate(args.archive))
+    else:
+        root.after(50, updater.choose)
     root.after(100, poll)
     root.mainloop()
     if requested:

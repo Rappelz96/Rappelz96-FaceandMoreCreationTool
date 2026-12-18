@@ -391,5 +391,8 @@
   "ab_brown": "Ruskea",
   "ab_light": "Vaalea",
   "ab_red": "Punainen",
-  "ab_grey": "Harmaa"
+  "ab_grey": "Harmaa",
+  "team_import": "Tuo joukkue",
+  "team_export": "Vie joukkue",
+  "team_name": "Joukkueen nimi"
 }

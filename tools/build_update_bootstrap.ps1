@@ -17,7 +17,7 @@ $Files = @(
 $Resources = foreach ($File in $Files) {
     '/resource:' + (Join-Path $Root $File) + ',' + $File
 }
-$BuildArguments = @('/nologo', '/target:winexe', '/platform:anycpu', '/reference:System.Windows.Forms.dll',
+$BuildArguments = @('/nologo', '/target:winexe', '/platform:anycpu', '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
     ('/win32icon:' + (Join-Path $Root 'assets/icon.ico')),
     ('/out:' + [IO.Path]::GetFullPath($Destination)), (Join-Path $Root 'tools/UpdateBootstrap.cs'))
 & $Compiler @BuildArguments @Resources

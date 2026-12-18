@@ -1,5 +1,7 @@
 # v0.49
 
+- Import and export multiple FaceForge projects as a named team archive, keeping their assets and saved project history.
+
 - New Face & Hair Asset Browser for configured native PES libraries, with search, filters, previews, validation, favourites, categories and recently used assets.
 - Apply an exact asset folder as base face or a compatible hair donor through the existing build controls.
 
