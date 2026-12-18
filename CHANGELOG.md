@@ -1,3 +1,7 @@
+# v0.45.1
+
+- Die automatische Frisurensuche berücksichtigt nur Spender aus den aktuell eingestellten Face-Ordnern. Alte Cache-Pfade blockieren den Build nicht mehr.
+
 # v0.45
 
 - Vorschau für Form- und Farbregler in der Nachbearbeitung, mit kurzer Verzögerung während des Ziehens.

@@ -465,7 +465,9 @@ def build_index(roots, ref_dir, progress=None, index_path=INDEX):
         _save(idx, index_path)
     if progress:
         progress(len(dirs), len(dirs), '', None)
-    return idx
+    # The cache can contain other face libraries, including paths from an
+    # older installation. Automatic selection may only rank current heads.
+    return dict(idx, heads={d: idx['heads'][d] for d in dirs if d in idx['heads']})
 
 
 def _save(idx, path):
