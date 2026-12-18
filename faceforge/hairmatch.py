@@ -1,0 +1,679 @@
+"""Suggest hair donors that fit a photo.
+
+Both sides are described by the same few numbers, in units of the face
+height H (forehead top, landmark 10, to chin, landmark 152):
+
+  colour  mean hair colour in CIE Lab
+  top     how far the hair rises above the forehead top
+  side    how far the hair stands out beside the face at forehead height
+  beard   share of the lower face covered by beard (0..1)
+
+Photo: MediaPipe's multiclass selfie segmenter (Apache-2.0, models/
+selfie_multiclass_256x256.tflite) marks hair pixels; the face landmarks give
+the face frame.  Donor heads: all PES heads share the skin UV layout, so the
+landmark positions are found on any head through UVs measured once on a
+reference head; the hair is the alpha-tested hair meshes of hair_high.fmdl.
+
+The donor numbers are cached in cache/hair_index.json (by folder and file
+date), so only new or changed heads are measured again.
+"""
+import json
+import os
+
+import numpy as np
+
+from pesfmt import FaceFpk
+from pesfmt.ftex import Ftex
+
+from .landmarks import detect, FACE_OVAL, yaw_degrees
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEG_MODEL = os.path.join(ROOT, 'models', 'selfie_multiclass_256x256.tflite')
+INDEX = os.path.join(ROOT, 'cache', 'hair_index.json')
+INDEX_VERSION = 3
+
+# landmarks used for the face frame: forehead top, chin, nose tip, face sides, brows
+LM = {'top': 10, 'chin': 152, 'nose': 1, 'right': 234, 'left': 454, 'brow_r': 105, 'brow_l': 334,
+      'mouth': 13}
+SKIN = 'fox_skin_mat'
+HAIR_CLASS, FACE_CLASS = 1, 3
+
+HAIR_BAND = (10, 60)          # hair colour from the darker part: highlights are light, not colour
+NEUTRAL_SKIN = np.array([200.0, 160.0, 135.0])      # reference skin tone for relative hair colour
+RECOLOUR_UNIT = 40.0          # colour matters less when the hair is recoloured to the photo
+WEIGHTS = {'colour': 18.0, 'top': 0.07, 'side': 0.08, 'beard': 0.3}   # one unit of difference
+
+
+class HairMatchError(RuntimeError):
+    pass
+
+
+# ------------------------------------------------------------------ colour
+def lab(rgb):
+    """sRGB 0..255 (..., 3) -> CIE Lab (D65)."""
+    c = np.asarray(rgb, np.float64) / 255.0
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
+    xyz = c @ M.T / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def lab_to_rgb(L):
+    """CIE Lab (D65) -> sRGB 0..255 (clipped)."""
+    L = np.asarray(L, np.float64)
+    fy = (L[..., 0] + 16) / 116
+    fx, fz = fy + L[..., 1] / 500, fy - L[..., 2] / 200
+    f = np.stack([fx, fy, fz], -1)
+    xyz = np.where(f > 0.206893, f ** 3, (f - 16 / 116) / 7.787) * np.array([0.95047, 1.0, 1.08883])
+    M = np.array([[3.2406, -1.5372, -0.4986], [-0.9689, 1.8758, 0.0415], [0.0557, -0.2040, 1.0570]])
+    c = np.clip(xyz @ M.T, 0, 1)
+    c = np.where(c > 0.0031308, 1.055 * c ** (1 / 2.4) - 0.055, 12.92 * c)
+    return np.clip(c * 255, 0, 255)
+
+
+def recolour(tex, current, target, hue=0.5):
+    """Shift the donor's reference colour with a monotonic lightness curve.
+
+    The curve fixes black and white, and the chroma shift fades near those
+    extremes to retain shadows and highlights. Alpha is copied verbatim.
+    """
+    lc, lt = lab(current), lab(target)
+    out = np.array(tex, np.float32, copy=True)
+    if np.allclose(lc, lt):
+        return out
+    mid = np.clip(lc[0] / 100, 0.01, 0.99)
+    goal = np.clip(lt[0] / 100, 0.01, 0.99)
+    gamma = np.log(goal) / np.log(mid) if abs(lc[0] - lt[0]) > 1e-6 else 1.0
+    chroma = hue * (lt[1:] - lc[1:])
+    for row in range(0, len(out), 128):
+        part = out[row:row + 128, :, :3]
+        colour = lab(part)
+        lightness = np.clip(colour[..., 0] / 100, 0, 1)
+        result = lightness ** gamma
+        weight = np.minimum(np.clip(result / 0.15, 0, 1), np.clip((1 - result) / 0.25, 0, 1))
+        colour[..., 0] = 100 * result
+        colour[..., 1:] += weight[..., None] * chroma
+        part[:] = lab_to_rgb(colour)
+    return out
+
+
+# fixed hair colours (texture RGB, as PES hair textures paint them)
+HAIR_COLOURS = {'schwarz': (20, 18, 17), 'dunkelbraun': (45, 33, 25), 'braun': (80, 58, 40),
+                'hellbraun': (120, 90, 60), 'dunkelblond': (150, 120, 82), 'blond': (185, 155, 105),
+                'hellblond': (215, 192, 145), 'rot': (135, 66, 34), 'grau': (140, 137, 132)}
+
+
+def texture_target(photo_feats, skin_rgb):
+    """The hair texture colour that, next to a skin texture of colour skin_rgb,
+    looks like the photo's hair next to the photo's skin."""
+    f = dict(photo_feats)
+    if f.get('skin') is None or skin_rgb is None:
+        return np.asarray(f['colour'], np.float64)
+    t = np.clip(np.asarray(f['colour']) / np.maximum(np.asarray(f['skin']), 1) * np.asarray(skin_rgb), 0, 255)
+    # dark hair stays dark: next to a lighter skin texture the ratio would make
+    # black hair on dark skin grey.  Never much lighter than the photo shows it.
+    lum = lambda c: float(np.asarray(c, np.float64) @ [0.299, 0.587, 0.114])
+    cap = max(lum(f['colour']) * 1.25, 18.0)
+    if lum(t) > cap:
+        t = t * (cap / lum(t))
+    return t
+
+
+def _robust_mean(rgb, weights=None, band=(20, 85)):
+    """Mean colour of the middle of the brightness range (no highlights, no deep shadow)."""
+    rgb = np.asarray(rgb, np.float64).reshape(-1, 3)
+    w = np.ones(len(rgb)) if weights is None else np.asarray(weights, np.float64).reshape(-1)
+    if len(rgb) == 0 or w.sum() <= 0:
+        return None
+    y = rgb @ [0.299, 0.587, 0.114]
+    lo, hi = np.percentile(y, band)
+    k = (y >= lo) & (y <= hi) & (w > 0)
+    if not k.any():
+        k = w > 0
+    return (rgb[k] * w[k, None]).sum(0) / w[k].sum()
+
+
+# ------------------------------------------------------------------ photo
+_segmenter = None
+
+
+def _segment(rgb):
+    global _segmenter
+    import mediapipe as mp
+    if _segmenter is None:
+        from mediapipe.tasks.python import BaseOptions
+        from mediapipe.tasks.python.vision import ImageSegmenter, ImageSegmenterOptions
+        if not os.path.exists(SEG_MODEL):
+            raise FileNotFoundError('MediaPipe model missing: ' + SEG_MODEL)
+        _segmenter = ImageSegmenter.create_from_options(ImageSegmenterOptions(
+            base_options=BaseOptions(model_asset_path=SEG_MODEL), output_category_mask=True))
+    res = _segmenter.segment(mp.Image(image_format=mp.ImageFormat.SRGB,
+                                      data=np.ascontiguousarray(rgb[..., :3], np.uint8)))
+    m = np.asarray(res.category_mask.numpy_view()).copy()
+    return m.reshape(m.shape[:2])
+
+
+def _frame(P):
+    """Face frame from landmarks (N, 2+): origin at the forehead top, x along
+    the eye line (to the image's right), y up the face, unit = face height."""
+    top, chin = P[LM['top'], :2], P[LM['chin'], :2]
+    ex = P[LM['left'], :2] - P[LM['right'], :2]
+    ex = ex / np.linalg.norm(ex)
+    H = abs(np.dot(top - chin, np.array([-ex[1], ex[0]])))
+    ey = np.array([ex[1], -ex[0]])          # image y points down: up the face is -y
+    if np.dot(top - chin, ey) < 0:
+        ey = -ey
+    return top, ex, ey, H
+
+
+def photo_features(rgb, debug=None):
+    """Hair numbers of a photo (uint8 (H, W, 3))."""
+    L = detect(rgb)
+    if L is None:
+        raise HairMatchError('no face found in the photo')
+    seg = _segment(rgb)
+    h, w = seg.shape
+    top, ex, ey, H = _frame(L)
+    yy, xx = np.mgrid[0:h, 0:w]
+    rel = np.stack([xx + 0.5 - top[0], yy + 0.5 - top[1]], -1)
+    u = (rel @ ex) / H                       # across the face
+    v = (rel @ ey) / H                       # up from the forehead top
+    Lu = ((L[:, :2] - top) @ ex) / H
+    Lv = ((L[:, :2] - top) @ ey) / H
+    half = (Lu[LM['left']] - Lu[LM['right']]) / 2
+    mid = (Lu[LM['left']] + Lu[LM['right']]) / 2
+    hair = seg == HAIR_CLASS
+
+    # top: highest hair above the face (within the face width)
+    col = hair & (np.abs(u - mid) < half * 0.8)
+    top_h = float(v[col].max()) if col.any() else 0.0
+    top_h = max(top_h, 0.0)
+    # side: hair beside the face at forehead height
+    band = hair & (np.abs(v + 0.05) < 0.06)
+    side = float(max(0.0, (np.abs(u[band] - mid).max() - half))) if band.any() else 0.0
+    # colour: hair above the brows
+    brow_v = min(Lv[LM['brow_r']], Lv[LM['brow_l']])
+    up = hair & (v > brow_v + 0.03)
+    colour = _robust_mean(rgb[up], band=HAIR_BAND) if up.sum() > 40 else None
+    # beard: lower face (below the nose, inside the jaw line) covered by hair or dark
+    from .phototex import polygon_mask
+    oval = polygon_mask((h, w), L[FACE_OVAL, :2]) > 0.5
+    low = oval & (v < Lv[LM['nose']] - 0.04) & (np.abs(u - mid) < half * 0.85)
+    mouth = np.hypot(u - Lu[LM['mouth']], (v - Lv[LM['mouth']]) * 1.8) < 0.09
+    low &= ~mouth
+    cheek = oval & (v < brow_v - 0.12) & (v > Lv[LM['nose']]) & ~hair
+    skin_px = cheek & (seg == FACE_CLASS)
+    skin = _robust_mean(rgb[skin_px]) if skin_px.sum() > 40 else None
+    # keep away from the jaw line: the shadow under the chin and along the
+    # jaw is not a beard (shrink the oval by ~6 % of the face height)
+    from PIL import Image as _Im, ImageFilter as _If
+    face_px = float(np.hypot(*(L[LM['top'], :2] - L[LM['chin'], :2])))
+    k = max(3, int(face_px * 0.06) | 1)
+    inner = np.asarray(_Im.fromarray((oval * 255).astype(np.uint8)).filter(_If.MinFilter(k))) > 127
+    low &= inner
+    beard = 0.0
+    if low.sum() > 30:
+        y = rgb[..., :3].astype(np.float64) @ [0.299, 0.587, 0.114]
+        # darkness against the cheek of the same side (one side may lie in shadow)
+        dark = np.zeros_like(low)
+        for half_m in (u < mid, u >= mid):
+            ch = cheek & half_m
+            ref = np.median(y[ch]) if ch.sum() > 30 else (np.median(y[cheek]) if cheek.sum() > 30
+                                                          else np.median(y[oval]))
+            # dark skin: lips, stubble and shading lie closer together, a beard
+            # must be relatively darker to count
+            rel = float(np.clip(0.62 - 0.004 * (140.0 - ref), 0.4, 0.62))
+            dark |= (y < ref * rel) & low & half_m
+        beard = float(max((hair & low).sum(), dark.sum()) / low.sum())
+    f = {'colour': None if colour is None else [float(c) for c in colour],
+         'skin': None if skin is None else [float(c) for c in skin],
+         'top': top_h, 'side': side, 'beard': beard}
+    if debug is not None:
+        debug.update(seg=seg, landmarks=L, hair_pixels=int(hair.sum()))
+    return f
+
+
+# ------------------------------------------------------------------ donor heads
+_REF_UV = None
+
+
+def reference_uvs(ref_dir):
+    """UVs of the skin under the landmarks in LM, measured on one head."""
+    from .head import Head
+    from .phototex import head_landmarks
+    head = Head(ref_dir)
+    head.parts = [p for p in head.parts if not p.alpha_test]      # no beard in front of the chin
+    pts, _ = head_landmarks(head)
+    skin = [p for p in head.parts if p.material == SKIN]
+    pos = np.concatenate([p.pos for p in skin])
+    uv = np.concatenate([p.uv for p in skin])
+    out = {}
+    for k, i in LM.items():
+        if np.isnan(pts[i]).any():
+            raise HairMatchError('landmark %s not on the skin of the reference head' % k)
+        out[k] = uv[np.argmin(((pos - pts[i]) ** 2).sum(1))].tolist()
+    return out
+
+
+def texture_skin_colour(tex, ref_uv):
+    """Skin colour of a face texture: both cheeks, between nose and face sides."""
+    th, tw = tex.shape[:2]
+    pix = []
+    for side_k in ('left', 'right'):
+        c = np.array(ref_uv['nose']) * 0.55 + np.array(ref_uv[side_k]) * 0.45
+        x0, y0 = int(c[0] * tw), int(c[1] * th)
+        r = max(2, tw // 64)
+        pix.append(np.asarray(tex)[max(0, y0 - r):y0 + r, max(0, x0 - r):x0 + r, :3].reshape(-1, 3))
+    return _robust_mean(np.concatenate(pix))
+
+
+def hair_part_material(name):
+    """Materials a hair model may hold so that it can go on another head."""
+    n = name.lower()
+    return name == SKIN or 'hair' in n or 'head_shell' in n
+
+
+def _hair_meshes(model):
+    return [i for i, _ in enumerate(model.meshes)
+            if 'hair' in model.material_of(i)['name'].lower() and 'uv0' in model.meshes[i].vertices]
+
+
+def donor_features(face_dir, ref_uv):
+    """Hair numbers of a face folder, or None when it has no usable hair model
+    (no hair_high.fmdl, or no scalp in it, so it cannot be transplanted)."""
+    f = FaceFpk.read(os.path.join(face_dir, '#Win', 'face.fpk'))
+    if 'hair_high.fmdl' not in f.model_names() or 'face_high.fmdl' not in f.model_names():
+        return None
+    hm, fm = f.model('hair_high.fmdl'), f.model('face_high.fmdl')
+    mats = [hm.material_of(i)['name'] for i in range(len(hm.meshes))]
+    if SKIN not in mats:
+        return None
+    if not all(hair_part_material(m) for m in mats):
+        return None              # eye lines etc. in the hair model belong to the donor's face, not ours
+    skin = [mesh for model in (fm, hm) for i, mesh in enumerate(model.meshes)
+            if model.material_of(i)['name'] == SKIN]
+    s_pos = np.concatenate([m.positions() for m in skin]).astype(np.float64)
+    s_uv = np.concatenate([m.uvs(0) for m in skin]).astype(np.float64)
+    P = {k: s_pos[np.argmin(((s_uv - np.array(uv)) ** 2).sum(1))] for k, uv in ref_uv.items()}
+    H = P['top'][1] - P['chin'][1]
+    if H <= 0.05:
+        return None
+    mid = (P['left'][0] + P['right'][0]) / 2
+    half = abs(P['left'][0] - P['right'][0]) / 2
+    hi = _hair_meshes(hm)
+    feats = {'top': 0.0, 'side': 0.0, 'beard': 0.0, 'tail': 0.0, 'colour': None, 'skin': None}
+    fp = os.path.join(face_dir, 'sourceimages', '#windx11', 'face_bsm_alp.ftex')
+    if os.path.exists(fp):
+        s = texture_skin_colour(np.asarray(Ftex.read(fp).image(), np.float32), ref_uv)
+        feats['skin'] = None if s is None else [float(x) for x in s]
+    if hi:
+        hp = np.concatenate([hm.meshes[i].positions() for i in hi]).astype(np.float64)
+        front = hp[:, 2] > min(P['left'][2], P['right'][2]) - 0.01
+        col = np.abs(hp[:, 0] - mid) < half * 0.8
+        if col.any():
+            feats['top'] = float(max(0.0, (hp[col, 1].max() - P['top'][1]) / H))
+        band = np.abs(hp[:, 1] - (P['top'][1] - 0.05 * H)) < 0.06 * H
+        if band.any():
+            feats['side'] = float(max(0.0, (np.abs(hp[band, 0] - mid).max() - half) / H))
+        feats['tail'] = _tail(hm, hp, s_pos, P, H)
+        # beard: lower-face skin points with hair just in front of them
+        low = (s_pos[:, 1] < P['nose'][1] - 0.04 * H) & (s_pos[:, 1] > P['chin'][1] - 0.02 * H) \
+            & (np.abs(s_pos[:, 0] - mid) < half * 0.85) & (s_pos[:, 2] > P['right'][2])
+        mouth = np.hypot(s_pos[:, 0] - P['mouth'][0], (s_pos[:, 1] - P['mouth'][1]) * 1.8) < 0.09 * H
+        low &= ~mouth
+        hb = hp[front & (hp[:, 1] < P['nose'][1])]
+        if low.any() and len(hb):
+            lp = s_pos[low]
+            near = np.zeros(len(lp), bool)
+            for j in range(0, len(hb), 1500):
+                d = ((lp[:, None] - hb[None, j:j + 1500]) ** 2).sum(-1).min(1)
+                near |= d < 0.008 ** 2
+            feats['beard'] = float(near.mean())
+        # colour: the hair texture under the hair (above the nose), alpha weighted
+        cols, wts = [], []
+        tdir = os.path.join(face_dir, 'sourceimages', '#windx11')
+        cache = {}
+        for i in hi:
+            mesh = hm.meshes[i]
+            base = next((t for k, t in hm.material_of(i)['textures'].items() if k.startswith('Base_Tex')), '')
+            stem = os.path.splitext(os.path.basename(base))[0]
+            p = os.path.join(tdir, stem + '.ftex')
+            if not os.path.exists(p):
+                continue
+            if stem not in cache:
+                cache[stem] = np.asarray(Ftex.read(p).image(), np.float32)
+            tex = cache[stem]
+            th, tw = tex.shape[:2]
+            pos = mesh.positions()
+            tri = mesh.triangles.astype(np.int64)
+            uv = mesh.uvs(0).astype(np.float64)
+            keep = pos[tri].mean(1)[:, 1] > P['nose'][1]
+            if not keep.any():
+                continue
+            # a few points per triangle
+            bc = np.array([[1, 1, 1], [4, 1, 1], [1, 4, 1], [1, 1, 4]], np.float64)
+            bc /= bc.sum(1, keepdims=True)
+            q = np.einsum('sk,tkc->tsc', bc, uv[tri[keep]]).reshape(-1, 2)
+            xi = np.clip((q[:, 0] % 1.0) * tw, 0, tw - 1).astype(int)
+            yi = np.clip((q[:, 1] % 1.0) * th, 0, th - 1).astype(int)
+            c = tex[yi, xi]
+            cols.append(c[:, :3]); wts.append(c[:, 3] / 255.0)
+        if cols:
+            c = _robust_mean(np.concatenate(cols), np.concatenate(wts) ** 2, band=HAIR_BAND)
+            feats['colour'] = None if c is None else [float(x) for x in c]
+            feats['hair_textures'] = sorted(cache)
+    return feats
+
+
+def _tail(hm, hp, s_pos, P, H):
+    """Ponytail / bun: how much further the hair stands off the skull at the
+    back than at the sides (in face heights).  Long or big hair stands off
+    everywhere; a tail or bun only at the back."""
+    scalp = [m for i, m in enumerate(hm.meshes) if hm.material_of(i)['name'] == SKIN]
+    sp = np.concatenate([m.positions() for m in scalp]).astype(np.float64)
+    c = np.array([(P['left'][0] + P['right'][0]) / 2, P['nose'][1] + 0.1 * H, sp[:, 2].mean()])
+    ds = np.concatenate([s_pos, sp]) - c
+    rs = np.linalg.norm(ds, axis=1)
+    ds /= np.maximum(rs, 1e-9)[:, None]
+    cos = np.cos(np.radians(8))
+
+    def stand_off(pts):
+        if not len(pts):
+            return 0.0
+        dv = pts - c
+        rv = np.linalg.norm(dv, axis=1)
+        dv /= np.maximum(rv, 1e-9)[:, None]
+        o = np.full(len(pts), -1.0)
+        for j in range(0, len(pts), 2000):
+            r = np.where(dv[j:j + 2000] @ ds.T > cos, rs[None], 0).max(1)
+            ok = r > 0
+            o[j:j + 2000][ok] = (rv[j:j + 2000][ok] - r[ok]) / H
+        return float(np.percentile(o, 99.5))
+    back = stand_off(hp[hp[:, 2] < c[2] - 0.15 * H])
+    side = stand_off(hp[(np.abs(hp[:, 0] - c[0]) > 0.3 * H) & (np.abs(hp[:, 2] - c[2]) < 0.15 * H)])
+    return back - side
+
+
+def recoloured_hair_textures(donor_dir, donor_feats, target):
+    """{stem: recoloured texture} for the donor's hair base textures."""
+    out = {}
+    if donor_feats.get('colour') is None:
+        return out
+    for stem in donor_feats.get('hair_textures', []):
+        p = os.path.join(donor_dir, 'sourceimages', '#windx11', stem + '.ftex')
+        if os.path.exists(p):
+            out[stem] = recolour(np.asarray(Ftex.read(p).image(), np.float32), donor_feats['colour'], target)
+    return out
+
+
+def _key(face_dir):
+    p = os.path.join(face_dir, '#Win', 'face.fpk')
+    t = os.path.join(face_dir, 'sourceimages', '#windx11')
+    m = os.path.getmtime(p)
+    if os.path.isdir(t):
+        m = max([m] + [os.path.getmtime(os.path.join(t, n)) for n in os.listdir(t) if n.startswith('hair')])
+    return round(m, 1)
+
+
+def build_index(roots, ref_dir, progress=None, index_path=INDEX):
+    """Measure every face folder under roots (cached).  Returns the index dict."""
+    idx = {'version': INDEX_VERSION, 'ref_uv': None, 'heads': {}}
+    if os.path.exists(index_path):
+        with open(index_path, encoding='utf-8') as fh:
+            old = json.load(fh)
+        if old.get('version') == INDEX_VERSION:
+            idx = old
+            # one spelling per folder (C:/a vs C:\a): otherwise a different
+            # spelling of the same face folders re-measures every head
+            idx['heads'] = {os.path.normpath(d): e for d, e in idx['heads'].items()}
+    if idx['ref_uv'] is None:
+        idx['ref_uv'] = reference_uvs(ref_dir)
+    roots = [os.path.normpath(r) for r in roots]
+    dirs = []
+    for r in roots:
+        if os.path.isdir(r):
+            dirs += [os.path.join(r, d) for d in sorted(os.listdir(r))
+                     if os.path.exists(os.path.join(r, d, '#Win', 'face.fpk'))]
+    seen, changed = set(), idx['ref_uv'] is None or not idx['heads']
+    for n, d in enumerate(dirs):
+        seen.add(d)
+        try:
+            k = _key(d)
+        except OSError:
+            continue
+        e = idx['heads'].get(d)
+        if e is not None and e.get('key') == k and (e.get('features') is None or 'tail' in e['features']):
+            continue
+        try:
+            f = donor_features(d, idx['ref_uv'])
+        except Exception as ex:                   # a broken folder must not stop the index
+            f = None
+            if progress:
+                progress(n, len(dirs), d, 'Fehler: %s' % ex)
+        idx['heads'][d] = {'key': k, 'features': f}
+        changed = True
+        if progress and n % 10 == 0:
+            progress(n, len(dirs), d, None)
+        if changed and n % 200 == 0:
+            _save(idx, index_path)
+    for d in list(idx['heads']):
+        if d not in seen and any(os.path.normcase(d).startswith(os.path.normcase(r)) for r in roots):
+            del idx['heads'][d]
+            changed = True
+    if changed:
+        _save(idx, index_path)
+    if progress:
+        progress(len(dirs), len(dirs), '', None)
+    return idx
+
+
+def _save(idx, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    import time
+    tmp = '%s.%d.tmp' % (path, os.getpid())
+    with open(tmp, 'w', encoding='utf-8') as fh:
+        json.dump(idx, fh)
+    for i in range(20):                    # another run may be reading or writing it
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.5)
+    os.remove(tmp)                         # keep the old index; the next run saves again
+
+
+def relative_hair_colour(f):
+    """Hair colour as if the skin were a fixed neutral tone: removes the
+    light and camera of a photo (and of the texture), keeps how much darker,
+    redder or yellower the hair is than the skin."""
+    h = np.maximum(np.asarray(f['colour'], np.float64), 1.0)
+    if f.get('skin') is None:
+        return h
+    s = np.maximum(np.asarray(f['skin'], np.float64), 1.0)
+    return np.clip(h / s * NEUTRAL_SKIN, 0, 255)
+
+
+def colour_difference(a, b):
+    """CIE Lab distance of the skin-relative hair colours."""
+    return float(np.linalg.norm(lab(relative_hair_colour(a)) - lab(relative_hair_colour(b))))
+
+
+def distance(a, b, colour_unit=None):
+    """How unlike two hair descriptions are (0 = same)."""
+    d = 0.0
+    if a['colour'] is not None and b['colour'] is not None:
+        d += (colour_difference(a, b) / (colour_unit or WEIGHTS['colour'])) ** 2
+    else:
+        d += 1.0
+    for k in ('top', 'side', 'beard'):
+        d += ((a[k] - b[k]) / WEIGHTS[k]) ** 2
+    return float(np.sqrt(d))
+
+
+BUZZ_TOP, BUZZ_SIDE = 0.05, 0.03     # 'Millimeterschnitt': hair at most this far above / beside the head
+TAIL_MIN = 0.25                      # 'Zopf / Dutt': hair stands off this much more at the back
+
+
+def is_buzz(f):
+    return f['top'] <= BUZZ_TOP and f['side'] <= BUZZ_SIDE
+
+
+def catalog(index, exclude=()):
+    """Group available PES donor heads by observable shape/length.
+
+    These are geometric categories, not a claim that PES ships a fixed number
+    of hairstyles. Each installed face folder can contribute another donor.
+    """
+    groups = {k: [] for k in ('short', 'medium', 'long', 'high_volume', 'ponytail_bun', 'buzz', 'bald')}
+    ex = {os.path.normcase(os.path.abspath(e)) for e in exclude}
+    seen = set()
+    for folder, entry in index.get('heads', {}).items():
+        f = entry.get('features') or {}
+        if not f or os.path.normcase(os.path.abspath(folder)) in ex:
+            continue
+        pid = os.path.basename(folder)
+        if pid in seen:
+            continue
+        seen.add(pid)
+        top, side, tail = float(f.get('top', 0)), float(f.get('side', 0)), float(f.get('tail', 0))
+        item = {'id': pid, 'dir': os.path.abspath(folder), 'top': top, 'side': side, 'tail': tail,
+                'beard': float(f.get('beard', 0))}
+        groups['bald' if top < 0.015 and side < 0.015 else 'buzz' if is_buzz(f) else 'short'].append(item)
+        if top >= 0.14 or side >= 0.12:
+            groups['medium'].append(item)
+        if top >= 0.28 or side >= 0.25 or tail >= TAIL_MIN:
+            groups['long'].append(item)
+        if top >= 0.25 and side >= 0.12:
+            groups['high_volume'].append(item)
+        if tail >= TAIL_MIN:
+            groups['ponytail_bun'].append(item)
+    return {k: v for k, v in groups.items() if v}
+
+
+def skin_busyness(tex, ref_uv):
+    """How much fine detail (tattoos, scars, painted stubble) the skin below
+    the brows has: spread of the high-passed brightness (0 = smooth)."""
+    from PIL import Image as _Im, ImageFilter as _If
+    t = np.asarray(tex, np.float32)
+    y = t[..., :3] @ np.array([0.299, 0.587, 0.114], np.float32)
+    im = _Im.fromarray(np.clip(y, 0, 255).astype(np.uint8)).resize((256, 256))
+    a = np.asarray(im, np.float32)
+    hp = a - np.asarray(im.filter(_If.GaussianBlur(6)), np.float32)
+    brow = int(min(ref_uv['brow_r'][1], ref_uv['brow_l'][1]) * 256) + 4
+    return float(np.abs(hp[brow:]).mean() / max(a[brow:].mean(), 1.0))
+
+
+def suggest_base(photo_feats, index, n=5, exclude=()):
+    """[(distance, folder)] of base heads for the photo: skin tone closest to
+    the photo's (hue and saturation count more than brightness, which the
+    camera changes), no beard (its painted shadow would show)."""
+    if photo_feats.get('skin') is None:
+        return []
+    ps = lab(photo_feats['skin'])
+    ex = {os.path.normcase(os.path.abspath(e)) for e in exclude}
+    out = []
+    for d, e in index['heads'].items():
+        f = e.get('features')
+        if not f or f.get('skin') is None or f['beard'] > 0.03 or os.path.normcase(os.path.abspath(d)) in ex:
+            continue
+        diff = lab(f['skin']) - ps
+        out.append((float(np.sqrt((0.5 * diff[0]) ** 2 + diff[1] ** 2 + diff[2] ** 2)), d))
+    out.sort()
+    picked, ids = [], set()
+    for t in out:
+        if os.path.basename(t[1]) not in ids:
+            ids.add(os.path.basename(t[1]))
+            picked.append(t)
+        if len(picked) == n:
+            break
+    return picked
+
+
+def suggest(photo_feats, index, n=6, exclude=(), recolour=False, buzz=False, tail=False, undercut=False):
+    """[(distance, folder, features)] of the n closest donors.  buzz: only
+    heads with a buzz cut (hair painted on the scalp or lying flat on it),
+    matched on colour and beard."""
+    if buzz:
+        photo_feats = dict(photo_feats, top=0.0, side=0.0)
+    # tail: hair tied back looks flat from the front, so height and width of
+    # the photo say nothing; match on colour and beard
+    ex = {os.path.normcase(os.path.abspath(e)) for e in exclude}
+    out = []
+    for d, e in index['heads'].items():
+        f = e.get('features')
+        if not f or os.path.normcase(os.path.abspath(d)) in ex:
+            continue
+        if buzz and not is_buzz(f):
+            continue
+        if tail and f.get('tail', 0.0) < TAIL_MIN:
+            continue
+        pf = dict(photo_feats, top=f['top'], side=f['side']) if tail else photo_feats
+        if undercut:      # sides get shaved: only the hair on top must match the photo
+            pf = dict(photo_feats, side=f['side'])
+        out.append((distance(pf, f, RECOLOUR_UNIT if recolour else None), d, f))
+    out.sort(key=lambda t: t[0])
+    picked, ids = [], set()
+    for t in out:                       # the same head can sit in several patch folders
+        if os.path.basename(t[1]) not in ids:
+            ids.add(os.path.basename(t[1]))
+            picked.append(t)
+        if len(picked) == n:
+            break
+    return picked
+
+
+def rank_by_silhouette(candidates, photo_debug, ref_uv, size=96):
+    """Compare visible donor hair with a frontal photo in face-height units."""
+    from .head import Head
+
+    landmarks = photo_debug['landmarks']
+    if abs(yaw_degrees(landmarks)) > 22:
+        return candidates, {}
+    top, ex, ey, height = _frame(landmarks)
+    if not np.isfinite(height) or height < 40:
+        return candidates, {}
+
+    span = 1.65
+    centre_y = 0.10
+    v, u = np.mgrid[:size, :size]
+    u = ((u + 0.5) / size - 0.5) * span
+    v = (0.5 - (v + 0.5) / size) * span + centre_y
+    xy = top + height * (u[..., None] * ex + v[..., None] * ey)
+    seg = photo_debug['seg']
+    x, y = np.floor(xy).astype(np.intp).transpose(2, 0, 1)
+    visible = (x >= 0) & (x < seg.shape[1]) & (y >= 0) & (y < seg.shape[0])
+    # Keep side hair while excluding the mouth and beard from the comparison.
+    brow = ((landmarks[[LM['brow_l'], LM['brow_r']], :2] - top) @ ey).min() / height
+    cheek = ((landmarks[[LM['left'], LM['right']], :2] - top) @ ex) / height
+    visible &= (v > brow) | ((v > -0.65) & ((u < cheek.min()) | (u > cheek.max())))
+    photo_mask = (seg[y.clip(0, seg.shape[0] - 1), x.clip(0, seg.shape[1] - 1)] == HAIR_CLASS) & visible
+    crown = photo_mask & (v > 0.08)
+    if np.count_nonzero(crown) < size**2 * 0.0037:
+        return candidates, {}
+
+    overlaps = {}
+    for _, folder, _ in candidates[:32]:
+        try:
+            head = Head(folder)
+            skin = head.skin_parts()
+            xyz = np.concatenate([p.pos for p in skin])
+            uv = np.concatenate([p.uv for p in skin])
+            anchors = {k: xyz[np.argmin(((uv - ref_uv[k]) ** 2).sum(1))]
+                       for k in ('left', 'right', 'top', 'chin')}
+            h = anchors['top'][1] - anchors['chin'][1]
+            if h < 0.05:
+                continue
+            cx = (anchors['left'][0] + anchors['right'][0]) / 2
+            cy = anchors['top'][1] + centre_y * h
+            alpha = head.front_hair_mask(size, (np.array([cx, cy]), span * h / size))
+            donor_mask = (alpha >= 0.25) & visible
+            overlaps[folder] = float(np.count_nonzero(photo_mask & donor_mask)
+                                     / np.count_nonzero(photo_mask | donor_mask))
+        except Exception:  # an unreadable donor remains eligible for the existing compatibility check
+            continue
+    scored = [c for c in candidates if c[1] in overlaps]
+    if len(scored) < 3 or max(overlaps.values()) < 0.25:
+        return candidates, {}
+    scored.sort(key=lambda c: c[0] + 4.0 * (1 - overlaps[c[1]]))
+    return scored + [c for c in candidates if c[1] not in overlaps], overlaps
