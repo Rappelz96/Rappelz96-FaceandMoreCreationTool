@@ -1,3 +1,11 @@
+# v0.49
+
+- New Face & Hair Asset Browser for configured native PES libraries, with search, filters, previews, validation, favourites, categories and recently used assets.
+- Apply an exact asset folder as base face or a compatible hair donor through the existing build controls.
+
+- Complete portable Windows and source archives, separate in-place update and SHA-256 checksums.
+- German and English translation resources included alongside the other 25 languages.
+
 # v0.48
 
 - ZIP-Updates direkt aus den Einstellungen installieren. Die Windows-Dateiauswahl öffnet den konfigurierten Windows-Download-Ordner.

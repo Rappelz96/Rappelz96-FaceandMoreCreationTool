@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.48** · Windows 64-bit · PES 2021 / Football Life
+Version **0.49** · Windows 64-bit · PES 2021 / Football Life
 
 ## Download und Start / Download and start
 
@@ -13,6 +13,10 @@ Use a new writable folder for this beta, then select your face folders in Settin
 **Eigene PES-Face-Ordner sind erforderlich.** Game files, Player.bin and player photos
 are not included. Player.bin is optional. The program fits existing PES head and hair
 assets to photos. FLAME supports the head fit and does not replace the required PES assets.
+
+## Neu in 0.49 / Changes in 0.49
+
+- Der Tab **Assets** durchsucht vorhandene PES-Gesichter und Frisuren, zeigt Vorschauen und übernimmt passende Spender direkt in die Erstellung. [Anleitung zum Asset Browser](docs/Asset-Browser.md).
 
 ## Neu in 0.48 / Changes in 0.48
 

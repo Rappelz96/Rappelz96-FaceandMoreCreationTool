@@ -30,7 +30,7 @@ THEME_PALETTES = {
 }
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.48'
+VERSION = '0.49'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
@@ -314,6 +314,30 @@ T = {
     'skin_sat': ('Hautsättigung %', 'Skin saturation %'),
     'skin_hue': ('Hautfarbton °', 'Skin hue °'),
     'skin_sharp': ('Hautschärfe %', 'Skin sharpness %'),
+    'ab_tab': ('Assets', 'Assets'),
+    'ab_faces': ('Gesichter', 'Faces'),
+    'ab_hair': ('Frisuren', 'Hair'),
+    'ab_recent': ('Zuletzt verwendet', 'Recently used'),
+    'ab_issues': ('Asset-Fehler', 'Asset issues'),
+    'ab_duplicates': ('Doppelte ID', 'Duplicate ID'),
+    'ab_filter': ('Filter', 'Filter'),
+    'ab_sort': ('Sortieren', 'Sort'),
+    'ab_id': ('ID ↑', 'ID ↑'),
+    'ab_id_reverse': ('ID ↓', 'ID ↓'),
+    'ab_refresh': ('Aktualisieren', 'Refresh'),
+    'ab_rebuild': ('Cache neu aufbauen', 'Rebuild cache'),
+    'ab_loading': ('Assets werden geprüft…', 'Scanning assets…'),
+    'ab_unavailable': ('Asset-Ordner nicht verfügbar', 'Asset folder unavailable'),
+    'ab_error': ('Asset-Vorgang fehlgeschlagen.', 'Asset operation failed.'),
+    'ab_use_face': ('Als Basisgesicht verwenden', 'Use as base face'),
+    'ab_use_hair': ('Als Haarspender verwenden', 'Use as hair donor'),
+    'ab_save_category': ('Kategorie speichern', 'Save category'),
+    'ab_beard': ('Bart', 'Beard'),
+    'ab_dark': ('Dunkel', 'Dark'),
+    'ab_brown': ('Braun', 'Brown'),
+    'ab_light': ('Hell', 'Light'),
+    'ab_red': ('Rot', 'Red'),
+    'ab_grey': ('Grau', 'Grey'),
     'pm_projects': ('Projekte', 'Projects'),
     'pm_new': ('Neu', 'New'),
     'pm_open': ('Öffnen', 'Open'),
@@ -823,15 +847,18 @@ class App:
         self.header(self.main_content)
         nb = ttk.Notebook(self.main_content)
         nb.pack(fill='both', expand=True, padx=6, pady=6)
-        p, s, projects = ttk.Frame(nb), ttk.Frame(nb), ttk.Frame(nb)
+        p, s, projects, assets = (ttk.Frame(nb) for _ in range(4))
         self.project_notebook, self.project_photo_tab = nb, p
         nb.add(p, text=self.t('tab_photos'))
         nb.add(projects, text=self.t('pm_projects'))
+        nb.add(assets, text=self.t('ab_tab'))
         nb.add(s, text=self.t('tab_settings'))
         self.build_photos(p)
         self.build_settings(s)
         self.projects.build(projects)
-        nb.bind('<<NotebookTabChanged>>', self._schedule_main_scroll)
+        from faceforge.asset_browser import AssetBrowser
+        self.asset_browser = AssetBrowser(self, assets, nb, p, HERE)
+        nb.bind('<<NotebookTabChanged>>', self._schedule_main_scroll, add='+')
         self._schedule_main_scroll()
 
     def _resize_main_content(self, event=None):

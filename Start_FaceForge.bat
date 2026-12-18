@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Rappelz96 FaceandMoreCreationTool v0.48
+title Rappelz96 FaceandMoreCreationTool v0.49
 if exist ".faceforge-update/pending.json" (
   if exist "runtime/pythonw.exe" (
     start "" "runtime/pythonw.exe" -I -X utf8 tools/install_update.py --recover --gui --restart

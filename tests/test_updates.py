@@ -15,8 +15,10 @@ class UpdateTests(unittest.TestCase):
     def setUpClass(cls):
         scratch = TemporaryDirectory()
         cls.addClassCleanup(scratch.cleanup)
-        cls.package = Path(scratch.name) / 'FaceForge-v0.48-Update.zip'
-        installer.build_package(Path(__file__).resolve().parents[1], cls.package, notes='Neue Funktion')
+        root = Path(__file__).resolve().parents[1]
+        cls.release = str(installer.app_version(root / 'FaceForge.pyw'))
+        cls.package = Path(scratch.name) / f'FaceForge-v{cls.release}-Update.zip'
+        installer.build_package(root, cls.package, notes='Neue Funktion')
 
     def setUp(self):
         scratch = TemporaryDirectory()
@@ -48,12 +50,12 @@ class UpdateTests(unittest.TestCase):
         return output
 
     def test_validate_install_and_restore_direct_jump(self):
-        validated = installer.prepare(self.root, self.package, 'v0.48')
+        validated = installer.prepare(self.root, self.package, self.release)
         self.assertEqual(validated['notes'], 'Neue Funktion')
         phases = []
         key = installer.apply(self.root, self.package, phases.append, verify_runtime=installer.verify_application)
         self.assertEqual(phases, ['checking', 'prepare', 'backup', 'install', 'migrate', 'verify', 'complete'])
-        self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), '0.48')
+        self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), self.release)
         self.assertEqual(json.loads((self.root / 'settings.json').read_text())['project_autosave'], 30)
         self.assertEqual(self.project.read_text(encoding='utf-8'), 'Project')
         self.assertTrue(self.package.exists())
@@ -91,7 +93,8 @@ class UpdateTests(unittest.TestCase):
             installer.prepare(self.root, damaged)
 
     def test_version_errors_and_minimum(self):
-        for current, changes, code in [('0.48', {}, 'not_newer'), ('0.50', {}, 'not_newer'),
+        for current, changes, code in [
+                (self.release, {}, 'not_newer'), (self.release + '.1', {}, 'not_newer'),
                                        ('0.44', {'version': 'oops'}, 'invalid'),
                                        ('0.44', {'minimum': '0.46'}, 'incompatible'),
                                        ('0.44', {'migrations': []}, 'incompatible')]:
@@ -157,7 +160,7 @@ class UpdateTests(unittest.TestCase):
         (folder / 'objects' / data['settings']['settings.json']).write_bytes(b'bad')
         with self.assertRaises(installer.InstallerError):
             installer.restore(self.root, key)
-        self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), '0.48')
+        self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), self.release)
 
 
 class DownloadTests(unittest.TestCase):

@@ -3,13 +3,13 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 
-def render(fmdl, size=512, meshes=None, yaw_deg=0.0, light=(0.3, 0.4, 1.0)):
+def render(fmdl, size=512, meshes=None, yaw_deg=0.0, light=(0.3, 0.4, 1.0), include_alpha=False):
     """Flat-shaded front view (looking along -Z, Y up) as a PIL image."""
     meshes = range(len(fmdl.meshes)) if meshes is None else meshes
     tris = []
     for i in meshes:
         m = fmdl.meshes[i]
-        if m.record.alpha:          # skip transparent overlays (eyelashes, occlusion)
+        if m.record.alpha and not include_alpha:          # skip transparent overlays (eyelashes, occlusion)
             continue
         p = m.positions().astype(np.float64)
         tris.append(p[m.triangles.astype(np.int64)])
