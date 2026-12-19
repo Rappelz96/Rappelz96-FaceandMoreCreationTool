@@ -73,6 +73,23 @@ T = {
     'pre_render': ('Vorab 3D rendern …', '3D pre-render …'),
     'pre_render_bald': ('Vorab rendern – ohne Haare …', 'Pre-render bald …'),
     'optimize_img': ('Bild verbessern …', 'Enhance image …'),
+    'photo_enhance_title': ('Foto Studio – natürliche Verbesserung', 'Photo Studio – natural enhancement'),
+    'photo_enhance_desc': ('Vergleiche das Original mit einer nicht-generativen Korrektur. Das Original bleibt unverändert; gespeichert wird eine neue PNG-Kopie.', 'Compare the original with non-generative correction. The original remains unchanged; a new PNG copy is saved.'),
+    'photo_enhance_natural': ('Natürliche Korrektur · Stärke', 'Natural correction · strength'),
+    'photo_enhance_refresh': ('Vorschau aktualisieren', 'Refresh preview'),
+    'photo_enhance_refresh_hint': ('Stärke geändert – Vorschau bitte aktualisieren.', 'Strength changed – refresh the preview before saving.'),
+    'photo_enhance_ai': ('AI Reconstruction (nicht verfügbar)', 'AI Reconstruction (unavailable)'),
+    'photo_enhance_ai_unavailable': ('KI-Rekonstruktion ist deaktiviert: Es ist kein geprüftes und lizenziertes Gesichts-Restaurationsmodell samt Adapter installiert. Es werden daher keine Gesichtsdetails erfunden.', 'AI reconstruction is disabled: no verified, licensed face-restoration model and adapter are installed. No facial details will be fabricated.'),
+    'photo_enhance_before': ('Vorher · Original', 'Before · original'),
+    'photo_enhance_after': ('Nachher · natürliche Korrektur', 'After · natural correction'),
+    'photo_enhance_processing': ('Foto wird analysiert und korrigiert …', 'Analyzing and correcting photo …'),
+    'photo_enhance_saving': ('Neue, unveränderte Originaldatei wird geschrieben …', 'Writing a new copy; the original is untouched …'),
+    'photo_enhance_save': ('Verbesserte Kopie übernehmen', 'Save enhanced copy'),
+    'photo_enhance_face_detected': ('Gesicht erkannt', 'Face detected'),
+    'photo_enhance_face_missing': ('Kein Gesichtsmodell verfügbar – allgemeine, zurückhaltende Korrektur', 'Face model unavailable – conservative general correction'),
+    'photo_enhance_shadow_done': ('Schattenkorrektur angewendet', 'Shadow correction applied'),
+    'photo_enhance_wb_done': ('Weißabgleich leicht angepasst', 'White balance adjusted slightly'),
+    'photo_enhance_error': ('Fehler: {error}', 'Error: {error}'),
     'add_folder': ('Ordner hinzufügen …', 'Add folder …'),
     'photo_sources': ('Spielerfoto suchen …', 'Find player photo …'),
     'source_title': ('Fotoquellen für {name}', 'Photo sources for {name}'),
@@ -1774,30 +1791,28 @@ class App:
         item = sel[0]
         row = self.rows[item]
         src = row['photo']
-        name = os.path.splitext(os.path.basename(src))[0] + '_optimized.png'
-        dest = os.path.join(self.cfg['out'], '_optimized', name)
-        task_key = 'optimize:' + str(item)
-        self.begin_activity(task_key, 'task_optimize')
 
-        def work():
-            try:
-                from faceforge.imageprep import enhance_photo
-                enhance_photo(src, dest, self.cfg.get('performance'))
-                self.root.after(0, lambda: done())
-            except Exception as e:
-                error = str(e)
-                self.root.after(0, lambda: (self.end_activity(task_key),
-                                            messagebox.showerror(APP_NAME, error)))
+        def save_copy(image):
+            from faceforge.imageprep import save_enhanced_image
+            folder = os.path.join(self.cfg['out'], '_optimized')
+            stem = os.path.splitext(os.path.basename(src))[0] + '_optimized'
+            dest = os.path.join(folder, stem + '.png')
+            suffix = 2
+            while os.path.exists(dest):
+                dest = os.path.join(folder, f'{stem}_{suffix}.png')
+                suffix += 1
+            return save_enhanced_image(image, dest)
 
-        def done():
-            self.end_activity(task_key)
-            self.add_row(dest, row.get('id', ''), row.get('name', ''))
+        def done(path):
+            self.add_row(path, row.get('id', ''), row.get('name', ''))
             for new_item, new_row in self.rows.items():
-                if new_row['photo'] == dest:
+                if new_row['photo'] == path:
                     self.tree.selection_set(new_item)
-                    self.log('Enhanced copy added; original kept: ' + dest)
+                    self.log('Enhanced copy added; original kept: ' + path)
                     break
-        threading.Thread(target=work, daemon=True).start()
+
+        from faceforge.photo_enhance_ui import PhotoEnhanceDialog
+        PhotoEnhanceDialog(self, src, save_copy, done)
 
     def add_side(self):
         sel = self.tree.selection()
