@@ -314,6 +314,7 @@ T = {
     'eye_position': ('Position (Spielkoordinaten)', 'Position (game coordinates)'),
     'eye_reset': ('Werte zurücksetzen', 'Reset values'),
     'eye_close': ('Schließen', 'Close'),
+    'eye_unchanged': ('Es wurden keine Augenwerte geändert.', 'No eye settings were changed.'),
     'eye_invalid_number': ('{label}: bitte eine gültige Zahl eingeben.', '{label}: enter a valid number.'),
     'eye_value_range': ('{label}: Wert muss zwischen {low} und {high} liegen.',
                         '{label}: value must be between {low} and {high}.'),

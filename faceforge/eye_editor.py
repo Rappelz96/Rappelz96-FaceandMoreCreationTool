@@ -14,7 +14,7 @@ from pesfmt import FaceDiff, FaceDiffError, Fpk
 class EyeEditor:
     SCALE_RANGE = (0.50, 1.50)
     ROTATION_RANGE = (-15.0, 15.0)
-    POSITION_RANGE = (-0.10, 0.10)
+    POSITION_RANGE = (-0.05, 0.05)
 
     def __init__(self, parent, translate, fpk_path, on_saved=None):
         self.t = translate
@@ -117,11 +117,17 @@ class EyeEditor:
         return value
 
     def _backup_path(self):
+        # Keep backups beside the face folder, not inside #Win where the game pack
+        # inventory could mistake them for native package members.
+        backup_dir = (self.path.parent.parent / 'FaceForge-backups'
+                      if self.path.parent.name.casefold() == '#win'
+                      else self.path.parent / 'FaceForge-backups')
+        backup_dir.mkdir(parents=True, exist_ok=True)
         stamp = time.strftime('%Y%m%d-%H%M%S')
-        candidate = self.path.with_name(f'{self.path.name}.{stamp}.bak')
+        candidate = backup_dir / f'{self.path.name}.{stamp}.bak'
         counter = 1
         while candidate.exists():
-            candidate = self.path.with_name(f'{self.path.name}.{stamp}.{counter}.bak')
+            candidate = backup_dir / f'{self.path.name}.{stamp}.{counter}.bak'
             counter += 1
         return candidate
 
@@ -149,6 +155,9 @@ class EyeEditor:
                 else:
                     diff.left_eye_position = position
 
+            if diff.to_bytes() == self.original.to_bytes():
+                messagebox.showinfo(self.t('eye_editor'), self.t('eye_unchanged'), parent=self.win)
+                return
             archive = Fpk.from_bytes(self.path.read_bytes())
             archive.set('face_diff.bin', diff.to_bytes())
             payload = archive.to_bytes()

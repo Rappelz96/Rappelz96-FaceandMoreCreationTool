@@ -1,5 +1,6 @@
 import struct
 import unittest
+from pathlib import Path
 
 from pesfmt import FaceDiff, FaceDiffError, Fpk, FpkFile
 
@@ -23,6 +24,12 @@ def assert_vector_almost_equal(test, actual, expected):
 
 
 class FaceDiffTests(unittest.TestCase):
+    def test_eye_editor_and_workspace_sources_compile(self):
+        root = Path(__file__).resolve().parents[1]
+        for relative in ('faceforge/eye_editor.py', 'faceforge/workspace.py', 'FaceForge.pyw'):
+            path = root / relative
+            compile(path.read_text(encoding='utf-8'), str(path), 'exec')
+
     def test_reads_known_eye_values(self):
         diff = FaceDiff(sample_diff())
         assert_vector_almost_equal(self, diff.eye_scale, (0.94, 0.94, 0.94))
