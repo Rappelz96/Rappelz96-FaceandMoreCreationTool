@@ -1,0 +1,112 @@
+name: Publish FaceForge v0.50.0b6
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install tested dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run unit and regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build update ZIP and manifest
+        shell: pwsh
+        run: |
+          $update = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Update.zip'
+          $manifest = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Update-Manifest.json'
+          python tools/install_update.py --build $update --manifest-output $manifest --notes Release-Notes-v0.50.0b6.md
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Windows launchers
+        shell: pwsh
+        run: |
+          cmd /c Build_Launcher.bat
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $starter = Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.50.0b6.exe'
+          & .\tools\build_update_bootstrap.ps1 -Destination $starter
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Rebase the complete Windows package on Beta 5 runtime
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $download = Join-Path $env:RUNNER_TEMP 'beta5-download'
+          $extract = Join-Path $env:RUNNER_TEMP 'beta5-extract'
+          New-Item -ItemType Directory -Force -Path $download, $extract | Out-Null
+          gh release download v0.50.0b5 --repo Rappelz96/Rappelz96-FaceandMoreCreationTool --pattern 'Rappelz96-FaceandMoreCreationTool-v0.50.0b5-Windows.zip' --dir $download
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive -LiteralPath (Join-Path $download 'Rappelz96-FaceandMoreCreationTool-v0.50.0b5-Windows.zip') -DestinationPath $extract
+          $script = Get-ChildItem -LiteralPath $extract -Filter 'FaceForge.pyw' -File -Recurse | Select-Object -First 1
+          if (-not $script) { throw 'FaceForge.pyw was not found inside the Beta 5 Windows package.' }
+          $appRoot = $script.Directory.FullName
+          $update = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Update.zip'
+          python tools/install_update.py $update --root $appRoot --expected 0.50.0b5
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item -LiteralPath 'Rappelz96-FaceandMoreCreationTool.exe' -Destination (Join-Path $appRoot 'Rappelz96-FaceandMoreCreationTool.exe') -Force
+          $windows = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Windows.zip'
+          Compress-Archive -Path (Join-Path $appRoot '*') -DestinationPath $windows -CompressionLevel Optimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Prepare source archive and SHA-256 checksums
+        shell: pwsh
+        run: |
+          $source = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Source.zip'
+          git archive --format=zip --output=$source HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $files = @(
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Windows.zip'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Update.zip'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Update-Manifest.json'),
+            (Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.50.0b6.exe'),
+            $source,
+            (Join-Path $PWD 'Release-Notes-v0.50.0b6.md')
+          )
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $([IO.Path]::GetFileName($file))"
+          }
+          $checksums = Join-Path $env:RUNNER_TEMP 'SHA256SUMS.txt'
+          $lines | Set-Content -LiteralPath $checksums -Encoding ascii
+
+      - name: Publish GitHub prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = 'v0.50.0b6'
+          gh release view $tag --repo Rappelz96/Rappelz96-FaceandMoreCreationTool *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $tag already exists; skipping duplicate publication."
+            exit 0
+          }
+          $assets = @(
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Windows.zip'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Update.zip'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Update-Manifest.json'),
+            (Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.50.0b6.exe'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Source.zip'),
+            (Join-Path $env:RUNNER_TEMP 'SHA256SUMS.txt'),
+            (Join-Path $PWD 'Release-Notes-v0.50.0b6.md')
+          )
+          gh release create $tag @assets --repo Rappelz96/Rappelz96-FaceandMoreCreationTool --title 'FaceForge v0.50.0b6 – Beta 6' --notes-file Release-Notes-v0.50.0b6.md --prerelease --target $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

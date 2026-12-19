@@ -70,6 +70,28 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(self.project.read_text(encoding='utf-8'), 'Project edited after upgrade')
         self.assertEqual([event['event'] for event in installer.latest_history(self.root)], ['installed', 'restored'])
 
+    def test_beta6_eye_modules_are_required_and_allowed_for_followup_updates(self):
+        manifest = installer.prepare(self.root, self.package, self.release)
+        eye_files = ('faceforge/eye_editor.py', 'pesfmt/face_diff.py')
+        for name in eye_files:
+            self.assertIn(name, manifest['files'])
+
+        with ZipFile(self.package) as archive:
+            raw = json.loads(archive.read(installer.MANIFEST))
+        for name in eye_files:
+            damaged = dict(raw, files=dict(raw['files']))
+            damaged['files'].pop(name)
+            with self.subTest(missing=name), self.assertRaises(installer.InstallerError):
+                installer.manifest_data(damaged, installer.version('0.50.0b5'))
+
+        for name in eye_files:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'older eye module')
+        comparison = installer.compare_files(
+            self.root, {name: manifest['files'][name] for name in eye_files})
+        self.assertEqual(set(comparison['changed']), set(eye_files))
+
     def test_selective_update_preserves_unchanged_program_and_user_assets(self):
         with ZipFile(self.package) as archive:
             path = self.root / 'faceforge/editor.py'

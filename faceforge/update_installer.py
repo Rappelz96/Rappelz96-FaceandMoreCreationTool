@@ -57,6 +57,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/delivery.py',
     'faceforge/depth.py',
     'faceforge/editor.py',
+    'faceforge/eye_editor.py',
     'faceforge/editor_preview.py',
     'faceforge/exports.py',
     'faceforge/face_packs.py',
@@ -125,6 +126,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'pesfmt/__init__.py',
     'pesfmt/__main__.py',
     'pesfmt/face.py',
+    'pesfmt/face_diff.py',
     'pesfmt/fmdl.py',
     'pesfmt/fpk.py',
     'pesfmt/ftex.py',
@@ -276,6 +278,8 @@ def manifest_data(raw, current):
                                'faceforge/ui_style.py'}
     if latest >= version('0.50.0b3'):
         required = required | {'faceforge/model_viewer.py', 'faceforge/workspace.py'}
+    if latest >= version('0.50.0b6'):
+        required = required | {'faceforge/eye_editor.py', 'pesfmt/face_diff.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:
         raise InstallerError('invalid', ', '.join(sorted(required - canonical)))
     return raw

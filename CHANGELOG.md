@@ -1,4 +1,4 @@
-# Unreleased – Beta 6 development (not yet released)
+# v0.50.0b6 – Beta 6 (Bugfixes and native eye settings)
 
 ## Deutsch
 

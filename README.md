@@ -1,6 +1,14 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.0b5** (optionale Beta 5 / Hotfix) · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b6** (Beta 6 / Bugfix- und Augen-Editor-Update) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in 0.50 Beta 6
+
+- Speichern der Einstellungen verändert die Größe oder Position des aktuell geöffneten Fensters nicht mehr.
+- Bildverbesserung: Fehler beim Vergrößern von RGB-Bildern ohne Alphakanal behoben; Transparenz bleibt bei unterstützten Bildmodi erhalten.
+- Face Pack Manager: OK-Schaltfläche neben Abbrechen; OK ist während laufender Hintergrundaufgaben gesperrt.
+- Der 3D Workspace enthält einen Editor für die nativen PES-Augenparameter (Größe, Drehung und Position beider Augen). Vor dem Speichern wird eine Sicherung von `face.fpk` außerhalb des Spiele-Packs abgelegt. Das Spiel liefert die eigentliche Augapfel-Geometrie; die endgültige Darstellung muss im Spiel geprüft werden.
+
 
 ## Player Creation Studio – laufende Entwicklung
 
