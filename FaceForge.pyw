@@ -27,7 +27,7 @@ from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.50.0b3'
+VERSION = '0.50.0b4'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')

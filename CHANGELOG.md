@@ -1,3 +1,21 @@
+# Beta-4-Entwicklungsstand – Player Creation Studio
+
+## Deutsch
+
+- Auswahl und Isolation einzelner nativer renderbarer Meshes bei gleichbleibender Kamera.
+- UV0-Overlay auf der Basistextur, Mesh-Statistiken und vier Lichtpositionen für Materialvorschau.
+- Automatische Kamera-Drehung und asynchrone PNG-Ausgabe mit 1024 × 1024 Pixeln; vorhandene Dateien werden geschützt.
+- Scrollbare Mesh- und Texturlisten; neue Beschriftungen in allen 27 Sprachen.
+- Architektur-Audit und Plan für das Player Creation Studio in `docs/Player-Creation-Studio.md`.
+
+## English
+
+- Select and isolate individual native renderable meshes while retaining the camera framing.
+- UV0 overlay on the base texture, mesh statistics and four material-preview light positions.
+- Turntable rotation and asynchronous 1024 × 1024 PNG export with exclusive file creation.
+- Scrollable mesh and texture lists; new labels in all 27 languages.
+- Player Creation Studio architecture audit and implementation roadmap.
+
 # v0.50.0b3 – 3D Workspace (Beta 3)
 
 ## Deutsch

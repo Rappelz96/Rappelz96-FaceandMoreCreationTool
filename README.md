@@ -1,6 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.0b3** (Beta 3) · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b4** (unveröffentlichter Beta-4-Entwicklungsstand) · Windows 64-bit · PES 2021 / Football Life
+
+## Player Creation Studio – laufende Entwicklung
+
+Im 3D-Workspace ein Mesh in der linken Liste wählen. Die rechte Seite zeigt seine UV0-Kanten auf der Basistexur und die technischen Daten. **Mesh isolieren** blendet die übrigen Meshes aus. Die Materialvorschau bietet vier Lichtpositionen. **Drehteller** lässt das Modell automatisch rotieren. Mit **PNG speichern (1024)** wird die gewählte Perspektive im Hintergrund als 1024 × 1024 Pixel großes Bild in eine neue Datei exportiert.
+
+Bestandsaufnahme, Entwicklungsreihenfolge und geprüfte Funktionen stehen in [Player Creation Studio](docs/Player-Creation-Studio.md).
 
 ## Beta 3 / 3D Workspace
 

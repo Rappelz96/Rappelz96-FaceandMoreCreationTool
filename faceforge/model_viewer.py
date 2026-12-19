@@ -1,10 +1,11 @@
 """Read-only native face workspace, using the existing CPU mesh rasterizer."""
 from dataclasses import dataclass
+from copy import copy
 from pathlib import Path
 import math
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from pesfmt import FaceFpk, Fmdl
 from pesfmt.ftex import Ftex
 from .head import Head
@@ -89,20 +90,30 @@ class Scene:
         for stem in self.errors:
             self.head._tex[stem] = None
 
-    def render(self, camera, size, mode):
+    def render(self, camera, size, mode, part_index=None, light_dir=None):
         rotation = camera.rotation()
         center = (self.center @ rotation.T)[:2]
         mpp = self.span / (size * camera.zoom)
         center = center - np.array((camera.pan_x, -camera.pan_y)) * self.span
+        if part_index is not None:
+            part = self.head.parts[part_index]
+            pos, nrm, faces = part.pos, part.nrm, part.faces
+        else:
+            pos, nrm, faces = self.pos, self.nrm, self.faces
         if mode in ('textured', 'material'):
-            light = (0.4, 0.6, 1) if mode == 'material' else None
-            layers = 2 if any(not p.alpha_test for p in self.head.parts) else 0
-            return Image.fromarray(self.head.render(size, rotation=rotation, frame=(center, mpp),
+            light = (light_dir or (0.4, 0.6, 1)) if mode == 'material' else None
+            head = self.head
+            if part_index is not None:
+                # The shallow working view shares immutable geometry and cached textures.
+                head = copy(head)
+                head.parts = [part]
+            layers = 2 if any(not p.alpha_test for p in head.parts) else 0
+            return Image.fromarray(head.render(size, rotation=rotation, frame=(center, mpp),
                                                     background=(38, 42, 48), light_dir=light, hair_layers=layers, rasterizer=rasterize_view)['image'])
-        points = self.pos @ rotation.T
+        points = pos @ rotation.T
         xy = (points[:, :2] - center) / mpp * [1, -1] + size / 2
-        ids, bary, _ = rasterize_view(xy[self.faces], size, size, depth=-points[self.faces, 2])
-        normals = interpolate(self.nrm @ rotation.T, self.faces, ids, bary)
+        ids, bary, _ = rasterize_view(xy[faces], size, size, depth=-points[faces, 2])
+        normals = interpolate(nrm @ rotation.T, faces, ids, bary)
         shade = np.clip(0.35 + 0.65 * abs(normals[..., 2]), 0, 1)
         image = np.full((size, size, 3), (38, 42, 48), dtype=np.uint8)
         mask = ids >= 0
@@ -110,6 +121,26 @@ class Scene:
             mask &= bary.min(axis=2) < 0.075
         image[mask] = (shade[mask, None] * np.array([185, 204, 220])).astype(np.uint8)
         return Image.fromarray(image)
+
+    def uv_preview(self, part_index, size=240):
+        """Draw UV0 edges in the native texture's [0, 1] coordinate tile."""
+        part = self.head.parts[part_index]
+        texture = self.textures.get(part.texture)
+        if texture is None:
+            image = Image.new('RGB', (size, size), (38, 42, 48))
+        else:
+            image = Image.fromarray(texture.astype('uint8'), 'RGBA').convert('RGB')
+            image.thumbnail((size, size), Image.Resampling.BILINEAR)
+        width, height = image.size
+        draw = ImageDraw.Draw(image)
+        xy = part.uv * [width - 1, height - 1]
+        for triangle in xy[part.faces]:
+            # Bound malformed or extreme out-of-tile UVs before handing them to Pillow.
+            if np.abs(triangle).max() > 1e6:
+                continue
+            vertices = [tuple(vertex) for vertex in triangle]
+            draw.line(vertices + vertices[:1], fill=(71, 240, 218), width=1)
+        return image
 
     def report(self):
         lines = [f'{self.file.suffix.upper()[1:]} • {self.file.stat().st_size:,} B',

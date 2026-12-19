@@ -485,5 +485,10 @@
   "3d_left": "Lewo",
   "3d_right": "Prawo",
   "3d_top": "Góra",
-  "3d_bottom": "Dół"
+  "3d_bottom": "Dół",
+  "3d_meshes": "Siatki",
+  "3d_isolate": "Izoluj siatkę",
+  "3d_png": "Zapisz PNG (1024)",
+  "3d_turntable": "Obrót automatyczny",
+  "3d_light": "Oświetlenie materiału"
 }

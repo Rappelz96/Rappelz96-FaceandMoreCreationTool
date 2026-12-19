@@ -485,5 +485,10 @@
   "3d_left": "Kairė",
   "3d_right": "Dešinė",
   "3d_top": "Viršus",
-  "3d_bottom": "Apačia"
+  "3d_bottom": "Apačia",
+  "3d_meshes": "Tinkleliai",
+  "3d_isolate": "Izoliuoti tinklelį",
+  "3d_png": "Išsaugoti PNG (1024)",
+  "3d_turntable": "Sukimas",
+  "3d_light": "Medžiagos apšvietimas"
 }

@@ -485,5 +485,10 @@
   "3d_left": "Gauche",
   "3d_right": "Droite",
   "3d_top": "Dessus",
-  "3d_bottom": "Dessous"
+  "3d_bottom": "Dessous",
+  "3d_meshes": "Maillages",
+  "3d_isolate": "Isoler le maillage",
+  "3d_png": "Enregistrer PNG (1024)",
+  "3d_turntable": "Rotation automatique",
+  "3d_light": "Éclairage du matériau"
 }
