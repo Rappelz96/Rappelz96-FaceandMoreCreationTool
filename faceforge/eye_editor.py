@@ -133,12 +133,15 @@ class EyeEditor:
             diff = FaceDiff(self.original.to_bytes())
             diff.eye_scale = scale
             for side in ('right', 'left'):
+                side_label = self.t('eye_' + side)
+                vertical_label = self.t('eye_vertical')
+                horizontal_label = self.t('eye_horizontal')
                 vertical = self._number(f'{side}_rotation_vertical', self.ROTATION_RANGE,
-                                        f'{self.t("eye_' + side)} · {self.t("eye_vertical")}')
+                                        f'{side_label} · {vertical_label}')
                 horizontal = self._number(f'{side}_rotation_horizontal', self.ROTATION_RANGE,
-                                          f'{self.t("eye_' + side)} · {self.t("eye_horizontal")}')
+                                          f'{side_label} · {horizontal_label}')
                 position = tuple(self._number(f'{side}_position_{axis}', self.POSITION_RANGE,
-                                              f'{self.t("eye_' + side)} · {axis.upper()}')
+                                              f'{side_label} · {axis.upper()}')
                                  for axis in ('x', 'y', 'z'))
                 diff.set_eye_rotation_xy(side, vertical, horizontal)
                 if side == 'right':
