@@ -1,4 +1,18 @@
-# Beta-4-Entwicklungsstand – Player Creation Studio
+# v0.50.0b5 – 3D Workspace Hotfix (Beta 5)
+
+## Deutsch
+
+- Behebt einen `KeyError: '3d_png'` beim Öffnen der 3D-Vorschau auf Deutsch oder Englisch. Alle fünf neuen Workspace-Beschriftungen sind in der Hauptprogramm-Übersetzungstabelle ergänzt.
+- Sprachdateien werden beim Laden zuverlässig geschlossen. Der Regressionstest prüft die tatsächliche Übersetzungsfunktion des Hauptprogramms in allen 27 Sprachen.
+- Praktisch geprüft: 3D-Fenster und Gesichts-/Haartextur des nativen Faces 2388.
+
+## English
+
+- Fixes `KeyError: '3d_png'` when opening the 3D preview in German or English. All five new workspace labels are now included in the main application's translation table.
+- Language files are closed reliably after loading. Regression coverage exercises the application's actual translation function in all 27 languages.
+- Verified with native face 2388 in the desktop workspace, including face and hair textures.
+
+# v0.50.0b4 – Player Creation Studio (Beta 4)
 
 ## Deutsch
 

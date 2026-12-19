@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.0b4** (unveröffentlichter Beta-4-Entwicklungsstand) · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b5** (optionale Beta 5 / Hotfix) · Windows 64-bit · PES 2021 / Football Life
 
 ## Player Creation Studio – laufende Entwicklung
 
