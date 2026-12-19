@@ -505,5 +505,6 @@
   "3d_isolate": "Mesh isolieren",
   "3d_png": "PNG speichern (1024)",
   "3d_turntable": "Drehteller",
-  "3d_light": "Materialbeleuchtung"
+  "3d_light": "Materialbeleuchtung",
+  "ok": "OK"
 }

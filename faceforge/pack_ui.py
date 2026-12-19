@@ -85,6 +85,9 @@ class PackDialog:
             button.pack(side='left', padx=3)
             self.buttons.append(button)
         ttk.Button(buttons, text=self.t('cancel'), command=self.close).pack(side='right')
+        self.ok_button = ttk.Button(buttons, text=self.t('ok'), command=self.accept)
+        self.ok_button.pack(side='right', padx=(6, 0))
+        self.buttons.append(self.ok_button)
         roots = browser.roots()
         self.submit('inventory', lambda: face_packs.inventory(roots, self.path, self.options['duplicates'],
                                                             self.progress, self.stop.is_set, browser.records))
@@ -258,6 +261,14 @@ class PackDialog:
         workers = min(4, threads(self.browser.app.cfg.get('performance')))
         self.submit('import', lambda: face_packs.import_selected(self.rows, chosen, self.path, self.browser.cache,
                                                                   self.progress, self.stop.is_set, workers))
+
+    def accept(self):
+        # Inventory, imports and active-pack selections are persisted by the
+        # operation that performs them. The dialog has no pending in-memory
+        # edits; never start another scan or write just to acknowledge OK.
+        if self.task is not None:
+            return
+        self.close()
 
     def close(self):
         self.stop.set()

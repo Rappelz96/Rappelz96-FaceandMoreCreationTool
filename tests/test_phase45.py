@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 
 import numpy as np
 from faceforge import asset_catalog, face_packs, quality, update_installer, repair
@@ -134,3 +134,22 @@ class SelectiveUpdates(unittest.TestCase):
             for path in ('Faces/face.dds', 'faceforge/presets/a.json', 'assets/user.dds', 'settings.json', 'faceforge/../evil.py'):
                 with self.subTest(path=path), self.assertRaises(update_installer.InstallerError):
                     update_installer.compare_files(root, {path: digest})
+
+
+
+class PackDialogTests(unittest.TestCase):
+    def test_ok_closes_after_operations_are_finished(self):
+        from faceforge.pack_ui import PackDialog
+        dialog = PackDialog.__new__(PackDialog)
+        dialog.task = None
+        dialog.close = Mock()
+        dialog.accept()
+        dialog.close.assert_called_once_with()
+
+    def test_ok_does_not_close_while_operation_is_running(self):
+        from faceforge.pack_ui import PackDialog
+        dialog = PackDialog.__new__(PackDialog)
+        dialog.task = 'import'
+        dialog.close = Mock()
+        dialog.accept()
+        dialog.close.assert_not_called()

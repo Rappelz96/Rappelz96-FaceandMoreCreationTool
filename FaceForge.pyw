@@ -384,6 +384,7 @@ T = {
     'pack_after': ('Nachher', 'After'),
     'pack_save_preset': ('Farbpreset speichern', 'Save colour preset'),
     'cancel': ('Abbrechen', 'Cancel'),
+    'ok': ('OK', 'OK'),
     'pack_active_limit': ('Maximal aktive Face-Packs (0 = alle)', 'Maximum active face packs (0 = all)'),
     'pack_scan_minutes': ('Automatische Suche (Minuten)', 'Automatic scan (minutes)'),
     'pack_scan_now': ('Jetzt nach neuen Packs suchen', 'Scan for new packs now'),
@@ -1533,14 +1534,11 @@ class App:
 
     def save_settings(self):
         old_pb = self.cfg['player_bin']
-        self.read_form()
-        json.dump(self.cfg, open(SETTINGS, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        # Window-size preferences are persisted for the next window creation.
+        # Applying them here resets Tk geometry and can resize/reposition the
+        # active application window merely because the user pressed Save.
+        self.persist_options()
         self.set_status.configure(text=self.t('saved'))
-        from faceforge.ui_style import apply_window_size
-        apply_window_size(self.root, self.cfg['window_size'])
-        editor = getattr(self, '_face_editor', None)
-        if editor is not None and editor.winfo_exists():
-            apply_window_size(editor, self.cfg['editor_size'])
         self.asset_browser.filter_changed()
         self.asset_browser.schedule_detection()
         self._schedule_main_scroll()

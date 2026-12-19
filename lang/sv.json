@@ -490,5 +490,6 @@
   "3d_isolate": "Isolera mesh",
   "3d_png": "Spara PNG (1024)",
   "3d_turntable": "Rotation",
-  "3d_light": "Materialbelysning"
+  "3d_light": "Materialbelysning",
+  "ok": "OK"
 }

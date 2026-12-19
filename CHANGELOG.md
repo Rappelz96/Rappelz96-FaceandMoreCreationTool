@@ -1,3 +1,19 @@
+# Unreleased – Beta 6 development (not yet released)
+
+## Deutsch
+
+- Der Speichervorgang der Einstellungen wendet die konfigurierte Fenstergröße nicht mehr sofort auf das laufende Haupt- oder Editorfenster an. Die Fenstergrößen-Vorgaben werden gespeichert und bei der nächsten Fenstererstellung verwendet; dadurch bleibt die aktuelle Größe und Position beim Speichern erhalten.
+- Initialisierung des Alpha-Kanals in der Bildverbesserung korrigiert. RGB-Bilder ohne Alphakanal können auch im Vergrößerungspfad verarbeitet werden; RGBA-, LA- und Palettenbilder mit Transparenz behalten ihren Alphakanal.
+- Face-Pack-Verwaltung erhält eine OK-Schaltfläche neben Abbrechen. OK bleibt während Hintergrundoperationen deaktiviert und schließt anschließend ohne erneute Indexierung oder unnötige Schreibvorgänge.
+- Realistische native Augen-/Augapfelbearbeitung ist noch nicht implementiert. Dafür wird ein repräsentatives natives PES-Face (FPK/FMDL plus zugehörige FTEX-Texturen) benötigt, damit Meshes, Materialien und UVs tatsächlich geprüft und die In-Game-Kompatibilität sicher beurteilt werden können.
+
+## English
+
+- Saving settings no longer reapplies the configured window size to the live main or editor window. Window-size preferences are persisted for the next window creation, preserving the current size and position when Save is pressed.
+- Fixed alpha-channel initialization in image enhancement. RGB images without alpha now work on the upscaling path; RGBA, LA and palette images with transparency retain their alpha channel.
+- Added an OK button beside Cancel in Face Pack Manager. OK is disabled while background work is running and then closes without an extra index scan or unnecessary writes.
+- Native realistic eye/eyeball editing is not implemented yet. A representative native PES face (FPK/FMDL and matching FTEX textures) is required to inspect real meshes, materials and UVs before making safe, game-compatible changes.
+
 # v0.50.0b5 – 3D Workspace Hotfix (Beta 5)
 
 ## Deutsch

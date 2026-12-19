@@ -56,3 +56,18 @@ Die portable Windows-Laufzeit verwendet Python 3.12 (Tkinter/ttk und Standardbib
 Prüfungen: 66 automatisierte Tests bestanden. Reale Probe 1410 mit sieben renderbaren Meshes in allen vier Darstellungsmodi, UV0 und 1024-Pixel-PNG praktisch geprüft. Vier Lichtpositionen erzeugten vier unterschiedliche Renderbilder. Die automatische Drehung wurde im Tk-Fenster gestartet und per Mausinteraktion gestoppt. 81 Fensterkonfigurationen (27 Sprachen × 3 Themes) konstruiert; Deutsch mit aktiver Tk-Mesh-Auswahl und Isolation geprüft. SHA-256 sämtlicher Dateien dieses realen Probe-Face vor und nach der Prüfung identisch.
 
 Der Entwicklungsschritt ist ein Teil von Meilenstein 1. GPU-3D, direkte Sculpting-Werkzeuge, unabhängige native Haar-/Bart-Kombination, A/B-Overlay sowie die folgenden Meilensteine stehen aus. Die bisherige PES-2021-Verarbeitung wird weiterverwendet. Eine Football-Life-2027-Kompatibilitätsaussage setzt reale Format- und In-Game-Prüfungen voraus. Diese wurden hier noch nicht durchgeführt.
+
+
+## Beta 6 development – settings, image enhancement and Face Pack Manager
+
+The current development branch contains three source-level changes:
+
+- Settings persistence no longer calls `apply_window_size()` for windows that are already open. The selected main-window and editor dimensions remain preferences for subsequent window creation, avoiding a geometry reset during Save.
+- `faceforge/imageprep.py` initializes alpha state before deciding whether the image needs upscaling. This covers RGB input (no alpha) as well as RGBA, LA and palette images with transparency.
+- `PackDialog` presents an OK button adjacent to Cancel. Existing operations persist their inventory, imports or active-pack selection when they finish; OK is therefore a close/acknowledge action only. It is unavailable while an operation is running and does not trigger a new scan or write.
+
+Regression coverage was added for RGB upscaling, RGBA alpha resizing, RGBA without resizing, LA and palette transparency, settings-save window geometry, Pack Manager's busy/idle OK action, and the OK translation in all 27 language files.
+
+### Native eye and eyeball work – test asset required
+
+No native PES face model or its matching FTEX set is included in the repository source. The eye geometry change is intentionally not guessed or implemented against invented mesh names, UV layouts or material assumptions. Before editing eye geometry or textures, provide one representative native face folder or a ZIP containing at least `#Win/face.fpk` and its matching `sourceimages/#windx11/*.ftex` files. A face with clearly visible eyes is preferable. This fixture is needed to identify the actual eye meshes/materials, verify texture references and compare rendered output without risking other facial geometry. No in-game compatibility claim should be made until tested in the target game.

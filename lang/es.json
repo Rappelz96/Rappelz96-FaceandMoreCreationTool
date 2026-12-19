@@ -490,5 +490,6 @@
   "3d_isolate": "Aislar malla",
   "3d_png": "Guardar PNG (1024)",
   "3d_turntable": "Giro automático",
-  "3d_light": "Iluminación del material"
+  "3d_light": "Iluminación del material",
+  "ok": "OK"
 }

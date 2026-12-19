@@ -490,5 +490,6 @@
   "3d_isolate": "Isoler mesh",
   "3d_png": "Lagre PNG (1024)",
   "3d_turntable": "Rotasjon",
-  "3d_light": "Materialbelysning"
+  "3d_light": "Materialbelysning",
+  "ok": "OK"
 }

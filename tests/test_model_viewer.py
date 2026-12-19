@@ -56,6 +56,8 @@ class ViewerTests(TestCase):
                 # The workspace receives App.t, which uses the built-in DE/EN table.
                 self.assertEqual(app['lang_text'](file.stem, '3d_' + key, app['T']),
                                  language['3d_' + key], (file, key))
+            self.assertTrue(language['ok'], file)
+            self.assertEqual(app['lang_text'](file.stem, 'ok', app['T']), language['ok'], file)
 
     def test_isolation_uv_and_png(self):
         normal = np.tile([0., 0., 1.], (3, 1))

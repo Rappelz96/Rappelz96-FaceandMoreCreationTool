@@ -490,5 +490,6 @@
   "3d_isolate": "Isoler le maillage",
   "3d_png": "Enregistrer PNG (1024)",
   "3d_turntable": "Rotation automatique",
-  "3d_light": "Éclairage du matériau"
+  "3d_light": "Éclairage du matériau",
+  "ok": "OK"
 }

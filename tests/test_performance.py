@@ -1,4 +1,6 @@
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import Mock, patch
 import numpy as np
 from faceforge import performance, hairmatch, hair
@@ -56,3 +58,90 @@ class PerformanceTests(unittest.TestCase):
         self.assertGreaterEqual(used,0)
         self.assertGreaterEqual(total,used)
         self.assertGreaterEqual(performance.process_memory(),0)
+
+
+
+class ImagePreparationTests(unittest.TestCase):
+    def run_enhance(self, image):
+        from PIL import Image
+        from faceforge.imageprep import enhance_photo
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / 'source.png'
+            destination = root / 'enhanced.png'
+            image.save(source)
+            original = source.read_bytes()
+            with patch('faceforge.imageprep.detect', return_value=None), \\
+                 patch('faceforge.performance.photo_median',
+                       side_effect=lambda rgb, _options: (np.asarray(rgb).copy(), 'Test CPU')):
+                enhance_photo(str(source), str(destination), {'mode': 'cpu'})
+            self.assertEqual(source.read_bytes(), original)
+            with Image.open(destination) as result:
+                result.load()
+                return result.copy()
+
+    def test_rgb_image_with_upscale_has_no_uninitialized_alpha(self):
+        from PIL import Image
+        result = self.run_enhance(Image.new('RGB', (320, 240), (120, 90, 70)))
+        self.assertEqual(result.mode, 'RGB')
+        self.assertEqual(result.size, (400, 300))
+
+    def test_rgba_alpha_is_resized_with_the_image(self):
+        from PIL import Image, ImageDraw
+        image = Image.new('RGBA', (320, 240), (120, 90, 70, 255))
+        alpha = Image.new('L', image.size, 255)
+        ImageDraw.Draw(alpha).rectangle((0, 0, 30, 30), fill=0)
+        image.putalpha(alpha)
+        result = self.run_enhance(image)
+        self.assertEqual(result.mode, 'RGBA')
+        self.assertEqual(result.size, (400, 300))
+        self.assertEqual(result.getchannel('A').getpixel((5, 5)), 0)
+
+    def test_rgba_without_upscale_keeps_alpha(self):
+        from PIL import Image
+        image = Image.new('RGBA', (640, 480), (10, 20, 30, 128))
+        result = self.run_enhance(image)
+        self.assertEqual(result.mode, 'RGBA')
+        self.assertEqual(result.size, image.size)
+        self.assertEqual(result.getchannel('A').getpixel((20, 20)), 128)
+
+    def test_la_image_preserves_transparency(self):
+        from PIL import Image
+        image = Image.new('LA', (320, 240), (150, 0))
+        result = self.run_enhance(image)
+        self.assertEqual(result.mode, 'RGBA')
+        self.assertEqual(result.size, (400, 300))
+        self.assertEqual(result.getchannel('A').getpixel((100, 100)), 0)
+
+    def test_palette_image_with_transparency_is_supported(self):
+        from PIL import Image
+        image = Image.new('P', (320, 240), 0)
+        image.putpalette([255, 0, 0] * 256)
+        image.info['transparency'] = 0
+        result = self.run_enhance(image)
+        self.assertEqual(result.mode, 'RGBA')
+        self.assertEqual(result.size, (400, 300))
+        self.assertEqual(result.getchannel('A').getpixel((100, 100)), 0)
+
+
+class SettingsSaveTests(unittest.TestCase):
+    def test_saving_settings_does_not_change_live_window_geometry(self):
+        import runpy
+        from types import SimpleNamespace
+        root = Path(__file__).parents[1]
+        app_type = runpy.run_path(str(root / 'FaceForge.pyw'))['App']
+        app = SimpleNamespace(
+            cfg={'player_bin': 'same-player-bin'},
+            persist_options=Mock(),
+            set_status=Mock(),
+            asset_browser=Mock(),
+            _schedule_main_scroll=Mock(),
+            t=lambda key: key,
+        )
+        with patch('faceforge.ui_style.apply_window_size') as resize:
+            app_type.save_settings(app)
+        resize.assert_not_called()
+        app.persist_options.assert_called_once_with()
+        app.set_status.configure.assert_called_once_with(text='saved')
+        app.asset_browser.filter_changed.assert_called_once_with()
+        app.asset_browser.schedule_detection.assert_called_once_with()

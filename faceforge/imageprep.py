@@ -7,7 +7,7 @@ from .landmarks import detect
 
 def enhance_photo(src, dst, performance=None):
     im = open_source_image(src)
-    rgba = im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info)
+    rgba = im.mode in ('RGBA', 'LA', 'PA') or (im.mode == 'P' and 'transparency' in im.info)
     if rgba:
         original = im.convert('RGBA')
         rgb = original.convert('RGB')

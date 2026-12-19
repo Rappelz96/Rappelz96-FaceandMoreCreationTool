@@ -490,5 +490,6 @@
   "3d_isolate": "Mesh isoleren",
   "3d_png": "PNG opslaan (1024)",
   "3d_turntable": "Automatisch draaien",
-  "3d_light": "Materiaalbelichting"
+  "3d_light": "Materiaalbelichting",
+  "ok": "OK"
 }

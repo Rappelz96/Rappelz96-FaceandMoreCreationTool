@@ -490,5 +490,6 @@
   "3d_isolate": "Isola mesh",
   "3d_png": "Salva PNG (1024)",
   "3d_turntable": "Rotazione automatica",
-  "3d_light": "Illuminazione materiale"
+  "3d_light": "Illuminazione materiale",
+  "ok": "OK"
 }
