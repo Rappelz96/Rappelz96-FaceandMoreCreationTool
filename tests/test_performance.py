@@ -71,9 +71,11 @@ class ImagePreparationTests(unittest.TestCase):
             destination = root / 'enhanced.png'
             image.save(source)
             original = source.read_bytes()
-            with patch('faceforge.imageprep.detect', return_value=None), \\
-                 patch('faceforge.performance.photo_median',
-                       side_effect=lambda rgb, _options: (np.asarray(rgb).copy(), 'Test CPU')):
+            with (
+                patch('faceforge.imageprep.detect', return_value=None),
+                patch('faceforge.performance.photo_median',
+                      side_effect=lambda rgb, _options: (np.asarray(rgb).copy(), 'Test CPU')),
+            ):
                 enhance_photo(str(source), str(destination), {'mode': 'cpu'})
             self.assertEqual(source.read_bytes(), original)
             with Image.open(destination) as result:
