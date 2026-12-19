@@ -60,7 +60,7 @@ jobs:
           if (-not $script) { throw 'FaceForge.pyw was not found inside the Beta 5 Windows package.' }
           $appRoot = $script.Directory.FullName
           $update = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Update.zip'
-          python tools/install_update.py $update --root $appRoot --expected 0.50.0b5
+          python tools/install_update.py $update --root $appRoot --expected 0.50.0b6
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item -LiteralPath 'Rappelz96-FaceandMoreCreationTool.exe' -Destination (Join-Path $appRoot 'Rappelz96-FaceandMoreCreationTool.exe') -Force
           $windows = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Windows.zip'
