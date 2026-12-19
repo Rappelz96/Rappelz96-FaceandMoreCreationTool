@@ -83,15 +83,8 @@ def run_update(args, progress, cancelled):
 
 
 def style_helper(root, theme):
-    palette = {'original': ('#1e1e1e', '#f0f0f0', '#1683d8'),
-               'dark': ('#101319', '#e9e9f2', '#7957d5'),
-               'light': ('#edf1f7', '#1d2939', '#1769aa')}
-    background, foreground, accent = palette.get(theme, palette['original'])
-    root.configure(background=background)
-    style = ttk.Style(root)
-    style.theme_use('clam')
-    style.configure('.', background=background, foreground=foreground)
-    style.configure('Horizontal.TProgressbar', background=accent)
+    from faceforge.ui_style import apply
+    apply(root, theme)
 
 
 def dialog(args):
@@ -216,6 +209,7 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--bootstrap', action='store_true')
     parser.add_argument('--build', type=Path)
+    parser.add_argument('--manifest-output', type=Path, help='Write the optional public selective-download manifest')
     parser.add_argument('--minimum', default=SUPPORTED_FROM)
     parser.add_argument('--notes', type=Path)
     parser.add_argument('--migrations', type=Path, help='JSON array of additional settings migrations')
@@ -243,6 +237,11 @@ def main():
         if not isinstance(extra, list):
             parser.error('--migrations must contain a JSON array')
         build_package(ROOT, args.build, args.minimum, notes, extra)
+        if args.manifest_output:
+            from zipfile import ZipFile
+            from faceforge.update_installer import MANIFEST
+            with ZipFile(args.build) as archive:
+                args.manifest_output.write_bytes(archive.read(MANIFEST))
     elif args.gui:
         dialog(args)
     else:

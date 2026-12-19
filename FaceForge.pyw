@@ -23,14 +23,11 @@ from faceforge.players import read_player_bin, search, from_filename  # noqa: E4
 
 C_BG, C_PANEL, C_FIELD = '#1e1e1e', '#252526', '#303033'
 C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b5b5', '#414145'
-THEME_PALETTES = {
-    'original': ('#1e1e1e', '#252526', '#303033', '#1683d8', '#66c5ff', '#f0f0f0', '#b5b5b5', '#414145'),
-    'dark': ('#101319', '#171d26', '#202938', '#7957d5', '#b19cff', '#f2f4f8', '#b9c0cc', '#374151'),
-    'light': ('#edf1f7', '#ffffff', '#f7f9fc', '#1769aa', '#0c568c', '#1d2939', '#5d6673', '#c6cfda'),
-}
+from faceforge.ui_style import PALETTES as THEME_PALETTES
+
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.49.2'
+VERSION = '0.50.0b1'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
@@ -44,6 +41,7 @@ DEFAULTS = {
     'hair': 'auto',
     'hair_previews': 6,
     'hair_colour': '',
+    'beard_colour': '',
     'scalp_mode': 'auto',
     'donor_beard': 'auto',
     'recolour': True,
@@ -131,6 +129,7 @@ T = {
     'memory_4': ('4 GB', '4 GB'),
     'memory_6': ('6 GB', '6 GB'),
     'memory_8': ('8 GB', '8 GB'),
+    'memory_16': ('16 GB', '16 GB'),
     'theme': ('Design:', 'Theme:'),
     'theme_original': ('Original (Graphit/Blau)', 'Original (graphite/blue)'),
     'theme_dark': ('Dunkel', 'Dark'),
@@ -332,6 +331,66 @@ T = {
     'ab_use_face': ('Als Basisgesicht verwenden', 'Use as base face'),
     'ab_use_hair': ('Als Haarspender verwenden', 'Use as hair donor'),
     'ab_save_category': ('Kategorie speichern', 'Save category'),
+    'perf_title': ('Leistung und Hardware', 'Performance and hardware'),
+    'perf_mode': ('Verarbeitungsmodus', 'Processing mode'),
+    'perf_auto': ('Automatisch', 'Automatic'),
+    'perf_cpu': ('CPU-Rendering', 'CPU rendering'),
+    'perf_gpu': ('GPU-beschleunigt', 'GPU accelerated'),
+    'perf_cpu_threads': ('Max. CPU-Threads (0 = automatisch)', 'Max CPU threads (0 = auto)'),
+    'perf_cache_mb': ('Vorschau-Cache (MiB)', 'Preview cache (MiB)'),
+    'perf_gpu_memory_mb': ('GPU-Speicherlimit (MiB, 0 = automatisch)', 'GPU memory limit (MiB, 0 = auto)'),
+    'perf_energy_saving': ('Energiesparmodus', 'Energy saving mode'),
+    'perf_background': ('Automatische Hintergrundscans', 'Automatic background scans'),
+    'perf_animations': ('Fortschrittsanimationen', 'Progress animations'),
+    'perf_monitor': ('Performance-Monitor anzeigen', 'Show performance monitor'),
+    'perf_detecting': ('Hardware wird erkannt …', 'Detecting hardware …'),
+    'perf_no_gpu': ('Keine kompatible OpenCL-GPU', 'No compatible OpenCL GPU'),
+    'perf_hardware': ('{gpu} · {memory} MiB · {cpu} CPU-Threads | Bildverarbeitung: {photo} | KI: {neural}', '{gpu} · {memory} MiB · {cpu} CPU threads | Image processing: {photo} | AI: {neural}'),
+    'perf_active': ('Letzter Bild-Backend: {backend}', 'Last image backend: {backend}'),
+    'perf_gpu_usage': ('GPU {gpu}% · VRAM {memory} MiB', 'GPU {gpu}% · VRAM {memory} MiB'),
+    'perf_graph': ('Systemauslastung · 90 Sekunden', 'System usage · 90 seconds'),
+    'perf_graph_ram': ('RAM {used:.1f}/{total:.1f} GiB', 'RAM {used:.1f}/{total:.1f} GiB'),
+    'perf_usage': ('FaceForge-Prozess: CPU {cpu}% · RAM {ram} MiB', 'FaceForge process: CPU {cpu}% · RAM {ram} MiB'),
+    'pack_beard_colour': ('Bartfarbe (separate Textur)', 'Beard colour (separate texture)'),
+    'pack_colour_preview': ('Farbvergleich und Preset', 'Colour comparison and preset'),
+    'pack_before': ('Vorher', 'Before'),
+    'pack_after': ('Nachher', 'After'),
+    'pack_save_preset': ('Farbpreset speichern', 'Save colour preset'),
+    'pack_title': ('Face-Pack-Verwaltung', 'Face-pack management'),
+    'pack_hint': ('Für die vollständigsten Analyseergebnisse wird empfohlen, alle verfügbaren Faces einzulesen. Ein selektiver Import ist möglich, kann aber dazu führen, dass bestimmte Vergleiche, Zuordnungen oder Analyseergebnisse nicht vollständig sind.', 'For the most complete analysis, import all available faces. Selective imports may limit comparisons, assignments or analysis results.'),
+    'pack_status': ('Status', 'Status'),
+    'pack_all': ('Alle Faces', 'All faces'),
+    'pack_new': ('Nur neue Faces', 'New faces only'),
+    'pack_selected': ('Auswahl importieren', 'Import selection'),
+    'pack_manual': ('Manuelle Auswahl', 'Manual selection'),
+    'pack_imported': ('Bereits eingelesen', 'Imported'),
+    'pack_updated': ('Aktualisiert', 'Updated'),
+    'pack_error': ('Fehler', 'Error'),
+    'pack_excluded': ('Ausgeschlossen', 'Excluded'),
+    'pack_confirm': ('{count} ausgewählte Faces einlesen?', 'Index {count} selected faces?'),
+    'pack_summary': ('Packs {packs} | Faces {total} | Bekannt {known} | Neu {new} | Auswahl {selected} | Dubletten {duplicates} | Fehler {errors}', 'Packs {packs} | Faces {total} | Known {known} | New {new} | Selected {selected} | Duplicates {duplicates} | Errors {errors}'),
+    'pack_detect': ('Automatisch nach neuen Packs suchen', 'Detect new packs automatically'),
+    'pack_startup': ('Beim Programmstart suchen', 'Check at startup'),
+    'pack_editor': ('Beim Öffnen des Editors suchen', 'Check when opening editor'),
+    'pack_auto_import': ('Neue Packs automatisch einlesen', 'Import new packs automatically'),
+    'pack_confirm_setting': ('Import zuerst bestätigen', 'Confirm import first'),
+    'pack_skip': ('Bereits eingelesene Faces überspringen', 'Skip indexed faces'),
+    'pack_duplicates': ('Inhaltsdubletten erkennen', 'Detect content duplicates'),
+    'pack_notify': ('Bei neuen Packs benachrichtigen', 'Notify about new packs'),
+    'pack_mode': ('Standard-Importmodus', 'Default import mode'),
+    'pack_beard_combined': ('Bart und Haare sind in diesem PES-Spender kombiniert.', 'Beard and hair are combined in this PES donor.'),
+    'repair_missing': ('Fehlende Textur wiederherstellen', 'Restore missing texture'),
+    'repair_no_match': ('Keine eindeutige kompatible Originaltextur gefunden.', 'No unambiguous compatible original texture found.'),
+    'repair_confirm': ('Fehlende Textur aus {source} nach {folder} übernehmen?', 'Copy missing texture from {source} to {folder}?'),
+    'quality_photo': ('Foto prüfen', 'Analyze photo'),
+    'quality_title': ('Qualitätsbericht', 'Quality report'),
+    'quality_check': ('Prüfung', 'Check'),
+    'quality_detail': ('Befund', 'Finding'),
+    'quality_action': ('Lösungsvorschlag', 'Suggested action'),
+    'quality_file': ('Datei', 'File'),
+    'quality_summary': ('Faces {faces} | Assets {assets} | Probleme {problems} | Erfolgreich {passed}', 'Faces {faces} | Assets {assets} | Problems {problems} | Passed {passed}'),
+    'ab_use_beard': ('Als Haar-/Bartspender verwenden', 'Use as hair/beard donor'),
+    'pack_new_status': ('Neu', 'New'),
     'ab_beard': ('Bart', 'Beard'),
     'ab_dark': ('Dunkel', 'Dark'),
     'ab_brown': ('Braun', 'Brown'),
@@ -653,6 +712,12 @@ class App:
         s = lang_text(self.cfg['lang'], key, T)
         return s.format(**kw) if kw else s
 
+    def set_beard_colour(self, key):
+        self.beard_colour_var.set(colour_label(key, self.cfg['lang']))
+
+    def set_hair_colour(self, key):
+        self.colour_var.set(colour_label(key, self.cfg['lang']))
+
     def log(self, msg):
         self.logbox.configure(state='normal')
         self.logbox.insert('end', msg.rstrip() + '\n')
@@ -706,7 +771,7 @@ class App:
             return
         if self.timed_tasks:
             self.status_lbl.configure(text=self.t('working'))
-            if not self._progress_spinning:
+            if not self._progress_spinning and self.cfg.get('performance', {}).get('animations', True):
                 self.progress.configure(mode='indeterminate')
                 self.progress.start(12)
                 self._progress_spinning = True
@@ -719,80 +784,23 @@ class App:
 
     # ------------------------------------------------------------ layout
     def style(self):
-        """Dark blue look of the logo."""
+        """Apply the shared FaceForge design system to the selected theme."""
         global C_BG, C_PANEL, C_FIELD, C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE
-        palette = THEME_PALETTES.get(self.cfg.get('theme', 'original'), THEME_PALETTES['original'])
-        C_BG, C_PANEL, C_FIELD, C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = palette
-        head_bg = '#195b8a' if self.cfg.get('theme') == 'light' else C_PANEL
-        st = ttk.Style(self.root)
-        st.theme_use('clam')
-        self.root.configure(bg=C_BG)
-        self.root.option_add('*TCombobox*Listbox.background', C_PANEL)
-        self.root.option_add('*TCombobox*Listbox.foreground', C_TEXT)
-        self.root.option_add('*TCombobox*Listbox.selectBackground', C_ACCENT)
-        st.configure('.', background=C_BG, foreground=C_TEXT, fieldbackground=C_FIELD, bordercolor=C_LINE,
-                     lightcolor=C_PANEL, darkcolor=C_BG, troughcolor=C_FIELD, focuscolor=C_ACCENT,
-                     selectbackground=C_ACCENT, selectforeground='white', font=('Segoe UI', 10))
-        st.configure('TFrame', background=C_BG)
-        st.configure('Head.TFrame', background=head_bg)
-        st.configure('TLabel', background=C_BG, foreground=C_TEXT)
-        st.configure('Head.TLabel', background=head_bg, foreground='white', font=('Segoe UI Semibold', 18))
-        st.configure('HeadSub.TLabel', background=head_bg, foreground='#d2edff' if self.cfg.get('theme') == 'light' else C_GLOW,
-                     font=('Segoe UI', 11))
-        st.configure('HeadVer.TLabel', background=head_bg, foreground='#e2f2ff' if self.cfg.get('theme') == 'light' else C_DIM,
-                     font=('Segoe UI', 9))
-        st.configure('Hint.TLabel', foreground=C_DIM)
-        light_theme = self.cfg.get('theme') == 'light'
-        grade_colors = ('#166534', '#774600', '#a52727') if light_theme else ('#5be37d', '#ffc857', '#ff6b6b')
-        self.grade_colors = dict(zip(('good', 'ok', 'bad'), grade_colors))
-        st.configure('Note.TLabel', foreground=self.grade_colors['ok'])
-        st.configure('Status.TLabel', foreground=C_GLOW, font=('Segoe UI Semibold', 10))
-        st.configure('TLabelframe', background=C_BG, bordercolor=C_LINE, relief='solid')
-        st.configure('TLabelframe.Label', background=C_BG, foreground=C_GLOW, font=('Segoe UI Semibold', 10))
-        st.configure('TNotebook', background=C_BG, bordercolor=C_LINE, tabmargins=(4, 4, 4, 0))
-        st.configure('TNotebook.Tab', background=C_PANEL, foreground=C_DIM, padding=(18, 8), bordercolor=C_LINE,
-                     font=('Segoe UI Semibold', 10))
-        st.map('TNotebook.Tab', background=[('selected', C_ACCENT)], foreground=[('selected', 'white')])
-        st.configure('TButton', background=C_PANEL, foreground=C_TEXT, bordercolor=C_LINE, padding=(10, 5),
-                     focusthickness=0)
-        st.map('TButton', background=[('pressed', C_FIELD), ('active', '#dce8f4' if light_theme else '#3a3a3d')])
-        st.configure('Accent.TButton', background=C_ACCENT, foreground='white', font=('Segoe UI Semibold', 10),
-                     padding=(14, 6))
-        st.map('Accent.TButton', background=[('pressed', '#0967a7'), ('active', '#2999e4')])
-        st.configure('Donate.TButton', background='#ffc439', foreground='#0a1530', font=('Segoe UI Semibold', 10),
-                     padding=(12, 4), bordercolor='#ffc439')
-        st.map('Donate.TButton', background=[('pressed', '#e0a800'), ('active', '#ffd466')])
-        st.configure('TCheckbutton', background=C_BG, foreground=C_TEXT, indicatorbackground=C_FIELD,
-                     indicatorforeground=C_GLOW)
-        st.map('TCheckbutton', background=[('active', C_BG)])
-        st.configure('TEntry', fieldbackground=C_FIELD, foreground=C_TEXT, insertcolor=C_TEXT)
-        st.configure('TCombobox', fieldbackground=C_FIELD, foreground=C_TEXT, background=C_PANEL, arrowcolor=C_TEXT)
-        st.map('TCombobox', fieldbackground=[('readonly', C_FIELD)], foreground=[('readonly', C_TEXT)])
-        st.configure('Treeview', background=C_FIELD, fieldbackground=C_FIELD, foreground=C_TEXT, rowheight=30,
-                     bordercolor=C_LINE)
-        st.configure('Treeview.Heading', background=C_PANEL, foreground=C_GLOW,
-                     font=('Segoe UI Semibold', 9), relief='flat', padding=(8, 6))
-        st.map('Treeview.Heading', background=[('active', '#dce8f4' if light_theme else '#343438')])
-        st.map('Treeview', background=[('selected', C_ACCENT)], foreground=[('selected', 'white')])
-        st.configure('Treeview.Heading', background=C_PANEL, foreground=C_GLOW, font=('Segoe UI Semibold', 10),
-                     bordercolor=C_LINE)
-        st.map('Treeview.Heading', background=[('active', '#1f3a73')])
-        st.configure('Glow.Horizontal.TProgressbar', troughcolor=C_FIELD, background=C_ACCENT, bordercolor=C_LINE,
-                     lightcolor=C_GLOW, darkcolor=C_ACCENT, thickness=14)
-        st.configure('TScale', background=C_BG, troughcolor=C_FIELD)
-        st.configure('TScrollbar', background=C_PANEL, troughcolor=C_BG, arrowcolor=C_TEXT, bordercolor=C_LINE)
-        st.configure('TPanedwindow', background=C_BG)
+        from faceforge.ui_style import apply
+        theme = self.cfg.get('theme', 'original')
+        C_BG, C_PANEL, C_FIELD, C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = THEME_PALETTES.get(theme, THEME_PALETTES['original'])
+        self.grade_colors = apply(self.root, theme)
 
     def header(self, parent=None):
         parent = parent or self.root
-        h = ttk.Frame(parent, style='Head.TFrame', padding=(10, 6))
+        h = ttk.Frame(parent, style='Head.TFrame', padding=(16, 10))
         h.pack(fill='x')
         logo = os.path.join(HERE, 'assets', 'logo.png')
         if os.path.exists(logo):
             try:
                 from PIL import Image, ImageTk
                 im = Image.open(logo).convert('RGBA')
-                im.thumbnail((78, 78))
+                im.thumbnail((64, 64))
                 self._logo = ImageTk.PhotoImage(im)
                 ttk.Label(h, image=self._logo, style='Head.TLabel').pack(side='left', padx=(0, 12))
             except Exception:                  # noqa: BLE001 (logo is decoration)
@@ -803,7 +811,7 @@ class App:
         ttk.Label(txt, text=self.t('title').split('– ')[-1], style='HeadSub.TLabel').pack(anchor='w')
         right = ttk.Frame(h, style='Head.TFrame')
         right.pack(side='right', anchor='ne')
-        ttk.Label(right, text=f"{VERSION}\n{self.t('title').split('– ')[-1]}",
+        ttk.Label(right, text=VERSION,
                   style='HeadVer.TLabel', justify='right').pack(anchor='e')
         ttk.Button(right, text=self.t('donate'), style='Donate.TButton',
                    command=lambda: webbrowser.open(DONATE_URL)).pack(anchor='e', pady=(6, 0))
@@ -848,10 +856,14 @@ class App:
         self.root.bind('<Shift-Button-4>', self._main_mousewheel)
         self.root.bind('<Shift-Button-5>', self._main_mousewheel)
         self.header(self.main_content)
+        from faceforge.performance_ui import ResourceGraph
+        self.resource_graph = ResourceGraph(self.main_content, self.t)
         nb = ttk.Notebook(self.main_content)
-        nb.pack(fill='both', expand=True, padx=6, pady=6)
+        nb.pack(fill='both', expand=True, padx=12, pady=10)
         p, s, projects, assets = (ttk.Frame(nb) for _ in range(4))
         self.project_notebook, self.project_photo_tab = nb, p
+        if self.cfg.get('performance', {}).get('monitor'):
+            self.resource_graph.pack(before=nb, fill='x', padx=12, pady=(8, 0))
         nb.add(p, text=self.t('tab_photos'))
         nb.add(projects, text=self.t('pm_projects'))
         nb.add(assets, text=self.t('ab_tab'))
@@ -861,6 +873,7 @@ class App:
         self.projects.build(projects)
         from faceforge.asset_browser import AssetBrowser
         self.asset_browser = AssetBrowser(self, assets, nb, p, HERE)
+        self.asset_browser.frame.after(1200, lambda browser=self.asset_browser: browser.detect_packs('startup'))
         nb.bind('<<NotebookTabChanged>>', self._schedule_main_scroll, add='+')
         self._schedule_main_scroll()
 
@@ -1002,6 +1015,10 @@ class App:
         self.dbeard_var = tk.StringVar(value=beard_label(self.cfg.get('donor_beard', 'auto'), self.cfg['lang']))
         ttk.Combobox(opt, textvariable=self.dbeard_var, width=11, state='readonly',
                      values=beard_labels(self.cfg['lang'])).pack(side='left', padx=(2, 12))
+        ttk.Label(opt, text=self.t('pack_beard_colour')).pack(side='left')
+        self.beard_colour_var = tk.StringVar(value=colour_label(self.cfg.get('beard_colour', ''), self.cfg['lang']))
+        ttk.Combobox(opt, textvariable=self.beard_colour_var, width=12, state='readonly',
+                     values=colour_labels(self.cfg['lang'])).pack(side='left', padx=(2, 12))
         self.rec_var = tk.BooleanVar(value=self.cfg['recolour'])
         ttk.Checkbutton(opt, text=self.t('recolour'), variable=self.rec_var).pack(side='left', padx=4)
         ttk.Label(opt, text=self.t('scalp_mode')).pack(side='left')
@@ -1126,7 +1143,7 @@ class App:
         ttk.Label(g, text=self.t('audit_hint'), style='Hint.TLabel', wraplength=650,
                   justify='left').grid(row=7, column=1, columnspan=3, sticky='w')
         ttk.Label(g, text=self.t('memory_limit')).grid(row=8, column=0, sticky='w', pady=(10, 2))
-        memory_keys = ('dynamic', '2', '4', '6', '8')
+        memory_keys = ('dynamic', '2', '4', '6', '8', '16')
         self.memory_labels = {self.t('memory_' + k): k for k in memory_keys}
         selected_memory = str(self.cfg.get('memory_limit_gb', 'dynamic'))
         if selected_memory not in memory_keys:
@@ -1149,6 +1166,23 @@ class App:
                    ).grid(row=12, column=3, padx=2)
         ttk.Button(g, text=self.t('save'), style='Accent.TButton',
                    command=self.save_settings).grid(row=13, column=0, sticky='w', pady=12)
+        from faceforge.face_packs import DEFAULTS as PACK_DEFAULTS
+        pack = ttk.LabelFrame(g, text=self.t('pack_title'), padding=8)
+        pack.grid(row=16, column=0, columnspan=4, sticky='ew', pady=8)
+        values = dict(PACK_DEFAULTS, **self.cfg.get('face_packs', {}))
+        self.pack_vars = {}
+        for index, key in enumerate(k for k in PACK_DEFAULTS if k != 'mode'):
+            variable = tk.BooleanVar(value=values[key])
+            self.pack_vars[key] = variable
+            label = 'pack_confirm_setting' if key == 'confirm' else 'pack_' + key
+            ttk.Checkbutton(pack, text=self.t(label), variable=variable).grid(row=index // 2, column=index % 2, sticky='w')
+        self.pack_modes = {self.t('pack_' + key): key for key in ('all', 'new', 'manual')}
+        self.pack_mode_var = tk.StringVar(value=self.t('pack_' + values.get('mode', 'manual')))
+        ttk.Label(pack, text=self.t('pack_mode')).grid(row=4, column=0, sticky='w')
+        ttk.Combobox(pack, textvariable=self.pack_mode_var, values=list(self.pack_modes), state='readonly').grid(row=4, column=1, sticky='w')
+        from faceforge.performance_ui import SettingsPanel
+        self.performance_panel = SettingsPanel(g, self)
+        self.performance_panel.grid(row=17, column=0, columnspan=4, sticky='ew', pady=8)
         self.set_status = ttk.Label(g, text='')
         self.set_status.grid(row=13, column=1, sticky='w')
         ttk.Button(g, text=self.t('wizard'), command=self.open_wizard).grid(row=13, column=2, columnspan=2,
@@ -1310,6 +1344,7 @@ class App:
                             T['hair_base'][0]: '', T['hair_base'][1]: ''}.get(h, h)
         self.cfg['recolour'] = bool(self.rec_var.get())
         self.cfg['hair_colour'] = colour_key(self.colour_var.get())
+        self.cfg['beard_colour'] = colour_key(self.beard_colour_var.get())
         self.cfg['scalp_mode'] = self.scalp_labels.get(self.scalp_var.get(), 'auto')
         self.cfg['donor_beard'] = beard_key(self.dbeard_var.get())
         self.cfg['reshape'] = bool(self.shape_var.get())
@@ -1324,12 +1359,20 @@ class App:
         self.cfg['layout'] = next((k for k in 'ABC' if self.t('layout_' + k) == self.layout_var.get()), 'C')
         self.cfg['sider_dir'] = self.sider_var.get().strip()
         self.cfg['sound'] = bool(self.sound_var.get())
+        self.cfg['face_packs'] = {key: bool(var.get()) for key, var in self.pack_vars.items()}
+        self.cfg['face_packs']['mode'] = self.pack_modes.get(self.pack_mode_var.get(), 'manual')
+        self.cfg['performance'] = self.performance_panel.values()
         self.cfg['sound_file'] = self.sound_file_var.get().strip()
         self.cfg['theme'] = self.theme_labels.get(self.theme_var.get(), 'original')
 
     @staticmethod
     def task_environment(cfg, **extra):
         env = dict(os.environ, FACEFORGE_FACES=os.pathsep.join(cfg.get('faces', [])), **extra)
+        from faceforge.performance import environment, threads
+        env.update(environment(cfg.get('performance')))
+        count = str(threads(cfg.get('performance')))
+        env['OMP_NUM_THREADS'] = count
+        env['OPENBLAS_NUM_THREADS'] = count
         env['FACEFORGE_MEMORY_LIMIT_GB'] = str(cfg.get('memory_limit_gb', 'dynamic'))
         return env
 
@@ -1556,7 +1599,7 @@ class App:
         def work():
             try:
                 from faceforge.imageprep import enhance_photo
-                enhance_photo(src, dest)
+                enhance_photo(src, dest, self.cfg.get('performance'))
                 self.root.after(0, lambda: done())
             except Exception as e:
                 error = str(e)
@@ -1843,7 +1886,7 @@ class App:
                     from faceforge.imageprep import enhance_photo
                     import hashlib
                     key = hashlib.sha256(os.fsencode(source) + str(os.stat(source).st_mtime_ns).encode()).hexdigest()
-                    source = enhance_photo(source, os.path.join(HERE, 'cache', 'enhanced', key + '.png'))
+                    source = enhance_photo(source, os.path.join(HERE, 'cache', 'enhanced', key + '.png'), self.cfg.get('performance'))
                 grade, reasons, _ = check(load_rgb(source), mini=mini)
                 self.q.put(('enhanced_photo', item, source))
             except Exception as ex:            # noqa: BLE001 (unreadable file)
@@ -2147,6 +2190,8 @@ class App:
             cmd.append('--keep-hair-colour')
         elif cfg.get('hair_colour'):
             cmd += ['--hair-colour', cfg['hair_colour']]
+        if cfg.get('beard_colour'):
+            cmd += ['--beard-colour', cfg['beard_colour']]
         if cfg.get('donor_beard', 'auto') != 'auto':
             cmd += ['--donor-beard', cfg['donor_beard']]
         if not cfg['reshape']:
@@ -2165,6 +2210,7 @@ class App:
 
     # ------------------------------------------------------------ touch-up
     def touch_up(self):
+        self.asset_browser.detect_packs('editor')
         sel = self.tree.selection()
         if not sel:
             return
@@ -2202,7 +2248,7 @@ class App:
         dlg = self._face_editor = tk.Toplevel(self.root)
         dlg.title(self.t('touch_title', id=r['id'], name=r['name']))
         sw, sh = dlg.winfo_screenwidth(), dlg.winfo_screenheight()
-        W, H = min(1220, sw - 40), min(860, sh - 90)      # fit small / scaled screens
+        W, H = min(1480, sw - 40), min(1000, sh - 90)      # fit small / scaled screens
         dlg.geometry(f'{W}x{H}+{max(0, (sw - W) // 2)}+{max(0, (sh - H) // 2 - 20)}')
         dlg.minsize(min(W, 760), min(H, 480))
         dlg.transient(self.root)
@@ -2226,7 +2272,7 @@ class App:
         preview.pack(fill='both', expand=True)
         preview_status = ttk.Label(left, style='Hint.TLabel')
         preview_status.pack(anchor='w')
-        gallery_visible = tk.BooleanVar(value=True)
+        gallery_visible = tk.BooleanVar(value=H >= 760)
         tiles_box = ttk.LabelFrame(left, padding=4)
 
         def toggle_gallery():
@@ -2683,6 +2729,9 @@ class App:
         db_v = tk.StringVar(value=beard_label(info.get('donor_beard', 'auto'), self.cfg['lang']))
         ttk.Combobox(rb, textvariable=db_v, width=18, state='readonly',
                      values=beard_labels(self.cfg['lang'])).pack(anchor='w')
+        ttk.Label(rb, text=self.t('pack_beard_colour')).pack(anchor='w', pady=(4, 0))
+        beard_col_v = tk.StringVar(value=colour_label(info.get('beard_colour', ''), self.cfg['lang']))
+        ttk.Combobox(rb, textvariable=beard_col_v, width=18, state='readonly', values=colour_labels(self.cfg['lang'])).pack(anchor='w')
         rec_v = tk.BooleanVar(value=info.get('recolour', True))
         ttk.Checkbutton(rb, text=self.t('recolour'), variable=rec_v).pack(anchor='w')
         ttk.Label(rb, text=self.t('scalp_mode')).pack(anchor='w', pady=(4, 0))
@@ -2765,26 +2814,29 @@ class App:
 
         def rebuild_settings():
             return (base_v.get(), hair_v.get(), rec_v.get(), shp_v.get(), flame_v.get(),
-                    geometry_light_v.get(), scalp_v.get(), col_v.get(), db_v.get())
+                    geometry_light_v.get(), scalp_v.get(), col_v.get(), db_v.get(), beard_col_v.get())
 
         saved_settings = rebuild_settings()
-        build_variables = (base_v, hair_v, rec_v, shp_v, flame_v, geometry_light_v, scalp_v, col_v, db_v)
+        build_variables = (base_v, hair_v, rec_v, shp_v, flame_v, geometry_light_v, scalp_v, col_v, db_v, beard_col_v)
         if project:
             stored_build = stored_draft.get('build', ())
+            if len(stored_build) == len(build_variables) - 1:
+                stored_build = (*stored_build, '' if stored_draft.get('build_codes') else colour_label('', self.cfg['lang']))
             if len(stored_build) == len(build_variables):
                 if stored_draft.get('build_codes'):
-                    b, h, rec, shp, flame, light, scalp, colour, beard = stored_build
+                    b, h, rec, shp, flame, light, scalp, colour, beard, beard_colour = stored_build
                     hair_codes = {code: label for label, code in modes.items()}
                     stored_build = (self.t('base_auto') if b == 'auto' else b, hair_codes.get(h, h),
                                     rec, shp, flame and flame_available, light, self.t('scalp_' + scalp),
-                                    colour_label(colour, self.cfg['lang']), beard_label(beard, self.cfg['lang']))
+                                    colour_label(colour, self.cfg['lang']), beard_label(beard, self.cfg['lang']),
+                                    colour_label(beard_colour, self.cfg['lang']))
                 for variable, value in zip(build_variables, stored_build):
                     variable.set(value)
 
             def build_codes():
-                b, h, rec, shp, flame, light, scalp, colour, beard = rebuild_settings()
+                b, h, rec, shp, flame, light, scalp, colour, beard, beard_colour = rebuild_settings()
                 return (base_key(b), modes.get(h, h), rec, shp, flame, light,
-                        self.scalp_labels.get(scalp, 'auto'), colour_key(colour), beard_key(beard))
+                        self.scalp_labels.get(scalp, 'auto'), colour_key(colour), beard_key(beard), colour_key(beard_colour))
 
             rebuild_capture['draft_selection'] = build_codes
             for variable in build_variables:
@@ -2801,7 +2853,7 @@ class App:
                        use_flame=flame_v.get(),
                        geometry_light=geometry_light_v.get(),
                        scalp_mode=self.scalp_labels.get(scalp_v.get(), 'auto'),
-                       hair_colour=colour_key(col_v.get()), donor_beard=beard_key(db_v.get()))
+                       hair_colour=colour_key(col_v.get()), beard_colour=colour_key(beard_col_v.get()), donor_beard=beard_key(db_v.get()))
             cfg['render_result'] = True
             cfg['render_hair'] = cfg['render_hair'] or os.path.isfile(
                 os.path.join(player_out, r['id'] + '_haar_vorschlaege.png'))

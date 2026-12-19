@@ -8,7 +8,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from .update_installer import InstallerError, STATE, check_backup, inside, latest_history, prepare
-from .updates import download_folder, download_release
+from .updates import download_folder, download_selective
 
 
 def text_colours(widget):
@@ -76,7 +76,7 @@ class UpdateUI:
         destination = self.downloads()
 
         def work(cancelled):
-            archive = download_release(release, destination, repository, cancelled)
+            archive = download_selective(release, destination, repository, self.directory, cancelled)
             data = prepare(self.directory, archive, release['version'], cancelled)
             return archive, data
 
@@ -143,6 +143,14 @@ class UpdateUI:
         size = archive.stat().st_size / 1024**2
         ttk.Label(frame, text=self.t('summary', current=self.version, version=data['version'],
                                       size=f'{size:.2f}'), justify='left').pack(anchor='w')
+        comparison = data.get('comparison', {})
+        if comparison:
+            text = tk.Text(frame, height=9, width=62, wrap='word', **text_colours(win))
+            for key in ('changed', 'added', 'unchanged', 'protected'):
+                names = comparison.get(key, [])
+                text.insert('end', f'{key.upper()} ({len(names)})\n' + '\n'.join(names) + '\n\n')
+            text.configure(state='disabled')
+            text.pack(fill='both', expand=True, pady=8)
         notes = data.get('notes') or ((self.release or {}).get('notes', '') if expected else '')
         if notes:
             text = tk.Text(frame, height=9, width=62, wrap='word', **text_colours(win))

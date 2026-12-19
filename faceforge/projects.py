@@ -177,7 +177,7 @@ def validate_draft(draft):
     build = draft.get('build', ())
     if not isinstance(build, (list, tuple)) or any(not isinstance(value, (str, bool)) for value in build):
         raise ValueError('invalid build draft')
-    if draft.get('build_codes') and (len(build) != 9 or build[6] not in ('auto', 'photo', 'donor')):
+    if draft.get('build_codes') and (len(build) not in (9, 10) or build[6] not in ('auto', 'photo', 'donor')):
         raise ValueError('invalid build codes')
 
 

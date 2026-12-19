@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.49.2** · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b1** (Beta 1) · Windows 64-bit · PES 2021 / Football Life
 
 ## Download und Start / Download and start
 
@@ -13,6 +13,17 @@ Use a new writable folder for this beta, then select your face folders in Settin
 **Eigene PES-Face-Ordner sind erforderlich.** Game files, Player.bin and player photos
 are not included. Player.bin is optional. The program fits existing PES head and hair
 assets to photos. FLAME supports the head fit and does not replace the required PES assets.
+
+## Neu in 0.50 Beta 1 / Changes in 0.50 Beta 1
+
+- **Assets:** Face-Pack-Verwaltung mit selektivem Einlesen, Inhaltsdubletten, Bartfilter, Farbvergleich, Presets und Qualitätsbericht. Native Inhalte werden zunächst nur indexiert. Der Bericht kann fehlende Texturen aus eindeutig passenden Original-FPK-Spendern nach Bestätigung ergänzen.
+- **Bedienoberfläche:** aktualisierte drei Themes, zentrale Tk-Styles, großzügigere Editor-Vorschau, Statusfarben und modernisierte Dialograhmen. Die 27 Sprachressourcen bleiben erhalten.
+- **Leistung:** CPU/OpenCL-Automatik für passende Bildoperationen, optionaler GPU-Modus und CPU-Fallback; bis zu 16 GB Arbeitsbudget für speicherintensive Haarberechnungen, begrenzter Vorschaucache und zuschaltbares CPU/GPU/RAM-Diagramm.
+- **Smart Updates:** Datei-Dry-Run, SHA-256-Vergleich, Sicherung und Installation tatsächlich geänderter Programmdateien. Ein optionales öffentliches Release-Manifest ermöglicht den Download nur der fehlenden/geänderten Dateien; ältere Releases verwenden das ZIP.
+
+- **EN:** Selective native face-pack indexing, hair/beard colour preview and presets, quality reports and confirmed missing-texture repair. Updated themes and editor layout, CPU/OpenCL selection, resource monitor, 16 GB memory budget and manifest-driven selective updates.
+
+[Handbuch / Guide](docs/FaceForge-050.md) · [Bestandsaufnahme / Audit](docs/Phase-4-5-Audit.md)
 
 ## Neu in 0.49 / Changes in 0.49
 

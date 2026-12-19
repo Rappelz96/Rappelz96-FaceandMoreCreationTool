@@ -38,6 +38,103 @@ REQUIRED = {'faceforge.pyw', 'faceforge/__init__.py', 'faceforge/update_installe
             'faceforge/update_messages.json', 'update.bat', 'start_faceforge.bat'}
 REQUIRED |= {f'lang/{code}.json' for code in (
     'bg cs da el es et fi fr hr hu it lt lv nl no pl pt ro ru sk sl sr sv tr uk'.split())}
+KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
+    'docs/asset-browser.md',
+    'docs/face-editor-v046.md',
+    'docs/faceforge-050.md',
+    'docs/face-projekte-v047.md',
+    'docs/github-updates.md',
+    'docs/phase-4-5-audit.md',
+    'docs/teamarchive.md',
+    'docs/update-und-blender-hinweise.md',
+    'docs/update-v045.md',
+    'faceforge/__init__.py',
+    'faceforge/asset_browser.py',
+    'faceforge/asset_catalog.py',
+    'faceforge/blender_export.py',
+    'faceforge/delivery.py',
+    'faceforge/depth.py',
+    'faceforge/editor.py',
+    'faceforge/editor_preview.py',
+    'faceforge/exports.py',
+    'faceforge/face_packs.py',
+    'faceforge/flame_prior.py',
+    'faceforge/hair.py',
+    'faceforge/hairmatch.py',
+    'faceforge/head.py',
+    'faceforge/imageprep.py',
+    'faceforge/job_errors.py',
+    'faceforge/job_messages.json',
+    'faceforge/landmarks.py',
+    'faceforge/pack_ui.py',
+    'faceforge/performance.py',
+    'faceforge/performance_ui.py',
+    'faceforge/photocheck.py',
+    'faceforge/phototex.py',
+    'faceforge/players.py',
+    'faceforge/project_faces.py',
+    'faceforge/project_ui.py',
+    'faceforge/projects.py',
+    'faceforge/quality.py',
+    'faceforge/raster.py',
+    'faceforge/repair.py',
+    'faceforge/reshape.py',
+    'faceforge/scalp.py',
+    'faceforge/setupcheck.py',
+    'faceforge/sidephoto.py',
+    'faceforge/skinlight.py',
+    'faceforge/skinstage.py',
+    'faceforge/sliders.py',
+    'faceforge/teams.py',
+    'faceforge/ui_style.py',
+    'faceforge/update_installer.py',
+    'faceforge/update_messages.json',
+    'faceforge/update_ui.py',
+    'faceforge/updates.py',
+    'lang/bg.json',
+    'lang/cs.json',
+    'lang/da.json',
+    'lang/de.json',
+    'lang/el.json',
+    'lang/en.json',
+    'lang/es.json',
+    'lang/et.json',
+    'lang/fi.json',
+    'lang/fr.json',
+    'lang/hr.json',
+    'lang/hu.json',
+    'lang/it.json',
+    'lang/lt.json',
+    'lang/lv.json',
+    'lang/nl.json',
+    'lang/no.json',
+    'lang/pl.json',
+    'lang/pt.json',
+    'lang/ro.json',
+    'lang/ru.json',
+    'lang/sk.json',
+    'lang/sl.json',
+    'lang/sr.json',
+    'lang/sv.json',
+    'lang/tr.json',
+    'lang/uk.json',
+    'pesfmt/__init__.py',
+    'pesfmt/__main__.py',
+    'pesfmt/face.py',
+    'pesfmt/fmdl.py',
+    'pesfmt/fpk.py',
+    'pesfmt/ftex.py',
+    'pesfmt/obj.py',
+    'pesfmt/preview.py',
+    'pesfmt/vertex.py',
+    'tools/hair_gallery.py',
+    'tools/import_flame.py',
+    'tools/install_update.py',
+    'tools/photo2face.py',
+    'tools/prerender.py',
+    'tools/retouch.py',
+    'tools/touchup.py',
+}
 MAX_BYTES = 2 * 1024**3
 MAX_FILES = 10000
 MAX_JSON = 8 * 1024**2
@@ -78,7 +175,9 @@ def program_path(value):
     if name in ROOT_FILES or name in ASSETS or re.fullmatch(r'assets/flags/[a-z]{2}\.png', name):
         return path
     if (top not in CODE_DIRS or len(path.parts) < 2
-            or any(part.casefold() == '__pycache__' or part.startswith('.') for part in path.parts)
+            or path.name.casefold() == 'settings.json'
+            or any(part.casefold() in PROTECTED | {'__pycache__', 'hair', 'beard', 'minifaces', 'face-packs'}
+                   or part.startswith('.') for part in path.parts[1:-1])
             or path.suffix.casefold() not in {'.py', '.json', '.md', '.txt'}):
         raise InstallerError('invalid', value)
     return path
@@ -166,8 +265,13 @@ def manifest_data(raw, current):
         if name.casefold() in canonical or not isinstance(digest, str) or not DIGEST.fullmatch(digest):
             raise InstallerError('invalid', name)
         canonical.add(name.casefold())
-    if not REQUIRED <= canonical or 'FaceForge.pyw' not in files:
-        raise InstallerError('invalid', ', '.join(sorted(REQUIRED - canonical)))
+    required = REQUIRED
+    if latest >= version('0.50.0b1'):
+        required = required | {'faceforge/face_packs.py', 'faceforge/pack_ui.py', 'faceforge/quality.py',
+                               'faceforge/repair.py', 'faceforge/performance.py', 'faceforge/performance_ui.py',
+                               'faceforge/ui_style.py'}
+    if not required <= canonical or 'FaceForge.pyw' not in files:
+        raise InstallerError('invalid', ', '.join(sorted(required - canonical)))
     return raw
 
 
@@ -216,13 +320,36 @@ def unpack(archive, staging, current, expected=None, cancelled=lambda: False):
         return data
 
 
+def compare_files(root, files, cancelled=lambda: False):
+    """Classify only manifest-listed program files; never traverse user folders."""
+    result = {'changed': [], 'added': [], 'unchanged': [], 'protected': sorted(PROTECTED)}
+    known = set(KNOWN_PROGRAM)
+    state = inside(root, STATE + '/program-index.json')
+    if state.is_file() and (Path(root) / 'FaceForge.pyw').is_file():
+        index = json_data(state)
+        if isinstance(index, dict) and index.get('version') == str(app_version(Path(root) / 'FaceForge.pyw')):
+            known.update(name.casefold() for name in index.get('files', []) if isinstance(name, str))
+    for name, digest in files.items():
+        if cancelled():
+            raise InstallerError('cancelled')
+        program_path(name)
+        target = inside(root, name)
+        if target.exists() and not target.is_file():
+            raise InstallerError('invalid', name)
+        state = ('added' if not target.is_file() else
+                 'unchanged' if checksum(target, cancelled) == digest else 'changed')
+        if state == 'changed' and name.casefold() not in known and not re.fullmatch(r'assets/flags/[a-z]{2}\.png', name.casefold()):
+            raise InstallerError('invalid', 'Unknown existing file: ' + name)
+        result[state].append(name)
+    return result
+
+
 def prepare(root, archive, expected=None, cancelled=lambda: False):
     with tempfile.TemporaryDirectory(prefix='faceforge-validate-') as folder:
         current = app_version(Path(root) / 'FaceForge.pyw')
         result = unpack(archive, Path(folder), current, expected, cancelled)
         migration_steps(current, version(result['version']), result.get('migrations', []))
-        for name in result['files']:
-            inside(root, name)
+        result['comparison'] = compare_files(root, result['files'], cancelled)
         return result
 
 
@@ -271,19 +398,19 @@ def user_roots(root):
     return roots
 
 
-def backup(root, names, current, cancelled=lambda: False, *, legacy_user_snapshot=False):
+def backup(root, names, current, cancelled=lambda: False, *, legacy_user_snapshot=False, include_settings=True):
     key = uuid.uuid4().hex
     target = inside(root, f'{STATE}/backups/{key}')
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.backup-', dir=target.parent.parent) as folder:
         working = Path(folder) / key
         working.mkdir()
-        data = _backup(root, working, key, names, current, cancelled, legacy_user_snapshot)
+        data = _backup(root, working, key, names, current, cancelled, legacy_user_snapshot, include_settings)
         working.rename(target)
     return target, data
 
 
-def _backup(root, target, key, names, current, cancelled, legacy_user_snapshot):
+def _backup(root, target, key, names, current, cancelled, legacy_user_snapshot, include_settings):
     objects = target / 'objects'
     objects.mkdir()
     program, settings, external = {}, {}, {}
@@ -308,7 +435,7 @@ def _backup(root, target, key, names, current, cancelled, legacy_user_snapshot):
             raise InstallerError('backup_failed', name)
         program[name] = add(path) if path.is_file() else None
     config = inside(root, 'settings.json')
-    if config.is_file():
+    if include_settings and config.is_file():
         settings['settings.json'] = add(config)
     if legacy_user_snapshot:
         for entry in root.iterdir():
@@ -410,6 +537,8 @@ def migration_steps(current, target, declarations):
 
 
 def migrate(root, plan):
+    if not plan:
+        return
     path = inside(root, 'settings.json')
     if not path.is_file():
         return
@@ -508,19 +637,19 @@ def apply(root, archive, progress=lambda _: None, expected=None, verify_runtime=
             upgraded = version(data['version'])
             plan = migration_steps(current, upgraded, data.get('migrations', []))
             progress('prepare')
-            for name in data['files']:
-                inside(root, name)
+            comparison = compare_files(root, data['files'], cancelled)
+            affected = comparison['changed'] + comparison['added']
             if cancelled():
                 raise InstallerError('cancelled')
             progress('backup')
-            saved = backup(root, data['files'], current, cancelled)
+            saved = backup(root, affected, current, cancelled, include_settings=bool(plan))
             if cancelled():
                 raise InstallerError('cancelled')
             journal = inside(root, STATE + '/pending.json')
             write_json(journal, {'backup': saved[1]['id']})
             try:
                 progress('install')
-                for name in sorted(data['files'], key=lambda name: name == 'FaceForge.pyw'):
+                for name in sorted(affected, key=lambda name: name == 'FaceForge.pyw'):
                     replace_file(staging / name, inside(root, name))
                 progress('migrate')
                 migrate(root, plan)
@@ -530,11 +659,14 @@ def apply(root, archive, progress=lambda _: None, expected=None, verify_runtime=
                         raise InstallerError('invalid', name)
                 if verify_runtime:
                     verify_runtime(root)
+                write_json(inside(root, STATE + '/program-index.json'),
+                           {'version': str(upgraded), 'files': sorted(data['files'])})
             except Exception:
                 _recover_interrupted(root)
                 raise
             journal.unlink()
-            safe_log(root, 'installed', version=str(upgraded), previous=str(current), backup=saved[1]['id'])
+            safe_log(root, 'installed', version=str(upgraded), previous=str(current), backup=saved[1]['id'], changed=affected,
+                     unchanged=comparison['unchanged'])
             progress('complete')
             return saved[1]['id']
         except Exception as error:
@@ -552,7 +684,7 @@ def restore(root, key, progress=lambda _: None, verify_runtime=None):
         current = app_version(root / 'FaceForge.pyw')
         progress('backup')
         legacy = bool(data['external'] or set(data['settings']) - {'settings.json'})
-        safety = backup(root, data['program'], current, legacy_user_snapshot=legacy)
+        safety = backup(root, data['program'], current, legacy_user_snapshot=legacy, include_settings=bool(data['settings']))
         journal = inside(root, STATE + '/pending.json')
         write_json(journal, {'backup': safety[1]['id'], 'restore_user': True})
         try:

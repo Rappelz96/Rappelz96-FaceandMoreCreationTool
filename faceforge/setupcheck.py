@@ -87,6 +87,9 @@ def inspect_face_folder(face_dir, roots=()):
                     continue
                 match = re.search(r'/face/real/([^/]+)/sourceimages/', normalized, re.I)
                 texture_id = match.group(1) if match else pid
+                if texture_id in ('.', '..') or any(char in texture_id for char in '\\:*?'):
+                    issues.append(f'invalid texture reference {normalized}')
+                    continue
                 stem = os.path.basename(normalized)
                 key = (texture_id, stem.lower())
                 if key in checked:

@@ -8,7 +8,7 @@ from zipfile import BadZipFile, ZipFile
 from zlib import error as ZlibError
 
 from faceforge import update_installer as installer
-from faceforge.updates import check_release, download_folder, download_release, _TEXT
+from faceforge.updates import check_release, download_folder, download_release, download_selective, _TEXT
 
 
 class UpdateTests(unittest.TestCase):
@@ -70,6 +70,29 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(self.project.read_text(encoding='utf-8'), 'Project edited after upgrade')
         self.assertEqual([event['event'] for event in installer.latest_history(self.root)], ['installed', 'restored'])
 
+    def test_selective_update_preserves_unchanged_program_and_user_assets(self):
+        with ZipFile(self.package) as archive:
+            path = self.root / 'faceforge/editor.py'
+            path.parent.mkdir()
+            path.write_bytes(archive.read('faceforge/editor.py'))
+        original_stat = path.stat().st_mtime_ns
+        assets = [self.root / name for name in ('Faces/hair.ftex', 'Faces/beard.ftex', 'Data/minifaces/player_1.dds',
+                  'Data/Presets/custom.json', 'Output/export.dds', 'models/custom.bin')]
+        for asset in assets:
+            asset.parent.mkdir(parents=True, exist_ok=True)
+            asset.write_bytes(str(asset).encode())
+        before = {asset: asset.read_bytes() for asset in assets}
+        comparison = installer.prepare(self.root, self.package)['comparison']
+        self.assertIn('faceforge/editor.py', comparison['unchanged'])
+        key = installer.apply(self.root, self.package)
+        _, backup = installer.check_backup(self.root, key)
+        self.assertNotIn('faceforge/editor.py', backup['program'])
+        self.assertEqual(path.stat().st_mtime_ns, original_stat)
+        self.assertEqual({asset: asset.read_bytes() for asset in assets}, before)
+        installer.restore(self.root, key)
+        self.assertEqual(path.stat().st_mtime_ns, original_stat)
+        self.assertEqual({asset: asset.read_bytes() for asset in assets}, before)
+
     def test_update_does_not_read_user_library_or_external_output(self):
         external = self.base / 'external output'
         external.mkdir()
@@ -121,7 +144,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_version_errors_and_minimum(self):
         for current, changes, code in [
-                (self.release, {}, 'not_newer'), (self.release + '.1', {}, 'not_newer'),
+                (self.release, {}, 'not_newer'), (self.release + '.post1', {}, 'not_newer'),
                                        ('0.44', {'version': 'oops'}, 'invalid'),
                                        ('0.44', {'minimum': '0.46'}, 'incompatible'),
                                        ('0.44', {'migrations': []}, 'incompatible')]:
@@ -188,6 +211,42 @@ class UpdateTests(unittest.TestCase):
         with self.assertRaises(installer.InstallerError):
             installer.restore(self.root, key)
         self.assertEqual(str(installer.app_version(self.root / 'FaceForge.pyw')), self.release)
+
+
+    def test_manifest_download_only_fetches_changed_files(self):
+        import hashlib
+        from urllib.parse import unquote
+        repo = 'owner/faceforge'
+        manifest_url = 'https://github.com/owner/faceforge/releases/download/v' + self.release + '/FaceForge-Update-Manifest.json'
+        with ZipFile(self.package) as source:
+            manifest = source.read(installer.MANIFEST)
+            payload = {name: source.read(name) for name in source.namelist() if name != installer.MANIFEST}
+        local = self.root / 'faceforge/editor.py'
+        local.parent.mkdir(exist_ok=True)
+        local.write_bytes(payload['faceforge/editor.py'])
+        requests = []
+        class Download(io.BytesIO):
+            def __init__(self, value, url):
+                super().__init__(value)
+                self.url = url
+            def geturl(self):
+                return self.url
+        def opener(request, **_):
+            url = request.full_url
+            requests.append(url)
+            if url == manifest_url:
+                return Download(manifest, url)
+            file = unquote(url.split('/v' + self.release + '/', 1)[1])
+            return Download(payload[file], url)
+        release = dict(version='v' + self.release, filename='FaceForge-Update.zip',
+                       manifest_asset=manifest_url, manifest_digest='sha256:' + hashlib.sha256(manifest).hexdigest())
+        obtained = download_selective(release, self.base, repo, self.root, opener=opener)
+        self.assertEqual(len(requests), len(payload))  # manifest + all but one file
+        self.assertFalse(any(url.endswith('/faceforge/editor.py') for url in requests))
+        self.assertIn('faceforge/editor.py', installer.prepare(self.root, obtained)['comparison']['unchanged'])
+        with self.assertRaises(installer.InstallerError):
+            download_selective(dict(release, manifest_digest='sha256:' + '0' * 64), self.base,
+                               repo, self.root, opener=opener)
 
 
 class DownloadTests(unittest.TestCase):

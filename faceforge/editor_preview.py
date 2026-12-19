@@ -63,7 +63,7 @@ class EditorPreview(ttk.Frame):
         self.note = self.t('no_preview')
         self.canvas = tk.Canvas(self, width=1, height=1, highlightthickness=0, bg=background)
         self.canvas.pack(fill='both', expand=True)
-        toolbar = ttk.Frame(self)
+        toolbar = ttk.Frame(self, padding=(6, 4), style='Toolbar.TFrame')
         toolbar.pack(fill='x')
         for label, command in (('−', lambda: self.change_zoom(1 / 1.25)),
                                ('+', lambda: self.change_zoom(1.25)),
@@ -77,7 +77,7 @@ class EditorPreview(ttk.Frame):
         for mode, key in (('off', 'preview'), ('side', 'ed_compare'), ('split', 'ed_split')):
             button = ttk.Radiobutton(modes, variable=self.mode, value=mode, text=self.t(key),
                                      command=self.view_changed)
-            button.pack(side='left', padx=3)
+            button.pack(side='left', padx=5, pady=3)
             if mode != 'off':
                 self.choices.append(button)
         legend = ttk.Frame(self)
@@ -179,5 +179,7 @@ class EditorPreview(ttk.Frame):
             x = width // 2 if mode == 'side' else round(width * self.divider)
             self.canvas.create_line(x, 0, x, height, fill=self.accent, width=2)
             if mode == 'split':
-                self.canvas.create_rectangle(x - 5, height // 2 - 13, x + 5, height // 2 + 13,
-                                             fill=self.accent, outline='')
+                self.canvas.create_oval(x - 10, height // 2 - 12, x + 10, height // 2 + 12,
+                                        fill=self.accent, outline='white', width=1)
+            self.canvas.create_line(x - 3, height // 2 - 3, x - 3, height // 2 + 3, fill='white', width=1)
+            self.canvas.create_line(x + 3, height // 2 - 3, x + 3, height // 2 + 3, fill='white', width=1)

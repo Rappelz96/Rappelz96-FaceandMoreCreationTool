@@ -68,7 +68,7 @@ def _nearest(a, b, chunk=2048):
     available = max(8 * 1024**2, int(_available_memory_bytes()))
     setting = os.environ.get('FACEFORGE_MEMORY_LIMIT_GB', 'dynamic').strip().lower()
     try:
-        cap = min(8, max(0.25, float(setting))) * 1024**3
+        cap = min(16, max(0.25, float(setting))) * 1024**3
     except ValueError:
         cap = 4 * 1024**3
     if setting == 'dynamic':
@@ -78,6 +78,9 @@ def _nearest(a, b, chunk=2048):
     # reduction another 8 bytes per pair; include both in the budget estimate.
     bytes_per_pair = 8 * (max(1, b.shape[1]) + 1)
     max_pairs = max(1, budget // bytes_per_pair)
+    # Higher user-selected budgets may reduce repeated allocation on large meshes.
+    if chunk == 2048 and setting != 'dynamic' and cap > 4 * 1024**3:
+        chunk = min(8192, int(2048 * cap / (4 * 1024**3)))
     chunk = min(chunk, max(1, max_pairs // max(1, len(b))))
     idx = np.empty(len(a), np.int64)
     dist = np.empty(len(a))

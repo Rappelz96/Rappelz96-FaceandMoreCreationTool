@@ -10,7 +10,7 @@ internal static class UpdateBootstrap
     private static readonly string[] Files = {
         "tools/install_update.py", "faceforge/__init__.py", "faceforge/editor.py",
         "faceforge/update_installer.py", "faceforge/updates.py", "faceforge/update_messages.json",
-        "faceforge/update_ui.py"
+        "faceforge/update_ui.py", "faceforge/ui_style.py"
     };
 
     [STAThread]

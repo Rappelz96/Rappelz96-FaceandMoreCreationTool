@@ -1,3 +1,22 @@
+# v0.50.0b1 – Hair, Quality, Packs & Performance
+
+## Deutsch
+
+- Erweiterte Haar- und Bartansicht mit Farbvergleich, Farbpresets, separater Bartfarbe für geeignete Texturen und Qualitätsbericht.
+- Selektives Einlesen von Packs und einzelnen Faces, automatische Erkennung, Inhaltsdubletten und dauerhaft gespeicherte Auswahl.
+- Sichere Ergänzung fehlender FTEX aus einem eindeutig passenden Original-FPK nach Bestätigung.
+- Datei-Dry-Run, SHA-256-Abgleich, selektive Sicherung und Installation; optionale Manifest-Downloads.
+- Modernisierte Tk-Oberfläche, drei Themes, größere Editor-Vorschau, 27 Sprachressourcen.
+- CPU/GPU/Automatik, vorhandenes OpenCL, CPU-Fallback, CPU-Parallelität, Cache-Limit, RAM-Arbeitsbudget bis 16 GB und optionales CPU/GPU/RAM-Verlaufsdiagramm.
+
+## English
+
+- Advanced hair and beard browsing, colour comparison and presets, independently referenced beard textures, quality reports and safe missing-texture repair.
+- Selective face-pack indexing, content duplicate checks, automatic recognition and persistent preferences.
+- File dry-run, SHA-256 comparison, selective backup and installation with optional manifest downloads.
+- Refreshed Tk design, all three themes, larger editor preview and 27 language resources.
+- Automatic/CPU/GPU processing, OpenCL and CPU fallback, CPU parallelism, preview cache budget, 16 GB RAM option and optional CPU/GPU/RAM chart.
+
 # v0.49.2
 
 - Update backups now cover only replaced program files and the settings file needed for rollback. Personal libraries, projects, models and output folders remain in place.

@@ -82,11 +82,18 @@ def check_release(repository, current, include_prereleases=True, opener=urlopen)
                   if isinstance(candidate, dict) and isinstance(candidate.get('name'), str)
                   and candidate['name'].lower().endswith('-update.zip')
                   and release_asset(candidate.get('browser_download_url'), repo)), None)
+    manifest = next((candidate for candidate in release.get('assets', []) or []
+                     if isinstance(candidate, dict) and isinstance(candidate.get('name'), str)
+                     and candidate['name'].lower().endswith('-update-manifest.json')
+                     and release_asset(candidate.get('browser_download_url'), repo)
+                     and re.fullmatch(r'sha256:[0-9a-f]{64}', candidate.get('digest') or '')), None)
     return {'state': 'available' if latest > installed else 'current', 'version': tag,
             'url': f'https://github.com/{repo}/releases/tag/{quote(tag, safe="")}',
             'asset': asset['browser_download_url'] if asset else None,
             'filename': asset['name'] if asset else None,
             'digest': asset.get('digest') if asset else None,
+            'manifest_asset': manifest['browser_download_url'] if manifest else None,
+            'manifest_digest': manifest['digest'] if manifest else None,
             'notes': str(release.get('body') or '')[:12000]}
 
 def release_asset(url, repository):
@@ -171,6 +178,81 @@ def download_release(result, destination, repository, cancelled=lambda: False, o
         declared = result.get('digest')
         if isinstance(declared, str) and declared.startswith('sha256:') and declared[7:] != digest.hexdigest():
             raise InstallerError('invalid', 'GitHub archive digest')
+        target = destination / name
+        if target.exists():
+            target = destination / (uuid.uuid4().hex[:8] + '-' + name)
+        os.replace(temporary, target)
+        return target
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def download_selective(result, destination, repository, root, cancelled=lambda: False, opener=urlopen):
+    """Use a release manifest when offered, otherwise retain the public ZIP path.
+
+    Reconstruct a normal verified update ZIP locally from matching installed files
+    and SHA-256-verified source files at the release tag.
+    """
+    from zipfile import ZipFile, ZIP_DEFLATED
+    from .update_installer import (InstallerError, MAX_BYTES, MAX_JSON, MANIFEST, app_version,
+                                   compare_files, manifest_data, inside, version)
+    repo = repository_name(repository)
+    manifest_url = result.get('manifest_asset')
+    if not manifest_url:
+        return download_release(result, destination, repo, cancelled, opener)
+    digest = result.get('manifest_digest')
+    if not release_asset(manifest_url, repo) or not re.fullmatch(r'sha256:[0-9a-f]{64}', digest or ''):
+        raise InstallerError('invalid', 'release manifest')
+    root = Path(root).resolve()
+    name = result.get('filename')
+    if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9._-]+-Update\.zip', name, re.I):
+        raise InstallerError('invalid', 'update filename')
+
+    def fetch(url, limit, hosts):
+        if cancelled():
+            raise InstallerError('cancelled')
+        request = Request(url, headers={'User-Agent': 'FaceForge-Updater'})
+        with opener(request, timeout=30) as response:
+            final = urlsplit(response.geturl())
+            if final.scheme != 'https' or final.netloc.casefold() not in hosts:
+                raise InstallerError('invalid', 'download redirect')
+            content = bytearray()
+            while block := response.read(1024 * 1024):
+                if cancelled():
+                    raise InstallerError('cancelled')
+                content.extend(block)
+                if len(content) > limit:
+                    raise InstallerError('invalid', 'download size')
+            return bytes(content)
+
+    raw = fetch(manifest_url, MAX_JSON, {'github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com'})
+    if hashlib.sha256(raw).hexdigest() != digest[7:]:
+        raise InstallerError('invalid', 'release manifest digest')
+    data = manifest_data(json.loads(raw), app_version(root / 'FaceForge.pyw'))
+    if version(data['version']) != version(result['version']):
+        raise InstallerError('invalid', 'release manifest version')
+    comparison = compare_files(root, data['files'], cancelled)
+    unchanged = set(comparison['unchanged'])
+    destination = Path(destination)
+    with tempfile.NamedTemporaryFile(dir=destination, suffix='.part', delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        total = 0
+        with ZipFile(temporary, 'w', compression=ZIP_DEFLATED) as archive:
+            archive.writestr(MANIFEST, raw)
+            for path, expected in data['files'].items():
+                if cancelled():
+                    raise InstallerError('cancelled')
+                if path in unchanged:
+                    content = inside(root, path).read_bytes()
+                else:
+                    tag = quote(result['version'], safe='')
+                    source = f'https://raw.githubusercontent.com/{repo}/{tag}/{quote(path, safe="/")}'
+                    content = fetch(source, min(MAX_JSON, MAX_BYTES - total), {'raw.githubusercontent.com'})
+                total += len(content)
+                if total > MAX_BYTES or hashlib.sha256(content).hexdigest() != expected:
+                    raise InstallerError('invalid', path)
+                archive.writestr(path, content)
         target = destination / name
         if target.exists():
             target = destination / (uuid.uuid4().hex[:8] + '-' + name)

@@ -24,11 +24,13 @@ class AssetBrowser:
         self.preferences = Path(root) / 'Data' / 'asset-library.json'
         self.cache = Path(root) / 'cache' / 'asset-library'
         self.state = catalog.read_dict(self.preferences)
-        self.records = {}
+        self.records = catalog.read_dict(self.cache / 'index.json')
         self.available = []
         self.selected = None
         self.page = self.generation = self.detail_generation = 0
-        self.loaded = self.scanning = False
+        self.loaded, self.scanning = bool(self.records), False
+        self.detecting = False
+        self.last_roots = self.roots()
         self.stop = Event()
         self.events = SimpleQueue()
         self.work = ThreadPoolExecutor(max_workers=1, thread_name_prefix='FaceForge asset browser')
@@ -50,6 +52,8 @@ class AssetBrowser:
 
     def close(self, event):
         if event.widget is self.frame:
+            if getattr(self, 'pack_dialog', None) and self.pack_dialog.win.winfo_exists():
+                self.pack_dialog.close()
             self.stop.set()
             self.work.shutdown(wait=False, cancel_futures=True)
 
@@ -58,7 +62,38 @@ class AssetBrowser:
             return
         roots = self.roots()
         if not self.scanning and (not self.loaded or self.last_roots != roots):
-            self.refresh()
+            self.detect_packs()
+
+    def detect_packs(self, trigger=None):
+        from .face_packs import DEFAULTS, inventory
+        settings = dict(DEFAULTS, **self.app.cfg.get('face_packs', {}))
+        if (self.detecting or self.scanning or self.stop.is_set() or not settings['detect']
+                or not self.app.cfg.get('performance', {}).get('background', True)
+                or trigger and not settings[trigger]):
+            return
+        roots = self.roots()
+        if not roots:
+            return
+        self.detecting = True
+        def run():
+            try:
+                rows = inventory(roots, self.preferences.with_name('face-packs.json'), False,
+                                 cancelled=self.stop.is_set, indexed=self.records)
+                self.events.put(('discovered', (rows, settings)))
+            except Exception as error:
+                self.events.put(('discovery_error', str(error)))
+        self.work.submit(run)
+
+    def open_packs(self):
+        from .pack_ui import PackDialog
+        if getattr(self, 'pack_dialog', None) and self.pack_dialog.win.winfo_exists():
+            self.pack_dialog.win.lift()
+        else:
+            self.pack_dialog = PackDialog(self)
+
+    def quality_report(self):
+        from .pack_ui import show_quality
+        show_quality(self, [self.selected] if self.selected else list(self.records.values()))
 
     def roots(self):
         return tuple(line.strip() for line in self.app.faces_box.get('1.0', 'end').splitlines() if line.strip())
@@ -76,6 +111,9 @@ class AssetBrowser:
         left.pack(side='left', anchor='n', fill='y')
         ttk.Button(left, text=self.t('ab_faces'), command=lambda: self.switch('face')).pack(fill='x')
         ttk.Button(left, text=self.t('ab_hair'), command=lambda: self.switch('hair')).pack(fill='x', pady=(4, 0))
+        ttk.Button(left, text=self.t('ab_beard'), command=lambda: self.switch('beard')).pack(fill='x', pady=(4, 0))
+        ttk.Button(left, text=self.t('pack_title'), command=self.open_packs).pack(fill='x', pady=(4, 0))
+        ttk.Button(left, text=self.t('quality_title'), command=self.quality_report).pack(fill='x', pady=(4, 0))
         ttk.Label(left, text=self.t('pm_search')).pack(anchor='w', pady=(10, 0))
         ttk.Entry(left, textvariable=self.query, width=20).pack(fill='x')
         self.query.trace_add('write', self.filter_changed)
@@ -88,7 +126,7 @@ class AssetBrowser:
         self.orders = dict(zip(map(self.t, ('ab_id', 'ab_id_reverse', 'ab_recent', 'pm_newest')),
                                ('id', 'reverse', 'recent', 'newest')))
         self.dropdown(left, 'ab_sort', self.order, list(self.orders))
-        self.refresh_button = ttk.Button(left, text=self.t('ab_refresh'), command=self.refresh)
+        self.refresh_button = ttk.Button(left, text=self.t('ab_refresh'), command=self.open_packs)
         self.refresh_button.pack(fill='x', pady=(12, 4))
         self.rebuild_button = ttk.Button(left, text=self.t('ab_rebuild'), command=lambda: self.refresh(True))
         self.rebuild_button.pack(fill='x')
@@ -113,6 +151,7 @@ class AssetBrowser:
         entry.pack(fill='x')
         entry.bind('<Return>', lambda _event: self.save_category())
         ttk.Button(right, text=self.t('ab_save_category'), command=self.save_category).pack(fill='x')
+        ttk.Button(right, text=self.t('pack_colour_preview'), command=self.compare_colour).pack(fill='x', pady=(4, 0))
         self.status = ttk.Label(self.frame, wraplength=360)
         self.status.pack(side='bottom', fill='x')
         self.navigation = ttk.Frame(self.frame)
@@ -130,7 +169,7 @@ class AssetBrowser:
     def switch(self, mode):
         self.mode = mode
         self.colour_box.current(0)
-        self.colour_box.configure(state='readonly' if mode == 'hair' else 'disabled')
+        self.colour_box.configure(state='readonly' if mode in ('hair', 'beard') else 'disabled')
         self.categories()
         self.select(None)
         self.filter_changed()
@@ -138,7 +177,7 @@ class AssetBrowser:
     def categories(self):
         current = self.category.get()
         self.category_names = {self.t('hair_cat_all'): ''}
-        if self.mode == 'hair':
+        if self.mode in ('hair', 'beard'):
             self.category_names.update({self.t('ab_beard' if k == 'beard' else 'hair_cat_' + k): k
                                         for k in HAIR_TYPES})
         self.category_names.update({tag: tag for value in self.state.values()
@@ -157,8 +196,11 @@ class AssetBrowser:
         self.cancel_page()
         def run():
             try:
+                selected = [Path(record['path']) for record in self.records.values()] if rebuild else None
+                from .performance import threads
+                workers = min(4, threads(self.app.cfg.get('performance')))
                 value = catalog.scan(self.last_roots, self.cache, rebuild,
-                                     lambda i, n: self.events.put(('progress', (i, n))), self.stop.is_set)
+                                     lambda i, n: self.events.put(('progress', (i, n))), self.stop.is_set, selected=selected, workers=workers)
                 self.events.put(('scan', value))
             except Exception as error:
                 self.events.put(('error', str(error)))
@@ -170,6 +212,17 @@ class AssetBrowser:
         try:
             while True:
                 kind, value = self.events.get_nowait()
+                if kind == 'discovered':
+                    self.detecting = False
+                    rows, settings = value
+                    if rows and any(row['status'] in ('new', 'updated') for row in rows.values()):
+                        if settings['notify'] or settings['auto_import']:
+                            self.open_packs()
+                    continue
+                if kind == 'discovery_error':
+                    self.detecting = False
+                    self.status.configure(text=value)
+                    continue
                 if kind in ('scan', 'error'):
                     self.scanning = False
                     self.refresh_button.state(['!disabled'])
@@ -247,7 +300,7 @@ class AssetBrowser:
     def request_preview(self, record, size, widget, kind, generation):
         mode = self.mode
         def run():
-            image = catalog.preview(record, mode, size, self.cache)
+            image = catalog.preview(record, mode, size, self.cache, self.app.cfg.get('performance', {}).get('cache_mb', 256))
             self.events.put((kind, (generation, widget, image)))
         return self.work.submit(run)
 
@@ -271,7 +324,7 @@ class AssetBrowser:
         self.details.delete('1.0', 'end')
         if record:
             labels = [self.t('ab_beard' if k == 'beard' else 'hair_cat_' + k) for k in record['types']]
-            colour = catalog.hair_colour(record['colour'])
+            colour = catalog.hair_colour(record.get('beard_colour') if self.mode == 'beard' else record['colour'])
             if colour:
                 labels.append(self.t('ab_' + colour))
             if record['duplicate']:
@@ -313,6 +366,12 @@ class AssetBrowser:
             self.categories()
             self.filter_changed()
 
+    def compare_colour(self):
+        if not self.selected or not (self.selected.get('colour') or self.selected.get('beard_colour')):
+            return
+        from .pack_ui import show_colour_comparison
+        show_colour_comparison(self, self.selected)
+
     def use(self):
         record = self.selected
         if not record or self.use_button.instate(['disabled']):
@@ -322,6 +381,18 @@ class AssetBrowser:
             return
         self.record_preference({'recent': datetime.now(timezone.utc).isoformat()})
         target = self.app.base_var if self.mode == 'face' else self.app.hair_var
-        value = 'bald' if self.mode == 'hair' and 'hair_high.fmdl' not in record['models'] else record['path']
+        value = 'bald' if self.mode in ('hair', 'beard') and 'hair_high.fmdl' not in record['models'] else record['path']
         target.set(value)
+        preset = self.state.get(record['key'], {}).get('colour_preset')
+        if preset and self.mode in ('hair', 'beard'):
+            from .hairmatch import HAIR_COLOURS
+            if preset in HAIR_COLOURS:
+                # The existing form accepts translated preset labels.
+                self.app.set_hair_colour(preset)
+        if self.mode == 'beard':
+            beard = self.state.get(record['key'], {}).get('beard_colour_preset')
+            if beard and record.get('beard_only_textures'):
+                self.app.set_beard_colour(beard)
+            from tkinter import messagebox
+            messagebox.showinfo(self.t('ab_beard'), self.t('pack_beard_combined'), parent=self.frame)
         self.notebook.select(self.photo_tab)

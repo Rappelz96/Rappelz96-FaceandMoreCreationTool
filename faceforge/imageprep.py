@@ -5,7 +5,7 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 from .photocheck import open_source_image
 from .landmarks import detect
 
-def enhance_photo(src, dst):
+def enhance_photo(src, dst, performance=None):
     im = open_source_image(src)
     rgba = im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info)
     if rgba:
@@ -14,7 +14,9 @@ def enhance_photo(src, dst):
     else:
         original = None
         rgb = im.convert('RGB')
-    rgb = Image.blend(rgb, rgb.filter(ImageFilter.MedianFilter(3)), 0.18)
+    from .performance import photo_median
+    filtered, _ = photo_median(np.asarray(rgb), performance)
+    rgb = Image.blend(rgb, Image.fromarray(filtered), 0.18)
     arr = np.asarray(rgb)
     lm = detect(np.ascontiguousarray(arr))
     if lm is not None:

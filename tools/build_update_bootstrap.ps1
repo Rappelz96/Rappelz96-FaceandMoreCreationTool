@@ -12,7 +12,8 @@ $Files = @(
     'faceforge/update_installer.py',
     'faceforge/updates.py',
     'faceforge/update_messages.json',
-    'faceforge/update_ui.py'
+    'faceforge/update_ui.py',
+    'faceforge/ui_style.py'
 )
 $Resources = foreach ($File in $Files) {
     '/resource:' + (Join-Path $Root $File) + ',' + $File

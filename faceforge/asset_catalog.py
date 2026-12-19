@@ -3,7 +3,10 @@ import hashlib
 import json
 import logging
 import os
+import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from itertools import islice
 from pathlib import Path
 
 from PIL import Image
@@ -41,7 +44,7 @@ def signature(folder):
     return files
 
 
-def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False):
+def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False, *, selected=None, merge=False, workers=1):
     roots = list(dict.fromkeys(Path(root).resolve() for root in roots if root))
     folders, unavailable = {}, []
     for root in roots:
@@ -51,11 +54,13 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
                     folders.setdefault(asset_key(folder), folder)
         except OSError:
             unavailable.append(str(root))
+    if selected is not None:
+        folders = {asset_key(Path(folder)): Path(folder).resolve() for folder in selected}
     # A texture can be shared across configured roots. Revalidate any entry
     # referencing a different player ID even when its own folder is unchanged.
     cache_file = cache / 'index.json'
     previous = {} if rebuild else read_dict(cache_file)
-    entries = {}
+    entries = previous.copy() if merge else {}
     ref_uv = read_dict(Path(INDEX)).get('ref_uv')
     if not ref_uv:
         for folder in folders.values():
@@ -67,23 +72,35 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
             except Exception:
                 continue
     counts = Counter(folder.name.casefold() for folder in folders.values())
-    for i, (key, folder) in enumerate(folders.items(), 1):
-        if cancelled():
-            return None
+    def examine(item):
+        key, folder = item
         try:
             files = signature(folder)
             old = previous.get(key) or {}
-            if (files == old.get('files') and not old.get('external') and not old.get('issues')
+            if (files == old.get('files') and old.get('schema') == 3 and not old.get('external') and not old.get('issues')
                     and (old.get('compatible') or not ref_uv or 'hair_high.fmdl' not in old.get('models', []))):
                 record = old.copy()
             else:
                 record = inspect(folder, roots, files, ref_uv)
         except (OSError, ValueError) as error:
             record = {'issues': [str(error)], 'files': [], 'models': [], 'types': [], 'colour': None}
-        entries[key] = dict(record, key=key, path=str(folder), id=folder.name,
-                            duplicate=counts[folder.name.casefold()] > 1)
-        if i % 20 == 0:
-            progress(i, len(folders))
+        return key, dict(record, key=key, path=str(folder), id=folder.name,
+                         duplicate=counts[folder.name.casefold()] > 1, schema=3)
+
+    completed = 0
+    items = iter(folders.items())
+    workers = max(1, min(int(workers), 8))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while batch := list(islice(items, workers * 2)):
+            if cancelled():
+                return None
+            for key, record in pool.map(examine, batch):
+                if cancelled():
+                    return None
+                entries[key] = record
+                completed += 1
+                if completed % 20 == 0:
+                    progress(completed, len(folders))
     progress(len(folders), len(folders))
     cache.mkdir(parents=True, exist_ok=True)
     write_json(cache_file, entries)
@@ -96,6 +113,7 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
 def inspect(folder, roots, files, ref_uv):
     result = inspect_face_folder(str(folder), [str(root) for root in roots])
     models, types, colour = [], [], None
+    beard_colour, hair_features, beard_only_textures = None, {}, []
     external = False
     try:
         face = FaceFpk.read(folder / '#Win/face.fpk')
@@ -110,13 +128,16 @@ def inspect(folder, roots, files, ref_uv):
                 types = list(catalog(index))
                 if features.get('beard', 0) > 0.02:
                     types.append('beard')
+                beard_colour = features.get('beard_colour')
+                beard_only_textures = features.get('beard_only_textures', [])
+                hair_features = {key: features[key] for key in ('top', 'side', 'beard', 'tail') if key in features}
                 rgb = features.get('colour')
                 if rgb is not None:
                     colour = tuple(round(float(value)) for value in rgb)
     except Exception as error:
         LOG.debug('Unable to classify %s: %s', folder, error)
     return dict(models=models, types=types, colour=colour, external=external, compatible=bool(types),
-                issues=result['issues'], files=files)
+                issues=result['issues'], files=files, beard_colour=beard_colour, hair_features=hair_features, beard_only_textures=beard_only_textures)
 
 
 def matches(record, query, mode, category, colour, state):
@@ -124,10 +145,12 @@ def matches(record, query, mode, category, colour, state):
     if query.casefold() not in (record['id'] + ' ' + record['path'] + ' ' +
                                preference.get('category', '')).casefold():
         return False
-    if mode == 'hair' and 'hair_high.fmdl' not in record['models'] and 'bald' not in record['types']:
+    if mode == 'beard' and 'beard' not in record['types']:
+        return False
+    if mode in ('hair', 'beard') and 'hair_high.fmdl' not in record['models'] and 'bald' not in record['types']:
         return False
     return ((not category or category in record['types'] or category == preference.get('category'))
-            and (not colour or colour == hair_colour(record['colour'])))
+            and (not colour or colour == hair_colour(record.get('beard_colour') if mode == 'beard' else record['colour'])))
 
 
 def hair_colour(rgb):
@@ -143,8 +166,57 @@ def hair_colour(rgb):
     return 'light' if r > 150 and g > 110 else 'brown'
 
 
-def preview(record, mode, size, cache):
-    name = 'hair_high.fmdl' if mode == 'hair' and 'hair_high.fmdl' in record['models'] else 'face_high.fmdl'
+def colour_comparison(record, target, size=240, beard_only=False):
+    """Render the donor with its original and proposed shared hair/beard colour."""
+    from .head import Head
+    from .hairmatch import recolour, recoloured_beard_textures
+    head = Head(record['path'])
+    current = record.get('colour') or record.get('beard_colour')
+    if not current:
+        raise ValueError('No detected donor colour')
+    original = head.render(size, hair_layers=4)
+    textures = {}
+    for stem in {part.texture for part in head.parts if part.alpha_test and part.texture}:
+        texture = head.texture(stem)
+        if texture is not None:
+            textures[stem] = recolour(texture, current, target)
+    if beard_only:
+        textures = recoloured_beard_textures(record['path'], record, target)
+    if not textures:
+        raise ValueError('No local hair texture available')
+    proposed = head.render(size, frame=original['frame'], textures=textures, hair_layers=4)
+    return Image.fromarray(original['image']), Image.fromarray(proposed['image'])
+
+
+_last_prune = {}
+
+
+def prune_previews(cache, limit_mb):
+    """Bound the shared preview cache without visiting any user asset directory."""
+    now = time.monotonic()
+    if now - _last_prune.get(cache, -60) < 30:
+        return
+    _last_prune[cache] = now
+    files = []
+    for path in cache.glob("*.png"):
+        try:
+            info = path.stat()
+            files.append((info.st_mtime_ns, info.st_size, path))
+        except OSError:
+            continue
+    total = sum(size for _, size, _ in files)
+    for _, size, path in sorted(files):
+        if total <= max(32, int(limit_mb)) * 1024**2:
+            break
+        try:
+            path.unlink()
+            total -= size
+        except OSError:
+            pass
+
+
+def preview(record, mode, size, cache, cache_mb=256):
+    name = 'hair_high.fmdl' if mode in ('hair', 'beard') and 'hair_high.fmdl' in record['models'] else 'face_high.fmdl'
     if name not in record['models']:
         return None
     cache_key = hashlib.sha256(json.dumps([record['key'], record['files'], mode, size]).encode()).hexdigest()
@@ -161,6 +233,7 @@ def preview(record, mode, size, cache):
         temporary = target.with_suffix('.tmp')
         image.save(temporary, format='PNG')
         temporary.replace(target)
+        prune_previews(cache, cache_mb)
         return image
     except Exception as error:
         LOG.debug('Unable to preview %s: %s', record['path'], error)
