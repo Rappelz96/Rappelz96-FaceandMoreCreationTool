@@ -472,5 +472,8 @@
   "pack_deactivate_selection": "Deactivate selection",
   "pack_activate_all": "Activate all",
   "pack_active_count": "{active}/{total} active packs",
-  "cancel": "Cancelar"
+  "cancel": "Cancelar",
+  "ab_empty_index": "No assets indexed yet. Open face-pack management and select packs or faces to import.",
+  "ab_empty_active": "No indexed assets in the active face packs. Review the pack selection and import status.",
+  "ab_empty_filter": "No matching assets. Adjust the search or filters."
 }

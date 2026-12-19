@@ -346,6 +346,14 @@ class AssetBrowser:
             widget.destroy()
         limit = max(1, (len(self.available) + PAGE - 1) // PAGE)
         self.position.configure(text=f'{self.page + 1}/{limit} · {len(self.available)}')
+        if not self.available:
+            empty = ttk.Frame(self.grid, style='Card.TFrame', padding=20)
+            empty.grid(row=0, column=0, columnspan=3, sticky='nsew', padx=4, pady=8)
+            key = 'ab_empty_index' if not self.records else 'ab_empty_active' if not self.active_records() else 'ab_empty_filter'
+            ttk.Label(empty, text=self.t(key), style='Panel.TLabel', wraplength=460, justify='left').pack(fill='x')
+            if key != 'ab_empty_filter':
+                ttk.Button(empty, text=self.t('pack_title'), style='Accent.TButton', command=self.open_packs).pack(anchor='w', pady=(12, 0))
+            return
         for index, record in enumerate(self.available[self.page * PAGE:(self.page + 1) * PAGE]):
             favorite = self.state.get(record['key'], {}).get('favorite')
             mark = ('★ ' if favorite else '') + ('⚠ ' if record['issues'] or record['duplicate'] else '')

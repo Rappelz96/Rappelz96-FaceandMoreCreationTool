@@ -487,5 +487,8 @@
   "pack_deactivate_selection": "Auswahl deaktivieren",
   "pack_activate_all": "Alle aktivieren",
   "pack_active_count": "{active}/{total} aktive Packs",
-  "cancel": "Abbrechen"
+  "cancel": "Abbrechen",
+  "ab_empty_index": "Noch keine Assets eingelesen. Öffne die Face-Pack-Verwaltung und wähle die Packs oder Faces für den Import.",
+  "ab_empty_active": "In den aktiven Face-Packs sind keine Assets eingelesen. Prüfe die Pack-Auswahl und den Importstatus.",
+  "ab_empty_filter": "Keine passenden Assets. Ändere die Suche oder die Filter."
 }
