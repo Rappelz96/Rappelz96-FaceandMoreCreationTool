@@ -1,3 +1,21 @@
+# Unreleased – Phase 2 photo enhancement
+
+## Deutsch
+
+- Der Dialog **Bild verbessern** zeigt Original und natürliche Korrektur nebeneinander und bietet einen Stärke-Regler mit aktualisierbarer Vorschau.
+- Lokale Schatten werden auf der LAB-Luminanz zurückhaltend angehoben; neutrale Bildbereiche können für einen milden Weißabgleich genutzt werden. Bei verfügbarem MediaPipe-Modell wird die bestehende gesichtsbezogene Lichtnormalisierung wiederverwendet.
+- Das Original bleibt unverändert. Verbesserte Bilder werden atomar als separate PNG-Kopie in `_optimized` gespeichert. Vorschau und Speicherung laufen im Hintergrund.
+- AI Reconstruction ist sichtbar, aber deaktiviert, bis ein geprüftes Modell samt Adapter und Lizenzfreigabe integriert wurde. Es werden keine Gesichtsdetails synthetisiert.
+- Technische Bestandsaufnahme und Grenzen sind in `docs/Phase-1-Audit-und-Phase-2-Fotoverbesserung.md` dokumentiert.
+
+## English
+
+- **Enhance image** now opens a before/after comparison for natural correction, with an adjustable strength and refreshable preview.
+- Broad shadows are conservatively lifted in LAB luminance; neutral image regions may be used for a mild white-balance adjustment. When the MediaPipe model is available, the existing face-aware light normalization is reused.
+- The source remains untouched. Enhanced images are atomically saved as separate PNG copies in `_optimized`. Preview and saving run in background threads.
+- AI Reconstruction is visible but disabled until a verified model, adapter and license review are in place. No facial details are synthesized.
+- The technical audit and limitations are documented in `docs/Phase-1-Audit-und-Phase-2-Fotoverbesserung.md`.
+
 # v0.50.0b6 – Beta 6 (Bugfixes and native eye settings)
 
 ## Deutsch
