@@ -49,3 +49,10 @@ Die Messung betrifft diesen nativen Vorschaurender; die übrigen Programmfunktio
 - Kein vollständiger Leistungs-/Qualitätsscan der persönlichen Gesamtbibliothek. Die 81 GUI-Kombinationen belegen Start und Beschriftung des neuen Workspace; keine komplette sprachliche Prüfung aller älteren Texte.
 - GPU-3D-Beschleunigung ist noch offen. Vorhandene OpenCL-/ONNX-Funktionen betreffen andere Arbeitsschritte.
 - Installation: Windows-ZIP separat entpacken und Starter ausführen. Update: Beta-3-Update-ZIP im vorhandenen ZIP-Updater wählen (oder separaten aktuellen Starter verwenden). Vor Nutzung eigener Daten empfiehlt sich eine separate Beta-Installation. Beta 3 bleibt ein Entwicklungskandidat, bis die externen Spiel-/Blender-Prüfungen abgeschlossen sind.
+
+### Ergänzende Performance- und Updateprüfung
+
+- 96²-Thumbnail, Face 1410, vier Alpha-Haarlagen, Median aus drei Durchläufen: bisher 1,892 s, gebündelt 0,152 s (12,46×, pixelidentisch). Der neue Rasterizer wird daher auch für Spender-Thumbnails und die 2D-Editorvorschau verwendet.
+- Isoliertes Direktupgrade mit dem unveränderten Beta-2-Installer und Rollback erfolgreich. Testdaten in Einstellungen, Faces und Projekten bytegleich. Die drei neuen Programmdateien wurden bei Rollback entfernt.
+- Windows-Build enthält die etablierte portable Python-Laufzeit. Quell- und Update-Dateien werden aus kanonischen Git-Blobs erstellt; ZIP-CRC und Manifest-SHA-256 werden geprüft. Separater Starter mit vorhandenem Build-Skript kompiliert.
+- Portable Windows-Ausgabe entpackt und Tk-Anwendungsstart mit gebündeltem Python geprüft.

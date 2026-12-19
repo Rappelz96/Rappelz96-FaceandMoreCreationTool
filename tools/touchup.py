@@ -125,7 +125,8 @@ class PreviewRenderer:
             with open(os.path.join(self.out_root, self.pid + '_info.json'), encoding='utf-8') as stream:
                 info = json.load(stream)
         textures = preview_textures(original, values, info)
-        render = self.head.render(512, hair_layers=4, textures=textures, frame=frame)
+        from faceforge.raster import rasterize_view
+        render = self.head.render(512, hair_layers=4, textures=textures, frame=frame, rasterizer=rasterize_view)
         return Image.fromarray(render['image']), render['frame']
 
 

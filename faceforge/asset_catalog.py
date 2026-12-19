@@ -251,6 +251,7 @@ def donor_thumbnail(folder, size, cache, cache_mb=256):
     from tempfile import NamedTemporaryFile
     from .head import Head
     from .reshape import _yaw
+    from .raster import rasterize_view
     folder, cache = Path(folder), Path(cache)
     try:
         key = hashlib.sha256(json.dumps([asset_key(folder), signature(folder), 'textured-donor-v1', size]).encode()).hexdigest()
@@ -261,7 +262,7 @@ def donor_thumbnail(folder, size, cache, cache_mb=256):
         except OSError:
             pass
         head = Head(str(folder))
-        rendered = head.render(size, rotation=_yaw(20), hair_layers=4)['image']
+        rendered = head.render(size, rotation=_yaw(20), hair_layers=4, rasterizer=rasterize_view)['image']
         image = Image.fromarray(rendered)
         cache.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(dir=cache, suffix='.tmp', delete=False) as handle:
