@@ -68,6 +68,10 @@ The current development branch contains three source-level changes:
 
 Regression coverage was added for RGB upscaling, RGBA alpha resizing, RGBA without resizing, LA and palette transparency, settings-save window geometry, Pack Manager's busy/idle OK action, and the OK translation in all 27 language files.
 
-### Native eye and eyeball work – test asset required
+### Native eye and eyeball work – data-backed first implementation
 
-No native PES face model or its matching FTEX set is included in the repository source. The eye geometry change is intentionally not guessed or implemented against invented mesh names, UV layouts or material assumptions. Before editing eye geometry or textures, provide one representative native face folder or a ZIP containing at least `#Win/face.fpk` and its matching `sourceimages/#windx11/*.ftex` files. A face with clearly visible eyes is preferable. This fixture is needed to identify the actual eye meshes/materials, verify texture references and compare rendered output without risking other facial geometry. No in-game compatibility claim should be made until tested in the target game.
+The supplied real-face library contains 111 native `face.fpk` packages and their matching FTEX files. Every package contains a 960-byte `face_diff.bin` with the `FACE` signature and version 5. Inspection of the actual files confirms the known eye fields: three scale values at `0x08`, right/left rotation values at `0x14` and `0x20`, and right/left eye-bone positions at `0x150` and `0x160`. The current editor exposes scale X/Y/Z, vertical/horizontal rotation and native XYZ position for each eye.
+
+The 3D Workspace's **Eyes / eyeballs** action edits only those supported fields. Unused rotation components and every other byte in `face_diff.bin` are preserved. The application rebuilds the FPK, validates the result and creates a timestamped backup of the original `face.fpk` before replacing it. The unit tests cover FACE signature/version validation, unknown-byte preservation, and FPK round-tripping.
+
+The face packages also include eye-occlusion textures; a separate `eye_sclera_bsm.ftex` occurs in 15 of the 111 supplied faces. The shared eyeball geometry itself is not a mesh in these `face.fpk` models: the game provides it externally and positions it from the eye data. The present 3D preview therefore does not display the game's eyeball mesh. Final size, fit, shading and appearance still require in-game verification; this implementation does not claim a new eyeball mesh or a replacement eye shader.

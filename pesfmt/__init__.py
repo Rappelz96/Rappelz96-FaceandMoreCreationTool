@@ -11,7 +11,8 @@ from .fpk import Fpk, FpkFile, FpkError
 from .fmdl import Fmdl, FmdlError, Mesh
 from .obj import export_obj, read_obj, read_obj_positions
 from .face import FaceFpk
+from .face_diff import FaceDiff, FaceDiffError
 
 __all__ = ['Fpk', 'FpkFile', 'FpkError', 'Fmdl', 'FmdlError', 'Mesh', 'FaceFpk',
-           'export_obj', 'read_obj', 'read_obj_positions']
+           'export_obj', 'read_obj', 'read_obj_positions', 'FaceDiff', 'FaceDiffError']
 __version__ = '0.1.0'

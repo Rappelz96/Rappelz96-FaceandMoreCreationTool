@@ -51,6 +51,9 @@ class Workspace:
         actions.pack(fill='x')
         self.capture_button = ttk.Button(actions, text=self.t('3d_png'), command=self.save_png, state='disabled')
         self.capture_button.pack(side='left', padx=4)
+        self.eye_button = ttk.Button(actions, text=self.t('eye_editor'), command=self.open_eye_editor)
+        self.eye_button.pack(side='left', padx=4)
+        self.update_eye_button()
         ttk.Checkbutton(actions, text=self.t('3d_turntable'), variable=self.turntable,
                         command=self.request).pack(side='left')
         self.status = ttk.Label(self.win, padding=5, style='Status.TLabel')
@@ -132,6 +135,7 @@ class Workspace:
         if folder == self.folder:
             return
         self.folder = folder
+        self.update_eye_button()
         self.scene = None
         self.capture_button.configure(state='disabled')
         self.scene_factory = None
@@ -147,6 +151,34 @@ class Workspace:
         self.info.delete('1.0', 'end')
         self.info.configure(state='disabled')
         self.reset()
+
+    def eye_fpk_path(self):
+        if self.folder.is_dir():
+            return self.folder / '#Win' / 'face.fpk'
+        if self.folder.is_file() and self.folder.name.casefold() == 'face.fpk':
+            return self.folder
+        return None
+
+    def update_eye_button(self):
+        path = self.eye_fpk_path()
+        enabled = bool(path and path.is_file())
+        if hasattr(self, 'eye_button'):
+            self.eye_button.state(['!disabled'] if enabled else ['disabled'])
+
+    def open_eye_editor(self):
+        path = self.eye_fpk_path()
+        if path is None or not path.is_file():
+            return
+        try:
+            from .eye_editor import EyeEditor
+            EyeEditor(self.win, self.t, path, on_saved=self.refresh)
+        except (OSError, KeyError, ValueError) as error:
+            messagebox.showerror(self.t('eye_editor'), str(error), parent=self.win)
+
+    def refresh(self):
+        self.scene = None
+        self.scene_revision += 1
+        self.request()
 
     def set_draft(self, factory):
         self.scene_revision += 1
