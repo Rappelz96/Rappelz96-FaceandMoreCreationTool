@@ -46,6 +46,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'docs/face-projekte-v047.md',
     'docs/github-updates.md',
     'docs/phase-4-5-audit.md',
+    'docs/player-creation-studio.md',
     'docs/teamarchive.md',
     'docs/update-und-blender-hinweise.md',
     'docs/update-v045.md',
