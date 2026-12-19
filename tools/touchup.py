@@ -11,22 +11,27 @@ import argparse
 import json
 import os
 import sys
+import shutil
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pesfmt.ftex import Ftex  # noqa: E402
 from faceforge.head import Head  # noqa: E402
 from photo2face import save_preview  # noqa: E402
-from retouch import apply_strokes, apply_hair_strokes  # noqa: E402
+from tools.retouch import apply_strokes, apply_hair_strokes  # noqa: E402
+
+from faceforge.editor import COLOUR_CONTROLS, SHAPE_CONTROLS, write_json  # noqa: E402
 
 SKIN = ('face_bsm_alp',)
 HAIR_PREFIX = 'hair_parts_bsm'
 
 
-def adjust(rgba, bright=0.0, warm=0.0, sat=0.0):
+def adjust(rgba, bright=0.0, warm=0.0, sat=0.0, contrast=0.0, hue=0.0, sharp=0.0):
     """Brightness in percent (linear light), warmth -10..10 (red up, blue down),
     saturation in percent.  Alpha unchanged."""
     out = np.asarray(rgba, np.float32).copy()
@@ -36,15 +41,42 @@ def adjust(rgba, bright=0.0, warm=0.0, sat=0.0):
     if sat:
         grey = lin.mean(-1, keepdims=True)
         lin = grey + (lin - grey) * (1 + sat / 100.0)
+    if contrast:
+        lin = 0.18 + (lin - 0.18) * (1 + contrast / 100.0)
     out[..., :3] = np.clip(lin, 0, 1) ** (1 / 2.2) * 255
-    return np.clip(out + 0.5, 0, 255).astype(np.uint8)
+    result = np.clip(out + 0.5, 0, 255).astype(np.uint8)
+    if hue or sharp:
+        rgb = Image.fromarray(result[..., :3])
+        if hue:
+            h, s, v = rgb.convert('HSV').split()
+            shift = round(hue * 256 / 360)
+            rgb = Image.merge('HSV', (h.point([(i + shift) % 256 for i in range(256)]), s, v)).convert('RGB')
+        if sharp:
+            rgb = ImageEnhance.Sharpness(rgb).enhance(1 + sharp / 100.0)
+        result[..., :3] = rgb
+    return result
 
 
-SHAPE_KEYS = ('head_round', 'cheeks', 'chin', 'nose', 'ears', 'forehead_mm', 'jaw_mm',
-              'cheek_depth_mm', 'chin_width_mm', 'chin_height_mm', 'nose_width_mm',
-              'nose_projection_mm', 'nose_length_mm', 'eye_spacing_mm', 'eye_height_mm',
-              'eye_tilt_mm', 'brow_height_mm', 'mouth_width_mm', 'mouth_height_mm',
-              'lip_projection_mm')
+SHAPE_KEYS = tuple(key for key, _, _ in SHAPE_CONTROLS)
+NEW_COLOUR_KEYS = ('skin_contrast', 'skin_sat', 'skin_hue', 'skin_sharp')
+
+
+def texture_args(stem, values):
+    get = lambda key: values.get(key, 0)
+    if stem in SKIN:
+        return tuple(get('skin_' + key) for key in ('bright', 'warm', 'sat', 'contrast', 'hue', 'sharp'))
+    if stem.startswith(HAIR_PREFIX):
+        return tuple(get('hair_' + key) for key in ('bright', 'warm', 'sat'))
+    return None
+
+
+def edited_texture(image, stem, args, info):
+    result = adjust(image, *args) if any(args) else np.asarray(image)
+    if stem in SKIN and info.get('retouch'):
+        return apply_strokes(result, info['retouch'])
+    if stem.startswith(HAIR_PREFIX) and info.get('hair_retouch'):
+        return apply_hair_strokes(result, info['hair_retouch'], stem)
+    return result
 
 
 def adjusted_head(out_root, pid, values):
@@ -59,80 +91,143 @@ def adjusted_head(out_root, pid, values):
                   nose='nose_mm', ears='ears_mm')
     shape = {legacy.get(key, key): values[key] for key in SHAPE_KEYS if key in values}
     if any(shape.values()):
+        original = Path(baseline).parent
+        for stem in {part.texture for part in head.parts}:
+            source = original / (stem + '.ftex')
+            if source.is_file():
+                head._tex[stem] = np.asarray(Ftex.read(source).image(), np.float32)
         apply_sliders(head, **shape)
     return head
 
 
-def preview_adjustments(out_root, pid, values):
-    head = adjusted_head(out_root, pid, values)
-    original = os.path.join(out_root, '_original', pid)
-    with open(os.path.join(out_root, pid + '_info.json'), encoding='utf-8') as stream:
-        info = json.load(stream)
+def preview_adjustments(out_root, pid, values, baseline=False, frame=None, retouch=None):
+    return PreviewRenderer(out_root, pid).render(values, baseline, frame, retouch)
+
+
+class PreviewRenderer:
+    """Reuse the most recently adjusted geometry across colour edits."""
+    def __init__(self, out_root, pid):
+        self.out_root, self.pid = out_root, pid
+        self.shape = self.head = None
+
+    def render(self, values, baseline=False, frame=None, retouch=None):
+        values = {} if baseline else values
+        shape = tuple(values.get(key, 0) for key in SHAPE_KEYS)
+        if self.head is None or shape != self.shape:
+            self.head = adjusted_head(self.out_root, self.pid, values)
+            self.shape = shape
+        original = os.path.join(self.out_root, '_original', self.pid)
+        if baseline:
+            info = {}
+        elif retouch is not None:
+            info = retouch
+        else:
+            with open(os.path.join(self.out_root, self.pid + '_info.json'), encoding='utf-8') as stream:
+                info = json.load(stream)
+        textures = preview_textures(original, values, info)
+        from faceforge.raster import rasterize_view
+        render = self.head.render(512, hair_layers=4, textures=textures, frame=frame, rasterizer=rasterize_view)
+        return Image.fromarray(render['image']), render['frame']
+
+
+def preview_textures(original, values, info):
     textures = {}
     for filename in os.listdir(original):
         stem, ext = os.path.splitext(filename)
         if ext != '.ftex':
             continue
-        if stem in SKIN:
-            args = (values['skin_bright'], values['skin_warm'], 0)
-        elif stem.startswith(HAIR_PREFIX):
-            args = (values['hair_bright'], values['hair_warm'], values['hair_sat'])
-        else:
+        args = texture_args(stem, values)
+        if args is None:
             continue
-        img = adjust(Ftex.read(os.path.join(original, filename)).image(), *args)
-        if stem in SKIN and info.get('retouch'):
-            img = apply_strokes(img, info['retouch'])
-        elif stem.startswith(HAIR_PREFIX) and info.get('hair_retouch'):
-            img = apply_hair_strokes(img, info['hair_retouch'], stem)
-        textures[stem] = img
-    return Image.fromarray(head.render(320, hair_layers=4, textures=textures)['image'])
+        image = Ftex.read(os.path.join(original, filename)).image()
+        textures[stem] = edited_texture(image, stem, args, info)
+    return textures
 
 
 def touch_up(out_root, pid, skin_bright=0, skin_warm=0, hair_bright=0, hair_warm=0, hair_sat=0,
-             head_round=0, cheeks=0, chin=0, nose=0, ears=0, render_result=False, **shape_details):
-    info_p = os.path.join(out_root, pid + '_info.json')
-    info = json.load(open(info_p, encoding='utf-8'))
-    hair_strokes = info.get('hair_retouch') or []
-    orig = os.path.join(out_root, '_original', pid)
-    tdir = os.path.join(out_root, pid, 'sourceimages', '#windx11')
-    # shape sliders: from the model as photo2face wrote it
-    fpk = os.path.join(out_root, pid, '#Win', 'face.fpk')
-    fpk0 = os.path.join(orig, 'face.fpk')
-    if not os.path.exists(fpk0):                      # built before the sliders existed
-        import shutil
-        shutil.copy2(fpk, fpk0)
-    h = adjusted_head(out_root, pid, dict(head_round=head_round, cheeks=cheeks,
-                      chin=chin, nose=nose, ears=ears, **shape_details))
-    h.face.write(fpk)
-    for f in os.listdir(orig):
-        stem = os.path.splitext(f)[0]
-        if not f.endswith('.ftex'):
-            continue
-        if stem in SKIN:
-            vals = (skin_bright, skin_warm, 0)
-        elif stem.startswith(HAIR_PREFIX):
-            vals = (hair_bright, hair_warm, hair_sat)
+             head_round=0, cheeks=0, chin=0, nose=0, ears=0, render_result=False, retouch=None, **shape_details):
+    out = Path(out_root)
+    info_p = out / (pid + '_info.json')
+    with info_p.open(encoding='utf-8') as stream:
+        info = json.load(stream)
+    if retouch is not None:
+        info.update(retouch)
+    orig = out / '_original' / pid
+    tdir = out / pid / 'sourceimages' / '#windx11'
+    fpk = out / pid / '#Win' / 'face.fpk'
+    fpk0 = orig / 'face.fpk'
+    if not fpk0.exists():  # faces built before shape sliders existed
+        # The legacy model is captured once, before the first shape adjustment.
+        with fpk0.open('xb') as stream:
+            stream.write(fpk.read_bytes())
+    values = dict(skin_bright=skin_bright, skin_warm=skin_warm, hair_bright=hair_bright,
+                  hair_warm=hair_warm, hair_sat=hair_sat, head_round=head_round, cheeks=cheeks,
+                  chin=chin, nose=nose, ears=ears,
+                  **{k: v for k, v in shape_details.items() if k in SHAPE_KEYS + NEW_COLOUR_KEYS})
+    h = adjusted_head(out_root, pid, values)
+    preview = out / (pid + '_vorschau.png')
+    info['adjust'] = values
+    with TemporaryDirectory(prefix='.touchup-', dir=out) as folder:
+        stage = Path(folder)
+        staged_fpk = stage / 'face.fpk'
+        if any(values.get(key, 0) for key in SHAPE_KEYS):
+            h.face.write(staged_fpk)
         else:
-            continue
-        ft = Ftex.read(os.path.join(orig, f))
-        img = adjust(ft.image(), *vals) if any(vals) else np.asarray(ft.image())
-        if stem in SKIN and info.get('retouch'):
-            img = apply_strokes(img, info['retouch'])          # eraser / dab strokes
-        elif stem.startswith(HAIR_PREFIX) and hair_strokes:
-            img = apply_hair_strokes(img, hair_strokes, stem)
-        ft.write_with(Image.fromarray(img, 'RGBA'), os.path.join(tdir, f))
-        Ftex.read(os.path.join(tdir, f))                 # must read back completely
-    preview = os.path.join(out_root, pid + '_vorschau.png')
-    if render_result:
-        save_preview(Head(info['base']), os.path.join(out_root, pid), info['photo'], out_root, pid)
-    elif os.path.isfile(preview):
-        os.remove(preview)
-    info['adjust'] = dict(skin_bright=skin_bright, skin_warm=skin_warm, hair_bright=hair_bright,
-                          hair_warm=hair_warm, hair_sat=hair_sat, head_round=head_round, cheeks=cheeks,
-                          chin=chin, nose=nose, ears=ears, **{k: v for k, v in shape_details.items()
-                                                              if k in SHAPE_KEYS})
-    json.dump(info, open(info_p, 'w', encoding='utf-8'), indent=1)
-    print(f'{pid}: nachbearbeitet {info["adjust"]}, {len(info.get("retouch") or [])} Pinseltupfer')
+            shutil.copyfile(fpk0, staged_fpk)
+        files = [(fpk, staged_fpk)]
+        for source in orig.glob('*.ftex'):
+            stem = source.stem
+            args = texture_args(stem, values)
+            if args is None:
+                continue
+            target = stage / source.name
+            strokes = info.get('retouch' if stem in SKIN else 'hair_retouch')
+            if any(args) or strokes:
+                ft = Ftex.read(source)
+                img = edited_texture(ft.image(), stem, args, info)
+                ft.write_with(Image.fromarray(img, 'RGBA'), target)
+                rendered_texture = Ftex.read(target)
+            else:
+                shutil.copyfile(source, target)
+            if render_result:
+                if not any(args) and not strokes:
+                    rendered_texture = Ftex.read(target)
+                h._tex[stem] = np.asarray(rendered_texture.image(), np.float32)
+            files.append((tdir / source.name, target))
+        if render_result:
+            base = info.get('base', '')
+            if base and (Path(base) / '#Win' / 'face.fpk').is_file():
+                reference = Head(base)
+            else:
+                reference = adjusted_head(out_root, pid, {})
+            save_preview(reference, h.dir, info['photo'], stage, pid, done=h)
+        files.append((preview, stage / preview.name if render_result else None))
+        write_json(stage / info_p.name, info)
+        files.append((info_p, stage / info_p.name))
+        install_files(files, stage)
+    print(f'{pid}: nachbearbeitet {values}, {len(info.get("retouch") or [])} Pinseltupfer')
+
+
+def install_files(files, stage):
+    """Publish a validated set and restore previous files after an OS error."""
+    installed = []
+    try:
+        for index, (destination, source) in enumerate(files):
+            backup = stage / f'backup-{index}'
+            if destination.exists():
+                shutil.copyfile(destination, backup)
+            if source is not None:
+                os.replace(source, destination)
+            else:
+                destination.unlink(missing_ok=True)
+            installed.append((destination, backup))
+    except OSError:
+        for destination, backup in reversed(installed):
+            if backup.exists():
+                os.replace(backup, destination)
+            else:
+                destination.unlink(missing_ok=True)
+        raise
 
 
 def main():
@@ -140,13 +235,22 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--id', required=True)
     ap.add_argument('--render-result', action='store_true')
-    for k in ('skin-bright', 'skin-warm', 'hair-bright', 'hair-warm', 'hair-sat', 'head-round', 'cheeks', 'chin',
-              'nose', 'ears', *[x.replace('_', '-') for x in SHAPE_KEYS if x.endswith('_mm')]):
-        ap.add_argument('--' + k, type=float, default=0)
-    a = ap.parse_args()
-    touch_up(a.out, a.id, a.skin_bright, a.skin_warm, a.hair_bright, a.hair_warm, a.hair_sat,
-             a.head_round, a.cheeks, a.chin, a.nose, a.ears, render_result=a.render_result,
-             **{k: getattr(a, k) for k in SHAPE_KEYS if k.endswith('_mm')})
+    ap.add_argument('--retouch-file', type=Path)
+    for key, _, _ in COLOUR_CONTROLS + SHAPE_CONTROLS:
+        ap.add_argument('--' + key.replace('_', '-'), type=float, default=0)
+    args = vars(ap.parse_args())
+    out, pid = args.pop('out'), args.pop('id')
+    retouch_file = args.pop('retouch_file')
+    if not all(np.isfinite(value) for value in args.values()):
+        ap.error('adjustments must be finite')
+    retouch = None
+    if retouch_file is not None:
+        with retouch_file.open(encoding='utf-8') as stream:
+            retouch = json.load(stream)
+        if (not isinstance(retouch, dict) or set(retouch) != {'retouch', 'hair_retouch'}
+                or any(not isinstance(strokes, list) for strokes in retouch.values())):
+            ap.error('invalid retouch data')
+    touch_up(out, pid, retouch=retouch, **args)
 
 
 if __name__ == '__main__':

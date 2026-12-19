@@ -5,16 +5,19 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 from .photocheck import open_source_image
 from .landmarks import detect
 
-def enhance_photo(src, dst):
+def enhance_photo(src, dst, performance=None):
     im = open_source_image(src)
-    rgba = im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info)
+    rgba = im.mode in ('RGBA', 'LA', 'PA') or (im.mode == 'P' and 'transparency' in im.info)
     if rgba:
         original = im.convert('RGBA')
         rgb = original.convert('RGB')
+        alpha = original.getchannel('A')
     else:
-        original = None
         rgb = im.convert('RGB')
-    rgb = Image.blend(rgb, rgb.filter(ImageFilter.MedianFilter(3)), 0.18)
+        alpha = None
+    from .performance import photo_median
+    filtered, _ = photo_median(np.asarray(rgb), performance)
+    rgb = Image.blend(rgb, Image.fromarray(filtered), 0.18)
     arr = np.asarray(rgb)
     lm = detect(np.ascontiguousarray(arr))
     if lm is not None:
@@ -25,10 +28,8 @@ def enhance_photo(src, dst):
     if scale > 1.01:
         size = (max(1, round(rgb.width * scale)), max(1, round(rgb.height * scale)))
         rgb = rgb.resize(size, Image.Resampling.LANCZOS)
-        if original is not None:
-            alpha = original.getchannel('A').resize(size, Image.Resampling.LANCZOS)
-    else:
-        alpha = original.getchannel('A') if original is not None else None
+        if alpha is not None:
+            alpha = alpha.resize(size, Image.Resampling.LANCZOS)
     rgb = ImageOps.autocontrast(rgb, cutoff=0.35)
     rgb = ImageEnhance.Contrast(rgb).enhance(1.04)
     rgb = ImageEnhance.Color(rgb).enhance(1.03)

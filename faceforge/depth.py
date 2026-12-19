@@ -39,10 +39,8 @@ def available():
 def _get():
     global _session
     if _session is None:
-        import onnxruntime as ort
-        opts = ort.SessionOptions()
-        opts.log_severity_level = 3
-        _session = ort.InferenceSession(MODEL, opts, providers=['CPUExecutionProvider'])
+        from .performance import onnx_session
+        _session = onnx_session(MODEL)
     return _session
 
 
@@ -53,7 +51,16 @@ def depth_map(rgb, size=518):
     nw, nh = max(14, int(round(w * k / 14)) * 14), max(14, int(round(h * k / 14)) * 14)
     x = np.asarray(Image.fromarray(rgb).resize((nw, nh), Image.BICUBIC), np.float32) / 255.0
     x = ((x - MEAN) / STD).transpose(2, 0, 1)[None].astype(np.float32)
-    d = _get().run(None, {'pixel_values': x})[0][0]
+    session = _get()
+    try:
+        d = session.run(None, {'pixel_values': x})[0][0]
+    except Exception:
+        if not any(provider != 'CPUExecutionProvider' for provider in session.get_providers()):
+            raise
+        from .performance import onnx_session
+        global _session
+        _session = onnx_session(MODEL, {'mode': 'cpu'})
+        d = _session.run(None, {'pixel_values': x})[0][0]
     return np.asarray(Image.fromarray(d.astype(np.float32)).resize((w, h), Image.BILINEAR), np.float32)
 
 

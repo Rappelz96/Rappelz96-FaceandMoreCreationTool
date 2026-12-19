@@ -23,3 +23,6 @@ models/*.tflite
 /Downloads/*
 !/Downloads/README.txt
 /update-backup-*/
+/Data/editor-profiles.json
+/Data/Projects/
+/.faceforge-update/

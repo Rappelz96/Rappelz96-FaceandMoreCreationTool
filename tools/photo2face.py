@@ -297,7 +297,7 @@ def load_head_fit(path, key, head):
 
 def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=True, quiet=False,
           colour=None, donor_beard='auto', sides=(), name='', extras=False, hair_previews=24, scalp_mode='auto',
-          use_flame=False, geometry_light=False, render_result=False, render_hair=False):
+          use_flame=False, geometry_light=False, render_result=False, render_hair=False, beard_colour=None):
     if reshape and use_flame:
         from faceforge.flame_prior import load_prior
         load_prior()
@@ -364,7 +364,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         from faceforge.hairmatch import photo_features
         try:
             transplant_hair(head, hair_dir, debug=hr, ref_uv=ref_uv,
-                            no_beard=drop_beard(photo_features(img), donor_beard))
+                            no_beard=drop_beard(photo_features(img), 'yes' if beard_colour and donor_beard != 'no' else donor_beard))
         except HairError as ex:
             raise SystemExit(f'Haar-Spender nicht verwendbar: {ex}') from ex
         skin_base = donor_skin_texture(hair_dir, base_dir, head.face.model('hair_high.fmdl'), ref_uv)
@@ -405,6 +405,10 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     hair_tex, colours = {}, None
     if hair_dir and recolour:
         hair_tex, colours = hair_colour(img, hair_dir, np.asarray(tex, np.float32), idx, colour)
+    if beard_colour and hair_dir and donor_beard != 'no':
+        from faceforge import hairmatch
+        features = hairmatch.donor_features(hair_dir, idx['ref_uv'])
+        hair_tex.update(hairmatch.recoloured_beard_textures(hair_dir, features, hairmatch.HAIR_COLOURS[beard_colour]))
     step(6, 'Kopfhaut-Haartextur bereinigen' if mode == 'bald' else 'Haar- und Hauttexturen abstimmen')
     # hair colour on the scalp of the skin texture, down to the photo's hairline
     from faceforge import hairmatch
@@ -538,7 +542,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'geometry_light_fit': dbg.get('geometry_light_fit'),
             'scalp_painted': dbg.get('scalp_painted', 0.0),
             'hair': os.path.abspath(hair_dir) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
-            'hair_colour': colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'),
+            'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'),
             'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
             'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
             'base_suggestions': [os.path.basename(d) for d in bases], 'base_dirs': bases, 'adjust': {}}
@@ -578,10 +582,10 @@ def shape_percent(shp, dbg, before=False):
     return max(0.0, 100.0 - 100.0 * e / max(fh, 1.0))
 
 
-def save_preview(base_head, dst, photo, out_root, pid):
+def save_preview(base_head, dst, photo, out_root, pid, done=None):
     """<id>_vorschau.png: base head, the written folder read back (front, turned), photo."""
     a = base_head.render(512, hair_layers=8)['image']
-    done = Head(dst)
+    done = done if done is not None else Head(dst)
     b = done.render(512, hair_layers=8)['image']
     c = done.render(512, rotation=_yaw(35), hair_layers=8)['image']
     ph = load_photo(photo)
@@ -626,6 +630,8 @@ def main():
                     help='Haarfarbe des Spenders lassen (sonst auf die Farbe im Foto umgefärbt)')
     ap.add_argument('--hair-colour', help='feste Haarfarbe statt aus dem Foto: schwarz, dunkelbraun, braun, '
                                           'hellbraun, dunkelblond, blond, hellblond, rot, grau')
+    from faceforge.hairmatch import HAIR_COLOURS
+    ap.add_argument('--beard-colour', choices=tuple(HAIR_COLOURS), help='Independent beard-only texture colour')
     ap.add_argument('--donor-beard', choices=('auto', 'no', 'yes'), default='auto',
                     help='Bart des Haar-Spenders: auto (nur wenn das Foto Vollbart zeigt), no, yes')
     a = ap.parse_args()
@@ -636,7 +642,7 @@ def main():
           recolour=not a.keep_hair_colour, colour=a.hair_colour or None, donor_beard=a.donor_beard,
           sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
           scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
-          render_result=a.render_result, render_hair=a.render_hair)
+          render_result=a.render_result, render_hair=a.render_hair, beard_colour=a.beard_colour)
 
 
 if __name__ == '__main__':

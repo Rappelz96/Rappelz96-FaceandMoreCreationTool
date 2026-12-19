@@ -193,7 +193,7 @@ def forehead_skin_mask(photo, L):
 
 
 # ------------------------------------------------------------------ main
-def head_landmarks(head, size=768, rotation=None):
+def head_landmarks(head, size=768, rotation=None, skin_snap=0):
     """3D points on the head under the MediaPipe landmarks of its front render.
     Returns (points (478,3) with NaN where a landmark misses the skin, render)."""
     # Render from the requested camera angle when fitting side references.
@@ -205,11 +205,26 @@ def head_landmarks(head, size=768, rotation=None):
         raise PhotoTextureError('no face found on the rendered head')
     skin = set(face_parts(head))
     pts = np.full((len(lm), 3), np.nan)
+    if skin_snap:
+        triangles = r['tri_id']
+        on_skin = (triangles >= 0) & np.isin(r['owner'][np.maximum(triangles, 0)], list(skin))
     for i, (x, y, _) in enumerate(lm):
         xi, yi = int(np.clip(x, 0, size - 1)), int(np.clip(y, 0, size - 1))
         t = r['tri_id'][yi, xi]
         if t < 0 or r['owner'][t] not in skin:
-            continue
+            if not skin_snap:
+                continue
+            x0, y0 = max(0, xi - skin_snap), max(0, yi - skin_snap)
+            xs_max, ys_max = xi + skin_snap + 1, yi + skin_snap + 1
+            ys, xs = np.nonzero(on_skin[y0:ys_max, x0:xs_max])
+            if not len(xs):
+                continue
+            distance = (xs + x0 - x) ** 2 + (ys + y0 - y) ** 2
+            nearest = int(distance.argmin())
+            if distance[nearest] > skin_snap ** 2:
+                continue
+            xi, yi = xs[nearest] + x0, ys[nearest] + y0
+            t = triangles[yi, xi]
         f = r['faces'][t]
         pts[i] = (r['pos'][f] * r['bary'][yi, xi][:, None]).sum(0)
     return pts, r

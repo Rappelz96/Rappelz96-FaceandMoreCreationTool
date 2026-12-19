@@ -1,6 +1,25 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.44 beta** · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b6** (Beta 6 / Bugfix- und Augen-Editor-Update) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in 0.50 Beta 6
+
+- Speichern der Einstellungen verändert die Größe oder Position des aktuell geöffneten Fensters nicht mehr.
+- Bildverbesserung: Fehler beim Vergrößern von RGB-Bildern ohne Alphakanal behoben; Transparenz bleibt bei unterstützten Bildmodi erhalten.
+- Face Pack Manager: OK-Schaltfläche neben Abbrechen; OK ist während laufender Hintergrundaufgaben gesperrt.
+- Der 3D Workspace enthält einen Editor für die nativen PES-Augenparameter (Größe, Drehung und Position beider Augen). Vor dem Speichern wird eine Sicherung von `face.fpk` außerhalb des Spiele-Packs abgelegt. Das Spiel liefert die eigentliche Augapfel-Geometrie; die endgültige Darstellung muss im Spiel geprüft werden.
+
+
+## Player Creation Studio – laufende Entwicklung
+
+Im 3D-Workspace ein Mesh in der linken Liste wählen. Die rechte Seite zeigt seine UV0-Kanten auf der Basistexur und die technischen Daten. **Mesh isolieren** blendet die übrigen Meshes aus. Die Materialvorschau bietet vier Lichtpositionen. **Drehteller** lässt das Modell automatisch rotieren. Mit **PNG speichern (1024)** wird die gewählte Perspektive im Hintergrund als 1024 × 1024 Pixel großes Bild in eine neue Datei exportiert.
+
+Bestandsaufnahme, Entwicklungsreihenfolge und geprüfte Funktionen stehen in [Player Creation Studio](docs/Player-Creation-Studio.md).
+
+## Beta 3 / 3D Workspace
+
+Im Face Editor auf **3D · Vorschau**, im Assets-Tab bei einem ausgewählten Face ebenfalls auf **3D · Vorschau** klicken. Linke Maustaste dreht, rechte Maustaste verschiebt, Mausrad zoomt. Die obere Liste wählt Kameraansichten, die rechte Liste den Darstellungsmodus. Texturen können links ausgewählt und rechts betrachtet werden. Unterstützt sind native Face-Ordner, FPK und FMDL. Details und Grenzen stehen in [Beta-3-Dokumentation](docs/Beta3-Entwicklungsplan.md).
+
 
 ## Download und Start / Download and start
 
@@ -13,6 +32,48 @@ Use a new writable folder for this beta, then select your face folders in Settin
 **Eigene PES-Face-Ordner sind erforderlich.** Game files, Player.bin and player photos
 are not included. Player.bin is optional. The program fits existing PES head and hair
 assets to photos. FLAME supports the head fit and does not replace the required PES assets.
+
+## Neu in 0.50 Beta 2 / Changes in 0.50 Beta 2
+
+- Alle Frisurenkategorien zeigen unmittelbar texturierte Spendervorschauen im Face Editor und Asset-Browser. Die Kategorie-Galerie blättert jeweils 12 Einträge, übernimmt eine Frisur per Klick und erstellt sie erst nach dem gewohnten Doppelklick/Neu-Erstellen-Ablauf.
+- Einstellbare Hauptfenster- und Editorauflösung mit automatischer Bildschirmgröße, Presets und eigener Auflösung. Einstellungen ordnen sich bei ausreichender Breite nebeneinander an; Scrollleisten bleiben bei Platzmangel erhalten. Die überlappenden Pack- und Update-Einstellungen wurden korrigiert.
+- Aktive Face-Packs können gezielt ausgewählt oder zahlenmäßig begrenzt werden. Im Einstellungsbereich lässt sich die automatische Suche im gewünschten Minutenintervall konfigurieren und direkt auslösen. Inaktive Packs bleiben für später gespeichert.
+- Visuell aufgefrischte drei Themes, klarere Auswahlzustände, neue Karten, kompakter FaceForge-Header und aktualisierte Pack-Verwaltung.
+
+## Neu in 0.50 Beta 1 / Changes in 0.50 Beta 1
+
+- **Assets:** Face-Pack-Verwaltung mit selektivem Einlesen, Inhaltsdubletten, Bartfilter, Farbvergleich, Presets und Qualitätsbericht. Native Inhalte werden zunächst nur indexiert. Der Bericht kann fehlende Texturen aus eindeutig passenden Original-FPK-Spendern nach Bestätigung ergänzen.
+- **Bedienoberfläche:** aktualisierte drei Themes, zentrale Tk-Styles, großzügigere Editor-Vorschau, Statusfarben und modernisierte Dialograhmen. Die 27 Sprachressourcen bleiben erhalten.
+- **Leistung:** CPU/OpenCL-Automatik für passende Bildoperationen, optionaler GPU-Modus und CPU-Fallback; bis zu 16 GB Arbeitsbudget für speicherintensive Haarberechnungen, begrenzter Vorschaucache und zuschaltbares CPU/GPU/RAM-Diagramm.
+- **Smart Updates:** Datei-Dry-Run, SHA-256-Vergleich, Sicherung und Installation tatsächlich geänderter Programmdateien. Ein optionales öffentliches Release-Manifest ermöglicht den Download nur der fehlenden/geänderten Dateien; ältere Releases verwenden das ZIP.
+
+- **EN:** Selective native face-pack indexing, hair/beard colour preview and presets, quality reports and confirmed missing-texture repair. Updated themes and editor layout, CPU/OpenCL selection, resource monitor, 16 GB memory budget and manifest-driven selective updates.
+
+[Handbuch / Guide](docs/FaceForge-050.md) · [Bestandsaufnahme / Audit](docs/Phase-4-5-Audit.md)
+
+## Neu in 0.49 / Changes in 0.49
+
+- Der Tab **Assets** durchsucht vorhandene PES-Gesichter und Frisuren, zeigt Vorschauen und übernimmt passende Spender direkt in die Erstellung. [Anleitung zum Asset Browser](docs/Asset-Browser.md).
+
+- Im Tab **Projekte** lassen sich ausgewählte Projekte zusammen als Teamarchiv speichern und wieder importieren. [Teamarchive](docs/Teamarchive.md).
+
+## Neu in 0.48 / Changes in 0.48
+
+- **Einstellungen → FaceForge-Updates → Update aus ZIP installieren** öffnet den Download-Ordner und übernimmt Prüfung, Sicherung, Installation und Neustart.
+- Passende GitHub-Release-Pakete lassen sich über dieselbe Oberfläche herunterladen und installieren.
+- Hinweise zur Bedienung und zum Paketformat stehen im [Update-Handbuch](docs/GitHub-Updates.md).
+
+## Neu in 0.47 / Changes in 0.47
+
+- Der Projekt-Tab übernimmt gebaute Faces samt Quellen, Assets und Editorzustand. Neue Projekte können mit einem Foto beginnen.
+- Automatisches Speichern, Versionen, Wiederherstellung und portable Projektarchive.
+- Bedienung, Projektformat und Testanleitung sind im [Projektmanager-Handbuch](docs/Face-Projekte-v047.md) beschrieben.
+
+## Neu in 0.46 / Changes in 0.46
+
+- Vorher–Nachher-Vergleich, synchrones Zoomen und Verschieben in der Nachbearbeitung.
+- Live-Farbkorrekturen, Undo/Redo für Regler und Retusche sowie wiederverwendbare Profile.
+- Editor controls, file formats and test commands are described in the [0.46 editor guide](docs/Face-Editor-v046.md).
 
 ## Neu in 0.44 beta / Changes
 

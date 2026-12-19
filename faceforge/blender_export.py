@@ -58,3 +58,29 @@ def export_blender_zip(player, destination, instructions=''):
     finally:
         temporary.unlink(missing_ok=True)
     return destination
+
+
+def import_blender_copy(player, destination, roots=()):
+    """Validate a native Blender add-on export and make a separate PES working copy."""
+    from .delivery import export_player
+    player, destination = Path(player), Path(destination)
+    if not player.name.isdecimal():
+        raise ValueError('PES ID')
+    target = destination / player.name
+    if target.exists() or player.resolve() in (destination.resolve(), *destination.resolve().parents):
+        raise FileExistsError(target)
+    report = inspect_face_folder(player, roots)
+    if report['issues']:
+        raise ValueError('\n'.join(report['issues']))
+    # Export into a temporary sibling first; publication happens only after revalidation.
+    from tempfile import TemporaryDirectory
+    destination.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix='.faceforge-blender-', dir=destination) as folder:
+        copied = export_player(player.parent, folder, player.name)
+        report = inspect_face_folder(copied, roots)
+        if report['issues']:
+            raise ValueError('\n'.join(report['issues']))
+        if target.exists():
+            raise FileExistsError(target)
+        copied.rename(target)
+    return target

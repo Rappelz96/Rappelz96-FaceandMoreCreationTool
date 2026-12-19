@@ -332,6 +332,8 @@ def donor_features(face_dir, ref_uv):
             feats['beard'] = float(near.mean())
         # colour: the hair texture under the hair (above the nose), alpha weighted
         cols, wts = [], []
+        beard_cols, beard_wts = [], []
+        beard_stems, other_stems = set(), set()
         tdir = os.path.join(face_dir, 'sourceimages', '#windx11')
         cache = {}
         for i in hi:
@@ -348,17 +350,28 @@ def donor_features(face_dir, ref_uv):
             pos = mesh.positions()
             tri = mesh.triangles.astype(np.int64)
             uv = mesh.uvs(0).astype(np.float64)
-            keep = pos[tri].mean(1)[:, 1] > P['nose'][1]
-            if not keep.any():
-                continue
-            # a few points per triangle
+            centers = pos[tri].mean(1)
+            above = centers[:, 1] > P['nose'][1]
+            below = ((centers[:, 1] < P['nose'][1]) & (centers[:, 1] > P['chin'][1] - .02 * H)
+                     & (np.abs(centers[:, 0] - mid) < half * .85) & (centers[:, 2] > P['right'][2]))
+            if below.any():
+                beard_stems.add(stem)
+            if (~below).any():
+                other_stems.add(stem)
             bc = np.array([[1, 1, 1], [4, 1, 1], [1, 4, 1], [1, 1, 4]], np.float64)
             bc /= bc.sum(1, keepdims=True)
-            q = np.einsum('sk,tkc->tsc', bc, uv[tri[keep]]).reshape(-1, 2)
-            xi = np.clip((q[:, 0] % 1.0) * tw, 0, tw - 1).astype(int)
-            yi = np.clip((q[:, 1] % 1.0) * th, 0, th - 1).astype(int)
-            c = tex[yi, xi]
-            cols.append(c[:, :3]); wts.append(c[:, 3] / 255.0)
+            for keep, colors, weights in ((above, cols, wts), (below, beard_cols, beard_wts)):
+                if not keep.any():
+                    continue
+                q = np.einsum('sk,tkc->tsc', bc, uv[tri[keep]]).reshape(-1, 2)
+                xi = np.clip((q[:, 0] % 1.0) * tw, 0, tw - 1).astype(int)
+                yi = np.clip((q[:, 1] % 1.0) * th, 0, th - 1).astype(int)
+                c = tex[yi, xi]
+                colors.append(c[:, :3]); weights.append(c[:, 3] / 255.0)
+        feats['beard_only_textures'] = sorted(beard_stems - other_stems)
+        if beard_cols:
+            c = _robust_mean(np.concatenate(beard_cols), np.concatenate(beard_wts) ** 2, band=HAIR_BAND)
+            feats['beard_colour'] = None if c is None else [round(float(x)) for x in c]
         if cols:
             c = _robust_mean(np.concatenate(cols), np.concatenate(wts) ** 2, band=HAIR_BAND)
             feats['colour'] = None if c is None else [float(x) for x in c]
@@ -405,6 +418,19 @@ def recoloured_hair_textures(donor_dir, donor_feats, target):
         if os.path.exists(p):
             out[stem] = recolour(np.asarray(Ftex.read(p).image(), np.float32), donor_feats['colour'], target)
     return out
+
+
+def recoloured_beard_textures(donor_dir, features, target):
+    """Use independently referenced beard textures only; shared textures remain intact."""
+    if not features or not features.get('beard_colour') or not features.get('beard_only_textures'):
+        raise HairMatchError('This donor does not have independently recolourable beard textures.')
+    result = {}
+    for stem in features['beard_only_textures']:
+        path = os.path.join(donor_dir, 'sourceimages', '#windx11', stem + '.ftex')
+        if not os.path.isfile(path):
+            raise HairMatchError('Missing beard texture: ' + stem)
+        result[stem] = recolour(np.asarray(Ftex.read(path).image(), np.float32), features['beard_colour'], target)
+    return result
 
 
 def _key(face_dir):
@@ -458,7 +484,7 @@ def build_index(roots, ref_dir, progress=None, index_path=INDEX):
         if changed and n % 200 == 0:
             _save(idx, index_path)
     for d in list(idx['heads']):
-        if d not in seen and any(os.path.normcase(d).startswith(os.path.normcase(r)) for r in roots):
+        if d not in seen and any(os.path.normcase(os.path.abspath(os.path.dirname(d))) == os.path.normcase(os.path.abspath(r)) for r in roots):
             del idx['heads'][d]
             changed = True
     if changed:

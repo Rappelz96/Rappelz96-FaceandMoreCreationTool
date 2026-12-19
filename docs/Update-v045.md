@@ -1,3 +1,5 @@
+> Historischer Ablauf für Version 0.45. Für den ZIP-Dialog ab 0.48 siehe [FaceForge-Updates](GitHub-Updates.md).
+
 # Update auf v0.45
 
 FaceForge schließen. Den Inhalt der Update-ZIP direkt in den vorhandenen FaceForge-Ordner entpacken und die Programmdateien ersetzen. Die ZIP enthält keine settings.json, Spieldateien oder Ausgaben.

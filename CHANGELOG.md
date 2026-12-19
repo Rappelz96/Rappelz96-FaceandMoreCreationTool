@@ -1,3 +1,155 @@
+# v0.50.0b6 – Beta 6 (Bugfixes and native eye settings)
+
+## Deutsch
+
+- Der Speichervorgang der Einstellungen wendet die konfigurierte Fenstergröße nicht mehr sofort auf das laufende Haupt- oder Editorfenster an. Die Fenstergrößen-Vorgaben werden gespeichert und bei der nächsten Fenstererstellung verwendet; dadurch bleibt die aktuelle Größe und Position beim Speichern erhalten.
+- Initialisierung des Alpha-Kanals in der Bildverbesserung korrigiert. RGB-Bilder ohne Alphakanal können auch im Vergrößerungspfad verarbeitet werden; RGBA-, LA- und Palettenbilder mit Transparenz behalten ihren Alphakanal.
+- Face-Pack-Verwaltung erhält eine OK-Schaltfläche neben Abbrechen. OK bleibt während Hintergrundoperationen deaktiviert und schließt anschließend ohne erneute Indexierung oder unnötige Schreibvorgänge.
+- Der 3D Workspace erhält einen Augen-Editor für native PES-`face_diff.bin`-Werte: Augapfel-Skalierung, vertikale/horizontale Ausrichtung und Position beider Augen. Gespeichert wird nur in den bekannten FACE-v5-Feldern; vor jedem Schreibvorgang wird `face.fpk` mit Zeitstempel gesichert. Die vom Spiel extern bereitgestellte Augapfel-Geometrie wird in der aktuellen Vorschau noch nicht gerendert und muss im Spiel geprüft werden.
+
+## English
+
+- Saving settings no longer reapplies the configured window size to the live main or editor window. Window-size preferences are persisted for the next window creation, preserving the current size and position when Save is pressed.
+- Fixed alpha-channel initialization in image enhancement. RGB images without alpha now work on the upscaling path; RGBA, LA and palette images with transparency retain their alpha channel.
+- Added an OK button beside Cancel in Face Pack Manager. OK is disabled while background work is running and then closes without an extra index scan or unnecessary writes.
+- The 3D Workspace adds an editor for native PES `face_diff.bin` values: eyeball scale, vertical/horizontal rotation and both eye positions. Only known FACE v5 fields are written; `face.fpk` is backed up with a timestamp before each write. The eyeball geometry supplied externally by the game is not rendered by the current preview and still requires in-game verification.
+
+# v0.50.0b5 – 3D Workspace Hotfix (Beta 5)
+
+## Deutsch
+
+- Behebt einen `KeyError: '3d_png'` beim Öffnen der 3D-Vorschau auf Deutsch oder Englisch. Alle fünf neuen Workspace-Beschriftungen sind in der Hauptprogramm-Übersetzungstabelle ergänzt.
+- Sprachdateien werden beim Laden zuverlässig geschlossen. Der Regressionstest prüft die tatsächliche Übersetzungsfunktion des Hauptprogramms in allen 27 Sprachen.
+- Praktisch geprüft: 3D-Fenster und Gesichts-/Haartextur des nativen Faces 2388.
+
+## English
+
+- Fixes `KeyError: '3d_png'` when opening the 3D preview in German or English. All five new workspace labels are now included in the main application's translation table.
+- Language files are closed reliably after loading. Regression coverage exercises the application's actual translation function in all 27 languages.
+- Verified with native face 2388 in the desktop workspace, including face and hair textures.
+
+# v0.50.0b4 – Player Creation Studio (Beta 4)
+
+## Deutsch
+
+- Auswahl und Isolation einzelner nativer renderbarer Meshes bei gleichbleibender Kamera.
+- UV0-Overlay auf der Basistextur, Mesh-Statistiken und vier Lichtpositionen für Materialvorschau.
+- Automatische Kamera-Drehung und asynchrone PNG-Ausgabe mit 1024 × 1024 Pixeln; vorhandene Dateien werden geschützt.
+- Scrollbare Mesh- und Texturlisten; neue Beschriftungen in allen 27 Sprachen.
+- Architektur-Audit und Plan für das Player Creation Studio in `docs/Player-Creation-Studio.md`.
+
+## English
+
+- Select and isolate individual native renderable meshes while retaining the camera framing.
+- UV0 overlay on the base texture, mesh statistics and four material-preview light positions.
+- Turntable rotation and asynchronous 1024 × 1024 PNG export with exclusive file creation.
+- Scrollable mesh and texture lists; new labels in all 27 languages.
+- Player Creation Studio architecture audit and implementation roadmap.
+
+# v0.50.0b3 – 3D Workspace (Beta 3)
+
+## Deutsch
+
+- Nativer 3D-Arbeitsbereich im Face Editor und Asset-Browser, mit freier Rotation, acht Kameraansichten, Zoom und Pan.
+- Textur-, Solid-, Drahtgitter- und Materialvorschau, native Mesh- und Texturinformationen. FPK-/FMDL-Dateien und Face-Ordner auswählbar.
+- Temporäre Editor-Form- und Farbkorrekturen werden in der 3D-Vorschau aktualisiert. Aktive Asset-Browser-Auswahl synchronisiert das offene Fenster.
+- CPU-Rasterizer für Vorschauen mit gebündelter Dreiecksverarbeitung; keine neue Pflichtabhängigkeit.
+- Bartfilter und optionale alphabetische Sortierung der Editor-Galerie; einheitliche texturierte Asset-Vorschauen.
+- Face-Pack-Suche, alphabetische Liste, Status-/Fehler-/Dublettenauswahl; vollständige Pack-Dubletten bei verfügbaren Inhaltsdigests.
+- Sicherer Rückimport einer nativen Blender-Arbeitskopie in ein neues PES-Zielverzeichnis.
+- Neue 3D-Beschriftungen in allen 27 Sprachen.
+
+## English
+
+- Native 3D workspace in the editor and asset browser, with free rotation, eight camera presets, zoom and pan.
+- Textured, solid, wireframe and material views, mesh/texture information and selection of native face folders, FPK and FMDL files.
+- Live preview of temporary editor shape and colour changes; open workspace tracks the asset browser selection.
+- Batched CPU triangle rasterizer for previews. No new required dependency.
+- Beard filter and optional alphabetical editor gallery sorting; consistent textured asset previews.
+- Pack search, alphabetical listing, status/issues/duplicate filters, full-pack duplicate matching when content digests are available.
+- Validated Blender native output import into a new PES directory.
+- New 3D labels in all 27 languages.
+
+Limitations: preview uses simplified CPU lighting and native base textures. Game shaders and arbitrary independent native mesh combinations are not implemented. Blender itself and game integration require external applications.
+
+# v0.50.0b2 – Hairstyle previews and responsive window layout
+
+- DE: Direkt passende texturierte Vorschauen für Kurz, Mittellang, Lang, Volumen, Zopf/Dutt, Buzz Cut und Glatze, mit Suchfilter und Seitenwechsel. Originalvorschläge bleiben in Alle verfügbar. Einstellbare Fenstergrößen für Hauptfenster und Face Editor. Responsive, kompaktere Einstellungen und bedarfsabhängige Scrollleisten; überlappende Einstellungsgruppen behoben.
+- DE: Aktive Face-Packs individuell auswählbar, optionales Mengenlimit und automatische periodische Suche mit einstellbarem Intervall. Neue Packs können direkt aus Einstellungen erkannt werden; inaktive Packs bleiben gespeichert. Aufgefrischtes globales Designsystem, neue Karten, Auswahlzustände und Pack-Fortschritt. Leere Asset-Ansicht mit direktem Einstieg in die Pack-Verwaltung; fehlenden Abbrechen-Übersetzungsschlüssel korrigiert.
+- EN: Textured category previews, paginated results, selection in the existing editor and asset browser. Adjustable main/editor window dimensions, responsive settings, and scrollbars only where needed. Fixed overlapping update and pack settings. Active face-pack selection and configurable limit, periodic discovery and direct settings scan. Refreshed all themes, branding, panel cards, selected tiles and pack progress dashboard; explicit import entry when the Assets index is empty and fixed missing cancel translation.
+
+# v0.50.0b1 – Hair, Quality, Packs & Performance
+
+## Deutsch
+
+- Erweiterte Haar- und Bartansicht mit Farbvergleich, Farbpresets, separater Bartfarbe für geeignete Texturen und Qualitätsbericht.
+- Selektives Einlesen von Packs und einzelnen Faces, automatische Erkennung, Inhaltsdubletten und dauerhaft gespeicherte Auswahl.
+- Sichere Ergänzung fehlender FTEX aus einem eindeutig passenden Original-FPK nach Bestätigung.
+- Datei-Dry-Run, SHA-256-Abgleich, selektive Sicherung und Installation; optionale Manifest-Downloads.
+- Modernisierte Tk-Oberfläche, drei Themes, größere Editor-Vorschau, 27 Sprachressourcen.
+- CPU/GPU/Automatik, vorhandenes OpenCL, CPU-Fallback, CPU-Parallelität, Cache-Limit, RAM-Arbeitsbudget bis 16 GB und optionales CPU/GPU/RAM-Verlaufsdiagramm.
+
+## English
+
+- Advanced hair and beard browsing, colour comparison and presets, independently referenced beard textures, quality reports and safe missing-texture repair.
+- Selective face-pack indexing, content duplicate checks, automatic recognition and persistent preferences.
+- File dry-run, SHA-256 comparison, selective backup and installation with optional manifest downloads.
+- Refreshed Tk design, all three themes, larger editor preview and 27 language resources.
+- Automatic/CPU/GPU processing, OpenCL and CPU fallback, CPU parallelism, preview cache budget, 16 GB RAM option and optional CPU/GPU/RAM chart.
+
+# v0.49.2
+
+- Update backups now cover only replaced program files and the settings file needed for rollback. Personal libraries, projects, models and output folders remain in place.
+- Update-Sicherungen enthalten nur ersetzte Programmdateien und die Einstellungsdatei für die Rücknahme.
+
+# v0.49.1
+
+## Deutsch
+
+- Radierer und Tupfer im Face-Editor funktionieren wieder. Der separat gestartete Vorschauprozess lädt das Retuschemodul auch im isolierten Python-Modus.
+
+## English
+
+- Restored the Eraser and Dab tools in the Face Editor. The separate preview process now loads the retouch module in isolated Python mode.
+
+# v0.49
+
+- Import and export multiple FaceForge projects as a named team archive, keeping their assets and saved project history.
+
+- New Face & Hair Asset Browser for configured native PES libraries, with search, filters, previews, validation, favourites, categories and recently used assets.
+- Apply an exact asset folder as base face or a compatible hair donor through the existing build controls.
+
+- Complete portable Windows and source archives, separate in-place update and SHA-256 checksums.
+- German and English translation resources included alongside the other 25 languages.
+
+# v0.48
+
+- ZIP-Updates direkt aus den Einstellungen installieren. Die Windows-Dateiauswahl öffnet den konfigurierten Windows-Download-Ordner.
+- Stabile GitHub-Releases können passende Update-ZIPs herunterladen und durch dieselbe Prüfung und Installation führen.
+- Versioniertes Updateformat mit SHA-256, strikter Dateiliste und direkten Versionssprüngen ab 0.44 beta.
+- Verifiziertes Backup für Programmdateien und Benutzerdaten, Fortschrittsanzeige, Update-Verlauf, Wiederherstellung und Neustart.
+- Die Windows-Startdatei kann nach einem unterbrochenen Dateiaustausch die vorherige Installation wiederherstellen.
+- Neue Update-Oberfläche in 27 Sprachen und den drei vorhandenen Themes.
+
+# v0.47
+
+- Neuer Projekt-Tab mit Vorschau, Suche, Sortierung, Filtern und Projektmetadaten.
+- Face-Projekte übernehmen Fotos, FPK- und FTEX-Dateien, verwendete Donors, Regler, Retusche, Zoom, Bildposition und Editorhistorie.
+- Einstellbares Autosave ohne erneute Schreibvorgänge für unveränderte Stände und Wiederaufnahme des zuletzt geöffneten Projekts.
+- Benannte Versionen, automatische Versionsstände, Backups, Vergleich und Wiederherstellung mit Sicherung des aktuellen Stands.
+- Portables Projektarchiv (.ffproject), formatgeprüfter Import mit eigener ID sowie Integritätsprüfung und Reparatur anhand verifizierbarer Arbeitsdateien.
+- Projektverwaltung in allen 27 Sprachen und den vorhandenen drei Themes. Tests für Projektformat, Autosave, Dateizugriffe, Versionen und Editor-Regressionen.
+
+# v0.46
+
+- Vorher/Nachher nebeneinander oder mit beweglicher Trennlinie. Die Ansichten teilen Zoom, Position und Renderausschnitt.
+- Einpassen, 100 % sowie Zoom per Mausrad oder Schaltfläche. Die Vorschau verwendet für Ansichtsänderungen vorhandene Renderbilder.
+- Undo/Redo mit Strg+Z und Strg+Y für Farb- und Formregler und für Retusche. Reglerbewegungen per Maus zählen jeweils als eine Änderung.
+- Hautkontrast, Sättigung, Farbton und Schärfe ergänzen die vorhandene Helligkeit und Farbtemperatur. Farbwerte und Originalzustand sind separat rücksetzbar.
+- Bearbeitungsprofile für Farb- und Formwerte mit versionierter JSON-Datei, Namensverwaltung und Validierung.
+- Farb-, Form- und Retuschewerte werden beim Anwenden auf Basis der gesicherten Originaldateien verarbeitet. Unveränderte FTEX- und FPK-Dateien werden bytegenau übernommen.
+- Nachbearbeitung in allen 27 Sprachen und den drei vorhandenen Themes. Automatisierte Tests für Vorschau, Dateispeicherung, Profile, Eingabeprüfung und bestehende Retusche.
+
 # v0.45.1
 
 - Die automatische Frisurensuche berücksichtigt nur Spender aus den aktuell eingestellten Face-Ordnern. Alte Cache-Pfade blockieren den Build nicht mehr.

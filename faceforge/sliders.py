@@ -34,7 +34,8 @@ def slider_field(head, round_pct=0.0, cheeks_mm=0.0, chin_mm=0.0, nose_mm=0.0, e
                  nose_length_mm=0.0, eye_spacing_mm=0.0, eye_height_mm=0.0,
                  eye_tilt_mm=0.0, brow_height_mm=0.0, mouth_width_mm=0.0,
                  mouth_height_mm=0.0, lip_projection_mm=0.0):
-    P3, _ = head_landmarks(head)
+    # Silhouette landmarks can land a few pixels outside the skin triangles.
+    P3, _ = head_landmarks(head, skin_snap=18)
 
     def pt(i):
         p = P3[i]

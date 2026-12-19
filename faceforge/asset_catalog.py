@@ -1,0 +1,279 @@
+"""Read-only inventory of configured PES face libraries."""
+import hashlib
+import json
+import logging
+import os
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from itertools import islice
+from pathlib import Path
+
+from PIL import Image
+
+from .editor import write_json
+from .hairmatch import INDEX, catalog, donor_features, reference_uvs
+from .setupcheck import inspect_face_folder
+from pesfmt import FaceFpk
+from pesfmt.preview import render
+
+LOG = logging.getLogger(__name__)
+
+
+def read_dict(path):
+    try:
+        value = json.loads(path.read_text(encoding='utf-8'))
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def asset_key(path):
+    return hashlib.sha256(os.fsencode(os.path.normcase(str(path.resolve())))).hexdigest()
+
+
+def signature(folder):
+    files = []
+    directories = (folder / '#Win', folder / 'sourceimages/#windx11')
+    for directory in directories:
+        if directory.is_dir():
+            for path in sorted(directory.iterdir()):
+                if path.is_file():
+                    stat = path.stat()
+                    files.append([str(path.relative_to(folder)), stat.st_size, stat.st_mtime_ns])
+    return files
+
+
+def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False, *, selected=None, merge=False, workers=1):
+    roots = list(dict.fromkeys(Path(root).resolve() for root in roots if root))
+    folders, unavailable = {}, []
+    for root in roots if selected is None else ():
+        try:
+            for folder in root.iterdir():
+                if folder.is_dir() and (folder.name.isdecimal() or (folder / '#Win/face.fpk').is_file()):
+                    folders.setdefault(asset_key(folder), folder)
+        except OSError:
+            unavailable.append(str(root))
+    if selected is not None:
+        unavailable = [str(root) for root in roots if not root.is_dir()]
+        folders = {asset_key(Path(folder)): Path(folder).resolve() for folder in selected}
+    # A texture can be shared across configured roots. Revalidate any entry
+    # referencing a different player ID even when its own folder is unchanged.
+    cache_file = cache / 'index.json'
+    previous = {} if rebuild else read_dict(cache_file)
+    entries = previous.copy() if merge else {}
+    ref_uv = read_dict(Path(INDEX)).get('ref_uv')
+    if not ref_uv:
+        for folder in folders.values():
+            if cancelled():
+                return None
+            try:
+                ref_uv = reference_uvs(str(folder))
+                break
+            except Exception:
+                continue
+    counts = Counter(folder.name.casefold() for folder in folders.values())
+    def examine(item):
+        key, folder = item
+        try:
+            files = signature(folder)
+            old = previous.get(key) or {}
+            if (files == old.get('files') and old.get('schema') == 3 and not old.get('external') and not old.get('issues')
+                    and (old.get('compatible') or not ref_uv or 'hair_high.fmdl' not in old.get('models', []))):
+                record = old.copy()
+            else:
+                record = inspect(folder, roots, files, ref_uv)
+        except (OSError, ValueError) as error:
+            record = {'issues': [str(error)], 'files': [], 'models': [], 'types': [], 'colour': None}
+        return key, dict(record, key=key, path=str(folder), id=folder.name,
+                         duplicate=counts[folder.name.casefold()] > 1, schema=3)
+
+    completed = 0
+    items = iter(folders.items())
+    workers = max(1, min(int(workers), 8))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while batch := list(islice(items, workers * 2)):
+            if cancelled():
+                return None
+            for key, record in pool.map(examine, batch):
+                if cancelled():
+                    return None
+                entries[key] = record
+                completed += 1
+                if completed % 20 == 0:
+                    progress(completed, len(folders))
+    progress(len(folders), len(folders))
+    cache.mkdir(parents=True, exist_ok=True)
+    write_json(cache_file, entries)
+    if rebuild:
+        for png in cache.glob('*.png'):
+            png.unlink(missing_ok=True)
+    return entries, unavailable
+
+
+def inspect(folder, roots, files, ref_uv):
+    result = inspect_face_folder(str(folder), [str(root) for root in roots])
+    models, types, colour = [], [], None
+    beard_colour, hair_features, beard_only_textures = None, {}, []
+    external = False
+    try:
+        face = FaceFpk.read(folder / '#Win/face.fpk')
+        models = face.model_names()
+        external = bool(face.face_ids() - {folder.name})
+        if 'hair_high.fmdl' not in models and 'face_high.fmdl' in models:
+            types = ['bald']
+        else:
+            features = donor_features(str(folder), ref_uv) if ref_uv else None
+            if features:
+                index = {'heads': {str(folder): {'features': features}}}
+                types = list(catalog(index))
+                if features.get('beard', 0) > 0.02:
+                    types.append('beard')
+                beard_colour = features.get('beard_colour')
+                beard_only_textures = features.get('beard_only_textures', [])
+                hair_features = {key: features[key] for key in ('top', 'side', 'beard', 'tail') if key in features}
+                rgb = features.get('colour')
+                if rgb is not None:
+                    colour = tuple(round(float(value)) for value in rgb)
+    except Exception as error:
+        LOG.debug('Unable to classify %s: %s', folder, error)
+    return dict(models=models, types=types, colour=colour, external=external, compatible=bool(types),
+                issues=result['issues'], files=files, beard_colour=beard_colour, hair_features=hair_features, beard_only_textures=beard_only_textures)
+
+
+def matches(record, query, mode, category, colour, state):
+    preference = state.get(record['key'], {})
+    if query.casefold() not in (record['id'] + ' ' + record['path'] + ' ' +
+                               preference.get('category', '')).casefold():
+        return False
+    if mode == 'beard' and 'beard' not in record['types']:
+        return False
+    if mode in ('hair', 'beard') and 'hair_high.fmdl' not in record['models'] and 'bald' not in record['types']:
+        return False
+    return ((not category or category in record['types'] or category == preference.get('category'))
+            and (not colour or colour == hair_colour(record.get('beard_colour') if mode == 'beard' else record['colour'])))
+
+
+def hair_colour(rgb):
+    if not rgb:
+        return None
+    r, g, b = rgb
+    if max(rgb) < 70:
+        return 'dark'
+    if min(rgb) > 130 and max(rgb) - min(rgb) < 32:
+        return 'grey'
+    if r > 125 and r > 1.35 * max(g, 1):
+        return 'red'
+    return 'light' if r > 150 and g > 110 else 'brown'
+
+
+def colour_comparison(record, target, size=240, beard_only=False):
+    """Render the donor with its original and proposed shared hair/beard colour."""
+    from .head import Head
+    from .hairmatch import recolour, recoloured_beard_textures
+    head = Head(record['path'])
+    current = record.get('colour') or record.get('beard_colour')
+    if not current:
+        raise ValueError('No detected donor colour')
+    original = head.render(size, hair_layers=4)
+    textures = {}
+    for stem in {part.texture for part in head.parts if part.alpha_test and part.texture}:
+        texture = head.texture(stem)
+        if texture is not None:
+            textures[stem] = recolour(texture, current, target)
+    if beard_only:
+        textures = recoloured_beard_textures(record['path'], record, target)
+    if not textures:
+        raise ValueError('No local hair texture available')
+    proposed = head.render(size, frame=original['frame'], textures=textures, hair_layers=4)
+    return Image.fromarray(original['image']), Image.fromarray(proposed['image'])
+
+
+_last_prune = {}
+
+
+def prune_previews(cache, limit_mb):
+    """Bound the shared preview cache without visiting any user asset directory."""
+    now = time.monotonic()
+    if now - _last_prune.get(cache, -60) < 30:
+        return
+    _last_prune[cache] = now
+    files = []
+    for path in cache.glob("*.png"):
+        try:
+            info = path.stat()
+            files.append((info.st_mtime_ns, info.st_size, path))
+        except OSError:
+            continue
+    total = sum(size for _, size, _ in files)
+    for _, size, path in sorted(files):
+        if total <= max(32, int(limit_mb)) * 1024**2:
+            break
+        try:
+            path.unlink()
+            total -= size
+        except OSError:
+            pass
+
+
+def preview(record, mode, size, cache, cache_mb=256):
+    name = 'hair_high.fmdl' if mode in ('hair', 'beard') and 'hair_high.fmdl' in record['models'] else 'face_high.fmdl'
+    if name not in record['models']:
+        return None
+    cache_key = hashlib.sha256(json.dumps([record['key'], record['files'], mode, size]).encode()).hexdigest()
+    target = cache / (cache_key + '.png')
+    try:
+        with Image.open(target) as image:
+            return image.copy()
+    except OSError:
+        pass
+    try:
+        face = FaceFpk.read(Path(record['path']) / '#Win/face.fpk')
+        image = render(face.model(name), size=size, yaw_deg=18 if mode == 'hair' else 0, include_alpha=True)
+        cache.mkdir(parents=True, exist_ok=True)
+        from tempfile import NamedTemporaryFile
+        with NamedTemporaryFile(dir=cache, suffix='.tmp', delete=False) as handle:
+            temporary = Path(handle.name)
+        try:
+            image.save(temporary, format='PNG')
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
+        prune_previews(cache, cache_mb)
+        return image
+    except Exception as error:
+        LOG.debug('Unable to preview %s: %s', record['path'], error)
+        return None
+
+
+def donor_thumbnail(folder, size, cache, cache_mb=256):
+    """Textured original donor render, cached by native asset signatures."""
+    from tempfile import NamedTemporaryFile
+    from .head import Head
+    from .reshape import _yaw
+    from .raster import rasterize_view
+    folder, cache = Path(folder), Path(cache)
+    try:
+        key = hashlib.sha256(json.dumps([asset_key(folder), signature(folder), 'textured-donor-v1', size]).encode()).hexdigest()
+        target = cache / (key + '.png')
+        try:
+            with Image.open(target) as cached:
+                return cached.copy()
+        except OSError:
+            pass
+        head = Head(str(folder))
+        rendered = head.render(size, rotation=_yaw(20), hair_layers=4, rasterizer=rasterize_view)['image']
+        image = Image.fromarray(rendered)
+        cache.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(dir=cache, suffix='.tmp', delete=False) as handle:
+            temporary = Path(handle.name)
+        try:
+            image.save(temporary, format='PNG')
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
+        prune_previews(cache, cache_mb)
+        return image
+    except Exception as error:
+        LOG.debug('Unable to preview donor %s: %s', folder, error)
+        return None

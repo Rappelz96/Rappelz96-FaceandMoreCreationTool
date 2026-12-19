@@ -1,7 +1,17 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Rappelz96 FaceandMoreCreationTool v0.44-beta
+title Rappelz96 FaceandMoreCreationTool v0.50.0b6
+if exist ".faceforge-update/pending.json" (
+  if exist "runtime/pythonw.exe" (
+    start "" "runtime/pythonw.exe" -I -X utf8 tools/install_update.py --recover --gui --restart
+    exit /b 0
+  )
+  if exist ".venv/Scripts/pythonw.exe" (
+    start "" ".venv/Scripts/pythonw.exe" -I -X utf8 tools/install_update.py --recover --gui --restart
+    exit /b 0
+  )
+)
 
 rem 1) Mitgeliefertes Python (runtime\) - nichts zu installieren / bundled Python, nothing to install
 if exist "runtime\pythonw.exe" (
