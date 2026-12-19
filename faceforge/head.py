@@ -21,9 +21,9 @@ class Part:
 
 
 class Head:
-    def __init__(self, face_dir):
+    def __init__(self, face_dir, face=None):
         self.dir = face_dir
-        self.face = FaceFpk.read(os.path.join(face_dir, '#Win', 'face.fpk'))
+        self.face = face if face is not None else FaceFpk.read(os.path.join(face_dir, '#Win', 'face.fpk'))
         self._tex = {}
         self.texture_dirs = {}      # stem -> other face folder holding that texture (hair donor)
         self.refresh()
@@ -77,7 +77,7 @@ class Head:
 
     # ---------------------------------------------------------------- rendering
     def render(self, size=768, rotation=None, frame=None, background=(128, 128, 128), textures=None,
-               hair_layers=0, light_dir=None):
+               hair_layers=0, light_dir=None, rasterizer=rasterize):
         """Orthographic textured view looking along -Z (front), Y up.
         frame: (centre xy, metres per pixel) or None to fit the skin parts.
         textures: {stem: float (H,W,4) array} used instead of the files.
@@ -104,7 +104,7 @@ class Head:
         centre, mpp = frame
         xy = np.stack([(P[:, 0] - centre[0]) / mpp + size / 2,
                        size / 2 - (P[:, 1] - centre[1]) / mpp], 1)
-        tri_id, bary, _ = rasterize(xy[faces], size, size, depth=-P[faces][:, :, 2])
+        tri_id, bary, _ = rasterizer(xy[faces], size, size, depth=-P[faces][:, :, 2])
         img = np.empty((size, size, 3), np.float32)
         img[:] = background
         pix_uv = interpolate(uv, faces, tri_id, bary)
@@ -132,7 +132,7 @@ class Head:
         light = self._light(pix_n, light_dir)
         img = np.clip(np.where(tri_id[..., None] >= 0, img * light[..., None], img), 0, 255)
         if hair_layers:
-            img = self._blend_hair(img, R, frame, size, textures, hair_layers, light_dir)
+            img = self._blend_hair(img, R, frame, size, textures, hair_layers, light_dir, rasterizer)
         return dict(image=np.clip(img, 0, 255).astype(np.uint8), tri_id=tri_id, bary=bary,
                     pos=pos, faces=faces, owner=owner, frame=frame, rotation=R)
 
@@ -184,7 +184,7 @@ class Head:
         d = n @ ld
         return np.clip(0.42 + 0.7 * (np.abs(d) if two_sided else np.maximum(d, 0)), 0, 1.1)
 
-    def _blend_hair(self, img, R, frame, size, textures, layers, light_dir=None):
+    def _blend_hair(self, img, R, frame, size, textures, layers, light_dir=None, rasterizer=rasterize):
         """Look-only: draw the opaque parts, then the hair cards layer by layer
         (depth peeling) with their alpha, front to back."""
         opaque = [k for k, p in enumerate(self.parts) if not p.alpha_test]
@@ -201,7 +201,7 @@ class Head:
 
         # opaque surface: image and depth
         P, N, uv, faces, owner, xy = project(opaque)
-        tid, bary, zo = rasterize(xy[faces], size, size, depth=-P[faces][:, :, 2])
+        tid, bary, zo = rasterizer(xy[faces], size, size, depth=-P[faces][:, :, 2])
         base = img.copy()                          # background where nothing opaque is
         if (tid >= 0).any():
             puv = interpolate(uv, faces, tid, bary)
@@ -226,7 +226,7 @@ class Head:
         T = np.ones(img.shape[:2], np.float32)
         prev = np.full(img.shape[:2], -np.inf)
         for _ in range(layers):
-            tid, bary, z = rasterize(xy[faces], size, size, depth=-P[faces][:, :, 2], min_depth=prev)
+            tid, bary, z = rasterizer(xy[faces], size, size, depth=-P[faces][:, :, 2], min_depth=prev)
             hit = (tid >= 0) & (z < zo)
             if not hit.any():
                 break

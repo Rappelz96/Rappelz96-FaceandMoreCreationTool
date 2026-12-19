@@ -475,5 +475,15 @@
   "cancel": "Anuluj",
   "ab_empty_index": "No assets indexed yet. Open face-pack management and select packs or faces to import.",
   "ab_empty_active": "No indexed assets in the active face packs. Review the pack selection and import status.",
-  "ab_empty_filter": "No matching assets. Adjust the search or filters."
+  "ab_empty_filter": "No matching assets. Adjust the search or filters.",
+  "3d_textured": "Tekstury",
+  "3d_solid": "Bryła",
+  "3d_wireframe": "Siatka",
+  "3d_material": "Podgląd materiału",
+  "3d_front": "Przód",
+  "3d_back": "Tył",
+  "3d_left": "Lewo",
+  "3d_right": "Prawo",
+  "3d_top": "Góra",
+  "3d_bottom": "Dół"
 }

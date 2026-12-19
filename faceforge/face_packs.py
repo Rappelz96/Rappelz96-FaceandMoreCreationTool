@@ -150,6 +150,20 @@ def inventory(roots, cache, duplicates=True, progress=lambda *_: None, cancelled
     return rows
 
 
+
+def duplicate_packs(rows):
+    """Match complete packs only when every relative face has a known content digest."""
+    grouped = {}
+    for row in rows.values():
+        grouped.setdefault(row['pack'], []).append(row)
+    fingerprints = {}
+    for pack, group in grouped.items():
+        if not all(row.get('digest') and row['status'] != 'error' for row in group):
+            continue
+        key = tuple(sorted((Path(row['path']).name.casefold(), row['digest']) for row in group))
+        fingerprints.setdefault(key, []).append(pack)
+    return {pack for group in fingerprints.values() if len(group) > 1 for pack in group}
+
 def select(rows, mode, keys=(), packs=()):
     keys, packs = set(keys), {Path(pack).resolve() for pack in packs}
     return [key for key, row in rows.items() if row['status'] != 'error' and

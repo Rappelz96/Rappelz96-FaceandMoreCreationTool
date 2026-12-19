@@ -475,5 +475,15 @@
   "cancel": "Mégse",
   "ab_empty_index": "No assets indexed yet. Open face-pack management and select packs or faces to import.",
   "ab_empty_active": "No indexed assets in the active face packs. Review the pack selection and import status.",
-  "ab_empty_filter": "No matching assets. Adjust the search or filters."
+  "ab_empty_filter": "No matching assets. Adjust the search or filters.",
+  "3d_textured": "Textúrázott",
+  "3d_solid": "Szilárd",
+  "3d_wireframe": "Drótváz",
+  "3d_material": "Anyag előnézete",
+  "3d_front": "Elöl",
+  "3d_back": "Hátul",
+  "3d_left": "Bal",
+  "3d_right": "Jobb",
+  "3d_top": "Felül",
+  "3d_bottom": "Alul"
 }

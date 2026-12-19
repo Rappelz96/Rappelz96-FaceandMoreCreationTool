@@ -34,6 +34,20 @@ class PackDialog:
         self.active_label = ttk.Label(header, style='Badge.TLabel')
         self.active_label.pack(side='right')
         ttk.Label(self.win, text=self.t('pack_hint'), wraplength=950, justify='left', style='Hint.TLabel').pack(fill='x', padx=10, pady=6)
+        filters = ttk.Frame(self.win, padding=(10, 4))
+        filters.pack(fill='x')
+        self.query = tk.StringVar()
+        ttk.Label(filters, text=self.t('pm_search')).pack(side='left')
+        ttk.Entry(filters, textvariable=self.query).pack(side='left', padx=4)
+        self.search_after = None
+        self.query.trace_add('write', self.schedule_display)
+        self.filter_labels = {self.t('hair_cat_all'): '', self.t('pack_active'): 'active',
+                              self.t('pack_inactive'): 'inactive', self.t('ab_duplicates'): 'duplicate',
+                              self.t('ab_issues'): 'error'}
+        self.filter = ttk.Combobox(filters, values=list(self.filter_labels), state='readonly')
+        self.filter.current(0)
+        self.filter.pack(side='left', padx=4)
+        self.filter.bind('<<ComboboxSelected>>', lambda _: self.display())
         table = ttk.Frame(self.win)
         table.pack(fill='both', expand=True, padx=10)
         self.tree = ttk.Treeview(table, columns=('status', 'duplicate', 'path'), selectmode='extended')
@@ -51,6 +65,7 @@ class PackDialog:
         vertical.pack(side='right', fill='y')
         self.tree.pack(side='left', fill='both', expand=True)
         self.tree.bind('<<TreeviewSelect>>', lambda _: self.summary())
+        self.tree.bind('<<TreeviewOpen>>', self.expand_pack)
         self.status = ttk.Label(self.win, style='Status.TLabel')
         self.status.pack(fill='x', padx=8, pady=6)
         self.progress_bar = ttk.Progressbar(self.win, mode='determinate', maximum=1)
@@ -157,7 +172,16 @@ class PackDialog:
         self.browser.filter_changed()
         self.display()
 
+    def schedule_display(self, *_):
+        if self.search_after is not None:
+            self.win.after_cancel(self.search_after)
+        self.search_after = self.win.after(160, self.display)
+
     def display(self):
+        if self.search_after is not None:
+            self.win.after_cancel(self.search_after)
+            self.search_after = None
+        self.pack_groups = {}
         self.tree.delete(*self.tree.get_children())
         packs = {}
         roots = self.browser.roots()
@@ -165,21 +189,48 @@ class PackDialog:
         active = set(face_packs.active_roots(roots, settings, self.browser.pack_state))
         counts = Counter(row['pack'] for row in self.rows.values())
         self.active_label.configure(text=self.t('pack_active_count', active=len(active), total=len(face_packs.available_roots(roots, self.rows))))
+        selected_filter = self.filter_labels[self.filter.get()]
+        query = self.query.get().strip().casefold()
+        grouped = {}
         for key, row in self.rows.items():
-            pack = row['pack']
-            if pack not in packs:
-                item = 'pack-' + str(len(packs))
-                packs[pack] = item
-                path = Path(pack)
-                name = path.parent.parent.name if path.name.casefold() == 'real' and path.parent.name.casefold() == 'face' else path.name
-                enabled = str(path.resolve()) in active
-                self.tree.insert('', 'end', iid=item, text=f'{name} ({counts[pack]})',
-                                 values=(self.t('pack_active' if enabled else 'pack_inactive'), '', pack),
-                                 tags=('imported' if enabled else 'excluded',))
-            self.tree.insert(packs[pack], 'end', iid=key, text=Path(row['path']).name,
-                             values=(self.t('pack_new_status' if row['status'] == 'new' else 'pack_' + row['status']), '✓' if row.get('duplicate') else '', row['path']),
-                             tags=(row['status'], 'duplicate' if row.get('duplicate') else ''))
+            grouped.setdefault(row['pack'], []).append((key, row))
+        def pack_name(pack):
+            path = Path(pack)
+            return path.parent.parent.name if path.name.casefold() == 'real' and path.parent.name.casefold() == 'face' else path.name
+        duplicate_packs = face_packs.duplicate_packs(self.rows)
+        for pack in sorted(grouped, key=lambda value: (pack_name(value).casefold(), value.casefold())):
+            enabled = str(Path(pack).resolve()) in active
+            if query not in (pack_name(pack) + ' ' + pack).casefold():
+                continue
+            if selected_filter in ('active', 'inactive') and enabled != (selected_filter == 'active'):
+                continue
+            group = grouped[pack]
+            if selected_filter == 'duplicate' and not any(row.get('duplicate') for _, row in group):
+                continue
+            has_error = any(row['status'] == 'error' or self.browser.records.get(key, {}).get('issues') for key, row in group)
+            if selected_filter == 'error' and not has_error:
+                continue
+            item = 'pack-' + str(len(packs))
+            packs[pack] = item
+            name = pack_name(pack)
+            self.tree.insert('', 'end', iid=item, text=f'{name} ({counts[pack]})' + (' ⚠' if has_error else ''),
+                             values=(self.t('pack_active' if enabled else 'pack_inactive'), '✓' if pack in duplicate_packs else '', pack),
+                             tags=('imported' if enabled else 'excluded',))
+            self.pack_groups[item] = group
+            self.tree.insert(item, 'end', iid=item + '-placeholder', text='…')
         self.summary()
+
+    def expand_pack(self, _event):
+        item = self.tree.focus()
+        placeholder = item + '-placeholder'
+        if not self.tree.exists(placeholder):
+            return
+        self.tree.delete(placeholder)
+        for key, row in sorted(self.pack_groups[item], key=lambda pair: Path(pair[1]['path']).name.casefold()):
+            self.tree.insert(item, 'end', iid=key, text=Path(row['path']).name,
+                             values=(self.t('pack_new_status' if row['status'] == 'new' else 'pack_' + row['status']),
+                                     '✓' if row.get('duplicate') else '', row['path']),
+                             tags=(row['status'], 'duplicate' if row.get('duplicate') else ''))
 
     def chosen(self, mode):
         selection = self.tree.selection()
@@ -210,6 +261,8 @@ class PackDialog:
 
     def close(self):
         self.stop.set()
+        if self.search_after is not None:
+            self.win.after_cancel(self.search_after)
         self.win.after_cancel(self.poll_id)
         self.work.shutdown(wait=False, cancel_futures=True)
         self.win.destroy()

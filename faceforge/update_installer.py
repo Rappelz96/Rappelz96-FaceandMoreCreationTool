@@ -40,6 +40,7 @@ REQUIRED |= {f'lang/{code}.json' for code in (
     'bg cs da el es et fi fr hr hu it lt lv nl no pl pt ro ru sk sl sr sv tr uk'.split())}
 KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'docs/asset-browser.md',
+    'docs/beta3-entwicklungsplan.md',
     'docs/face-editor-v046.md',
     'docs/faceforge-050.md',
     'docs/face-projekte-v047.md',
@@ -66,6 +67,8 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/job_errors.py',
     'faceforge/job_messages.json',
     'faceforge/landmarks.py',
+    'faceforge/model_viewer.py',
+    'faceforge/workspace.py',
     'faceforge/pack_ui.py',
     'faceforge/performance.py',
     'faceforge/performance_ui.py',
@@ -270,6 +273,8 @@ def manifest_data(raw, current):
         required = required | {'faceforge/face_packs.py', 'faceforge/pack_ui.py', 'faceforge/quality.py',
                                'faceforge/repair.py', 'faceforge/performance.py', 'faceforge/performance_ui.py',
                                'faceforge/ui_style.py'}
+    if latest >= version('0.50.0b3'):
+        required = required | {'faceforge/model_viewer.py', 'faceforge/workspace.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:
         raise InstallerError('invalid', ', '.join(sorted(required - canonical)))
     return raw

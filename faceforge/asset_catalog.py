@@ -47,7 +47,7 @@ def signature(folder):
 def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False, *, selected=None, merge=False, workers=1):
     roots = list(dict.fromkeys(Path(root).resolve() for root in roots if root))
     folders, unavailable = {}, []
-    for root in roots:
+    for root in roots if selected is None else ():
         try:
             for folder in root.iterdir():
                 if folder.is_dir() and (folder.name.isdecimal() or (folder / '#Win/face.fpk').is_file()):
@@ -55,6 +55,7 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
         except OSError:
             unavailable.append(str(root))
     if selected is not None:
+        unavailable = [str(root) for root in roots if not root.is_dir()]
         folders = {asset_key(Path(folder)): Path(folder).resolve() for folder in selected}
     # A texture can be shared across configured roots. Revalidate any entry
     # referencing a different player ID even when its own folder is unchanged.
@@ -230,9 +231,14 @@ def preview(record, mode, size, cache, cache_mb=256):
         face = FaceFpk.read(Path(record['path']) / '#Win/face.fpk')
         image = render(face.model(name), size=size, yaw_deg=18 if mode == 'hair' else 0, include_alpha=True)
         cache.mkdir(parents=True, exist_ok=True)
-        temporary = target.with_suffix('.tmp')
-        image.save(temporary, format='PNG')
-        temporary.replace(target)
+        from tempfile import NamedTemporaryFile
+        with NamedTemporaryFile(dir=cache, suffix='.tmp', delete=False) as handle:
+            temporary = Path(handle.name)
+        try:
+            image.save(temporary, format='PNG')
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
         prune_previews(cache, cache_mb)
         return image
     except Exception as error:

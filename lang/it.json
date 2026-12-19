@@ -475,5 +475,15 @@
   "cancel": "Annulla",
   "ab_empty_index": "No assets indexed yet. Open face-pack management and select packs or faces to import.",
   "ab_empty_active": "No indexed assets in the active face packs. Review the pack selection and import status.",
-  "ab_empty_filter": "No matching assets. Adjust the search or filters."
+  "ab_empty_filter": "No matching assets. Adjust the search or filters.",
+  "3d_textured": "Con texture",
+  "3d_solid": "Solido",
+  "3d_wireframe": "Reticolo",
+  "3d_material": "Anteprima materiale",
+  "3d_front": "Fronte",
+  "3d_back": "Retro",
+  "3d_left": "Sinistra",
+  "3d_right": "Destra",
+  "3d_top": "Alto",
+  "3d_bottom": "Basso"
 }

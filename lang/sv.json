@@ -475,5 +475,15 @@
   "cancel": "Avbryt",
   "ab_empty_index": "No assets indexed yet. Open face-pack management and select packs or faces to import.",
   "ab_empty_active": "No indexed assets in the active face packs. Review the pack selection and import status.",
-  "ab_empty_filter": "No matching assets. Adjust the search or filters."
+  "ab_empty_filter": "No matching assets. Adjust the search or filters.",
+  "3d_textured": "Texturerad",
+  "3d_solid": "Solid",
+  "3d_wireframe": "Trådmodell",
+  "3d_material": "Materialförhandsvisning",
+  "3d_front": "Fram",
+  "3d_back": "Bak",
+  "3d_left": "Vänster",
+  "3d_right": "Höger",
+  "3d_top": "Topp",
+  "3d_bottom": "Botten"
 }

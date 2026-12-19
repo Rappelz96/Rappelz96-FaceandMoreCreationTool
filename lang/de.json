@@ -490,5 +490,15 @@
   "cancel": "Abbrechen",
   "ab_empty_index": "Noch keine Assets eingelesen. Öffne die Face-Pack-Verwaltung und wähle die Packs oder Faces für den Import.",
   "ab_empty_active": "In den aktiven Face-Packs sind keine Assets eingelesen. Prüfe die Pack-Auswahl und den Importstatus.",
-  "ab_empty_filter": "Keine passenden Assets. Ändere die Suche oder die Filter."
+  "ab_empty_filter": "Keine passenden Assets. Ändere die Suche oder die Filter.",
+  "3d_textured": "Texturiert",
+  "3d_solid": "Einfarbig",
+  "3d_wireframe": "Drahtgitter",
+  "3d_material": "Materialvorschau",
+  "3d_front": "Vorne",
+  "3d_back": "Hinten",
+  "3d_left": "Links",
+  "3d_right": "Rechts",
+  "3d_top": "Oben",
+  "3d_bottom": "Unten"
 }

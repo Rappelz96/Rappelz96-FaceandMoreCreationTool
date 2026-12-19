@@ -475,5 +475,15 @@
   "cancel": "Atšaukti",
   "ab_empty_index": "No assets indexed yet. Open face-pack management and select packs or faces to import.",
   "ab_empty_active": "No indexed assets in the active face packs. Review the pack selection and import status.",
-  "ab_empty_filter": "No matching assets. Adjust the search or filters."
+  "ab_empty_filter": "No matching assets. Adjust the search or filters.",
+  "3d_textured": "Tekstūruotas",
+  "3d_solid": "Vientisas",
+  "3d_wireframe": "Vielinis modelis",
+  "3d_material": "Medžiagos peržiūra",
+  "3d_front": "Priekis",
+  "3d_back": "Galas",
+  "3d_left": "Kairė",
+  "3d_right": "Dešinė",
+  "3d_top": "Viršus",
+  "3d_bottom": "Apačia"
 }

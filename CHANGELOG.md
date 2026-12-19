@@ -1,3 +1,29 @@
+# v0.50.0b3 – 3D Workspace (Beta 3)
+
+## Deutsch
+
+- Nativer 3D-Arbeitsbereich im Face Editor und Asset-Browser, mit freier Rotation, acht Kameraansichten, Zoom und Pan.
+- Textur-, Solid-, Drahtgitter- und Materialvorschau, native Mesh- und Texturinformationen. FPK-/FMDL-Dateien und Face-Ordner auswählbar.
+- Temporäre Editor-Form- und Farbkorrekturen werden in der 3D-Vorschau aktualisiert. Aktive Asset-Browser-Auswahl synchronisiert das offene Fenster.
+- CPU-Rasterizer für Vorschauen mit gebündelter Dreiecksverarbeitung; keine neue Pflichtabhängigkeit.
+- Bartfilter und optionale alphabetische Sortierung der Editor-Galerie; einheitliche texturierte Asset-Vorschauen.
+- Face-Pack-Suche, alphabetische Liste, Status-/Fehler-/Dublettenauswahl; vollständige Pack-Dubletten bei verfügbaren Inhaltsdigests.
+- Sicherer Rückimport einer nativen Blender-Arbeitskopie in ein neues PES-Zielverzeichnis.
+- Neue 3D-Beschriftungen in allen 27 Sprachen.
+
+## English
+
+- Native 3D workspace in the editor and asset browser, with free rotation, eight camera presets, zoom and pan.
+- Textured, solid, wireframe and material views, mesh/texture information and selection of native face folders, FPK and FMDL files.
+- Live preview of temporary editor shape and colour changes; open workspace tracks the asset browser selection.
+- Batched CPU triangle rasterizer for previews. No new required dependency.
+- Beard filter and optional alphabetical editor gallery sorting; consistent textured asset previews.
+- Pack search, alphabetical listing, status/issues/duplicate filters, full-pack duplicate matching when content digests are available.
+- Validated Blender native output import into a new PES directory.
+- New 3D labels in all 27 languages.
+
+Limitations: preview uses simplified CPU lighting and native base textures. Game shaders and arbitrary independent native mesh combinations are not implemented. Blender itself and game integration require external applications.
+
 # v0.50.0b2 – Hairstyle previews and responsive window layout
 
 - DE: Direkt passende texturierte Vorschauen für Kurz, Mittellang, Lang, Volumen, Zopf/Dutt, Buzz Cut und Glatze, mit Suchfilter und Seitenwechsel. Originalvorschläge bleiben in Alle verfügbar. Einstellbare Fenstergrößen für Hauptfenster und Face Editor. Responsive, kompaktere Einstellungen und bedarfsabhängige Scrollleisten; überlappende Einstellungsgruppen behoben.

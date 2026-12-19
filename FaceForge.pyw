@@ -27,7 +27,7 @@ from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.50.0b2'
+VERSION = '0.50.0b3'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
@@ -214,6 +214,16 @@ T = {
     'search_hint': ('Name oder ID eingeben:', 'Enter name or ID:'),
     'take': ('Übernehmen', 'Use'),
     'edit_hint': ('Doppelklick auf eine Zeile: ID und Name ändern.', 'Double-click a row: change ID and name.'),
+    '3d_textured': ('Texturiert', 'Textured'),
+    '3d_solid': ('Einfarbig', 'Solid'),
+    '3d_wireframe': ('Drahtgitter', 'Wireframe'),
+    '3d_material': ('Materialvorschau', 'Material preview'),
+    '3d_front': ('Vorne', 'Front'),
+    '3d_back': ('Hinten', 'Back'),
+    '3d_left': ('Links', 'Left'),
+    '3d_right': ('Rechts', 'Right'),
+    '3d_top': ('Oben', 'Top'),
+    '3d_bottom': ('Unten', 'Bottom'),
     'preview': ('Vorschau', 'Preview'),
     'no_preview': ('(noch keine Vorschau)', '(no preview yet)'),
     'beta_note': ('Beta: Die Gesichter landen im Ausgabe-Ordner. Ins Spiel kopiert wird nur per Klick auf „In FL27 / Sider installieren“ (mit Sicherung).',
@@ -638,9 +648,29 @@ def load_settings():
     cfg = dict(DEFAULTS)
     if os.path.exists(SETTINGS):
         try:
-            cfg.update(json.load(open(SETTINGS, encoding='utf-8')))
-        except (OSError, ValueError):
-            pass
+            with open(SETTINGS, encoding='utf-8') as stream:
+                stored = json.load(stream)
+            if not isinstance(stored, dict):
+                raise ValueError('settings.json')
+            cfg.update(stored)
+        except (OSError, ValueError) as error:
+            import logging
+            logging.getLogger(__name__).error('Cannot load settings: %s', error)
+            # Preserve the invalid source for recovery before any later settings save.
+            try:
+                from pathlib import Path
+                import hashlib
+                source = Path(SETTINGS)
+                content = source.read_bytes()
+                recovery = source.with_name('settings.invalid-' + hashlib.sha256(content).hexdigest()[:12] + '.json')
+                try:
+                    with recovery.open('xb') as stream:
+                        stream.write(content)
+                except FileExistsError:
+                    pass
+            except OSError:
+                logging.getLogger(__name__).exception('Cannot preserve invalid settings')
+
     for folder in ('Data', 'Faces', 'Output', 'Downloads'):
         os.makedirs(os.path.join(HERE, folder), exist_ok=True)
     if not cfg['faces']:
@@ -1098,6 +1128,7 @@ class App:
         ttk.Button(act, text=self.t('export_selected'), command=self.export_selected).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('export_zip'), command=lambda: self.export_selected(as_zip=True)).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('blender_export'), command=self.export_blender).pack(side='left', padx=2)
+        ttk.Button(act, text='Blender → PES', command=self.import_blender).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('open_out'), command=self.open_out).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('install'), command=self.install_sider).pack(side='left', padx=(14, 2))
         flow(act)
@@ -2035,7 +2066,7 @@ class App:
             return
         target = (filedialog.asksaveasfilename(defaultextension='.zip', filetypes=[('ZIP', '*.zip')],
                                                initialfile='FaceForge-Faces.zip') if as_zip
-                  else filedialog.askdirectory(title=self.t('export_dir')))
+                  else filedialog.askdirectory(title=self.t('save')))
         if not target:
             return
         replace = False
@@ -2098,6 +2129,30 @@ class App:
                 self.q.put(('call', lambda error=str(ex): finish(error)))
             else:
                 self.q.put(('call', finish))
+        threading.Thread(target=work, daemon=True).start()
+
+    def import_blender(self):
+        from faceforge.blender_export import import_blender_copy
+        player = filedialog.askdirectory(parent=self.root, title='Blender · FPK')
+        if not player:
+            return
+        destination = filedialog.askdirectory(parent=self.root, title=self.t('save'))
+        if not destination:
+            return
+        self.begin_activity('blender_import', 'working')
+        def finish(result=None, error=None):
+            self.end_activity('blender_import')
+            if error:
+                messagebox.showerror(APP_NAME, error, parent=self.root)
+            else:
+                messagebox.showinfo(APP_NAME, self.t('exported', p=result), parent=self.root)
+        def work():
+            try:
+                result = import_blender_copy(player, destination)
+            except Exception as error:
+                self.q.put(('call', lambda error=str(error): finish(error=error)))
+            else:
+                self.q.put(('call', lambda: finish(result)))
         threading.Thread(target=work, daemon=True).start()
 
     def export_face(self, r, cfg):
@@ -2372,6 +2427,34 @@ class App:
         preview.pack(fill='both', expand=True)
         preview_status = ttk.Label(left, style='Hint.TLabel')
         preview_status.pack(anchor='w')
+        editor_workspace = [None]
+        def update_workspace(values, strokes):
+            workspace = editor_workspace[0]
+            if workspace is None or workspace.closed:
+                return
+            folder = os.path.join(player_out, r['id'])
+            if os.path.normcase(os.path.abspath(workspace.folder)) != os.path.normcase(os.path.abspath(folder)):
+                return
+            retouch = retouch_data(strokes)
+            def draft():
+                from faceforge.model_viewer import Scene
+                from tools.touchup import adjusted_head, preview_textures
+                head = adjusted_head(player_out, r['id'], values)
+                original = os.path.join(player_out, '_original', r['id'])
+                return Scene(folder, head=head, texture_overrides=preview_textures(original, values, retouch))
+            workspace.set_draft(draft)
+
+        def open_workspace():
+            from faceforge.workspace import Workspace
+            workspace = editor_workspace[0]
+            if workspace is None or workspace.closed:
+                editor_workspace[0] = Workspace(dlg, self.t, os.path.join(player_out, r['id']))
+            else:
+                workspace.set_folder(os.path.join(player_out, r['id']))
+                workspace.win.lift()
+            update_workspace(slider_values(), editing['retouch'])
+        ttk.Button(left, text='3D · ' + self.t('preview'), command=open_workspace).pack(anchor='w')
+
         gallery_visible = tk.BooleanVar(value=H >= 760)
         tiles_box = ttk.LabelFrame(left, padding=4)
 
@@ -2582,6 +2665,7 @@ class App:
             key = (generation, tuple(values.values()), strokes)
             if live['key'] == key:
                 return
+            update_workspace(values, strokes)
             original, frame = live['original'], live['frame']
             renderer = live['renderer']
             live['running'] = True
@@ -2773,18 +2857,20 @@ class App:
                                        if os.path.normcase(os.path.abspath(os.path.dirname(path))) in root_keys}
                 hair_categories = hair_catalog(hair_index,
                                                exclude=[os.path.join(root, r['id']) for root in roots])
+                hair_categories['beard'] = list({entry['id']: entry for group in hair_categories.values()
+                                                  for entry in group if entry.get('beard', 0) > 0.02}.values())
         except Exception:  # noqa: BLE001 - manual donor IDs remain available without an index
             hair_categories = {}
-        cat_keys = ('short', 'medium', 'long', 'high_volume', 'ponytail_bun', 'buzz', 'bald')
+        cat_keys = ('short', 'medium', 'long', 'high_volume', 'ponytail_bun', 'buzz', 'bald', 'beard')
         donor_by_cat = {k: list(dict.fromkeys(x.get('id', '') for x in hair_categories.get(k, []) if x.get('id')))
                         for k in cat_keys}
         all_donors = list(dict.fromkeys(x for k in cat_keys for x in donor_by_cat[k]))
         hair_cat_v = tk.StringVar(value=self.t('hair_cat_all'))
-        cat_display = {self.t('hair_cat_' + k): k for k in cat_keys}
+        cat_display = {self.t('ab_beard' if k == 'beard' else 'hair_cat_' + k): k for k in cat_keys}
         cat_display[self.t('hair_cat_all')] = 'all'
         ttk.Label(rb, text=self.t('hair_category')).pack(anchor='w', pady=(4, 0))
         cat_cb = ttk.Combobox(rb, textvariable=hair_cat_v, width=22, state='readonly',
-                              values=[self.t('hair_cat_all'), *[self.t('hair_cat_' + k) for k in cat_keys]])
+                              values=list(cat_display)[-1:] + list(cat_display)[:-1])
         cat_cb.pack(anchor='w')
         active_settings = self.cfg.get('face_packs', {})
         restrict_packs = active_settings.get('active_packs') is not None or bool(active_settings.get('active_limit'))
@@ -2796,6 +2882,9 @@ class App:
         donor_query = tk.StringVar()
         search_entry = ttk.Entry(rb, textvariable=donor_query, width=22)
         search_entry.pack(anchor='w')
+        donor_sort = tk.BooleanVar(value=False)
+        ttk.Checkbutton(rb, text=self.t('ab_sort') + ' (A–Z)', variable=donor_sort,
+                        command=lambda: filter_donors()).pack(anchor='w')
         hair_cb = ttk.Combobox(rb, textvariable=hair_v, width=22)
         hair_cb.pack(anchor='w')
         match_label = ttk.Label(rb, style='Hint.TLabel', wraplength=260)
@@ -2823,6 +2912,14 @@ class App:
             exact = catalog_dirs.get(donor) if category != 'all' else None
             return exact if exact and os.path.isfile(os.path.join(exact, '#Win', 'face.fpk')) else donor_folder(donor)
 
+        def open_donor_workspace():
+            path = donor_folder(hair_v.get().strip())
+            if path:
+                from faceforge.workspace import Workspace
+                Workspace(dlg, self.t, path)
+            else:
+                messagebox.showinfo(APP_NAME, self.t('hair_donor_pick'), parent=dlg)
+
         def choose_preview(donor, path):
             if path:
                 known[donor] = path
@@ -2846,6 +2943,8 @@ class App:
             ids = all_ids if key == 'all' else donor_by_cat[key]
             query = donor_query.get().strip()
             matches = [pid for pid in ids if query in pid] if query else ids
+            if donor_sort.get():
+                matches = sorted(matches, key=str.casefold)
             if query in matches:
                 matches = [query, *(pid for pid in matches if pid != query)]
             visible = matches[:100]
@@ -2945,6 +3044,8 @@ class App:
 
         preview_btn = ttk.Button(rb, text=self.t('hair_donor_preview'), command=preview_donor)
         preview_btn.pack(anchor='w', pady=(6, 0))
+        ttk.Button(rb, text='3D · ' + self.t('hair_donor_preview'), command=open_donor_workspace).pack(anchor='w')
+
 
         def rebuild_settings():
             return (base_v.get(), hair_v.get(), rec_v.get(), shp_v.get(), flame_v.get(),

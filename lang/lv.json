@@ -475,5 +475,15 @@
   "cancel": "Atcelt",
   "ab_empty_index": "No assets indexed yet. Open face-pack management and select packs or faces to import.",
   "ab_empty_active": "No indexed assets in the active face packs. Review the pack selection and import status.",
-  "ab_empty_filter": "No matching assets. Adjust the search or filters."
+  "ab_empty_filter": "No matching assets. Adjust the search or filters.",
+  "3d_textured": "Teksturēts",
+  "3d_solid": "Ciets",
+  "3d_wireframe": "Stiepļu režģis",
+  "3d_material": "Materiāla priekšskatījums",
+  "3d_front": "Priekšpuse",
+  "3d_back": "Aizmugure",
+  "3d_left": "Pa kreisi",
+  "3d_right": "Pa labi",
+  "3d_top": "Augša",
+  "3d_bottom": "Apakša"
 }

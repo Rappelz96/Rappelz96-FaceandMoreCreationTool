@@ -1,6 +1,11 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.0b2** (Beta 2) · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b3** (Beta 3) · Windows 64-bit · PES 2021 / Football Life
+
+## Beta 3 / 3D Workspace
+
+Im Face Editor auf **3D · Vorschau**, im Assets-Tab bei einem ausgewählten Face ebenfalls auf **3D · Vorschau** klicken. Linke Maustaste dreht, rechte Maustaste verschiebt, Mausrad zoomt. Die obere Liste wählt Kameraansichten, die rechte Liste den Darstellungsmodus. Texturen können links ausgewählt und rechts betrachtet werden. Unterstützt sind native Face-Ordner, FPK und FMDL. Details und Grenzen stehen in [Beta-3-Dokumentation](docs/Beta3-Entwicklungsplan.md).
+
 
 ## Download und Start / Download and start
 

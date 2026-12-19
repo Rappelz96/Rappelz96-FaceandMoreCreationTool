@@ -475,5 +475,15 @@
   "cancel": "Скасувати",
   "ab_empty_index": "No assets indexed yet. Open face-pack management and select packs or faces to import.",
   "ab_empty_active": "No indexed assets in the active face packs. Review the pack selection and import status.",
-  "ab_empty_filter": "No matching assets. Adjust the search or filters."
+  "ab_empty_filter": "No matching assets. Adjust the search or filters.",
+  "3d_textured": "Текстури",
+  "3d_solid": "Суцільний",
+  "3d_wireframe": "Каркас",
+  "3d_material": "Перегляд матеріалу",
+  "3d_front": "Спереду",
+  "3d_back": "Ззаду",
+  "3d_left": "Ліворуч",
+  "3d_right": "Праворуч",
+  "3d_top": "Зверху",
+  "3d_bottom": "Знизу"
 }

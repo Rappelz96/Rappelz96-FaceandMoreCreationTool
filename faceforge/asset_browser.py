@@ -180,6 +180,8 @@ class AssetBrowser:
         self.details.pack(fill='both', expand=True)
         self.use_button = ttk.Button(right, command=self.use, style='Accent.TButton')
         self.use_button.pack(fill='x', pady=(4, 0))
+        self.viewer_button = ttk.Button(right, text='3D · ' + self.t('preview'), command=self.open_workspace)
+        self.viewer_button.pack(fill='x', pady=(4, 0))
         self.favorite_button = ttk.Button(right, text=self.t('pm_favorite'), command=self.favorite)
         self.favorite_button.pack(fill='x', pady=(4, 0))
         ttk.Label(right, text=self.t('pm_category'), style='Panel.TLabel').pack(anchor='w', pady=(4, 0))
@@ -369,7 +371,7 @@ class AssetBrowser:
         mode = self.mode
         def run():
             limit = self.app.cfg.get('performance', {}).get('cache_mb', 256)
-            image = catalog.donor_thumbnail(record['path'], size, self.cache, limit) if mode in ('hair', 'beard') else None
+            image = catalog.donor_thumbnail(record['path'], size, self.cache, limit)
             if image is None:
                 image = catalog.preview(record, mode, size, self.cache, limit)
             self.events.put((kind, (generation, widget, image)))
@@ -377,6 +379,9 @@ class AssetBrowser:
 
     def select(self, record):
         self.selected = record
+        workspace = getattr(self, 'workspace', None)
+        if record and workspace and not workspace.closed:
+            workspace.set_folder(record['path'])
         for button in self.grid.winfo_children():
             if hasattr(button, 'asset_key'):
                 button.configure(style='TileSelected.TButton' if record and button.asset_key == record['key'] else 'Tile.TButton')
@@ -392,6 +397,7 @@ class AssetBrowser:
                        (self.mode == 'face' or record.get('compatible')))
         self.use_button.state(['!disabled' if can_use else 'disabled'])
         self.favorite_button.state(['!disabled' if record else 'disabled'])
+        self.viewer_button.state(['!disabled' if record else 'disabled'])
         self.favorite_button.configure(text=('★ ' if preference.get('favorite') else '☆ ') + self.t('pm_favorite'))
         self.summary.configure(text=f"{record['id']}\n{record['path']}" if record else '')
         self.details.configure(state='normal')
@@ -411,6 +417,16 @@ class AssetBrowser:
             if not self.scanning:
                 self.detail_job = self.request_preview(record, 208, self.large, 'detail', self.detail_generation)
         self.details.configure(state='disabled')
+
+    def open_workspace(self):
+        if self.selected:
+            from .workspace import Workspace
+            workspace = getattr(self, 'workspace', None)
+            if workspace and not workspace.closed:
+                workspace.set_folder(self.selected['path'])
+                workspace.win.lift()
+            else:
+                self.workspace = Workspace(self.frame, self.t, self.selected['path'])
 
     def record_preference(self, values):
         if not self.selected:

@@ -1,0 +1,61 @@
+import json
+from pathlib import Path
+from unittest import TestCase
+from unittest.mock import patch
+import tempfile
+import numpy as np
+from faceforge.model_viewer import Camera, Scene, VIEWS
+
+
+class ViewerTests(TestCase):
+    def test_camera_presets_are_orthogonal_and_distinct(self):
+        rotations = [Camera(*view).rotation() for view in VIEWS]
+        for rotation in rotations:
+            np.testing.assert_allclose(rotation @ rotation.T, np.eye(3), atol=1e-10)
+            self.assertAlmostEqual(np.linalg.det(rotation), 1)
+        self.assertEqual(len({tuple(np.round(r, 8).ravel()) for r in rotations}), 8)
+        np.testing.assert_allclose(Camera(360).rotation(), Camera().rotation(), atol=1e-10)
+
+    def test_model_error_and_modes_without_geometry_mutation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises((ValueError, OSError)):
+                Scene(tmp)
+            scene = Scene.__new__(Scene)
+            scene.pos = np.array([[-1,-1,0],[1,-1,0],[0,1,0]], dtype=float)
+            scene.nrm = np.tile([0,0,1.], (3,1))
+            scene.faces = np.array([[0,1,2]])
+            scene.center = np.zeros(3)
+            scene.span = 3
+            original = scene.pos.copy()
+            solid = np.asarray(scene.render(Camera(), 128, 'solid'))
+            wire = np.asarray(scene.render(Camera(), 128, 'wireframe'))
+            self.assertGreater(np.count_nonzero(solid != wire), 100)
+            np.testing.assert_array_equal(scene.pos, original)
+            with patch.object(scene, 'head', create=True) as head:
+                head.parts = []
+                head.render.return_value = {'image': np.zeros((128,128,3), np.uint8)}
+                scene.render(Camera(45, 20), 128, 'material')
+                self.assertIsNotNone(head.render.call_args.kwargs['light_dir'])
+                scene.render(Camera(), 128, 'textured')
+                self.assertIsNone(head.render.call_args.kwargs['light_dir'])
+
+    def test_localization(self):
+        files = list((Path(__file__).parents[1] / 'lang').glob('*.json'))
+        self.assertEqual(len(files), 27)
+        for file in files:
+            language = json.loads(file.read_text(encoding='utf-8'))
+            for key in ('textured','solid','wireframe','material','front','back','left','right','top','bottom'):
+                self.assertTrue(language['3d_' + key], (file, key))
+
+    def test_batched_raster_matches_reference_depth_and_barycentrics(self):
+        from faceforge.raster import rasterize, rasterize_view
+        rng = np.random.default_rng(42)
+        for scale in (2, 8, 50):
+            centers = rng.uniform(-15, 75, (700, 1, 2))
+            triangles = centers + rng.normal(0, scale, (700, 3, 2))
+            depth = rng.random((700, 3))
+            original = rasterize(triangles, 64, 64, depth)
+            for minimum in (None, original[2]):
+                for expected, actual in zip(rasterize(triangles, 64, 64, depth, minimum),
+                                            rasterize_view(triangles, 64, 64, depth, minimum)):
+                    np.testing.assert_array_equal(actual, expected)

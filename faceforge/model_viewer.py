@@ -1,0 +1,132 @@
+"""Read-only native face workspace, using the existing CPU mesh rasterizer."""
+from dataclasses import dataclass
+from pathlib import Path
+import math
+
+import numpy as np
+from PIL import Image
+from pesfmt import FaceFpk, Fmdl
+from pesfmt.ftex import Ftex
+from .head import Head
+from .raster import rasterize_view, interpolate
+
+
+VIEWS = ((0, 0), (180, 0), (-90, 0), (90, 0), (0, 90), (0, -90), (-45, 0), (45, 0))
+
+
+@dataclass(frozen=True)
+class Camera:
+    yaw: float = 0
+    pitch: float = 0
+    zoom: float = 1
+    pan_x: float = 0
+    pan_y: float = 0
+
+    def rotation(self):
+        y, p = map(math.radians, (self.yaw, self.pitch))
+        ry = np.array(((math.cos(y), 0, math.sin(y)), (0, 1, 0), (-math.sin(y), 0, math.cos(y))))
+        rx = np.array(((1, 0, 0), (0, math.cos(p), -math.sin(p)), (0, math.sin(p), math.cos(p))))
+        return rx @ ry
+
+
+class SingleModel:
+    def __init__(self, path):
+        self.name = path.name
+        self.mesh = Fmdl.read(path)
+
+    def model_names(self):
+        return [self.name]
+
+    def model(self, name):
+        return self.mesh
+
+
+class Scene:
+    def __init__(self, folder, head=None, texture_overrides=None):
+        self.folder = Path(folder)
+        if self.folder.is_dir():
+            self.file = self.folder / '#Win/face.fpk'
+            texture_folder = self.folder
+            face = None
+        else:
+            self.file = self.folder
+            texture_folder = next((p.parent for p in self.file.parents if p.name.casefold() == '#win'), self.file.parent)
+            suffix = self.file.suffix.casefold()
+            if suffix == '.fmdl':
+                face = SingleModel(self.file)
+            elif suffix == '.fpk':
+                face = FaceFpk.read(self.file)
+            else:
+                raise ValueError(f'FPK / FMDL: {self.file.suffix}')
+        self.head = head if head is not None else Head(str(texture_folder), face=face)
+        self.head._tex.update(texture_overrides or {})
+        if not self.head.parts:
+            raise ValueError('FMDL: no renderable meshes')
+        self.pos, self.nrm, self.uv, self.faces, self.owner = self.head.stacked()
+        if not len(self.faces) or not all(np.isfinite(a).all() for a in (self.pos, self.nrm, self.uv)) or self.faces.min() < 0 or self.faces.max() >= len(self.pos):
+            raise ValueError('FMDL: invalid or empty geometry')
+        self.low, self.high = self.pos.min(0), self.pos.max(0)
+        self.center = (self.low + self.high) / 2
+        self.span = max(float(np.linalg.norm(self.high - self.low)), 1e-5)
+        self.textures = {}
+        self.errors = {}
+        for part in self.head.parts:
+            stem = part.texture
+            if stem in self.textures or stem in self.errors or not stem:
+                continue
+            try:
+                texture = self.head.texture(stem)
+                if texture is None:
+                    nearby = self.file.parent / (stem + '.ftex')
+                    if not nearby.is_file():
+                        raise FileNotFoundError(self.head.texture_path(stem))
+                    texture = np.asarray(Ftex.read(nearby).image(), np.float32)
+                    self.head._tex[stem] = texture
+                self.textures[stem] = texture
+            except Exception as error:
+                self.errors[stem] = str(error)
+        # Prevent repeated failed reads by the renderer.
+        for stem in self.errors:
+            self.head._tex[stem] = None
+
+    def render(self, camera, size, mode):
+        rotation = camera.rotation()
+        center = (self.center @ rotation.T)[:2]
+        mpp = self.span / (size * camera.zoom)
+        center = center - np.array((camera.pan_x, -camera.pan_y)) * self.span
+        if mode in ('textured', 'material'):
+            light = (0.4, 0.6, 1) if mode == 'material' else None
+            layers = 2 if any(not p.alpha_test for p in self.head.parts) else 0
+            return Image.fromarray(self.head.render(size, rotation=rotation, frame=(center, mpp),
+                                                    background=(38, 42, 48), light_dir=light, hair_layers=layers, rasterizer=rasterize_view)['image'])
+        points = self.pos @ rotation.T
+        xy = (points[:, :2] - center) / mpp * [1, -1] + size / 2
+        ids, bary, _ = rasterize_view(xy[self.faces], size, size, depth=-points[self.faces, 2])
+        normals = interpolate(self.nrm @ rotation.T, self.faces, ids, bary)
+        shade = np.clip(0.35 + 0.65 * abs(normals[..., 2]), 0, 1)
+        image = np.full((size, size, 3), (38, 42, 48), dtype=np.uint8)
+        mask = ids >= 0
+        if mode == 'wireframe':
+            mask &= bary.min(axis=2) < 0.075
+        image[mask] = (shade[mask, None] * np.array([185, 204, 220])).astype(np.uint8)
+        return Image.fromarray(image)
+
+    def report(self):
+        lines = [f'{self.file.suffix.upper()[1:]} • {self.file.stat().st_size:,} B',
+                 f'V: {len(self.pos):,}   △: {len(self.faces):,}',
+                 'XYZ: ' + ' × '.join(f'{v:.4f}' for v in self.high - self.low), '']
+        for model_name in self.head.face.model_names():
+            model = self.head.face.model(model_name)
+            lines.append(f'{model_name} · V: {sum(m.vertex_count for m in model.meshes):,} · △: {sum(len(m.triangles) for m in model.meshes):,}')
+            for i, mesh in enumerate(model.meshes):
+                material = model.material_of(i)
+                lines.append(material['name'])
+                for slot, path in material['textures'].items():
+                    lines.append(f'  {slot}: {path}')
+        for part in self.head.parts:
+            lines.append(f'{part.model} / {part.name}\n{part.material}\nV: {len(part.pos):,}  △: {len(part.faces):,}')
+        for stem, texture in self.textures.items():
+            lines.append(f'{stem}.ftex  {texture.shape[1]} × {texture.shape[0]}')
+        for stem, error in self.errors.items():
+            lines.append(f'⚠ {stem}: {error}')
+        return '\n'.join(lines)
