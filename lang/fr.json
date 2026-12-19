@@ -455,5 +455,22 @@
   "pack_new_status": "Nouveau",
   "memory_16": "16 GB",
   "perf_graph": "System usage · 90 seconds",
-  "perf_graph_ram": "RAM {used:.1f}/{total:.1f} GiB"
+  "perf_graph_ram": "RAM {used:.1f}/{total:.1f} GiB",
+  "window_options": "Window size and layout",
+  "window_main": "Main window",
+  "window_editor": "Face Editor",
+  "window_auto": "Automatic (screen)",
+  "window_hint": "Choose a resolution or enter e.g. 1600x900. Scrollbars appear when needed.",
+  "hair_category_empty": "No matching hairstyles in this category.",
+  "hair_preview_source": "Original donor preview",
+  "pack_active_limit": "Maximum active face packs (0 = all)",
+  "pack_scan_minutes": "Automatic scan (minutes)",
+  "pack_scan_now": "Scan for new packs now",
+  "pack_active": "Active",
+  "pack_inactive": "Inactive",
+  "pack_activate_selection": "Activate selection only",
+  "pack_deactivate_selection": "Deactivate selection",
+  "pack_activate_all": "Activate all",
+  "pack_active_count": "{active}/{total} active packs",
+  "cancel": "Annuler"
 }

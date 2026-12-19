@@ -484,7 +484,7 @@ def build_index(roots, ref_dir, progress=None, index_path=INDEX):
         if changed and n % 200 == 0:
             _save(idx, index_path)
     for d in list(idx['heads']):
-        if d not in seen and any(os.path.normcase(d).startswith(os.path.normcase(r)) for r in roots):
+        if d not in seen and any(os.path.normcase(os.path.abspath(os.path.dirname(d))) == os.path.normcase(os.path.abspath(r)) for r in roots):
             del idx['heads'][d]
             changed = True
     if changed:

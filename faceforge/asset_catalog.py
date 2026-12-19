@@ -238,3 +238,35 @@ def preview(record, mode, size, cache, cache_mb=256):
     except Exception as error:
         LOG.debug('Unable to preview %s: %s', record['path'], error)
         return None
+
+
+def donor_thumbnail(folder, size, cache, cache_mb=256):
+    """Textured original donor render, cached by native asset signatures."""
+    from tempfile import NamedTemporaryFile
+    from .head import Head
+    from .reshape import _yaw
+    folder, cache = Path(folder), Path(cache)
+    try:
+        key = hashlib.sha256(json.dumps([asset_key(folder), signature(folder), 'textured-donor-v1', size]).encode()).hexdigest()
+        target = cache / (key + '.png')
+        try:
+            with Image.open(target) as cached:
+                return cached.copy()
+        except OSError:
+            pass
+        head = Head(str(folder))
+        rendered = head.render(size, rotation=_yaw(20), hair_layers=4)['image']
+        image = Image.fromarray(rendered)
+        cache.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(dir=cache, suffix='.tmp', delete=False) as handle:
+            temporary = Path(handle.name)
+        try:
+            image.save(temporary, format='PNG')
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
+        prune_previews(cache, cache_mb)
+        return image
+    except Exception as error:
+        LOG.debug('Unable to preview donor %s: %s', folder, error)
+        return None

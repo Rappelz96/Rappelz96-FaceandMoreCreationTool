@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.0b1** (Beta 1) · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b2** (Beta 2) · Windows 64-bit · PES 2021 / Football Life
 
 ## Download und Start / Download and start
 
@@ -13,6 +13,13 @@ Use a new writable folder for this beta, then select your face folders in Settin
 **Eigene PES-Face-Ordner sind erforderlich.** Game files, Player.bin and player photos
 are not included. Player.bin is optional. The program fits existing PES head and hair
 assets to photos. FLAME supports the head fit and does not replace the required PES assets.
+
+## Neu in 0.50 Beta 2 / Changes in 0.50 Beta 2
+
+- Alle Frisurenkategorien zeigen unmittelbar texturierte Spendervorschauen im Face Editor und Asset-Browser. Die Kategorie-Galerie blättert jeweils 12 Einträge, übernimmt eine Frisur per Klick und erstellt sie erst nach dem gewohnten Doppelklick/Neu-Erstellen-Ablauf.
+- Einstellbare Hauptfenster- und Editorauflösung mit automatischer Bildschirmgröße, Presets und eigener Auflösung. Einstellungen ordnen sich bei ausreichender Breite nebeneinander an; Scrollleisten bleiben bei Platzmangel erhalten. Die überlappenden Pack- und Update-Einstellungen wurden korrigiert.
+- Aktive Face-Packs können gezielt ausgewählt oder zahlenmäßig begrenzt werden. Im Einstellungsbereich lässt sich die automatische Suche im gewünschten Minutenintervall konfigurieren und direkt auslösen. Inaktive Packs bleiben für später gespeichert.
+- Visuell aufgefrischte drei Themes, klarere Auswahlzustände, neue Karten, kompakter FaceForge-Header und aktualisierte Pack-Verwaltung.
 
 ## Neu in 0.50 Beta 1 / Changes in 0.50 Beta 1
 

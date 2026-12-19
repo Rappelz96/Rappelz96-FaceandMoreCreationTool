@@ -470,5 +470,22 @@
   "pack_new_status": "Neu",
   "memory_16": "16 GB",
   "perf_graph": "Systemauslastung · 90 Sekunden",
-  "perf_graph_ram": "RAM {used:.1f}/{total:.1f} GiB"
+  "perf_graph_ram": "RAM {used:.1f}/{total:.1f} GiB",
+  "window_options": "Fenstergröße und Ansicht",
+  "window_main": "Hauptfenster",
+  "window_editor": "Face Editor",
+  "window_auto": "Automatisch (Bildschirm)",
+  "window_hint": "Auflösung wählen oder z. B. 1600x900 eingeben. Scrollleisten erscheinen bei Bedarf.",
+  "hair_category_empty": "Keine passenden Frisuren in dieser Kategorie gefunden.",
+  "hair_preview_source": "Original-Spendervorschau",
+  "pack_active_limit": "Maximal aktive Face-Packs (0 = alle)",
+  "pack_scan_minutes": "Automatische Suche (Minuten)",
+  "pack_scan_now": "Jetzt nach neuen Packs suchen",
+  "pack_active": "Aktiv",
+  "pack_inactive": "Inaktiv",
+  "pack_activate_selection": "Nur Auswahl aktivieren",
+  "pack_deactivate_selection": "Auswahl deaktivieren",
+  "pack_activate_all": "Alle aktivieren",
+  "pack_active_count": "{active}/{total} aktive Packs",
+  "cancel": "Abbrechen"
 }

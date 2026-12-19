@@ -27,7 +27,7 @@ from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.50.0b1'
+VERSION = '0.50.0b2'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
@@ -56,6 +56,8 @@ DEFAULTS = {
     'miniface': True,
     'memory_limit_gb': 'dynamic',
     'theme': 'original',
+    'window_size': 'auto',
+    'editor_size': 'auto',
     'export_dir': '',
     'layout': 'C',
     'sider_dir': '',
@@ -109,6 +111,8 @@ T = {
     'hair_auto': ('automatisch', 'automatic'),
     'hair_base': ('vom Basis-Kopf', 'from base head'),
     'hair_category': ('Frisuren-Kategorie:', 'Hairstyle category:'),
+    'hair_category_empty': ('Keine passenden Frisuren in dieser Kategorie gefunden.', 'No matching hairstyles in this category.'),
+    'hair_preview_source': ('Original-Spendervorschau', 'Original donor preview'),
     'hair_cat_all': ('Alle verfügbaren', 'All available'),
     'hair_cat_short': ('Kurz', 'Short'),
     'hair_cat_medium': ('Mittellang', 'Medium length'),
@@ -121,6 +125,11 @@ T = {
     'recolour': ('Haare umfärben', 'Recolour hair'),
     'reshape': ('Kopfform an Foto anpassen', 'Fit head shape to photo'),
     'miniface': ('Miniface als Cut-out erstellen', 'Create cut-out miniface'),
+    'window_options': ('Fenstergröße und Ansicht', 'Window size and layout'),
+    'window_main': ('Hauptfenster', 'Main window'),
+    'window_editor': ('Face Editor', 'Face Editor'),
+    'window_auto': ('Automatisch (Bildschirm)', 'Automatic (screen)'),
+    'window_hint': ('Auflösung wählen oder z. B. 1600x900 eingeben. Scrollleisten erscheinen bei Bedarf.', 'Choose a resolution or enter e.g. 1600x900. Scrollbars appear when needed.'),
     'memory_limit': ('RAM-Limit für Berechnungen:', 'Memory limit for processing:'),
     'memory_hint': ('Dynamisch oder maximales Arbeitsbudget. Es wird kein RAM fest reserviert.',
                     'Dynamic or maximum working budget. RAM is not reserved exclusively.'),
@@ -356,6 +365,16 @@ T = {
     'pack_before': ('Vorher', 'Before'),
     'pack_after': ('Nachher', 'After'),
     'pack_save_preset': ('Farbpreset speichern', 'Save colour preset'),
+    'cancel': ('Abbrechen', 'Cancel'),
+    'pack_active_limit': ('Maximal aktive Face-Packs (0 = alle)', 'Maximum active face packs (0 = all)'),
+    'pack_scan_minutes': ('Automatische Suche (Minuten)', 'Automatic scan (minutes)'),
+    'pack_scan_now': ('Jetzt nach neuen Packs suchen', 'Scan for new packs now'),
+    'pack_active': ('Aktiv', 'Active'),
+    'pack_inactive': ('Inaktiv', 'Inactive'),
+    'pack_activate_selection': ('Nur Auswahl aktivieren', 'Activate selection only'),
+    'pack_deactivate_selection': ('Auswahl deaktivieren', 'Deactivate selection'),
+    'pack_activate_all': ('Alle aktivieren', 'Activate all'),
+    'pack_active_count': ('{active}/{total} aktive Packs', '{active}/{total} active packs'),
     'pack_title': ('Face-Pack-Verwaltung', 'Face-pack management'),
     'pack_hint': ('Für die vollständigsten Analyseergebnisse wird empfohlen, alle verfügbaren Faces einzulesen. Ein selektiver Import ist möglich, kann aber dazu führen, dass bestimmte Vergleiche, Zuordnungen oder Analyseergebnisse nicht vollständig sind.', 'For the most complete analysis, import all available faces. Selective imports may limit comparisons, assignments or analysis results.'),
     'pack_status': ('Status', 'Status'),
@@ -684,8 +703,8 @@ class App:
         self._elapsed_after = None
         self._progress_spinning = False
         root.bind_all('<F1>', lambda e: self.open_help())
-        root.geometry('1100x720')
-        root.minsize(760, 480)
+        from faceforge.ui_style import apply_window_size
+        apply_window_size(root, self.cfg.get('window_size', 'auto'), center=True)
         from faceforge.project_ui import ProjectManager
         self.projects = ProjectManager(self, os.path.join(HERE, 'Data', 'Projects'))
         self.build_ui()
@@ -793,7 +812,7 @@ class App:
 
     def header(self, parent=None):
         parent = parent or self.root
-        h = ttk.Frame(parent, style='Head.TFrame', padding=(16, 10))
+        h = ttk.Frame(parent, style='Head.TFrame', padding=(16, 5))
         h.pack(fill='x')
         logo = os.path.join(HERE, 'assets', 'logo.png')
         if os.path.exists(logo):
@@ -807,16 +826,17 @@ class App:
                 pass
         txt = ttk.Frame(h, style='Head.TFrame')
         txt.pack(side='left')
-        ttk.Label(txt, text=APP_NAME, style='Head.TLabel').pack(anchor='w')
+        ttk.Label(txt, text='FaceForge', style='Head.TLabel').pack(anchor='w')
         ttk.Label(txt, text=self.t('title').split('– ')[-1], style='HeadSub.TLabel').pack(anchor='w')
         right = ttk.Frame(h, style='Head.TFrame')
         right.pack(side='right', anchor='ne')
-        ttk.Label(right, text=VERSION,
-                  style='HeadVer.TLabel', justify='right').pack(anchor='e')
-        ttk.Button(right, text=self.t('donate'), style='Donate.TButton',
-                   command=lambda: webbrowser.open(DONATE_URL)).pack(anchor='e', pady=(6, 0))
+        ttk.Label(right, text=VERSION, style='Badge.TLabel', justify='right').pack(anchor='e')
+        actions = ttk.Frame(right, style='Head.TFrame')
+        actions.pack(anchor='e', pady=(3, 0))
+        ttk.Button(actions, text=self.t('donate'), style='Donate.TButton',
+                   command=lambda: webbrowser.open(DONATE_URL)).pack(side='left', padx=(0, 4))
+        ttk.Button(actions, text=self.t('credits'), command=self.show_credits).pack(side='left')
         ttk.Label(right, text=self.t('donate_hint'), style='HeadVer.TLabel').pack(anchor='e')
-        ttk.Button(right, text=self.t('credits'), command=self.show_credits).pack(anchor='e', pady=(3, 0))
         tk.Frame(parent, height=2, bg=C_ACCENT).pack(fill='x')
 
     def show_credits(self):
@@ -839,6 +859,7 @@ class App:
         self._main_scrollbar_visible = False
         self._main_hscrollbar_visible = False
         self._main_scroll_pending = False
+        self._active_dimensions = None
         self.main_canvas = tk.Canvas(self.root, bg=C_BG, highlightthickness=0, yscrollincrement=24,
                                      xscrollincrement=24)
         self.main_canvas.pack(side='left', fill='both', expand=True)
@@ -859,7 +880,7 @@ class App:
         from faceforge.performance_ui import ResourceGraph
         self.resource_graph = ResourceGraph(self.main_content, self.t)
         nb = ttk.Notebook(self.main_content)
-        nb.pack(fill='both', expand=True, padx=12, pady=10)
+        nb.pack(fill='both', expand=True, padx=12, pady=4)
         p, s, projects, assets = (ttk.Frame(nb) for _ in range(4))
         self.project_notebook, self.project_photo_tab = nb, p
         if self.cfg.get('performance', {}).get('monitor'):
@@ -897,6 +918,15 @@ class App:
         if not self.main_canvas.winfo_exists():
             return
         self.root.update_idletasks()
+        # Notebook normally requests the largest hidden tab; size it to the active one.
+        nb = self.project_notebook
+        active = nb.nametowidget(nb.select()) if nb.select() else None
+        if active is not None:
+            dimensions = (active.winfo_reqwidth(), active.winfo_reqheight())
+            if getattr(self, '_active_dimensions', None) != dimensions:
+                self._active_dimensions = dimensions
+                nb.configure(width=dimensions[0], height=dimensions[1])
+                self.root.update_idletasks()
         req_w, req_h = self.main_content.winfo_reqwidth(), self.main_content.winfo_reqheight()
         vis_w, vis_h = self.main_canvas.winfo_width(), self.main_canvas.winfo_height()
         show_h = req_w > vis_w + 2
@@ -939,7 +969,7 @@ class App:
             return 'break'
 
     def build_photos(self, f):
-        bar = ttk.Frame(f)
+        bar = ttk.Frame(f, style='Toolbar.TFrame', padding=3)
         bar.pack(fill='x', pady=(4, 2))
         for key, cmd in (('add_files', self.add_files), ('add_folder', self.add_folder),
                          ('photo_sources', self.open_photo_sources), ('batch', self.batch),
@@ -966,6 +996,8 @@ class App:
         hsb.pack(side='bottom', fill='x')
         self.tree.bind('<Double-1>', lambda e: self.edit_row())
         self.tree.bind('<<TreeviewSelect>>', lambda e: self.show_preview())
+        from faceforge.ui_style import configure_row_stripes
+        configure_row_stripes(self.tree)
         self.tree.tag_configure('good', foreground=self.grade_colors['good'])
         self.tree.tag_configure('ok', foreground=self.grade_colors['ok'])
         self.tree.tag_configure('bad', foreground=self.grade_colors['bad'])
@@ -1057,7 +1089,7 @@ class App:
         ttk.Button(act, text=self.t('build'), style='Accent.TButton',
                    command=lambda: self.start(False)).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('build_sel'), command=lambda: self.start(True)).pack(side='left', padx=2)
-        ttk.Button(act, text=self.t('stop'), command=self.stop).pack(side='left', padx=2)
+        ttk.Button(act, text=self.t('stop'), style='Danger.TButton', command=self.stop).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('touchup'), style='Accent.TButton',
                    command=self.touch_up).pack(side='left', padx=(14, 2))
         ttk.Button(act, text=self.t('export_selected'), command=self.export_selected).pack(side='left', padx=2)
@@ -1084,8 +1116,11 @@ class App:
         self.logbox.pack(fill='x', pady=(4, 0))
 
     def build_settings(self, f):
-        g = ttk.Frame(f, padding=10)
-        g.pack(fill='both', expand=True)
+        body = ttk.Frame(f)
+        body.pack(fill='both', expand=True)
+        body.columnconfigure((0, 1), weight=1)
+        g = ttk.Frame(body, padding=10)
+        g.grid(row=0, column=0, columnspan=2, sticky='nsew')
         g.columnconfigure(1, weight=1)
         ttk.Label(g, text=self.t('lang')).grid(row=0, column=0, sticky='w', pady=4)
         self.lang_picker = LanguagePicker(g, self.cfg['lang'], self.switch_lang, width=30)
@@ -1123,9 +1158,20 @@ class App:
         ttk.Button(ex, text=self.t('browse'), command=lambda: self._pick_dir(self.sider_var)).grid(row=3, column=2, padx=2)
         ttk.Label(g, text=self.t('faces')).grid(row=4, column=0, columnspan=3, sticky='w', pady=(10, 2))
         ttk.Button(g, text=self.t('browse'), command=self.pick_face_folder).grid(row=4, column=3, sticky='e', padx=2)
-        self.faces_box = tk.Text(g, height=6, bg=C_FIELD, fg=C_TEXT, insertbackground=C_TEXT, relief='flat',
+        faces_frame = ttk.Frame(g)
+        faces_frame.grid(row=5, column=0, columnspan=4, sticky='ew')
+        self.faces_box = tk.Text(faces_frame, height=4, bg=C_FIELD, fg=C_TEXT, insertbackground=C_TEXT, relief='flat',
                                  highlightthickness=1, highlightbackground=C_LINE)
-        self.faces_box.grid(row=5, column=0, columnspan=4, sticky='ew')
+        faces_scroll = ttk.Scrollbar(faces_frame, command=self.faces_box.yview)
+        def faces_scrolled(first, last):
+            faces_scroll.set(first, last)
+            if float(first) > 0 or float(last) < 1:
+                if not faces_scroll.winfo_manager():
+                    faces_scroll.pack(side='right', fill='y')
+            elif faces_scroll.winfo_manager():
+                faces_scroll.pack_forget()
+        self.faces_box.configure(yscrollcommand=faces_scrolled)
+        self.faces_box.pack(side='left', expand=True, fill='both')
         self.faces_box.insert('1.0', '\n'.join(self.cfg['faces']))
         ttk.Label(g, text=self.t('theme')).grid(row=6, column=0, sticky='w', pady=(10, 2))
         theme_keys = ('original', 'dark', 'light')
@@ -1167,11 +1213,14 @@ class App:
         ttk.Button(g, text=self.t('save'), style='Accent.TButton',
                    command=self.save_settings).grid(row=13, column=0, sticky='w', pady=12)
         from faceforge.face_packs import DEFAULTS as PACK_DEFAULTS
-        pack = ttk.LabelFrame(g, text=self.t('pack_title'), padding=8)
-        pack.grid(row=16, column=0, columnspan=4, sticky='ew', pady=8)
+        advanced = ttk.Frame(body, padding=6)
+        advanced.grid(row=1, column=0, columnspan=2, sticky='nsew')
+        advanced.columnconfigure((0, 1), weight=1)
+        pack = ttk.LabelFrame(advanced, text=self.t('pack_title'), padding=6)
+        pack.grid(row=0, column=0, sticky='nsew', padx=(0, 4), pady=4)
         values = dict(PACK_DEFAULTS, **self.cfg.get('face_packs', {}))
         self.pack_vars = {}
-        for index, key in enumerate(k for k in PACK_DEFAULTS if k != 'mode'):
+        for index, key in enumerate(k for k, value in PACK_DEFAULTS.items() if isinstance(value, bool)):
             variable = tk.BooleanVar(value=values[key])
             self.pack_vars[key] = variable
             label = 'pack_confirm_setting' if key == 'confirm' else 'pack_' + key
@@ -1180,9 +1229,30 @@ class App:
         self.pack_mode_var = tk.StringVar(value=self.t('pack_' + values.get('mode', 'manual')))
         ttk.Label(pack, text=self.t('pack_mode')).grid(row=4, column=0, sticky='w')
         ttk.Combobox(pack, textvariable=self.pack_mode_var, values=list(self.pack_modes), state='readonly').grid(row=4, column=1, sticky='w')
+        self.pack_limit_var = tk.StringVar(value=values.get('active_limit', 0))
+        self.pack_interval_var = tk.StringVar(value=values.get('scan_minutes', 5))
+        for row, key, variable, low, high in ((5, 'pack_active_limit', self.pack_limit_var, 0, 9999),
+                                               (6, 'pack_scan_minutes', self.pack_interval_var, 1, 60)):
+            ttk.Label(pack, text=self.t(key)).grid(row=row, column=0, sticky='w', pady=2)
+            ttk.Spinbox(pack, from_=low, to=high, textvariable=variable, width=8).grid(row=row, column=1, sticky='w', pady=2)
+        ttk.Button(pack, text=self.t('pack_scan_now'), command=self.open_pack_management).grid(row=7, column=0, columnspan=2, sticky='ew', pady=(6, 2))
         from faceforge.performance_ui import SettingsPanel
-        self.performance_panel = SettingsPanel(g, self)
-        self.performance_panel.grid(row=17, column=0, columnspan=4, sticky='ew', pady=8)
+        self.performance_panel = SettingsPanel(advanced, self)
+        self.performance_panel.configure(padding=6)
+        self.performance_panel.grid(row=0, column=1, sticky='nsew', padx=(4, 0), pady=4)
+        display = ttk.LabelFrame(f, text=self.t('window_options'), padding=5)
+        display.pack(before=body, fill='x', padx=10, pady=(8, 0))
+        from faceforge.ui_style import WINDOW_SIZES
+        self.window_labels = {self.t('window_auto'): 'auto', **{size: size for size in WINDOW_SIZES if size != 'auto'}}
+        self.window_vars = {}
+        for column, key, label in ((0, 'window_size', 'window_main'), (2, 'editor_size', 'window_editor')):
+            value = self.cfg.get(key, 'auto')
+            variable = tk.StringVar(value=self.t('window_auto') if value == 'auto' else value)
+            self.window_vars[key] = variable
+            ttk.Label(display, text=self.t(label)).grid(row=0, column=column, sticky='w', padx=4, pady=2)
+            ttk.Combobox(display, textvariable=variable, values=list(self.window_labels), width=20).grid(row=0, column=column+1, sticky='ew', pady=2)
+        ttk.Label(display, text=self.t('window_hint'), wraplength=600, style='Hint.TLabel').grid(row=1, column=0, columnspan=5, sticky='w', pady=2)
+        ttk.Button(display, text=self.t('save'), command=self.save_settings).grid(row=0, column=4, sticky='e', padx=4)
         self.set_status = ttk.Label(g, text='')
         self.set_status.grid(row=13, column=1, sticky='w')
         ttk.Button(g, text=self.t('wizard'), command=self.open_wizard).grid(row=13, column=2, columnspan=2,
@@ -1193,8 +1263,8 @@ class App:
         ttk.Label(g, text=f'{APP_NAME} {VERSION}', style='Hint.TLabel').grid(row=15, column=0, sticky='w', pady=20)
         ttk.Button(g, text=self.t('help_open'), command=self.open_help).grid(row=15, column=2, columnspan=2,
                                                                              sticky='e', pady=8)
-        updates = ttk.LabelFrame(g, text=self.ut('updates'), padding=8)
-        updates.grid(row=16, column=0, columnspan=4, sticky='ew', pady=(8, 12))
+        updates = ttk.LabelFrame(advanced, text=self.ut('updates'), padding=6)
+        updates.grid(row=1, column=0, columnspan=2, sticky='ew', pady=4)
         updates.columnconfigure(1, weight=1)
         ttk.Label(updates, text=self.ut('repository')).grid(row=0, column=0, sticky='w', padx=(0, 8))
         self.update_repo_var = tk.StringVar(value=self.cfg.get('update_repository', ''))
@@ -1210,6 +1280,33 @@ class App:
         self.update_status = ttk.Label(updates, text='', wraplength=540)
         self.update_status.grid(row=3, column=1, columnspan=2, sticky='w', padx=8)
         self.updater.build(updates, flow)
+        for control in g.grid_slaves():
+            control.grid_configure(pady=2)
+        def arrange_advanced(event=None):
+            if not advanced.winfo_exists():
+                return
+            available = self.main_canvas.winfo_width() - 50
+            right_width = max(pack.winfo_reqwidth(), self.performance_panel.winfo_reqwidth(), updates.winfo_reqwidth()) + 20
+            side_by_side = available >= g.winfo_reqwidth() + right_width + 16
+            three_column = side_by_side and available >= g.winfo_reqwidth() + max(pack.winfo_reqwidth(), self.performance_panel.winfo_reqwidth()) + updates.winfo_reqwidth() + 36
+            inner_wide = not side_by_side and available >= pack.winfo_reqwidth() + self.performance_panel.winfo_reqwidth() + 16
+            layout = side_by_side, inner_wide, three_column
+            if layout == getattr(advanced, '_layout', None):
+                return
+            advanced._layout = layout
+            g.grid_configure(columnspan=1 if side_by_side else 2)
+            advanced.grid_configure(row=0 if side_by_side else 1, column=1 if side_by_side else 0,
+                                    columnspan=1 if side_by_side else 2)
+            pack.grid_configure(row=0, column=0, columnspan=1 if inner_wide or three_column else 2)
+            self.performance_panel.grid_configure(row=0 if inner_wide else 1, column=1 if inner_wide else 0,
+                                                  columnspan=1 if inner_wide or three_column else 2)
+            updates.grid_configure(row=0 if three_column else 1 if inner_wide else 2,
+                                   column=1 if three_column else 0, columnspan=1 if three_column else 2,
+                                   rowspan=2 if three_column else 1, sticky='new' if three_column else 'ew')
+            self._schedule_main_scroll()
+        advanced.bind('<Configure>', arrange_advanced, add='+')
+        self.main_canvas.bind('<Configure>', arrange_advanced, add='+')
+        advanced.after_idle(arrange_advanced)
         if self._update_check_running:
             self.update_button.state(['disabled'])
             self.update_status.configure(text=self.ut('checking'))
@@ -1359,15 +1456,33 @@ class App:
         self.cfg['layout'] = next((k for k in 'ABC' if self.t('layout_' + k) == self.layout_var.get()), 'C')
         self.cfg['sider_dir'] = self.sider_var.get().strip()
         self.cfg['sound'] = bool(self.sound_var.get())
-        self.cfg['face_packs'] = {key: bool(var.get()) for key, var in self.pack_vars.items()}
+        from faceforge.face_packs import bounded_integer
+        self.cfg.setdefault('face_packs', {}).update({key: bool(var.get()) for key, var in self.pack_vars.items()})
         self.cfg['face_packs']['mode'] = self.pack_modes.get(self.pack_mode_var.get(), 'manual')
+        self.cfg['face_packs']['active_limit'] = bounded_integer(self.pack_limit_var.get(), 0, 0, 9999)
+        self.cfg['face_packs']['scan_minutes'] = bounded_integer(self.pack_interval_var.get(), 5, 1, 60)
         self.cfg['performance'] = self.performance_panel.values()
+        from faceforge.ui_style import normalize_window_size
+        for key, variable in self.window_vars.items():
+            self.cfg[key] = normalize_window_size(self.window_labels.get(variable.get(), variable.get()))
         self.cfg['sound_file'] = self.sound_file_var.get().strip()
         self.cfg['theme'] = self.theme_labels.get(self.theme_var.get(), 'original')
 
+    def open_pack_management(self):
+        self.persist_options()
+        self.asset_browser.open_packs()
+
+    @staticmethod
+    def active_face_roots(cfg):
+        from faceforge.face_packs import active_roots
+        from faceforge.asset_catalog import read_dict
+        from pathlib import Path
+        rows = read_dict(Path(HERE) / 'Data' / 'face-packs.json')
+        return active_roots(cfg.get('faces', []), cfg.get('face_packs', {}), rows)
+
     @staticmethod
     def task_environment(cfg, **extra):
-        env = dict(os.environ, FACEFORGE_FACES=os.pathsep.join(cfg.get('faces', [])), **extra)
+        env = dict(os.environ, FACEFORGE_FACES=os.pathsep.join(App.active_face_roots(cfg)), **extra)
         from faceforge.performance import environment, threads
         env.update(environment(cfg.get('performance')))
         count = str(threads(cfg.get('performance')))
@@ -1381,6 +1496,14 @@ class App:
         self.read_form()
         json.dump(self.cfg, open(SETTINGS, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
         self.set_status.configure(text=self.t('saved'))
+        from faceforge.ui_style import apply_window_size
+        apply_window_size(self.root, self.cfg['window_size'])
+        editor = getattr(self, '_face_editor', None)
+        if editor is not None and editor.winfo_exists():
+            apply_window_size(editor, self.cfg['editor_size'])
+        self.asset_browser.filter_changed()
+        self.asset_browser.schedule_detection()
+        self._schedule_main_scroll()
         if self.cfg['player_bin'] != old_pb:
             self.load_players()
 
@@ -1475,6 +1598,7 @@ class App:
             current.append(normalized)
         self.faces_box.delete('1.0', 'end')
         self.faces_box.insert('1.0', '\n'.join(current))
+        self.asset_browser.detect_packs()
 
     def _pick_dir(self, var):
         p = filedialog.askdirectory()
@@ -1512,7 +1636,8 @@ class App:
                     pid, name = str(hits[0][0]), hits[0][1]
             name = name or fname
         status = status or (self.t('ready') if pid else self.t('no_id'))
-        item = self.tree.insert('', 'end', values=(os.path.basename(photo), pid, name, '', status))
+        stripe = 'row_even' if len(self.rows) % 2 == 0 else 'row_odd'
+        item = self.tree.insert('', 'end', values=(os.path.basename(photo), pid, name, '', status), tags=(stripe,))
         self.rows[item] = {'source_photo': photo, 'photo': photo, 'id': pid, 'name': name, 'status': status, 'check': check}
         if check:
             self.set_row(item)
@@ -1663,7 +1788,8 @@ class App:
         side_txt = self.t('sides_n', n=len(r['sides'])) if r.get('sides') else ''
         self.tree.item(item, values=(os.path.basename(r['photo']) + side_txt, r['id'], r['name'],
                                      self.t('q_' + c[0]) if c else self.t('q_wait'), r['status']),
-                       tags=(c[0],) if c else ())
+                       tags=(('row_even' if self.tree.index(item) % 2 == 0 else 'row_odd'), c[0]) if c else
+                       (('row_even' if self.tree.index(item) % 2 == 0 else 'row_odd'),))
 
     def add_files(self):
         if self.projects.active and not self.projects.state.get('photo'):
@@ -1825,47 +1951,6 @@ class App:
                 self.end_activity('light_test')
             self.q.put(('call', show))
         threading.Thread(target=work, daemon=True).start()
-
-    def hair_tiles(self, box, pid, info, hair_v, holder, rebuild, out=None):
-        """Display compatible hairstyles from the per-player preview sheet."""
-        sheet = os.path.join(out or self.cfg['out'], f'{pid}_haar_vorschlaege.png')
-        sugg = info.get('suggestions', [])
-        if not sugg or not os.path.exists(sheet):
-            ttk.Label(box, text=self.t('hair_none'), style='Hint.TLabel').pack(anchor='w')
-            return
-        from PIL import Image, ImageTk
-        im = Image.open(sheet).convert('RGB')
-        btns = []
-
-        def mark():
-            for b, d in btns:
-                b.configure(bg=C_ACCENT if hair_v.get() == d else C_FIELD)
-
-        def apply_donor(donor):
-            hair_v.set(donor)
-            edited = any((info.get('adjust') or {}).values()) or info.get('retouch') or info.get('hair_retouch')
-            if edited and not messagebox.askyesno(APP_NAME, self.t('hair_replace_edits'), parent=box.winfo_toplevel()):
-                return 'break'
-            rebuild()
-            return 'break'
-        size = 138 if len(sugg) <= 6 else 78             # compact, scrollable six-column gallery
-        for k, donor in enumerate(sugg, 1):              # sheet: photo, then tiles of 320 px, 4 per row
-            x, y = (k % 4) * 320, (k // 4) * 320
-            if y + 320 > im.height:
-                break
-            tile = im.crop((x, y + 22, x + 320, y + 320))
-            tile.thumbnail((size, size))
-            ph = ImageTk.PhotoImage(tile)
-            holder.setdefault('tiles', []).append(ph)
-            b = tk.Button(box, image=ph, text=f'{k}. {donor}', compound='top', bg=C_FIELD, fg=C_TEXT,
-                          activebackground=C_ACCENT, activeforeground='white', relief='flat', bd=0,
-                          padx=3, pady=3, font=('Segoe UI', 8 if size < 138 else 9), cursor='hand2',
-                          command=lambda d=donor: (hair_v.set(d), mark()))
-            b.grid(row=(k - 1) // 6, column=(k - 1) % 6, padx=3, pady=2)
-            b.bind('<Double-Button-1>', lambda event, d=donor: apply_donor(d))
-            btns.append((b, donor))
-        hair_v.trace_add('write', lambda *a: mark())
-        mark()
 
     # ------------------------------------------------------------ photo check
     def check_worker(self):
@@ -2080,7 +2165,12 @@ class App:
         if os.path.isdir(out):
             used.update(n for n in os.listdir(out)
                         if n.isdigit() and os.path.isdir(os.path.join(out, n)))
-        for root in self.cfg.get('faces', []):
+        # Keep IDs from inactive libraries reserved as well.
+        from faceforge.face_packs import available_roots
+        from faceforge.asset_catalog import read_dict
+        from pathlib import Path
+        inventory = read_dict(Path(HERE) / 'Data' / 'face-packs.json')
+        for root in available_roots(self.cfg.get('faces', []), inventory):
             if not os.path.isdir(root):
                 continue
             try:
@@ -2101,7 +2191,7 @@ class App:
         if not items:
             messagebox.showinfo(APP_NAME, self.t('nothing'))
             return
-        if not self.cfg['faces'] and any(not os.path.isdir(self.projects.options_for(
+        if not self.active_face_roots(self.cfg) and any(not os.path.isdir(self.projects.options_for(
                 self.rows[item], self.cfg).get('base', '')) for item in items):
             messagebox.showinfo(APP_NAME, self.t('no_faces'))
             return
@@ -2247,10 +2337,8 @@ class App:
             return
         dlg = self._face_editor = tk.Toplevel(self.root)
         dlg.title(self.t('touch_title', id=r['id'], name=r['name']))
-        sw, sh = dlg.winfo_screenwidth(), dlg.winfo_screenheight()
-        W, H = min(1480, sw - 40), min(1000, sh - 90)      # fit small / scaled screens
-        dlg.geometry(f'{W}x{H}+{max(0, (sw - W) // 2)}+{max(0, (sh - H) // 2 - 20)}')
-        dlg.minsize(min(W, 760), min(H, 480))
+        from faceforge.ui_style import apply_window_size
+        W, H = apply_window_size(dlg, self.cfg.get('editor_size', 'auto'), center=True)
         dlg.transient(self.root)
         dlg.configure(bg=C_BG)
         # right column first (so it is never squeezed out) and scrollable
@@ -2259,12 +2347,21 @@ class App:
         scv = tk.Canvas(wrap, bg=C_BG, highlightthickness=0, width=300)
         ssb = ttk.Scrollbar(wrap, orient='vertical', command=scv.yview)
         scv.configure(yscrollcommand=ssb.set)
-        ssb.pack(side='right', fill='y')
         scv.pack(side='left', fill='y')
         side = ttk.Frame(scv, padding=6)
         scv.create_window(0, 0, window=side, anchor='nw')
-        side.bind('<Configure>', lambda e: scv.configure(scrollregion=scv.bbox('all'),
-                                                         width=side.winfo_reqwidth()))
+        def fit_tools(_event=None):
+            if not side.winfo_exists():
+                return
+            scv.configure(scrollregion=scv.bbox('all'), width=side.winfo_reqwidth())
+            if side.winfo_reqheight() > scv.winfo_height() + 2:
+                if not ssb.winfo_manager():
+                    ssb.pack(side='right', fill='y')
+            elif ssb.winfo_manager():
+                ssb.pack_forget()
+                scv.yview_moveto(0)
+        side.bind('<Configure>', fit_tools)
+        scv.bind('<Configure>', fit_tools)
         dlg.bind('<MouseWheel>', lambda e: scv.yview_scroll(int(-e.delta / 120), 'units'))
         left = ttk.Frame(dlg)
         left.pack(side='left', fill='both', expand=True, padx=6, pady=6)
@@ -2291,7 +2388,6 @@ class App:
         tiles_scroll.pack(side='right', fill='y')
         tiles_hscroll.pack(side='bottom', fill='x')
         tiles_canvas.pack(side='left', fill='both', expand=True)
-        holder = {}
         tiles_inner = ttk.Frame(tiles_canvas)
         tiles_canvas.create_window((0, 0), window=tiles_inner, anchor='nw')
         tiles_inner.bind('<Configure>', lambda e: tiles_canvas.configure(scrollregion=tiles_canvas.bbox('all')))
@@ -2668,7 +2764,10 @@ class App:
             from faceforge.hairmatch import INDEX as HAIR_INDEX, catalog as hair_catalog
             if os.path.isfile(HAIR_INDEX):
                 hair_index = json.load(open(HAIR_INDEX, encoding='utf-8'))
-                roots = self.cfg.get('faces') or []
+                roots = self.active_face_roots(self.cfg)
+                root_keys = {os.path.normcase(os.path.abspath(root)) for root in roots}
+                hair_index['heads'] = {path: entry for path, entry in hair_index.get('heads', {}).items()
+                                       if os.path.normcase(os.path.abspath(os.path.dirname(path))) in root_keys}
                 hair_categories = hair_catalog(hair_index,
                                                exclude=[os.path.join(root, r['id']) for root in roots])
         except Exception:  # noqa: BLE001 - manual donor IDs remain available without an index
@@ -2684,7 +2783,10 @@ class App:
         cat_cb = ttk.Combobox(rb, textvariable=hair_cat_v, width=22, state='readonly',
                               values=[self.t('hair_cat_all'), *[self.t('hair_cat_' + k) for k in cat_keys]])
         cat_cb.pack(anchor='w')
-        all_ids = list(dict.fromkeys([*info.get('suggestions', []), *all_donors]))
+        active_settings = self.cfg.get('face_packs', {})
+        restrict_packs = active_settings.get('active_packs') is not None or bool(active_settings.get('active_limit'))
+        suggestions = [pid for pid in info.get('suggestions', []) if not restrict_packs or pid in all_donors]
+        all_ids = list(dict.fromkeys([*suggestions, *all_donors]))
         modes = {self.t('hair_' + k): '' if k == 'base' else k
                  for k in ('auto', 'buzz', 'tail', 'undercut', 'bald', 'base')}
         ttk.Label(rb, text=self.t('hair_donor_search')).pack(anchor='w', pady=(4, 0))
@@ -2696,6 +2798,46 @@ class App:
         match_label = ttk.Label(rb, style='Hint.TLabel', wraplength=260)
         match_label.pack(anchor='w')
 
+        known = {os.path.basename(p): p for p in (info.get('base', ''), info.get('hair', ''),
+                                                 *info.get('suggestion_dirs', []), *info.get('base_dirs', [])) if p}
+        catalog_dirs = {entry['id']: entry['dir'] for group in hair_categories.values() for entry in group}
+
+        def donor_folder(value):
+            from faceforge.setupcheck import find_head
+            for path in (known.get(value), value):
+                if path and os.path.isfile(os.path.join(path, '#Win', 'face.fpk')):
+                    return os.path.abspath(path)
+            path = find_head(self.active_face_roots(self.cfg), value) if value.isdecimal() else None
+            cached = catalog_dirs.get(value)
+            if path:
+                return path
+            if cached and os.path.isfile(os.path.join(cached, '#Win', 'face.fpk')):
+                return cached
+            return None
+
+        def preview_path(donor):
+            category = cat_display.get(hair_cat_v.get(), 'all')
+            exact = catalog_dirs.get(donor) if category != 'all' else None
+            return exact if exact and os.path.isfile(os.path.join(exact, '#Win', 'face.fpk')) else donor_folder(donor)
+
+        def choose_preview(donor, path):
+            if path:
+                known[donor] = path
+            hair_v.set(donor)
+
+        def apply_preview(donor, path):
+            choose_preview(donor, path)
+            edited = any((info.get('adjust') or {}).values()) or info.get('retouch') or info.get('hair_retouch')
+            if not edited or messagebox.askyesno(APP_NAME, self.t('hair_replace_edits'), parent=dlg):
+                rebuild()
+            return 'break'
+
+        from faceforge.editor_preview import HairCategoryGallery
+        gallery = HairCategoryGallery(tiles_inner, self.t, hair_v, preview_path, choose_preview, apply_preview,
+                                       os.path.join(HERE, 'cache', 'asset-library'),
+                                       self.cfg.get('performance', {}).get('cache_mb', 256))
+        gallery.pack(fill='both', expand=True)
+
         def filter_donors(*_):
             key = cat_display.get(hair_cat_v.get(), 'all')
             ids = all_ids if key == 'all' else donor_by_cat[key]
@@ -2706,6 +2848,13 @@ class App:
             visible = matches[:100]
             hair_cb.configure(values=visible if query else [*modes, *visible])
             match_label.configure(text=self.t('hair_donor_matches', shown=len(visible), total=len(matches)))
+            if key != 'all' or query:
+                gallery_visible.set(True)
+                toggle_gallery()
+            sheet = os.path.join(player_out, f"{r['id']}_haar_vorschlaege.png") if key == 'all' else None
+            gallery.set_items(matches, sheet, info.get('suggestions', []) if sheet else ())
+            tiles_canvas.yview_moveto(0)
+            tiles_canvas.xview_moveto(0)
             return matches
 
         def select_donor(_event):
@@ -2719,7 +2868,6 @@ class App:
         search_entry.bind('<Return>', select_donor)
         filter_donors()
         ttk.Label(rb, text=self.t('suggest_hint'), style='Hint.TLabel', wraplength=260).pack(anchor='w')
-        self.hair_tiles(tiles_inner, r['id'], info, hair_v, holder, lambda: rebuild(), player_out)
         ttk.Label(rb, text=self.t('colour')).pack(anchor='w', pady=(4, 0))
         col_v = tk.StringVar(value=colour_label(info.get('hair_colour', self.cfg.get('hair_colour', '')),
                                                 self.cfg['lang']))
@@ -2750,23 +2898,6 @@ class App:
             flame_check.state(['disabled'])
         geometry_light_v = tk.BooleanVar(value=info.get('geometry_light', self.cfg['geometry_light']))
         ttk.Checkbutton(rb, text=self.t('geometry_light'), variable=geometry_light_v).pack(anchor='w')
-
-        known = {os.path.basename(p): p for p in (info.get('base', ''), info.get('hair', ''),
-                                                 *info.get('suggestion_dirs', []), *info.get('base_dirs', [])) if p}
-        catalog_dirs = {entry['id']: entry['dir'] for group in hair_categories.values() for entry in group}
-
-        def donor_folder(value):
-            from faceforge.setupcheck import find_head
-            for path in (known.get(value), value):
-                if path and os.path.isfile(os.path.join(path, '#Win', 'face.fpk')):
-                    return os.path.abspath(path)
-            path = find_head(self.cfg.get('faces', []), value) if value.isdecimal() else None
-            cached = catalog_dirs.get(value)
-            if path:
-                return path
-            if cached and os.path.isfile(os.path.join(cached, '#Win', 'face.fpk')):
-                return cached
-            return None
 
         def preview_donor():
             path = donor_folder(hair_v.get().strip())
@@ -2891,9 +3022,6 @@ class App:
                 known.update({os.path.basename(path): path for path in info['suggestion_dirs']})
                 all_ids[:] = list(dict.fromkeys([*info['suggestions'], *all_donors]))
                 filter_donors()
-                for widget in tiles_inner.winfo_children():
-                    widget.destroy()
-                self.hair_tiles(tiles_inner, r['id'], info, hair_v, holder, rebuild, player_out)
             run(cmd, self.t('show_hair'), after=refresh_gallery)
         ttk.Button(side, text=self.t('show_hair'), command=show_hair).pack(anchor='w', pady=(10, 0))
         dlg_bar.pack(anchor='w', pady=(14, 2))

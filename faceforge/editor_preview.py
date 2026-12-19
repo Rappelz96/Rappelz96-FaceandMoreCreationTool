@@ -183,3 +183,128 @@ class EditorPreview(ttk.Frame):
                                         fill=self.accent, outline='white', width=1)
             self.canvas.create_line(x - 3, height // 2 - 3, x - 3, height // 2 + 3, fill='white', width=1)
             self.canvas.create_line(x + 3, height // 2 - 3, x + 3, height // 2 + 3, fill='white', width=1)
+
+
+class HairCategoryGallery(ttk.Frame):
+    """Paginated, cancellable donor previews for the editor's active category."""
+
+    PAGE = 12
+
+    def __init__(self, parent, translate, hair_var, resolve, select, apply, cache, cache_mb=256):
+        from concurrent.futures import ThreadPoolExecutor
+        from queue import SimpleQueue
+        super().__init__(parent)
+        self.t, self.hair_var, self.resolve = translate, hair_var, resolve
+        self.select, self.apply = select, apply
+        self.cache, self.cache_mb = cache, cache_mb
+        self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='hair-tiles')
+        self.events = SimpleQueue()
+        self.jobs, self.buttons, self.items = [], [], []
+        self.generation = self.page = 0
+        self.closed = False
+        self.sheet = None
+        self.suggestions = []
+        nav = ttk.Frame(self)
+        nav.pack(fill='x')
+        self.tile_frame = ttk.Frame(self)
+        self.tile_frame.pack(fill='both', expand=True)
+        self.previous = ttk.Button(nav, text='‹', command=lambda: self.move(-1))
+        self.previous.pack(side='left')
+        self.status = ttk.Label(nav, anchor='center')
+        self.status.pack(side='left', expand=True)
+        self.next = ttk.Button(nav, text='›', command=lambda: self.move(1))
+        self.next.pack(side='right')
+        self.trace = hair_var.trace_add('write', self.mark)
+        self.poll_id = self.after(80, self.poll)
+        self.bind('<Destroy>', self.close, add='+')
+
+    def set_items(self, items, sheet=None, suggestions=()):
+        self.items = list(dict.fromkeys(items))
+        self.sheet, self.suggestions = sheet, list(suggestions)
+        self.page = 0
+        self.draw()
+
+    def move(self, offset):
+        target = min(max(0, (len(self.items) - 1) // self.PAGE), max(0, self.page + offset))
+        if target != self.page:
+            self.page = target
+            self.draw()
+
+    def cancel(self):
+        self.generation += 1
+        for job in self.jobs:
+            job.cancel()
+        self.jobs.clear()
+
+    def draw(self):
+        self.cancel()
+        for widget in self.tile_frame.winfo_children():
+            widget.destroy()
+        self.buttons.clear()
+        count = len(self.items)
+        start = self.page * self.PAGE
+        visible = self.items[start:start + self.PAGE]
+        text = self.t('hair_donor_matches', shown=f'{start + 1}–{start + len(visible)}' if visible else 0, total=count)
+        if visible and not self.sheet:
+            text += ' · ' + self.t('hair_preview_source')
+        self.status.configure(text=text)
+        self.previous.state(['!disabled' if self.page else 'disabled'])
+        self.next.state(['!disabled' if start + self.PAGE < count else 'disabled'])
+        if not visible:
+            ttk.Label(self.tile_frame, text=self.t('hair_category_empty'), style='Hint.TLabel').pack(anchor='w')
+            return
+        for i, donor in enumerate(visible):
+            path = self.resolve(donor)
+            button = ttk.Button(self.tile_frame, text=donor, compound='top', width=11, style='Tile.TButton',
+                                command=lambda d=donor, p=path: self.select(d, p))
+            button.grid(row=i // 6, column=i % 6, padx=2, pady=2, sticky='nsew')
+            button.bind('<Double-Button-1>', lambda _, d=donor, p=path: self.apply(d, p))
+            self.buttons.append((button, donor))
+            sheet, index = self.sheet, self.suggestions.index(donor) + 1 if donor in self.suggestions else None
+            self.jobs.append(self.pool.submit(self.render, self.generation, button, path, sheet, index))
+        self.mark()
+
+    def render(self, generation, button, path, sheet, index):
+        from .asset_catalog import donor_thumbnail
+        image = None
+        if sheet and index is not None:
+            try:
+                with Image.open(sheet) as source:
+                    x, y = index % 4 * 320, index // 4 * 320
+                    if y + 320 <= source.height:
+                        image = source.crop((x, y + 22, x + 320, y + 320)).convert('RGB')
+                        image.thumbnail((96, 96))
+            except OSError:
+                pass
+        if image is None and path:
+            image = donor_thumbnail(path, 96, self.cache, self.cache_mb)
+        self.events.put((generation, button, image))
+
+    def poll(self):
+        from queue import Empty
+        if self.closed:
+            return
+        try:
+            while True:
+                generation, button, image = self.events.get_nowait()
+                if generation == self.generation and button.winfo_exists():
+                    if image is not None:
+                        button.image = ImageTk.PhotoImage(image, master=button)
+                        button.configure(image=button.image)
+                    else:
+                        button.configure(text=f"{button.cget('text')}\n{self.t('no_preview')}")
+        except Empty:
+            pass
+        self.poll_id = self.after(80, self.poll)
+
+    def mark(self, *_):
+        for button, donor in self.buttons:
+            button.configure(style='TileSelected.TButton' if self.hair_var.get() == donor else 'Tile.TButton')
+
+    def close(self, event):
+        if event.widget is self and not self.closed:
+            self.closed = True
+            self.cancel()
+            self.after_cancel(self.poll_id)
+            self.hair_var.trace_remove('write', self.trace)
+            self.pool.shutdown(wait=False, cancel_futures=True)

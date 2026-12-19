@@ -8,7 +8,66 @@ from . import asset_catalog as catalog
 from .editor import write_json
 
 DEFAULTS = dict(detect=True, startup=True, editor=True, auto_import=False, confirm=True,
-                mode='manual', skip=True, duplicates=True, notify=True)
+                mode='manual', skip=True, duplicates=True, notify=True,
+                active_limit=0, active_packs=None, scan_minutes=5)
+
+
+def bounded_integer(value, default, minimum, maximum):
+    try:
+        return max(minimum, min(maximum, int(value)))
+    except (TypeError, ValueError):
+        return default
+
+
+def available_roots(configured, rows):
+    """Resolve configured library containers to known native face-pack roots."""
+    configured = list(dict.fromkeys(Path(path).resolve() for path in configured if path))
+    known = list(dict.fromkeys(row.get('pack') for row in rows.values() if row.get('available', True)))
+    packs = [Path(pack).resolve() for pack in known if pack and Path(pack).is_dir()]
+    result = []
+    for root in configured:
+        matches = [pack for pack in packs if pack.is_relative_to(root)]
+        result.extend(matches or [root])
+    return list(dict.fromkeys(str(path) for path in result))
+
+
+def active_roots(configured, settings, rows):
+    """Limit donor use independently from discovery and imported-cache retention."""
+    available = available_roots(configured, rows)
+    selected = settings.get('active_packs')
+    if isinstance(selected, list):
+        allowed = {os.path.normcase(path): path for path in available}
+        available = list(dict.fromkeys(allowed[key] for value in selected if isinstance(value, str)
+                                       if (key := os.path.normcase(str(Path(value).resolve()))) in allowed))
+    limit = bounded_integer(settings.get('active_limit'), 0, 0, 9999)
+    return available[:limit] if limit else available
+
+
+def active_record(record, roots):
+    return os.path.normcase(os.path.abspath(os.path.dirname(record['path']))) in roots
+
+
+def save_inventory(path, rows):
+    """Persist detection metadata without marking a face imported or copying assets."""
+    previous = catalog.read_dict(path)
+    changed = False
+    for key in previous.keys() - rows.keys():
+        if previous[key].get('available', True):
+            previous[key]['available'] = False
+            changed = True
+    for key, row in rows.items():
+        current = previous.get(key, {})
+        latest = dict(row, available=True)
+        if current.get('imported') is not None:
+            latest['imported'] = current['imported']
+            if latest.get('status') != 'error':
+                latest['status'] = 'imported' if latest.get('files') == current['imported'] else 'updated'
+        if current != latest:
+            previous[key] = latest
+            changed = True
+    if changed:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(path, previous)
 
 
 def discover(roots, cancelled=lambda: False):
@@ -24,10 +83,10 @@ def discover(roots, cancelled=lambda: False):
                     found.setdefault(catalog.asset_key(folder), folder)
                 directories[:] = []
             else:
-                directories[:] = [name for name in directories if name.casefold() not in
+                directories[:] = sorted(name for name in directories if name.casefold() not in
                                    {'sourceimages', '#windx11', 'runtime', 'cache', '.git'}
                                    and not (folder / name).is_symlink()
-                                   and not getattr(folder / name, 'is_junction', lambda: False)()]
+                                   and not getattr(folder / name, 'is_junction', lambda: False)())
     return found
 
 
@@ -63,9 +122,9 @@ def inventory(roots, cache, duplicates=True, progress=lambda *_: None, cancelled
             if not (folder / '#Win/face.fpk').is_file():
                 status = 'error'
             rows[key] = dict(previous, path=str(folder), pack=str(folder.parent), files=files,
-                             status=status, digest=digest, imported=previous.get('imported'))
+                             status=status, digest=digest, imported=previous.get('imported'), available=True)
         except OSError as error:
-            rows[key] = dict(previous, path=str(folder), pack=str(folder.parent), status='error', error=str(error))
+            rows[key] = dict(previous, path=str(folder), pack=str(folder.parent), status='error', error=str(error), available=True)
         progress(i, len(folders))
     if duplicates:
         shapes = {}

@@ -1,6 +1,7 @@
 """Tk dialogs for the existing asset browser and selective pack index."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from collections import Counter
 from queue import Empty, SimpleQueue
 from threading import Event
 import tkinter as tk
@@ -19,47 +20,67 @@ class PackDialog:
         self.path = browser.preferences.with_name('face-packs.json')
         self.win = tk.Toplevel(browser.frame)
         self.win.title(self.t('pack_title'))
-        self.win.geometry('850x560')
+        from .ui_style import apply_window_size
+        apply_window_size(self.win, '1280x800', center=True)
         self.stop = Event()
         self.queue = SimpleQueue()
         self.work = ThreadPoolExecutor(max_workers=1)
         self.rows = {}
         self.task = None
         self.win.protocol('WM_DELETE_WINDOW', self.close)
-        ttk.Label(self.win, text=self.t('pack_hint'), wraplength=800).pack(fill='x', padx=8, pady=8)
-        self.tree = ttk.Treeview(self.win, columns=('status', 'duplicate', 'path'), selectmode='extended')
+        header = ttk.Frame(self.win, style='Card.TFrame', padding=12)
+        header.pack(fill='x', padx=10, pady=(10, 4))
+        ttk.Label(header, text=self.t('pack_title'), style='Panel.TLabel', font=('Segoe UI Semibold', 14)).pack(side='left')
+        self.active_label = ttk.Label(header, style='Badge.TLabel')
+        self.active_label.pack(side='right')
+        ttk.Label(self.win, text=self.t('pack_hint'), wraplength=950, justify='left', style='Hint.TLabel').pack(fill='x', padx=10, pady=6)
+        table = ttk.Frame(self.win)
+        table.pack(fill='both', expand=True, padx=10)
+        self.tree = ttk.Treeview(table, columns=('status', 'duplicate', 'path'), selectmode='extended')
         for column, key in (('#0', 'pack_title'), ('status', 'pack_status'), ('duplicate', 'ab_duplicates'), ('path', 'faces')):
             self.tree.heading(column, text=self.t(key))
         configure_status_tags(self.tree)
-        self.tree.column('#0', width=180)
+        self.tree.column('#0', width=230)
         self.tree.column('status', width=100)
         self.tree.column('duplicate', width=85)
         self.tree.column('path', width=400)
-        self.tree.pack(side='top', fill='both', expand=True, padx=8)
-        scrollbar = ttk.Scrollbar(self.win, orient='horizontal', command=self.tree.xview)
-        self.tree.configure(xscrollcommand=scrollbar.set)
-        scrollbar.pack(fill='x', padx=8)
+        vertical = ttk.Scrollbar(table, orient='vertical', command=self.tree.yview)
+        scrollbar = ttk.Scrollbar(table, orient='horizontal', command=self.tree.xview)
+        self.tree.configure(xscrollcommand=scrollbar.set, yscrollcommand=vertical.set)
+        scrollbar.pack(side='bottom', fill='x')
+        vertical.pack(side='right', fill='y')
+        self.tree.pack(side='left', fill='both', expand=True)
         self.tree.bind('<<TreeviewSelect>>', lambda _: self.summary())
-        self.status = ttk.Label(self.win)
+        self.status = ttk.Label(self.win, style='Status.TLabel')
         self.status.pack(fill='x', padx=8, pady=6)
+        self.progress_bar = ttk.Progressbar(self.win, mode='determinate', maximum=1)
+        self.progress_bar.pack(fill='x', padx=10, pady=(0, 4))
         buttons = ttk.Frame(self.win)
         buttons.pack(fill='x', padx=8, pady=8)
         self.buttons = []
+        active_bar = ttk.Frame(self.win, padding=(8, 2))
+        active_bar.pack(fill='x')
+        for label, action in (('pack_activate_selection','only'), ('pack_deactivate_selection','disable'), ('pack_activate_all','all')):
+            button = ttk.Button(active_bar, text=self.t(label), command=lambda mode=action: self.activate_packs(mode))
+            button.pack(side='left', padx=3)
+            self.buttons.append(button)
         for label, mode in (('pack_all', 'all'), ('pack_new', 'new'), ('pack_selected', 'manual')):
-            button = ttk.Button(buttons, text=self.t(label), command=lambda m=mode: self.import_mode(m))
+            button = ttk.Button(buttons, text=self.t(label), command=lambda m=mode: self.import_mode(m),
+                                style='Accent.TButton' if mode == 'new' else 'TButton')
             button.pack(side='left', padx=3)
             self.buttons.append(button)
         ttk.Button(buttons, text=self.t('cancel'), command=self.close).pack(side='right')
         roots = browser.roots()
         self.submit('inventory', lambda: face_packs.inventory(roots, self.path, self.options['duplicates'],
                                                             self.progress, self.stop.is_set, browser.records))
-        self.win.after(70, self.poll)
+        self.poll_id = self.win.after(70, self.poll)
 
     def progress(self, i, count):
         self.queue.put(('progress', (i, count)))
 
     def submit(self, name, function):
         self.task = name
+        self.progress_bar.configure(value=0, maximum=1)
         for button in self.buttons:
             button.state(['disabled'])
         def run():
@@ -77,14 +98,23 @@ class PackDialog:
                 name, value = self.queue.get_nowait()
                 if name == 'progress':
                     self.status.configure(text=f'{value[0]}/{value[1]}')
+                    self.progress_bar.configure(maximum=max(1, value[1]), value=value[0])
                     continue
                 self.task = None
+                self.progress_bar.configure(value=self.progress_bar.cget('maximum'))
                 for button in self.buttons:
                     button.state(['!disabled'])
                 if name == 'error':
                     self.status.configure(text=value)
                 elif name == 'inventory' and value is not None:
                     self.rows = value
+                    try:
+                        face_packs.save_inventory(self.path, self.rows)
+                    except OSError as error:
+                        self.status.configure(text=str(error))
+                        continue
+                    self.browser.pack_state = asset_catalog.read_dict(self.path)
+                    self.browser.filter_changed()
                     self.display()
                     if self.options['auto_import'] and not self.options['confirm']:
                         self.import_mode(self.options['mode'] if self.options['mode'] != 'manual' else 'new', confirm=False)
@@ -92,24 +122,60 @@ class PackDialog:
                     self.browser.records, _ = value
                     self.browser.loaded = True
                     self.browser.filter_changed()
-                    self.rows = asset_catalog.read_dict(self.path)
+                    self.browser.pack_state = asset_catalog.read_dict(self.path)
+                    self.rows = {key: self.browser.pack_state[key] for key in self.rows if key in self.browser.pack_state}
                     self.display()
                     selected = [value[0][key] for key in getattr(self, 'last_import_keys', ()) if key in value[0]]
                     if selected:
                         show_quality(self.browser, selected)
         except Empty:
             pass
-        self.win.after(70, self.poll)
+        self.poll_id = self.win.after(70, self.poll)
+
+    def activate_packs(self, mode):
+        if self.task:
+            return
+        roots = self.browser.roots()
+        settings = self.browser.app.cfg.setdefault('face_packs', {})
+        active = face_packs.active_roots(roots, settings, self.browser.pack_state)
+        selection = []
+        for item in self.tree.selection():
+            parent = self.tree.parent(item)
+            pack = self.tree.item(parent or item, 'values')[2]
+            if pack not in selection:
+                selection.append(pack)
+        if mode != 'all' and not selection:
+            return
+        if mode == 'all':
+            settings['active_packs'] = None
+        elif mode == 'only':
+            settings['active_packs'] = selection
+        else:
+            settings['active_packs'] = [path for path in active if path not in selection]
+        self.browser.app.persist_options()
+        self.options.update(settings)
+        self.browser.filter_changed()
+        self.display()
 
     def display(self):
         self.tree.delete(*self.tree.get_children())
         packs = {}
+        roots = self.browser.roots()
+        settings = self.browser.app.cfg.get('face_packs', {})
+        active = set(face_packs.active_roots(roots, settings, self.browser.pack_state))
+        counts = Counter(row['pack'] for row in self.rows.values())
+        self.active_label.configure(text=self.t('pack_active_count', active=len(active), total=len(face_packs.available_roots(roots, self.rows))))
         for key, row in self.rows.items():
             pack = row['pack']
             if pack not in packs:
                 item = 'pack-' + str(len(packs))
                 packs[pack] = item
-                self.tree.insert('', 'end', iid=item, text=Path(pack).name, values=('', '', pack))
+                path = Path(pack)
+                name = path.parent.parent.name if path.name.casefold() == 'real' and path.parent.name.casefold() == 'face' else path.name
+                enabled = str(path.resolve()) in active
+                self.tree.insert('', 'end', iid=item, text=f'{name} ({counts[pack]})',
+                                 values=(self.t('pack_active' if enabled else 'pack_inactive'), '', pack),
+                                 tags=('imported' if enabled else 'excluded',))
             self.tree.insert(packs[pack], 'end', iid=key, text=Path(row['path']).name,
                              values=(self.t('pack_new_status' if row['status'] == 'new' else 'pack_' + row['status']), '✓' if row.get('duplicate') else '', row['path']),
                              tags=(row['status'], 'duplicate' if row.get('duplicate') else ''))
@@ -144,6 +210,7 @@ class PackDialog:
 
     def close(self):
         self.stop.set()
+        self.win.after_cancel(self.poll_id)
         self.work.shutdown(wait=False, cancel_futures=True)
         self.win.destroy()
 

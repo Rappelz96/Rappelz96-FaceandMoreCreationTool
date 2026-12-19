@@ -47,6 +47,30 @@ class PackTests(unittest.TestCase):
         self.assertEqual(updated[other]['status'], 'imported')
         self.assertIsNone(face_packs.inventory(roots, self.cache, cancelled=lambda: True))
 
+    def test_active_pack_selection_limit_and_new_pack_discovery(self):
+        roots = [self.root / 'library']
+        rows = face_packs.inventory(roots, self.cache, duplicates=False)
+        self.assertEqual(len(face_packs.available_roots(roots, rows)), 2)
+        self.assertEqual(len(face_packs.active_roots(roots, {'active_limit': 1}, rows)), 1)
+        self.assertEqual(face_packs.active_roots(roots, {'active_packs': [str(self.pack_b)]}, rows), [str(self.pack_b.resolve())])
+        self.assertEqual(face_packs.active_roots(roots, {'active_packs': []}, rows), [])
+        third = self.root / 'library' / 'third' / 'face' / 'real' / '33' / '#Win'
+        third.mkdir(parents=True)
+        (third / 'face.fpk').write_bytes(b'new')
+        next_rows = face_packs.inventory(roots, self.cache, duplicates=False)
+        self.assertEqual(len(face_packs.active_roots(roots, {}, next_rows)), 3)
+        self.assertEqual(len(face_packs.active_roots(roots, {'active_limit': 2}, next_rows)), 2)
+        self.assertEqual(face_packs.active_roots(roots, {'active_packs': [str(self.pack_b)]}, next_rows), [str(self.pack_b.resolve())])
+        face_packs.save_inventory(self.cache, next_rows)
+        existing = asset_catalog.read_dict(self.cache)
+        self.assertEqual(len(face_packs.available_roots(roots, existing)), 3)
+        first_active = face_packs.active_roots(roots, {'active_limit': 1}, existing)
+        added = self.root / 'library' / '000-new' / 'face' / 'real' / '44' / '#Win'
+        added.mkdir(parents=True)
+        (added / 'face.fpk').write_bytes(b'new earlier name')
+        face_packs.save_inventory(self.cache, face_packs.inventory(roots, self.cache, duplicates=False))
+        self.assertEqual(face_packs.active_roots(roots, {'active_limit': 1}, asset_catalog.read_dict(self.cache)), first_active)
+
     def test_corrupt_pack_and_quality_read_only(self):
         folder = self.pack_a / '10'
         before = (folder / '#Win/face.fpk').read_bytes()

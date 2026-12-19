@@ -4,9 +4,9 @@ import tkinter as tk
 from tkinter import ttk
 
 PALETTES = {
-    'original': ('#1b2028', '#232b35', '#303b49', '#1679c7', '#83ccfb', '#f0f3f7', '#aebdcb', '#435163'),
-    'dark': ('#11151d', '#192130', '#242e40', '#7957d5', '#c4b4ff', '#f2f4f8', '#b9c4d2', '#40506a'),
-    'light': ('#eff3f8', '#ffffff', '#f8fafc', '#155fa0', '#0b528d', '#1d2939', '#526173', '#cbd5e1'),
+    'original': ('#151c25', '#202c39', '#29394a', '#147bc9', '#8cd2ff', '#f1f5f9', '#b4c5d5', '#3b5267'),
+    'dark': ('#10131c', '#191f2c', '#252e40', '#7957d5', '#d2c3ff', '#f2f4f8', '#bcc6d8', '#404d64'),
+    'light': ('#eaf0f6', '#ffffff', '#f7faff', '#155fa0', '#0b528d', '#15243a', '#526173', '#c4d3e2'),
 }
 
 
@@ -28,8 +28,11 @@ def apply(root, theme):
     for name in ('Panel', 'Card', 'Toolbar', 'Overlay'):
         style.configure(name + '.TFrame', background=panel, borderwidth=0)
         style.configure(name + '.TLabel', background=panel, foreground=text)
+    style.configure('Card.TFrame', background=panel, borderwidth=1, relief='solid', bordercolor=line)
+    style.configure('Badge.TLabel', background=accent, foreground='white', font=('Segoe UI Semibold', 10), padding=(10, 4))
+    style.configure('Metric.TLabel', background=panel, foreground=glow, font=('Segoe UI Semibold', 13))
     style.configure('Head.TFrame', background=head)
-    style.configure('Head.TLabel', background=head, foreground='white', font=('Segoe UI Semibold', 19))
+    style.configure('Head.TLabel', background=head, foreground='white', font=('Segoe UI Semibold', 21))
     style.configure('HeadSub.TLabel', background=head, foreground='#d2edff' if light else glow, font=font)
     style.configure('HeadVer.TLabel', background=head, foreground='#e2f2ff' if light else dim, font=('Segoe UI', 9))
     style.configure('TLabel', foreground=text, background=background)
@@ -48,6 +51,12 @@ def apply(root, theme):
     style.map('TButton', background=[('pressed', field), ('active', hover)], bordercolor=[('focus', glow)])
     style.configure('Accent.TButton', background=accent, foreground='white', padding=(15, 7), font=('Segoe UI Semibold', 10))
     style.map('Accent.TButton', background=[('pressed', accent), ('active', '#2999e4' if theme != 'dark' else '#9576e8')])
+    style.configure('Tile.TButton', background=panel, foreground=text, padding=4, bordercolor=line, focusthickness=1)
+    style.map('Tile.TButton', background=[('active', hover)], bordercolor=[('active', glow), ('focus', glow)])
+    style.configure('TileSelected.TButton', background=accent, foreground='white', padding=4, bordercolor=glow)
+    style.map('TileSelected.TButton', background=[('active', accent)], foreground=[('active', 'white')])
+    style.configure('Danger.TButton', background=panel, foreground=grade['bad'], padding=(11, 6), bordercolor=line)
+    style.map('Danger.TButton', background=[('active', hover)])
     style.configure('Donate.TButton', background='#ffc439', foreground='#0a1530', font=('Segoe UI Semibold', 10), padding=(12, 4), bordercolor='#ffc439')
     style.map('Donate.TButton', background=[('pressed', '#e0a800'), ('active', '#ffd466')])
     style.configure('TCheckbutton', indicatorbackground=field, indicatorforeground=glow, padding=(2, 4))
@@ -91,10 +100,57 @@ def native_chrome(event):
             pass
 
 
+def configure_row_stripes(tree):
+    style = ttk.Style(tree)
+    tree.tag_configure('row_even', background=style.lookup('Treeview', 'fieldbackground'))
+    tree.tag_configure('row_odd', background=style.lookup('Panel.TFrame', 'background'))
+
+
 def configure_status_tags(tree):
     style = ttk.Style(tree)
     light = style.lookup('TFrame', 'background') == PALETTES['light'][0]
     ok, warning, error = ('#166534', '#774600', '#a52727') if light else ('#77e4a0', '#ffd17a', '#ff8585')
+    configure_row_stripes(tree)
     for name, colour in (('OK', ok), ('WARNING', warning), ('ERROR', error), ('new', warning),
                          ('updated', warning), ('imported', ok), ('error', error), ('duplicate', warning)):
         tree.tag_configure(name, foreground=colour)
+
+
+WINDOW_SIZES = ('auto', '1100x720', '1280x800', '1440x900', '1600x900', '1920x1080', '2560x1440')
+
+
+def normalize_window_size(value):
+    """Keep a portable resolution preference, including custom dimensions."""
+    import re
+    value = str(value).strip().lower().replace('×', 'x').replace(' ', '')
+    if value == 'auto':
+        return value
+    match = re.fullmatch(r'([0-9]{3,4})x([0-9]{3,4})', value)
+    if match:
+        width, height = (int(number) for number in match.groups())
+        if 760 <= width <= 7680 and 480 <= height <= 4320:
+            return f'{width}x{height}'
+    return 'auto'
+
+
+def fit_window_size(value, screen_width, screen_height):
+    """Fit the requested client area inside the current Tk screen."""
+    maximum = max(1, screen_width - 40), max(1, screen_height - 90)
+    value = normalize_window_size(value)
+    if value == 'auto':
+        return maximum
+    width, height = map(int, value.split('x'))
+    return min(width, maximum[0]), min(height, maximum[1])
+
+
+def apply_window_size(window, preference, center=False):
+    sw, sh = window.winfo_screenwidth(), window.winfo_screenheight()
+    width, height = fit_window_size(preference, sw, sh)
+    if window.state() == 'zoomed':
+        window.state('normal')
+    window.minsize(min(760, width), min(480, height))
+    geometry = f'{width}x{height}'
+    if center:
+        geometry += f'+{max(0, (sw-width)//2)}+{max(0, (sh-height)//2-20)}'
+    window.geometry(geometry)
+    return width, height

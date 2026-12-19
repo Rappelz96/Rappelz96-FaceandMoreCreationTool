@@ -47,6 +47,19 @@ class AssetCatalogTests(unittest.TestCase):
         self.assertTrue(catalog.matches(records[key], 'Retro', 'hair', 'bald', '', {key: {'category': 'Retro'}}))
         self.assertFalse(catalog.matches(records[key], '', 'hair', '', 'brown', {}))
 
+    def test_textured_donor_preview_cache_and_invalidation(self):
+        import numpy as np
+        folder = self.first / '123'
+        with patch('faceforge.head.Head') as head:
+            head.return_value.render.return_value = {'image': np.zeros((96, 96, 3), dtype=np.uint8)}
+            first = catalog.donor_thumbnail(folder, 96, self.cache)
+            self.assertEqual(first.size, (96, 96))
+            self.assertEqual(catalog.donor_thumbnail(folder, 96, self.cache).tobytes(), first.tobytes())
+            self.assertEqual(head.call_count, 1)
+            (folder / '#Win/face.fpk').write_bytes(b'changed content')
+            self.assertIsNotNone(catalog.donor_thumbnail(folder, 96, self.cache))
+            self.assertEqual(head.call_count, 2)
+
     def test_preferences_and_cancellation(self):
         state = self.root / 'asset-library.json'
         write_json(state, {'face': {'favorite': True, 'recent': '2026-01-01', 'category': 'Retro'}})

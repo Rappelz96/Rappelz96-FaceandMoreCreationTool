@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+import os
 from queue import Empty, SimpleQueue
 from threading import Event
 import tkinter as tk
@@ -25,6 +26,9 @@ class AssetBrowser:
         self.cache = Path(root) / 'cache' / 'asset-library'
         self.state = catalog.read_dict(self.preferences)
         self.records = catalog.read_dict(self.cache / 'index.json')
+        self.pack_state = catalog.read_dict(self.preferences.with_name('face-packs.json'))
+        self.notified_packs = {}
+        self.detect_after = None
         self.available = []
         self.selected = None
         self.page = self.generation = self.detail_generation = 0
@@ -49,12 +53,15 @@ class AssetBrowser:
         frame.bind('<Destroy>', self.close, add='+')
         notebook.bind('<<NotebookTabChanged>>', self.activate, add='+')
         frame.after(70, self.poll)
+        self.schedule_detection()
 
     def close(self, event):
         if event.widget is self.frame:
             if getattr(self, 'pack_dialog', None) and self.pack_dialog.win.winfo_exists():
                 self.pack_dialog.close()
             self.stop.set()
+            if self.detect_after is not None:
+                self.frame.after_cancel(self.detect_after)
             self.work.shutdown(wait=False, cancel_futures=True)
 
     def activate(self, _event):
@@ -64,10 +71,26 @@ class AssetBrowser:
         if not self.scanning and (not self.loaded or self.last_roots != roots):
             self.detect_packs()
 
+    def schedule_detection(self):
+        from .face_packs import bounded_integer
+        if self.detect_after is not None:
+            self.frame.after_cancel(self.detect_after)
+            self.detect_after = None
+        settings = self.app.cfg.get('face_packs', {})
+        if not self.stop.is_set() and settings.get('detect', True) and self.app.cfg.get('performance', {}).get('background', True):
+            delay = bounded_integer(settings.get('scan_minutes'), 5, 1, 60) * 60000
+            self.detect_after = self.frame.after(delay, self.periodic_detection)
+
+    def periodic_detection(self):
+        self.detect_after = None
+        self.detect_packs()
+        self.schedule_detection()
+
     def detect_packs(self, trigger=None):
         from .face_packs import DEFAULTS, inventory
         settings = dict(DEFAULTS, **self.app.cfg.get('face_packs', {}))
-        if (self.detecting or self.scanning or self.stop.is_set() or not settings['detect']
+        dialog = getattr(self, 'pack_dialog', None)
+        if (dialog and dialog.win.winfo_exists() or self.detecting or self.scanning or self.stop.is_set() or not settings['detect']
                 or not self.app.cfg.get('performance', {}).get('background', True)
                 or trigger and not settings[trigger]):
             return
@@ -75,6 +98,7 @@ class AssetBrowser:
         if not roots:
             return
         self.detecting = True
+        self.last_roots = roots
         def run():
             try:
                 rows = inventory(roots, self.preferences.with_name('face-packs.json'), False,
@@ -93,13 +117,22 @@ class AssetBrowser:
 
     def quality_report(self):
         from .pack_ui import show_quality
-        show_quality(self, [self.selected] if self.selected else list(self.records.values()))
+        show_quality(self, [self.selected] if self.selected else self.active_records())
 
     def roots(self):
         return tuple(line.strip() for line in self.app.faces_box.get('1.0', 'end').splitlines() if line.strip())
 
+    def active_roots(self):
+        from .face_packs import active_roots
+        return active_roots(self.roots(), self.app.cfg.get('face_packs', {}), self.pack_state)
+
+    def active_records(self):
+        from .face_packs import active_record
+        roots = {os.path.normcase(os.path.abspath(path)) for path in self.active_roots()}
+        return [record for record in self.records.values() if active_record(record, roots)]
+
     def dropdown(self, parent, label, variable, values):
-        ttk.Label(parent, text=self.t(label)).pack(anchor='w', pady=(6, 0))
+        ttk.Label(parent, text=self.t(label), style='Panel.TLabel').pack(anchor='w', pady=(6, 0))
         box = ttk.Combobox(parent, textvariable=variable, values=values, state='readonly', width=19)
         box.pack(fill='x')
         box.bind('<<ComboboxSelected>>', self.filter_changed)
@@ -107,14 +140,17 @@ class AssetBrowser:
         return box
 
     def create(self):
-        left = ttk.Frame(self.frame, padding=8)
+        left = ttk.Frame(self.frame, padding=10, style='Card.TFrame')
         left.pack(side='left', anchor='n', fill='y')
-        ttk.Button(left, text=self.t('ab_faces'), command=lambda: self.switch('face')).pack(fill='x')
-        ttk.Button(left, text=self.t('ab_hair'), command=lambda: self.switch('hair')).pack(fill='x', pady=(4, 0))
-        ttk.Button(left, text=self.t('ab_beard'), command=lambda: self.switch('beard')).pack(fill='x', pady=(4, 0))
+        self.mode_buttons = {}
+        for mode, key in (('face', 'ab_faces'), ('hair', 'ab_hair'), ('beard', 'ab_beard')):
+            button = ttk.Button(left, text=self.t(key), command=lambda selected=mode: self.switch(selected))
+            button.pack(fill='x', pady=(3, 0))
+            self.mode_buttons[mode] = button
+        ttk.Separator(left).pack(fill='x', pady=8)
         ttk.Button(left, text=self.t('pack_title'), command=self.open_packs).pack(fill='x', pady=(4, 0))
         ttk.Button(left, text=self.t('quality_title'), command=self.quality_report).pack(fill='x', pady=(4, 0))
-        ttk.Label(left, text=self.t('pm_search')).pack(anchor='w', pady=(10, 0))
+        ttk.Label(left, text=self.t('pm_search'), style='Panel.TLabel').pack(anchor='w', pady=(10, 0))
         ttk.Entry(left, textvariable=self.query, width=20).pack(fill='x')
         self.query.trace_add('write', self.filter_changed)
         self.scopes = dict(zip(map(self.t, ('hair_cat_all', 'pm_favorite', 'ab_recent', 'ab_issues', 'ab_duplicates')),
@@ -131,22 +167,22 @@ class AssetBrowser:
         self.rebuild_button = ttk.Button(left, text=self.t('ab_rebuild'), command=lambda: self.refresh(True))
         self.rebuild_button.pack(fill='x')
 
-        right = ttk.Frame(self.frame, padding=8, width=250)
+        right = ttk.Frame(self.frame, padding=10, width=260, style='Card.TFrame')
         right.pack(side='right', fill='y')
         right.pack_propagate(False)
-        self.large = ttk.Label(right, anchor='center')
+        self.large = ttk.Label(right, anchor='center', style='Panel.TLabel')
         self.large.pack(fill='x')
-        self.summary = ttk.Label(right, wraplength=230, justify='left')
+        self.summary = ttk.Label(right, wraplength=230, justify='left', style='Panel.TLabel')
         self.summary.pack(fill='x', pady=4)
         self.details = tk.Text(right, height=8, width=26, wrap='word', state='disabled',
                                background=ttk.Style(right).lookup('TEntry', 'fieldbackground') or right.winfo_toplevel().cget('background'),
                                foreground=ttk.Style(right).lookup('TLabel', 'foreground') or '#101114')
         self.details.pack(fill='both', expand=True)
-        self.use_button = ttk.Button(right, command=self.use)
+        self.use_button = ttk.Button(right, command=self.use, style='Accent.TButton')
         self.use_button.pack(fill='x', pady=(4, 0))
         self.favorite_button = ttk.Button(right, text=self.t('pm_favorite'), command=self.favorite)
         self.favorite_button.pack(fill='x', pady=(4, 0))
-        ttk.Label(right, text=self.t('pm_category')).pack(anchor='w', pady=(4, 0))
+        ttk.Label(right, text=self.t('pm_category'), style='Panel.TLabel').pack(anchor='w', pady=(4, 0))
         entry = ttk.Entry(right, textvariable=self.tag)
         entry.pack(fill='x')
         entry.bind('<Return>', lambda _event: self.save_category())
@@ -168,6 +204,8 @@ class AssetBrowser:
 
     def switch(self, mode):
         self.mode = mode
+        for key, button in self.mode_buttons.items():
+            button.configure(style='Accent.TButton' if key == mode else 'TButton')
         self.colour_box.current(0)
         self.colour_box.configure(state='readonly' if mode in ('hair', 'beard') else 'disabled')
         self.categories()
@@ -215,9 +253,27 @@ class AssetBrowser:
                 if kind == 'discovered':
                     self.detecting = False
                     rows, settings = value
-                    if rows and any(row['status'] in ('new', 'updated') for row in rows.values()):
-                        if settings['notify'] or settings['auto_import']:
-                            self.open_packs()
+                    if rows is not None:
+                        from .face_packs import save_inventory
+                        dialog = getattr(self, 'pack_dialog', None)
+                        if not dialog or not dialog.win.winfo_exists():
+                            try:
+                                save_inventory(self.preferences.with_name('face-packs.json'), rows)
+                            except OSError as error:
+                                self.status.configure(text=str(error))
+                                continue
+                            self.pack_state = catalog.read_dict(self.preferences.with_name('face-packs.json'))
+                            self.filter_changed()
+                            new = False
+                            for key, row in rows.items():
+                                if row['status'] not in ('new', 'updated'):
+                                    continue
+                                signature = hash(repr(row.get('files', [])))
+                                if self.notified_packs.get(key) != signature:
+                                    new = True
+                                    self.notified_packs[key] = signature
+                            if new and (settings['notify'] or settings['auto_import']):
+                                self.open_packs()
                     continue
                 if kind == 'discovery_error':
                     self.detecting = False
@@ -255,7 +311,7 @@ class AssetBrowser:
         def accepts(record):
             preference = self.state.get(record['key'], {})
             return (not scope or (record.get(scope) if scope in ('issues', 'duplicate') else preference.get(scope)))
-        records = [record for record in self.records.values() if accepts(record) and catalog.matches(
+        records = [record for record in self.active_records() if accepts(record) and catalog.matches(
             record, self.query.get().strip(), self.mode, self.category_names.get(self.category.get()),
             self.colour_names.get(self.colour.get()), self.state)]
         def sort_key(record):
@@ -270,6 +326,8 @@ class AssetBrowser:
         self.available = self.filtered()
         self.page = 0
         self.draw()
+        if self.mode in ('hair', 'beard') and self.selected not in self.available:
+            self.select(self.available[0] if self.available else None)
 
     def move(self, offset):
         limit = max(0, (len(self.available) - 1) // PAGE)
@@ -292,7 +350,9 @@ class AssetBrowser:
             favorite = self.state.get(record['key'], {}).get('favorite')
             mark = ('★ ' if favorite else '') + ('⚠ ' if record['issues'] or record['duplicate'] else '')
             button = ttk.Button(self.grid, text=mark + record['id'], width=9,
+                                style='TileSelected.TButton' if self.selected == record else 'Tile.TButton',
                                 command=lambda r=record: self.select(r))
+            button.asset_key = record['key']
             button.grid(row=index // 3, column=index % 3, sticky='nsew', padx=2, pady=2)
             if not self.scanning:
                 self.page_jobs.append(self.request_preview(record, 63, button, 'page', self.generation))
@@ -300,12 +360,18 @@ class AssetBrowser:
     def request_preview(self, record, size, widget, kind, generation):
         mode = self.mode
         def run():
-            image = catalog.preview(record, mode, size, self.cache, self.app.cfg.get('performance', {}).get('cache_mb', 256))
+            limit = self.app.cfg.get('performance', {}).get('cache_mb', 256)
+            image = catalog.donor_thumbnail(record['path'], size, self.cache, limit) if mode in ('hair', 'beard') else None
+            if image is None:
+                image = catalog.preview(record, mode, size, self.cache, limit)
             self.events.put((kind, (generation, widget, image)))
         return self.work.submit(run)
 
     def select(self, record):
         self.selected = record
+        for button in self.grid.winfo_children():
+            if hasattr(button, 'asset_key'):
+                button.configure(style='TileSelected.TButton' if record and button.asset_key == record['key'] else 'Tile.TButton')
         self.detail_generation += 1
         if self.detail_job:
             self.detail_job.cancel()
