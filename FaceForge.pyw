@@ -224,6 +224,11 @@ T = {
     '3d_right': ('Rechts', 'Right'),
     '3d_top': ('Oben', 'Top'),
     '3d_bottom': ('Unten', 'Bottom'),
+    '3d_meshes': ('Meshes', 'Meshes'),
+    '3d_isolate': ('Mesh isolieren', 'Isolate mesh'),
+    '3d_png': ('PNG speichern (1024)', 'Save PNG (1024)'),
+    '3d_turntable': ('Drehteller', 'Turntable'),
+    '3d_light': ('Materialbeleuchtung', 'Material lighting'),
     'preview': ('Vorschau', 'Preview'),
     'no_preview': ('(noch keine Vorschau)', '(no preview yet)'),
     'beta_note': ('Beta: Die Gesichter landen im Ausgabe-Ordner. Ins Spiel kopiert wird nur per Klick auf „In FL27 / Sider installieren“ (mit Sicherung).',
@@ -635,7 +640,8 @@ def lang_text(lang, key, table, prefix=''):
     if lang != 'en':
         if lang not in _LANG_CACHE:
             try:
-                _LANG_CACHE[lang] = json.load(open(os.path.join(HERE, 'lang', lang + '.json'), encoding='utf-8'))
+                with open(os.path.join(HERE, 'lang', lang + '.json'), encoding='utf-8') as stream:
+                    _LANG_CACHE[lang] = json.load(stream)
             except (OSError, ValueError):
                 _LANG_CACHE[lang] = {}
         s = _LANG_CACHE[lang].get(prefix + key)

@@ -3,6 +3,7 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 import tempfile
+import runpy
 import numpy as np
 from PIL import Image
 from faceforge.model_viewer import Camera, Scene, VIEWS
@@ -43,13 +44,18 @@ class ViewerTests(TestCase):
                 self.assertIsNone(head.render.call_args.kwargs['light_dir'])
 
     def test_localization(self):
-        files = list((Path(__file__).parents[1] / 'lang').glob('*.json'))
+        root = Path(__file__).parents[1]
+        app = runpy.run_path(str(root / 'FaceForge.pyw'))
+        files = list((root / 'lang').glob('*.json'))
         self.assertEqual(len(files), 27)
         for file in files:
             language = json.loads(file.read_text(encoding='utf-8'))
             for key in ('textured','solid','wireframe','material','front','back','left','right','top','bottom',
                         'meshes', 'isolate', 'png', 'turntable', 'light'):
                 self.assertTrue(language['3d_' + key], (file, key))
+                # The workspace receives App.t, which uses the built-in DE/EN table.
+                self.assertEqual(app['lang_text'](file.stem, '3d_' + key, app['T']),
+                                 language['3d_' + key], (file, key))
 
     def test_isolation_uv_and_png(self):
         normal = np.tile([0., 0., 1.], (3, 1))
