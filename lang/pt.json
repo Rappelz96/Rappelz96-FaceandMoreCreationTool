@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Correção de sombras aplicada",
   "photo_enhance_wb_done": "Equilíbrio de brancos ligeiramente ajustado",
   "photo_enhance_error": "Erro: {error}",
-  "sculpt_mode": "Pincel MOVE (esculpir)",
+  "sculpt_mode": "Esculpir",
   "sculpt_size": "Tamanho",
   "sculpt_strength": "Intensidade",
   "sculpt_falloff": "Atenuação",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Cópia guardada:",
   "sculpt_limited": "Deslocamento limitado para proteger a malha.",
   "sculpt_exists": "Escolha uma pasta vazia ou um ficheiro novo; os originais não são substituídos.",
-  "sculpt_hint": "Esquerdo: esculpir (ao lado: rodar) · Meio: rodar · Direito: deslocar vista · Roda: zoom · Esc: cancelar traço"
+  "sculpt_hint": "Esquerdo: esculpir (ao lado: rodar) · Meio: rodar · Direito: deslocar vista · Roda: zoom · Esc: cancelar traço",
+  "sculpt_move": "Mover",
+  "sculpt_smooth": "Suavizar",
+  "sculpt_inflate": "Insuflar",
+  "sculpt_flatten": "Achatar",
+  "sculpt_symmetry": "Simetria X"
 }

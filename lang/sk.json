@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Použitá korekcia tieňov",
   "photo_enhance_wb_done": "Vyváženie bielej mierne upravené",
   "photo_enhance_error": "Chyba: {error}",
-  "sculpt_mode": "Štetec MOVE (tvarovanie)",
+  "sculpt_mode": "Tvarovanie",
   "sculpt_size": "Veľkosť",
   "sculpt_strength": "Sila",
   "sculpt_falloff": "Útlm",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kópia uložená:",
   "sculpt_limited": "Posun je obmedzený kvôli ochrane siete.",
   "sculpt_exists": "Vyberte prázdny priečinok alebo nový súbor; originály sa neprepisujú.",
-  "sculpt_hint": "Ľavé: tvarovať (mimo hlavy: otáčať) · Stredné: otáčať · Pravé: posun · Koliesko: zoom · Esc: zrušiť ťah"
+  "sculpt_hint": "Ľavé: tvarovať (mimo hlavy: otáčať) · Stredné: otáčať · Pravé: posun · Koliesko: zoom · Esc: zrušiť ťah",
+  "sculpt_move": "Posun",
+  "sculpt_smooth": "Vyhladenie",
+  "sculpt_inflate": "Nafúknutie",
+  "sculpt_flatten": "Sploštenie",
+  "sculpt_symmetry": "Symetria X"
 }

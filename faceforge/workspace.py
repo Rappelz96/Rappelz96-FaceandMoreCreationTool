@@ -41,8 +41,12 @@ class Workspace:
         self.picture_box = None
         self.sculpt_on = tk.BooleanVar(self.win, False)
         self.brush_size = tk.DoubleVar(self.win, 8)
-        self.brush_strength = tk.DoubleVar(self.win, 100)
+        self.brush_strength = tk.DoubleVar(self.win, 50)
         self.brush_falloff = tk.DoubleVar(self.win, 50)
+        self.symmetry = tk.BooleanVar(self.win, False)
+        self.brushes = {self.t('sculpt_' + name): name for name in sculpt.BRUSHES}
+        self.brush = tk.StringVar(self.win, self.t('sculpt_move'))
+        self.last_dab = None
         toolbar = ttk.Frame(self.win, padding=6)
         toolbar.pack(fill='x')
         views = [self.t('3d_' + key) for key in ('front', 'back', 'left', 'right', 'top', 'bottom')] + ['¾ ←', '¾ →']
@@ -69,11 +73,17 @@ class Workspace:
         brush.pack(fill='x')
         ttk.Checkbutton(brush, text=self.t('sculpt_mode'), variable=self.sculpt_on,
                         command=self.toggle_sculpt).pack(side='left', padx=4)
+        brush_box = ttk.Combobox(brush, textvariable=self.brush, values=list(self.brushes),
+                                 state='readonly', width=12)
+        brush_box.pack(side='left')
+        brush_box.bind('<<ComboboxSelected>>', self.brush_changed)
+        ttk.Checkbutton(brush, text=self.t('sculpt_symmetry'), variable=self.symmetry,
+                        command=self.draw_cursor).pack(side='left', padx=(8, 0))
         for key, variable, low, high in (('sculpt_size', self.brush_size, 1, 40),
                                          ('sculpt_strength', self.brush_strength, 5, 100),
                                          ('sculpt_falloff', self.brush_falloff, 0, 100)):
             ttk.Label(brush, text=self.t(key)).pack(side='left', padx=(8, 2))
-            ttk.Scale(brush, from_=low, to=high, variable=variable, length=90,
+            ttk.Scale(brush, from_=low, to=high, variable=variable, length=70,
                       command=lambda _value: self.draw_cursor()).pack(side='left')
         ttk.Button(brush, text=self.t('sculpt_save'), command=self.save_sculpt).pack(side='right')
         ttk.Button(brush, text=self.t('sculpt_redo'), command=self.redo).pack(side='right', padx=4)
@@ -273,6 +283,10 @@ class Workspace:
         self.status.configure(text=self.t('sculpt_hint') if self.sculpt_on.get() else str(self.folder))
         self.draw_cursor()
 
+    def brush_changed(self, _event=None):
+        # MOVE is strong enough at half strength, the dab brushes need all of it.
+        self.brush_strength.set(50 if self.brushes[self.brush.get()] == 'move' else 100)
+
     def brush_radius(self):
         return self.brush_size.get() / 100 * self.scene.span
 
@@ -297,9 +311,11 @@ class Workspace:
         if hit is None:
             return
         left, top, side = self.picture_box
-        points = sculpt.to_screen(sculpt.ring(hit[0], hit[1], self.brush_radius()), self.scene.center,
-                                  self.scene.span, self.camera, side) + (left, top)
-        self.canvas.create_line(*points.ravel().tolist(), fill='#47f0da', width=2, tags='cursor')
+        circle = sculpt.ring(hit[0], hit[1], self.brush_radius())
+        for mirrored in [circle, circle * sculpt.MIRROR][:2 if self.symmetry.get() else 1]:
+            points = sculpt.to_screen(mirrored, self.scene.center, self.scene.span, self.camera,
+                                      side) + (left, top)
+            self.canvas.create_line(*points.ravel().tolist(), fill='#47f0da', width=2, tags='cursor')
         x, y = self.pointer
         self.canvas.create_oval(x-2, y-2, x+2, y+2, outline='#47f0da', tags='cursor')
 
@@ -324,16 +340,28 @@ class Workspace:
             part = self.scene.head.parts[self.mesh_index]
             only = (part.model, part.mesh)
         if self.sculptor.begin(hit[0], self.brush_radius(), self.brush_strength.get() / 100,
-                               self.brush_falloff.get() / 100, only):
+                               self.brush_falloff.get() / 100, only, self.brushes[self.brush.get()],
+                               self.symmetry.get()):
             self.stroke_from = (event.x, event.y)
+            self.last_dab = hit[0]
+            self.request()
 
     def drag_stroke(self, event):
-        x, y = self.stroke_from
-        vector = sculpt.drag_vector(event.x - x, event.y - y, self.scene.span, self.camera,
-                                    self.picture_box[2])
-        if self.sculptor.drag(vector) < 1:
-            self.status.configure(text=self.t('sculpt_limited'))
         self.pointer = (event.x, event.y)
+        if self.sculptor.stroke['brush'] == 'move':
+            x, y = self.stroke_from
+            vector = sculpt.drag_vector(event.x - x, event.y - y, self.scene.span, self.camera,
+                                        self.picture_box[2])
+            applied = self.sculptor.drag(vector)
+        else:
+            hit = self.pick(event.x, event.y)
+            if hit is None or ((hit[0] - self.last_dab) ** 2).sum() < (self.brush_radius() / 4) ** 2:
+                self.draw_cursor()
+                return
+            self.last_dab = hit[0]
+            applied = self.sculptor.dab(hit[0])
+        if applied < 1:
+            self.status.configure(text=self.t('sculpt_limited'))
         self.request()
 
     def escape(self, _event=None):

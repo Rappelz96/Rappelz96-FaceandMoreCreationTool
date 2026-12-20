@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Primijenjena korekcija sjena",
   "photo_enhance_wb_done": "Balans bijele blago prilagođen",
   "photo_enhance_error": "Pogreška: {error}",
-  "sculpt_mode": "MOVE kist (oblikovanje)",
+  "sculpt_mode": "Oblikovanje",
   "sculpt_size": "Veličina",
   "sculpt_strength": "Jačina",
   "sculpt_falloff": "Prijelaz",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopija spremljena:",
   "sculpt_limited": "Pomak je ograničen radi zaštite mreže.",
   "sculpt_exists": "Odaberite praznu mapu ili novu datoteku; originali se ne prepisuju.",
-  "sculpt_hint": "Lijevo: oblikuj (pokraj: rotiraj) · Srednja: rotiraj · Desno: pomakni prikaz · Kotačić: zum · Esc: prekini potez"
+  "sculpt_hint": "Lijevo: oblikuj (pokraj: rotiraj) · Srednja: rotiraj · Desno: pomakni prikaz · Kotačić: zum · Esc: prekini potez",
+  "sculpt_move": "Pomicanje",
+  "sculpt_smooth": "Zaglađivanje",
+  "sculpt_inflate": "Napuhavanje",
+  "sculpt_flatten": "Poravnavanje",
+  "sculpt_symmetry": "X simetrija"
 }

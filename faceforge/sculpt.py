@@ -1,4 +1,4 @@
-"""MOVE brush on the meshes of an opened face, without any GUI code.
+"""MOVE, SMOOTH, INFLATE and FLATTEN brushes on the meshes of an opened face, without any GUI code.
 
 Only positions, normals and tangents of the decoded FMDL meshes change; UVs,
 colours, bone indices and weights, materials and unknown data stay as they are.
@@ -15,6 +15,9 @@ from pesfmt import FaceFpk
 UNDO_LIMIT = 50
 MAX_DRAG = 0.5          # longest drag, as a part of the brush radius
 MIN_AREA = 0.1          # a triangle keeps at least this part of its area
+BRUSHES = ('move', 'smooth', 'inflate', 'flatten')
+MIRROR = np.array((-1.0, 1.0, 1.0))     # PES heads are centred on x = 0
+SMOOTH_PASSES = 4       # neighbour averaging steps per dab
 
 
 def view_frame(center, span, camera):
@@ -88,7 +91,7 @@ def _unit(v):
 
 def _surface_normals(pos, faces, groups):
     """Area-weighted normal per vertex; vertices of one group (same position
-    before the stroke) share it, so seams stay smooth."""
+    before the stroke) share it, so seams stay smooth.  faces index pos."""
     total = np.zeros((groups.max() + 1, 3))
     cross = _cross(pos, faces)
     for k in range(3):
@@ -121,85 +124,178 @@ class Sculptor:
         return (id(self.undo_stack[-1]) if self.undo_stack else 0) != self.saved_state
 
     # ------------------------------------------------------------- stroke
-    def begin(self, point, radius, strength=1.0, falloff=0.5, only=None):
+    def begin(self, point, radius, strength=1.0, falloff=0.5, only=None, brush='move',
+              symmetry=False):
         """Start a stroke at a picked point.  only: (model, mesh index) to
-        restrict it to one mesh.  Returns the number of vertices in reach."""
+        restrict it to one mesh.  symmetry: work on both sides of x = 0.
+        Brushes other than 'move' make their first dab at once.  Returns the
+        number of vertices the stroke can reach."""
         self.cancel()
-        touched = []
-        count = 0
+        if brush not in BRUSHES:
+            raise ValueError(brush)
+        items = []
         for name, index, mesh in self.meshes:
             if only is not None and (name, index) != only:
                 continue
-            start = mesh.vertices['position'].copy()
-            pos = start.astype(np.float64)
-            weights = falloff_weights(np.linalg.norm(pos - point, axis=1), radius, falloff)
-            chosen = np.flatnonzero(weights > 0)
-            if not len(chosen):
-                continue
-            moved = np.zeros(len(pos), bool)
-            moved[chosen] = True
-            faces = mesh.triangles.astype(np.int64)
-            near = faces[moved[faces].any(1)]
-            _, groups = np.unique(np.round(pos, 6), axis=0, return_inverse=True)
             before = {key: mesh.vertices[key].copy() for key in ('position', 'normal', 'tangent')
                       if key in mesh.vertices}
-            touched.append(dict(model=name, index=index, mesh=mesh, chosen=chosen, weights=weights,
-                                pos=pos, faces=faces, near=near, groups=groups.ravel(), before=before))
-            count += len(chosen)
-        if count:
-            self.stroke = dict(touched=touched, radius=radius, strength=float(np.clip(strength, 0, 1)),
-                               factor=0.0)
-        return count
+            items.append(dict(mesh=mesh, before=before, faces=mesh.triangles.astype(np.int64),
+                              pos=before['position'].astype(np.float64)))
+        if not items:
+            return 0
+        # All meshes welded by position, so seams cannot open.
+        everything = np.concatenate([t['pos'] for t in items])
+        _, first, weld = np.unique(np.round(everything, 6), axis=0, return_index=True,
+                                   return_inverse=True)
+        weld = weld.ravel()
+        offset = 0
+        for t in items:
+            t['groups'] = weld[offset:offset + len(t['pos'])]
+            offset += len(t['pos'])
+        faces = np.concatenate([t['groups'][t['faces']] for t in items])
+        stroke = dict(items=items, brush=brush, symmetry=bool(symmetry), radius=float(radius),
+                      strength=float(np.clip(strength, 0, 1)), falloff=falloff,
+                      start=everything[first], faces=faces, point=np.asarray(point, np.float64),
+                      factor=0.0)
+        stroke['current'] = stroke['start'].copy()
+        sides = self._sides(stroke, stroke['point'])
+        reach = np.zeros(len(first), bool)
+        for side in sides:
+            reach |= self._weights(stroke, stroke['start'], side) > 0
+        if not reach.any():
+            return 0
+        if brush == 'smooth':
+            edges = np.sort(faces[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2), axis=1)
+            edges, uses = np.unique(edges, axis=0, return_counts=True)
+            keep = edges[:, 0] != edges[:, 1]
+            stroke['edges'] = edges[keep]
+            border = np.zeros(len(first), bool)
+            border[edges[keep & (uses == 1)].ravel()] = True
+            stroke['border'] = border
+        self.stroke = stroke
+        if brush != 'move':
+            self.dab(point)
+        return int(reach[weld].sum())
+
+    @staticmethod
+    def _sides(stroke, point):
+        return [point, point * MIRROR] if stroke['symmetry'] else [point]
+
+    @staticmethod
+    def _weights(stroke, pos, centre):
+        return falloff_weights(np.linalg.norm(pos - centre, axis=1), stroke['radius'],
+                               stroke['falloff'])
+
+    @staticmethod
+    def _blend(weights, moves):
+        """Join the two mirrored sides: where both reach, their average at the
+        stronger weight, so the centre line is not moved twice."""
+        if len(weights) == 1:
+            return moves[0]
+        total = weights[0] + weights[1]
+        share = np.where(total > 0, np.maximum(*weights) / np.maximum(total, 1e-20), 0)
+        return (moves[0] + moves[1]) * share[:, None]
 
     def drag(self, vector):
-        """Move by `vector` (world space, measured from the start of the
+        """MOVE: shift by `vector` (world space, measured from the start of the
         stroke).  Returns the share of the drag that was applied: below 1 when
         limited to protect the mesh."""
         stroke = self.stroke
-        if stroke is None:
+        if stroke is None or stroke['brush'] != 'move':
             return 0.0
         move = np.asarray(vector, np.float64) * stroke['strength']
         length = np.linalg.norm(move)
-        factor = min(1.0, MAX_DRAG * stroke['radius'] / length) if length else 1.0
+        limit = min(1.0, MAX_DRAG * stroke['radius'] / length) if length else 1.0
+        start = stroke['start']
+        sides = self._sides(stroke, stroke['point'])
+        weights = [self._weights(stroke, start, side) for side in sides]
+        moves = [w[:, None] * (move * (MIRROR if k else 1)) for k, w in enumerate(weights)]
+        return self._commit(start, self._blend(weights, moves) * limit) * limit
+
+    def dab(self, point):
+        """SMOOTH, INFLATE, FLATTEN: one application at a surface point."""
+        stroke = self.stroke
+        if stroke is None or stroke['brush'] == 'move':
+            return 0.0
+        pos = stroke['current']
+        sides = self._sides(stroke, np.asarray(point, np.float64))
+        weights = [self._weights(stroke, pos, side) * stroke['strength'] for side in sides]
+        brush = stroke['brush']
+        if brush == 'smooth':
+            a, b = stroke['edges'].T
+            count = np.zeros(len(pos))
+            np.add.at(count, a, 1)
+            np.add.at(count, b, 1)
+            held = stroke['border'] | (count == 0)
+            moves = []
+            for w in weights:
+                smoothed = pos.copy()
+                for _ in range(SMOOTH_PASSES):
+                    total = np.zeros_like(pos)
+                    np.add.at(total, a, smoothed[b])
+                    np.add.at(total, b, smoothed[a])
+                    step = 0.6 * w[:, None] * (total / np.maximum(count, 1)[:, None] - smoothed)
+                    step[held] = 0
+                    smoothed += step
+                moves.append(smoothed - pos)
+        else:
+            normals = _surface_normals(pos, stroke['faces'], np.arange(len(pos)))
+            if brush == 'inflate':
+                moves = [w[:, None] * normals * (0.06 * stroke['radius']) for w in weights]
+            else:
+                moves = []
+                for w in weights:
+                    total = w.sum()
+                    if not total:
+                        moves.append(np.zeros_like(pos))
+                        continue
+                    centre = (w[:, None] * pos).sum(0) / total
+                    axis = _unit((w[:, None] * normals).sum(0))
+                    moves.append(-w[:, None] * ((pos - centre) @ axis)[:, None] * axis)
+        move = self._blend(weights, moves)
+        # No vertex travels further than half a brush radius in one stroke.
+        offset = pos + move - stroke['start']
+        length = np.linalg.norm(offset, axis=1, keepdims=True)
+        offset *= np.minimum(1, MAX_DRAG * stroke['radius'] / np.maximum(length, 1e-20))
+        return self._commit(pos, stroke['start'] + offset - pos)
+
+    def _commit(self, base, move):
+        """Apply base + move, shortened until no triangle folds."""
+        stroke = self.stroke
+        start, faces = stroke['start'], stroke['faces']
+        factor = 1.0
+        old = _cross(start, faces)
+        area = np.linalg.norm(old, axis=1)
+        real = area > 1e-12
         for _ in range(12):
-            if all(self._sound(t, move * factor) for t in stroke['touched']):
+            new = _cross(base + move * factor, faces)
+            if ((old * new).sum(1)[real] >= MIN_AREA * area[real] ** 2).all():
                 break
             factor *= 0.7
         else:
             factor = 0.0
+        stroke['current'] = base + move * factor
         stroke['factor'] = factor
-        for t in stroke['touched']:
-            self._apply(t, move * factor)
+        for item in stroke['items']:
+            self._apply(item, (stroke['current'] - start)[item['groups']])
         self._publish()
         return factor
 
-    @staticmethod
-    def _positions(t, move):
-        pos = t['pos'].copy()
-        pos[t['chosen']] += t['weights'][t['chosen'], None] * move
-        return pos
-
-    def _sound(self, t, move):
-        """No triangle flips or collapses."""
-        old = _cross(t['pos'], t['near'])
-        new = _cross(self._positions(t, move), t['near'])
-        area = np.linalg.norm(old, axis=1)
-        real = area > 1e-12
-        return bool(((old * new).sum(1)[real] >= MIN_AREA * area[real] ** 2).all())
-
-    def _apply(self, t, move):
+    def _apply(self, t, offset):
         mesh, before = t['mesh'], t['before']
-        if not np.any(move):
+        moved = np.any(np.abs(offset) > 1e-9, axis=1)
+        if not moved.any():
             mesh.vertices.update({key: value.copy() for key, value in before.items()})
             return
-        pos = self._positions(t, move)
+        pos = t['pos'] + np.where(moved[:, None], offset, 0)
         stored = before['position'].copy()
-        stored[t['chosen']] = pos[t['chosen']]
+        stored[moved] = pos[moved]
         mesh.vertices['position'] = stored
         if 'normal' not in before:
             return
-        old = _surface_normals(t['pos'], t['faces'], t['groups'])
-        new = _surface_normals(pos, t['faces'], t['groups'])
+        near = t['faces'][moved[t['faces']].any(1)]
+        old = _surface_normals(t['pos'], near, t['groups'])
+        new = _surface_normals(pos, near, t['groups'])
         changed = np.flatnonzero((np.abs(new - old) > 1e-7).any(1))
         for key in ('normal', 'tangent'):
             if key not in before:
@@ -212,10 +308,10 @@ class Sculptor:
     def end(self):
         """Finish the stroke and put it on the undo stack."""
         stroke, self.stroke = self.stroke, None
-        if stroke is None or not stroke['factor']:
+        if stroke is None:
             return False
         entry = [(t['mesh'], t['before'], {k: t['mesh'].vertices[k].copy() for k in t['before']})
-                 for t in stroke['touched']
+                 for t in stroke['items']
                  if not np.array_equal(t['before']['position'], t['mesh'].vertices['position'])]
         if not entry:
             return False
@@ -229,7 +325,7 @@ class Sculptor:
         stroke, self.stroke = self.stroke, None
         if stroke is None:
             return
-        for t in stroke['touched']:
+        for t in stroke['items']:
             t['mesh'].vertices.update({key: value.copy() for key, value in t['before'].items()})
         self._publish()
 

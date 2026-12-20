@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Popravek senc uporabljen",
   "photo_enhance_wb_done": "Ravnovesje beline rahlo prilagojeno",
   "photo_enhance_error": "Napaka: {error}",
-  "sculpt_mode": "Čopič MOVE (oblikovanje)",
+  "sculpt_mode": "Oblikovanje",
   "sculpt_size": "Velikost",
   "sculpt_strength": "Moč",
   "sculpt_falloff": "Upadanje",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopija shranjena:",
   "sculpt_limited": "Premik je omejen zaradi zaščite mreže.",
   "sculpt_exists": "Izberite prazno mapo ali novo datoteko; izvirniki se ne prepišejo.",
-  "sculpt_hint": "Levi: oblikuj (ob glavi: vrti) · Srednji: vrti · Desni: premik pogleda · Kolesce: povečava · Esc: prekliči potezo"
+  "sculpt_hint": "Levi: oblikuj (ob glavi: vrti) · Srednji: vrti · Desni: premik pogleda · Kolesce: povečava · Esc: prekliči potezo",
+  "sculpt_move": "Premik",
+  "sculpt_smooth": "Glajenje",
+  "sculpt_inflate": "Napihovanje",
+  "sculpt_flatten": "Sploščenje",
+  "sculpt_symmetry": "Simetrija X"
 }

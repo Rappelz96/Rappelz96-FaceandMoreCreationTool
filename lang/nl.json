@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Schaduwcorrectie toegepast",
   "photo_enhance_wb_done": "Witbalans licht aangepast",
   "photo_enhance_error": "Fout: {error}",
-  "sculpt_mode": "MOVE-penseel (boetseren)",
+  "sculpt_mode": "Boetseren",
   "sculpt_size": "Grootte",
   "sculpt_strength": "Sterkte",
   "sculpt_falloff": "Verloop",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopie opgeslagen:",
   "sculpt_limited": "Verplaatsing beperkt om de mesh te beschermen.",
   "sculpt_exists": "Kies een lege map of een nieuw bestand; originelen worden niet overschreven.",
-  "sculpt_hint": "Links: boetseren (ernaast: draaien) · Midden: draaien · Rechts: verschuiven · Wiel: zoom · Esc: streek annuleren"
+  "sculpt_hint": "Links: boetseren (ernaast: draaien) · Midden: draaien · Rechts: verschuiven · Wiel: zoom · Esc: streek annuleren",
+  "sculpt_move": "Verplaatsen",
+  "sculpt_smooth": "Gladstrijken",
+  "sculpt_inflate": "Opblazen",
+  "sculpt_flatten": "Afvlakken",
+  "sculpt_symmetry": "X-symmetrie"
 }

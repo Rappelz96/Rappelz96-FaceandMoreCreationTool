@@ -85,6 +85,39 @@ class SculptTests(TestCase):
         cross = sculpt._cross(mesh.vertices['position'].astype(float), mesh.triangles.astype(int))
         self.assertTrue((cross[:, 2] > 0).all())
 
+    def test_symmetry_mirrors_and_does_not_move_the_centre_twice(self):
+        scene, mesh = flat_scene()
+        start = mesh.vertices['position'].copy()
+        s = sculpt.Sculptor(scene)
+        s.begin((0.5, 0, 0), 0.4, symmetry=True)
+        s.drag((0.1, 0, 0.1))
+        moved = mesh.vertices['position'] - start
+        np.testing.assert_allclose(moved[13], (0.1, 0, 0.1), atol=1e-6)      # x = +0.5
+        np.testing.assert_allclose(moved[11], (-0.1, 0, 0.1), atol=1e-6)     # x = -0.5
+        s.cancel()
+        s.begin((0, 0, 0), 0.6, symmetry=True)
+        s.drag((0.1, 0, 0.1))
+        np.testing.assert_allclose((mesh.vertices['position'] - start)[12], (0, 0, 0.1), atol=1e-6)
+
+    def test_inflate_smooth_and_flatten(self):
+        scene, mesh = flat_scene()
+        s = sculpt.Sculptor(scene)
+        self.assertGreater(s.begin((0, 0, 0), 0.9, brush='inflate'), 0)
+        for _ in range(4):
+            s.dab((0, 0, 0))
+        s.end()
+        bump = float(mesh.vertices['position'][12, 2])
+        self.assertGreater(bump, 0.05)
+        self.assertLessEqual(bump, 0.45 + 1e-6)
+        for brush in ('smooth', 'flatten'):
+            border = mesh.vertices['position'][0].copy()
+            height = float(np.ptp(mesh.vertices['position'][:, 2]))
+            s.begin((0, 0, bump), 0.9, brush=brush)
+            s.end()
+            self.assertLess(float(np.ptp(mesh.vertices['position'][:, 2])), height, brush)
+            np.testing.assert_array_equal(mesh.vertices['position'][0], border)
+            self.assertTrue(s.undo())
+
     def test_saving_never_writes_over_or_into_the_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'face'
@@ -101,4 +134,4 @@ class SculptTests(TestCase):
             if file.stem in ('de', 'en'):
                 continue
             texts = json.loads(file.read_text(encoding='utf-8'))
-            self.assertEqual(sum(k.startswith('sculpt_') and bool(v) for k, v in texts.items()), 12, file.stem)
+            self.assertEqual(sum(k.startswith('sculpt_') and bool(v) for k, v in texts.items()), 17, file.stem)

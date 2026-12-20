@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Corecția umbrelor aplicată",
   "photo_enhance_wb_done": "Balans de alb ușor ajustat",
   "photo_enhance_error": "Eroare: {error}",
-  "sculpt_mode": "Pensula MOVE (sculptare)",
+  "sculpt_mode": "Sculptare",
   "sculpt_size": "Dimensiune",
   "sculpt_strength": "Intensitate",
   "sculpt_falloff": "Atenuare",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Copie salvată:",
   "sculpt_limited": "Deplasare limitată pentru a proteja plasa.",
   "sculpt_exists": "Alegeți un dosar gol sau un fișier nou; originalele nu sunt suprascrise.",
-  "sculpt_hint": "Stânga: sculptare (alături: rotire) · Mijloc: rotire · Dreapta: deplasare vedere · Rotiță: zoom · Esc: anulează"
+  "sculpt_hint": "Stânga: sculptare (alături: rotire) · Mijloc: rotire · Dreapta: deplasare vedere · Rotiță: zoom · Esc: anulează",
+  "sculpt_move": "Mutare",
+  "sculpt_smooth": "Netezire",
+  "sculpt_inflate": "Umflare",
+  "sculpt_flatten": "Aplatizare",
+  "sculpt_symmetry": "Simetrie X"
 }

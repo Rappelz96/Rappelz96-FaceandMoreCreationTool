@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Correzione delle ombre applicata",
   "photo_enhance_wb_done": "Bilanciamento del bianco leggermente regolato",
   "photo_enhance_error": "Errore: {error}",
-  "sculpt_mode": "Pennello MOVE (scultura)",
+  "sculpt_mode": "Scultura",
   "sculpt_size": "Dimensione",
   "sculpt_strength": "Intensità",
   "sculpt_falloff": "Attenuazione",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Copia salvata:",
   "sculpt_limited": "Spostamento limitato per proteggere la mesh.",
   "sculpt_exists": "Scegli una cartella vuota o un file nuovo; gli originali non vengono sovrascritti.",
-  "sculpt_hint": "Sinistro: scolpisci (a lato: ruota) · Centrale: ruota · Destro: sposta vista · Rotella: zoom · Esc: annulla tratto"
+  "sculpt_hint": "Sinistro: scolpisci (a lato: ruota) · Centrale: ruota · Destro: sposta vista · Rotella: zoom · Esc: annulla tratto",
+  "sculpt_move": "Sposta",
+  "sculpt_smooth": "Leviga",
+  "sculpt_inflate": "Gonfia",
+  "sculpt_flatten": "Appiattisci",
+  "sculpt_symmetry": "Simmetria X"
 }

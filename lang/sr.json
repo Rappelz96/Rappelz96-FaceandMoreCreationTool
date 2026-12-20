@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Primenjena korekcija senki",
   "photo_enhance_wb_done": "Balans bele blago prilagođen",
   "photo_enhance_error": "Greška: {error}",
-  "sculpt_mode": "MOVE četkica (oblikovanje)",
+  "sculpt_mode": "Oblikovanje",
   "sculpt_size": "Veličina",
   "sculpt_strength": "Jačina",
   "sculpt_falloff": "Prelaz",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopija sačuvana:",
   "sculpt_limited": "Pomeraj je ograničen radi zaštite mreže.",
   "sculpt_exists": "Izaberite praznu fasciklu ili novu datoteku; originali se ne prepisuju.",
-  "sculpt_hint": "Levi: oblikuj (pored: rotiraj) · Srednji: rotiraj · Desni: pomeri prikaz · Točkić: zum · Esc: prekini potez"
+  "sculpt_hint": "Levi: oblikuj (pored: rotiraj) · Srednji: rotiraj · Desni: pomeri prikaz · Točkić: zum · Esc: prekini potez",
+  "sculpt_move": "Pomeranje",
+  "sculpt_smooth": "Zaglađivanje",
+  "sculpt_inflate": "Naduvavanje",
+  "sculpt_flatten": "Poravnavanje",
+  "sculpt_symmetry": "X simetrija"
 }

@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Pritaikyta šešėlių korekcija",
   "photo_enhance_wb_done": "Šiek tiek pakoreguotas baltos spalvos balansas",
   "photo_enhance_error": "Klaida: {error}",
-  "sculpt_mode": "MOVE teptukas (formavimas)",
+  "sculpt_mode": "Formavimas",
   "sculpt_size": "Dydis",
   "sculpt_strength": "Stiprumas",
   "sculpt_falloff": "Slopimas",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopija įrašyta:",
   "sculpt_limited": "Poslinkis apribotas, kad tinklas būtų apsaugotas.",
   "sculpt_exists": "Pasirinkite tuščią aplanką arba naują failą; originalai neperrašomi.",
-  "sculpt_hint": "Kairys: formuoti (šalia: sukti) · Vidurinis: sukti · Dešinys: stumti vaizdą · Ratukas: mastelis · Esc: atšaukti"
+  "sculpt_hint": "Kairys: formuoti (šalia: sukti) · Vidurinis: sukti · Dešinys: stumti vaizdą · Ratukas: mastelis · Esc: atšaukti",
+  "sculpt_move": "Perkelti",
+  "sculpt_smooth": "Glotninti",
+  "sculpt_inflate": "Išpūsti",
+  "sculpt_flatten": "Suploti",
+  "sculpt_symmetry": "X simetrija"
 }

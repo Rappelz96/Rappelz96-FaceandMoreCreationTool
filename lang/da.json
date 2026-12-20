@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Skyggekorrektion anvendt",
   "photo_enhance_wb_done": "Hvidbalancen er justeret let",
   "photo_enhance_error": "Fejl: {error}",
-  "sculpt_mode": "MOVE-pensel (formning)",
+  "sculpt_mode": "Formning",
   "sculpt_size": "Størrelse",
   "sculpt_strength": "Styrke",
   "sculpt_falloff": "Aftrapning",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopi gemt:",
   "sculpt_limited": "Flytningen er begrænset for at beskytte meshet.",
   "sculpt_exists": "Vælg en tom mappe eller en ny fil; originaler overskrives aldrig.",
-  "sculpt_hint": "Venstre: form (ved siden af: drej) · Midt: drej · Højre: panorer · Hjul: zoom · Esc: annuller strøget"
+  "sculpt_hint": "Venstre: form (ved siden af: drej) · Midt: drej · Højre: panorer · Hjul: zoom · Esc: annuller strøget",
+  "sculpt_move": "Flyt",
+  "sculpt_smooth": "Udglat",
+  "sculpt_inflate": "Pust op",
+  "sculpt_flatten": "Flad ud",
+  "sculpt_symmetry": "X-symmetri"
 }

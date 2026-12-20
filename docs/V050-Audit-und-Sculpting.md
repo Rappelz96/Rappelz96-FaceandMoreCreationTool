@@ -27,7 +27,10 @@ Automatisch (`tests/test_sculpt.py`) und über das Tk-Fenster mit Kopien zweier 
 - `face_diff.bin` (Augenpositionen) wird nicht angepasst; starke Änderungen an den Augen können im Spiel abweichen.
 - Das Picking trifft auch durchsichtige Teile der Haarflächen; dann Mesh isolieren.
 - Beim isolierten Mesh bewegen sich Nachbar-Meshes nicht mit.
-- Symmetrie, SMOOTH, INFLATE, FLATTEN folgen nach der Abnahme.
+- SMOOTH, INFLATE, FLATTEN und X-Symmetrie sind eingebaut (20.12.2026), automatisch und an 129084 und 165274 geprüft; zusätzlich von Claude mit echter Maus an 129084 getestet (alle vier Brushes mit Symmetrie, Rückgängig). Abnahme durch den Nutzer offen.
+- X-Symmetrie spiegelt räumlich an x = 0; die Faces selbst sind nicht exakt spiegelgleich.
+- Verschieben startet mit 50 % Stärke, die anderen Brushes mit 100 %.
+- SMOOTH hält offene Ränder fest. INFLATE kann nur aufblähen, nicht eindrücken.
 
 ## Noch nicht geprüft (Master-Prompt)
 

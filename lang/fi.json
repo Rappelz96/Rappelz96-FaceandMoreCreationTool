@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Varjojen korjaus tehty",
   "photo_enhance_wb_done": "Valkotasapainoa säädetty hieman",
   "photo_enhance_error": "Virhe: {error}",
-  "sculpt_mode": "MOVE-sivellin (muovaus)",
+  "sculpt_mode": "Muovaus",
   "sculpt_size": "Koko",
   "sculpt_strength": "Voimakkuus",
   "sculpt_falloff": "Häivytys",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopio tallennettu:",
   "sculpt_limited": "Siirtoa rajoitettiin verkon suojaamiseksi.",
   "sculpt_exists": "Valitse tyhjä kansio tai uusi tiedosto; alkuperäisiä ei korvata.",
-  "sculpt_hint": "Vasen: muovaa (vierestä: kierrä) · Keski: kierrä · Oikea: siirrä näkymää · Rulla: zoomaus · Esc: peru veto"
+  "sculpt_hint": "Vasen: muovaa (vierestä: kierrä) · Keski: kierrä · Oikea: siirrä näkymää · Rulla: zoomaus · Esc: peru veto",
+  "sculpt_move": "Siirrä",
+  "sculpt_smooth": "Tasoita",
+  "sculpt_inflate": "Pullista",
+  "sculpt_flatten": "Litistä",
+  "sculpt_symmetry": "X-symmetria"
 }

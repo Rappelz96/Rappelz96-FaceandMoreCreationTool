@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Skuggkorrigering utförd",
   "photo_enhance_wb_done": "Vitbalansen har justerats något",
   "photo_enhance_error": "Fel: {error}",
-  "sculpt_mode": "MOVE-pensel (skulptering)",
+  "sculpt_mode": "Skulptering",
   "sculpt_size": "Storlek",
   "sculpt_strength": "Styrka",
   "sculpt_falloff": "Avtagande",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopian sparad:",
   "sculpt_limited": "Förflyttningen begränsades för att skydda meshen.",
   "sculpt_exists": "Välj en tom mapp eller en ny fil; original skrivs aldrig över.",
-  "sculpt_hint": "Vänster: skulptera (bredvid: rotera) · Mitten: rotera · Höger: panorera · Hjul: zoom · Esc: avbryt draget"
+  "sculpt_hint": "Vänster: skulptera (bredvid: rotera) · Mitten: rotera · Höger: panorera · Hjul: zoom · Esc: avbryt draget",
+  "sculpt_move": "Flytta",
+  "sculpt_smooth": "Jämna ut",
+  "sculpt_inflate": "Blås upp",
+  "sculpt_flatten": "Platta till",
+  "sculpt_symmetry": "X-symmetri"
 }

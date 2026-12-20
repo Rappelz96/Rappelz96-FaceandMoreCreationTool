@@ -509,7 +509,7 @@
   "photo_enhance_shadow_done": "Gölge düzeltmesi uygulandı",
   "photo_enhance_wb_done": "Beyaz dengesi hafifçe ayarlandı",
   "photo_enhance_error": "Hata: {error}",
-  "sculpt_mode": "MOVE fırçası (heykel)",
+  "sculpt_mode": "Heykel",
   "sculpt_size": "Boyut",
   "sculpt_strength": "Güç",
   "sculpt_falloff": "Azalma",
@@ -520,5 +520,10 @@
   "sculpt_saved": "Kopya kaydedildi:",
   "sculpt_limited": "Ağı korumak için hareket sınırlandı.",
   "sculpt_exists": "Boş bir klasör veya yeni bir dosya seçin; orijinallerin üzerine yazılmaz.",
-  "sculpt_hint": "Sol: şekillendir (yanında: döndür) · Orta: döndür · Sağ: görünümü kaydır · Tekerlek: yakınlaştır · Esc: iptal"
+  "sculpt_hint": "Sol: şekillendir (yanında: döndür) · Orta: döndür · Sağ: görünümü kaydır · Tekerlek: yakınlaştır · Esc: iptal",
+  "sculpt_move": "Taşı",
+  "sculpt_smooth": "Yumuşat",
+  "sculpt_inflate": "Şişir",
+  "sculpt_flatten": "Düzleştir",
+  "sculpt_symmetry": "X simetrisi"
 }
