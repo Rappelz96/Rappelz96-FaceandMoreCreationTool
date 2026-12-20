@@ -657,5 +657,11 @@
   "3d_group_scalp": "Hårbotten",
   "3d_group_hair": "Hår",
   "3d_group_beard": "Skägg",
-  "3d_group_note": "Endast visning: hårgrupper kan inte redigeras."
+  "3d_group_note": "Endast visning: hårgrupper kan inte redigeras.",
+  "hair_adjust_title": "Justera hår / skägg",
+  "hair_adjust_move": "Flytta (mm)",
+  "hair_adjust_scale": "Storlek (%)",
+  "hair_adjust_tilt": "Luta (°)",
+  "hair_adjust_turn": "Vrid (°)",
+  "hair_adjust_hint": "Välj ”• Hår” eller ”• Skägg” till vänster. Reglagen påverkar hela gruppen. Ångra och Spara (som ny kopia) finns högst upp."
 }

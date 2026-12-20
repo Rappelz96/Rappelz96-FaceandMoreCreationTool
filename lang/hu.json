@@ -657,5 +657,11 @@
   "3d_group_scalp": "Fejbőr",
   "3d_group_hair": "Haj",
   "3d_group_beard": "Szakáll",
-  "3d_group_note": "Csak megtekintés: a hajcsoportok nem szerkeszthetők."
+  "3d_group_note": "Csak megtekintés: a hajcsoportok nem szerkeszthetők.",
+  "hair_adjust_title": "Haj / szakáll igazítása",
+  "hair_adjust_move": "Mozgatás (mm)",
+  "hair_adjust_scale": "Méret (%)",
+  "hair_adjust_tilt": "Döntés (°)",
+  "hair_adjust_turn": "Forgatás (°)",
+  "hair_adjust_hint": "Balra válaszd a „• Haj” vagy „• Szakáll” elemet. A csúszkák az egész csoportra hatnak. A Visszavonás és a Mentés (új másolatként) fent van."
 }

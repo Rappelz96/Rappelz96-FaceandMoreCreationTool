@@ -657,5 +657,11 @@
   "3d_group_scalp": "Skóra głowy",
   "3d_group_hair": "Włosy",
   "3d_group_beard": "Broda",
-  "3d_group_note": "Tylko podgląd: grup włosów nie można edytować."
+  "3d_group_note": "Tylko podgląd: grup włosów nie można edytować.",
+  "hair_adjust_title": "Dopasuj włosy / brodę",
+  "hair_adjust_move": "Przesuń (mm)",
+  "hair_adjust_scale": "Rozmiar (%)",
+  "hair_adjust_tilt": "Pochyl (°)",
+  "hair_adjust_turn": "Obróć (°)",
+  "hair_adjust_hint": "Wybierz po lewej „• Włosy” lub „• Broda”. Suwaki działają na całą grupę. Cofnij i Zapisz (jako nową kopię) są u góry."
 }

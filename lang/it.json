@@ -657,5 +657,11 @@
   "3d_group_scalp": "Cuoio capelluto",
   "3d_group_hair": "Capelli",
   "3d_group_beard": "Barba",
-  "3d_group_note": "Solo visualizzazione: i gruppi di capelli non sono modificabili."
+  "3d_group_note": "Solo visualizzazione: i gruppi di capelli non sono modificabili.",
+  "hair_adjust_title": "Regola capelli / barba",
+  "hair_adjust_move": "Sposta (mm)",
+  "hair_adjust_scale": "Dimensione (%)",
+  "hair_adjust_tilt": "Inclina (°)",
+  "hair_adjust_turn": "Ruota (°)",
+  "hair_adjust_hint": "Scegli «• Capelli» o «• Barba» a sinistra. I cursori agiscono sull'intero gruppo. Annulla e Salva (come nuova copia) sono in alto."
 }

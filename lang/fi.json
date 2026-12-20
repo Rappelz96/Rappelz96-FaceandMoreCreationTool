@@ -657,5 +657,11 @@
   "3d_group_scalp": "Päänahka",
   "3d_group_hair": "Hiukset",
   "3d_group_beard": "Parta",
-  "3d_group_note": "Vain katselu: hiusryhmiä ei voi muokata."
+  "3d_group_note": "Vain katselu: hiusryhmiä ei voi muokata.",
+  "hair_adjust_title": "Säädä hiukset / parta",
+  "hair_adjust_move": "Siirrä (mm)",
+  "hair_adjust_scale": "Koko (%)",
+  "hair_adjust_tilt": "Kallista (°)",
+  "hair_adjust_turn": "Käännä (°)",
+  "hair_adjust_hint": "Valitse vasemmalta ”• Hiukset” tai ”• Parta”. Liukusäätimet vaikuttavat koko ryhmään. Kumoa ja Tallenna (uutena kopiona) ovat ylhäällä."
 }

@@ -657,5 +657,11 @@
   "3d_group_scalp": "Cuir chevelu",
   "3d_group_hair": "Cheveux",
   "3d_group_beard": "Barbe",
-  "3d_group_note": "Affichage seul : les groupes de cheveux ne sont pas modifiables."
+  "3d_group_note": "Affichage seul : les groupes de cheveux ne sont pas modifiables.",
+  "hair_adjust_title": "Ajuster cheveux / barbe",
+  "hair_adjust_move": "Déplacer (mm)",
+  "hair_adjust_scale": "Taille (%)",
+  "hair_adjust_tilt": "Incliner (°)",
+  "hair_adjust_turn": "Tourner (°)",
+  "hair_adjust_hint": "Choisissez « • Cheveux » ou « • Barbe » à gauche. Les curseurs agissent sur tout le groupe. Annuler et Enregistrer (en nouvelle copie) sont en haut."
 }

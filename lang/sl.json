@@ -657,5 +657,11 @@
   "3d_group_scalp": "Lasišče",
   "3d_group_hair": "Lasje",
   "3d_group_beard": "Brada",
-  "3d_group_note": "Samo ogled: skupin las ni mogoče urejati."
+  "3d_group_note": "Samo ogled: skupin las ni mogoče urejati.",
+  "hair_adjust_title": "Prilagodi lase / brado",
+  "hair_adjust_move": "Premakni (mm)",
+  "hair_adjust_scale": "Velikost (%)",
+  "hair_adjust_tilt": "Nagni (°)",
+  "hair_adjust_turn": "Zavrti (°)",
+  "hair_adjust_hint": "Levo izberi „• Lasje“ ali „• Brada“. Drsniki delujejo na celotno skupino. Razveljavi in Shrani (kot novo kopijo) sta na vrhu."
 }

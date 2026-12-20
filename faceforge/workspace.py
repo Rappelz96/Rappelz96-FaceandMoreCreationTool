@@ -4,12 +4,14 @@ from dataclasses import replace
 from pathlib import Path
 import logging
 import tkinter as tk
+import numpy as np
 from tkinter import ttk, filedialog, messagebox
 from PIL import Image, ImageTk
 from .model_viewer import Camera, Scene, VIEWS
-from . import sculpt
+from . import sculpt, hair_transform
 
 LOG = logging.getLogger(__name__)
+ADJUST_DEFAULTS = dict(dx=0.0, dy=0.0, dz=0.0, scale=100.0, turn_x=0.0, turn_y=0.0)
 
 
 class Workspace:
@@ -44,6 +46,9 @@ class Workspace:
         self.dirty = True
         self.closed = False
         self.sculptor = None
+        self.adjust = None                 # running hair/beard adjustment: base vertices per mesh, pivot, timer
+        self.adjust_vars = {key: tk.DoubleVar(self.win, default) for key, default in ADJUST_DEFAULTS.items()}
+        self.adjusting_reset = False
         self.stroke_from = None
         self.painting = False
         self.stale = False
@@ -125,13 +130,14 @@ class Workspace:
         light.current(0)
         light.pack(fill='x')
         light.bind('<<ComboboxSelected>>', lambda _: self.change_light(light.current()))
-        tabs = ttk.Notebook(self.win, width=300)
+        tabs = self.tabs = ttk.Notebook(self.win, width=300)
         tabs.pack(side='right', fill='y')
         right = ttk.Frame(tabs, padding=6)
         self.texture = ttk.Label(right, anchor='center')
         self.texture.pack(fill='x')
         self.selection_info = ttk.Label(right, wraplength=280, justify='left')
         self.selection_info.pack(fill='x', pady=4)
+        self.build_adjust(right)
         self.info = tk.Text(right, wrap='word', state='disabled', width=30)
         self.info.pack(fill='both', expand=True)
         from .touch_panel import TouchPanel
@@ -172,6 +178,121 @@ class Workspace:
         fit_texts(self.win)
         self.tick = self.win.after(30, self.poll)
 
+    def build_adjust(self, parent):
+        """Sliders that move, scale and turn the selected hair or beard group."""
+        box = ttk.LabelFrame(parent, text=self.t('hair_adjust_title'), padding=6)
+        box.pack(fill='x', pady=(0, 6))
+        hint = ttk.Label(box, text=self.t('hair_adjust_hint'), style='Hint.TLabel', justify='left')
+        hint.pack(fill='x')
+        hint.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(160, e.width - 8)))
+        self.adjust_sliders = []
+        rows = (('hair_adjust_move', 'dx', -50, 50), ('', 'dy', -50, 50), ('', 'dz', -50, 50),
+                ('hair_adjust_scale', 'scale', 50, 150), ('hair_adjust_tilt', 'turn_x', -30, 30),
+                ('hair_adjust_turn', 'turn_y', -30, 30))
+        for label, key, low, high in rows:
+            if label:
+                ttk.Label(box, text=self.t(label)).pack(anchor='w', pady=(4, 0))
+            row = ttk.Frame(box)
+            row.pack(fill='x')
+            if key in ('dx', 'dy', 'dz'):
+                ttk.Label(row, text=key[1].upper(), width=2).pack(side='left')
+            slider = ttk.Scale(row, from_=low, to=high, variable=self.adjust_vars[key],
+                               command=lambda _v: self.adjust_changed())
+            slider.pack(side='left', fill='x', expand=True)
+            slider.bind('<ButtonRelease-1>', lambda _e: self.adjust_commit())
+            value = ttk.Label(row, width=5, anchor='e')
+            value.pack(side='left')
+            self.adjust_vars[key].trace_add('write', lambda *_a, v=value, k=key: v.configure(
+                text=f'{self.adjust_vars[k].get():.0f}'))
+            self.adjust_sliders.append(slider)
+        self.update_adjust_state()
+
+    def adjust_kind(self):
+        """'hair' or 'beard' when such a group is selected in the mesh list, else None."""
+        if self.scene is None or self.mesh_index is None or self.compare.get():
+            return None
+        parts = len(self.scene.head.parts)
+        if self.mesh_index < parts:
+            return None
+        group = self.scene.part(self.mesh_index)
+        return group.name if group.name in ('hair', 'beard') else None
+
+    def update_adjust_state(self):
+        state = 'normal' if self.adjust_kind() else 'disabled'
+        for slider in getattr(self, 'adjust_sliders', ()):
+            slider.configure(state=state)
+
+    def adjust_targets(self):
+        """[(mesh, vertex index, weights)] of every group of the selected kind, plus their common pivot."""
+        kind = self.adjust_kind()
+        if kind is None:
+            return [], None
+        targets, low, high = [], None, None
+        for group in self.scene.groups:
+            if group.name != kind:
+                continue
+            mesh = self.scene.head.face.model(group.model).meshes[group.source]
+            index, weights = hair_transform.group_vertices(mesh.triangles, group.mask)
+            if len(index):
+                points = mesh.positions().astype(float)[index]
+                low = points.min(0) if low is None else np.minimum(low, points.min(0))
+                high = points.max(0) if high is None else np.maximum(high, points.max(0))
+                targets.append((mesh, index, weights))
+        return targets, (None if low is None else (low + high) / 2)
+
+    def adjust_values(self):
+        v = {key: var.get() for key, var in self.adjust_vars.items()}
+        return hair_transform.Adjust(dx=v['dx'] / 1000, dy=v['dy'] / 1000, dz=v['dz'] / 1000,
+                                     scale=v['scale'] / 100, turn_x=v['turn_x'], turn_y=v['turn_y'])
+
+    def adjust_changed(self):
+        """Slider moved: show the result at once; one undo entry follows when the slider rests."""
+        if self.adjusting_reset or self.stroke_from is not None:
+            return
+        if self.adjust is None:
+            targets, pivot = self.adjust_targets()
+            if not targets:
+                return
+            if self.sculptor is None or self.sculptor.scene is not self.scene:
+                self.sculptor = sculpt.Sculptor(self.scene)
+            self.adjust = dict(targets=targets, pivot=pivot, timer=None,
+                               base=[{k: m.vertices[k].copy() for k in hair_transform.COLUMNS if k in m.vertices}
+                                     for m, _i, _w in targets])
+        run = self.adjust
+        if run['timer'] is not None:
+            self.win.after_cancel(run['timer'])
+        adjust = self.adjust_values()
+        for (mesh, index, weights), base in zip(run['targets'], run['base']):
+            mesh.vertices.update(hair_transform.apply(base, index, weights, adjust, run['pivot'])[1])
+        self.sculptor._publish()
+        self.request()
+        run['timer'] = self.win.after(600, self.adjust_commit)
+
+    def adjust_commit(self):
+        """Put the finished adjustment on the undo stack and set the sliders back to neutral."""
+        run, self.adjust = self.adjust, None
+        if run is None:
+            return
+        if run['timer'] is not None:
+            try:
+                self.win.after_cancel(run['timer'])
+            except tk.TclError:
+                pass
+        entry = [(mesh, base, {k: mesh.vertices[k].copy() for k in base})
+                 for (mesh, _i, _w), base in zip(run['targets'], run['base'])
+                 if not all(np.array_equal(base[k], mesh.vertices[k]) for k in base)]
+        if entry:
+            self.sculptor.undo_stack.append(entry)
+            del self.sculptor.undo_stack[:-sculpt.UNDO_LIMIT]
+            self.sculptor.redo_stack.clear()
+            self.eye_allowed()
+        self.adjusting_reset = True
+        try:
+            for key, variable in self.adjust_vars.items():
+                variable.set(ADJUST_DEFAULTS[key])
+        finally:
+            self.adjusting_reset = False
+
     @staticmethod
     def make_list(parent):
         frame = ttk.Frame(parent)
@@ -210,6 +331,7 @@ class Workspace:
         self.drop_sculptor()
         self.original = None
         self.compare.set(False)
+        self.update_adjust_state()
         self.folder = folder
         self.update_eye_button()
         self.scene = None
@@ -288,6 +410,8 @@ class Workspace:
         self.request()
 
     def toggle_compare(self):
+        self.adjust_commit()
+        self.update_adjust_state()
         if self.compare.get():
             self.turntable.set(False)
         self.status.configure(text=self.t('3d_compare_on') if self.compare.get() else str(self.folder))
@@ -304,6 +428,7 @@ class Workspace:
 
     # ------------------------------------------------------------ sculpting
     def sculpt_modified(self):
+        self.adjust_commit()
         return self.sculptor is not None and self.sculptor.modified
 
     def may_discard(self):
@@ -442,6 +567,7 @@ class Workspace:
         self.history('redo')
 
     def history(self, step):
+        self.adjust_commit()
         if self.sculptor is None or self.stroke_from is not None:
             return
         if getattr(self.sculptor, step)():
@@ -585,11 +711,15 @@ class Workspace:
     def select_mesh(self, _event=None):
         if not self.scene or not self.meshes.curselection():
             return
+        self.adjust_commit()
         self.mesh_index = self.meshes.curselection()[0]
         part = self.scene.part(self.mesh_index)
         name = self.t('3d_group_' + part.name) if part.mesh < 0 else part.name
         self.selection_info.configure(text=f'UV0 · {name}\n{part.material}\nV: {len(part.pos):,}  △: {len(part.faces):,}')
         self.show_texture(self.scene.uv_preview(self.mesh_index))
+        self.update_adjust_state()
+        if self.adjust_kind():
+            self.tabs.select(self.tabs.tabs()[-1])
         self.request()
 
     def poll(self):
@@ -616,6 +746,7 @@ class Workspace:
                         self.mesh_index = None
                         self.isolated.set(False)
                         self.meshes.delete(0, 'end')
+                        self.update_adjust_state()
                         self.selection_info.configure(text='')
                         self.texture.configure(image='')
                         for part in scene.head.parts:

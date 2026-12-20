@@ -657,5 +657,11 @@
   "3d_group_scalp": "Hodebunn",
   "3d_group_hair": "Hår",
   "3d_group_beard": "Skjegg",
-  "3d_group_note": "Kun visning: hårgrupper kan ikke redigeres."
+  "3d_group_note": "Kun visning: hårgrupper kan ikke redigeres.",
+  "hair_adjust_title": "Juster hår / skjegg",
+  "hair_adjust_move": "Flytt (mm)",
+  "hair_adjust_scale": "Størrelse (%)",
+  "hair_adjust_tilt": "Vipp (°)",
+  "hair_adjust_turn": "Drei (°)",
+  "hair_adjust_hint": "Velg «• Hår» eller «• Skjegg» til venstre. Glidebryterne virker på hele gruppen. Angre og Lagre (som ny kopi) finner du øverst."
 }

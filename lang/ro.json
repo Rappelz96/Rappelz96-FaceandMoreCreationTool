@@ -657,5 +657,11 @@
   "3d_group_scalp": "Scalp",
   "3d_group_hair": "Păr",
   "3d_group_beard": "Barbă",
-  "3d_group_note": "Doar vizualizare: grupurile de păr nu pot fi editate."
+  "3d_group_note": "Doar vizualizare: grupurile de păr nu pot fi editate.",
+  "hair_adjust_title": "Ajustează păr / barbă",
+  "hair_adjust_move": "Mută (mm)",
+  "hair_adjust_scale": "Dimensiune (%)",
+  "hair_adjust_tilt": "Înclină (°)",
+  "hair_adjust_turn": "Rotește (°)",
+  "hair_adjust_hint": "Alege în stânga „• Păr” sau „• Barbă”. Cursoarele acționează asupra întregului grup. Anulare și Salvare (ca o copie nouă) sunt sus."
 }

@@ -53,7 +53,7 @@ def live(faces):
 
 
 def split(head, ref_uv=None):
-    """Parts of the hair model grouped by kind.  Returns a list of Part (mesh = -1, name = kind)."""
+    """Parts of the hair model grouped by kind.  Returns a list of Part (mesh = -1, name = kind, .source = mesh index, .mask = triangles)."""
     face = head.face
     if HAIR_MODEL not in face.model_names():
         return []
@@ -82,8 +82,11 @@ def split(head, ref_uv=None):
     for kind in KINDS:
         for part, mask in groups[kind]:
             if mask.any():
-                result.append(Part(part.model, -1, kind, part.material, part.texture, part.pos, part.nrm,
-                                   part.uv, part.faces[mask], part.alpha_test))
+                group = Part(part.model, -1, kind, part.material, part.texture, part.pos, part.nrm,
+                             part.uv, part.faces[mask], part.alpha_test)
+                group.source = part.mesh          # mesh of the hair model this group is cut from
+                group.mask = mask                 # its triangles within that mesh (same order as mesh.triangles)
+                result.append(group)
     return result
 
 

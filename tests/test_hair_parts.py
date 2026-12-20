@@ -64,3 +64,21 @@ class BeardRegionTests(TestCase):
         found = hair._beard_regions(tri, region, seeds, minimum=4)
         self.assertEqual(found.tolist(), region.tolist())
         self.assertFalse(hair._beard_regions(tri, region, seeds, minimum=99).any())
+
+
+class GroupLinkTests(TestCase):
+    def test_groups_know_their_mesh_and_triangles_and_follow_changed_arrays(self):
+        head = fake_head([part('fox_hair_mat', [[0, 1, 2], [1, 2, 3], [2, 2, 2]], 1)])
+        with patch.object(hair_parts, 'ear_points', return_value=('l', 'r', 's')), \
+                patch.object(hair_parts, 'beard_triangles', return_value=np.array([False, True, False])):
+            groups = hair_parts.split(head, {'left': 0, 'right': 0})
+        hair, beard = groups
+        self.assertEqual((hair.source, beard.source), (1, 1))
+        self.assertEqual(hair.mask.tolist(), [True, False, False])
+        self.assertEqual(beard.mask.tolist(), [False, True, False])
+        scene = Scene.__new__(Scene)
+        scene.head, scene.groups = head, groups
+        head.parts[0].pos = head.parts[0].pos + 1               # what Sculptor._publish does
+        scene.refresh_groups()
+        self.assertIs(hair.pos, head.parts[0].pos)
+        self.assertIs(beard.nrm, head.parts[0].nrm)

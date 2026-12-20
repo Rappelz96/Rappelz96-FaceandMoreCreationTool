@@ -657,5 +657,11 @@
   "3d_group_scalp": "Saç derisi",
   "3d_group_hair": "Saç",
   "3d_group_beard": "Sakal",
-  "3d_group_note": "Yalnızca görüntüleme: saç grupları düzenlenemez."
+  "3d_group_note": "Yalnızca görüntüleme: saç grupları düzenlenemez.",
+  "hair_adjust_title": "Saç / sakalı ayarla",
+  "hair_adjust_move": "Taşı (mm)",
+  "hair_adjust_scale": "Boyut (%)",
+  "hair_adjust_tilt": "Eğ (°)",
+  "hair_adjust_turn": "Döndür (°)",
+  "hair_adjust_hint": "Solda «• Saç» veya «• Sakal» öğesini seç. Kaydırıcılar tüm gruba etki eder. Geri al ve Kaydet (yeni kopya olarak) üstte."
 }

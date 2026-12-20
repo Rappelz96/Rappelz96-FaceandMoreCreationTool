@@ -657,5 +657,11 @@
   "3d_group_scalp": "Couro cabeludo",
   "3d_group_hair": "Cabelo",
   "3d_group_beard": "Barba",
-  "3d_group_note": "Apenas visualização: os grupos de cabelo não podem ser editados."
+  "3d_group_note": "Apenas visualização: os grupos de cabelo não podem ser editados.",
+  "hair_adjust_title": "Ajustar cabelo / barba",
+  "hair_adjust_move": "Mover (mm)",
+  "hair_adjust_scale": "Tamanho (%)",
+  "hair_adjust_tilt": "Inclinar (°)",
+  "hair_adjust_turn": "Girar (°)",
+  "hair_adjust_hint": "Escolha «• Cabelo» ou «• Barba» à esquerda. Os controlos atuam em todo o grupo. Anular e Guardar (como nova cópia) estão no topo."
 }

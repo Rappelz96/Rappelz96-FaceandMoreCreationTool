@@ -657,5 +657,11 @@
   "3d_group_scalp": "Vlasište",
   "3d_group_hair": "Kosa",
   "3d_group_beard": "Brada",
-  "3d_group_note": "Samo prikaz: grupe kose nije moguće menjati."
+  "3d_group_note": "Samo prikaz: grupe kose nije moguće menjati.",
+  "hair_adjust_title": "Prilagodi kosu / bradu",
+  "hair_adjust_move": "Pomeri (mm)",
+  "hair_adjust_scale": "Veličina (%)",
+  "hair_adjust_tilt": "Nagni (°)",
+  "hair_adjust_turn": "Zarotiraj (°)",
+  "hair_adjust_hint": "Levo izaberi „• Kosa” ili „• Brada”. Klizači deluju na celu grupu. Poništi i Sačuvaj (kao novu kopiju) su na vrhu."
 }

@@ -657,5 +657,11 @@
   "3d_group_scalp": "Hoofdhuid",
   "3d_group_hair": "Haar",
   "3d_group_beard": "Baard",
-  "3d_group_note": "Alleen weergave: haargroepen zijn niet te bewerken."
+  "3d_group_note": "Alleen weergave: haargroepen zijn niet te bewerken.",
+  "hair_adjust_title": "Haar / baard aanpassen",
+  "hair_adjust_move": "Verplaatsen (mm)",
+  "hair_adjust_scale": "Grootte (%)",
+  "hair_adjust_tilt": "Kantelen (°)",
+  "hair_adjust_turn": "Draaien (°)",
+  "hair_adjust_hint": "Kies links „• Haar” of „• Baard”. De schuiven werken op de hele groep. Ongedaan maken en Opslaan (als nieuwe kopie) staan bovenaan."
 }

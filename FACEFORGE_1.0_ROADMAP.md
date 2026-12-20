@@ -286,3 +286,10 @@ Vor Schritt 3 ist ein In-Game-Test des Nutzers an einem handgebauten Face nötig
 - Lesende Prüfung an 3 echten Faces (55909, 125831, 153024) mit dem echten `Sculptor`: Bartgruppe transformiert, Anzahl Vertices/Dreiecke unverändert, `save_copy` in Temp-Ordner schreibt die Änderung, Rückgängig stellt alles wieder her, Originalordner per Hash unverändert.
 - Offen: Pivot-Wahl in der UI, Oberfläche (Baustein 4), Texte, Gruppe→Mesh-Zuordnung ohne Dreiecksvergleich (Part-Gruppen sollten Mesh-Index und Dreiecksmaske mitführen).
 
+### 14.2 Stand: Oberfläche gebaut (nicht veröffentlicht)
+- Im Tab „Details“ des 3D-Fensters: Block „Haar / Bart anpassen“ mit Reglern Verschieben X/Y/Z (±50 mm), Größe (50–150 %), Neigen/Drehen (±30°). Aktiv, wenn „• Haar“ oder „• Bart“ in der Meshliste gewählt ist (nicht bei „Original“-Vergleich). Die Regler wirken immer auf *alle* Gruppen dieser Art (z. B. beide Bart-Meshes zusammen, gemeinsamer Pivot = Mitte der Gruppenbox) und sind relativ zum aktuellen Stand.
+- Vorschau sofort; nach 0,6 s Ruhe bzw. beim Loslassen entsteht *ein* Eintrag im Rückgängig-Stapel des `Sculptor`, die Regler springen auf neutral. Rückgängig/Wiederholen/„Kopie speichern“ und die „Ungespeichert“-Abfrage sind die vorhandenen (gemeinsam mit dem Pinsel); gespeichert wird nur als neue Kopie.
+- `hair_parts`-Gruppen tragen jetzt `.source` (Mesh-Index) und `.mask` (Dreiecke); `Scene.refresh_groups()` zieht sie nach jeder Änderung nach (`Sculptor._publish`).
+- Geprüft (lesend): Faces 55909 (Bart eigenes Mesh) und 125831 (zwei Bart-Meshes): Vorschau, Commit, Undo/Redo, Original-Vergleich (Regler gesperrt), Speichern als Kopie, alles zurücknehmen stellt exakt her; Originalordner per Hash unverändert. Layout in allen 27 Sprachen ohne Überlauf. 125 Tests grün (neu: Gruppen-Verknüpfung).
+- Noch nicht geprüft: Wirkung im Spiel (Skinning), Bedienung mit echter Maus durch den Nutzer, Scalp (bewusst nicht anpassbar).
+

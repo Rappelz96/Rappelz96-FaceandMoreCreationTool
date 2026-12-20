@@ -657,5 +657,11 @@
   "3d_group_scalp": "Galvas āda",
   "3d_group_hair": "Mati",
   "3d_group_beard": "Bārda",
-  "3d_group_note": "Tikai skatīšanās: matu grupas nevar rediģēt."
+  "3d_group_note": "Tikai skatīšanās: matu grupas nevar rediģēt.",
+  "hair_adjust_title": "Pielāgot matus / bārdu",
+  "hair_adjust_move": "Pārvietot (mm)",
+  "hair_adjust_scale": "Izmērs (%)",
+  "hair_adjust_tilt": "Sasvērt (°)",
+  "hair_adjust_turn": "Pagriezt (°)",
+  "hair_adjust_hint": "Kreisajā pusē izvēlieties „• Mati” vai „• Bārda”. Slīdņi darbojas uz visu grupu. Atsaukt un Saglabāt (kā jaunu kopiju) ir augšā."
 }

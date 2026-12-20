@@ -97,6 +97,14 @@ class Scene:
         self.groups = hair_parts.split(self.head, hair_parts.reference_uv(self.head))
         return self.groups
 
+    def refresh_groups(self):
+        """Point the hair groups at the arrays of their meshes after the meshes were changed."""
+        by_mesh = {(p.model, p.mesh): p for p in self.head.parts}
+        for group in getattr(self, 'groups', ()):
+            base = by_mesh.get((group.model, getattr(group, 'source', -1)))
+            if base is not None:
+                group.pos, group.nrm = base.pos, base.nrm
+
     def part(self, index):
         """A mesh part, or - after the meshes - one of the hair groups."""
         parts = self.head.parts

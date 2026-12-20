@@ -657,5 +657,11 @@
   "3d_group_scalp": "Hovedbund",
   "3d_group_hair": "Hår",
   "3d_group_beard": "Skæg",
-  "3d_group_note": "Kun visning: hårgrupper kan ikke redigeres."
+  "3d_group_note": "Kun visning: hårgrupper kan ikke redigeres.",
+  "hair_adjust_title": "Juster hår / skæg",
+  "hair_adjust_move": "Flyt (mm)",
+  "hair_adjust_scale": "Størrelse (%)",
+  "hair_adjust_tilt": "Vip (°)",
+  "hair_adjust_turn": "Drej (°)",
+  "hair_adjust_hint": "Vælg »• Hår« eller »• Skæg« til venstre. Skyderne virker på hele gruppen. Fortryd og Gem (som ny kopi) er øverst."
 }

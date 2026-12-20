@@ -681,6 +681,18 @@ T = {
         'Beard'),
     '3d_group_note': ('Nur Ansicht: Haar-Gruppen lassen sich nicht bearbeiten.',
         'View only: hair groups cannot be edited.'),
+    'hair_adjust_title': ('Haar / Bart anpassen',
+        'Adjust hair / beard'),
+    'hair_adjust_move': ('Verschieben (mm)',
+        'Move (mm)'),
+    'hair_adjust_scale': ('Größe (%)',
+        'Size (%)'),
+    'hair_adjust_tilt': ('Neigen (°)',
+        'Tilt (°)'),
+    'hair_adjust_turn': ('Drehen (°)',
+        'Turn (°)'),
+    'hair_adjust_hint': ('Links „• Haar“ oder „• Bart“ wählen. Die Regler wirken auf die ganze Gruppe. Rückgängig und Speichern (als neue Kopie) stehen oben.',
+        'Pick "• Hair" or "• Beard" on the left. The sliders act on the whole group. Undo and Save (as a new copy) are at the top.'),
 }
 
 LANGS = [('de', 'Deutsch'), ('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('it', 'Italiano'),

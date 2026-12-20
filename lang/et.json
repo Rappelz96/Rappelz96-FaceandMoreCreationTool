@@ -657,5 +657,11 @@
   "3d_group_scalp": "Peanahk",
   "3d_group_hair": "Juuksed",
   "3d_group_beard": "Habe",
-  "3d_group_note": "Ainult vaatamiseks: juuksegruppe ei saa muuta."
+  "3d_group_note": "Ainult vaatamiseks: juuksegruppe ei saa muuta.",
+  "hair_adjust_title": "Kohanda juuksed / habe",
+  "hair_adjust_move": "Liiguta (mm)",
+  "hair_adjust_scale": "Suurus (%)",
+  "hair_adjust_tilt": "Kalluta (°)",
+  "hair_adjust_turn": "Pööra (°)",
+  "hair_adjust_hint": "Vali vasakul „• Juuksed” või „• Habe”. Liugurid mõjuvad kogu rühmale. Võta tagasi ja Salvesta (uue koopiana) on üleval."
 }

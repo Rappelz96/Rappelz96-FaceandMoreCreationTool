@@ -354,6 +354,9 @@ class Sculptor:
             part.pos = mesh.positions().astype(np.float64)
             part.nrm = _unit(mesh.normals().astype(np.float64))
         self.scene.pos, self.scene.nrm = self.scene.head.stacked()[:2]
+        refresh = getattr(self.scene, 'refresh_groups', None)
+        if refresh:
+            refresh()
 
     # ------------------------------------------------------------- saving
     def _grow_bounds(self):
