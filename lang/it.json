@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galleria",
   "ui_view_list": "Elenco",
   "drop_none": "Nessuna foto trovata nei file trascinati.",
-  "drop_added": "{n} foto aggiunta/e con il trascinamento."
+  "drop_added": "{n} foto aggiunta/e con il trascinamento.",
+  "ui_help_new": "Galleria ed elenco: il selettore passa tra miniature ed elenco. 3D nella finestra principale: apri un volto in 3D senza una nuova finestra; la freccia indietro riporta alla galleria. Trascina e rilascia: trascina foto o cartelle di volti da Esplora risorse nella finestra; gli originali restano invariati.",
+  "3d_compare": "Originale",
+  "3d_compare_on": "Viene mostrato l’originale salvato (senza le tue modifiche). Deseleziona per tornare alla tua versione."
 }

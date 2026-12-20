@@ -731,6 +731,12 @@ T = {
         'Enter Player.bin, the output folder and face folders under Paths & Game, then save. The setup wizard guides you step by step. Updates are under Program & Updates.'),
     'ui_help_keys': ('Tastenkürzel: Strg+1 bis Strg+6 wechselt den Bereich, Strg+O fügt Fotos hinzu, Entf entfernt Fotos aus der Liste (die Dateien bleiben erhalten), F1 öffnet die Hilfe.',
         'Shortcuts: Ctrl+1 to Ctrl+6 switches areas, Ctrl+O adds photos, Delete removes photos from the list (files are kept), F1 opens help.'),
+    'ui_help_new': ('Galerie und Liste: Der Umschalter wechselt zwischen Vorschaukacheln und Liste. 3D im Hauptfenster: Ein Face öffnest du in 3D ohne neues Fenster, der Pfeil zurück bringt dich zur Galerie. Drag-and-drop: Ziehe Fotos oder Face-Ordner aus dem Explorer ins Fenster; deine Originale bleiben unverändert.',
+        'Gallery and list: the switch toggles between preview tiles and a list. 3D in the main window: open a face in 3D without a new window; the back arrow returns to the gallery. Drag and drop: drag photos or face folders from Explorer into the window; your originals stay unchanged.'),
+    '3d_compare': ('Original',
+        'Original'),
+    '3d_compare_on': ('Der gespeicherte Original-Stand wird gezeigt (ohne deine Änderungen). Haken entfernen, um zu deiner Version zurückzukehren.',
+        'The saved original is shown (without your changes). Untick to return to your version.'),
 }
 
 
@@ -1767,6 +1773,7 @@ class App:
             text.insert('end', self.t(title).rstrip(' \u2026.') + '\n', 'area')
             text.insert('end', self.t('ui_sub_' + area) + '\n\n')
         text.insert('end', self.t('ui_help_keys') + '\n\n')
+        text.insert('end', self.t('ui_help_new') + '\n\n')
         for key in ('help_intro', 'help_workflow', 'help_quality', 'help_limits', 'help_troubleshoot', 'tp_help'):
             text.insert('end', self.t(key) + '\n\n')
         text.configure(state='disabled')

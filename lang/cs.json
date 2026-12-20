@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galerie",
   "ui_view_list": "Seznam",
   "drop_none": "V přetažených souborech nejsou žádné fotky.",
-  "drop_added": "Přidáno fotek přetažením: {n}."
+  "drop_added": "Přidáno fotek přetažením: {n}.",
+  "ui_help_new": "Galerie a seznam: přepínač střídá náhledy a seznam. 3D v hlavním okně: otevři obličej ve 3D bez nového okna; šipka zpět vrátí do galerie. Přetažení: přetáhni fotografie nebo složky obličejů z Průzkumníka do okna; originály zůstanou beze změny.",
+  "3d_compare": "Originál",
+  "3d_compare_on": "Zobrazuje se uložený originál (bez tvých úprav). Zrušením zaškrtnutí se vrátíš ke své verzi."
 }

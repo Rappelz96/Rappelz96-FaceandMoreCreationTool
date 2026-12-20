@@ -1,0 +1,160 @@
+# FaceForge 1.0 – Roadmap und Audit
+
+Produktname unverändert: **Rappelz96 FaceandMoreCreationTool**. Basis: v0.52.0 (main, Commit 7ddee15) plus ungetestete lokale Ergänzung `ui_help_new` (Hilfetext, 27 Sprachen, 105 Tests grün, nicht committet).
+Dies ist das **eine zentrale Planungsdokument**. Ältere Pläne in `docs/` (Player-Creation-Studio, Beta3-Entwicklungsplan, Phase-4-5-Audit, V050-Audit) bleiben als Historie bestehen und werden hier nur referenziert, nicht kopiert.
+
+**Methode und Grenzen des Audits:** statische Durchsicht von Dateistruktur, Modul-Docstrings, Zeilenzahlen, Tests und vorhandenen Dokumenten sowie gezielte Suchen im Code. Funktionen wurden in diesem Audit **nicht neu ausgeführt**; „IMPLEMENTED“ stützt sich auf vorhandenen Code, Tests (105 grün) und die Übergabe (Nutzertest im Spiel: vieles funktioniert). In-Game-Verhalten ist nur dort belegt, wo es die Übergabe nennt.
+
+## 1. Architekturüberblick
+
+| Schicht | Module | Umfang |
+|---|---|---|
+| Hauptprogramm | `FaceForge.pyw` (4.391 Zeilen; Klassen `LanguagePicker`, `App` mit ~114 Methoden, `SetupWizard`; Text-Dict `T` für DE/EN) | Monolith: UI-Aufbau, Worker-Steuerung, Einstellungen (`settings.json`, `DEFAULTS`) |
+| UI-Gerüst | `shell.py`, `pages.py`, `ui_style.py` (Themes Cyber, Studio hell/dunkel u. a.), `pack_ui.py`, `project_ui.py`, `update_ui.py`, `performance_ui.py`, `photo_enhance_ui.py`, `dropfiles.py` | Tkinter/ttk |
+| 3D | `head.py`, `raster.py` (NumPy-CPU-Rasterizer), `model_viewer.py`, `workspace.py`, `sculpt.py`, `commands.py`, `touch_panel.py` | nur CPU |
+| Formate | `pesfmt/` (fpk, fmdl, ftex, vertex, face, face_diff, obj, preview) | PES 2021; unbekannte FMDL-Felder bleiben erhalten |
+| Foto → Face | `tools/photo2face.py`, `imageprep.py`, `photocheck.py`, `landmarks.py` (MediaPipe), `depth.py` (Depth Anything V2 Small), `flame_prior.py` (FLAME 2023 Open), `reshape.py`, `phototex.py`, `sidephoto.py`, `skinlight.py`, `skinstage.py`, `scalp.py`, `eyeshade.py` | |
+| Editor | `tools/touchup.py`, `tools/retouch.py`, `sliders.py`, `editor.py`, `editor_preview.py`, `eye_editor.py` | |
+| Haar/Bart | `hair.py`, `hairmatch.py`, `tools/hair_gallery.py` | Spender-Transplantation |
+| Bibliotheken | `asset_catalog.py`, `asset_browser.py`, `face_packs.py`, `players.py`, `teams.py` | |
+| Projekte | `projects.py` (versioniert, content-addressed), `project_faces.py`, `project_ui.py` | |
+| Export/Validierung | `exports.py` (Miniface), `delivery.py`, `blender_export.py`, `quality.py`, `repair.py`, `setupcheck.py`, `job_errors.py` | |
+| Updates | `updates.py`, `update_installer.py` (Manifest, SHA-256, Rollback), `tools/install_update.py`, `.github/compat.ps1`, Publish-Workflow | |
+| Sprachen | 27 Sprachen: DE/EN in `T`, übrige 25 in `lang/*.json` | |
+
+Abhängigkeiten (`requirements.txt`): mediapipe 1.4.0, numpy 2.3.5, Pillow 12.3.0, opencv-contrib 5.1.0.95, onnxruntime 1.32.0, packaging. Laufzeit: Python 3.12 (portabel). Keine neue Abhängigkeit nötig für 0.60.
+
+## 2. Funktionsinventar (Status)
+
+IMPLEMENTED = funktionsfähig; PARTIAL = unvollständig; IMPROVE = funktioniert, braucht Ausbau; MISSING; DEPRECATED.
+
+### A Core Face Creation
+| Funktion | Status | Belege / Lücke |
+|---|---|---|
+| Foto → Face, FLAME-Prior | IMPLEMENTED | `photo2face`, `flame_prior`; Nutzertest im Spiel |
+| Proportionen/Formregler | IMPLEMENTED | `sliders`, `reshape`, `touchup` |
+| Profile, Verlauf, Undo/Redo, Vorher/Nachher | IMPLEMENTED (verteilt) | `editor.py`, siehe Duplikat D1 |
+| Foto-Verbesserung | IMPLEMENTED | `imageprep`, `photo_enhance_ui`, Tests |
+| Augen | IMPROVE | `eye_editor`, `eyeshade`; Nutzer: besser geworden, weiter beobachten |
+| Türkise Hautpixel | IMPROVE | neu gebaute Faces automatisch repariert; alte Faces nur manuell |
+| Rote Flecken Wange (Face 129084) | OPEN | nicht untersucht |
+
+### B Advanced 3D Studio
+| Funktion | Status | Belege / Lücke |
+|---|---|---|
+| 3D-Viewport (CPU), Kamera, 4 Modi, Mesh-Isolation, UV0-Overlay, PNG | IMPLEMENTED | `workspace`, `model_viewer` |
+| 3D im Hauptfenster | PARTIAL | nur kurz gesehen |
+| Sculpting MOVE/SMOOTH/INFLATE/FLATTEN, Symmetrie (x=0), Undo | IMPLEMENTED | `sculpt.py`, `test_sculpt` |
+| GPU-Rendering | MISSING | `performance.py` nutzt GPU nur für ONNX/OpenCV |
+| Hair/Beard-Mesh-Manipulation | MISSING | nur Spenderwechsel |
+| Kamera-/Viewport-Presets | IMPLEMENTED | `VIEWS`/`view()`/Reset in `workspace.py` (im 0.60-Audit bestätigt); Original-Vergleich (A/B) gebaut, Sichtprüfung im Fenster offen |
+| Skelett/Weights anzeigen | MISSING | |
+
+### C Hair & Beard Composer
+| Spenderwechsel, Filter, Farbe, Bartentfernung, Glatze | IMPLEMENTED | `hair`, `hairmatch`, `scalp` |
+|---|---|---|
+| Unabhängige Haar-/Bart-Komponenten, Position/Rotation/Skalierung | MISSING | braucht Material-/Bone-Validierung |
+| Hairline-Übergang, Komponenten-Presets, Kompatibilitätsprüfung | PARTIAL | UV-Kompatibilität in `hairmatch`; Presets fehlen |
+
+### D Appearance & Texture Studio
+| FTEX/DDS lesen/schreiben, Hautfarbe, Retusche, Foto-Texturprojektion | IMPLEMENTED | `pesfmt/ftex`, `phototex`, `retouch` |
+|---|---|---|
+| UV-Ansicht (nur Anzeige) | PARTIAL | `model_viewer` |
+| Layer-Editor, PNG-Overlays, Tattoos, Narben, Alpha/Material-UI | MISSING | keine Tattoo-Implementierung (nur Treffer in `hairmatch`/`photo2face` bei Suche, kein Feature) |
+
+### E Full Player Composer
+| Projekte/Versionen/Teams | IMPLEMENTED | `projects`, `teams` |
+|---|---|---|
+| Body, Accessoires, Komponentenbibliotheken, zentrale Vorschau | MISSING | reale Body-/Accessory-Dateien noch nicht untersucht |
+
+### F AI Creation Studio
+| Foto-Prüfung, Landmarks, Tiefe, Haar-Vorschläge | IMPLEMENTED | `photocheck`, `landmarks`, `depth`, `hairmatch` |
+|---|---|---|
+| Mehrfoto (Seitenfotos) | PARTIAL | `sidephoto`; Qualität nicht gemessen |
+| KI optional/abschaltbar | IMPROVE | prüfen, ob Modelle nur bei Bedarf geladen werden (`depth._cache`, `lru_cache` in flame_prior) |
+
+### G Player Database & Miniface
+| Player.bin lesen (312-Byte-Datensätze, PES 2021), ID-Zuordnung | IMPLEMENTED | `players.py` |
+|---|---|---|
+| Miniface aus Foto | IMPLEMENTED | `exports.py` |
+| Miniface-Editor, Stapel, Vorlagen, CSV, Konfliktanalyse | MISSING/PARTIAL | |
+
+### H Game Integration Center
+| Native Face-Ordner/ZIP-Export, Blender-Arbeitskopie | IMPLEMENTED | `delivery`, `blender_export` |
+|---|---|---|
+| Updater mit Backup/Rollback (für das Programm selbst) | IMPLEMENTED | `update_installer`, compat.ps1 |
+| Spielprofile PES 2021 / Football Life getrennt | MISSING | Football Life nur in Dokumenten; kein Parser, keine Formatdaten, **nichts erfinden** |
+| Spielinstallationserkennung, transaktionaler Spiel-Export, Rollback für Spieldateien | MISSING/PARTIAL | `setupcheck` findet Face-Ordner |
+| Validierung vor Installation | PARTIAL | `quality`, `repair`, `setupcheck` |
+
+### Querschnitt
+| Modernes UI (6 Bereiche, 3+ Designs, Hilfe F1, Tastenkürzel, Galerie, Drag-and-drop) | IMPLEMENTED | Export-Seite und Dialoge in Studio-Designs nicht gesichtet |
+|---|---|---|
+| 27 Sprachen | IMPLEMENTED | nicht muttersprachlich geprüft |
+| Performance-Einstellungen/Monitor | IMPLEMENTED | `performance*` |
+| Tests | IMPROVE | 105 Tests, 15 Dateien; UI-, Worker- und Export-Pfade kaum automatisiert |
+| DEPRECATED-Kandidaten | zu prüfen | `Start_FaceForge.bat` vs. `Rappelz96 FaceandMoreCreationTool starten.bat`; Release-Notes-b6..b9 (nur Historie) |
+
+## 3. Lückenanalyse (Priorität)
+1. Hair/Beard-Komponenten und Texture-Layer sind die größten fehlenden Kernfunktionen, brauchen aber geprüfte Material-/Bone-/Slot-Kenntnis.
+2. GPU-Viewport fehlt; CPU-Raster ist für Sculpting-Qualität der Engpass.
+3. Football-Life-Unterstützung ist nur Absicht, keine Basis (Formate unbekannt).
+4. Test- und Verifikationslücke: Nutzerdaten, reale Spielinstallationen und Export-Roundtrips sind nicht automatisiert prüfbar im Repo (keine Spieldateien enthalten).
+
+## 4. Duplikate und Überlappungen
+| Nr. | Befund | Empfehlung |
+|---|---|---|
+| D1 | Vier Undo/Redo-Implementierungen: `editor.py` (Parameterverlauf), `sculpt.py`, `touch_panel.py`, `workspace.py` | Gemeinsames Verlaufsmodell prüfen (`commands.py` ist bereits der typisierte Ansatz); vorsichtig wegen `touch_panel.py` (byte-identisch zu v0.51.0 halten, Updater-Falle) → Zusammenführung nur über neue Datei/Adapter |
+| D2 | Touch-up-Regler im Dialog (`tools/touchup.py`, `sliders.py`) und im 3D-Fenster (`touch_panel.py`) | gemeinsame Regler-Definition, UI getrennt lassen |
+| D3 | `FaceForge.pyw` (4.391 Zeilen) bündelt UI und Ablauf; `pages.py`/`shell.py` zeigen die Richtung | schrittweise Auslagerung bei jedem Meilenstein, kein Big-Bang |
+| D4 | DE/EN im Dict `T`, übrige Sprachen in JSON (zwei Quellen) | bewusst festgelegt (Festlegung); nicht ändern, aber Konsistenztest für fehlende Schlüssel in allen 27 Sprachen ergänzen |
+| D5 | Mehrere ältere Pläne in `docs/` | durch dieses Dokument ersetzt als Planungsquelle; Querverweise statt Kopien |
+| D6 | 53 `except Exception` | stichprobenartig auf verschluckte Fehler prüfen, kein pauschales Umschreiben |
+
+Nichts davon wird ohne Abhängigkeitsprüfung entfernt oder zusammengelegt.
+
+## 5. Ressourcenoptimierung (Befunde, noch nicht gemessen)
+- 3D vollständig auf CPU (NumPy); große Meshes → Rasterzeit; vorhandene gekoppelte Renders (`workspace`: coalesced) beibehalten.
+- Modelle (MediaPipe, Depth, FLAME) laden nach Bedarf (`lru_cache`, `_cache`); zu prüfen: Freigabe nach Gebrauch.
+- Asset-Scan nutzt Cache nach Metadaten (`asset_catalog`); Packs inkrementell halten.
+- Windows-Paket ~282 MB, Update-Paket ~149 Dateien: Updater lädt nur Geänderte (Manifest).
+- Vor jeder Optimierung zuerst messen (Zeit/RAM je Funktion), Qualität nie opfern.
+
+## 6. Technische Voraussetzungen und Risiken
+- **Updater-Falle:** neue Dateien in `KNOWN_PROGRAM` (und ggf. `manifest_data`); `touch_panel.py` byte-identisch zu v0.51.0; vor Release `.github/compat.ps1`.
+- Kein System-Python/gh; Laufzeit des portablen Pakets (nur lesend, `-B`).
+- GPU-Viewport: neue Abhängigkeit nur mit nachgewiesenem Nutzen (z. B. Vergleich gegen `raster.py`); Tkinter-Einbettung ist die Hürde.
+- Hair/Texture/Body: reale Beispieldateien und In-Game-Tests des Nutzers nötig; keine erfundenen Formatdaten.
+
+## 7. Empfohlene Reihenfolge
+Die Roadmap-Meilensteine des Master-Prompts bleiben die Richtung, mit Anpassungen aus dem Audit:
+
+| Version | Inhalt | Anmerkung |
+|---|---|---|
+| 0.52.1 (optional) | Hilfetexte Galerie/3D/Drag-and-drop, Fixes aus offenen Punkten (Wangenflecken, Studio-Design-Sichtung) | Zustimmung nötig |
+| 0.60 (in Arbeit) | Architektur-Aufräumen (D1–D4), 3D-Workspace + Sculpting-Verbesserungen, Messbasis für Performance, A/B-Vergleich. **Erledigt:** Original-Vergleich im 3D-Fenster (Checkbox, `workspace.py`, Test), Sprachschlüssel-Test `tests/test_languages.py` (25 Sprachen, Schlüssel + Platzhalter). **Befund:** `missing_ids` ist in allen 25 Sprachen ohne `{n}` (Textabweichung zu DE/EN, bekannte Ausnahme im Test, später übersetzen) | baut auf `workspace`, `sculpt`, `commands` |
+| 0.65 | Hair & Beard Composer | erst Material-/Bone-Untersuchung an realen Faces |
+| 0.70 | UV/Texture Studio (Ebenen, PNG-Overlay) | Basis `ftex`, `phototex`, `retouch` |
+| 0.75 | Player Composer | Body/Accessoires nur nach Formatprüfung |
+| 0.80 | Datenbank & Miniface-Studio | `players`, `exports` erweitern |
+| 0.85 | AI Creation Studio (optional, abschaltbar) | Mehrfoto-Messung |
+| 0.90 | Game Integration Center | PES 2021 zuerst; Football Life nur nach Formatprüfung |
+| 0.95 | Integration, Optimierung, Kompatibilitätstests | |
+| 1.0 | Stabil | Abnahmekriterien Abschnitt 9 |
+
+## 8. Prozess je Aufgabe
+Relevanten Code lesen → Abhängigkeiten → kleinste kohärente Änderung → Tests → Regression (`compat.ps1`) → Messung → Doku und diesen Status aktualisieren. Commit/Push/Veröffentlichung nur mit Zustimmung; Releases als Stable; Originale nie überschreiben; abwärtskompatibel ab 0.44.
+
+## 9. Abnahmekriterien 1.0
+Module arbeiten zusammen; bestehende Funktionen intakt; Kernabläufe getestet; Spielexporte validiert (reale Installationen); Nutzerdaten erhalten; keine kritischen Duplikate; Ressourcenverbrauch angemessen; Doku = Realität; keine kritischen Fehler.
+
+## 10. Offene Punkte (Stand 20.12.2026)
+- Hilfetext `ui_help_new` lokal fertig, nicht committet.
+- Veröffentlichtes Windows-Paket nicht heruntergeladen/gestartet; Drag-and-drop nur simuliert; Export-Seite, Hilfe-Dialog und Dialoge in Studio-Designs nicht gesichtet; Studio-hell nur in 5 Sprachen auf Textabschnitt geprüft.
+- Wangenflecken Face 129084 offen.
+- Übersetzungen nicht muttersprachlich geprüft.
+- Nicht gebaut: Studio-Layout nach Entwurf A, echte Rundungen (Tkinter-Grenze).
+- Kein automatisches 0.53/0.60 ohne Nutzerwunsch.
+
+## 11. Testanforderungen
+Bestehend: 105 Tests (`python -B -m unittest discover -s tests`), CI, `compat.ps1`. Neu: Sprachschlüssel-Konsistenz (27 Sprachen), Roundtrip-Tests Export, Verlaufs-/Undo-Modell, Messtests für Rasterzeit.

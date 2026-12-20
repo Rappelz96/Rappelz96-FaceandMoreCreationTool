@@ -104,3 +104,22 @@ class ViewerTests(TestCase):
                 for expected, actual in zip(rasterize(triangles, 64, 64, depth, minimum),
                                             rasterize_view(triangles, 64, 64, depth, minimum)):
                     np.testing.assert_array_equal(actual, expected)
+
+    def test_compare_renders_saved_original_with_same_camera(self):
+        current, saved = unittest_mock_scene('current'), unittest_mock_scene('saved')
+        camera = Camera()
+        folder, scene, image, original = Workspace.render('f', current, camera, 64, 'solid', None,
+                                                          compare=True, original=saved)
+        self.assertEqual((scene, image, original), (current, 'saved', saved))
+        saved.render.assert_called_once_with(camera, 64, 'solid', None, None)
+        current.render.assert_not_called()
+        folder, scene, image, original = Workspace.render('f', current, camera, 64, 'solid', None)
+        self.assertEqual(image, 'current')
+        self.assertIsNone(original)
+
+
+def unittest_mock_scene(label):
+    from unittest.mock import MagicMock
+    scene = MagicMock()
+    scene.render.return_value = label
+    return scene

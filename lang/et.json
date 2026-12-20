@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galerii",
   "ui_view_list": "Loend",
   "drop_none": "Lohistatud failides ei leitud fotosid.",
-  "drop_added": "Lohistamisega lisatud fotosid: {n}."
+  "drop_added": "Lohistamisega lisatud fotosid: {n}.",
+  "ui_help_new": "Galerii ja loend: lüliti vahetab pisipiltide ja loendi vahel. 3D peaaknas: ava nägu 3D-s ilma uue aknata; tagasinool viib tagasi galeriisse. Lohistamine: lohista fotod või näokaustad Explorerist aknasse; originaalid jäävad muutmata.",
+  "3d_compare": "Originaal",
+  "3d_compare_on": "Näidatakse salvestatud originaali (ilma sinu muudatusteta). Eemalda märge, et naasta oma versiooni juurde."
 }

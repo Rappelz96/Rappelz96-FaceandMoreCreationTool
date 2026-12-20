@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galéria",
   "ui_view_list": "Lista",
   "drop_none": "Nincs fotó a behúzott fájlok között.",
-  "drop_added": "{n} fotó hozzáadva húzással."
+  "drop_added": "{n} fotó hozzáadva húzással.",
+  "ui_help_new": "Galéria és lista: a kapcsoló váltogat a bélyegképek és a lista között. 3D a főablakban: arcot nyithatsz meg 3D-ben új ablak nélkül; a vissza nyíl a galériához visz. Húzd és ejtsd: húzz fotókat vagy arcmappákat a Fájlkezelőből az ablakba; az eredetik változatlanok maradnak.",
+  "3d_compare": "Eredeti",
+  "3d_compare_on": "A mentett eredeti látszik (a módosításaid nélkül). Vedd ki a jelölést, hogy visszatérj a saját változatodhoz."
 }

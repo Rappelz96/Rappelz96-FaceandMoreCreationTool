@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galleria",
   "ui_view_list": "Luettelo",
   "drop_none": "Pudotetuista tiedostoista ei löytynyt kuvia.",
-  "drop_added": "{n} kuvaa lisätty vetämällä ja pudottamalla."
+  "drop_added": "{n} kuvaa lisätty vetämällä ja pudottamalla.",
+  "ui_help_new": "Galleria ja luettelo: vaihtopainike siirtää pikkukuvien ja luettelon välillä. 3D pääikkunassa: avaa kasvot 3D:nä ilman uutta ikkunaa; takaisin-nuoli palauttaa galleriaan. Vedä ja pudota: vedä kuvia tai kasvokansioita Resurssienhallinnasta ikkunaan; alkuperäiset pysyvät muuttumattomina.",
+  "3d_compare": "Alkuperäinen",
+  "3d_compare_on": "Tallennettu alkuperäinen näkyy (ilman muutoksiasi). Poista valinta palataksesi omaan versioosi."
 }

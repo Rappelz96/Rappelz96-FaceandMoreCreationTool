@@ -38,6 +38,8 @@ class Workspace:
         self.mesh_index = None
         self.isolated = tk.BooleanVar(self.win, False)
         self.turntable = tk.BooleanVar(self.win, False)
+        self.compare = tk.BooleanVar(self.win, False)   # show the saved face instead of the working state
+        self.original = None
         self.light_dir = None
         self.dirty = True
         self.closed = False
@@ -78,6 +80,8 @@ class Workspace:
         self.update_eye_button()
         ttk.Checkbutton(actions, text=self.t('3d_turntable'), variable=self.turntable,
                         command=self.request).pack(side='left')
+        ttk.Checkbutton(actions, text=self.t('3d_compare'), variable=self.compare,
+                        command=self.toggle_compare).pack(side='left', padx=8)
         brush = ttk.Frame(self.win, padding=(6, 0, 6, 4))
         brush.pack(fill='x')
         explain = ttk.Label(self.win, text=self.t('ui_sub_brush'), style='Hint.TLabel', padding=(10, 0, 10, 4),
@@ -204,6 +208,8 @@ class Workspace:
         if folder == self.folder or not self.may_discard():
             return
         self.drop_sculptor()
+        self.original = None
+        self.compare.set(False)
         self.folder = folder
         self.update_eye_button()
         self.scene = None
@@ -249,6 +255,7 @@ class Workspace:
 
     def refresh(self):
         self.drop_sculptor()
+        self.original = None
         self.scene = None
         self.scene_revision += 1
         self.request()
@@ -278,6 +285,13 @@ class Workspace:
 
     def reset(self):
         self.camera = Camera()
+        self.request()
+
+    def toggle_compare(self):
+        if self.compare.get():
+            self.turntable.set(False)
+        self.status.configure(text=self.t('3d_compare_on') if self.compare.get() else str(self.folder))
+        self.draw_cursor()
         self.request()
 
     def change_mode(self, mode):
@@ -333,7 +347,7 @@ class Workspace:
 
     def pick(self, x, y):
         """Surface hit under a canvas position, or None."""
-        if not ((self.sculpt_on.get() or self.panel.painting()) and self.scene is not None and self.picture_box):
+        if self.compare.get() or not ((self.sculpt_on.get() or self.panel.painting()) and self.scene is not None and self.picture_box):
             return None
         left, top, side = self.picture_box
         if self.isolated.get() and self.mesh_index is not None:
@@ -526,10 +540,15 @@ class Workspace:
         self.dirty = True
 
     @staticmethod
-    def render(folder, scene, camera, size, mode, factory, part_index=None, light_dir=None):
+    def render(folder, scene, camera, size, mode, factory, part_index=None, light_dir=None,
+               compare=False, original=None):
+        """compare: draw the face as saved on disk (same camera) instead of the working state."""
         if scene is None:
             scene = factory() if factory else Scene(folder)
-        return folder, scene, scene.render(camera, size, mode, part_index, light_dir)
+        if compare:
+            original = original or Scene(folder)
+            return folder, scene, original.render(camera, size, mode, part_index, light_dir), original
+        return folder, scene, scene.render(camera, size, mode, part_index, light_dir), original
 
     @staticmethod
     def capture_png(scene, camera, mode, part_index, path, light_dir=None):
@@ -576,7 +595,9 @@ class Workspace:
                 self.capture_button.configure(state='normal')
         if self.future and self.future.done():
             try:
-                folder, scene, image = self.future.result()
+                folder, scene, image, original = self.future.result()
+                if original is not None and self.requested_revision == self.scene_revision:
+                    self.original = original
                 if folder == self.folder and self.requested_revision == self.scene_revision:
                     if self.scene is not scene:
                         self.stale = False
@@ -605,7 +626,8 @@ class Workspace:
                     self.picture_box = (self.canvas.winfo_width()/2 - display_size/2,
                                         self.canvas.winfo_height()/2 - display_size/2, display_size)
                     self.draw_cursor()
-                    self.status.configure(text=self.t('sculpt_hint') if self.sculpt_on.get() else str(folder))
+                    self.status.configure(text=self.t('3d_compare_on') if self.compare.get() else
+                                          self.t('sculpt_hint') if self.sculpt_on.get() else str(folder))
             except Exception as error:
                 LOG.exception('3D workspace render failed for %s', self.folder)
                 if self.requested_folder == self.folder and self.requested_revision == self.scene_revision:
@@ -623,7 +645,8 @@ class Workspace:
             self.requested_folder = self.folder
             self.requested_revision = self.scene_revision
             index = self.mesh_index if self.scene and self.isolated.get() else None
-            self.future = self.pool.submit(self.render, self.folder, None if self.stale else self.scene, self.camera, size, self.mode, self.scene_factory, index, self.light_dir)
+            self.future = self.pool.submit(self.render, self.folder, None if self.stale else self.scene, self.camera, size, self.mode, self.scene_factory, index, self.light_dir,
+                                    self.compare.get(), self.original)
         self.tick = self.win.after(30, self.poll)
 
     def texture_preview(self, _event):

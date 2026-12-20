@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galerija",
   "ui_view_list": "Spisak",
   "drop_none": "U prevučenim datotekama nema fotografija.",
-  "drop_added": "Dodato fotografija prevlačenjem: {n}."
+  "drop_added": "Dodato fotografija prevlačenjem: {n}.",
+  "ui_help_new": "Galerija i spisak: prekidač menja prikaz između sličica i spiska. 3D u glavnom prozoru: otvori lice u 3D-u bez novog prozora; strelica nazad vraća u galeriju. Prevuci i otpusti: prevuci fotografije ili fascikle lica iz Explorera u prozor; originali ostaju nepromenjeni.",
+  "3d_compare": "Original",
+  "3d_compare_on": "Prikazuje se sačuvani original (bez tvojih izmena). Ukloni oznaku za povratak na svoju verziju."
 }

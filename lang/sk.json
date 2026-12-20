@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galéria",
   "ui_view_list": "Zoznam",
   "drop_none": "V presunutých súboroch nie sú žiadne fotky.",
-  "drop_added": "Pridané fotky presunutím: {n}."
+  "drop_added": "Pridané fotky presunutím: {n}.",
+  "ui_help_new": "Galéria a zoznam: prepínač strieda náhľady a zoznam. 3D v hlavnom okne: otvor tvár v 3D bez nového okna; šípka späť vráti do galérie. Presunutie myšou: presuň fotografie alebo priečinky tvárí z Prieskumníka do okna; originály zostanú nezmenené.",
+  "3d_compare": "Originál",
+  "3d_compare_on": "Zobrazuje sa uložený originál (bez tvojich úprav). Zrušením začiarknutia sa vrátiš k svojej verzii."
 }

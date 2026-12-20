@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galerie",
   "ui_view_list": "Listă",
   "drop_none": "Nu s-au găsit fotografii în fișierele trase.",
-  "drop_added": "{n} fotografie/fotografii adăugate prin tragere."
+  "drop_added": "{n} fotografie/fotografii adăugate prin tragere.",
+  "ui_help_new": "Galerie și listă: comutatorul alternează între miniaturi și listă. 3D în fereastra principală: deschide o față în 3D fără fereastră nouă; săgeata înapoi te readuce la galerie. Trage și plasează: trage fotografii sau foldere de fețe din Explorer în fereastră; originalele rămân neschimbate.",
+  "3d_compare": "Original",
+  "3d_compare_on": "Se afișează originalul salvat (fără modificările tale). Debifează pentru a reveni la versiunea ta."
 }

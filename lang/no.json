@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galleri",
   "ui_view_list": "Liste",
   "drop_none": "Fant ingen bilder i filene som ble sluppet.",
-  "drop_added": "{n} bilde(r) lagt til med dra og slipp."
+  "drop_added": "{n} bilde(r) lagt til med dra og slipp.",
+  "ui_help_new": "Galleri og liste: bryteren veksler mellom miniatyrer og liste. 3D i hovedvinduet: åpne et ansikt i 3D uten nytt vindu; tilbakepilen tar deg tilbake til galleriet. Dra og slipp: dra bilder eller ansiktsmapper fra Utforsker inn i vinduet; originalene forblir uendret.",
+  "3d_compare": "Original",
+  "3d_compare_on": "Den lagrede originalen vises (uten endringene dine). Fjern avmerkingen for å gå tilbake til din versjon."
 }

@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galeria",
   "ui_view_list": "Lista",
   "drop_none": "Nie znaleziono zdjęć w upuszczonych plikach.",
-  "drop_added": "Dodano zdjęcia (liczba: {n}) przez przeciągnięcie."
+  "drop_added": "Dodano zdjęcia (liczba: {n}) przez przeciągnięcie.",
+  "ui_help_new": "Galeria i lista: przełącznik zmienia widok między miniaturami a listą. 3D w oknie głównym: otwórz twarz w 3D bez nowego okna; strzałka wstecz wraca do galerii. Przeciągnij i upuść: przeciągnij zdjęcia lub foldery twarzy z Eksploratora do okna; oryginały pozostają bez zmian.",
+  "3d_compare": "Oryginał",
+  "3d_compare_on": "Wyświetlany jest zapisany oryginał (bez Twoich zmian). Odznacz, aby wrócić do swojej wersji."
 }

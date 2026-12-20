@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galleri",
   "ui_view_list": "Lista",
   "drop_none": "Inga foton hittades i de släppta filerna.",
-  "drop_added": "{n} foto(n) tillagda med dra och släpp."
+  "drop_added": "{n} foto(n) tillagda med dra och släpp.",
+  "ui_help_new": "Galleri och lista: växlaren byter mellan miniatyrer och lista. 3D i huvudfönstret: öppna ett ansikte i 3D utan nytt fönster; bakåtpilen tar dig tillbaka till galleriet. Dra och släpp: dra foton eller ansiktsmappar från Utforskaren till fönstret; originalen förblir oförändrade.",
+  "3d_compare": "Original",
+  "3d_compare_on": "Det sparade originalet visas (utan dina ändringar). Avmarkera för att återgå till din version."
 }

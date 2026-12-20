@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galerija",
   "ui_view_list": "Sąrašas",
   "drop_none": "Nutemptuose failuose nuotraukų nerasta.",
-  "drop_added": "Pridėta nuotraukų nutempiant: {n}."
+  "drop_added": "Pridėta nuotraukų nutempiant: {n}.",
+  "ui_help_new": "Galerija ir sąrašas: jungiklis perjungia miniatiūras ir sąrašą. 3D pagrindiniame lange: atverkite veidą 3D be naujo lango; rodyklė atgal grąžina į galeriją. Nuvilkimas: nuvilkite nuotraukas ar veidų aplankus iš Naršyklės į langą; originalai lieka nepakeisti.",
+  "3d_compare": "Originalas",
+  "3d_compare_on": "Rodomas išsaugotas originalas (be jūsų pakeitimų). Nuimkite žymę, kad grįžtumėte prie savo versijos."
 }

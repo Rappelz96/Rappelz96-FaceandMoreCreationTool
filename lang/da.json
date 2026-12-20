@@ -650,5 +650,8 @@
   "ui_view_gallery": "Galleri",
   "ui_view_list": "Liste",
   "drop_none": "Ingen fotos fundet i de slupne filer.",
-  "drop_added": "{n} foto(s) tilføjet med træk og slip."
+  "drop_added": "{n} foto(s) tilføjet med træk og slip.",
+  "ui_help_new": "Galleri og liste: kontakten skifter mellem miniaturer og liste. 3D i hovedvinduet: åbn et ansigt i 3D uden nyt vindue; tilbagepilen fører dig tilbage til galleriet. Træk og slip: træk fotos eller ansigtsmapper fra Stifinder ind i vinduet; dine originaler forbliver uændrede.",
+  "3d_compare": "Original",
+  "3d_compare_on": "Det gemte original vises (uden dine ændringer). Fjern markeringen for at vende tilbage til din version."
 }
