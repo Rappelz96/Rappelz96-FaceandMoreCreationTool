@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Kasvomalli ei ole käytettävissä – varovainen yleiskorjaus",
   "photo_enhance_shadow_done": "Varjojen korjaus tehty",
   "photo_enhance_wb_done": "Valkotasapainoa säädetty hieman",
-  "photo_enhance_error": "Virhe: {error}"
+  "photo_enhance_error": "Virhe: {error}",
+  "sculpt_mode": "MOVE-sivellin (muovaus)",
+  "sculpt_size": "Koko",
+  "sculpt_strength": "Voimakkuus",
+  "sculpt_falloff": "Häivytys",
+  "sculpt_undo": "Kumoa",
+  "sculpt_redo": "Tee uudelleen",
+  "sculpt_save": "Tallenna kopio …",
+  "sculpt_discard": "Hylätäänkö tallentamattomat muotomuutokset?",
+  "sculpt_saved": "Kopio tallennettu:",
+  "sculpt_limited": "Siirtoa rajoitettiin verkon suojaamiseksi.",
+  "sculpt_exists": "Valitse tyhjä kansio tai uusi tiedosto; alkuperäisiä ei korvata.",
+  "sculpt_hint": "Vasen: muovaa (vierestä: kierrä) · Keski: kierrä · Oikea: siirrä näkymää · Rulla: zoomaus · Esc: peru veto"
 }

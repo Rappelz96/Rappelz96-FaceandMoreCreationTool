@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Model facial indisponibil – corecție generală prudentă",
   "photo_enhance_shadow_done": "Corecția umbrelor aplicată",
   "photo_enhance_wb_done": "Balans de alb ușor ajustat",
-  "photo_enhance_error": "Eroare: {error}"
+  "photo_enhance_error": "Eroare: {error}",
+  "sculpt_mode": "Pensula MOVE (sculptare)",
+  "sculpt_size": "Dimensiune",
+  "sculpt_strength": "Intensitate",
+  "sculpt_falloff": "Atenuare",
+  "sculpt_undo": "Anulează",
+  "sculpt_redo": "Refă",
+  "sculpt_save": "Salvează o copie …",
+  "sculpt_discard": "Renunțați la modificările de formă nesalvate?",
+  "sculpt_saved": "Copie salvată:",
+  "sculpt_limited": "Deplasare limitată pentru a proteja plasa.",
+  "sculpt_exists": "Alegeți un dosar gol sau un fișier nou; originalele nu sunt suprascrise.",
+  "sculpt_hint": "Stânga: sculptare (alături: rotire) · Mijloc: rotire · Dreapta: deplasare vedere · Rotiță: zoom · Esc: anulează"
 }

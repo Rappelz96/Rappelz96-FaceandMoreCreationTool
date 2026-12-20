@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Arcmodell nem elérhető – visszafogott általános korrekció",
   "photo_enhance_shadow_done": "Árnyékkorrekció alkalmazva",
   "photo_enhance_wb_done": "Fehéregyensúly enyhén módosítva",
-  "photo_enhance_error": "Hiba: {error}"
+  "photo_enhance_error": "Hiba: {error}",
+  "sculpt_mode": "MOVE ecset (formázás)",
+  "sculpt_size": "Méret",
+  "sculpt_strength": "Erősség",
+  "sculpt_falloff": "Lecsengés",
+  "sculpt_undo": "Visszavonás",
+  "sculpt_redo": "Újra",
+  "sculpt_save": "Másolat mentése …",
+  "sculpt_discard": "Elveti a nem mentett alakváltozásokat?",
+  "sculpt_saved": "A másolat mentve:",
+  "sculpt_limited": "Az elmozdítás a háló védelmében korlátozva.",
+  "sculpt_exists": "Válasszon üres mappát vagy új fájlt; az eredetik nem íródnak felül.",
+  "sculpt_hint": "Bal: formázás (mellette: forgatás) · Középső: forgatás · Jobb: eltolás · Görgő: nagyítás · Esc: vonás megszakítása"
 }

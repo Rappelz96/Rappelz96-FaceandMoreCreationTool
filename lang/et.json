@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Näomudel puudub – tagasihoidlik üldine korrektsioon",
   "photo_enhance_shadow_done": "Varjude korrektsioon rakendatud",
   "photo_enhance_wb_done": "Valge tasakaalu veidi kohandatud",
-  "photo_enhance_error": "Viga: {error}"
+  "photo_enhance_error": "Viga: {error}",
+  "sculpt_mode": "MOVE-pintsel (voolimine)",
+  "sculpt_size": "Suurus",
+  "sculpt_strength": "Tugevus",
+  "sculpt_falloff": "Hajumine",
+  "sculpt_undo": "Võta tagasi",
+  "sculpt_redo": "Tee uuesti",
+  "sculpt_save": "Salvesta koopia …",
+  "sculpt_discard": "Kas hüljata salvestamata kujumuutused?",
+  "sculpt_saved": "Koopia salvestatud:",
+  "sculpt_limited": "Nihet piirati võrgu kaitsmiseks.",
+  "sculpt_exists": "Valige tühi kaust või uus fail; originaale ei kirjutata üle.",
+  "sculpt_hint": "Vasak: voolimine (kõrval: pööramine) · Keskmine: pööramine · Parem: nihutamine · Ratas: suum · Esc: katkesta"
 }

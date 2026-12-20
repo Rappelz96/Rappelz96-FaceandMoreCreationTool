@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Модель обличчя недоступна – обережна загальна корекція",
   "photo_enhance_shadow_done": "Виконано корекцію тіней",
   "photo_enhance_wb_done": "Баланс білого трохи скориговано",
-  "photo_enhance_error": "Помилка: {error}"
+  "photo_enhance_error": "Помилка: {error}",
+  "sculpt_mode": "Пензель MOVE (скульптинг)",
+  "sculpt_size": "Розмір",
+  "sculpt_strength": "Сила",
+  "sculpt_falloff": "Спад",
+  "sculpt_undo": "Скасувати",
+  "sculpt_redo": "Повторити",
+  "sculpt_save": "Зберегти копію …",
+  "sculpt_discard": "Відкинути незбережені зміни форми?",
+  "sculpt_saved": "Копію збережено:",
+  "sculpt_limited": "Зміщення обмежено для захисту сітки.",
+  "sculpt_exists": "Виберіть порожню теку або новий файл; оригінали не перезаписуються.",
+  "sculpt_hint": "Ліва: ліплення (повз голову: обертання) · Середня: обертання · Права: зсув вигляду · Колесо: масштаб · Esc: скасувати мазок"
 }

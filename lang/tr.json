@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Yüz modeli yok – ölçülü genel düzeltme",
   "photo_enhance_shadow_done": "Gölge düzeltmesi uygulandı",
   "photo_enhance_wb_done": "Beyaz dengesi hafifçe ayarlandı",
-  "photo_enhance_error": "Hata: {error}"
+  "photo_enhance_error": "Hata: {error}",
+  "sculpt_mode": "MOVE fırçası (heykel)",
+  "sculpt_size": "Boyut",
+  "sculpt_strength": "Güç",
+  "sculpt_falloff": "Azalma",
+  "sculpt_undo": "Geri al",
+  "sculpt_redo": "Yinele",
+  "sculpt_save": "Kopyayı kaydet …",
+  "sculpt_discard": "Kaydedilmemiş şekil değişiklikleri atılsın mı?",
+  "sculpt_saved": "Kopya kaydedildi:",
+  "sculpt_limited": "Ağı korumak için hareket sınırlandı.",
+  "sculpt_exists": "Boş bir klasör veya yeni bir dosya seçin; orijinallerin üzerine yazılmaz.",
+  "sculpt_hint": "Sol: şekillendir (yanında: döndür) · Orta: döndür · Sağ: görünümü kaydır · Tekerlek: yakınlaştır · Esc: iptal"
 }

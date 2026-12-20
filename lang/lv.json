@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Sejas modelis nav pieejams – piesardzīga vispārēja korekcija",
   "photo_enhance_shadow_done": "Piemērota ēnu korekcija",
   "photo_enhance_wb_done": "Baltā balanss nedaudz pielāgots",
-  "photo_enhance_error": "Kļūda: {error}"
+  "photo_enhance_error": "Kļūda: {error}",
+  "sculpt_mode": "MOVE ota (veidošana)",
+  "sculpt_size": "Izmērs",
+  "sculpt_strength": "Stiprums",
+  "sculpt_falloff": "Dziestums",
+  "sculpt_undo": "Atsaukt",
+  "sculpt_redo": "Atcelt atsaukšanu",
+  "sculpt_save": "Saglabāt kopiju …",
+  "sculpt_discard": "Vai atmest nesaglabātās formas izmaiņas?",
+  "sculpt_saved": "Kopija saglabāta:",
+  "sculpt_limited": "Pārvietojums ierobežots, lai aizsargātu tīklu.",
+  "sculpt_exists": "Izvēlieties tukšu mapi vai jaunu failu; oriģināli netiek pārrakstīti.",
+  "sculpt_hint": "Kreisā: veidot (blakus: griezt) · Vidējā: griezt · Labā: bīdīt skatu · Ritenītis: tālummaiņa · Esc: atcelt"
 }

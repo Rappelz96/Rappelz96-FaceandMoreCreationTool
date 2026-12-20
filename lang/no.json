@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Ansiktsmodell ikke tilgjengelig – forsiktig generell korreksjon",
   "photo_enhance_shadow_done": "Skyggekorreksjon utført",
   "photo_enhance_wb_done": "Hvitbalansen er justert litt",
-  "photo_enhance_error": "Feil: {error}"
+  "photo_enhance_error": "Feil: {error}",
+  "sculpt_mode": "MOVE-pensel (forming)",
+  "sculpt_size": "Størrelse",
+  "sculpt_strength": "Styrke",
+  "sculpt_falloff": "Avtrapping",
+  "sculpt_undo": "Angre",
+  "sculpt_redo": "Gjør om",
+  "sculpt_save": "Lagre kopi …",
+  "sculpt_discard": "Forkaste ulagrede formendringer?",
+  "sculpt_saved": "Kopi lagret:",
+  "sculpt_limited": "Flyttingen er begrenset for å beskytte meshet.",
+  "sculpt_exists": "Velg en tom mappe eller en ny fil; originaler overskrives aldri.",
+  "sculpt_hint": "Venstre: form (ved siden av: roter) · Midtre: roter · Høyre: panorer · Hjul: zoom · Esc: avbryt strøket"
 }

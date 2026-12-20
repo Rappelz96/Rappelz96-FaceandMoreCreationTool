@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Ansiktsmodell saknas – försiktig allmän korrigering",
   "photo_enhance_shadow_done": "Skuggkorrigering utförd",
   "photo_enhance_wb_done": "Vitbalansen har justerats något",
-  "photo_enhance_error": "Fel: {error}"
+  "photo_enhance_error": "Fel: {error}",
+  "sculpt_mode": "MOVE-pensel (skulptering)",
+  "sculpt_size": "Storlek",
+  "sculpt_strength": "Styrka",
+  "sculpt_falloff": "Avtagande",
+  "sculpt_undo": "Ångra",
+  "sculpt_redo": "Gör om",
+  "sculpt_save": "Spara kopia …",
+  "sculpt_discard": "Förkasta osparade formändringar?",
+  "sculpt_saved": "Kopian sparad:",
+  "sculpt_limited": "Förflyttningen begränsades för att skydda meshen.",
+  "sculpt_exists": "Välj en tom mapp eller en ny fil; original skrivs aldrig över.",
+  "sculpt_hint": "Vänster: skulptera (bredvid: rotera) · Mitten: rotera · Höger: panorera · Hjul: zoom · Esc: avbryt draget"
 }

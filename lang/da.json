@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Ingen ansigtsmodel – forsigtig generel korrektion",
   "photo_enhance_shadow_done": "Skyggekorrektion anvendt",
   "photo_enhance_wb_done": "Hvidbalancen er justeret let",
-  "photo_enhance_error": "Fejl: {error}"
+  "photo_enhance_error": "Fejl: {error}",
+  "sculpt_mode": "MOVE-pensel (formning)",
+  "sculpt_size": "Størrelse",
+  "sculpt_strength": "Styrke",
+  "sculpt_falloff": "Aftrapning",
+  "sculpt_undo": "Fortryd",
+  "sculpt_redo": "Gentag",
+  "sculpt_save": "Gem kopi …",
+  "sculpt_discard": "Kassér ikke-gemte formændringer?",
+  "sculpt_saved": "Kopi gemt:",
+  "sculpt_limited": "Flytningen er begrænset for at beskytte meshet.",
+  "sculpt_exists": "Vælg en tom mappe eller en ny fil; originaler overskrives aldrig.",
+  "sculpt_hint": "Venstre: form (ved siden af: drej) · Midt: drej · Højre: panorer · Hjul: zoom · Esc: annuller strøget"
 }

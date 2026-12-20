@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Model lica nije dostupan – suzdržana opća korekcija",
   "photo_enhance_shadow_done": "Primijenjena korekcija sjena",
   "photo_enhance_wb_done": "Balans bijele blago prilagođen",
-  "photo_enhance_error": "Pogreška: {error}"
+  "photo_enhance_error": "Pogreška: {error}",
+  "sculpt_mode": "MOVE kist (oblikovanje)",
+  "sculpt_size": "Veličina",
+  "sculpt_strength": "Jačina",
+  "sculpt_falloff": "Prijelaz",
+  "sculpt_undo": "Poništi",
+  "sculpt_redo": "Ponovi",
+  "sculpt_save": "Spremi kopiju …",
+  "sculpt_discard": "Odbaciti nespremljene promjene oblika?",
+  "sculpt_saved": "Kopija spremljena:",
+  "sculpt_limited": "Pomak je ograničen radi zaštite mreže.",
+  "sculpt_exists": "Odaberite praznu mapu ili novu datoteku; originali se ne prepisuju.",
+  "sculpt_hint": "Lijevo: oblikuj (pokraj: rotiraj) · Srednja: rotiraj · Desno: pomakni prikaz · Kotačić: zum · Esc: prekini potez"
 }

@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Model tváre nie je dostupný – opatrná všeobecná korekcia",
   "photo_enhance_shadow_done": "Použitá korekcia tieňov",
   "photo_enhance_wb_done": "Vyváženie bielej mierne upravené",
-  "photo_enhance_error": "Chyba: {error}"
+  "photo_enhance_error": "Chyba: {error}",
+  "sculpt_mode": "Štetec MOVE (tvarovanie)",
+  "sculpt_size": "Veľkosť",
+  "sculpt_strength": "Sila",
+  "sculpt_falloff": "Útlm",
+  "sculpt_undo": "Späť",
+  "sculpt_redo": "Znova",
+  "sculpt_save": "Uložiť kópiu …",
+  "sculpt_discard": "Zahodiť neuložené zmeny tvaru?",
+  "sculpt_saved": "Kópia uložená:",
+  "sculpt_limited": "Posun je obmedzený kvôli ochrane siete.",
+  "sculpt_exists": "Vyberte prázdny priečinok alebo nový súbor; originály sa neprepisujú.",
+  "sculpt_hint": "Ľavé: tvarovať (mimo hlavy: otáčať) · Stredné: otáčať · Pravé: posun · Koliesko: zoom · Esc: zrušiť ťah"
 }

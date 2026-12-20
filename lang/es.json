@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Modelo facial no disponible: corrección general moderada",
   "photo_enhance_shadow_done": "Corrección de sombras aplicada",
   "photo_enhance_wb_done": "Balance de blancos ligeramente ajustado",
-  "photo_enhance_error": "Error: {error}"
+  "photo_enhance_error": "Error: {error}",
+  "sculpt_mode": "Pincel MOVE (esculpir)",
+  "sculpt_size": "Tamaño",
+  "sculpt_strength": "Intensidad",
+  "sculpt_falloff": "Atenuación",
+  "sculpt_undo": "Deshacer",
+  "sculpt_redo": "Rehacer",
+  "sculpt_save": "Guardar copia …",
+  "sculpt_discard": "¿Descartar los cambios de forma sin guardar?",
+  "sculpt_saved": "Copia guardada:",
+  "sculpt_limited": "Desplazamiento limitado para proteger la malla.",
+  "sculpt_exists": "Elige una carpeta vacía o un archivo nuevo; los originales no se sobrescriben.",
+  "sculpt_hint": "Izquierdo: esculpir (fuera: girar) · Central: girar · Derecho: desplazar · Rueda: zoom · Esc: cancelar trazo"
 }

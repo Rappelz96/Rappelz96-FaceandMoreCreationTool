@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Gezichtsmodel niet beschikbaar – terughoudende algemene correctie",
   "photo_enhance_shadow_done": "Schaduwcorrectie toegepast",
   "photo_enhance_wb_done": "Witbalans licht aangepast",
-  "photo_enhance_error": "Fout: {error}"
+  "photo_enhance_error": "Fout: {error}",
+  "sculpt_mode": "MOVE-penseel (boetseren)",
+  "sculpt_size": "Grootte",
+  "sculpt_strength": "Sterkte",
+  "sculpt_falloff": "Verloop",
+  "sculpt_undo": "Ongedaan maken",
+  "sculpt_redo": "Opnieuw",
+  "sculpt_save": "Kopie opslaan …",
+  "sculpt_discard": "Niet-opgeslagen vormwijzigingen verwerpen?",
+  "sculpt_saved": "Kopie opgeslagen:",
+  "sculpt_limited": "Verplaatsing beperkt om de mesh te beschermen.",
+  "sculpt_exists": "Kies een lege map of een nieuw bestand; originelen worden niet overschreven.",
+  "sculpt_hint": "Links: boetseren (ernaast: draaien) · Midden: draaien · Rechts: verschuiven · Wiel: zoom · Esc: streek annuleren"
 }

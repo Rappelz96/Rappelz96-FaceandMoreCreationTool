@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Модель лица недоступна – осторожная общая коррекция",
   "photo_enhance_shadow_done": "Выполнена коррекция теней",
   "photo_enhance_wb_done": "Баланс белого слегка скорректирован",
-  "photo_enhance_error": "Ошибка: {error}"
+  "photo_enhance_error": "Ошибка: {error}",
+  "sculpt_mode": "Кисть MOVE (скульптинг)",
+  "sculpt_size": "Размер",
+  "sculpt_strength": "Сила",
+  "sculpt_falloff": "Спад",
+  "sculpt_undo": "Отменить",
+  "sculpt_redo": "Повторить",
+  "sculpt_save": "Сохранить копию …",
+  "sculpt_discard": "Отменить несохранённые изменения формы?",
+  "sculpt_saved": "Копия сохранена:",
+  "sculpt_limited": "Смещение ограничено для защиты сетки.",
+  "sculpt_exists": "Выберите пустую папку или новый файл; оригиналы не перезаписываются.",
+  "sculpt_hint": "Левая: лепка (мимо головы: вращение) · Средняя: вращение · Правая: сдвиг вида · Колесо: масштаб · Esc: отмена мазка"
 }

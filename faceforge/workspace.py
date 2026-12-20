@@ -7,6 +7,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from PIL import Image, ImageTk
 from .model_viewer import Camera, Scene, VIEWS
+from . import sculpt
 
 LOG = logging.getLogger(__name__)
 
@@ -34,6 +35,14 @@ class Workspace:
         self.light_dir = None
         self.dirty = True
         self.closed = False
+        self.sculptor = None
+        self.stroke_from = None
+        self.pointer = None
+        self.picture_box = None
+        self.sculpt_on = tk.BooleanVar(self.win, False)
+        self.brush_size = tk.DoubleVar(self.win, 8)
+        self.brush_strength = tk.DoubleVar(self.win, 100)
+        self.brush_falloff = tk.DoubleVar(self.win, 50)
         toolbar = ttk.Frame(self.win, padding=6)
         toolbar.pack(fill='x')
         views = [self.t('3d_' + key) for key in ('front', 'back', 'left', 'right', 'top', 'bottom')] + ['¾ ←', '¾ →']
@@ -56,6 +65,19 @@ class Workspace:
         self.update_eye_button()
         ttk.Checkbutton(actions, text=self.t('3d_turntable'), variable=self.turntable,
                         command=self.request).pack(side='left')
+        brush = ttk.Frame(self.win, padding=(6, 0, 6, 4))
+        brush.pack(fill='x')
+        ttk.Checkbutton(brush, text=self.t('sculpt_mode'), variable=self.sculpt_on,
+                        command=self.toggle_sculpt).pack(side='left', padx=4)
+        for key, variable, low, high in (('sculpt_size', self.brush_size, 1, 40),
+                                         ('sculpt_strength', self.brush_strength, 5, 100),
+                                         ('sculpt_falloff', self.brush_falloff, 0, 100)):
+            ttk.Label(brush, text=self.t(key)).pack(side='left', padx=(8, 2))
+            ttk.Scale(brush, from_=low, to=high, variable=variable, length=90,
+                      command=lambda _value: self.draw_cursor()).pack(side='left')
+        ttk.Button(brush, text=self.t('sculpt_save'), command=self.save_sculpt).pack(side='right')
+        ttk.Button(brush, text=self.t('sculpt_redo'), command=self.redo).pack(side='right', padx=4)
+        ttk.Button(brush, text=self.t('sculpt_undo'), command=self.undo).pack(side='right')
         self.status = ttk.Label(self.win, padding=5, style='Status.TLabel')
         self.status.pack(side='bottom', fill='x')
         left = ttk.Frame(self.win, padding=8, style='Card.TFrame')
@@ -94,9 +116,18 @@ class Workspace:
         self.canvas.bind('<B3-Motion>', self.pan)
         self.canvas.bind('<ButtonRelease-1>', self.release)
         self.canvas.bind('<ButtonRelease-3>', self.release)
+        self.canvas.bind('<ButtonPress-2>', self.press_middle)
+        self.canvas.bind('<B2-Motion>', self.rotate_camera)
+        self.canvas.bind('<ButtonRelease-2>', self.release)
+        self.canvas.bind('<Motion>', self.hover)
+        self.canvas.bind('<Leave>', self.leave)
+        for key, action in (('z', self.undo), ('y', self.redo)):
+            self.win.bind(f'<Control-{key}>', lambda _, run=action: run())
+            self.win.bind(f'<Control-{key.upper()}>', lambda _, run=action: run())
+        self.win.protocol('WM_DELETE_WINDOW', self.ask_close)
         self.canvas.bind('<MouseWheel>', self.zoom)
         self.win.bind('<Destroy>', self.close, add='+')
-        self.win.bind('<Escape>', lambda _: self.win.destroy())
+        self.win.bind('<Escape>', self.escape)
         self.tick = self.win.after(30, self.poll)
 
     @staticmethod
@@ -132,8 +163,9 @@ class Workspace:
 
     def set_folder(self, folder):
         folder = Path(folder)
-        if folder == self.folder:
+        if folder == self.folder or not self.may_discard():
             return
+        self.drop_sculptor()
         self.folder = folder
         self.update_eye_button()
         self.scene = None
@@ -176,11 +208,17 @@ class Workspace:
             messagebox.showerror(self.t('eye_editor'), str(error), parent=self.win)
 
     def refresh(self):
+        self.drop_sculptor()
         self.scene = None
         self.scene_revision += 1
         self.request()
 
     def set_draft(self, factory):
+        # Unsaved sculpting is never replaced by a slider preview.
+        if self.sculpt_modified():
+            return
+        self.drop_sculptor()
+        self.sculpt_on.set(False)
         self.scene_revision += 1
         self.scene_factory = factory
         self.scene = None
@@ -204,31 +242,201 @@ class Workspace:
         self.light_dir = ((0.4, 0.6, 1), (-1, 0.3, 0.5), (1, 0.3, 0.5), (0, 1, 0.3))[index]
         self.request()
 
+    # ------------------------------------------------------------ sculpting
+    def sculpt_modified(self):
+        return self.sculptor is not None and self.sculptor.modified
+
+    def may_discard(self):
+        return not self.sculpt_modified() or messagebox.askyesno(
+            self.t('sculpt_mode'), self.t('sculpt_discard'), parent=self.win)
+
+    def drop_sculptor(self):
+        self.sculptor = None
+        self.stroke_from = None
+        self.eye_allowed()
+
+    def eye_allowed(self):
+        # The eye editor writes into face.fpk and reloads; keep sculpting safe.
+        if self.sculpt_modified():
+            self.eye_button.state(['disabled'])
+        else:
+            self.update_eye_button()
+
+    def toggle_sculpt(self):
+        if self.sculpt_on.get() and self.scene_factory is not None:
+            # A slider preview is not on disk: sculpt the saved face instead.
+            self.scene_factory = None
+            self.scene = None
+            self.scene_revision += 1
+            self.request()
+        self.turntable.set(False)
+        self.status.configure(text=self.t('sculpt_hint') if self.sculpt_on.get() else str(self.folder))
+        self.draw_cursor()
+
+    def brush_radius(self):
+        return self.brush_size.get() / 100 * self.scene.span
+
+    def pick(self, x, y):
+        """Surface hit under a canvas position, or None."""
+        if not (self.sculpt_on.get() and self.scene is not None and self.picture_box):
+            return None
+        left, top, side = self.picture_box
+        if self.isolated.get() and self.mesh_index is not None:
+            part = self.scene.head.parts[self.mesh_index]
+            pos, faces = part.pos, part.faces
+        else:
+            pos, faces = self.scene.pos, self.scene.faces
+        return sculpt.pick(pos, faces, self.scene.center, self.scene.span, self.camera,
+                           side, x - left, y - top)
+
+    def draw_cursor(self):
+        self.canvas.delete('cursor')
+        if self.pointer is None:
+            return
+        hit = self.pick(*self.pointer)
+        if hit is None:
+            return
+        left, top, side = self.picture_box
+        points = sculpt.to_screen(sculpt.ring(hit[0], hit[1], self.brush_radius()), self.scene.center,
+                                  self.scene.span, self.camera, side) + (left, top)
+        self.canvas.create_line(*points.ravel().tolist(), fill='#47f0da', width=2, tags='cursor')
+        x, y = self.pointer
+        self.canvas.create_oval(x-2, y-2, x+2, y+2, outline='#47f0da', tags='cursor')
+
+    def hover(self, event):
+        self.pointer = (event.x, event.y)
+        if not self.dragging:
+            self.draw_cursor()
+
+    def leave(self, _event):
+        if not self.dragging:
+            self.pointer = None
+            self.canvas.delete('cursor')
+
+    def begin_stroke(self, event):
+        hit = self.pick(event.x, event.y)
+        if hit is None:
+            return
+        if self.sculptor is None or self.sculptor.scene is not self.scene:
+            self.sculptor = sculpt.Sculptor(self.scene)
+        only = None
+        if self.isolated.get() and self.mesh_index is not None:
+            part = self.scene.head.parts[self.mesh_index]
+            only = (part.model, part.mesh)
+        if self.sculptor.begin(hit[0], self.brush_radius(), self.brush_strength.get() / 100,
+                               self.brush_falloff.get() / 100, only):
+            self.stroke_from = (event.x, event.y)
+
+    def drag_stroke(self, event):
+        x, y = self.stroke_from
+        vector = sculpt.drag_vector(event.x - x, event.y - y, self.scene.span, self.camera,
+                                    self.picture_box[2])
+        if self.sculptor.drag(vector) < 1:
+            self.status.configure(text=self.t('sculpt_limited'))
+        self.pointer = (event.x, event.y)
+        self.request()
+
+    def escape(self, _event=None):
+        if self.stroke_from is not None:
+            self.sculptor.cancel()
+            self.stroke_from = None
+            self.dragging = False
+            self.request()
+        else:
+            self.ask_close()
+
+    def ask_close(self):
+        if self.may_discard():
+            self.win.destroy()
+
+    def undo(self):
+        self.history('undo')
+
+    def redo(self):
+        self.history('redo')
+
+    def history(self, step):
+        if self.sculptor is None or self.stroke_from is not None:
+            return
+        if getattr(self.sculptor, step)():
+            self.eye_allowed()
+            self.request()
+
+    def save_sculpt(self):
+        if not self.sculpt_modified() or self.stroke_from is not None:
+            return
+        source = self.sculptor.scene.folder
+        if source.is_dir():
+            path = filedialog.askdirectory(parent=self.win, title=self.t('sculpt_save'),
+                                           initialdir=source.parent)
+        else:
+            path = filedialog.asksaveasfilename(parent=self.win, title=self.t('sculpt_save'),
+                                                defaultextension=source.suffix, initialdir=source.parent)
+        if not path:
+            return
+        try:
+            target = self.sculptor.save_copy(path)
+        except FileExistsError:
+            messagebox.showerror(self.t('sculpt_save'), self.t('sculpt_exists'), parent=self.win)
+        except (OSError, ValueError) as error:
+            LOG.exception('saving the sculpted copy failed')
+            messagebox.showerror(self.t('sculpt_save'), str(error), parent=self.win)
+        else:
+            self.eye_allowed()
+            messagebox.showinfo(self.t('sculpt_save'), self.t('sculpt_saved') + '\n' + str(target),
+                                parent=self.win)
+
+    # ------------------------------------------------------------ camera
     def press(self, event):
+        if self.stroke_from is not None:
+            return
         self.turntable.set(False)
         self.dragging = True
         self.last = (event.x, event.y)
+        if event.num == 1 and self.sculpt_on.get():
+            self.begin_stroke(event)
 
-    def release(self, _event):
+    def press_middle(self, event):
+        self.press(event)
+
+    def release(self, event):
+        if self.stroke_from is not None:
+            if event.num != 1:
+                return
+            self.stroke_from = None
+            self.sculptor.end()
+            self.eye_allowed()
         self.dragging = False
         self.request()
 
     def rotate(self, event):
+        if self.stroke_from is not None:
+            self.drag_stroke(event)
+        else:
+            self.rotate_camera(event)
+
+    def rotate_camera(self, event):
+        if self.stroke_from is not None:
+            return
         x, y = self.last
         self.camera = replace(self.camera, yaw=(self.camera.yaw + (event.x-x)*0.7) % 360,
                               pitch=max(-90, min(90, self.camera.pitch + (event.y-y)*0.7)))
-        self.press(event)
+        self.last = (event.x, event.y)
         self.request()
 
     def pan(self, event):
+        if self.stroke_from is not None:
+            return
         x, y = self.last
         size = max(1, min(self.canvas.winfo_width(), self.canvas.winfo_height()))
         self.camera = replace(self.camera, pan_x=self.camera.pan_x+(event.x-x)/size/self.camera.zoom,
                               pan_y=self.camera.pan_y+(event.y-y)/size/self.camera.zoom)
-        self.press(event)
+        self.last = (event.x, event.y)
         self.request()
 
     def zoom(self, event):
+        if self.stroke_from is not None:
+            return 'break'
         self.camera = replace(self.camera, zoom=max(.2, min(8, self.camera.zoom * 1.15 ** (event.delta/120))))
         self.request()
         return 'break'
@@ -312,7 +520,10 @@ class Workspace:
                     self.picture = ImageTk.PhotoImage(image, master=self.canvas)
                     self.canvas.delete('all')
                     self.canvas.create_image(self.canvas.winfo_width()/2, self.canvas.winfo_height()/2, image=self.picture)
-                    self.status.configure(text=str(folder))
+                    self.picture_box = (self.canvas.winfo_width()/2 - display_size/2,
+                                        self.canvas.winfo_height()/2 - display_size/2, display_size)
+                    self.draw_cursor()
+                    self.status.configure(text=self.t('sculpt_hint') if self.sculpt_on.get() else str(folder))
             except Exception as error:
                 LOG.exception('3D workspace render failed for %s', self.folder)
                 if self.requested_folder == self.folder and self.requested_revision == self.scene_revision:

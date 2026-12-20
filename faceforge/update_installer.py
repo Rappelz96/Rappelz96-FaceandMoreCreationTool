@@ -77,6 +77,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/performance.py',
     'faceforge/performance_ui.py',
     'faceforge/photo_enhance_ui.py',
+    'faceforge/sculpt.py',
     'faceforge/photocheck.py',
     'faceforge/phototex.py',
     'faceforge/players.py',
@@ -285,6 +286,8 @@ def manifest_data(raw, current):
         required = required | {'faceforge/eye_editor.py', 'pesfmt/face_diff.py'}
     if latest >= version('0.50.0b7'):
         required = required | {'faceforge/photo_enhance_ui.py'}
+    if latest > version('0.50.0b9'):
+        required = required | {'faceforge/sculpt.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:
         raise InstallerError('invalid', ', '.join(sorted(required - canonical)))
     return raw

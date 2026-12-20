@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Brak modelu twarzy – ostrożna korekcja ogólna",
   "photo_enhance_shadow_done": "Zastosowano korekcję cieni",
   "photo_enhance_wb_done": "Lekko skorygowano balans bieli",
-  "photo_enhance_error": "Błąd: {error}"
+  "photo_enhance_error": "Błąd: {error}",
+  "sculpt_mode": "Pędzel MOVE (rzeźbienie)",
+  "sculpt_size": "Rozmiar",
+  "sculpt_strength": "Siła",
+  "sculpt_falloff": "Zanik",
+  "sculpt_undo": "Cofnij",
+  "sculpt_redo": "Ponów",
+  "sculpt_save": "Zapisz kopię …",
+  "sculpt_discard": "Odrzucić niezapisane zmiany kształtu?",
+  "sculpt_saved": "Zapisano kopię:",
+  "sculpt_limited": "Przesunięcie ograniczono, aby chronić siatkę.",
+  "sculpt_exists": "Wybierz pusty folder lub nowy plik; oryginały nie są nadpisywane.",
+  "sculpt_hint": "Lewy: rzeźbienie (obok: obrót) · Środkowy: obrót · Prawy: przesuwanie widoku · Kółko: zoom · Esc: anuluj ruch"
 }

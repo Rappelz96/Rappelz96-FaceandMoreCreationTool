@@ -508,5 +508,17 @@
   "photo_enhance_face_missing": "Veido modelis nepasiekiamas – atsargi bendra korekcija",
   "photo_enhance_shadow_done": "Pritaikyta šešėlių korekcija",
   "photo_enhance_wb_done": "Šiek tiek pakoreguotas baltos spalvos balansas",
-  "photo_enhance_error": "Klaida: {error}"
+  "photo_enhance_error": "Klaida: {error}",
+  "sculpt_mode": "MOVE teptukas (formavimas)",
+  "sculpt_size": "Dydis",
+  "sculpt_strength": "Stiprumas",
+  "sculpt_falloff": "Slopimas",
+  "sculpt_undo": "Atšaukti",
+  "sculpt_redo": "Grąžinti",
+  "sculpt_save": "Įrašyti kopiją …",
+  "sculpt_discard": "Atmesti neįrašytus formos pakeitimus?",
+  "sculpt_saved": "Kopija įrašyta:",
+  "sculpt_limited": "Poslinkis apribotas, kad tinklas būtų apsaugotas.",
+  "sculpt_exists": "Pasirinkite tuščią aplanką arba naują failą; originalai neperrašomi.",
+  "sculpt_hint": "Kairys: formuoti (šalia: sukti) · Vidurinis: sukti · Dešinys: stumti vaizdą · Ratukas: mastelis · Esc: atšaukti"
 }
