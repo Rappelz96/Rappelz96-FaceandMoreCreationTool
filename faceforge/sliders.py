@@ -4,6 +4,8 @@ Each value is a smooth displacement around landmarks on the current PES head.
 The common field moves skin, lids, hair, bones and normals together. All
 distances are millimetres except head roundness, which is a percentage.
 """
+import copy
+
 import numpy as np
 
 from .landmarks import LEFT_EYE, RIGHT_EYE
@@ -36,6 +38,11 @@ def slider_field(head, round_pct=0.0, cheeks_mm=0.0, chin_mm=0.0, nose_mm=0.0, e
                  mouth_height_mm=0.0, lip_projection_mm=0.0):
     # Silhouette landmarks can land a few pixels outside the skin triangles.
     P3, _ = head_landmarks(head, skin_snap=18)
+    if np.isnan(P3[[CHIN, NOSE, TOP, *SIDES, *BROWS, *CHEEKS], 0]).any():
+        # a fringe hides the forehead: look again without the hair
+        bare = copy.copy(head)
+        bare.parts = [p for p in head.parts if 'hair' not in p.material.lower()]
+        P3, _ = head_landmarks(bare, skin_snap=18)
 
     def pt(i):
         p = P3[i]

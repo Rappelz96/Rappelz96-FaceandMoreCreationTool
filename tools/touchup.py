@@ -61,6 +61,23 @@ SHAPE_KEYS = tuple(key for key, _, _ in SHAPE_CONTROLS)
 NEW_COLOUR_KEYS = ('skin_contrast', 'skin_sat', 'skin_hue', 'skin_sharp')
 
 
+def speckle_mask(rgba):
+    """Pixels of a skin texture that are clearly turquoise - never a skin colour."""
+    rgb = np.asarray(rgba)[..., :3].astype(np.int16)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    return (g - r > 14) & (b - r > 8) & (g > 60)
+
+
+def fix_speckles(rgba):
+    mask = speckle_mask(rgba)
+    out = np.array(rgba, np.uint8)
+    if mask.any():
+        import cv2
+        grown = cv2.dilate(mask.astype(np.uint8), np.ones((5, 5), np.uint8))
+        out[..., :3] = cv2.inpaint(np.ascontiguousarray(out[..., :3]), grown, 4, cv2.INPAINT_TELEA)
+    return out
+
+
 def texture_args(stem, values):
     get = lambda key: values.get(key, 0)
     if stem in SKIN:
@@ -70,8 +87,26 @@ def texture_args(stem, values):
     return None
 
 
-def edited_texture(image, stem, args, info):
+def bare_scalp(rgba, out_root, pid):
+    """Skin texture without painted hair, for a face shown without hair."""
+    from pesfmt import FaceFpk
+    from faceforge.hairmatch import reference_uvs, texture_skin_colour
+    from faceforge.scalp import paint_scalp
+    ref_uv = reference_uvs(os.path.join(out_root, pid))
+    face = FaceFpk.read(os.path.join(out_root, '_original', pid, 'face.fpk'))
+    skin = texture_skin_colour(np.asarray(rgba, np.float32), ref_uv)
+    painted, _ = paint_scalp(Image.fromarray(np.asarray(rgba, np.uint8), 'RGBA'), face.model('hair_high.fmdl'),
+                             ref_uv, 0.0, skin, density=0.97, bald=True)
+    return np.asarray(painted.convert('RGBA'))
+
+
+def edited_texture(image, stem, args, info, face=None):
+    """face: (output folder, id), needed for a face without hair."""
     result = adjust(image, *args) if any(args) else np.asarray(image)
+    if stem in SKIN and info.get('auto_fix'):
+        result = fix_speckles(result)
+    if stem in SKIN and info.get('no_hair') and face:
+        result = bare_scalp(result, *face)
     if stem in SKIN and info.get('retouch'):
         return apply_strokes(result, info['retouch'])
     if stem.startswith(HAIR_PREFIX) and info.get('hair_retouch'):
@@ -87,6 +122,9 @@ def adjusted_head(out_root, pid, values):
     if os.path.isfile(baseline):
         head.face = FaceFpk.read(baseline)
         head.refresh()
+    if values.get('no_hair'):
+        from faceforge.hair import make_bald
+        make_bald(head)
     legacy = dict(head_round='round_pct', cheeks='cheeks_mm', chin='chin_mm',
                   nose='nose_mm', ears='ears_mm')
     shape = {legacy.get(key, key): values[key] for key in SHAPE_KEYS if key in values}
@@ -110,20 +148,26 @@ class PreviewRenderer:
         self.out_root, self.pid = out_root, pid
         self.shape = self.head = None
 
+    def stored(self, retouch=None):
+        """The saved adjustments, with the draft's strokes where given."""
+        with open(os.path.join(self.out_root, self.pid + '_info.json'), encoding='utf-8') as stream:
+            info = json.load(stream)
+        info.update(retouch or {})
+        return info
+
     def render(self, values, baseline=False, frame=None, retouch=None):
         values = {} if baseline else values
-        shape = tuple(values.get(key, 0) for key in SHAPE_KEYS)
+        if not baseline:
+            values = dict(values, no_hair=self.stored(retouch).get('no_hair'))
+        shape = tuple(values.get(key, 0) for key in SHAPE_KEYS + ('no_hair',))
         if self.head is None or shape != self.shape:
             self.head = adjusted_head(self.out_root, self.pid, values)
             self.shape = shape
         original = os.path.join(self.out_root, '_original', self.pid)
         if baseline:
             info = {}
-        elif retouch is not None:
-            info = retouch
         else:
-            with open(os.path.join(self.out_root, self.pid + '_info.json'), encoding='utf-8') as stream:
-                info = json.load(stream)
+            info = self.stored(retouch)
         textures = preview_textures(original, values, info)
         from faceforge.raster import rasterize_view
         render = self.head.render(512, hair_layers=4, textures=textures, frame=frame, rasterizer=rasterize_view)
@@ -140,18 +184,23 @@ def preview_textures(original, values, info):
         if args is None:
             continue
         image = Ftex.read(os.path.join(original, filename)).image()
-        textures[stem] = edited_texture(image, stem, args, info)
+        out_root, pid = os.path.dirname(os.path.dirname(original)), os.path.basename(original)
+        textures[stem] = edited_texture(image, stem, args, info, (out_root, pid))
     return textures
 
 
 def touch_up(out_root, pid, skin_bright=0, skin_warm=0, hair_bright=0, hair_warm=0, hair_sat=0,
-             head_round=0, cheeks=0, chin=0, nose=0, ears=0, render_result=False, retouch=None, **shape_details):
+             head_round=0, cheeks=0, chin=0, nose=0, ears=0, render_result=False, retouch=None, auto_fix=None, no_hair=None, **shape_details):
     out = Path(out_root)
     info_p = out / (pid + '_info.json')
     with info_p.open(encoding='utf-8') as stream:
         info = json.load(stream)
     if retouch is not None:
         info.update(retouch)
+    if auto_fix is not None:
+        info['auto_fix'] = bool(auto_fix)
+    if no_hair is not None:
+        info['no_hair'] = bool(no_hair)
     orig = out / '_original' / pid
     tdir = out / pid / 'sourceimages' / '#windx11'
     fpk = out / pid / '#Win' / 'face.fpk'
@@ -164,13 +213,13 @@ def touch_up(out_root, pid, skin_bright=0, skin_warm=0, hair_bright=0, hair_warm
                   hair_warm=hair_warm, hair_sat=hair_sat, head_round=head_round, cheeks=cheeks,
                   chin=chin, nose=nose, ears=ears,
                   **{k: v for k, v in shape_details.items() if k in SHAPE_KEYS + NEW_COLOUR_KEYS})
-    h = adjusted_head(out_root, pid, values)
+    h = adjusted_head(out_root, pid, dict(values, no_hair=info.get('no_hair')))
     preview = out / (pid + '_vorschau.png')
     info['adjust'] = values
     with TemporaryDirectory(prefix='.touchup-', dir=out) as folder:
         stage = Path(folder)
         staged_fpk = stage / 'face.fpk'
-        if any(values.get(key, 0) for key in SHAPE_KEYS):
+        if info.get('no_hair') or any(values.get(key, 0) for key in SHAPE_KEYS):
             h.face.write(staged_fpk)
         else:
             shutil.copyfile(fpk0, staged_fpk)
@@ -181,10 +230,11 @@ def touch_up(out_root, pid, skin_bright=0, skin_warm=0, hair_bright=0, hair_warm
             if args is None:
                 continue
             target = stage / source.name
-            strokes = info.get('retouch' if stem in SKIN else 'hair_retouch')
+            strokes = info.get('retouch' if stem in SKIN else 'hair_retouch') or (
+                stem in SKIN and (info.get('auto_fix') or info.get('no_hair')))
             if any(args) or strokes:
                 ft = Ftex.read(source)
-                img = edited_texture(ft.image(), stem, args, info)
+                img = edited_texture(ft.image(), stem, args, info, (str(out), pid))
                 ft.write_with(Image.fromarray(img, 'RGBA'), target)
                 rendered_texture = Ftex.read(target)
             else:

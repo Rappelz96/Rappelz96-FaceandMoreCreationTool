@@ -71,7 +71,7 @@ T = {
     'tab_settings': ('Einstellungen', 'Settings'),
     'add_files': ('Fotos hinzufügen …', 'Add photos …'),
     'pre_render': ('Vorab 3D rendern …', '3D pre-render …'),
-    'pre_render_bald': ('Vorab rendern – ohne Haare …', 'Pre-render bald …'),
+    'pre_render_bald': ('Vorab rendern – ohne Haare …', 'Pre-render without hair …'),
     'optimize_img': ('Bild verbessern …', 'Enhance image …'),
     'photo_enhance_title': ('Foto Studio – natürliche Verbesserung', 'Photo Studio – natural enhancement'),
     'photo_enhance_desc': ('Vergleiche das Original mit einer nicht-generativen Korrektur. Das Original bleibt unverändert; gespeichert wird eine neue PNG-Kopie.', 'Compare the original with non-generative correction. The original remains unchanged; a new PNG copy is saved.'),
@@ -122,7 +122,7 @@ T = {
     'base_auto': ('automatisch', 'automatic'),
     'dbeard': ('Spender-Bart:', 'Donor beard:'),
     'hair_tail': ('Zopf / Dutt', 'Ponytail / bun'),
-    'hair_bald': ('Glatze', 'Bald'),
+    'hair_bald': ('ohne Haare', 'Without hair'),
     'hair_undercut': ('Dutt + rasierte Seiten', 'Bun + shaved sides'),
     'colour': ('Haarfarbe:', 'Hair colour:'),
     'hair_auto': ('automatisch', 'automatic'),
@@ -137,7 +137,7 @@ T = {
     'hair_cat_high_volume': ('Viel Volumen', 'High volume'),
     'hair_cat_ponytail_bun': ('Zopf / Dutt', 'Ponytail / bun'),
     'hair_cat_buzz': ('Buzz Cut', 'Buzz cut'),
-    'hair_cat_bald': ('Glatze', 'Bald'),
+    'hair_cat_bald': ('ohne Haare', 'Without hair'),
     'hair_cat_count': ('{n} Frisuren-Spender aus installierten PES-Gesichtern', '{n} donor heads from installed PES faces'),
     'recolour': ('Haare umfärben', 'Recolour hair'),
     'reshape': ('Kopfform an Foto anpassen', 'Fit head shape to photo'),
@@ -243,6 +243,42 @@ T = {
     'sculpt_limited': ('Verschiebung begrenzt, um das Mesh zu schützen.', 'Movement limited to protect the mesh.'),
     'sculpt_exists': ('Bitte einen leeren Ordner bzw. eine neue Datei wählen; Originale werden nicht überschrieben.', 'Choose an empty folder or a new file; originals are never overwritten.'),
     'sculpt_hint': ('Links: formen (daneben: drehen) · Mitte: drehen · Rechts: verschieben · Rad: Zoom · Esc: Zug abbrechen', 'Left: sculpt (beside the head: rotate) · Middle: rotate · Right: pan · Wheel: zoom · Esc: cancel stroke'),
+    'tp_tab': ('Nacharbeit', 'Touch-up'),
+    'tp_info': ('Details', 'Details'),
+    'tp_colours': ('Farben', 'Colours'),
+    'tp_auto': ('Fehler automatisch beheben', 'Fix faults automatically'),
+    'tp_auto_found': ('{n} türkise Fehlerpixel gefunden und in der Vorschau behoben.', 'Found {n} turquoise fault pixels and fixed them in the preview.'),
+    'tp_auto_none': ('Keine türkisen Farbfehler gefunden.', 'No turquoise colour faults found.'),
+    'tp_off': ('Ohne Pinsel (Kamera)', 'No brush (camera)'),
+    'tp_erase': ('Retusche-Pinsel', 'Retouch brush'),
+    'tp_save': ('Übernehmen', 'Apply'),
+    'tp_saved': ('Gespeichert.', 'Saved.'),
+    'tp_unsaved': ('Vorschau – noch nicht gespeichert.', 'Preview – not saved yet.'),
+    'tp_hint': ('Änderungen erscheinen direkt am Modell. Erst „Übernehmen“ speichert.', 'Changes show on the model. Only "Apply" saves.'),
+    'tp_unavailable': ('Nacharbeit geht nur bei Faces, die mit FaceForge erstellt wurden.', 'Touch-up only works for faces built with FaceForge.'),
+    'tp_sculpt_first': ('Erst die Sculpting-Änderungen rückgängig machen oder als Kopie speichern.', 'Undo the sculpting changes or save them as a copy first.'),
+    'tp_discard': ('Nicht übernommene Nacharbeit verwerfen?', 'Discard the touch-up that was not applied?'),
+    'tp_more': ('Die Nacharbeit geht auch direkt am 3D-Modell (Reiter „Nacharbeit“).', 'You can also touch up right on the 3D model ("Touch-up" tab).'),
+    'tp_cmd_title': ('Befehl', 'Command'),
+    'tp_cmd_run': ('Ausführen', 'Run'),
+    'tp_cmd_unknown': ('Befehl nicht erkannt. Die Liste steht unter „Hilfe und Befehle“.', 'Command not recognised. See the list under "Help and commands".'),
+    'tp_cmd_done': ('Ausgeführt: {name}', 'Done: {name}'),
+    'tp_help_button': ('Hilfe und Befehle', 'Help and commands'),
+    'tp_help': ('3D-Fenster: Links drehen, Mitte drehen, Rechts verschieben, Rad zoomen.\nSculpting: Haken setzen, Pinsel wählen, am Modell ziehen; „Kopie speichern“ ändert das Original nie.\nNacharbeit: Regler wirken sofort am Modell, erst „Übernehmen“ speichert. Rückgängig geht jederzeit.\nRetusche-Pinsel: über Unreinheiten oder Haarreste malen.\nAutomatik: entfernt türkise Farbfehler in der Haut.\nOhne Haare: beim Erstellen unter „Haare“ wählen oder den Befehl nutzen.\nBefehle (ins Feld tippen):', '3D window: left or middle drag rotates, right drag pans, wheel zooms.\nSculpting: tick the box, choose a brush, drag on the model; "Save copy" never changes the original.\nTouch-up: sliders show on the model at once, only "Apply" saves. Undo works any time.\nRetouch brush: paint over blemishes or left-over hair.\nAutomatic fix: removes turquoise colour faults in the skin.\nWithout hair: choose it under "Hair" when building, or use the command.\nCommands (type into the box):'),
+    'tp_cmd_hair_off': ('Haare weg|ohne Haare|Glatze', 'remove hair|hair off|without hair|bald'),
+    'tp_cmd_hair_on': ('Haare wieder|Haare zurück', 'hair back|restore hair'),
+    'tp_cmd_goatee': ('Kinnbart', 'goatee|chin beard'),
+    'tp_cmd_goatee_off': ('Kinnbart weg|ohne Kinnbart', 'remove goatee|goatee off|no goatee'),
+    'tp_cmd_fix': ('Fehler beheben', 'fix errors'),
+    'tp_cmd_lighter': ('Haut heller', 'skin lighter'),
+    'tp_cmd_darker': ('Haut dunkler', 'skin darker'),
+    'tp_cmd_nose_smaller': ('Nase schmaler|Nase kleiner', 'nose smaller|nose narrower'),
+    'tp_cmd_nose_bigger': ('Nase breiter|Nase größer', 'nose bigger|nose wider'),
+    'tp_cmd_chin_smaller': ('Kinn kleiner', 'chin smaller'),
+    'tp_cmd_chin_bigger': ('Kinn größer', 'chin bigger'),
+    'tp_cmd_ears_smaller': ('Ohren kleiner', 'ears smaller'),
+    'tp_cmd_undo': ('rückgängig', 'undo'),
+    'tp_cmd_reset': ('alles zurück|Original', 'reset all|original'),
     'sculpt_move': ('Verschieben', 'Move'),
     'sculpt_smooth': ('Glätten', 'Smooth'),
     'sculpt_inflate': ('Aufblähen', 'Inflate'),
@@ -1507,7 +1543,7 @@ class App:
         text.configure(yscrollcommand=sb.set)
         text.pack(side='left', fill='both', expand=True)
         sb.pack(side='right', fill='y')
-        for key in ('help_intro', 'help_workflow', 'help_quality', 'help_limits', 'help_troubleshoot'):
+        for key in ('help_intro', 'help_workflow', 'help_quality', 'help_limits', 'help_troubleshoot', 'tp_help'):
             text.insert('end', self.t(key) + '\n\n')
         text.configure(state='disabled')
         buttons = ttk.Frame(body)
@@ -2510,6 +2546,7 @@ class App:
                 workspace.win.lift()
             update_workspace(slider_values(), editing['retouch'])
         ttk.Button(left, text='3D · ' + self.t('preview'), command=open_workspace).pack(anchor='w')
+        ttk.Label(left, text=self.t('tp_more'), style='Hint.TLabel', wraplength=420).pack(anchor='w')
 
         gallery_visible = tk.BooleanVar(value=H >= 760)
         tiles_box = ttk.LabelFrame(left, padding=4)

@@ -81,6 +81,29 @@ def scalp_mask(hair_model, w, h):
     return m
 
 
+def hairless_area(ref_uv, w, h):
+    """UV weight (0..1, h x w) of everything that can carry painted hair: the
+    top of the head above the forehead and the sides and back down to the
+    neck.  Face and ears stay out.  Uses the common PES UV layout."""
+    u = (np.arange(w)[None, :] + 0.5) / w
+    v = (np.arange(h)[:, None] + 0.5) / h
+
+    def ramp(e0, e1, x):
+        t = np.clip((x - e0) / (e1 - e0), 0, 1)
+        return t * t * (3 - 2 * t)
+
+    brow = min(ref_uv['brow_r'][1], ref_uv['brow_l'][1])
+    top = ramp(brow + 0.012, brow - 0.008, v)
+    side = ramp(0.24, 0.29, np.abs(u - 0.5)) * ramp(0.88, 0.83, v)
+    # temples: hair corners beside the brows
+    top = np.maximum(top, ramp(0.170, 0.190, np.abs(u - 0.5)) * ramp(brow + 0.075, brow + 0.035, v))
+    ears = 0.0
+    for centre in (0.142, 0.858):
+        d = np.hypot((u - centre) / 0.040, (v - 0.470) / 0.095)
+        ears = np.maximum(ears, ramp(1.25, 0.95, d))
+    return (np.maximum(top, side) * (1 - ears)).astype(np.float32)
+
+
 def paint_scalp(tex, hair_model, ref_uv, hairline, colour, density=0.85, seed=7, photo_weight=None, bald=False):
     """tex: PIL RGBA skin texture.  hairline: distance above landmark 10 (face
     heights), None = nothing to paint.  colour: hair texture RGB.  Returns
@@ -162,21 +185,23 @@ def paint_scalp(tex, hair_model, ref_uv, hairline, colour, density=0.85, seed=7,
     if bald:
         # Glatze: the scalp in the forehead's skin colour; only broad light and
         # shade of the old texture stay, its painted hair strands go
+        # colour: the face's skin tone.  The forehead itself may carry painted hair.
+        skin = np.asarray(colour, np.float32)
+        # One even skin tone with fine pores: any light and shade left of the old
+        # texture would still read as hair.  The shape comes from the lighting.
+        cover = np.asarray(Image.fromarray((np.maximum(region, hairless_area(ref_uv, w, h)) * 255)
+                                           .astype(np.uint8))
+                           .filter(ImageFilter.GaussianBlur(max(3.0, w / 90))), np.float32) / 255.0
+        wgt = np.clip(np.maximum(cover * 1.15, hairless_area(ref_uv, w, h)), 0, 1) * density
+        pores = 1 + 0.018 * n + 0.012 * noise(max(2.0, w / 200))
+        # a painted fringe can reach further down: hair-dark pixels above the brows
         brow = min(ref_uv['brow_r'][1], ref_uv['brow_l'][1])
-        r0, r1 = int((brow - 0.09) * h), int((brow - 0.03) * h)
-        band = a[r0:r1, int(0.42 * w):int(0.58 * w), :3].reshape(-1, 3)
-        skin = np.median(band, 0)
-        big = max(4, w // 40)
-        low = np.asarray(Image.fromarray(np.clip(lum, 0, 255).astype(np.uint8))
-                         .filter(ImageFilter.GaussianBlur(big)), np.float32)
-        ref_l = float(skin @ lum3)
-        sh = np.clip(low / max(float(np.median(low[sel])) if sel.any() else ref_l, 1.0), 0.85, 1.1)
-        wide = np.asarray(Image.fromarray((region * 255).astype(np.uint8))
-                          .filter(ImageFilter.GaussianBlur(max(3.0, w / 60))), np.float32) / 255.0
-        wgt = np.clip(wide * 1.3, 0, 1) * density
-        pores = 1 + (n - n.mean()) / (n.std() + 1e-6) * 0.015
-        hair_rgb = skin[None, None] * (sh * pores)[..., None]
-        a[..., :3] = a[..., :3] * (1 - wgt[..., None]) + hair_rgb * wgt[..., None]
+        dark = np.clip((0.82 - lum / max(float(skin @ lum3), 1.0)) / 0.12, 0, 1)
+        dark *= (np.arange(h)[:, None] + 0.5) / h < brow + 0.008
+        fringe = np.asarray(Image.fromarray((dark * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))
+                            .filter(ImageFilter.GaussianBlur(max(2.0, w / 200))), np.float32) / 255.0
+        wgt = np.maximum(wgt, fringe)
+        a[..., :3] = a[..., :3] * (1 - wgt[..., None]) + skin[None, None] * pores[..., None] * wgt[..., None]
         a[..., 3] = a[..., 3] * (1 - wgt)
         return Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8), 'RGBA'), float((wgt > 0.2).mean())
     if float(colour @ lum3) > limit:

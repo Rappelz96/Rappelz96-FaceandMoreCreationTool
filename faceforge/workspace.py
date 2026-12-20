@@ -37,6 +37,9 @@ class Workspace:
         self.closed = False
         self.sculptor = None
         self.stroke_from = None
+        self.painting = False
+        self.stale = False
+        self.panel = None
         self.pointer = None
         self.picture_box = None
         self.sculpt_on = tk.BooleanVar(self.win, False)
@@ -108,15 +111,19 @@ class Workspace:
         light.current(0)
         light.pack(fill='x')
         light.bind('<<ComboboxSelected>>', lambda _: self.change_light(light.current()))
-        right = ttk.Frame(self.win, padding=6, width=300)
-        right.pack(side='right', fill='y')
-        right.pack_propagate(False)
+        tabs = ttk.Notebook(self.win, width=300)
+        tabs.pack(side='right', fill='y')
+        right = ttk.Frame(tabs, padding=6)
         self.texture = ttk.Label(right, anchor='center')
         self.texture.pack(fill='x')
         self.selection_info = ttk.Label(right, wraplength=280, justify='left')
         self.selection_info.pack(fill='x', pady=4)
         self.info = tk.Text(right, wrap='word', state='disabled', width=30)
         self.info.pack(fill='both', expand=True)
+        from .touch_panel import TouchPanel
+        self.panel = TouchPanel(tabs, self)
+        tabs.add(self.panel, text=self.t('tp_tab'))
+        tabs.add(right, text=self.t('tp_info'))
         self.canvas = tk.Canvas(self.win, bg='#262a30', highlightthickness=0)
         self.canvas.pack(fill='both', expand=True)
         self.canvas.bind('<Configure>', lambda _: self.request())
@@ -179,9 +186,11 @@ class Workspace:
         self.folder = folder
         self.update_eye_button()
         self.scene = None
+        self.stale = False
         self.capture_button.configure(state='disabled')
         self.scene_factory = None
         self.scene_revision += 1
+        self.panel.load()
         self.canvas.delete('all')
         self.parts.delete(0, 'end')
         self.meshes.delete(0, 'end')
@@ -223,17 +232,23 @@ class Workspace:
         self.scene_revision += 1
         self.request()
 
-    def set_draft(self, factory):
+    def set_draft(self, factory, keep=False):
+        """Show a preview built by factory.  keep leaves the old model in place
+        for picking until the new one is ready (retouch brush)."""
         # Unsaved sculpting is never replaced by a slider preview.
         if self.sculpt_modified():
-            return
+            return False
         self.drop_sculptor()
         self.sculpt_on.set(False)
         self.scene_revision += 1
         self.scene_factory = factory
-        self.scene = None
+        if keep:
+            self.stale = True
+        else:
+            self.scene = None
         self.capture_button.configure(state='disabled')
         self.request()
+        return True
 
     def view(self, i):
         yaw, pitch = VIEWS[i]
@@ -257,8 +272,11 @@ class Workspace:
         return self.sculptor is not None and self.sculptor.modified
 
     def may_discard(self):
-        return not self.sculpt_modified() or messagebox.askyesno(
-            self.t('sculpt_mode'), self.t('sculpt_discard'), parent=self.win)
+        if self.sculpt_modified() and not messagebox.askyesno(
+                self.t('sculpt_mode'), self.t('sculpt_discard'), parent=self.win):
+            return False
+        return not self.panel.modified() or messagebox.askyesno(
+            self.t('tp_tab'), self.t('tp_discard'), parent=self.win)
 
     def drop_sculptor(self):
         self.sculptor = None
@@ -273,6 +291,8 @@ class Workspace:
             self.update_eye_button()
 
     def toggle_sculpt(self):
+        if self.sculpt_on.get():
+            self.panel.brush.set('off')
         if self.sculpt_on.get() and self.scene_factory is not None:
             # A slider preview is not on disk: sculpt the saved face instead.
             self.scene_factory = None
@@ -292,7 +312,7 @@ class Workspace:
 
     def pick(self, x, y):
         """Surface hit under a canvas position, or None."""
-        if not (self.sculpt_on.get() and self.scene is not None and self.picture_box):
+        if not ((self.sculpt_on.get() or self.panel.painting()) and self.scene is not None and self.picture_box):
             return None
         left, top, side = self.picture_box
         if self.isolated.get() and self.mesh_index is not None:
@@ -311,7 +331,7 @@ class Workspace:
         if hit is None:
             return
         left, top, side = self.picture_box
-        circle = sculpt.ring(hit[0], hit[1], self.brush_radius())
+        circle = sculpt.ring(hit[0], hit[1], self.brush_radius() / (4 if self.panel.painting() else 1))
         for mirrored in [circle, circle * sculpt.MIRROR][:2 if self.symmetry.get() else 1]:
             points = sculpt.to_screen(mirrored, self.scene.center, self.scene.span, self.camera,
                                       side) + (left, top)
@@ -421,7 +441,10 @@ class Workspace:
         self.turntable.set(False)
         self.dragging = True
         self.last = (event.x, event.y)
-        if event.num == 1 and self.sculpt_on.get():
+        if event.num == 1 and self.panel.painting():
+            self.painting = self.panel.paint(event.x, event.y)
+            self.last_paint = (event.x, event.y)
+        elif event.num == 1 and self.sculpt_on.get():
             self.begin_stroke(event)
 
     def press_middle(self, event):
@@ -434,11 +457,20 @@ class Workspace:
             self.stroke_from = None
             self.sculptor.end()
             self.eye_allowed()
+        if self.painting and event.num == 1:
+            self.painting = False
+            self.panel.record()
         self.dragging = False
         self.request()
 
     def rotate(self, event):
-        if self.stroke_from is not None:
+        if self.painting:
+            self.pointer = (event.x, event.y)
+            x, y = self.last_paint
+            if (event.x - x) ** 2 + (event.y - y) ** 2 >= 64:
+                self.last_paint = (event.x, event.y)
+                self.panel.paint(event.x, event.y)
+        elif self.stroke_from is not None:
             self.drag_stroke(event)
         else:
             self.rotate_camera(event)
@@ -526,6 +558,7 @@ class Workspace:
                 folder, scene, image = self.future.result()
                 if folder == self.folder and self.requested_revision == self.scene_revision:
                     if self.scene is not scene:
+                        self.stale = False
                         self.scene = scene
                         if self.capture is None:
                             self.capture_button.configure(state='normal')
@@ -569,7 +602,7 @@ class Workspace:
             self.requested_folder = self.folder
             self.requested_revision = self.scene_revision
             index = self.mesh_index if self.scene and self.isolated.get() else None
-            self.future = self.pool.submit(self.render, self.folder, self.scene, self.camera, size, self.mode, self.scene_factory, index, self.light_dir)
+            self.future = self.pool.submit(self.render, self.folder, None if self.stale else self.scene, self.camera, size, self.mode, self.scene_factory, index, self.light_dir)
         self.tick = self.win.after(30, self.poll)
 
     def texture_preview(self, _event):
