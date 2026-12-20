@@ -143,6 +143,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'pesfmt/obj.py',
     'pesfmt/preview.py',
     'pesfmt/vertex.py',
+    'tools/benchmark.py',
     'tools/hair_gallery.py',
     'tools/import_flame.py',
     'tools/install_update.py',

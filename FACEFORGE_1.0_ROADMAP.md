@@ -104,8 +104,8 @@ IMPLEMENTED = funktionsfähig; PARTIAL = unvollständig; IMPROVE = funktioniert,
 ## 4. Duplikate und Überlappungen
 | Nr. | Befund | Empfehlung |
 |---|---|---|
-| D1 | Vier Undo/Redo-Implementierungen: `editor.py` (Parameterverlauf), `sculpt.py`, `touch_panel.py`, `workspace.py` | Gemeinsames Verlaufsmodell prüfen (`commands.py` ist bereits der typisierte Ansatz); vorsichtig wegen `touch_panel.py` (byte-identisch zu v0.51.0 halten, Updater-Falle) → Zusammenführung nur über neue Datei/Adapter |
-| D2 | Touch-up-Regler im Dialog (`tools/touchup.py`, `sliders.py`) und im 3D-Fenster (`touch_panel.py`) | gemeinsame Regler-Definition, UI getrennt lassen |
+| D1 | **Geklärt (0.60-Prüfung): kein Handlungsbedarf.** Parameter-Undo/Redo nutzt bereits eine Klasse (`editor.History`) in `FaceForge.pyw` (2×) und `touch_panel.py`. `sculpt.py` hat einen eigenen Mesh-Diff-Stapel (anderer Datentyp, kein Parameterzustand), `workspace.undo()` ist nur ein Weiterleiter. Zusammenlegen würde Risiko ohne Nutzen bringen. | belassen; Audit-Annahme „vier Implementierungen“ war zu grob |
+| D2 | **Geklärt: bereits eine Quelle.** Regler, Bereiche und Grenzen stehen nur in `editor.CONTROLS` (`COLOUR_CONTROLS`/`SHAPE_CONTROLS`); Dialog, `touch_panel.py` und `tools/touchup.py` importieren sie. Nur die UI-Aufbauten sind getrennt (bewusst: Dialog vs. 3D-Tab). | belassen |
 | D3 | `FaceForge.pyw` (4.391 Zeilen) bündelt UI und Ablauf; `pages.py`/`shell.py` zeigen die Richtung | schrittweise Auslagerung bei jedem Meilenstein, kein Big-Bang |
 | D4 | DE/EN im Dict `T`, übrige Sprachen in JSON (zwei Quellen) | bewusst festgelegt (Festlegung); nicht ändern, aber Konsistenztest für fehlende Schlüssel in allen 27 Sprachen ergänzen |
 | D5 | Mehrere ältere Pläne in `docs/` | durch dieses Dokument ersetzt als Planungsquelle; Querverweise statt Kopien |
@@ -132,7 +132,7 @@ Die Roadmap-Meilensteine des Master-Prompts bleiben die Richtung, mit Anpassunge
 | Version | Inhalt | Anmerkung |
 |---|---|---|
 | 0.52.1 (optional) | Hilfetexte Galerie/3D/Drag-and-drop, Fixes aus offenen Punkten (Wangenflecken, Studio-Design-Sichtung) | Zustimmung nötig |
-| 0.60 (in Arbeit) | Architektur-Aufräumen (D1–D4), 3D-Workspace + Sculpting-Verbesserungen, Messbasis für Performance, A/B-Vergleich. **Erledigt:** Original-Vergleich im 3D-Fenster (Checkbox, `workspace.py`, Test), Sprachschlüssel-Test `tests/test_languages.py` (25 Sprachen, Schlüssel + Platzhalter). **Befund:** `missing_ids` ist in allen 25 Sprachen ohne `{n}` (Textabweichung zu DE/EN, bekannte Ausnahme im Test, später übersetzen) | baut auf `workspace`, `sculpt`, `commands` |
+| 0.60 (in Arbeit) | Architektur-Aufräumen (D1/D2 geprüft: schon zentral; offen D3, D4), 3D-Workspace + Sculpting-Verbesserungen, Messbasis für Performance, A/B-Vergleich. **Erledigt:** Messbasis `tools/benchmark.py` (Ladezeit, Renderzeit je Modus/Größe, Speicher; nur lesend; Referenz Face 17645: 4.105 Vertices, 6.182 Dreiecke, textured 144 ms @256 / 529 ms @512, solid 36 / 126 ms, Spitzenspeicher ~84 MB; Messung auf Nutzer-PC, nur eine Probe), Original-Vergleich im 3D-Fenster (Checkbox, `workspace.py`, Test), Sprachschlüssel-Test `tests/test_languages.py` (25 Sprachen, Schlüssel + Platzhalter). **Befund:** `missing_ids` ist in allen 25 Sprachen ohne `{n}` (Textabweichung zu DE/EN, bekannte Ausnahme im Test, später übersetzen) | baut auf `workspace`, `sculpt`, `commands` |
 | 0.65 | Hair & Beard Composer | erst Material-/Bone-Untersuchung an realen Faces |
 | 0.70 | UV/Texture Studio (Ebenen, PNG-Overlay) | Basis `ftex`, `phototex`, `retouch` |
 | 0.75 | Player Composer | Body/Accessoires nur nach Formatprüfung |
