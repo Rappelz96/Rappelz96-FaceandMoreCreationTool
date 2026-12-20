@@ -248,3 +248,9 @@ Vor Schritt 3 ist ein In-Game-Test des Nutzers an einem handgebauten Face nötig
 - 2.291 lesbar; 4 Fehler (1684, 46536, 51527, 919) mit demselben `need at least one array to concatenate` wie 177862 in fa6 – gemeinsame Ursache (vermutlich Haar-Modell ohne Skin-Mesh), nicht untersucht.
 - Bart erkannt bei 607 Faces (26 %): 302 eigenes Mesh, 289 gemischt, 16 beides. Verdacht auf Fehlzuordnung (≥150 Dreiecke): 32 Faces (1,4 %), 6 ohne jeden Treffer (31378, 33079, 4614, 46984, 58509, 60903).
 - Über alle drei Packs (6.952 Faces): Bart erkannt bei ~26 %, Verdachtsquote 1,2–1,4 % – stabil.
+
+### 13.5 Verfeinerung der Bart-Erkennung (Teile-Ansicht, `beard_triangles(..., refine=True)`)
+- Zusätzlich zur Karten-Erkennung werden Dreiecke im Unterkiefer-Bereich (unter den Ohren, vor ihnen) übernommen, wenn sie *innerhalb dieses Bereichs* mit mindestens 8 hautnahen Seed-Dreiecken zusammenhängen. So wird ein Bart gefunden, der mit Koteletten/Haar eine Karte bildet. `trim_beard` (Haar-Transplantation) bleibt bewusst unverändert (Hash-Vergleich an 3 Faces identisch).
+- Messung über 3 Packs: Faces mit erkanntem Bart 661→712 (fa4), 549→634 (fa6), 607→653 (fa1); die Verdachtsfälle (≥150 Dreiecke außerhalb der Gruppe) sinken auf 0–2 je Pack. Achtung: diese Kennzahl ist jetzt zum Teil kreisförmig (gleiche Region), deshalb zusätzlich Sichtprüfung.
+- Sichtprüfung (11 Faces): 125831, 133363, 128427, 153024, 162718 – kompletter Kinn-/Vollbart jetzt sauber als „Bart“, Haar ohne Bartreste. Grenzfälle: 122143, 122320, 150867 (10–59 Dreiecke, vermutlich Stoppeln bzw. Strähnen am Kinn); Dreadlocks (155662, 169748): Bart-Anteile in mehreren Meshes, optisch nicht eindeutig. Kein In-Game-Test.
+

@@ -75,7 +75,7 @@ def split(head, ref_uv=None):
             if ears is None:
                 groups['hair'].append((part, keep))
                 continue
-            beard = beard_triangles(face.model(HAIR_MODEL).meshes[part.mesh], ears[2], ears[0], ears[1])
+            beard = beard_triangles(face.model(HAIR_MODEL).meshes[part.mesh], ears[2], ears[0], ears[1], refine=True)
             groups['hair'].append((part, keep & ~beard))
             groups['beard'].append((part, keep & beard))
     result = []

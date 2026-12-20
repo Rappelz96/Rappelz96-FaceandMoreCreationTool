@@ -135,6 +135,35 @@ def _beard_cards(pos, tri, seeds, upper_y):
     return drop
 
 
+def _beard_regions(tri, region, seeds, minimum=8):
+    """Triangles of the lower-face region that are connected, inside that region, to at least `minimum`
+    skin-near seed triangles.  Finds beards that hang together with sideburns or hair, which the
+    whole-card test misses because such a card also reaches above the ears."""
+    live = (tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 2] != tri[:, 0])
+    part = np.flatnonzero(region & live)
+    found = np.zeros(len(tri), bool)
+    if not (seeds[part]).any():
+        return found
+    parent = {}
+
+    def root(vertex):
+        parent.setdefault(vertex, vertex)
+        while parent[vertex] != vertex:
+            parent[vertex] = parent[parent[vertex]]
+            vertex = parent[vertex]
+        return vertex
+
+    for a, b, c in tri[part].tolist():
+        a = root(a)
+        parent[root(b)] = a
+        parent[root(c)] = a
+    label = np.array([root(a) for a in tri[part, 0].tolist()])
+    seeded = np.unique(label[seeds[part]], return_counts=True)
+    good = set(seeded[0][seeded[1] >= minimum].tolist())
+    found[part] = np.isin(label, list(good))
+    return found
+
+
 def ear_points(face_model, model, ref_uv):
     """Skin points under the two ear landmarks, and all skin points of the face and hair model."""
     skin = [m for mod in (face_model, model) for i, m in enumerate(mod.meshes)
@@ -145,9 +174,10 @@ def ear_points(face_model, model, ref_uv):
     return left, right, s_pos
 
 
-def beard_triangles(mesh, s_pos, left, right):
+def beard_triangles(mesh, s_pos, left, right, refine=False):
     """Boolean per triangle of a hair mesh: True where it belongs to a beard card
-    (below the ears, in front of them, close to the skin of the lower face)."""
+    (below the ears, in front of them, close to the skin of the lower face).
+    refine=True also takes beard parts that are connected to sideburns or hair (used by the parts view)."""
     ear_y = (left[1] + right[1]) / 2
     front_z = min(left[2], right[2]) - 0.025
     tri = mesh.triangles.astype(np.int64)
@@ -158,7 +188,10 @@ def beard_triangles(mesh, s_pos, left, right):
     if candidates.any():
         _, gap = _nearest(c[candidates], s_pos)
         seeds[candidates] = gap < 0.020
-    return _beard_cards(pos, tri, seeds, max(left[1], right[1]) + 0.010)
+    found = _beard_cards(pos, tri, seeds, max(left[1], right[1]) + 0.010)
+    if refine:
+        found |= _beard_regions(tri, candidates, seeds)
+    return found
 
 
 def trim_beard(model, face_model, ref_uv):

@@ -48,3 +48,19 @@ class HairPartsTests(TestCase):
         self.assertEqual((scene.part(1), scene.part(2)), ('b', 'g0'))
         del scene.groups                                          # scenes built without groups still work
         self.assertEqual(scene.part(0), 'a')
+
+
+class BeardRegionTests(TestCase):
+    def test_beard_connected_to_sideburn_is_found_only_when_refined(self):
+        from faceforge import hair
+        # one card of 12 triangles: a strip down a "cheek"; its first triangle reaches above the ears
+        pos = np.array([[x, y, 0] for y in range(8) for x in range(2)], float)
+        tri = np.array([t for y in range(6) for t in ([2 * y, 2 * y + 1, 2 * y + 2], [2 * y + 1, 2 * y + 3, 2 * y + 2])])
+        region = np.ones(len(tri), bool)
+        region[:2] = False                                   # the top of the card is above the ear line
+        seeds = region.copy()
+        plain = hair._beard_cards(pos, tri, seeds, upper_y=3.5)
+        self.assertFalse(plain.any())                        # whole card reaches above upper_y
+        found = hair._beard_regions(tri, region, seeds, minimum=4)
+        self.assertEqual(found.tolist(), region.tolist())
+        self.assertFalse(hair._beard_regions(tri, region, seeds, minimum=99).any())
