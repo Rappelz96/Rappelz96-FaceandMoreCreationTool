@@ -189,3 +189,37 @@ Nach Schritt 1–5: `FaceForge.pyw` 3.173 Zeilen (−28 %, gemessen); alles Verb
 5. Je Schritt ein eigener, überprüfbarer Commit; keine Funktionsänderung im selben Commit.
 
 **Nicht Teil von D3:** Umschreiben von `App` in Teilklassen, Änderung der Texte, Änderung der Sprach-Quellen (DE/EN in `T`, 25 Sprachen in `lang/*.json` bleibt festgelegt).
+
+## 13. Untersuchung für 0.65 (Hair & Beard Composer) – Befunde
+
+**Methode und Grenzen:** nur lesend, an 3 echten Faces aus `FaceForge-Ausgabe` (17645, 55909, 91048) plus Code (`hair.py`, `hairmatch.py`, `pesfmt/fmdl.py`). Drei Stichproben sind kein Beleg für alle Faces; In-Game-Verhalten wurde nicht geprüft.
+
+**Aufbau von `hair_high.fmdl`** (alle 3 Faces, 33 Bones):
+| Mesh | Material | Rolle (Befund) |
+|---|---|---|
+| 0 | `fox_skin_mat` (341 V, 572 Dreiecke) | Kopfhaut/Scalp, trägt die Haut-Textur `face_bsm_alp`; immer identisch aufgebaut |
+| 1 | `fox_hair_mat` / `fox_hair_transfer_mat` (1.640–3.236 V, 76–165 Haarkarten) | Haupthaar, Textursatz `hair_parts_*` des Spenders |
+| 2…3 (nicht immer) | `fox_hair_mat` mit Kiefer-/Wangen-Bones, oder `fox_head_shell_mat` | Bart bzw. Haaransatz-Schale (`head_shell`, Textur `face_*`); 55909 hat zusätzlich einen zweiten Textursatz `2hair_parts_*` |
+
+**Was das für den Composer bedeutet**
+1. **Haar und Bart sind keine getrennten Meshes, sondern Karten (zusammenhängende Dreiecksgruppen) innerhalb der Haar-Meshes.** Bereits vorhanden: `hair._beard_cards`/`trim_beard` erkennen Bartkarten geometrisch (unterhalb der Ohren, nahe Unterkiefer-Haut). Das ist die Grundlage zum Trennen – keine neue Erkennung nötig, aber nur für „Bart weg“ erprobt, nicht für „Bart verschieben/tauschen“.
+2. **Alle Skin-/Scalp-Meshes teilen das UV-Layout** (`transplant_hair` setzt 90 % Treffer voraus). Das trägt das heutige Übertragen eines Spender-Haars auf einen anderen Kopf (RBF-Verschiebung, Bones nach Namen aus dem Face-Modell). Ein unabhängiges Verschieben/Drehen/Skalieren von Karten ist rechnerisch einfach (Positionen, Normalen, Tangenten); Gewichte sind 4×uint8 (Summe 255), Haar hängt überwiegend an `sk_head`.
+3. **Bone-Reihenfolge ist je Modell verschieden** (gleiche Bone-*Menge*, andere Reihenfolge; Gewichte verweisen über eine Bone-Gruppe je Mesh, max. 32 Einträge). Beim Mischen zweier Spender muss über **Bone-Namen** neu zugeordnet werden.
+4. **Texturen sind das eigentliche Hindernis beim Kombinieren (Haar von A, Bart von B):** Jeder Spender bringt einen eigenen Atlas (`hair_parts_bsm_alp`, `_nrm`, `_srm`, `_trm`). Zwei Wege: (a) zweites Mesh mit eigenem Material-Satz – Präzedenz im Spiel-Face 55909 (`2hair_parts_*`) –, oder (b) Karten in einen gemeinsamen Atlas umbacken (UV-Neuberechnung, Qualitätsverlust möglich). Weg (a) braucht in `pesfmt/fmdl.py` das Anlegen/Duplizieren von Mesh-, Material-Instanz-, Textur- und Parameter-Records. Der Schreiber leitet die Anzahlen aus den Record-Listen ab (plausibel machbar), **das Hinzufügen von Records ist aber nicht implementiert und nicht getestet**.
+5. **Weitere Fallstricke:** LOD-Bereiche je Mesh (`first_lod_range`), Alpha-/Schatten-Flags je Mesh (`alpha=160`, `shadow`), Vertex-Layouts unterscheiden sich je Mesh (z. B. fehlendes `color`).
+
+**Machbarkeit (Einschätzung, nicht erprobt):**
+| Funktion | Einschätzung |
+|---|---|
+| Haar-/Bart-/Schale-Teile im 3D-Fenster auflisten und einzeln ausblenden | leicht (Meshes und Karten sind lesbar; Mesh-Isolation existiert) |
+| Haar bzw. Bart als Ganzes verschieben/drehen/skalieren, Rückgängig, Speichern als Kopie | mittel (nur Vertexdaten, keine neuen Records; Sculpt-Stapel als Vorbild) |
+| Bart eines anderen Spenders zum Haar kombinieren | schwer (Weg (a) erfordert Record-Erweiterung in `pesfmt` + Bone-Remap + Textur-Satz; In-Game-Test nötig) |
+| Hairline-/Übergangsregler | mittel; Hautmaske liegt im Alpha von `face_bsm_alp` (siehe `scalp.py`) |
+| Kompatibilitätsprüfung | leicht–mittel (Bone-Namen, UV-Layout 90 %, Material-Whitelist `hair_part_material`) |
+
+**Empfohlene Reihenfolge für 0.65**
+1. *Teile-Ansicht* (lesend): Hair-Modell in Haupthaar / Bart / Schale / Haut gliedern und im 3D-Fenster getrennt anzeigen (nutzt `_beard_cards`). Test an den drei Faces.
+2. *Transform einer Teilgruppe* (Position/Rotation/Skalierung) auf einer Arbeitskopie, mit Verlauf und „Original“-Vergleich; Export nur als Kopie.
+3. *Prototyp Record-Erweiterung* in `pesfmt` (Mesh + Material duplizieren) mit Roundtrip-Test; erst bei Erfolg *Haar/Bart aus zwei Spendern*.
+4. Alles Weitere (Presets, Hairline-Regler) danach.
+Vor Schritt 3 ist ein In-Game-Test des Nutzers an einem handgebauten Face nötig, weil Engine-Grenzen (Meshanzahl, Alpha-Sortierung) nicht aus den Dateien ableitbar sind.
