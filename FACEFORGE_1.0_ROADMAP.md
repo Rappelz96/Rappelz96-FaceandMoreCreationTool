@@ -300,3 +300,23 @@ Vor Schritt 3 ist ein In-Game-Test des Nutzers an einem handgebauten Face nötig
 - Folgerung/Änderung: Grenzen gesenkt auf Größe 95–105 %, Verschieben ±5 mm, Neigen/Drehen ±5° (`hair_transform.LIMITS`, Regler, Test); Warntext `hair_adjust_warn` in 27 Sprachen im Regler-Block. Offene Idee: Skalierung nach Abstand zu den Knochen/Kiefer gewichten oder Schnurrbart ausnehmen; Skinning-Gewichte mitführen (eigener Schritt, braucht weitere In-Game-Tests).
 - Nutzerdaten: Test-Faces liegen in `Desktop\mein face tool\Bart-Test`; im Spiel ist wieder das Original (Prüfsumme gleich) eingespielt.
 
+
+## 15. Plan 0.65 Schritt 3 – Anpassung an die Haut binden (Abstandsgewichtung) (Plan, noch nichts gebaut)
+
+**Problem (14.3):** Bei +5 % hängt der Schnurrbart-Ausläufer am Mundwinkel vom Gesicht weg; bei +15 % steht der Bart ab. Ursache laut Messung unten: die Transformation wirkt auf alle Vertices gleich stark (nur der Rand Haar/Bart halb), die Wurzeln der Bartkarten verlieren dadurch den Kontakt zur Haut.
+
+**Messung an Face 125831 (nur lesend, Skinning-Daten aus `hair_high.fmdl`):**
+- **Haar** (Mesh 1): alle 2.939 Vertices sind zu 100 % an *einen* Knochen (Kopf, Index 1) gebunden → starr, folgt dem Kopf wie die Haut; reine Verschiebung ist hier unkritisch.
+- **Bart** (Mesh 1, 671 Vertices): im Mittel 3,6 Knochen je Vertex (bis 21 verschiedene Kiefer-/Wangenknochen), Hauptknochen im Mittel nur 61 %; (Mesh 2, 119 Vertices): 2,7 Knochen, 74 %. Der Bart verformt sich also mit Kiefer und Mund. Die Knochenindizes sind slot-lokal (`bone_groups[...].used()`); für diese Messung nur gezählt.
+- Konsequenz: Abstand Bartvertex ↔ Haut ist die Größe, die zählt – bleibt die Wurzel an der Haut, folgt der Bart den gleichen Knochen wie die Haut.
+
+**Entwurf (kleine Schritte, je einzeln getestet):**
+1. **Hautabstand je Vertex** (`hair_transform.skin_gap(positions, skin_points)`): kürzester Abstand zu den Hautvertices von Face- und Hair-Modell (dieselben Punkte wie bei der Bart-Erkennung, `hair.ear_points`/`_nearest`). Rein rechnerisch, mit Test.
+2. **Gewicht nach Abstand:** `w_i = border_weight_i * smoothstep(gap_i / g0)` mit g0 ≈ 3 mm: Wurzeln (Abstand ≈ 0) bleiben stehen, Spitzen folgen der Transformation voll. Wirkt wie „Haarwuchs“ statt „Platte verschieben“. Haar bleibt davon unberührt (starr, wie die Haut), nur Bart bekommt das Gewicht.
+3. **Messbare Grenze statt fester Prozentwerte:** nach der Berechnung den größten *Zuwachs des Hautabstands* (Nachher − Vorher) bestimmen und die Transformation so weit zurücknehmen, dass er ≤ 2 mm bleibt (konfigurierbarer Wert), Anzeige im Regler-Block „max. Abstand zur Haut: x mm“. Damit können die Regler wieder etwas weiter laufen (Ziel: Größe ±10 %), der Schnurrbart-Fall wird abgefangen.
+4. **Prüfung ohne Spiel:** Test an den echten Faces 125831/153024/55909: Abstandsverteilung vorher/nachher, kein Vertex mit Zuwachs > Grenze, Wurzel-Vertices (Abstand < 0,5 mm) bleiben innerhalb 0,1 mm. Danach neuer In-Game-Test mit Güven Yalçın (Replay-Szene mit Schnurrbart am Mundwinkel, Original-Vergleich vorhanden).
+5. **Nicht in diesem Schritt:** Skinning-Gewichte ändern, neue Knochenzuordnung, Haar anderer Spender – nur wenn Schritt 1–4 im Spiel nicht reichen.
+
+**Risiken:** Hautabstand misst nur gegen die Haut des Faces, nicht gegen Zähne/Lippen in der Animation; dünne Karten, deren Wurzel bewusst im Gesicht liegt (negativer Abstand), brauchen eine Untergrenze (Abstand ≥ 0 behandeln). Skalierung ändert Form der Spitzen, nicht die Dichte – sehr große Werte bleiben ungeeignet.
+
+**Reihenfolge:** 1 → 2 → 3 → Tests an echten Faces → In-Game-Test durch den Nutzer → danach erst Release-Vorbereitung 0.65.0. Commit nur nach deiner Freigabe.
