@@ -644,5 +644,11 @@
   "ui_sub_program": "Cherchez et installez les mises à jour ou restaurez une sauvegarde. Aide et crédits sont ici aussi.",
   "ui_sub_editor": "Réglez couleurs et forme ; l’aperçu montre le résultat. Gardez de bons réglages en profil. Appliquer reconstruit depuis l’original : vérifiez ensuite les yeux modifiés.",
   "ui_sub_enhance": "Réglez l’intensité et comparez avant et après. Une copie est enregistrée, votre photo d’origine reste intacte.",
-  "ui_sub_brush": "Cochez «Sculpture», choisissez un pinceau et faites glisser avec le bouton gauche. Taille, force et atténuation dosent l’effet. Enregistrer une copie garde le résultat."
+  "ui_sub_brush": "Cochez «Sculpture», choisissez un pinceau et faites glisser avec le bouton gauche. Taille, force et atténuation dosent l’effet. Enregistrer une copie garde le résultat.",
+  "theme_studio": "Studio · Clair",
+  "theme_studiodark": "Studio · Sombre",
+  "ui_view_gallery": "Galerie",
+  "ui_view_list": "Liste",
+  "drop_none": "Aucune photo trouvée dans les fichiers déposés.",
+  "drop_added": "{n} photo(s) ajoutée(s) par glisser-déposer."
 }

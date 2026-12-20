@@ -1,3 +1,9 @@
+# v0.52.0
+
+- Neue Designs Studio hell/dunkel, Galerie, 3D im Hauptfenster, Drag-and-drop, automatische Reparatur türkiser Hautpixel.
+- New Studio light/dark designs, gallery, 3D in the main window, drag and drop, automatic repair of turquoise skin pixels.
+
+
 # v0.51.1
 
 - Erklärungstexte für Unterfenster, neue Hilfe-Abschnitte, Übersetzungslücken und abgeschnittene Texte behoben.

@@ -101,7 +101,7 @@ class ResourceGraph(ttk.Frame):
         self.background = style.lookup('Panel.TFrame', 'background')
         self.foreground = style.lookup('TLabel', 'foreground')
         self.line = style.lookup('TEntry', 'fieldbackground')
-        light = self.foreground == '#1d2939'
+        light = int(self.foreground[1:3], 16) < 128
         self.colors = ('#1667ad', '#7651b5', '#168052') if light else ('#69bfff', '#bb9cfa', '#57d99c')
         toolbar = ttk.Frame(self, style='Panel.TFrame')
         toolbar.pack(fill='x')

@@ -644,5 +644,11 @@
   "ui_sub_program": "Ieškokite ir diekite naujinimus arba atkurkite kopiją. Čia taip pat žinynas ir autoriai.",
   "ui_sub_editor": "Derinkite spalvas ir formą; peržiūra rodo rezultatą. Gerus nustatymus išsaugokite profiliu. Pritaikius kuriama iš originalo: tada patikrinkite keistas akis.",
   "ui_sub_enhance": "Nustatykite stiprumą ir palyginkite prieš ir po. Įrašoma kopija, originali nuotrauka nekeičiama.",
-  "ui_sub_brush": "Pažymėkite «Formavimas», pasirinkite teptuką ir tempkite kairiuoju mygtuku. Dydis, stiprumas ir slopimas lemia poveikį. Rezultatą išsaugokite kaip kopiją."
+  "ui_sub_brush": "Pažymėkite «Formavimas», pasirinkite teptuką ir tempkite kairiuoju mygtuku. Dydis, stiprumas ir slopimas lemia poveikį. Rezultatą išsaugokite kaip kopiją.",
+  "theme_studio": "Studio · Šviesi",
+  "theme_studiodark": "Studio · Tamsi",
+  "ui_view_gallery": "Galerija",
+  "ui_view_list": "Sąrašas",
+  "drop_none": "Nutemptuose failuose nuotraukų nerasta.",
+  "drop_added": "Pridėta nuotraukų nutempiant: {n}."
 }

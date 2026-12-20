@@ -81,6 +81,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/commands.py',
     'faceforge/eyeshade.py',
     'faceforge/touch_panel.py',
+    'faceforge/dropfiles.py',
     'faceforge/shell.py',
     'faceforge/pages.py',
     'faceforge/photocheck.py',
@@ -295,6 +296,8 @@ def manifest_data(raw, current):
         required = required | {'faceforge/sculpt.py'}
     if latest >= version('0.51.0'):
         required = required | {'faceforge/shell.py', 'faceforge/pages.py'}
+    if latest >= version('0.52.0'):
+        required = required | {'faceforge/dropfiles.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:
         raise InstallerError('invalid', ', '.join(sorted(required - canonical)))
     return raw

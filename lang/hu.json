@@ -644,5 +644,11 @@
   "ui_sub_program": "Frissítéseket kereshet és telepíthet, vagy visszaállíthat mentést. Itt a súgó és a készítők is.",
   "ui_sub_editor": "Állítsa a színeket és a formát; az előnézet mutatja az eredményt. A jó beállításokat mentse profilként. Az alkalmazás az eredetiből épít újra: utána nézze meg a módosított szemeket.",
   "ui_sub_enhance": "Állítsa be az erősséget, és hasonlítsa össze előtte és utána. Másolat készül, az eredeti fotó nem változik.",
-  "ui_sub_brush": "Jelölje be a «Formázás» négyzetet, válasszon ecsetet, és húzza a bal gombbal. A méret, erő és lecsengés szabályozza a hatást. Az eredményt másolatként mentheti."
+  "ui_sub_brush": "Jelölje be a «Formázás» négyzetet, válasszon ecsetet, és húzza a bal gombbal. A méret, erő és lecsengés szabályozza a hatást. Az eredményt másolatként mentheti.",
+  "theme_studio": "Studio · Világos",
+  "theme_studiodark": "Studio · Sötét",
+  "ui_view_gallery": "Galéria",
+  "ui_view_list": "Lista",
+  "drop_none": "Nincs fotó a behúzott fájlok között.",
+  "drop_added": "{n} fotó hozzáadva húzással."
 }

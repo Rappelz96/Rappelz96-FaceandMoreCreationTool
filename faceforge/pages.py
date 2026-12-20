@@ -4,6 +4,7 @@ import json
 import logging
 import os
 from pathlib import Path
+import tkinter as tk
 from tkinter import ttk, messagebox
 
 from .shell import card
@@ -90,22 +91,54 @@ class HomePage:
 
 
 class FaceList:
-    """Table of finished faces shared by the 3D and export pages."""
+    """Finished faces as a gallery of preview tiles or as a table (shared by the 3D and export pages)."""
 
-    def __init__(self, parent, app, selectmode):
-        self.app = app
+    TILE = (150, 176)
+
+    def __init__(self, parent, app, selectmode, on_open=None):
+        self.app, self.on_open, self.selectmode = app, on_open, selectmode
+        self.cache = {}
+        self.view = tk.StringVar(value='gallery')
+        self.tiles = {}
         frame = ttk.Frame(parent, style='Panel.TFrame')
         frame.pack(fill='both', expand=True)
-        self.tree = ttk.Treeview(frame, columns=('id', 'name', 'folder'), show='headings', height=9,
+        bar = ttk.Frame(frame, style='Panel.TFrame')
+        bar.pack(fill='x', pady=(0, 6))
+        for key, value in (('ui_view_gallery', 'gallery'), ('ui_view_list', 'list')):
+            ttk.Radiobutton(bar, text=app.t(key), value=value, variable=self.view,
+                            command=self.show_view).pack(side='left', padx=(0, 10))
+        self.body = ttk.Frame(frame, style='Panel.TFrame')
+        self.body.pack(fill='both', expand=True)
+        self.table = ttk.Frame(self.body, style='Panel.TFrame')
+        self.tree = ttk.Treeview(self.table, columns=('id', 'name', 'folder'), show='headings', height=9,
                                  selectmode=selectmode)
         for column, key, width in (('id', 'col_id', 90), ('name', 'col_name', 200), ('folder', 'out', 360)):
             self.tree.heading(column, text=app.t(key).rstrip(':'))
             self.tree.column(column, width=width, minwidth=60, anchor='w')
-        scroll = ttk.Scrollbar(frame, orient='vertical', command=self.tree.yview)
+        scroll = ttk.Scrollbar(self.table, orient='vertical', command=self.tree.yview)
         self.tree.configure(yscrollcommand=scroll.set)
         scroll.pack(side='right', fill='y')
         self.tree.pack(side='left', fill='both', expand=True)
+        self.tree.bind('<<TreeviewSelect>>', lambda _: self.draw(), add='+')
+        self.grid = ttk.Frame(self.body, style='Panel.TFrame')
+        self.canvas = tk.Canvas(self.grid, highlightthickness=0, borderwidth=0, height=300)
+        self.scroll = ttk.Scrollbar(self.grid, orient='vertical', command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self.scroll.set)
+        self.scroll.pack(side='right', fill='y')
+        self.canvas.pack(side='left', fill='both', expand=True)
+        self.canvas.bind('<Configure>', lambda _: self.draw())
+        self.canvas.bind('<Button-1>', self.click)
+        self.canvas.bind('<Control-Button-1>', lambda event: self.click(event, True))
+        self.canvas.bind('<Double-1>', self.double)
+        self.canvas.bind('<MouseWheel>', lambda event: self.canvas.yview_scroll(-1 * (event.delta // 120), 'units'))
         self.rows = {}
+        self.show_view()
+
+    def show_view(self):
+        self.table.pack_forget()
+        self.grid.pack_forget()
+        (self.grid if self.view.get() == 'gallery' else self.table).pack(fill='both', expand=True)
+        self.draw()
 
     def refresh(self):
         selected = set(self.tree.selection())
@@ -114,20 +147,111 @@ class FaceList:
         for pid, row in self.rows.items():
             self.tree.insert('', 'end', iid=pid, values=(pid, row.get('name', ''), row['out']))
         self.tree.selection_set([pid for pid in self.rows if pid in selected])
+        self.draw()
 
     def selected(self):
         return [self.rows[pid] for pid in self.tree.selection() if pid in self.rows]
+
+    # ---------------------------------------------------------------- gallery
+    def thumbnail(self, row):
+        path = os.path.join(row['out'], row['id'] + '_vorschau.png')
+        try:
+            stamp = os.path.getmtime(path)
+        except OSError:
+            return None
+        cached = self.cache.get(path)
+        if cached and cached[0] == stamp:
+            return cached[1]
+        try:
+            from PIL import Image, ImageTk
+            with Image.open(path) as image:
+                image = image.convert('RGB')
+                if image.width > image.height * 2:         # the preview is a strip of views: first one
+                    image = image.crop((0, 0, image.width // 4, image.height))
+                image.thumbnail((self.TILE[0] - 16, self.TILE[0] - 16))
+                photo = ImageTk.PhotoImage(image)
+        except (OSError, ValueError):
+            return None
+        self.cache[path] = (stamp, photo)
+        return photo
+
+    def draw(self):
+        if self.view.get() != 'gallery':
+            return
+        style = ttk.Style(self.canvas)
+        panel = style.lookup('Panel.TFrame', 'background') or '#222'
+        field = style.lookup('Treeview', 'fieldbackground') or panel
+        accent = style.lookup('Accent.TButton', 'background') or '#07f'
+        text = style.lookup('TLabel', 'foreground') or '#fff'
+        dim = style.lookup('Hint.TLabel', 'foreground') or text
+        self.canvas.configure(background=panel)
+        self.canvas.delete('all')
+        self.tiles = {}
+        width, height = self.TILE
+        columns = max(1, (self.canvas.winfo_width() - 4) // (width + 10))
+        selected = set(self.tree.selection())
+        for index, (pid, row) in enumerate(self.rows.items()):
+            x = 4 + (index % columns) * (width + 10)
+            y = 4 + (index // columns) * (height + 10)
+            self.tiles[pid] = (x, y, x + width, y + height)
+            chosen = pid in selected
+            self.canvas.create_rectangle(x, y, x + width, y + height, fill=accent if chosen else field, outline='')
+            photo = self.thumbnail(row)
+            if photo is not None:
+                self.canvas.create_image(x + width // 2, y + 8 + (width - 16) // 2, image=photo)
+            else:
+                self.canvas.create_text(x + width // 2, y + width // 2, text='?', fill=dim, font=('Segoe UI', 28))
+            self.canvas.create_text(x + width // 2, y + width + 2, text=pid, fill='#ffffff' if chosen else text,
+                                    font=('Segoe UI Semibold', 10))
+            name = (row.get('name') or '')[:22]
+            if name:
+                self.canvas.create_text(x + width // 2, y + width + 18, text=name, fill='#ffffff' if chosen else dim,
+                                        font=('Segoe UI', 9))
+        rows = (len(self.rows) + columns - 1) // columns
+        self.canvas.configure(scrollregion=(0, 0, 0, 8 + rows * (height + 10)))
+
+    def tile_at(self, event):
+        x, y = self.canvas.canvasx(event.x), self.canvas.canvasy(event.y)
+        for pid, (x1, y1, x2, y2) in self.tiles.items():
+            if x1 <= x <= x2 and y1 <= y <= y2:
+                return pid
+        return None
+
+    def click(self, event, extend=False):
+        pid = self.tile_at(event)
+        if pid is None:
+            return
+        if extend and self.selectmode == 'extended':
+            chosen = set(self.tree.selection()) ^ {pid}
+        else:
+            chosen = {pid}
+        self.tree.selection_set([item for item in self.rows if item in chosen])
+        self.canvas.focus_set()
+
+    def double(self, event):
+        if self.tile_at(event) is not None and self.on_open:
+            self.on_open()
 
 
 class WorkspacePage:
     def __init__(self, app, frame):
         self.app, self.t = app, app.t
         self.workspace = None
+        self.page = frame
+        self.viewer = ttk.Frame(frame)
+        bar = ttk.Frame(self.viewer)
+        bar.pack(fill='x', padx=8, pady=(8, 0))
+        ttk.Button(bar, text='\u2190 ' + self.t('ui_view_gallery'), command=self.back).pack(side='left')
+        self.title = ttk.Label(bar, style='Section.TLabel')
+        self.title.pack(side='left', padx=12)
+        self.stage = ttk.Frame(self.viewer)
+        self.stage.pack(fill='both', expand=True, padx=8, pady=8)
         outer, body = card(frame, self.t('ui_3d'))
+        self.gallery = outer
         outer.pack(fill='both', expand=True, padx=8, pady=8)
         self.empty = ttk.Label(body, text='', style='CardHint.TLabel')
         self.empty.pack(anchor='w')
-        self.faces = FaceList(body, app, 'browse')
+        self.faces = FaceList(body, app, 'browse', on_open=self.open)
         self.faces.tree.bind('<Double-1>', lambda _: self.open())
         bar = ttk.Frame(body, style='Panel.TFrame')
         bar.pack(fill='x', pady=(8, 0))
@@ -152,10 +276,18 @@ class WorkspacePage:
         folder = os.path.join(selected[0]['out'], selected[0]['id'])
         if self.workspace is None or self.workspace.closed:
             from .workspace import Workspace
-            self.workspace = Workspace(self.app.root, self.t, folder)
+            self.workspace = Workspace(self.stage, self.t, folder, embed=True)
         else:
             self.workspace.set_folder(folder)
-            self.workspace.win.lift()
+        self.title.configure(text=f"{selected[0]['id']}  {selected[0].get('name', '')}".strip())
+        self.gallery.pack_forget()
+        self.viewer.pack(fill='both', expand=True)
+
+    def back(self):
+        if self.workspace is not None and not self.workspace.closed and not self.workspace.may_discard():
+            return
+        self.viewer.pack_forget()
+        self.gallery.pack(fill='both', expand=True, padx=8, pady=8)
 
 
 class ExportPage:

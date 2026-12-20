@@ -644,5 +644,11 @@
   "ui_sub_program": "Otsi ja paigalda uuendusi või taasta varukoopia. Siin on ka abi ja autorid.",
   "ui_sub_editor": "Säti värve ja kuju; eelvaade näitab tulemust. Salvesta head sätted profiilina. Rakendamine ehitab originaalist uuesti: kontrolli siis muudetud silmi.",
   "ui_sub_enhance": "Määra tugevus ja võrdle enne ja pärast. Salvestatakse koopia, algne foto ei muutu.",
-  "ui_sub_brush": "Märgi «Voolimine», vali pintsel ja lohista vasaku nupuga. Suurus, tugevus ja hajumine määravad mõju. Tulemuse säilitad koopiana."
+  "ui_sub_brush": "Märgi «Voolimine», vali pintsel ja lohista vasaku nupuga. Suurus, tugevus ja hajumine määravad mõju. Tulemuse säilitad koopiana.",
+  "theme_studio": "Studio · Hele",
+  "theme_studiodark": "Studio · Tume",
+  "ui_view_gallery": "Galerii",
+  "ui_view_list": "Loend",
+  "drop_none": "Lohistatud failides ei leitud fotosid.",
+  "drop_added": "Lohistamisega lisatud fotosid: {n}."
 }

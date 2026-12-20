@@ -27,7 +27,7 @@ from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.51.1'
+VERSION = '0.52.0'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
@@ -159,6 +159,8 @@ T = {
     'memory_16': ('16 GB', '16 GB'),
     'theme': ('Design:', 'Theme:'),
     'theme_original': ('Original (Graphit/Blau)', 'Original (graphite/blue)'),
+    'theme_studio': ('Studio hell', 'Studio light'),
+    'theme_studiodark': ('Studio dunkel', 'Studio dark'),
     'theme_dark': ('Dunkel', 'Dark'),
     'theme_light': ('Hell', 'Light'),
     'audit_faces': ('Face-Ordner auf Texturen prüfen …', 'Check face folders for textures …'),
@@ -625,6 +627,10 @@ T = {
     'hair_donor_caption': ('Original-Spender {id}', 'Original donor {id}'),
     'hair_donor_pick': ('Wähle eine gültige Spender-ID.', 'Select a valid donor ID.'),
     'working': ('arbeitet …', 'working …'),
+    'drop_none': ('Keine Fotos in den abgelegten Dateien gefunden.', 'No photos found in the dropped files.'),
+    'drop_added': ('{n} Foto(s) per Drag-and-drop hinzugefügt.', '{n} photo(s) added by drag and drop.'),
+    'ui_view_gallery': ('Galerie', 'Gallery'),
+    'ui_view_list': ('Liste', 'List'),
     'ui_sub_general': ('Hier stellst du Sprache, Design, Fenstergröße und den Ton nach dem Erstellen ein. Ein anderes Design oder eine andere Sprache wirkt sofort.',
         'Set the language, design, window size and the sound played after building. A new design or language applies at once.'),
     'ui_sub_paths': ('Lege Player.bin, den Ausgabeordner und deine Face-Ordner fest und speichere. „Prüfen“ findet unvollständige Face-Ordner, der Assistent richtet alles Schritt für Schritt ein.',
@@ -941,6 +947,11 @@ class App:
         from faceforge.project_ui import ProjectManager
         self.projects = ProjectManager(self, os.path.join(HERE, 'Data', 'Projects'))
         self.build_ui()
+        try:
+            from faceforge import dropfiles
+            dropfiles.enable(self.root, self.drop_paths)
+        except ImportError:
+            pass
         self.load_players()
         if self.cfg.get('setup_done'):
             root.after(350, self.projects.recover)
@@ -1074,7 +1085,10 @@ class App:
                    command=lambda: webbrowser.open(DONATE_URL)).pack(side='left', padx=(0, 4))
         ttk.Button(actions, text=self.t('credits'), command=self.show_credits).pack(side='left')
         ttk.Label(right, text=self.t('donate_hint'), style='HeadVer.TLabel').pack(anchor='e')
-        tk.Frame(parent, height=2, bg=C_ACCENT).pack(fill='x')
+        if self.cfg.get('theme') in ('studio', 'studiodark'):
+            tk.Frame(parent, height=1, bg=C_LINE).pack(fill='x')
+        else:
+            tk.Frame(parent, height=2, bg=C_ACCENT).pack(fill='x')
 
     def show_credits(self):
         win = tk.Toplevel(self.root)
@@ -1170,6 +1184,22 @@ class App:
         if page:
             page.refresh()
             self._schedule_main_scroll()
+
+    def drop_paths(self, paths):
+        """Photos or folders dragged from Explorer onto the window."""
+        photos = []
+        for path in paths:
+            if os.path.isdir(path):
+                photos += [os.path.join(path, fn) for fn in sorted(os.listdir(path)) if fn.lower().endswith(PHOTO_TYPES)]
+            elif path.lower().endswith(PHOTO_TYPES):
+                photos.append(path)
+        if not photos:
+            self.log(self.t('drop_none'))
+            return
+        self.sidebar.show('editor')
+        for path in sorted(photos, key=lambda p: any(w in self.SIDE_WORDS for w in self._name_words(p))):
+            self.add_row(os.path.normpath(path))
+        self.log(self.t('drop_added', n=len(photos)))
 
     def quick_add(self):
         self.sidebar.show('editor')
@@ -1514,7 +1544,7 @@ class App:
         self.faces_box.pack(side='left', expand=True, fill='both')
         self.faces_box.insert('1.0', '\n'.join(self.cfg['faces']))
         ttk.Label(general, text=self.t('theme')).grid(row=1, column=0, sticky='w', pady=(10, 2))
-        theme_keys = ('cyber', 'original', 'dark', 'light')
+        theme_keys = ('cyber', 'studio', 'studiodark', 'original', 'dark', 'light')
         self.theme_labels = {self.t('theme_' + k): k for k in theme_keys}
         selected_theme = self.cfg.get('theme', 'cyber')
         if selected_theme not in theme_keys:

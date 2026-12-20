@@ -13,12 +13,18 @@ LOG = logging.getLogger(__name__)
 
 
 class Workspace:
-    def __init__(self, parent, translate, folder, roots=()):
+    def __init__(self, parent, translate, folder, roots=(), embed=False):
+        """embed: build into the frame `parent` (the main window's 3D page) instead of a window of its own."""
         self.t = translate
-        self.win = tk.Toplevel(parent)
-        self.win.title('FaceForge · 3D')
-        from .ui_style import apply_window_size
-        apply_window_size(self.win, '1280x800', center=True)
+        self.embedded = embed
+        if embed:
+            self.win = ttk.Frame(parent)
+            self.win.pack(fill='both', expand=True)
+        else:
+            self.win = tk.Toplevel(parent)
+            self.win.title('FaceForge · 3D')
+            from .ui_style import apply_window_size
+            apply_window_size(self.win, '1280x800', center=True)
         self.camera = Camera()
         self.mode = 'textured'
         self.folder = Path(folder)
@@ -149,13 +155,15 @@ class Workspace:
         self.canvas.bind('<ButtonRelease-2>', self.release)
         self.canvas.bind('<Motion>', self.hover)
         self.canvas.bind('<Leave>', self.leave)
+        keys = self.win.winfo_toplevel() if embed else self.win
         for key, action in (('z', self.undo), ('y', self.redo)):
-            self.win.bind(f'<Control-{key}>', lambda _, run=action: run())
-            self.win.bind(f'<Control-{key.upper()}>', lambda _, run=action: run())
-        self.win.protocol('WM_DELETE_WINDOW', self.ask_close)
+            for name in (key, key.upper()):
+                keys.bind(f'<Control-{name}>', lambda _, run=action: self.win.winfo_ismapped() and run(), add='+')
+        if not embed:
+            self.win.protocol('WM_DELETE_WINDOW', self.ask_close)
         self.canvas.bind('<MouseWheel>', self.zoom)
         self.win.bind('<Destroy>', self.close, add='+')
-        self.win.bind('<Escape>', self.escape)
+        (self.win.winfo_toplevel() if embed else self.win).bind('<Escape>', self.escape, add='+')
         from .ui_style import fit_texts
         fit_texts(self.win)
         self.tick = self.win.after(30, self.poll)
@@ -403,7 +411,7 @@ class Workspace:
             self.stroke_from = None
             self.dragging = False
             self.request()
-        else:
+        elif not self.embedded:
             self.ask_close()
 
     def ask_close(self):

@@ -644,5 +644,11 @@
   "ui_sub_program": "Caută și instalează actualizări sau restaurează o copie. Tot aici sunt ajutorul și autorii.",
   "ui_sub_editor": "Reglează culorile și forma; previzualizarea arată rezultatul. Păstrează reglajele bune ca profil. Aplică reconstruiește din original: verifică apoi ochii modificați.",
   "ui_sub_enhance": "Stabilește intensitatea și compară înainte și după. Se salvează o copie, fotografia originală rămâne neschimbată.",
-  "ui_sub_brush": "Bifează «Sculptare», alege o pensulă și trage cu butonul stâng. Mărimea, forța și atenuarea controlează efectul. Salvează o copie pentru a păstra rezultatul."
+  "ui_sub_brush": "Bifează «Sculptare», alege o pensulă și trage cu butonul stâng. Mărimea, forța și atenuarea controlează efectul. Salvează o copie pentru a păstra rezultatul.",
+  "theme_studio": "Studio · Deschisă",
+  "theme_studiodark": "Studio · Închisă",
+  "ui_view_gallery": "Galerie",
+  "ui_view_list": "Listă",
+  "drop_none": "Nu s-au găsit fotografii în fișierele trase.",
+  "drop_added": "{n} fotografie/fotografii adăugate prin tragere."
 }

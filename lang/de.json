@@ -506,5 +506,7 @@
   "3d_png": "PNG speichern (1024)",
   "3d_turntable": "Drehteller",
   "3d_light": "Materialbeleuchtung",
-  "ok": "OK"
+  "ok": "OK",
+  "theme_studio": "Studio · Hell",
+  "theme_studiodark": "Studio · Dunkel"
 }

@@ -644,5 +644,11 @@
   "ui_sub_program": "Hledejte a instalujte aktualizace nebo obnovte zálohu. Najdete tu i nápovědu a autory.",
   "ui_sub_editor": "Upravte barvy a tvar; náhled ukáže výsledek. Dobré nastavení uložte jako profil. Použití sestaví obličej znovu z originálu: pak zkontrolujte upravené oči.",
   "ui_sub_enhance": "Nastavte sílu a porovnejte před a po. Ukládá se kopie, původní fotka se nemění.",
-  "ui_sub_brush": "Zaškrtněte «Tvarování», vyberte štětec a táhněte levým tlačítkem. Velikost, síla a útlum řídí účinek. Výsledek uchováte uložením kopie."
+  "ui_sub_brush": "Zaškrtněte «Tvarování», vyberte štětec a táhněte levým tlačítkem. Velikost, síla a útlum řídí účinek. Výsledek uchováte uložením kopie.",
+  "theme_studio": "Studio · Světlý",
+  "theme_studiodark": "Studio · Tmavý",
+  "ui_view_gallery": "Galerie",
+  "ui_view_list": "Seznam",
+  "drop_none": "V přetažených souborech nejsou žádné fotky.",
+  "drop_added": "Přidáno fotek přetažením: {n}."
 }

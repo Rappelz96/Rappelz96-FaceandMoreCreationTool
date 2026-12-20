@@ -644,5 +644,11 @@
   "ui_sub_program": "Poiščite in namestite posodobitve ali obnovite kopijo. Tu so tudi pomoč in avtorji.",
   "ui_sub_editor": "Prilagodite barve in obliko; predogled pokaže rezultat. Dobre nastavitve shranite kot profil. Uporaba znova zgradi iz izvirnika: nato preverite spremenjene oči.",
   "ui_sub_enhance": "Nastavite moč in primerjajte prej in potem. Shrani se kopija, izvirna fotografija ostane nespremenjena.",
-  "ui_sub_brush": "Označite «Oblikovanje», izberite čopič in vlecite z levim gumbom. Velikost, moč in upadanje določajo učinek. Rezultat ohranite s shranjeno kopijo."
+  "ui_sub_brush": "Označite «Oblikovanje», izberite čopič in vlecite z levim gumbom. Velikost, moč in upadanje določajo učinek. Rezultat ohranite s shranjeno kopijo.",
+  "theme_studio": "Studio · Svetla",
+  "theme_studiodark": "Studio · Temna",
+  "ui_view_gallery": "Galerija",
+  "ui_view_list": "Seznam",
+  "drop_none": "V povlečenih datotekah ni fotografij.",
+  "drop_added": "Dodanih fotografij z vlečenjem: {n}."
 }

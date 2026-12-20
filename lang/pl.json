@@ -644,5 +644,11 @@
   "ui_sub_program": "Wyszukaj i zainstaluj aktualizacje lub przywróć kopię. Tu są też pomoc i autorzy.",
   "ui_sub_editor": "Ustaw kolory i kształt; podgląd pokazuje wynik. Dobre ustawienia zapisz jako profil. Zastosowanie buduje od nowa z oryginału: sprawdź potem zmienione oczy.",
   "ui_sub_enhance": "Ustaw siłę i porównaj przed i po. Zapisywana jest kopia, oryginalne zdjęcie się nie zmienia.",
-  "ui_sub_brush": "Zaznacz «Rzeźbienie», wybierz pędzel i przeciągaj lewym przyciskiem. Rozmiar, siła i zanik sterują efektem. Wynik zachowasz przez zapis kopii."
+  "ui_sub_brush": "Zaznacz «Rzeźbienie», wybierz pędzel i przeciągaj lewym przyciskiem. Rozmiar, siła i zanik sterują efektem. Wynik zachowasz przez zapis kopii.",
+  "theme_studio": "Studio · Jasny",
+  "theme_studiodark": "Studio · Ciemny",
+  "ui_view_gallery": "Galeria",
+  "ui_view_list": "Lista",
+  "drop_none": "Nie znaleziono zdjęć w upuszczonych plikach.",
+  "drop_added": "Dodano zdjęcia (liczba: {n}) przez przeciągnięcie."
 }

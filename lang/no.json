@@ -644,5 +644,11 @@
   "ui_sub_program": "Søk og installer oppdateringer eller gjenopprett en sikkerhetskopi. Hjelp og takk finnes også her.",
   "ui_sub_editor": "Juster farger og form; forhåndsvisningen viser resultatet. Lagre gode innstillinger som profil. Bruk bygger på nytt fra originalen: sjekk endrede øyne etterpå.",
   "ui_sub_enhance": "Still inn styrken og sammenlign før og etter. En kopi lagres, og originalbildet endres ikke.",
-  "ui_sub_brush": "Kryss av for «Forming», velg en pensel og dra med venstre knapp. Størrelse, styrke og uttoning styrer effekten. Med Lagre kopi beholder du resultatet."
+  "ui_sub_brush": "Kryss av for «Forming», velg en pensel og dra med venstre knapp. Størrelse, styrke og uttoning styrer effekten. Med Lagre kopi beholder du resultatet.",
+  "theme_studio": "Studio · Lys",
+  "theme_studiodark": "Studio · Mørk",
+  "ui_view_gallery": "Galleri",
+  "ui_view_list": "Liste",
+  "drop_none": "Fant ingen bilder i filene som ble sluppet.",
+  "drop_added": "{n} bilde(r) lagt til med dra og slipp."
 }

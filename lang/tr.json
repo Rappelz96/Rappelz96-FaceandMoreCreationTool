@@ -644,5 +644,11 @@
   "ui_sub_program": "Güncellemeleri arayıp kurun veya yedeği geri yükleyin. Yardım ve emeği geçenler de burada.",
   "ui_sub_editor": "Renk ve biçimi ayarlayın; önizleme sonucu gösterir. İyi ayarları profil olarak saklayın. Uygula, özgünden yeniden oluşturur: sonra değiştirdiğiniz gözleri denetleyin.",
   "ui_sub_enhance": "Gücü ayarlayıp öncesi ile sonrasını karşılaştırın. Bir kopya kaydedilir, özgün fotoğrafınız değişmez.",
-  "ui_sub_brush": "«Heykel» işaretleyin, fırça seçip sol tuşla sürükleyin. Boyut, güç ve azalma etkiyi belirler. Sonucu kopya kaydederek saklayın."
+  "ui_sub_brush": "«Heykel» işaretleyin, fırça seçip sol tuşla sürükleyin. Boyut, güç ve azalma etkiyi belirler. Sonucu kopya kaydederek saklayın.",
+  "theme_studio": "Studio · Açık",
+  "theme_studiodark": "Studio · Koyu",
+  "ui_view_gallery": "Galeri",
+  "ui_view_list": "Liste",
+  "drop_none": "Bırakılan dosyalarda fotoğraf bulunamadı.",
+  "drop_added": "Sürükle-bırak ile eklenen fotoğraf: {n}."
 }

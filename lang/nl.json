@@ -644,5 +644,11 @@
   "ui_sub_program": "Zoek en installeer updates of zet een back-up terug. Hulp en credits vind je hier ook.",
   "ui_sub_editor": "Pas kleur en vorm aan; het voorbeeld toont het resultaat. Bewaar goede instellingen als profiel. Toepassen bouwt opnieuw vanaf het origineel: controleer daarna gewijzigde ogen.",
   "ui_sub_enhance": "Stel de sterkte in en vergelijk voor en na. Er wordt een kopie opgeslagen, je originele foto blijft gelijk.",
-  "ui_sub_brush": "Vink «Boetseren» aan, kies een penseel en sleep met links. Grootte, sterkte en verloop bepalen het effect. Met Kopie opslaan bewaar je het resultaat."
+  "ui_sub_brush": "Vink «Boetseren» aan, kies een penseel en sleep met links. Grootte, sterkte en verloop bepalen het effect. Met Kopie opslaan bewaar je het resultaat.",
+  "theme_studio": "Studio · Licht",
+  "theme_studiodark": "Studio · Donker",
+  "ui_view_gallery": "Galerij",
+  "ui_view_list": "Lijst",
+  "drop_none": "Geen foto’s gevonden in de gesleepte bestanden.",
+  "drop_added": "{n} foto(’s) toegevoegd via slepen en neerzetten."
 }

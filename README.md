@@ -1,6 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.51.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.52.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.52.0
+
+- Zwei neue Designs „Studio hell“ und „Studio dunkel“ (ruhiger, Apple-inspirierter Stil).
+- Galerie mit Vorschaukacheln, 3D-Ansicht im Hauptfenster, Drag-and-drop von Fotos.
+- Türkise Farbfehler in der Haut werden beim Erstellen automatisch repariert.
 
 ## Neu in V 0.51.1
 

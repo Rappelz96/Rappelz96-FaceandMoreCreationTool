@@ -644,5 +644,11 @@
   "ui_sub_program": "Potražite i instalirajte ažuriranja ili vratite sigurnosnu kopiju. Tu su i pomoć i autori.",
   "ui_sub_editor": "Podesite boje i oblik; pregled pokazuje rezultat. Dobre postavke spremite kao profil. Primjena ponovno gradi iz izvornika: zatim provjerite izmijenjene oči.",
   "ui_sub_enhance": "Postavite jačinu i usporedite prije i poslije. Sprema se kopija, a izvorna fotografija ostaje ista.",
-  "ui_sub_brush": "Označite «Oblikovanje», odaberite kist i povlačite lijevom tipkom. Veličina, jačina i opadanje određuju učinak. Rezultat sačuvajte spremanjem kopije."
+  "ui_sub_brush": "Označite «Oblikovanje», odaberite kist i povlačite lijevom tipkom. Veličina, jačina i opadanje određuju učinak. Rezultat sačuvajte spremanjem kopije.",
+  "theme_studio": "Studio · Svijetla",
+  "theme_studiodark": "Studio · Tamna",
+  "ui_view_gallery": "Galerija",
+  "ui_view_list": "Popis",
+  "drop_none": "U povučenim datotekama nema fotografija.",
+  "drop_added": "Dodano fotografija povlačenjem: {n}."
 }

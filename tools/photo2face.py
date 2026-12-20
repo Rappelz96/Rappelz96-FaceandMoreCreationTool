@@ -379,6 +379,12 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     from faceforge.skinlight import blood, srm_gloss
     tex = Image.fromarray(np.clip(blood(np.asarray(tex, np.float32), ref_uv) + 0.5,
                                   0, 255).astype(np.uint8), 'RGBA')
+    # clearly turquoise pixels are never skin: some photos and donors leave them behind
+    from tools.touchup import fix_speckles, speckle_mask
+    speckles = int(speckle_mask(np.asarray(tex)).sum())
+    if speckles:
+        tex = Image.fromarray(fix_speckles(np.asarray(tex)), 'RGBA')
+        print(f'{pid}: {speckles} türkise Farbfehler in der Haut beseitigt', flush=True)
     # shadows of the photo in the eye sockets: the game would shade them twice
     from faceforge.eyeshade import soften_eye_sockets
     base_skin = Head(base_dir).texture('face_bsm_alp')

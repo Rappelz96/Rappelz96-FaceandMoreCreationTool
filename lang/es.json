@@ -644,5 +644,11 @@
   "ui_sub_program": "Busca actualizaciones, instálalas o recupera una copia. También hay ayuda y créditos.",
   "ui_sub_editor": "Ajusta colores y forma; la vista previa muestra el resultado. Guarda buenos ajustes como perfil. Aplicar reconstruye desde el original: revisa después los ojos cambiados.",
   "ui_sub_enhance": "Ajusta la intensidad y compara antes y después. Se guarda una copia y tu foto original no cambia.",
-  "ui_sub_brush": "Marca «Esculpir», elige un pincel y arrastra con el botón izquierdo. Tamaño, fuerza y caída controlan el efecto. Con Guardar copia conservas el resultado."
+  "ui_sub_brush": "Marca «Esculpir», elige un pincel y arrastra con el botón izquierdo. Tamaño, fuerza y caída controlan el efecto. Con Guardar copia conservas el resultado.",
+  "theme_studio": "Studio · Claro",
+  "theme_studiodark": "Studio · Oscuro",
+  "ui_view_gallery": "Galería",
+  "ui_view_list": "Lista",
+  "drop_none": "No se encontraron fotos en los archivos soltados.",
+  "drop_added": "{n} foto(s) añadida(s) con arrastrar y soltar."
 }

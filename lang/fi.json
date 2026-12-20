@@ -644,5 +644,11 @@
   "ui_sub_program": "Hae ja asenna päivitykset tai palauta varmuuskopio. Täältä löytyvät myös ohje ja tekijät.",
   "ui_sub_editor": "Säädä värejä ja muotoa; esikatselu näyttää tuloksen. Tallenna hyvät asetukset profiiliksi. Käytä rakentaa uudelleen alkuperäisestä: tarkista sitten muutetut silmät.",
   "ui_sub_enhance": "Aseta voimakkuus ja vertaa ennen ja jälkeen. Kopio tallennetaan, eikä alkuperäinen kuva muutu.",
-  "ui_sub_brush": "Valitse «Muovaus», valitse sivellin ja vedä vasemmalla painikkeella. Koko, voimakkuus ja häivytys säätävät vaikutusta. Tallenna tulos kopiona."
+  "ui_sub_brush": "Valitse «Muovaus», valitse sivellin ja vedä vasemmalla painikkeella. Koko, voimakkuus ja häivytys säätävät vaikutusta. Tallenna tulos kopiona.",
+  "theme_studio": "Studio · Vaalea",
+  "theme_studiodark": "Studio · Tumma",
+  "ui_view_gallery": "Galleria",
+  "ui_view_list": "Luettelo",
+  "drop_none": "Pudotetuista tiedostoista ei löytynyt kuvia.",
+  "drop_added": "{n} kuvaa lisätty vetämällä ja pudottamalla."
 }

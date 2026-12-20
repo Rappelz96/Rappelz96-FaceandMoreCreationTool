@@ -506,5 +506,7 @@
   "3d_png": "Save PNG (1024)",
   "3d_turntable": "Turntable",
   "3d_light": "Material lighting",
-  "ok": "OK"
+  "ok": "OK",
+  "theme_studio": "Studio · Light",
+  "theme_studiodark": "Studio · Dark"
 }

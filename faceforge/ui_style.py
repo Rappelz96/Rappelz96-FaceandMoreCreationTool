@@ -7,13 +7,19 @@ PALETTES = {
     'cyber': ('#111923', '#1b2938', '#26384a', '#23c5e5', '#48d5ef', '#f1f6fa', '#a9bac8', '#34495e'),
     'original': ('#151c25', '#202c39', '#29394a', '#147bc9', '#8cd2ff', '#f1f5f9', '#b4c5d5', '#3b5267'),
     'dark': ('#10131c', '#191f2c', '#252e40', '#7957d5', '#d2c3ff', '#f2f4f8', '#bcc6d8', '#404d64'),
+    'studio': ('#f5f5f7', '#ffffff', '#ececf0', '#007aff', '#0066d6', '#1d1d1f', '#6e6e73', '#d2d2d7'),
+    'studiodark': ('#1c1c1e', '#2c2c2e', '#3a3a3c', '#0a84ff', '#6cb0ff', '#f5f5f7', '#a1a1a6', '#48484a'),
     'light': ('#eaf0f6', '#ffffff', '#f7faff', '#155fa0', '#0b528d', '#15243a', '#526173', '#c4d3e2'),
 }
 
 
+LIGHT_THEMES = ('light', 'studio')
+STUDIO_THEMES = ('studio', 'studiodark')
+
+
 def apply(root, theme):
     background, panel, field, accent, glow, text, dim, line = PALETTES.get(theme, PALETTES['cyber'])
-    light = theme == 'light'
+    light = theme in LIGHT_THEMES
     head = '#195b8a' if light else panel
     cyber = theme == 'cyber'
     hover = '#e0edfa' if light else '#223448' if cyber else '#354456'
@@ -96,10 +102,84 @@ def apply(root, theme):
     style.configure('Stat.TLabel', background=panel, foreground=text, font=('Segoe UI Semibold', 22))
     style.configure('Tooltip.TLabel', background=field, foreground=text, padding=(8, 4), borderwidth=1,
                     relief='solid')
+    if theme in STUDIO_THEMES:
+        studio(style, theme, (background, panel, field, accent, glow, text, dim, line), grade)
     if not getattr(root, '_faceforge_chrome', False):
         root.bind_all('<Map>', native_chrome, add='+')
         root._faceforge_chrome = True
     return grade
+
+
+def studio(style, theme, palette, grade):
+    """Calm, Apple-inspired look: flat surfaces, no frames, one blue accent, soft grey controls."""
+    background, panel, field, accent, glow, text, dim, line = palette
+    dark = theme == 'studiodark'
+    side = '#2c2c2e' if dark else '#e8e8ed'
+    soft = '#3a3a3c' if dark else '#e3e3e8'
+    softer = '#48484a' if dark else '#d8d8de'
+    title = ('Segoe UI Semibold', 11)
+    style.configure('.', bordercolor=background, lightcolor=background, darkcolor=background, focuscolor=accent)
+    style.configure('Card.TFrame', background=panel, borderwidth=0)
+    style.configure('Head.TFrame', background=background)
+    style.configure('Head.TLabel', background=background, foreground=text, font=('Segoe UI Semibold', 20))
+    style.configure('HeadSub.TLabel', background=background, foreground=dim)
+    style.configure('HeadVer.TLabel', background=background, foreground=dim)
+    style.configure('Badge.TLabel', background=soft, foreground=text)
+    style.configure('Section.TLabel', foreground=text, font=('Segoe UI Semibold', 13))
+    style.configure('TLabelframe', background=background, borderwidth=0)
+    style.configure('TLabelframe.Label', background=background, foreground=dim, font=('Segoe UI Semibold', 10))
+    style.configure('CardTitle.TLabel', foreground=text, font=('Segoe UI Semibold', 13))
+    style.configure('Status.TLabel', foreground=dim, font=('Segoe UI', 10))
+    style.configure('Metric.TLabel', foreground=text)
+    style.configure('TButton', background=soft, foreground=text, bordercolor=soft, lightcolor=soft, darkcolor=soft,
+                    padding=(11, 6), borderwidth=0, relief='flat')
+    style.map('TButton', background=[('pressed', softer), ('active', softer)], bordercolor=[('focus', accent)],
+              lightcolor=[('active', softer)], darkcolor=[('active', softer)])
+    style.configure('Accent.TButton', background=accent, foreground='white', bordercolor=accent, lightcolor=accent,
+                    darkcolor=accent, padding=(15, 7), font=('Segoe UI Semibold', 10))
+    style.map('Accent.TButton', background=[('disabled', soft), ('pressed', glow), ('active', glow)],
+              foreground=[('disabled', dim)], lightcolor=[('active', glow)], darkcolor=[('active', glow)])
+    style.configure('Danger.TButton', background=soft, foreground=grade['bad'], bordercolor=soft)
+    style.configure('Tile.TButton', background=panel, bordercolor=panel, lightcolor=panel, darkcolor=panel)
+    style.map('Tile.TButton', background=[('active', soft)], bordercolor=[('focus', accent)])
+    style.configure('TileSelected.TButton', background=accent, foreground='white', bordercolor=accent)
+    style.configure('Nav.TFrame', background=side)
+    style.configure('NavBrand.TLabel', background=side, foreground=text, font=('Segoe UI Semibold', 16))
+    style.configure('NavFoot.TLabel', background=side, foreground=dim)
+    style.configure('Nav.TButton', background=side, foreground=text, bordercolor=side, lightcolor=side, darkcolor=side,
+                    padding=(14, 9), borderwidth=0)
+    style.map('Nav.TButton', background=[('active', softer)], lightcolor=[('active', softer)], darkcolor=[('active', softer)])
+    style.configure('NavActive.TButton', background=accent, foreground='white', bordercolor=accent, lightcolor=accent,
+                    darkcolor=accent, padding=(14, 9))
+    style.map('NavActive.TButton', background=[('active', accent)])
+    style.configure('TNotebook.Tab', background=background, foreground=dim, padding=(16, 8), bordercolor=background,
+                    font=title)
+    style.map('TNotebook.Tab', background=[('selected', soft), ('active', soft)], foreground=[('selected', text)])
+    style.configure('TNotebook', borderwidth=0)
+    style.configure('TEntry', fieldbackground=field, bordercolor=field, lightcolor=field, darkcolor=field, padding=6)
+    style.map('TEntry', bordercolor=[('focus', accent)], lightcolor=[('focus', accent)], darkcolor=[('focus', accent)])
+    style.configure('TCombobox', fieldbackground=field, background=soft, bordercolor=field, lightcolor=field,
+                    darkcolor=field, arrowcolor=text, padding=6)
+    style.map('TCombobox', bordercolor=[('focus', accent)], fieldbackground=[('readonly', field)])
+    style.configure('Treeview', background=panel, fieldbackground=panel, bordercolor=panel, rowheight=34)
+    style.configure('Treeview.Heading', background=background, foreground=dim, font=('Segoe UI Semibold', 10),
+                    padding=(10, 8))
+    style.map('Treeview.Heading', background=[('active', soft)])
+    style.map('Treeview', background=[('selected', accent)], foreground=[('selected', 'white')])
+    style.configure('TScrollbar', background=soft, troughcolor=background, bordercolor=background, arrowcolor=dim,
+                    relief='flat')
+    for name in ('Horizontal.TProgressbar', 'Glow.Horizontal.TProgressbar'):
+        style.configure(name, troughcolor=soft, background=accent, bordercolor=soft, lightcolor=accent,
+                        darkcolor=accent, thickness=8)
+    style.configure('TCheckbutton', indicatorbackground=field, indicatorforeground='white', background=background)
+    style.map('TCheckbutton', indicatorbackground=[('selected', accent)])
+    style.configure('TRadiobutton', indicatorbackground=field, indicatorforeground='white')
+    style.map('TRadiobutton', indicatorbackground=[('selected', accent)])
+    style.map('TScrollbar', background=[('disabled', background), ('active', softer), ('!active', soft)],
+              troughcolor=[('!disabled', background)])
+    style.configure('TScale', background=dim, troughcolor=softer, bordercolor=softer, lightcolor=dim, darkcolor=dim)
+    style.map('TScale', background=[('active', text)])
+    style.configure('Tooltip.TLabel', background=soft, borderwidth=0)
 
 
 def native_chrome(event):
@@ -137,6 +217,10 @@ def fit_texts(widget):
             needed = longest // max(1, tkfont.nametofont('TkTextFont', root=widget).measure('0')) + 2
             if needed > int(widget.cget('width')):
                 widget.configure(width=needed)
+        elif kind == 'TButton' and int(widget.cget('width') or 0):
+            needed = len(str(widget.cget('text'))) + 3
+            if needed > int(widget.cget('width')):
+                widget.configure(width=needed)
         elif kind == 'Treeview' and 'headings' in str(widget.cget('show')):
             font = tkfont.Font(root=widget, font=('Segoe UI Semibold', 10))
             for column in widget.cget('columns'):
@@ -157,7 +241,7 @@ def configure_row_stripes(tree):
 
 def configure_status_tags(tree):
     style = ttk.Style(tree)
-    light = style.lookup('TFrame', 'background') == PALETTES['light'][0]
+    light = style.lookup('TFrame', 'background') in {PALETTES[key][0] for key in LIGHT_THEMES}
     ok, warning, error = ('#166534', '#774600', '#a52727') if light else ('#32c878', '#f0b45a', '#ef6b72')
     configure_row_stripes(tree)
     for name, colour in (('OK', ok), ('WARNING', warning), ('ERROR', error), ('new', warning),

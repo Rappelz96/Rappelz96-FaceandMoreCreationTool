@@ -644,5 +644,11 @@
   "ui_sub_program": "Cerca e installa aggiornamenti o ripristina un backup. Qui trovi anche guida e crediti.",
   "ui_sub_editor": "Regola colori e forma; l’anteprima mostra il risultato. Salva le buone impostazioni come profilo. Applica ricostruisce dall’originale: poi controlla gli occhi modificati.",
   "ui_sub_enhance": "Imposta l’intensità e confronta prima e dopo. Viene salvata una copia, la foto originale resta invariata.",
-  "ui_sub_brush": "Spunta «Scultura», scegli un pennello e trascina col tasto sinistro. Dimensione, forza e sfumatura regolano l’effetto. Con Salva copia conservi il risultato."
+  "ui_sub_brush": "Spunta «Scultura», scegli un pennello e trascina col tasto sinistro. Dimensione, forza e sfumatura regolano l’effetto. Con Salva copia conservi il risultato.",
+  "theme_studio": "Studio · Chiaro",
+  "theme_studiodark": "Studio · Scuro",
+  "ui_view_gallery": "Galleria",
+  "ui_view_list": "Elenco",
+  "drop_none": "Nessuna foto trovata nei file trascinati.",
+  "drop_added": "{n} foto aggiunta/e con il trascinamento."
 }

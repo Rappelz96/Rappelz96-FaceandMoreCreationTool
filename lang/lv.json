@@ -644,5 +644,11 @@
   "ui_sub_program": "Meklējiet un instalējiet atjauninājumus vai atjaunojiet kopiju. Šeit ir arī palīdzība un autori.",
   "ui_sub_editor": "Pielāgojiet krāsas un formu; priekšskatījums rāda rezultātu. Labus iestatījumus saglabājiet kā profilu. Lietošana veido no oriģināla: pēc tam pārbaudiet mainītās acis.",
   "ui_sub_enhance": "Iestatiet stiprumu un salīdziniet pirms un pēc. Tiek saglabāta kopija, oriģinālais foto nemainās.",
-  "ui_sub_brush": "Atzīmējiet «Veidošana», izvēlieties otu un velciet ar kreiso pogu. Izmērs, spēks un kritums nosaka efektu. Rezultātu saglabājiet kā kopiju."
+  "ui_sub_brush": "Atzīmējiet «Veidošana», izvēlieties otu un velciet ar kreiso pogu. Izmērs, spēks un kritums nosaka efektu. Rezultātu saglabājiet kā kopiju.",
+  "theme_studio": "Studio · Gaišs",
+  "theme_studiodark": "Studio · Tumšs",
+  "ui_view_gallery": "Galerija",
+  "ui_view_list": "Saraksts",
+  "drop_none": "Nomestajos failos nav foto.",
+  "drop_added": "Pievienoti foto ar vilkšanu: {n}."
 }

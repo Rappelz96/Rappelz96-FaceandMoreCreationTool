@@ -644,5 +644,11 @@
   "ui_sub_program": "Søg og installér opdateringer eller gendan en sikkerhedskopi. Hjælp og credits findes også her.",
   "ui_sub_editor": "Justér farver og form; visningen viser resultatet. Gem gode indstillinger som profil. Anvend bygger igen fra originalen: tjek ændrede øjne bagefter.",
   "ui_sub_enhance": "Indstil styrken og sammenlign før og efter. En kopi gemmes, og dit originale foto ændres ikke.",
-  "ui_sub_brush": "Sæt hak i «Formning», vælg en pensel og træk med venstre knap. Størrelse, styrke og aftoning styrer effekten. Med Gem kopi beholder du resultatet."
+  "ui_sub_brush": "Sæt hak i «Formning», vælg en pensel og træk med venstre knap. Størrelse, styrke og aftoning styrer effekten. Med Gem kopi beholder du resultatet.",
+  "theme_studio": "Studio · Lys",
+  "theme_studiodark": "Studio · Mørk",
+  "ui_view_gallery": "Galleri",
+  "ui_view_list": "Liste",
+  "drop_none": "Ingen fotos fundet i de slupne filer.",
+  "drop_added": "{n} foto(s) tilføjet med træk og slip."
 }

@@ -644,5 +644,11 @@
   "ui_sub_program": "Sök och installera uppdateringar eller återställ en säkerhetskopia. Här finns även hjälp och tack.",
   "ui_sub_editor": "Justera färg och form; förhandsvisningen visar resultatet. Spara bra inställningar som profil. Verkställ bygger om från originalet: kontrollera ändrade ögon efteråt.",
   "ui_sub_enhance": "Ställ in styrkan och jämför före och efter. En kopia sparas och ditt originalfoto ändras inte.",
-  "ui_sub_brush": "Kryssa i «Skulptering», välj pensel och dra med vänster knapp. Storlek, styrka och avtoning styr effekten. Med Spara kopia behåller du resultatet."
+  "ui_sub_brush": "Kryssa i «Skulptering», välj pensel och dra med vänster knapp. Storlek, styrka och avtoning styr effekten. Med Spara kopia behåller du resultatet.",
+  "theme_studio": "Studio · Ljust",
+  "theme_studiodark": "Studio · Mörkt",
+  "ui_view_gallery": "Galleri",
+  "ui_view_list": "Lista",
+  "drop_none": "Inga foton hittades i de släppta filerna.",
+  "drop_added": "{n} foto(n) tillagda med dra och släpp."
 }
