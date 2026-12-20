@@ -1,6 +1,11 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.60.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.65.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.65.0
+
+- 3D-Fenster: Teile-Ansicht (Kopfhaut, Haar, Bart getrennt sichtbar) und Block „Haar / Bart anpassen“ (Experiment: nur kleine Änderungen, Abstand zur Haut wird begrenzt).
+- Bessere Bart-Erkennung, auch bei Bärten, die mit Koteletten zusammenhängen.
 
 ## Neu in V 0.60.0
 

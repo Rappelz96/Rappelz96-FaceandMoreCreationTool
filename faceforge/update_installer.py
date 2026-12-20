@@ -309,6 +309,8 @@ def manifest_data(raw, current):
     if latest >= version('0.60.0'):
         required = required | {'faceforge/texts.py', 'faceforge/language.py', 'faceforge/options.py',
                                'faceforge/settings.py', 'faceforge/setup_wizard.py'}
+    if latest >= version('0.65.0'):
+        required = required | {'faceforge/hair_parts.py', 'faceforge/hair_transform.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:
         raise InstallerError('invalid', ', '.join(sorted(required - canonical)))
     return raw

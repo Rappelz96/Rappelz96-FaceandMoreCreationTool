@@ -1,3 +1,9 @@
+# v0.65.0
+
+- Neu: Teile-Ansicht im 3D-Fenster (Kopfhaut, Haar, Bart getrennt sichtbar); Bart und Haar lassen sich auf einer Arbeitskopie leicht anpassen (Experiment, im Spiel nur an einem Face geprüft); Bart-Erkennung auch für Bärte, die mit Koteletten zusammenhängen.
+- New: parts view in the 3D window (scalp, hair, beard shown separately); hair and beard can be adjusted slightly on a working copy (experimental, checked in the game on one face only); beard detection also for beards connected to sideburns.
+
+
 # v0.60.0
 
 - Neu: Haken „Original“ im 3D-Fenster zeigt den gespeicherten Stand; neuer Hilfe-Abschnitt zu Galerie, 3D im Hauptfenster und Drag-and-drop; Messwerkzeug; Hauptprogramm aufgeteilt (Verhalten unverändert).
