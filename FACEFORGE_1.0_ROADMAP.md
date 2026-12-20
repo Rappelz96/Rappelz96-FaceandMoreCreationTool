@@ -47,7 +47,7 @@ IMPLEMENTED = funktionsfähig; PARTIAL = unvollständig; IMPROVE = funktioniert,
 | Sculpting MOVE/SMOOTH/INFLATE/FLATTEN, Symmetrie (x=0), Undo | IMPLEMENTED | `sculpt.py`, `test_sculpt` |
 | GPU-Rendering | MISSING | `performance.py` nutzt GPU nur für ONNX/OpenCV |
 | Hair/Beard-Mesh-Manipulation | MISSING | nur Spenderwechsel |
-| Kamera-/Viewport-Presets | IMPLEMENTED | `VIEWS`/`view()`/Reset in `workspace.py` (im 0.60-Audit bestätigt); Original-Vergleich (A/B) gebaut, Sichtprüfung im Fenster offen |
+| Kamera-/Viewport-Presets | IMPLEMENTED | `VIEWS`/`view()`/Reset in `workspace.py` (im 0.60-Audit bestätigt); Original-Vergleich (A/B) gebaut; am echten Face im Tk-Fenster per Skript geprüft (Original = Ausgangsbild, gesculptet ≠ Original, Pinsel im Vergleich gesperrt, Face-Dateien unverändert); Bedienung per Maus nicht geprüft |
 | Skelett/Weights anzeigen | MISSING | |
 
 ### C Hair & Beard Composer
