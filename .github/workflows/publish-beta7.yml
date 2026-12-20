@@ -52,7 +52,7 @@ jobs:
           & .\tools\build_update_bootstrap.ps1 -Destination $starter
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Rebase the complete Windows package on the Beta 6 runtime
+      - name: Rebase the complete Windows package on the Beta 5 runtime
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,11 +60,11 @@ jobs:
           $download = Join-Path $env:RUNNER_TEMP 'base-download'
           $extract = Join-Path $env:RUNNER_TEMP 'base-extract'
           New-Item -ItemType Directory -Force -Path $download, $extract | Out-Null
-          gh release download v0.50.0b6 --repo Rappelz96/Rappelz96-FaceandMoreCreationTool --pattern 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Windows.zip' --dir $download
+          gh release download v0.50.0b5 --repo Rappelz96/Rappelz96-FaceandMoreCreationTool --pattern 'Rappelz96-FaceandMoreCreationTool-v0.50.0b5-Windows.zip' --dir $download
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Expand-Archive -LiteralPath (Join-Path $download 'Rappelz96-FaceandMoreCreationTool-v0.50.0b6-Windows.zip') -DestinationPath $extract
+          Expand-Archive -LiteralPath (Join-Path $download 'Rappelz96-FaceandMoreCreationTool-v0.50.0b5-Windows.zip') -DestinationPath $extract
           $script = Get-ChildItem -LiteralPath $extract -Filter 'FaceForge.pyw' -File -Recurse | Select-Object -First 1
-          if (-not $script) { throw 'FaceForge.pyw was not found inside the Beta 6 Windows package.' }
+          if (-not $script) { throw 'FaceForge.pyw was not found inside the Beta 5 Windows package.' }
           $appRoot = $script.Directory.FullName
           $update = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.50.0b7-Update.zip'
           python tools/install_update.py $update --root $appRoot --expected 0.50.0b7
