@@ -122,6 +122,33 @@ def native_chrome(event):
             pass
 
 
+def fit_texts(widget):
+    """Widen comboboxes and table columns so that translated texts are not cut off."""
+    from tkinter import font as tkfont
+    try:
+        kind = widget.winfo_class()
+        if kind == 'TCombobox':
+            font = tkfont.nametofont(str(widget.cget('font') or 'TkTextFont'), root=widget)
+            style_font = ttk.Style(widget).lookup('TCombobox', 'font') or ttk.Style(widget).lookup('.', 'font')
+            if style_font:
+                font = tkfont.Font(root=widget, font=style_font)
+            values = [str(value) for value in (*widget.tk.splitlist(widget.cget('values')), widget.get())]
+            longest = max(map(font.measure, values), default=0)
+            needed = longest // max(1, tkfont.nametofont('TkTextFont', root=widget).measure('0')) + 2
+            if needed > int(widget.cget('width')):
+                widget.configure(width=needed)
+        elif kind == 'Treeview' and 'headings' in str(widget.cget('show')):
+            font = tkfont.Font(root=widget, font=('Segoe UI Semibold', 10))
+            for column in widget.cget('columns'):
+                needed = font.measure(widget.heading(column, 'text')) + 24
+                if needed > widget.column(column, 'width'):
+                    widget.column(column, width=needed, minwidth=needed)
+        for child in widget.winfo_children():
+            fit_texts(child)
+    except tk.TclError:
+        pass
+
+
 def configure_row_stripes(tree):
     style = ttk.Style(tree)
     tree.tag_configure('row_even', background=style.lookup('Treeview', 'fieldbackground'))

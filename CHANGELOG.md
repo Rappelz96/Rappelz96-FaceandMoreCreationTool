@@ -1,3 +1,9 @@
+# v0.51.1
+
+- Erklärungstexte für Unterfenster, neue Hilfe-Abschnitte, Übersetzungslücken und abgeschnittene Texte behoben.
+- Explanations for subwindows, new help sections, translation gaps and cut-off texts fixed.
+
+
 # v0.50.1
 
 - **Dunkle Augen bei neu erstellten Faces:** Schatten aus dem Foto in den Augenhöhlen werden beim Erstellen aufgehellt. Bereits erstellte Faces dafür neu erstellen.

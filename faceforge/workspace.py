@@ -74,6 +74,10 @@ class Workspace:
                         command=self.request).pack(side='left')
         brush = ttk.Frame(self.win, padding=(6, 0, 6, 4))
         brush.pack(fill='x')
+        explain = ttk.Label(self.win, text=self.t('ui_sub_brush'), style='Hint.TLabel', padding=(10, 0, 10, 4),
+                            justify='left')
+        explain.pack(fill='x')
+        explain.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
         ttk.Checkbutton(brush, text=self.t('sculpt_mode'), variable=self.sculpt_on,
                         command=self.toggle_sculpt).pack(side='left', padx=4)
         brush_box = ttk.Combobox(brush, textvariable=self.brush, values=list(self.brushes),
@@ -145,6 +149,8 @@ class Workspace:
         self.canvas.bind('<MouseWheel>', self.zoom)
         self.win.bind('<Destroy>', self.close, add='+')
         self.win.bind('<Escape>', self.escape)
+        from .ui_style import fit_texts
+        fit_texts(self.win)
         self.tick = self.win.after(30, self.poll)
 
     @staticmethod

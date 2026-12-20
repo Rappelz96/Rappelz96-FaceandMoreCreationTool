@@ -1,6 +1,11 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.51.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.51.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.51.1
+
+- Erklärungstexte für Einstellungs-Reiter, Face-Pack-Verwaltung, Regler-Editor und 3D-Pinsel, dazu neue Hilfe-Abschnitte (27 Sprachen).
+- Übersetzungslücken geschlossen, abgeschnittene Texte behoben.
 
 ## Neu in V 0.51 – Modern UI Edition
 

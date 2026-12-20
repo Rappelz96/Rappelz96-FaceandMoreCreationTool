@@ -27,7 +27,7 @@ from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.51.0'
+VERSION = '0.51.1'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
@@ -625,6 +625,22 @@ T = {
     'hair_donor_caption': ('Original-Spender {id}', 'Original donor {id}'),
     'hair_donor_pick': ('Wähle eine gültige Spender-ID.', 'Select a valid donor ID.'),
     'working': ('arbeitet …', 'working …'),
+    'ui_sub_general': ('Hier stellst du Sprache, Design, Fenstergröße und den Ton nach dem Erstellen ein. Ein anderes Design oder eine andere Sprache wirkt sofort.',
+        'Set the language, design, window size and the sound played after building. A new design or language applies at once.'),
+    'ui_sub_paths': ('Lege Player.bin, den Ausgabeordner und deine Face-Ordner fest und speichere. „Prüfen“ findet unvollständige Face-Ordner, der Assistent richtet alles Schritt für Schritt ein.',
+        'Set Player.bin, the output folder and your face folders, then save. The check finds incomplete face folders and the wizard sets everything up step by step.'),
+    'ui_sub_packs': ('Face-Packs sind Sammlungen vorhandener Gesichter. Lege fest, wann neue Packs gesucht und eingelesen werden und wie viele aktiv sein dürfen. Je mehr Faces eingelesen sind, desto besser die Vorschläge.',
+        'Face packs are collections of existing faces. Choose when new packs are found and imported and how many may be active. The more faces are imported, the better the suggestions.'),
+    'ui_sub_performance': ('Wähle CPU oder GPU und begrenze Threads, Cache und Speicher. Der Energiesparmodus schont den PC, der Performance-Monitor zeigt die Auslastung.',
+        'Choose CPU or GPU and limit threads, cache and memory. Energy saving spares the PC and the performance monitor shows the load.'),
+    'ui_sub_program': ('Hier suchst du nach Updates, installierst sie oder stellst eine Sicherung wieder her. Außerdem findest du Hilfe und Credits.',
+        'Look for updates, install them or restore a backup here. Help and credits are here too.'),
+    'ui_sub_editor': ('Regle Farben und Form, die Vorschau zeigt das Ergebnis. Gute Einstellungen sicherst du als Profil. „Anwenden“ baut vom Original neu auf, prüfe danach geänderte Augen.',
+        'Adjust colours and shape; the preview shows the result. Keep good settings as a profile. Apply rebuilds from the original, so check changed eyes afterwards.'),
+    'ui_sub_enhance': ('Stelle die Stärke ein und vergleiche Vorher und Nachher. Gespeichert wird eine Kopie, dein Originalfoto bleibt unverändert.',
+        'Set the strength and compare before and after. A copy is saved and your original photo stays unchanged.'),
+    'ui_sub_brush': ('Haken bei „Sculpting“ setzen, Pinsel wählen und mit links ziehen. Größe, Stärke und Abfall steuern die Wirkung. Mit „Kopie speichern“ sicherst du das Ergebnis.',
+        'Tick Sculpting, pick a brush and drag with the left button. Size, strength and falloff control the effect. Use Save copy to keep the result.'),
     'ui_home': ('Start & Projekte',
         'Start & Projects'),
     'ui_editor': ('Face Editor',
@@ -1140,11 +1156,15 @@ class App:
         nb.bind('<<NotebookTabChanged>>', self.refresh_page, add='+')
         nb.bind('<<NotebookTabChanged>>', self._schedule_main_scroll, add='+')
         self.root.after(800, self.refresh_page)
+        from faceforge.ui_style import fit_texts
+        fit_texts(self.root)
         self._schedule_main_scroll()
 
     def refresh_page(self, _event=None):
         if not hasattr(self, 'sidebar') or not self.sidebar.winfo_exists():
             return
+        from faceforge.ui_style import fit_texts
+        fit_texts(self.project_notebook)
         page = {'home': self.home_page, 'workspace': self.workspace_page,
                 'export': self.export_page}.get(self.sidebar.current())
         if page:
@@ -1442,12 +1462,20 @@ class App:
                                                                                pady=(8, 0))
 
     def build_settings(self, f):
+        explain = ttk.Label(f, style='Note.TLabel', padding=(10, 0), justify='left')
+        explain.pack(fill='x')
+        explain.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
         categories = ttk.Notebook(f)
         categories.pack(fill='both', expand=True, padx=4, pady=4)
         tabs = {key: ttk.Frame(categories, padding=10) for key in
                 ('general', 'paths', 'packs', 'performance', 'program')}
         for key, frame in tabs.items():
             categories.add(frame, text=self.t('pack_title' if key == 'packs' else 'ui_cat_' + key))
+        names = list(tabs)
+        def describe(_event=None):
+            explain.configure(text=self.t('ui_sub_' + names[categories.index('current')]))
+        categories.bind('<<NotebookTabChanged>>', describe)
+        describe()
         g = tabs['paths']
         g.columnconfigure(1, weight=1)
         general = tabs['general']
@@ -1703,6 +1731,11 @@ class App:
                             ('workspace', 'ui_3d'), ('export', 'ui_export'), ('settings', 'tab_settings')):
             text.insert('end', self.t(title) + '\n', 'area')
             text.insert('end', self.t('ui_intro_' + area) + ' ' + self.t('ui_help_' + area) + '\n\n')
+        for title, area in (('ui_cat_general', 'general'), ('ui_cat_paths', 'paths'), ('pack_title', 'packs'),
+                            ('ui_cat_performance', 'performance'), ('ui_cat_program', 'program'),
+                            ('touchup', 'editor'), ('optimize_img', 'enhance'), ('sculpt_mode', 'brush')):
+            text.insert('end', self.t(title).rstrip(' \u2026.') + '\n', 'area')
+            text.insert('end', self.t('ui_sub_' + area) + '\n\n')
         text.insert('end', self.t('ui_help_keys') + '\n\n')
         for key in ('help_intro', 'help_workflow', 'help_quality', 'help_limits', 'help_troubleshoot', 'tp_help'):
             text.insert('end', self.t(key) + '\n\n')
@@ -2675,6 +2708,8 @@ class App:
         scv.pack(side='left', fill='y')
         side = ttk.Frame(scv, padding=6)
         scv.create_window(0, 0, window=side, anchor='nw')
+        ttk.Label(side, text=self.t('ui_sub_editor'), style='Hint.TLabel', wraplength=290,
+                  justify='left').pack(fill='x', pady=(0, 8))
         def fit_tools(_event=None):
             if not side.winfo_exists():
                 return
@@ -3051,6 +3086,8 @@ class App:
         update_history_buttons()
         dlg.bind('<Control-z>', lambda _: travel(history.undo))
         dlg.bind('<Control-y>', lambda _: travel(history.redo))
+        from faceforge.ui_style import fit_texts
+        dlg.after_idle(fit_texts, dlg)
 
         ttk.Button(box, text=self.t('reset'),
                    command=lambda: restore({key: 0 for key, _, _ in COLOUR_CONTROLS})).pack(anchor='w')

@@ -33,6 +33,7 @@ class PackDialog:
         ttk.Label(header, text=self.t('pack_title'), style='Panel.TLabel', font=('Segoe UI Semibold', 14)).pack(side='left')
         self.active_label = ttk.Label(header, style='Badge.TLabel')
         self.active_label.pack(side='right')
+        ttk.Label(self.win, text=self.t('ui_sub_packs'), wraplength=950, justify='left').pack(fill='x', padx=10, pady=(4, 0))
         ttk.Label(self.win, text=self.t('pack_hint'), wraplength=950, justify='left', style='Hint.TLabel').pack(fill='x', padx=10, pady=6)
         filters = ttk.Frame(self.win, padding=(10, 4))
         filters.pack(fill='x')
@@ -68,6 +69,8 @@ class PackDialog:
         self.tree.bind('<<TreeviewOpen>>', self.expand_pack)
         self.status = ttk.Label(self.win, style='Status.TLabel')
         self.status.pack(fill='x', padx=8, pady=6)
+        from .ui_style import fit_texts
+        self.win.after_idle(fit_texts, self.win)
         self.progress_bar = ttk.Progressbar(self.win, mode='determinate', maximum=1)
         self.progress_bar.pack(fill='x', padx=10, pady=(0, 4))
         buttons = ttk.Frame(self.win)
