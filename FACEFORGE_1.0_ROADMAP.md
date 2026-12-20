@@ -169,12 +169,12 @@ Bestehend: 105 Tests (`python -B -m unittest discover -s tests`), CI, `compat.ps
 |---|---|---|---|---|
 | 1 | `T`, `W`, `LANGS`, `LANG_DE` (reine Daten) | `faceforge/texts.py` | ~760 | niedrig — **erledigt (0.60)**, Texte per Schnappschuss byte-gleich |
 | 2 | `lang_text`, `lang_label`, `_LANG_CACHE`, `LanguagePicker` (Pfad der `lang/`-Dateien aus dem Paket statt `HERE`) | `faceforge/language.py` | ~110 | niedrig–mittel — **erledigt (0.60)**; Picker-Farbe über `language.background` |
-| 3 | `DEFAULTS`, `load_settings`, Pfadkonstanten | `faceforge/settings.py` | ~70 | mittel (`HERE`-abhängig, schreibt `settings.json`) |
-| 4 | Auswahl-Helfer (`BEARDS`, `COLOURS`, `*_key`, `*_label`) | `faceforge/options.py` | ~50 | niedrig |
-| 5 | `SetupWizard` | `faceforge/setup_wizard.py` | ~215 | mittel (nutzt `W`, `LanguagePicker`, Einstellungen) |
+| 3 | `DEFAULTS`, `load_settings`, Pfadkonstanten | `faceforge/settings.py` | ~90 | mittel — **erledigt (0.60)**; `APP_NAME` jetzt hier, `App` schreibt `settings.json` weiter selbst |
+| 4 | Auswahl-Helfer (`BEARDS`, `COLOURS`, `*_key`, `*_label`) | `faceforge/options.py` | ~54 | niedrig — **erledigt (0.60)** |
+| 5 | `SetupWizard` | `faceforge/setup_wizard.py` | ~237 | mittel — **erledigt (0.60)**; Theme-Farben über `setup_wizard.set_colours()` (wird in `App.style` aufgerufen) |
 | 6 | `touch_up`, `_retouch_window` | später (0.65, beim Hair-Composer) | ~980 | hoch (Closures, kaum Tests) |
 
-Nach Schritt 1–5: `FaceForge.pyw` ≈ 3.200 Zeilen (−27 %); alles Verbleibende ist `App`.
+Nach Schritt 1–5: `FaceForge.pyw` 3.173 Zeilen (−28 %, gemessen); alles Verbleibende ist `App`.
 
 **Abhängigkeiten, die mitgezogen werden müssen**
 - Tests, die `FaceForge.pyw` als Text/AST lesen: `test_languages` (liest `T`), `test_photo_enhancement` (zählt `photo_enhance_*`-Schlüssel per Regex), `test_hairless`, `test_projects` (AST), `test_face_diff`; `runpy`-Tests: `test_editor` (`app.LANGS`), `test_model_viewer`, `test_performance`. Jeder Schritt passt nur den Lesepfad an (Quelle = `faceforge/texts.py`), nicht die Prüfinhalte.
