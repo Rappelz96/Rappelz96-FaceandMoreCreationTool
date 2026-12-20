@@ -379,6 +379,11 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     from faceforge.skinlight import blood, srm_gloss
     tex = Image.fromarray(np.clip(blood(np.asarray(tex, np.float32), ref_uv) + 0.5,
                                   0, 255).astype(np.uint8), 'RGBA')
+    # shadows of the photo in the eye sockets: the game would shade them twice
+    from faceforge.eyeshade import soften_eye_sockets
+    base_skin = Head(base_dir).texture('face_bsm_alp')
+    if base_skin is not None:
+        tex = soften_eye_sockets(tex, base_skin, ref_uv)
     # side photos: cheeks, temples and jaw the front photo does not show
     used_sides = []
     from faceforge.sidephoto import side_texture

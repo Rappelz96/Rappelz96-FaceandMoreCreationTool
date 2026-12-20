@@ -1,3 +1,9 @@
+# v0.50.1
+
+- **Dunkle Augen bei neu erstellten Faces:** Schatten aus dem Foto in den Augenhöhlen werden beim Erstellen aufgehellt. Bereits erstellte Faces dafür neu erstellen.
+- **Fixed:** dark eyes on new faces; shadows the photo brings into the eye sockets are lifted while building. Rebuild existing faces to apply.
+
+
 # v0.50.0 – Stable Release
 
 - **3D-Sculpting:** Verschieben, Glätten, Aufblasen, Abflachen, X-Symmetrie, Rückgängig; gespeichert wird immer als Kopie.
