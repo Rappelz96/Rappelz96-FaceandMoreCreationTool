@@ -254,3 +254,35 @@ Vor Schritt 3 ist ein In-Game-Test des Nutzers an einem handgebauten Face nötig
 - Messung über 3 Packs: Faces mit erkanntem Bart 661→712 (fa4), 549→634 (fa6), 607→653 (fa1); die Verdachtsfälle (≥150 Dreiecke außerhalb der Gruppe) sinken auf 0–2 je Pack. Achtung: diese Kennzahl ist jetzt zum Teil kreisförmig (gleiche Region), deshalb zusätzlich Sichtprüfung.
 - Sichtprüfung (11 Faces): 125831, 133363, 128427, 153024, 162718 – kompletter Kinn-/Vollbart jetzt sauber als „Bart“, Haar ohne Bartreste. Grenzfälle: 122143, 122320, 150867 (10–59 Dreiecke, vermutlich Stoppeln bzw. Strähnen am Kinn); Dreadlocks (155662, 169748): Bart-Anteile in mehreren Meshes, optisch nicht eindeutig. Kein In-Game-Test.
 
+
+## 14. Plan 0.65 Schritt 2 – Haar-/Bartgruppe verschieben, skalieren, drehen (Plan, noch nichts gebaut)
+
+**Ziel:** Im 3D-Fenster eine Gruppe aus der Teile-Ansicht (Haar oder Bart) auf einer Arbeitskopie transformieren, mit Rückgängig/Wiederholen, Original-Vergleich und Speichern als *neue* Kopie. Keine neuen Formate, keine Mesh-Strukturänderung (Vertex-/Dreieckszahl bleibt).
+
+**Bestehendes, das wiederverwendet wird (keine Duplikate):**
+- `sculpt.Sculptor`: Undo/Redo-Stapel aus Einträgen `[(mesh, vorher, nachher)]` für Vertex-Spalten, `_publish()` (neue Arrays für den Renderer), `_grow_bounds()`, `save_copy()` (schreibt nur neue Kopie, `FileExistsError` statt Überschreiben). Ein Transformations-Eintrag hat dieselbe Form wie ein Pinselstrich → gleicher Stapel, gleiches Speichern, gleicher Original-Vergleich, gleiche „ungespeichert“-Abfrage (`sculpt_modified`, `may_discard`).
+- `hair_parts.split` liefert je Gruppe Part + Dreiecksmaske; `Part.pos/nrm` werden durch `_publish` ersetzt.
+
+**Entwurf**
+1. `faceforge/hair_transform.py` (neu, rein rechnerisch, testbar ohne UI): `group_vertices(mesh, mask)` → Vertexindizes der Gruppendreiecke; `transform(positions, normals, tangents, idx, matrix, pivot)` für Verschieben/Skalieren/Drehen um einen Pivot (Standard: Schwerpunkt; Rotation/Skalierung wirken auf Position, Normale/Tangente nur durch den Rotationsteil, bei Skalierung renormalisiert).
+2. **Geteilte Vertices an der Grenze Haar/Bart:** die verfeinerte Erkennung schneidet Karten nach Dreiecksverbindung; Vertices auf der Grenze gehören zu beiden Gruppen. Entscheidung: Randvertices bewegen sich *nicht* voll mit, sondern mit Gewicht 0,5 → keine Löcher, leichte Dehnung am Rand (analog Pinsel-Falloff). Alternative (später prüfen): Gruppe an der Grenze duplizieren – ändert aber die Vertexzahl und ist nicht Teil dieses Schritts.
+3. **Sicherheitsprüfung:** wie im Pinsel: Grenzen (`_grow_bounds`) nach Transformation anpassen; Eingabewerte begrenzen (Verschiebung ±5 cm, Skalierung 0,5–1,5, Drehung ±30°) damit nichts unbrauchbar im Spiel landet; keine Zahl der Vertices/Dreiecke ändern (Test).
+4. **Bedienung (Workspace):** Gruppe in der Meshliste wählen → neuer Bereich „Haar/Bart anpassen“ mit Schiebereglern X/Y/Z, Skalierung, Drehung um Y und X, Knöpfe Zurücksetzen/Rückgängig. Reglerbewegung zeigt Vorschau ohne Stapeleintrag (wie ein laufender Strich), Loslassen legt *einen* Eintrag an. Speichern ruft das vorhandene `save_sculpt`; Hinweis „als neue Kopie“ bleibt. Sculpt-Pinsel bleibt für Gruppen gesperrt (eigene Bedienung statt Pinsel).
+5. **Original-Vergleich:** vorhandenes „Original“-Häkchen funktioniert unverändert (rendert die gespeicherte Datei mit gleicher Kamera); zu prüfen, dass `Workspace.render` die Gruppen der Arbeitskopie nach dem Transformieren neu berechnet.
+6. **Texte:** ca. 10 neue Schlüssel in 27 Sprachen (`hair_adjust_*`), Test auf Schlüssel/Platzhalter existiert (`tests/test_languages.py`).
+7. **Updater:** neue Datei in `KNOWN_PROGRAM`, `required` bei Release.
+
+**Tests (vor Veröffentlichung):** (a) synthetisch: Transformation ändert nur Gruppen-Vertices, Identität = byteidentisch, Gegenmatrix stellt wieder her, Dreiecks-/Vertexzahl gleich; (b) Undo/Redo-Reihenfolge mit Pinselstrichen gemischt; (c) echte Faces 55909 (Bart eigenes Mesh), 125831/153024 (Bart verbunden) lesend: Transformation, `save_copy` in Temp-Ordner, erneut lesen, Original unverändert (Hash); (d) Oberflächen-Check in 27 Sprachen × 3 Themes wie beim Vergleich.
+
+**Nicht Teil dieses Schritts / Risiken**
+- **In-Game-Test nur durch den Nutzer möglich:** ob Bones/Skinning-Gewichte nach Verschiebung im Spiel plausibel aussehen (Haar ist geskinnt; reine Vertexverschiebung ohne Gewichtsänderung kann bei Animation leicht abweichen) – unbewiesen, deshalb als Experiment kennzeichnen.
+- Haar/Bart von *anderem* Face übernehmen (Donor) und neue Mesh-/Material-Records bleiben spätere Schritte (13: Prototyp in `pesfmt/fmdl.py` mit Roundtrip-Test).
+- Falsch erkannte Bartgruppen (≈1 %, siehe 13.2–13.5) lassen sich hier nicht korrigieren; manuelle Zuordnung wäre ein eigener späterer Schritt.
+
+**Reihenfolge der Umsetzung:** 1 (Rechenkern + Tests) → 2/3 (Randgewichtung, Grenzen) → Speichern/Undo-Integration → 4 (UI + Texte) → 5/Tests an echten Faces → Roadmap/Changelog. Jeder Teil einzeln getestet, Commit erst nach deiner Freigabe.
+
+### 14.1 Stand: Baustein 1 (Rechenkern) gebaut, nicht in die Oberfläche eingebunden
+- `faceforge/hair_transform.py`: `Adjust` (Verschiebung, Skalierung, Drehung X/Y, begrenzt), `group_vertices` (Gruppen-Vertices, Randgewicht 0,5), `pivot_of`, `apply`/`entry` (Undo-Eintrag `[(mesh, vorher, nachher)]` wie beim Pinsel). Nur Position/Normale/Tangente ändern sich; Vertex-/Dreieckszahl bleibt. 7 Tests in `tests/test_hair_transform.py`.
+- Lesende Prüfung an 3 echten Faces (55909, 125831, 153024) mit dem echten `Sculptor`: Bartgruppe transformiert, Anzahl Vertices/Dreiecke unverändert, `save_copy` in Temp-Ordner schreibt die Änderung, Rückgängig stellt alles wieder her, Originalordner per Hash unverändert.
+- Offen: Pivot-Wahl in der UI, Oberfläche (Baustein 4), Texte, Gruppe→Mesh-Zuordnung ohne Dreiecksvergleich (Part-Gruppen sollten Mesh-Index und Dreiecksmaske mitführen).
+

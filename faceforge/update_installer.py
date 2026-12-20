@@ -66,6 +66,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/flame_prior.py',
     'faceforge/hair.py',
     'faceforge/hair_parts.py',
+    'faceforge/hair_transform.py',
     'faceforge/hairmatch.py',
     'faceforge/head.py',
     'faceforge/imageprep.py',
