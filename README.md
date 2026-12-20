@@ -1,6 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.52.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.60.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.60.0
+
+- Haken „Original“ im 3D-Fenster zeigt den gespeicherten Stand des Faces.
+- Neuer Hilfe-Abschnitt zu Galerie, 3D im Hauptfenster und Drag-and-drop (27 Sprachen).
+- Hauptprogramm in Module aufgeteilt, Planung in `FACEFORGE_1.0_ROADMAP.md`.
 
 ## Neu in V 0.52.0
 

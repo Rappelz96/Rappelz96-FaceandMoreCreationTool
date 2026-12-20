@@ -1,3 +1,9 @@
+# v0.60.0
+
+- Neu: Haken „Original“ im 3D-Fenster zeigt den gespeicherten Stand; neuer Hilfe-Abschnitt zu Galerie, 3D im Hauptfenster und Drag-and-drop; Messwerkzeug; Hauptprogramm aufgeteilt (Verhalten unverändert).
+- New: "Original" toggle in the 3D window shows the saved state; new help section on gallery, 3D in the main window and drag and drop; measuring tool; main program split into modules (behaviour unchanged).
+
+
 # v0.52.0
 
 - Neue Designs Studio hell/dunkel, Galerie, 3D im Hauptfenster, Drag-and-drop, automatische Reparatur türkiser Hautpixel.
