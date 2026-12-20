@@ -18,6 +18,12 @@ from .photocheck import open_source_image
 from .landmarks import detect, FACE_OVAL
 
 
+EYE_CONTOURS = (
+    [33, 7, 163, 144, 145, 153, 154, 155, 133, 173, 157, 158, 159, 160, 161, 246],
+    [362, 382, 381, 380, 374, 373, 390, 249, 263, 466, 388, 387, 386, 385, 384, 398],
+)
+
+
 def _face_landmarks(rgb):
     """Return landmarks if the optional runtime/model is available.
 
@@ -100,6 +106,32 @@ def _exposure_and_shadows(rgb, strength, cv2, face_mask=None):
                        'shadow_lift': round(float(delta.max()) if delta.size else 0.0, 2)}
 
 
+def _eye_mask(shape, landmarks, cv2):
+    eyes = np.zeros(shape, np.uint8)
+    for contour in EYE_CONTOURS:
+        cv2.fillPoly(eyes, [np.rint(landmarks[contour, :2]).astype(np.int32)], 255)
+    width = float(np.ptp(landmarks[FACE_OVAL, 0]))
+    soft = cv2.GaussianBlur(eyes.astype(np.float32) / 255.0, (0, 0), max(1.0, width * 0.02))
+    return np.clip(soft * 2.0, 0.0, 1.0)
+
+
+def _open_face_shadows(rgb, landmarks, face_mask, strength, cv2):
+    """Lift shaded face areas; leave eyes, highlights and near-black detail alone."""
+    lab = cv2.cvtColor(np.ascontiguousarray(rgb), cv2.COLOR_RGB2LAB).astype(np.float32)
+    luminance = lab[..., 0]
+    inside = face_mask > 0.5
+    if int(inside.sum()) < 64:
+        return rgb
+    reference = float(np.percentile(luminance[inside], 75))
+    width = float(np.ptp(landmarks[FACE_OVAL, 0]))
+    local = cv2.GaussianBlur(luminance, (0, 0), max(1.0, width * 0.035))
+    shade = np.clip((reference - local) / max(reference, 1.0), 0.0, 1.0)
+    protect = _eye_mask(luminance.shape, landmarks, cv2)
+    delta = 42.0 * strength * shade * np.clip(luminance / 35.0, 0.0, 1.0)
+    lab[..., 0] = np.clip(luminance + delta * face_mask * (1.0 - protect), 0.0, 255.0)
+    return cv2.cvtColor(lab.astype(np.uint8), cv2.COLOR_LAB2RGB)
+
+
 def _natural_correct(rgb, landmarks, performance=None, strength=0.65):
     import cv2
 
@@ -138,11 +170,19 @@ def _natural_correct(rgb, landmarks, performance=None, strength=0.65):
             # General shadow correction above remains a valid fallback.
             face_corrected = False
 
+    if face_mask is not None:
+        result = _open_face_shadows(result, landmarks, face_mask, strength, cv2)
+
     # A restrained luminance contrast curve keeps the source's colour identity.
     result_image = Image.fromarray(result, 'RGB')
     result_image = ImageEnhance.Contrast(result_image).enhance(1.0 + 0.025 * strength)
     result_image = result_image.filter(ImageFilter.UnsharpMask(
         radius=1.0, percent=int(22 + 18 * strength), threshold=5))
+    result = np.asarray(result_image, dtype=np.uint8)
+    if face_mask is not None:
+        # Keep the source eyes: lighting correction dulls the whites and catchlights.
+        keep = _eye_mask(result.shape[:2], landmarks, cv2)[..., None]
+        result = np.rint(result * (1.0 - keep) + rgb * keep).astype(np.uint8)
     metadata = {
         'face_detected': landmarks is not None,
         'white_balance': white_balance,
@@ -154,7 +194,7 @@ def _natural_correct(rgb, landmarks, performance=None, strength=0.65):
         'hair_segmentation': False,
         'ai_reconstruction': False,
     }
-    return np.asarray(result_image, dtype=np.uint8), metadata
+    return result, metadata
 
 
 def enhance_image(image, performance=None, strength=0.65):

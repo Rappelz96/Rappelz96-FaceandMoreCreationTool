@@ -1,3 +1,8 @@
+# v0.50.0b8 – Beta 8 (Schattenkorrektur)
+
+- Foto Studio: Schatten im Gesicht werden deutlich stärker aufgehellt; die Augen bleiben wie im Original.
+- Photo Studio: stronger face shadow lift; eyes are kept as in the source.
+
 # v0.50.0b7 – Beta 7 (Foto Studio und Update-Reparatur)
 
 - Update von älteren Versionen repariert: Das Release enthält kein Manifest mit abweichenden Prüfsummen mehr; es wird das vollständige Update-ZIP geladen.
