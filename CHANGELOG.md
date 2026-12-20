@@ -1,3 +1,13 @@
+# v0.50.0 – Stable Release
+
+- **3D-Sculpting:** Verschieben, Glätten, Aufblasen, Abflachen, X-Symmetrie, Rückgängig; gespeichert wird immer als Kopie.
+- **Nacharbeit im 3D-Fenster:** Farb- und Formregler, Retusche-Pinsel direkt am Modell, Rückgängig, „Übernehmen“.
+- **Befehlsfeld:** z. B. „Haare weg“, „Kinnbart“, „Nase schmaler“; Hilfe mit Befehlsliste in 27 Sprachen.
+- **Automatik:** entfernt türkise Farbfehler in der Hauttextur.
+- **Ohne Haare** (früher „Glatze“): entfernt jetzt auch die gemalten Haare.
+- Formregler brechen bei Köpfen mit Pony nicht mehr ab.
+
+
 # v0.50.0b9 – Beta 9 (Foto Studio in allen Sprachen)
 
 - Foto Studio: alle Texte sind jetzt in den 27 Sprachen von FaceForge vorhanden.

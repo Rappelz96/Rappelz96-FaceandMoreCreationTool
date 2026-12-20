@@ -5,6 +5,7 @@ on:
     branches:
       - feature/faceforge-050b6-player-studio
       - fix/update-old-versions
+      - feature/v050-move-brush
   pull_request:
     branches:
       - main

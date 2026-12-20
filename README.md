@@ -1,6 +1,10 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.0b9** (Beta 9 / Foto Studio in 27 Sprachen) · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.50
+
+3D-Sculpting, Nacharbeit und Befehlsfeld im 3D-Fenster, „ohne Haare“. Details und bekannte Einschränkungen: [Release Notes](Release-Notes-v0.50.0.md).
 
 ## Neu in 0.50 Beta 6
 

@@ -3,7 +3,7 @@
 param([Parameter(Mandatory)][string]$Package)
 $ErrorActionPreference = 'Stop'
 $failed = @()
-foreach ($tag in 'v0.44-beta','v0.45','v0.45.1','v0.48','v0.49','v0.49.1','v0.49.2','v0.50.0b1','v0.50.0b2','v0.50.0b3','v0.50.0b4','v0.50.0b5','v0.50.0b6','v0.50.0b7','v0.50.0b8') {
+foreach ($tag in 'v0.44-beta','v0.45','v0.45.1','v0.48','v0.49','v0.49.1','v0.49.2','v0.50.0b1','v0.50.0b2','v0.50.0b3','v0.50.0b4','v0.50.0b5','v0.50.0b6','v0.50.0b7','v0.50.0b8','v0.50.0b9') {
     $root = Join-Path $env:RUNNER_TEMP "compat-$tag"
     git archive --format=zip --output="$root.zip" $tag
     Expand-Archive -LiteralPath "$root.zip" -DestinationPath $root -Force
@@ -14,7 +14,7 @@ foreach ($tag in 'v0.44-beta','v0.45','v0.45.1','v0.48','v0.49','v0.49.1','v0.49
     } else {
         $out = python (Join-Path $root 'tools/install_update.py') $Package --root $root 2>&1
     }
-    $ok = $LASTEXITCODE -eq 0 -and (Select-String -LiteralPath (Join-Path $root 'FaceForge.pyw') -SimpleMatch "VERSION = '0.50.0b9'" -Quiet)
+    $ok = $LASTEXITCODE -eq 0 -and (Select-String -LiteralPath (Join-Path $root 'FaceForge.pyw') -SimpleMatch "VERSION = '0.50.0'" -Quiet)
     if ($ok) { Write-Host "OK   $tag" }
     else {
         $failed += $tag

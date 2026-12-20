@@ -1,6 +1,6 @@
 # V 0.50 Stable: Audit-Stand und MOVE-Brush
 
-Stand 20.12.2026, Grundlage v0.50.0b9. Noch nicht veröffentlicht.
+Stand 20.12.2026, Grundlage v0.50.0b9. Veröffentlicht als V 0.50 auf Wunsch des Nutzers; offene Punkte stehen in den Release Notes.
 
 ## Rendering und GPU (geprüft)
 
