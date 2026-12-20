@@ -126,6 +126,13 @@ class Workspace:
         self.info.pack(fill='both', expand=True)
         from .touch_panel import TouchPanel
         self.panel = TouchPanel(tabs, self)
+        # three translated buttons do not fit in one row: save on top, undo/redo below
+        save = self.panel.save_button
+        undo, redo = save.master.winfo_children()[1:3]
+        save.pack_forget()
+        save.pack(fill='x', pady=(0, 2), before=undo)
+        undo.pack_configure(fill='x', expand=True, padx=(0, 4))
+        redo.pack_configure(fill='x', expand=True)
         tabs.add(self.panel, text=self.t('tp_tab'))
         tabs.add(right, text=self.t('tp_info'))
         self.canvas = tk.Canvas(self.win, bg='#262a30', highlightthickness=0)
