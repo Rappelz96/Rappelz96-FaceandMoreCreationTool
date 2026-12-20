@@ -695,6 +695,10 @@ T = {
         'Pick "• Hair" or "• Beard" on the left. The sliders act on the whole group. Undo and Save (as a new copy) are at the top.'),
     'hair_adjust_warn': ('Haar und Bart sind an Knochen gebunden: nur kleine Änderungen (bis 5 %, 5 mm, 5°). Größere können im Spiel abstehen.',
         'Hair and beard are bound to bones: only small changes (up to 5 %, 5 mm, 5°). Larger ones can stand off in the game.'),
+    'hair_adjust_gap': ('Abstand zur Haut: höchstens +{mm} mm (Grenze {max} mm)',
+        'Distance to the skin: at most +{mm} mm (limit {max} mm)'),
+    'hair_adjust_nogap': ('Abstand zur Haut nicht messbar – ohne Schutz, nur kleine Werte verwenden.',
+        'Distance to the skin cannot be measured – no protection, use small values only.'),
 }
 
 LANGS = [('de', 'Deutsch'), ('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('it', 'Italiano'),

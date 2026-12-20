@@ -664,5 +664,7 @@
   "hair_adjust_tilt": "Döntés (°)",
   "hair_adjust_turn": "Forgatás (°)",
   "hair_adjust_hint": "Balra válaszd a „• Haj” vagy „• Szakáll” elemet. A csúszkák az egész csoportra hatnak. A Visszavonás és a Mentés (új másolatként) fent van.",
-  "hair_adjust_warn": "A haj és a szakáll csontokhoz kötött: csak kis módosítások (legfeljebb 5 %, 5 mm, 5°). A nagyobbak elállhatnak a játékban."
+  "hair_adjust_warn": "A haj és a szakáll csontokhoz kötött: csak kis módosítások (legfeljebb 5 %, 5 mm, 5°). A nagyobbak elállhatnak a játékban.",
+  "hair_adjust_gap": "Távolság a bőrtől: legfeljebb +{mm} mm (határ {max} mm)",
+  "hair_adjust_nogap": "A bőrtől való távolság nem mérhető – védelem nélkül, csak kis értékeket használj."
 }

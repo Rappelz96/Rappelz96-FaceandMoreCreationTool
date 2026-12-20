@@ -60,3 +60,44 @@ class TransformTests(TestCase):
 
     def test_pivot_is_box_centre(self):
         np.testing.assert_allclose(ht.pivot_of(self.mesh.vertices['position'], self.index), [0.5, 0.5, 0])
+
+
+class SkinGapTests(TestCase):
+    def setUp(self):
+        # skin = the plane z = 0; "beard" vertices stand on it: root at gap 0, tip 10 mm above it
+        grid = np.array([[x, y, 0] for x in np.linspace(-0.05, 0.05, 21) for y in np.linspace(-0.05, 0.05, 21)])
+        self.skin = grid
+        pos = np.array([[0, 0, 0.0], [0, 0, 0.005], [0, 0, 0.010]], np.float32)   # straight above a skin point
+        self.vertices = {'position': pos.copy(), 'normal': np.tile(np.array([0, 0, 1, 1], np.float16), (3, 1))}
+        self.index = np.arange(3)
+        self.gap = ht.skin_gap(pos, self.skin)
+
+    def test_gap_and_reach_weights(self):
+        np.testing.assert_allclose(self.gap, [0, 0.005, 0.010], atol=1e-9)
+        w = ht.reach_weights(np.ones(3), self.gap)
+        self.assertEqual(float(w[0]), 0.0)
+        self.assertEqual(float(w[2]), 1.0)
+        self.assertTrue(0 < float(ht.reach_weights([1], [0.0015])[0]) < 1)
+        self.assertIsNone(ht.skin_gap(self.vertices['position'], None))
+
+    def test_roots_stay_on_the_skin(self):
+        w = ht.reach_weights(np.ones(3), self.gap)
+        _, after, info = ht.apply_limited(self.vertices, self.index, w, ht.Adjust(scale=1.05), (0, 0, 0.005),
+                                          self.skin, self.gap, budget=1.0)
+        self.assertEqual(float(after['position'][0, 2]), 0.0)
+        self.assertGreater(float(after['position'][2, 2]), 0.010)
+
+    def test_budget_limits_growth_of_the_distance(self):
+        w = np.ones(3)
+        _, after, info = ht.apply_limited(self.vertices, self.index, w, ht.Adjust(dz=0.005), (0, 0, 0),
+                                          self.skin, self.gap, budget=0.002)
+        grown = ht.skin_gap(after['position'][:, :3], self.skin) - self.gap
+        self.assertLessEqual(float(grown.max()), 0.002 * 1.05)
+        self.assertLess(info['factor'], 1.0)
+        self.assertGreater(info['factor'], 0.2)
+
+    def test_without_skin_it_behaves_like_apply(self):
+        w = np.ones(3)
+        a = ht.apply(self.vertices, self.index, w, ht.Adjust(dz=0.004), (0, 0, 0))[1]['position']
+        b = ht.apply_limited(self.vertices, self.index, w, ht.Adjust(dz=0.004), (0, 0, 0))[1]['position']
+        self.assertTrue(np.array_equal(a, b))

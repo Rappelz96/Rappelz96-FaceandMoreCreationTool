@@ -664,5 +664,7 @@
   "hair_adjust_tilt": "Kantelen (°)",
   "hair_adjust_turn": "Draaien (°)",
   "hair_adjust_hint": "Kies links „• Haar” of „• Baard”. De schuiven werken op de hele groep. Ongedaan maken en Opslaan (als nieuwe kopie) staan bovenaan.",
-  "hair_adjust_warn": "Haar en baard zijn aan botten gebonden: alleen kleine wijzigingen (tot 5 %, 5 mm, 5°). Grotere kunnen in het spel afstaan."
+  "hair_adjust_warn": "Haar en baard zijn aan botten gebonden: alleen kleine wijzigingen (tot 5 %, 5 mm, 5°). Grotere kunnen in het spel afstaan.",
+  "hair_adjust_gap": "Afstand tot de huid: hooguit +{mm} mm (grens {max} mm)",
+  "hair_adjust_nogap": "Afstand tot de huid niet meetbaar – geen bescherming, gebruik alleen kleine waarden."
 }

@@ -320,3 +320,9 @@ Vor Schritt 3 ist ein In-Game-Test des Nutzers an einem handgebauten Face nötig
 **Risiken:** Hautabstand misst nur gegen die Haut des Faces, nicht gegen Zähne/Lippen in der Animation; dünne Karten, deren Wurzel bewusst im Gesicht liegt (negativer Abstand), brauchen eine Untergrenze (Abstand ≥ 0 behandeln). Skalierung ändert Form der Spitzen, nicht die Dichte – sehr große Werte bleiben ungeeignet.
 
 **Reihenfolge:** 1 → 2 → 3 → Tests an echten Faces → In-Game-Test durch den Nutzer → danach erst Release-Vorbereitung 0.65.0. Commit nur nach deiner Freigabe.
+
+### 15.1 Stand: Schritte 1–3 gebaut (nicht im Spiel bestätigt)
+- `hair_transform`: `skin_gap`, `reach_weights` (Gewicht 0 an der Haut, 1 ab 3 mm), `apply_limited` (nimmt die Anpassung so weit zurück, dass der Hautabstand an keinem Vertex um mehr als 2 mm wächst), `Adjust.scaled`. `hair_parts` hängt den Gruppen die Hautpunkte an (`group.skin`). Regler-Block zeigt „Abstand zur Haut: höchstens +x mm (Grenze 2 mm)“, bzw. einen Hinweis, wenn kein Hautabstand messbar ist (27 Sprachen).
+- Reglergrenzen bleiben vorerst bei 95–105 % / ±5 mm / ±5° (erst nach bestätigtem In-Game-Test erweitern).
+- Messung an 125831, 153024, 55909 (lesend): größter Hautabstands-Zuwachs ≈ 1,95 mm (Grenze 2 mm); Wurzel-Vertices (< 0,5 mm Abstand) bewegen sich ≤ 0,1 mm. Bei +5 % Größe bleiben etwa 46–62 % der Wirkung (Bart) bzw. 34–37 % (Haar) – das Haar wird stark gebremst, weil es mit 2 mm gleich streng behandelt wird; Haar ist laut Messung starr (ein Knochen), ein eigener, größerer Wert wäre möglich, aber ohne weitere Faces unbelegt.
+- Testpaket für den Spieltest: `Bart-Test\Test-abstand\125831` (Bart +5 % über den neuen Weg: max. 3,1 mm Verschiebung statt 4,5 mm, Wurzeln unverändert). 129 Tests grün.

@@ -664,5 +664,7 @@
   "hair_adjust_tilt": "Inclina (°)",
   "hair_adjust_turn": "Ruota (°)",
   "hair_adjust_hint": "Scegli «• Capelli» o «• Barba» a sinistra. I cursori agiscono sull'intero gruppo. Annulla e Salva (come nuova copia) sono in alto.",
-  "hair_adjust_warn": "Capelli e barba sono legati alle ossa: solo piccole modifiche (fino al 5 %, 5 mm, 5°). Quelle maggiori possono staccarsi nel gioco."
+  "hair_adjust_warn": "Capelli e barba sono legati alle ossa: solo piccole modifiche (fino al 5 %, 5 mm, 5°). Quelle maggiori possono staccarsi nel gioco.",
+  "hair_adjust_gap": "Distanza dalla pelle: al massimo +{mm} mm (limite {max} mm)",
+  "hair_adjust_nogap": "Distanza dalla pelle non misurabile: nessuna protezione, usa solo valori piccoli."
 }

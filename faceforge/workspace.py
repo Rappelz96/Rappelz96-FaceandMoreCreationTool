@@ -208,7 +208,18 @@ class Workspace:
             self.adjust_vars[key].trace_add('write', lambda *_a, v=value, k=key: v.configure(
                 text=f'{self.adjust_vars[k].get():.0f}'))
             self.adjust_sliders.append(slider)
+        self.gap_label = ttk.Label(box, style='Hint.TLabel', justify='left')
+        self.gap_label.pack(fill='x', pady=(6, 0))
+        self.gap_label.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(160, e.width - 8)))
         self.update_adjust_state()
+
+    def show_gap(self, measured, increase):
+        """Tell how far the beard/hair got from the skin because of the adjustment."""
+        if not measured:
+            self.gap_label.configure(text=self.t('hair_adjust_nogap'))
+        else:
+            self.gap_label.configure(text=self.t('hair_adjust_gap').replace(
+                '{mm}', f'{increase * 1000:.1f}').replace('{max}', f'{hair_transform.GAP_BUDGET * 1000:.0f}'))
 
     def adjust_kind(self):
         """'hair' or 'beard' when such a group is selected in the mesh list, else None."""
@@ -226,7 +237,8 @@ class Workspace:
             slider.configure(state=state)
 
     def adjust_targets(self):
-        """[(mesh, vertex index, weights)] of every group of the selected kind, plus their common pivot."""
+        """[(mesh, vertex index, weights, skin points, distances to the skin)] of every group of the selected
+        kind, plus their common pivot.  Weights are 0 on the skin and grow with the distance from it."""
         kind = self.adjust_kind()
         if kind is None:
             return [], None
@@ -240,7 +252,11 @@ class Workspace:
                 points = mesh.positions().astype(float)[index]
                 low = points.min(0) if low is None else np.minimum(low, points.min(0))
                 high = points.max(0) if high is None else np.maximum(high, points.max(0))
-                targets.append((mesh, index, weights))
+                skin = getattr(group, 'skin', None)
+                gap = hair_transform.skin_gap(points, skin)
+                if gap is not None:
+                    weights = hair_transform.reach_weights(weights, gap)
+                targets.append((mesh, index, weights, skin, gap))
         return targets, (None if low is None else (low + high) / 2)
 
     def adjust_values(self):
@@ -260,13 +276,18 @@ class Workspace:
                 self.sculptor = sculpt.Sculptor(self.scene)
             self.adjust = dict(targets=targets, pivot=pivot, timer=None,
                                base=[{k: m.vertices[k].copy() for k in hair_transform.COLUMNS if k in m.vertices}
-                                     for m, _i, _w in targets])
+                                     for m, *_rest in targets])
         run = self.adjust
         if run['timer'] is not None:
             self.win.after_cancel(run['timer'])
         adjust = self.adjust_values()
-        for (mesh, index, weights), base in zip(run['targets'], run['base']):
-            mesh.vertices.update(hair_transform.apply(base, index, weights, adjust, run['pivot'])[1])
+        increase, measured = 0.0, False
+        for (mesh, index, weights, skin, gap), base in zip(run['targets'], run['base']):
+            _before, after, info = hair_transform.apply_limited(base, index, weights, adjust, run['pivot'], skin, gap)
+            mesh.vertices.update(after)
+            measured |= gap is not None
+            increase = max(increase, info['increase'])
+        self.show_gap(measured, increase)
         self.sculptor._publish()
         self.request()
         run['timer'] = self.win.after(600, self.adjust_commit)
@@ -282,13 +303,14 @@ class Workspace:
             except tk.TclError:
                 pass
         entry = [(mesh, base, {k: mesh.vertices[k].copy() for k in base})
-                 for (mesh, _i, _w), base in zip(run['targets'], run['base'])
+                 for (mesh, *_rest), base in zip(run['targets'], run['base'])
                  if not all(np.array_equal(base[k], mesh.vertices[k]) for k in base)]
         if entry:
             self.sculptor.undo_stack.append(entry)
             del self.sculptor.undo_stack[:-sculpt.UNDO_LIMIT]
             self.sculptor.redo_stack.clear()
             self.eye_allowed()
+        self.gap_label.configure(text='')
         self.adjusting_reset = True
         try:
             for key, variable in self.adjust_vars.items():

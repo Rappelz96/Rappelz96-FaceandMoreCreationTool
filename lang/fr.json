@@ -664,5 +664,7 @@
   "hair_adjust_tilt": "Incliner (°)",
   "hair_adjust_turn": "Tourner (°)",
   "hair_adjust_hint": "Choisissez « • Cheveux » ou « • Barbe » à gauche. Les curseurs agissent sur tout le groupe. Annuler et Enregistrer (en nouvelle copie) sont en haut.",
-  "hair_adjust_warn": "Cheveux et barbe sont liés aux os : seulement de petits changements (jusqu'à 5 %, 5 mm, 5°). Les plus grands peuvent décoller dans le jeu."
+  "hair_adjust_warn": "Cheveux et barbe sont liés aux os : seulement de petits changements (jusqu'à 5 %, 5 mm, 5°). Les plus grands peuvent décoller dans le jeu.",
+  "hair_adjust_gap": "Distance à la peau : au plus +{mm} mm (limite {max} mm)",
+  "hair_adjust_nogap": "Distance à la peau non mesurable : pas de protection, n'utilisez que de petites valeurs."
 }

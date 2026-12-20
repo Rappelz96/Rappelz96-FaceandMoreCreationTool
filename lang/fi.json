@@ -664,5 +664,7 @@
   "hair_adjust_tilt": "Kallista (°)",
   "hair_adjust_turn": "Käännä (°)",
   "hair_adjust_hint": "Valitse vasemmalta ”• Hiukset” tai ”• Parta”. Liukusäätimet vaikuttavat koko ryhmään. Kumoa ja Tallenna (uutena kopiona) ovat ylhäällä.",
-  "hair_adjust_warn": "Hiukset ja parta on sidottu luihin: vain pieniä muutoksia (enintään 5 %, 5 mm, 5°). Suuremmat voivat törröttää pelissä."
+  "hair_adjust_warn": "Hiukset ja parta on sidottu luihin: vain pieniä muutoksia (enintään 5 %, 5 mm, 5°). Suuremmat voivat törröttää pelissä.",
+  "hair_adjust_gap": "Etäisyys ihoon: enintään +{mm} mm (raja {max} mm)",
+  "hair_adjust_nogap": "Etäisyyttä ihoon ei voi mitata – ei suojaa, käytä vain pieniä arvoja."
 }

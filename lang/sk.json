@@ -664,5 +664,7 @@
   "hair_adjust_tilt": "Naklonť (°)",
   "hair_adjust_turn": "Otočiť (°)",
   "hair_adjust_hint": "Vľavo vyberte „• Vlasy“ alebo „• Brada“. Posuvníky pôsobia na celú skupinu. Späť a Uložiť (ako novú kópiu) sú hore.",
-  "hair_adjust_warn": "Vlasy a brada sú viazané na kosti: len malé zmeny (do 5 %, 5 mm, 5°). Väčšie môžu v hre odstávať."
+  "hair_adjust_warn": "Vlasy a brada sú viazané na kosti: len malé zmeny (do 5 %, 5 mm, 5°). Väčšie môžu v hre odstávať.",
+  "hair_adjust_gap": "Vzdialenosť od kože: najviac +{mm} mm (limit {max} mm)",
+  "hair_adjust_nogap": "Vzdialenosť od kože sa nedá zmerať – bez ochrany, používajte len malé hodnoty."
 }

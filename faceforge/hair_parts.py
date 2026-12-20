@@ -85,6 +85,7 @@ def split(head, ref_uv=None):
                 group = Part(part.model, -1, kind, part.material, part.texture, part.pos, part.nrm,
                              part.uv, part.faces[mask], part.alpha_test)
                 group.source = part.mesh          # mesh of the hair model this group is cut from
+                group.skin = ears[2] if ears is not None else None   # skin points, for the distance to the skin
                 group.mask = mask                 # its triangles within that mesh (same order as mesh.triangles)
                 result.append(group)
     return result

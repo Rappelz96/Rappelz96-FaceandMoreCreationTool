@@ -14,6 +14,8 @@ import numpy as np
 LIMITS = dict(dx=(-0.005, 0.005), dy=(-0.005, 0.005), dz=(-0.005, 0.005), scale=(0.95, 1.05),
               turn_x=(-5.0, 5.0), turn_y=(-5.0, 5.0))
 BORDER_WEIGHT = 0.5
+GAP_REACH = 0.003      # vertices closer than this to the skin keep (smoothly) their place: roots stay on the skin
+GAP_BUDGET = 0.002     # the distance to the skin may grow by at most this much anywhere (metres)
 COLUMNS = ('position', 'normal', 'tangent')
 
 
@@ -29,6 +31,12 @@ class Adjust:
 
     def clamped(self):
         return Adjust(**{k: float(np.clip(getattr(self, k), *LIMITS[k])) for k in LIMITS})
+
+    def scaled(self, factor):
+        """The same adjustment taken `factor` (0..1) of the way from neutral."""
+        return Adjust(dx=self.dx * factor, dy=self.dy * factor, dz=self.dz * factor,
+                      scale=1 + (self.scale - 1) * factor, turn_x=self.turn_x * factor,
+                      turn_y=self.turn_y * factor)
 
     @property
     def identity(self):
@@ -52,6 +60,24 @@ def group_vertices(triangles, mask):
     weights = np.ones(len(inside))
     weights[np.isin(inside, outside)] = BORDER_WEIGHT
     return inside, weights
+
+
+def skin_gap(points, skin_points, margin=0.02):
+    """Distance of every point to the nearest skin point (None when there is no skin to measure against)."""
+    points = np.asarray(points, np.float64)
+    if skin_points is None or len(skin_points) == 0 or len(points) == 0:
+        return None
+    from .hair import _nearest
+    low, high = points.min(0) - margin, points.max(0) + margin
+    skin = np.asarray(skin_points, np.float64)
+    near = skin[((skin >= low) & (skin <= high)).all(1)]
+    return _nearest(points, near if len(near) else skin)[1]
+
+
+def reach_weights(weights, gap, reach=GAP_REACH):
+    """Border weights times a smooth 0..1 factor that is 0 on the skin and 1 from `reach` away."""
+    t = np.clip(np.asarray(gap, np.float64) / reach, 0, 1)
+    return np.asarray(weights, np.float64) * t * t * (3 - 2 * t)
 
 
 def pivot_of(positions, index):
@@ -86,6 +112,27 @@ def apply(vertices, index, weights, adjust, pivot):
         mixed = np.where(length > 1e-9, mixed / np.where(length > 1e-9, length, 1), v)
         after[key][index, :3] = mixed.astype(after[key].dtype)
     return before, after
+
+
+def apply_limited(vertices, index, weights, adjust, pivot, skin=None, gap0=None, budget=GAP_BUDGET):
+    """Like apply(), but takes the adjustment back far enough that no vertex gets more than `budget`
+    farther from the skin than it was (`gap0` = distances before, from skin_gap()).
+    Returns before, after and {'increase': largest growth in m, 'factor': share of the wish that was kept}."""
+    adjust = adjust.clamped()
+    before, after = apply(vertices, index, weights, adjust, pivot)
+    info = dict(increase=0.0, factor=1.0)
+    if skin is None or gap0 is None or adjust.identity:
+        return before, after, info
+    factor = 1.0
+    for _ in range(5):
+        now = skin_gap(after['position'][index, :3], skin)
+        info['increase'] = float(max(0.0, (now - gap0).max())) if len(now) else 0.0
+        if info['increase'] <= budget * 1.02:
+            break
+        factor *= budget / info['increase'] * 0.98
+        before, after = apply(vertices, index, weights, adjust.scaled(factor), pivot)
+    info['factor'] = factor
+    return before, after, info
 
 
 def entry(mesh, index, weights, adjust, pivot):

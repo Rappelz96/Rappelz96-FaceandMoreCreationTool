@@ -664,5 +664,7 @@
   "hair_adjust_tilt": "Vipp (°)",
   "hair_adjust_turn": "Drei (°)",
   "hair_adjust_hint": "Velg «• Hår» eller «• Skjegg» til venstre. Glidebryterne virker på hele gruppen. Angre og Lagre (som ny kopi) finner du øverst.",
-  "hair_adjust_warn": "Hår og skjegg er bundet til bein: bare små endringer (opptil 5 %, 5 mm, 5°). Større kan stikke ut i spillet."
+  "hair_adjust_warn": "Hår og skjegg er bundet til bein: bare små endringer (opptil 5 %, 5 mm, 5°). Større kan stikke ut i spillet.",
+  "hair_adjust_gap": "Avstand til huden: maks +{mm} mm (grense {max} mm)",
+  "hair_adjust_nogap": "Avstanden til huden kan ikke måles – ingen beskyttelse, bruk bare små verdier."
 }
