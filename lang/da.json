@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Størrelse (%)",
   "hair_adjust_tilt": "Vip (°)",
   "hair_adjust_turn": "Drej (°)",
-  "hair_adjust_hint": "Vælg »• Hår« eller »• Skæg« til venstre. Skyderne virker på hele gruppen. Fortryd og Gem (som ny kopi) er øverst."
+  "hair_adjust_hint": "Vælg »• Hår« eller »• Skæg« til venstre. Skyderne virker på hele gruppen. Fortryd og Gem (som ny kopi) er øverst.",
+  "hair_adjust_warn": "Hår og skæg er bundet til knogler: kun små ændringer (op til 5 %, 5 mm, 5°). Større kan stritte i spillet."
 }

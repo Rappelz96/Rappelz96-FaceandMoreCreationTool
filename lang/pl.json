@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Rozmiar (%)",
   "hair_adjust_tilt": "Pochyl (°)",
   "hair_adjust_turn": "Obróć (°)",
-  "hair_adjust_hint": "Wybierz po lewej „• Włosy” lub „• Broda”. Suwaki działają na całą grupę. Cofnij i Zapisz (jako nową kopię) są u góry."
+  "hair_adjust_hint": "Wybierz po lewej „• Włosy” lub „• Broda”. Suwaki działają na całą grupę. Cofnij i Zapisz (jako nową kopię) są u góry.",
+  "hair_adjust_warn": "Włosy i broda są związane z kośćmi: tylko małe zmiany (do 5 %, 5 mm, 5°). Większe mogą odstawać w grze."
 }

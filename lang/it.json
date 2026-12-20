@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Dimensione (%)",
   "hair_adjust_tilt": "Inclina (°)",
   "hair_adjust_turn": "Ruota (°)",
-  "hair_adjust_hint": "Scegli «• Capelli» o «• Barba» a sinistra. I cursori agiscono sull'intero gruppo. Annulla e Salva (come nuova copia) sono in alto."
+  "hair_adjust_hint": "Scegli «• Capelli» o «• Barba» a sinistra. I cursori agiscono sull'intero gruppo. Annulla e Salva (come nuova copia) sono in alto.",
+  "hair_adjust_warn": "Capelli e barba sono legati alle ossa: solo piccole modifiche (fino al 5 %, 5 mm, 5°). Quelle maggiori possono staccarsi nel gioco."
 }

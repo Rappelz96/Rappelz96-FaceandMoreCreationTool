@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Storlek (%)",
   "hair_adjust_tilt": "Luta (°)",
   "hair_adjust_turn": "Vrid (°)",
-  "hair_adjust_hint": "Välj ”• Hår” eller ”• Skägg” till vänster. Reglagen påverkar hela gruppen. Ångra och Spara (som ny kopia) finns högst upp."
+  "hair_adjust_hint": "Välj ”• Hår” eller ”• Skägg” till vänster. Reglagen påverkar hela gruppen. Ångra och Spara (som ny kopia) finns högst upp.",
+  "hair_adjust_warn": "Hår och skägg är bundna till ben: bara små ändringar (upp till 5 %, 5 mm, 5°). Större kan stå ut i spelet."
 }

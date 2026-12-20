@@ -287,9 +287,16 @@ Vor Schritt 3 ist ein In-Game-Test des Nutzers an einem handgebauten Face nötig
 - Offen: Pivot-Wahl in der UI, Oberfläche (Baustein 4), Texte, Gruppe→Mesh-Zuordnung ohne Dreiecksvergleich (Part-Gruppen sollten Mesh-Index und Dreiecksmaske mitführen).
 
 ### 14.2 Stand: Oberfläche gebaut (nicht veröffentlicht)
-- Im Tab „Details“ des 3D-Fensters: Block „Haar / Bart anpassen“ mit Reglern Verschieben X/Y/Z (±50 mm), Größe (50–150 %), Neigen/Drehen (±30°). Aktiv, wenn „• Haar“ oder „• Bart“ in der Meshliste gewählt ist (nicht bei „Original“-Vergleich). Die Regler wirken immer auf *alle* Gruppen dieser Art (z. B. beide Bart-Meshes zusammen, gemeinsamer Pivot = Mitte der Gruppenbox) und sind relativ zum aktuellen Stand.
+- Im Tab „Details“ des 3D-Fensters: Block „Haar / Bart anpassen“ mit Reglern Verschieben X/Y/Z (±5 mm), Größe (95–105 %), Neigen/Drehen (±5°). Aktiv, wenn „• Haar“ oder „• Bart“ in der Meshliste gewählt ist (nicht bei „Original“-Vergleich). Die Regler wirken immer auf *alle* Gruppen dieser Art (z. B. beide Bart-Meshes zusammen, gemeinsamer Pivot = Mitte der Gruppenbox) und sind relativ zum aktuellen Stand.
 - Vorschau sofort; nach 0,6 s Ruhe bzw. beim Loslassen entsteht *ein* Eintrag im Rückgängig-Stapel des `Sculptor`, die Regler springen auf neutral. Rückgängig/Wiederholen/„Kopie speichern“ und die „Ungespeichert“-Abfrage sind die vorhandenen (gemeinsam mit dem Pinsel); gespeichert wird nur als neue Kopie.
 - `hair_parts`-Gruppen tragen jetzt `.source` (Mesh-Index) und `.mask` (Dreiecke); `Scene.refresh_groups()` zieht sie nach jeder Änderung nach (`Sculptor._publish`).
 - Geprüft (lesend): Faces 55909 (Bart eigenes Mesh) und 125831 (zwei Bart-Meshes): Vorschau, Commit, Undo/Redo, Original-Vergleich (Regler gesperrt), Speichern als Kopie, alles zurücknehmen stellt exakt her; Originalordner per Hash unverändert. Layout in allen 27 Sprachen ohne Überlauf. 125 Tests grün (neu: Gruppen-Verknüpfung).
 - Noch nicht geprüft: Wirkung im Spiel (Skinning), Bedienung mit echter Maus durch den Nutzer, Scalp (bewusst nicht anpassbar).
+
+### 14.3 In-Game-Test (Face 125831 Güven Yalçın, Kasımpaşa SK, über Sider `livecpk\FaceForge`) – Ergebnis
+- Bart +15 % / 5 mm tiefer (max. 14,6 mm Verschiebung): im Menü unauffällig, im Replay steht der Bart sichtbar ab (Kante unter dem Kinn, Strähnenbüschel).
+- Bart +5 % (max. 4,5 mm): Kinn unverändert gut; der **Schnurrbart-Ausläufer hängt am Mundwinkel als dünne Strähne vom Gesicht weg**, im Original liegt er an (Vergleich Original/Test, nicht identische Frames). Der helle Rand unter dem Kinn kommt vom Original.
+- Ursache (Annahme): Haar/Bart sind geskinnt; reine Vertexverschiebung ohne Gewichtsänderung; Skalierung um die Gruppenmitte schiebt die weit entfernten Schnurrbartkarten am stärksten.
+- Folgerung/Änderung: Grenzen gesenkt auf Größe 95–105 %, Verschieben ±5 mm, Neigen/Drehen ±5° (`hair_transform.LIMITS`, Regler, Test); Warntext `hair_adjust_warn` in 27 Sprachen im Regler-Block. Offene Idee: Skalierung nach Abstand zu den Knochen/Kiefer gewichten oder Schnurrbart ausnehmen; Skinning-Gewichte mitführen (eigener Schritt, braucht weitere In-Game-Tests).
+- Nutzerdaten: Test-Faces liegen in `Desktop\mein face tool\Bart-Test`; im Spiel ist wieder das Original (Prüfsumme gleich) eingespielt.
 

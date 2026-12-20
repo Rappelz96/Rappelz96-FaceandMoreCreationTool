@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Tamanho (%)",
   "hair_adjust_tilt": "Inclinar (°)",
   "hair_adjust_turn": "Girar (°)",
-  "hair_adjust_hint": "Escolha «• Cabelo» ou «• Barba» à esquerda. Os controlos atuam em todo o grupo. Anular e Guardar (como nova cópia) estão no topo."
+  "hair_adjust_hint": "Escolha «• Cabelo» ou «• Barba» à esquerda. Os controlos atuam em todo o grupo. Anular e Guardar (como nova cópia) estão no topo.",
+  "hair_adjust_warn": "Cabelo e barba estão ligados aos ossos: só pequenas alterações (até 5 %, 5 mm, 5°). Maiores podem ficar afastadas no jogo."
 }

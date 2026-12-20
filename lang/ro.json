@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Dimensiune (%)",
   "hair_adjust_tilt": "Înclină (°)",
   "hair_adjust_turn": "Rotește (°)",
-  "hair_adjust_hint": "Alege în stânga „• Păr” sau „• Barbă”. Cursoarele acționează asupra întregului grup. Anulare și Salvare (ca o copie nouă) sunt sus."
+  "hair_adjust_hint": "Alege în stânga „• Păr” sau „• Barbă”. Cursoarele acționează asupra întregului grup. Anulare și Salvare (ca o copie nouă) sunt sus.",
+  "hair_adjust_warn": "Părul și barba sunt legate de oase: doar modificări mici (până la 5 %, 5 mm, 5°). Cele mari se pot desprinde în joc."
 }

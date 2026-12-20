@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Tamaño (%)",
   "hair_adjust_tilt": "Inclinar (°)",
   "hair_adjust_turn": "Girar (°)",
-  "hair_adjust_hint": "Elige «• Cabello» o «• Barba» a la izquierda. Los controles actúan sobre todo el grupo. Deshacer y Guardar (como copia nueva) están arriba."
+  "hair_adjust_hint": "Elige «• Cabello» o «• Barba» a la izquierda. Los controles actúan sobre todo el grupo. Deshacer y Guardar (como copia nueva) están arriba.",
+  "hair_adjust_warn": "El pelo y la barba están ligados a huesos: solo cambios pequeños (hasta 5 %, 5 mm, 5°). Los mayores pueden separarse en el juego."
 }

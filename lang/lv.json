@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Izmērs (%)",
   "hair_adjust_tilt": "Sasvērt (°)",
   "hair_adjust_turn": "Pagriezt (°)",
-  "hair_adjust_hint": "Kreisajā pusē izvēlieties „• Mati” vai „• Bārda”. Slīdņi darbojas uz visu grupu. Atsaukt un Saglabāt (kā jaunu kopiju) ir augšā."
+  "hair_adjust_hint": "Kreisajā pusē izvēlieties „• Mati” vai „• Bārda”. Slīdņi darbojas uz visu grupu. Atsaukt un Saglabāt (kā jaunu kopiju) ir augšā.",
+  "hair_adjust_warn": "Mati un bārda ir piesaistīti kauliem: tikai nelielas izmaiņas (līdz 5 %, 5 mm, 5°). Lielākas spēlē var atstāt."
 }

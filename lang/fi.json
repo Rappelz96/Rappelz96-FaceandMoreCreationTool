@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Koko (%)",
   "hair_adjust_tilt": "Kallista (°)",
   "hair_adjust_turn": "Käännä (°)",
-  "hair_adjust_hint": "Valitse vasemmalta ”• Hiukset” tai ”• Parta”. Liukusäätimet vaikuttavat koko ryhmään. Kumoa ja Tallenna (uutena kopiona) ovat ylhäällä."
+  "hair_adjust_hint": "Valitse vasemmalta ”• Hiukset” tai ”• Parta”. Liukusäätimet vaikuttavat koko ryhmään. Kumoa ja Tallenna (uutena kopiona) ovat ylhäällä.",
+  "hair_adjust_warn": "Hiukset ja parta on sidottu luihin: vain pieniä muutoksia (enintään 5 %, 5 mm, 5°). Suuremmat voivat törröttää pelissä."
 }

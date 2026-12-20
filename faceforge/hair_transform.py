@@ -9,8 +9,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-LIMITS = dict(dx=(-0.05, 0.05), dy=(-0.05, 0.05), dz=(-0.05, 0.05), scale=(0.5, 1.5),
-              turn_x=(-30.0, 30.0), turn_y=(-30.0, 30.0))
+# Hair and beard are skinned to bones: in the game a larger change makes cards stand off the face (a +5 %
+# test already let the moustache end hang away), so only small adjustments are offered.
+LIMITS = dict(dx=(-0.005, 0.005), dy=(-0.005, 0.005), dz=(-0.005, 0.005), scale=(0.95, 1.05),
+              turn_x=(-5.0, 5.0), turn_y=(-5.0, 5.0))
 BORDER_WEIGHT = 0.5
 COLUMNS = ('position', 'normal', 'tangent')
 

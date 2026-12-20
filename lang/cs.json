@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Velikost (%)",
   "hair_adjust_tilt": "Naklonit (°)",
   "hair_adjust_turn": "Otočit (°)",
-  "hair_adjust_hint": "Vlevo vyberte „• Vlasy“ nebo „• Vousy“. Posuvníky působí na celou skupinu. Zpět a Uložit (jako novou kopii) jsou nahoře."
+  "hair_adjust_hint": "Vlevo vyberte „• Vlasy“ nebo „• Vousy“. Posuvníky působí na celou skupinu. Zpět a Uložit (jako novou kopii) jsou nahoře.",
+  "hair_adjust_warn": "Vlasy a vousy jsou vázané na kosti: jen malé změny (do 5 %, 5 mm, 5°). Větší mohou ve hře odstávat."
 }

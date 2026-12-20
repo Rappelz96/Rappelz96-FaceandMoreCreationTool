@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Veličina (%)",
   "hair_adjust_tilt": "Nagni (°)",
   "hair_adjust_turn": "Zakreni (°)",
-  "hair_adjust_hint": "Lijevo odaberi „• Kosa” ili „• Brada”. Klizači djeluju na cijelu skupinu. Poništi i Spremi (kao novu kopiju) su na vrhu."
+  "hair_adjust_hint": "Lijevo odaberi „• Kosa” ili „• Brada”. Klizači djeluju na cijelu skupinu. Poništi i Spremi (kao novu kopiju) su na vrhu.",
+  "hair_adjust_warn": "Kosa i brada vezane su za kosti: samo male promjene (do 5 %, 5 mm, 5°). Veće mogu u igri stršiti."
 }

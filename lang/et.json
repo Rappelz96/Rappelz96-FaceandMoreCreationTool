@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Suurus (%)",
   "hair_adjust_tilt": "Kalluta (°)",
   "hair_adjust_turn": "Pööra (°)",
-  "hair_adjust_hint": "Vali vasakul „• Juuksed” või „• Habe”. Liugurid mõjuvad kogu rühmale. Võta tagasi ja Salvesta (uue koopiana) on üleval."
+  "hair_adjust_hint": "Vali vasakul „• Juuksed” või „• Habe”. Liugurid mõjuvad kogu rühmale. Võta tagasi ja Salvesta (uue koopiana) on üleval.",
+  "hair_adjust_warn": "Juuksed ja habe on seotud luudega: ainult väikesed muudatused (kuni 5 %, 5 mm, 5°). Suuremad võivad mängus eemale hoida."
 }

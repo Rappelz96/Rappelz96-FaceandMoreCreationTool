@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Boyut (%)",
   "hair_adjust_tilt": "Eğ (°)",
   "hair_adjust_turn": "Döndür (°)",
-  "hair_adjust_hint": "Solda «• Saç» veya «• Sakal» öğesini seç. Kaydırıcılar tüm gruba etki eder. Geri al ve Kaydet (yeni kopya olarak) üstte."
+  "hair_adjust_hint": "Solda «• Saç» veya «• Sakal» öğesini seç. Kaydırıcılar tüm gruba etki eder. Geri al ve Kaydet (yeni kopya olarak) üstte.",
+  "hair_adjust_warn": "Saç ve sakal kemiklere bağlıdır: yalnızca küçük değişiklikler (en çok %5, 5 mm, 5°). Büyükler oyunda dışarı çıkabilir."
 }

@@ -31,21 +31,21 @@ class TransformTests(TestCase):
         self.assertEqual(ht.entry(self.mesh, self.index, self.weights, ht.Adjust(), (0, 0, 0)), [])
 
     def test_shift_moves_only_group_vertices_by_weight(self):
-        before, after = ht.apply(self.mesh.vertices, self.index, self.weights, ht.Adjust(dx=0.02), (0, 0, 0))
+        before, after = ht.apply(self.mesh.vertices, self.index, self.weights, ht.Adjust(dx=0.004), (0, 0, 0))
         moved = (after['position'] - before['position'])[:, 0]
-        np.testing.assert_allclose(moved, [0.02, 0.01, 0.02, 0.01, 0, 0], atol=1e-7)
+        np.testing.assert_allclose(moved, [0.004, 0.002, 0.004, 0.002, 0, 0], atol=1e-7)
         self.assertTrue(np.array_equal(self.mesh.vertices['uv0'], np.zeros((6, 2), np.float16)))
 
     def test_inputs_are_limited(self):
         before, after = ht.apply(self.mesh.vertices, self.index, np.ones(4), ht.Adjust(dy=9, scale=50), (0, 0, 0))
-        self.assertLessEqual(abs((after['position'] - before['position'])[0, 1]), 0.05 + 1e-6)
-        self.assertEqual(ht.Adjust(scale=50).clamped().scale, 1.5)
+        self.assertLessEqual(abs((after['position'] - before['position'])[0, 1]), 0.005 + 1e-6)
+        self.assertEqual(ht.Adjust(scale=50).clamped().scale, 1.05)
 
     def test_turn_rotates_normals_and_keeps_length(self):
-        _, after = ht.apply(self.mesh.vertices, self.index, np.ones(4), ht.Adjust(turn_y=30), (0, 0, 0))
+        _, after = ht.apply(self.mesh.vertices, self.index, np.ones(4), ht.Adjust(turn_y=5), (0, 0, 0))
         n = after['normal'][0, :3].astype(np.float64)
         self.assertAlmostEqual(float(np.linalg.norm(n)), 1.0, places=2)
-        self.assertAlmostEqual(float(n[0]), 0.5, places=2)           # (0,0,1) turned 30 deg about y
+        self.assertAlmostEqual(float(n[0]), 0.0872, places=3)        # (0,0,1) turned 5 deg about y
         self.assertEqual(float(after['normal'][0, 3]), 1.0)          # w column untouched
 
     def test_entry_writes_and_undo_form_restores(self):

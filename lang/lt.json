@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Dydis (%)",
   "hair_adjust_tilt": "Palenkti (°)",
   "hair_adjust_turn": "Pasukti (°)",
-  "hair_adjust_hint": "Kairėje pasirinkite „• Plaukai“ arba „• Barzda“. Slankikliai veikia visą grupę. Atšaukti ir Įrašyti (kaip naują kopiją) yra viršuje."
+  "hair_adjust_hint": "Kairėje pasirinkite „• Plaukai“ arba „• Barzda“. Slankikliai veikia visą grupę. Atšaukti ir Įrašyti (kaip naują kopiją) yra viršuje.",
+  "hair_adjust_warn": "Plaukai ir barzda pririšti prie kaulų: tik nedideli pakeitimai (iki 5 %, 5 mm, 5°). Didesni gali žaidime atsikišti."
 }

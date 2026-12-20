@@ -185,10 +185,13 @@ class Workspace:
         hint = ttk.Label(box, text=self.t('hair_adjust_hint'), style='Hint.TLabel', justify='left')
         hint.pack(fill='x')
         hint.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(160, e.width - 8)))
+        warn = ttk.Label(box, text=self.t('hair_adjust_warn'), style='Hint.TLabel', justify='left')
+        warn.pack(fill='x', pady=(4, 0))
+        warn.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(160, e.width - 8)))
         self.adjust_sliders = []
-        rows = (('hair_adjust_move', 'dx', -50, 50), ('', 'dy', -50, 50), ('', 'dz', -50, 50),
-                ('hair_adjust_scale', 'scale', 50, 150), ('hair_adjust_tilt', 'turn_x', -30, 30),
-                ('hair_adjust_turn', 'turn_y', -30, 30))
+        rows = (('hair_adjust_move', 'dx', -5, 5), ('', 'dy', -5, 5), ('', 'dz', -5, 5),
+                ('hair_adjust_scale', 'scale', 95, 105), ('hair_adjust_tilt', 'turn_x', -5, 5),
+                ('hair_adjust_turn', 'turn_y', -5, 5))
         for label, key, low, high in rows:
             if label:
                 ttk.Label(box, text=self.t(label)).pack(anchor='w', pady=(4, 0))

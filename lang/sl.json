@@ -663,5 +663,6 @@
   "hair_adjust_scale": "Velikost (%)",
   "hair_adjust_tilt": "Nagni (°)",
   "hair_adjust_turn": "Zavrti (°)",
-  "hair_adjust_hint": "Levo izberi „• Lasje“ ali „• Brada“. Drsniki delujejo na celotno skupino. Razveljavi in Shrani (kot novo kopijo) sta na vrhu."
+  "hair_adjust_hint": "Levo izberi „• Lasje“ ali „• Brada“. Drsniki delujejo na celotno skupino. Razveljavi in Shrani (kot novo kopijo) sta na vrhu.",
+  "hair_adjust_warn": "Lasje in brada so vezani na kosti: samo majhne spremembe (do 5 %, 5 mm, 5°). Večje lahko v igri štrlijo."
 }

@@ -693,6 +693,8 @@ T = {
         'Turn (°)'),
     'hair_adjust_hint': ('Links „• Haar“ oder „• Bart“ wählen. Die Regler wirken auf die ganze Gruppe. Rückgängig und Speichern (als neue Kopie) stehen oben.',
         'Pick "• Hair" or "• Beard" on the left. The sliders act on the whole group. Undo and Save (as a new copy) are at the top.'),
+    'hair_adjust_warn': ('Haar und Bart sind an Knochen gebunden: nur kleine Änderungen (bis 5 %, 5 mm, 5°). Größere können im Spiel abstehen.',
+        'Hair and beard are bound to bones: only small changes (up to 5 %, 5 mm, 5°). Larger ones can stand off in the game.'),
 }
 
 LANGS = [('de', 'Deutsch'), ('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('it', 'Italiano'),
