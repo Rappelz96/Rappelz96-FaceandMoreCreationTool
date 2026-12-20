@@ -158,3 +158,34 @@ Module arbeiten zusammen; bestehende Funktionen intakt; Kernabläufe getestet; S
 
 ## 11. Testanforderungen
 Bestehend: 105 Tests (`python -B -m unittest discover -s tests`), CI, `compat.ps1`. Neu: Sprachschlüssel-Konsistenz (27 Sprachen), Roundtrip-Tests Export, Verlaufs-/Undo-Modell, Messtests für Rasterzeit.
+
+## 12. Plan D3: `FaceForge.pyw` aufteilen (0.60, noch nicht umgesetzt)
+
+**Ist-Zustand (gemessen, 4.391 Zeilen):** `T` 672 Zeilen (69–740), Sprach-Helfer und `LanguagePicker` (751–854), `load_settings`/`DEFAULTS` (35–67, 857–898), `App` 3.067 Zeilen (929–3995), `W` 74 Zeilen, Auswahl-Helfer (4075–4120), `SetupWizard` 214 Zeilen, `main`. Größte Methode: `App.touch_up` mit 779 Zeilen und 47 verschachtelten Funktionen (Closures über lokale Variablen), danach `_retouch_window` (199), `build_photos` (179), `build_settings` (161).
+
+**Grundsatz:** reine Daten und in sich geschlossene Klassen zuerst auslagern, Closure-lastigen UI-Code zuletzt oder gar nicht. `FaceForge.pyw` importiert die ausgelagerten Namen unter denselben Namen zurück (`T`, `W`, `LANGS`, `App` …), damit `runpy`-Tests und bestehender Code weiter funktionieren.
+
+| Schritt | Auslagerung | Neue Datei | Zeilen | Risiko |
+|---|---|---|---|---|
+| 1 | `T`, `W`, `LANGS`, `LANG_DE` (reine Daten) | `faceforge/texts.py` | ~760 | niedrig — **erledigt (0.60)**, Texte per Schnappschuss byte-gleich |
+| 2 | `lang_text`, `lang_label`, `_LANG_CACHE`, `LanguagePicker` (Pfad der `lang/`-Dateien aus dem Paket statt `HERE`) | `faceforge/language.py` | ~110 | niedrig–mittel — **erledigt (0.60)**; Picker-Farbe über `language.background` |
+| 3 | `DEFAULTS`, `load_settings`, Pfadkonstanten | `faceforge/settings.py` | ~70 | mittel (`HERE`-abhängig, schreibt `settings.json`) |
+| 4 | Auswahl-Helfer (`BEARDS`, `COLOURS`, `*_key`, `*_label`) | `faceforge/options.py` | ~50 | niedrig |
+| 5 | `SetupWizard` | `faceforge/setup_wizard.py` | ~215 | mittel (nutzt `W`, `LanguagePicker`, Einstellungen) |
+| 6 | `touch_up`, `_retouch_window` | später (0.65, beim Hair-Composer) | ~980 | hoch (Closures, kaum Tests) |
+
+Nach Schritt 1–5: `FaceForge.pyw` ≈ 3.200 Zeilen (−27 %); alles Verbleibende ist `App`.
+
+**Abhängigkeiten, die mitgezogen werden müssen**
+- Tests, die `FaceForge.pyw` als Text/AST lesen: `test_languages` (liest `T`), `test_photo_enhancement` (zählt `photo_enhance_*`-Schlüssel per Regex), `test_hairless`, `test_projects` (AST), `test_face_diff`; `runpy`-Tests: `test_editor` (`app.LANGS`), `test_model_viewer`, `test_performance`. Jeder Schritt passt nur den Lesepfad an (Quelle = `faceforge/texts.py`), nicht die Prüfinhalte.
+- Updater: jede neue Datei in `KNOWN_PROGRAM` (`faceforge/update_installer.py`), vor Release `.github/compat.ps1` lokal. `touch_panel.py` bleibt unberührt.
+- Sprachdateien und `ui_style.fit_texts` bleiben unverändert.
+
+**Verifikation je Schritt (Pflicht, sonst kein Weitermachen)**
+1. Vorher-Schnappschuss: `T` und `W` als JSON speichern; nachher auf Gleichheit prüfen (kein Text darf sich ändern).
+2. Alle Tests (aktuell 112) grün.
+3. App-Start per `runpy` und Fenster-Aufbau in mindestens einer Sprache; Setup-Assistent öffnen (ab Schritt 5).
+4. `.github/compat.ps1`: Update von allen älteren Versionen weiter möglich.
+5. Je Schritt ein eigener, überprüfbarer Commit; keine Funktionsänderung im selben Commit.
+
+**Nicht Teil von D3:** Umschreiben von `App` in Teilklassen, Änderung der Texte, Änderung der Sprach-Quellen (DE/EN in `T`, 25 Sprachen in `lang/*.json` bleibt festgelegt).

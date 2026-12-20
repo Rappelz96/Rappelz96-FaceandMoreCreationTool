@@ -14,7 +14,7 @@ KNOWN_PLACEHOLDER_GAPS = {'missing_ids'}
 
 
 def builtin_texts():
-    with open(os.path.join(ROOT, 'FaceForge.pyw'), encoding='utf-8') as handle:
+    with open(os.path.join(ROOT, 'faceforge', 'texts.py'), encoding='utf-8') as handle:
         tree = ast.parse(handle.read())
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == 'T' for t in node.targets):

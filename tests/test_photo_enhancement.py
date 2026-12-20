@@ -94,7 +94,8 @@ class PhotoEnhancementTests(unittest.TestCase):
 class PhotoTranslationTests(unittest.TestCase):
     def test_every_language_file_has_photo_studio_texts(self):
         root = Path(__file__).resolve().parents[1]
-        source = (root / 'FaceForge.pyw').read_text(encoding='utf-8')
+        source = ((root / 'FaceForge.pyw').read_text(encoding='utf-8')
+                  + (root / 'faceforge' / 'texts.py').read_text(encoding='utf-8'))
         keys = set(re.findall(r"'(photo_enhance_\w+)': \(", source))
         self.assertEqual(len(keys), 17)
         files = list((root / 'lang').glob('*.json'))

@@ -190,8 +190,9 @@ class ProjectTests(unittest.TestCase):
 class TranslationTests(unittest.TestCase):
     def test_project_translations(self):
         root = Path(__file__).resolve().parents[1]
-        tree = ast.parse((root / 'FaceForge.pyw').read_text(encoding='utf-8'))
-        keys = {node.value for node in ast.walk(tree) if isinstance(node, ast.Constant)
+        trees = [ast.parse((root / name).read_text(encoding='utf-8'))
+                 for name in ('FaceForge.pyw', 'faceforge/texts.py')]
+        keys = {node.value for tree in trees for node in ast.walk(tree) if isinstance(node, ast.Constant)
                 and isinstance(node.value, str) and node.value.startswith('pm_')}
         self.assertGreaterEqual(len(keys), 35)
         for file in (root / 'lang').glob('*.json'):

@@ -31,5 +31,6 @@ class HairlessTests(TestCase):
                 continue
             texts = json.loads(file.read_text(encoding='utf-8'))
             self.assertEqual(texts['hair_bald'], texts['hair_cat_bald'], file.stem)
-        source = (root / 'FaceForge.pyw').read_text(encoding='utf-8')
+        source = ((root / 'FaceForge.pyw').read_text(encoding='utf-8')
+                  + (root / 'faceforge' / 'texts.py').read_text(encoding='utf-8'))
         self.assertNotIn("('Glatze', 'Bald')", source)
