@@ -653,5 +653,9 @@
   "drop_added": "Pridané fotky presunutím: {n}.",
   "ui_help_new": "Galéria a zoznam: prepínač strieda náhľady a zoznam. 3D v hlavnom okne: otvor tvár v 3D bez nového okna; šípka späť vráti do galérie. Presunutie myšou: presuň fotografie alebo priečinky tvárí z Prieskumníka do okna; originály zostanú nezmenené.",
   "3d_compare": "Originál",
-  "3d_compare_on": "Zobrazuje sa uložený originál (bez tvojich úprav). Zrušením začiarknutia sa vrátiš k svojej verzii."
+  "3d_compare_on": "Zobrazuje sa uložený originál (bez tvojich úprav). Zrušením začiarknutia sa vrátiš k svojej verzii.",
+  "3d_group_scalp": "Pokožka hlavy",
+  "3d_group_hair": "Vlasy",
+  "3d_group_beard": "Brada",
+  "3d_group_note": "Iba zobrazenie: skupiny vlasov sa nedajú upravovať."
 }

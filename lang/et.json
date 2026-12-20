@@ -653,5 +653,9 @@
   "drop_added": "Lohistamisega lisatud fotosid: {n}.",
   "ui_help_new": "Galerii ja loend: lüliti vahetab pisipiltide ja loendi vahel. 3D peaaknas: ava nägu 3D-s ilma uue aknata; tagasinool viib tagasi galeriisse. Lohistamine: lohista fotod või näokaustad Explorerist aknasse; originaalid jäävad muutmata.",
   "3d_compare": "Originaal",
-  "3d_compare_on": "Näidatakse salvestatud originaali (ilma sinu muudatusteta). Eemalda märge, et naasta oma versiooni juurde."
+  "3d_compare_on": "Näidatakse salvestatud originaali (ilma sinu muudatusteta). Eemalda märge, et naasta oma versiooni juurde.",
+  "3d_group_scalp": "Peanahk",
+  "3d_group_hair": "Juuksed",
+  "3d_group_beard": "Habe",
+  "3d_group_note": "Ainult vaatamiseks: juuksegruppe ei saa muuta."
 }

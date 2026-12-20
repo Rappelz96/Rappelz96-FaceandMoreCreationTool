@@ -653,5 +653,9 @@
   "drop_added": "{n} foto(’s) toegevoegd via slepen en neerzetten.",
   "ui_help_new": "Galerij en lijst: met de schakelaar wissel je tussen voorbeeldtegels en lijst. 3D in het hoofdvenster: open een gezicht in 3D zonder nieuw venster; de pijl terug brengt je naar de galerij. Slepen en neerzetten: sleep foto’s of gezichtsmappen vanuit Verkenner naar het venster; je originelen blijven ongewijzigd.",
   "3d_compare": "Origineel",
-  "3d_compare_on": "Het opgeslagen origineel wordt getoond (zonder je wijzigingen). Vink uit om terug te keren naar je versie."
+  "3d_compare_on": "Het opgeslagen origineel wordt getoond (zonder je wijzigingen). Vink uit om terug te keren naar je versie.",
+  "3d_group_scalp": "Hoofdhuid",
+  "3d_group_hair": "Haar",
+  "3d_group_beard": "Baard",
+  "3d_group_note": "Alleen weergave: haargroepen zijn niet te bewerken."
 }

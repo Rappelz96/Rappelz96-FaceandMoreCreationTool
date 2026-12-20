@@ -223,3 +223,28 @@ Nach Schritt 1–5: `FaceForge.pyw` 3.173 Zeilen (−28 %, gemessen); alles Verb
 3. *Prototyp Record-Erweiterung* in `pesfmt` (Mesh + Material duplizieren) mit Roundtrip-Test; erst bei Erfolg *Haar/Bart aus zwei Spendern*.
 4. Alles Weitere (Presets, Hairline-Regler) danach.
 Vor Schritt 3 ist ein In-Game-Test des Nutzers an einem handgebauten Face nötig, weil Engine-Grenzen (Meshanzahl, Alpha-Sortierung) nicht aus den Dateien ableitbar sind.
+
+### 13.1 Stand 0.65, Schritt 1 (Teile-Ansicht) – umgesetzt, nicht veröffentlicht
+- `faceforge/hair_parts.py`: gliedert das Hair-Modell lesend in Kopfhaut / Haar / Bart; im 3D-Fenster erscheinen drei Einträge „• Kopfhaut“, „• Haar“, „• Bart“ unter den Meshes (Isolation zeigt sie einzeln; Sculpt/Retusche gesperrt, nur Ansicht). Texte in 27 Sprachen (`3d_group_*`).
+- Die Bart-Erkennung ist `hair.beard_triangles`/`ear_points`; `trim_beard` nutzt sie jetzt auch (vorher Duplikat-Code). Gleichheit geprüft: Zahl versteckter Dreiecke und Hashes aller Indexpuffer an 3 Faces identisch zu vorher.
+- Ohrpositionen kommen aus MediaPipe-Landmarks des Faces selbst (~1 s, gecacht); kann ein Kopf nicht gemessen werden (Face 55909: beschädigte Mip-Ebene), werden bis zu 3 Nachbar-Face-Ordner probiert (alle PES-Köpfe teilen das UV-Layout). Ohne Messung bleibt das Haar ungeteilt.
+- Befund an 3 Faces: 17645 und 91048 haben keinen Bart (0 Dreiecke), 55909 hat 746 Bart-Dreiecke (eigenes Mesh) – deckt sich mit der Mesh-Analyse. Mehr Faces, vor allem mit Bart im Haupt-Mesh, sind nicht geprüft.
+- `texts.py`-Schlüssel und `hair_parts.py` sind in `KNOWN_PROGRAM`; beim nächsten Release `update_installer.required` für die dann gültige Version um `faceforge/hair_parts.py` erweitern.
+
+### 13.2 Bart-Erkennung an 2.346 Pack-Faces (smokepatch/01_smkdb_fa4, nur lesend)
+- **Alle 2.346 Faces lassen sich lesen (0 Fehler), Scan 77 s.** Aufbau wie bei den 3 Stichproben: Haar-Modell mit `fox_skin_mat` (Kopfhaut), `fox_hair_mat`/`fox_hair_transfer_mat` (+ Varianten `.001/.002`, `fox_hair_decal_mat`) und `fox_head_shell_mat`. Haar-Meshes je Face: 0 → 97, 1 → 1.439, 2 → 717, 3 → 83, 4+ → 10.
+- **Bart erkannt bei 661 Faces (28 %)**: 389 als eigenes Mesh, 258 innerhalb eines Haar-Meshes (gemischt), 14 beides. Bart und Haar sind also oft *nicht* durch Meshes getrennt – die Karten-Erkennung ist nötig.
+- **Sichtprüfung (6 gemischte Faces):** korrekt bei 122106, 122183, 122231 (Vollbart/Kinnbart sauber als eigene Gruppe); bei 121954 (44 Dreiecke) und 121972 (26) sind es winzige Reste (Stoppeln liegen vermutlich in der Textur, nicht in der Geometrie); **Fehler bei 125831:** der große Kinnbart bleibt in der Gruppe „Haar“, nur 76 Dreiecke werden als Bart erkannt – der Bart hängt mit Koteletten zusammen und die Erkennung arbeitet pro zusammenhängender Karte.
+- **Schätzung der Fehlerquote:** bei 34 von 2.346 Faces (1,4 %) bleiben ≥150 Haardreiecke im Unterkieferbereich nahe der Haut außerhalb der Bartgruppe (4 davon ganz ohne Bart-Treffer: 125869, 126937, 131289, 132974; 30 mit Teil-Treffer, z. B. 123753, 124201, 125827, 125831). Das ist ein Hinweis, kein Beleg: ohne Referenzzuordnung durch den Nutzer ist die Trefferquote nicht messbar.
+- **Folgerung:** Für „Bart verschieben/tauschen“ (0.65, Schritt 2) reicht die Erkennung bei der Mehrheit; bei verbundenem Bart+Kotelette wäre eine Verfeinerung nötig (Trennung innerhalb einer Karte nach Lage/Dreieck statt nach Komponente) oder eine manuelle Korrektur durch den Nutzer in der Oberfläche.
+
+
+### 13.3 Zweiter Pack (smokepatch/01_smkdb_fa6, 2.311 Faces, nur lesend)
+- 2.310 lesbar, 1 Fehler (177862: `need at least one array to concatenate`, vermutlich kein Skin-Mesh im Face – nicht untersucht; die Teile-Ansicht fängt Fehler pro Face ab und zeigt dann nichts).
+- Bart erkannt bei 549 Faces (24 %): 325 eigenes Mesh, 215 gemischt, 9 beides. Verdacht auf Fehlzuordnung (≥150 Haardreiecke am Kiefer außerhalb der Bartgruppe): 28 Faces (1,2 %), 10 davon ganz ohne Treffer.
+- Sichtprüfung: Dreadlocks-/Afro-Frisuren mit mehreren 20.000-Dreiecke-Meshes (z. B. 152863, 155662) – Kinnbart wird nicht erkannt (152863) bzw. nur 24 Dreiecke (155662); bei 153024 bleibt der Vollbart in der Gruppe „Haar“ (nur 88 Dreiecke als Bart). 152925 (Kinnbart) wird als kleines Stück erkannt. Gleiche Schwäche wie 125831: zusammenhängende Bart-/Haar-Karten.
+
+### 13.4 Dritter Pack (smokepatch/01_smkdb_fa1, 2.295 Faces, nur lesend)
+- 2.291 lesbar; 4 Fehler (1684, 46536, 51527, 919) mit demselben `need at least one array to concatenate` wie 177862 in fa6 – gemeinsame Ursache (vermutlich Haar-Modell ohne Skin-Mesh), nicht untersucht.
+- Bart erkannt bei 607 Faces (26 %): 302 eigenes Mesh, 289 gemischt, 16 beides. Verdacht auf Fehlzuordnung (≥150 Dreiecke): 32 Faces (1,4 %), 6 ohne jeden Treffer (31378, 33079, 4614, 46984, 58509, 60903).
+- Über alle drei Packs (6.952 Faces): Bart erkannt bei ~26 %, Verdachtsquote 1,2–1,4 % – stabil.

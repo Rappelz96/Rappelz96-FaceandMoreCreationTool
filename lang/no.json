@@ -653,5 +653,9 @@
   "drop_added": "{n} bilde(r) lagt til med dra og slipp.",
   "ui_help_new": "Galleri og liste: bryteren veksler mellom miniatyrer og liste. 3D i hovedvinduet: åpne et ansikt i 3D uten nytt vindu; tilbakepilen tar deg tilbake til galleriet. Dra og slipp: dra bilder eller ansiktsmapper fra Utforsker inn i vinduet; originalene forblir uendret.",
   "3d_compare": "Original",
-  "3d_compare_on": "Den lagrede originalen vises (uten endringene dine). Fjern avmerkingen for å gå tilbake til din versjon."
+  "3d_compare_on": "Den lagrede originalen vises (uten endringene dine). Fjern avmerkingen for å gå tilbake til din versjon.",
+  "3d_group_scalp": "Hodebunn",
+  "3d_group_hair": "Hår",
+  "3d_group_beard": "Skjegg",
+  "3d_group_note": "Kun visning: hårgrupper kan ikke redigeres."
 }

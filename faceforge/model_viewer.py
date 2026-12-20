@@ -64,6 +64,7 @@ class Scene:
         if not self.head.parts:
             raise ValueError('FMDL: no renderable meshes')
         self.pos, self.nrm, self.uv, self.faces, self.owner = self.head.stacked()
+        self.groups = []                 # hair model split into scalp / hair / beard, see load_groups()
         if not len(self.faces) or not all(np.isfinite(a).all() for a in (self.pos, self.nrm, self.uv)) or self.faces.min() < 0 or self.faces.max() >= len(self.pos):
             raise ValueError('FMDL: invalid or empty geometry')
         self.low, self.high = self.pos.min(0), self.pos.max(0)
@@ -90,13 +91,24 @@ class Scene:
         for stem in self.errors:
             self.head._tex[stem] = None
 
+    def load_groups(self):
+        """Split the hair model into scalp, hair and beard parts (read-only, takes about a second)."""
+        from . import hair_parts
+        self.groups = hair_parts.split(self.head, hair_parts.reference_uv(self.head))
+        return self.groups
+
+    def part(self, index):
+        """A mesh part, or - after the meshes - one of the hair groups."""
+        parts = self.head.parts
+        return parts[index] if index < len(parts) else getattr(self, 'groups', [])[index - len(parts)]
+
     def render(self, camera, size, mode, part_index=None, light_dir=None):
         rotation = camera.rotation()
         center = (self.center @ rotation.T)[:2]
         mpp = self.span / (size * camera.zoom)
         center = center - np.array((camera.pan_x, -camera.pan_y)) * self.span
         if part_index is not None:
-            part = self.head.parts[part_index]
+            part = self.part(part_index)
             pos, nrm, faces = part.pos, part.nrm, part.faces
         else:
             pos, nrm, faces = self.pos, self.nrm, self.faces
@@ -124,7 +136,7 @@ class Scene:
 
     def uv_preview(self, part_index, size=240):
         """Draw UV0 edges in the native texture's [0, 1] coordinate tile."""
-        part = self.head.parts[part_index]
+        part = self.part(part_index)
         texture = self.textures.get(part.texture)
         if texture is None:
             image = Image.new('RGB', (size, size), (38, 42, 48))

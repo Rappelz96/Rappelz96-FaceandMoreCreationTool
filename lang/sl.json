@@ -653,5 +653,9 @@
   "drop_added": "Dodanih fotografij z vlečenjem: {n}.",
   "ui_help_new": "Galerija in seznam: stikalo preklaplja med sličicami in seznamom. 3D v glavnem oknu: odpri obraz v 3D brez novega okna; puščica nazaj vrne v galerijo. Povleci in spusti: povleci fotografije ali mape obrazov iz Raziskovalca v okno; izvirniki ostanejo nespremenjeni.",
   "3d_compare": "Izvirnik",
-  "3d_compare_on": "Prikazan je shranjeni izvirnik (brez tvojih sprememb). Odznači za vrnitev na svojo različico."
+  "3d_compare_on": "Prikazan je shranjeni izvirnik (brez tvojih sprememb). Odznači za vrnitev na svojo različico.",
+  "3d_group_scalp": "Lasišče",
+  "3d_group_hair": "Lasje",
+  "3d_group_beard": "Brada",
+  "3d_group_note": "Samo ogled: skupin las ni mogoče urejati."
 }

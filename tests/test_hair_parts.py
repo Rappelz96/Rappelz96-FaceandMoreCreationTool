@@ -1,0 +1,50 @@
+"""Hair groups: scalp / hair / beard are told apart without changing any model."""
+from types import SimpleNamespace
+from unittest import TestCase
+from unittest.mock import patch
+import numpy as np
+from faceforge import hair_parts
+from faceforge.head import Part
+from faceforge.model_viewer import Scene
+
+HAIR = 'hair_high.fmdl'
+
+
+def part(material, faces, mesh=0, model=HAIR):
+    pos = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]], float)
+    return Part(model, mesh, 'm', material, 'tex', pos, np.tile([0, 0, 1.], (4, 1)), pos[:, :2].copy(),
+                np.array(faces), 'hair' in material)
+
+
+def fake_head(parts):
+    face = SimpleNamespace(model_names=lambda: [HAIR, 'face_high.fmdl'],
+                           model=lambda name: SimpleNamespace(meshes=['mesh0', 'mesh1', 'mesh2']))
+    return SimpleNamespace(face=face, parts=parts)
+
+
+class HairPartsTests(TestCase):
+    def test_without_landmarks_hair_stays_whole(self):
+        head = fake_head([part('fox_skin_mat', [[0, 1, 2]]), part('fox_hair_mat', [[0, 1, 2], [1, 2, 3]], 1)])
+        groups = hair_parts.split(head, None)
+        self.assertEqual([(g.name, len(g.faces)) for g in groups], [('scalp', 1), ('hair', 2)])
+
+    def test_beard_cards_are_split_off_and_collapsed_triangles_ignored(self):
+        faces = [[0, 1, 2], [1, 2, 3], [2, 2, 2]]                 # the last one is collapsed
+        head = fake_head([part('fox_hair_mat', faces, 1)])
+        with patch.object(hair_parts, 'ear_points', return_value=('l', 'r', 's')), \
+                patch.object(hair_parts, 'beard_triangles', return_value=np.array([False, True, True])):
+            groups = hair_parts.split(head, {'left': 0, 'right': 0})
+        self.assertEqual([(g.name, len(g.faces)) for g in groups], [('hair', 1), ('beard', 1)])
+        self.assertEqual(hair_parts.summary(groups), {'scalp': 0, 'hair': 1, 'beard': 1})
+
+    def test_other_models_and_head_shell_are_left_out(self):
+        head = fake_head([part('fox_hair_mat', [[0, 1, 2]], 1, model='face_high.fmdl')])
+        self.assertEqual(hair_parts.split(head, None), [])
+
+    def test_groups_are_reached_through_part_index(self):
+        scene = Scene.__new__(Scene)
+        scene.head = SimpleNamespace(parts=['a', 'b'])
+        scene.groups = ['g0']
+        self.assertEqual((scene.part(1), scene.part(2)), ('b', 'g0'))
+        del scene.groups                                          # scenes built without groups still work
+        self.assertEqual(scene.part(0), 'a')

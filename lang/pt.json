@@ -653,5 +653,9 @@
   "drop_added": "{n} foto(s) adicionada(s) por arrastar e largar.",
   "ui_help_new": "Galeria e lista: o seletor alterna entre miniaturas e lista. 3D na janela principal: abre um rosto em 3D sem nova janela; a seta de voltar leva de volta à galeria. Arrastar e largar: arraste fotos ou pastas de rostos do Explorador para a janela; os originais ficam inalterados.",
   "3d_compare": "Original",
-  "3d_compare_on": "A mostrar o original guardado (sem as suas alterações). Desmarque para voltar à sua versão."
+  "3d_compare_on": "A mostrar o original guardado (sem as suas alterações). Desmarque para voltar à sua versão.",
+  "3d_group_scalp": "Couro cabeludo",
+  "3d_group_hair": "Cabelo",
+  "3d_group_beard": "Barba",
+  "3d_group_note": "Apenas visualização: os grupos de cabelo não podem ser editados."
 }

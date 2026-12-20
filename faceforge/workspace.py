@@ -351,7 +351,7 @@ class Workspace:
             return None
         left, top, side = self.picture_box
         if self.isolated.get() and self.mesh_index is not None:
-            part = self.scene.head.parts[self.mesh_index]
+            part = self.scene.part(self.mesh_index)
             pos, faces = part.pos, part.faces
         else:
             pos, faces = self.scene.pos, self.scene.faces
@@ -392,7 +392,10 @@ class Workspace:
             self.sculptor = sculpt.Sculptor(self.scene)
         only = None
         if self.isolated.get() and self.mesh_index is not None:
-            part = self.scene.head.parts[self.mesh_index]
+            part = self.scene.part(self.mesh_index)
+            if part.mesh < 0:             # a hair group is a view only
+                self.status.configure(text=self.t('3d_group_note'))
+                return
             only = (part.model, part.mesh)
         if self.sculptor.begin(hit[0], self.brush_radius(), self.brush_strength.get() / 100,
                                self.brush_falloff.get() / 100, only, self.brushes[self.brush.get()],
@@ -545,6 +548,11 @@ class Workspace:
         """compare: draw the face as saved on disk (same camera) instead of the working state."""
         if scene is None:
             scene = factory() if factory else Scene(folder)
+            if not factory:          # a saved face: also split its hair model into scalp / hair / beard
+                try:
+                    scene.load_groups()
+                except Exception:
+                    LOG.exception('hair groups of %s', folder)
         if compare:
             original = original or Scene(folder)
             return folder, scene, original.render(camera, size, mode, part_index, light_dir), original
@@ -578,8 +586,9 @@ class Workspace:
         if not self.scene or not self.meshes.curselection():
             return
         self.mesh_index = self.meshes.curselection()[0]
-        part = self.scene.head.parts[self.mesh_index]
-        self.selection_info.configure(text=f'UV0 · {part.name}\n{part.material}\nV: {len(part.pos):,}  △: {len(part.faces):,}')
+        part = self.scene.part(self.mesh_index)
+        name = self.t('3d_group_' + part.name) if part.mesh < 0 else part.name
+        self.selection_info.configure(text=f'UV0 · {name}\n{part.material}\nV: {len(part.pos):,}  △: {len(part.faces):,}')
         self.show_texture(self.scene.uv_preview(self.mesh_index))
         self.request()
 
@@ -611,6 +620,8 @@ class Workspace:
                         self.texture.configure(image='')
                         for part in scene.head.parts:
                             self.meshes.insert('end', f'{part.model} / {part.name} [{part.mesh}]')
+                        for group in getattr(scene, 'groups', ()):
+                            self.meshes.insert('end', '• ' + self.t('3d_group_' + group.name))
                         self.parts.delete(0, 'end')
                         for stem in scene.textures:
                             self.parts.insert('end', stem)

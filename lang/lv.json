@@ -653,5 +653,9 @@
   "drop_added": "Pievienoti foto ar vilkšanu: {n}.",
   "ui_help_new": "Galerija un saraksts: pārslēgs maina skatu starp sīktēliem un sarakstu. 3D galvenajā logā: atveriet seju 3D bez jauna loga; bultiņa atpakaļ atgriež galerijā. Velciet un nometiet: velciet fotoattēlus vai seju mapes no Explorer logā; oriģināli paliek nemainīti.",
   "3d_compare": "Oriģināls",
-  "3d_compare_on": "Tiek rādīts saglabātais oriģināls (bez jūsu izmaiņām). Noņemiet atzīmi, lai atgrieztos pie savas versijas."
+  "3d_compare_on": "Tiek rādīts saglabātais oriģināls (bez jūsu izmaiņām). Noņemiet atzīmi, lai atgrieztos pie savas versijas.",
+  "3d_group_scalp": "Galvas āda",
+  "3d_group_hair": "Mati",
+  "3d_group_beard": "Bārda",
+  "3d_group_note": "Tikai skatīšanās: matu grupas nevar rediģēt."
 }

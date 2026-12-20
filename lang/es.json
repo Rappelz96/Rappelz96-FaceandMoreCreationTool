@@ -653,5 +653,9 @@
   "drop_added": "{n} foto(s) añadida(s) con arrastrar y soltar.",
   "ui_help_new": "Galería y lista: el conmutador alterna entre miniaturas y lista. 3D en la ventana principal: abre un rostro en 3D sin ventana nueva; la flecha atrás te devuelve a la galería. Arrastrar y soltar: arrastra fotos o carpetas de rostros desde el Explorador a la ventana; tus originales no se modifican.",
   "3d_compare": "Original",
-  "3d_compare_on": "Se muestra el original guardado (sin tus cambios). Quita la marca para volver a tu versión."
+  "3d_compare_on": "Se muestra el original guardado (sin tus cambios). Quita la marca para volver a tu versión.",
+  "3d_group_scalp": "Cuero cabelludo",
+  "3d_group_hair": "Cabello",
+  "3d_group_beard": "Barba",
+  "3d_group_note": "Solo vista: los grupos de pelo no se pueden editar."
 }

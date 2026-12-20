@@ -653,5 +653,9 @@
   "drop_added": "Sürükle-bırak ile eklenen fotoğraf: {n}.",
   "ui_help_new": "Galeri ve liste: düğme küçük resimler ile liste arasında geçiş yapar. Ana pencerede 3D: bir yüzü yeni pencere açmadan 3D olarak açın; geri oku galeriye döndürür. Sürükle ve bırak: fotoğrafları veya yüz klasörlerini Gezgin’den pencereye sürükleyin; orijinaller değişmez.",
   "3d_compare": "Orijinal",
-  "3d_compare_on": "Kaydedilmiş orijinal gösteriliyor (değişiklikleriniz olmadan). Kendi sürümünüze dönmek için işareti kaldırın."
+  "3d_compare_on": "Kaydedilmiş orijinal gösteriliyor (değişiklikleriniz olmadan). Kendi sürümünüze dönmek için işareti kaldırın.",
+  "3d_group_scalp": "Saç derisi",
+  "3d_group_hair": "Saç",
+  "3d_group_beard": "Sakal",
+  "3d_group_note": "Yalnızca görüntüleme: saç grupları düzenlenemez."
 }

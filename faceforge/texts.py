@@ -673,6 +673,14 @@ T = {
         'Original'),
     '3d_compare_on': ('Der gespeicherte Original-Stand wird gezeigt (ohne deine Änderungen). Haken entfernen, um zu deiner Version zurückzukehren.',
         'The saved original is shown (without your changes). Untick to return to your version.'),
+    '3d_group_scalp': ('Kopfhaut',
+        'Scalp'),
+    '3d_group_hair': ('Haar',
+        'Hair'),
+    '3d_group_beard': ('Bart',
+        'Beard'),
+    '3d_group_note': ('Nur Ansicht: Haar-Gruppen lassen sich nicht bearbeiten.',
+        'View only: hair groups cannot be edited.'),
 }
 
 LANGS = [('de', 'Deutsch'), ('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('it', 'Italiano'),

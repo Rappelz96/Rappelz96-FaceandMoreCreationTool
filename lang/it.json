@@ -653,5 +653,9 @@
   "drop_added": "{n} foto aggiunta/e con il trascinamento.",
   "ui_help_new": "Galleria ed elenco: il selettore passa tra miniature ed elenco. 3D nella finestra principale: apri un volto in 3D senza una nuova finestra; la freccia indietro riporta alla galleria. Trascina e rilascia: trascina foto o cartelle di volti da Esplora risorse nella finestra; gli originali restano invariati.",
   "3d_compare": "Originale",
-  "3d_compare_on": "Viene mostrato l’originale salvato (senza le tue modifiche). Deseleziona per tornare alla tua versione."
+  "3d_compare_on": "Viene mostrato l’originale salvato (senza le tue modifiche). Deseleziona per tornare alla tua versione.",
+  "3d_group_scalp": "Cuoio capelluto",
+  "3d_group_hair": "Capelli",
+  "3d_group_beard": "Barba",
+  "3d_group_note": "Solo visualizzazione: i gruppi di capelli non sono modificabili."
 }

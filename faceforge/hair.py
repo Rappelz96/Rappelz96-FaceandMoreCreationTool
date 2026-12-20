@@ -135,32 +135,44 @@ def _beard_cards(pos, tri, seeds, upper_y):
     return drop
 
 
+def ear_points(face_model, model, ref_uv):
+    """Skin points under the two ear landmarks, and all skin points of the face and hair model."""
+    skin = [m for mod in (face_model, model) for i, m in enumerate(mod.meshes)
+            if mod.material_of(i)['name'] == SKIN]
+    s_pos = np.concatenate([m.positions() for m in skin]).astype(np.float64)
+    s_uv = np.concatenate([m.uvs(0) for m in skin]).astype(np.float64)
+    left, right = (s_pos[np.argmin(((s_uv - ref_uv[k]) ** 2).sum(1))] for k in ('left', 'right'))
+    return left, right, s_pos
+
+
+def beard_triangles(mesh, s_pos, left, right):
+    """Boolean per triangle of a hair mesh: True where it belongs to a beard card
+    (below the ears, in front of them, close to the skin of the lower face)."""
+    ear_y = (left[1] + right[1]) / 2
+    front_z = min(left[2], right[2]) - 0.025
+    tri = mesh.triangles.astype(np.int64)
+    pos = mesh.positions().astype(np.float64)
+    c = pos[tri].mean(1)
+    candidates = (c[:, 1] < ear_y) & (c[:, 2] > front_z)
+    seeds = np.zeros(len(tri), bool)
+    if candidates.any():
+        _, gap = _nearest(c[candidates], s_pos)
+        seeds[candidates] = gap < 0.020
+    return _beard_cards(pos, tri, seeds, max(left[1], right[1]) + 0.010)
+
+
 def trim_beard(model, face_model, ref_uv):
     """Hide connected beard cards while keeping hair that reaches the scalp.
 
     Collapse their triangles to one vertex to preserve the FMDL file layout.
     Returns the number of newly hidden triangles.
     """
-    skin = [m for mod in (face_model, model) for i, m in enumerate(mod.meshes)
-            if mod.material_of(i)['name'] == SKIN]
-    s_pos = np.concatenate([m.positions() for m in skin]).astype(np.float64)
-    s_uv = np.concatenate([m.uvs(0) for m in skin]).astype(np.float64)
-    left, right = (s_pos[np.argmin(((s_uv - ref_uv[k]) ** 2).sum(1))] for k in ('left', 'right'))
-    ear_y = (left[1] + right[1]) / 2
-    front_z = min(left[2], right[2]) - 0.025
+    left, right, s_pos = ear_points(face_model, model, ref_uv)
     hidden = 0
     for i, mesh in enumerate(model.meshes):
         if 'hair' not in model.material_of(i)['name'].lower():
             continue
-        tri = mesh.triangles.astype(np.int64)
-        pos = mesh.positions().astype(np.float64)
-        c = pos[tri].mean(1)
-        candidates = (c[:, 1] < ear_y) & (c[:, 2] > front_z)
-        seeds = np.zeros(len(tri), bool)
-        if candidates.any():
-            _, gap = _nearest(c[candidates], s_pos)
-            seeds[candidates] = gap < 0.020
-        beard = _beard_cards(pos, tri, seeds, max(left[1], right[1]) + 0.010)
+        beard = beard_triangles(mesh, s_pos, left, right)
         if beard.any():
             idx = mesh.indices.reshape(-1, 3).copy()
             idx[beard] = idx[beard][:, :1]

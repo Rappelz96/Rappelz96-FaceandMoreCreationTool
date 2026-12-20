@@ -653,5 +653,9 @@
   "drop_added": "{n} photo(s) ajoutée(s) par glisser-déposer.",
   "ui_help_new": "Galerie et liste : le commutateur alterne entre vignettes et liste. 3D dans la fenêtre principale : ouvre un visage en 3D sans nouvelle fenêtre ; la flèche retour ramène à la galerie. Glisser-déposer : faites glisser des photos ou des dossiers de visages depuis l’Explorateur dans la fenêtre ; vos originaux restent inchangés.",
   "3d_compare": "Original",
-  "3d_compare_on": "L’original enregistré est affiché (sans vos modifications). Décochez pour revenir à votre version."
+  "3d_compare_on": "L’original enregistré est affiché (sans vos modifications). Décochez pour revenir à votre version.",
+  "3d_group_scalp": "Cuir chevelu",
+  "3d_group_hair": "Cheveux",
+  "3d_group_beard": "Barbe",
+  "3d_group_note": "Affichage seul : les groupes de cheveux ne sont pas modifiables."
 }

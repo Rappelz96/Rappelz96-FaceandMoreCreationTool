@@ -653,5 +653,9 @@
   "drop_added": "Dodano fotografija povlačenjem: {n}.",
   "ui_help_new": "Galerija i popis: prekidač mijenja prikaz između sličica i popisa. 3D u glavnom prozoru: otvori lice u 3D-u bez novog prozora; strelica natrag vraća u galeriju. Povuci i ispusti: povuci fotografije ili mape lica iz Explorera u prozor; originali ostaju nepromijenjeni.",
   "3d_compare": "Original",
-  "3d_compare_on": "Prikazuje se spremljeni original (bez tvojih promjena). Ukloni oznaku za povratak na svoju verziju."
+  "3d_compare_on": "Prikazuje se spremljeni original (bez tvojih promjena). Ukloni oznaku za povratak na svoju verziju.",
+  "3d_group_scalp": "Vlasište",
+  "3d_group_hair": "Kosa",
+  "3d_group_beard": "Brada",
+  "3d_group_note": "Samo prikaz: skupine kose nije moguće uređivati."
 }
