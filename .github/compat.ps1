@@ -1,0 +1,25 @@
+# Installs the freshly built update ZIP into a copy of every released version,
+# using that version's own installer (0.44 beta had none: the new one is used).
+param([Parameter(Mandatory)][string]$Package)
+$ErrorActionPreference = 'Stop'
+$failed = @()
+foreach ($tag in 'v0.44-beta','v0.45','v0.45.1','v0.48','v0.49','v0.49.1','v0.49.2','v0.50.0b1','v0.50.0b2','v0.50.0b3','v0.50.0b4','v0.50.0b5','v0.50.0b6') {
+    $root = Join-Path $env:RUNNER_TEMP "compat-$tag"
+    git archive --format=zip --output="$root.zip" $tag
+    Expand-Archive -LiteralPath "$root.zip" -DestinationPath $root -Force
+    if ($tag -eq 'v0.44-beta') {
+        $out = python tools/install_update.py $Package --root $root 2>&1
+    } elseif ($tag -like 'v0.45*') {
+        $out = python (Join-Path $root 'tools/install_update.py') $Package 2>&1
+    } else {
+        $out = python (Join-Path $root 'tools/install_update.py') $Package --root $root 2>&1
+    }
+    $ok = $LASTEXITCODE -eq 0 -and (Select-String -LiteralPath (Join-Path $root 'FaceForge.pyw') -SimpleMatch "VERSION = '0.50.0b7'" -Quiet)
+    if ($ok) { Write-Host "OK   $tag" }
+    else {
+        $failed += $tag
+        Write-Host "::error title=Update from $tag failed::$((($out | Select-Object -Last 3) -join ' | '))"
+    }
+}
+if ($failed) { exit 1 }
+exit 0

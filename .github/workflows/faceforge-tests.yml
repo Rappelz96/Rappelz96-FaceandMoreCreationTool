@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/faceforge-050b6-player-studio
+      - fix/update-old-versions
   pull_request:
     branches:
       - main
@@ -17,6 +18,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
@@ -27,3 +30,10 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run unit and regression tests
         run: python -m unittest discover -s tests -v
+      - name: Update every older version with this source
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceForge-compat-Update.zip'
+          python tools/install_update.py --build $zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\.github\compat.ps1 -Package $zip

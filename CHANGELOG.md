@@ -1,4 +1,7 @@
-# Unreleased – Phase 2 photo enhancement
+# v0.50.0b7 – Beta 7 (Foto Studio und Update-Reparatur)
+
+- Update von älteren Versionen repariert: Das Release enthält kein Manifest mit abweichenden Prüfsummen mehr; es wird das vollständige Update-ZIP geladen.
+- Update repaired for older versions: no more manifest with mismatching checksums; the full update ZIP is downloaded.
 
 ## Deutsch
 

@@ -46,6 +46,8 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'docs/face-projekte-v047.md',
     'docs/github-updates.md',
     'docs/phase-4-5-audit.md',
+    'docs/phase-1-audit-und-phase-2-fotoverbesserung.md',
+    'docs/flame-model-audit-und-lizenzkompatibilitaet.md',
     'docs/player-creation-studio.md',
     'docs/teamarchive.md',
     'docs/update-und-blender-hinweise.md',
@@ -74,6 +76,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/pack_ui.py',
     'faceforge/performance.py',
     'faceforge/performance_ui.py',
+    'faceforge/photo_enhance_ui.py',
     'faceforge/photocheck.py',
     'faceforge/phototex.py',
     'faceforge/players.py',
@@ -280,6 +283,8 @@ def manifest_data(raw, current):
         required = required | {'faceforge/model_viewer.py', 'faceforge/workspace.py'}
     if latest >= version('0.50.0b6'):
         required = required | {'faceforge/eye_editor.py', 'pesfmt/face_diff.py'}
+    if latest >= version('0.50.0b7'):
+        required = required | {'faceforge/photo_enhance_ui.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:
         raise InstallerError('invalid', ', '.join(sorted(required - canonical)))
     return raw
@@ -723,6 +728,9 @@ def build_package(root, output, minimum=SUPPORTED_FROM, notes='', migrations=())
             if not file.is_file():
                 continue
             name = file.relative_to(root).as_posix()
+            # Changed since Beta 4, whose installer does not know this file and would reject the update.
+            if name == 'docs/Player-Creation-Studio.md':
+                continue
             try:
                 program_path(name)
             except InstallerError:

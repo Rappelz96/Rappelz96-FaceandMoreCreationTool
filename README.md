@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.0b6** (Beta 6 / Bugfix- und Augen-Editor-Update) · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b7** (Beta 7 / Foto Studio und Update-Reparatur) · Windows 64-bit · PES 2021 / Football Life
 
 ## Neu in 0.50 Beta 6
 
