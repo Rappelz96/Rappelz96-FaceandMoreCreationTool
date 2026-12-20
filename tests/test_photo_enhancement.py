@@ -1,3 +1,5 @@
+import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -87,6 +89,23 @@ class PhotoEnhancementTests(unittest.TestCase):
         self.assertTrue(details['face_shadow_correction'])
         delight.assert_called_once()
         self.assertEqual(enhanced.size, source.size)
+
+
+class PhotoTranslationTests(unittest.TestCase):
+    def test_every_language_file_has_photo_studio_texts(self):
+        root = Path(__file__).resolve().parents[1]
+        source = (root / 'FaceForge.pyw').read_text(encoding='utf-8')
+        keys = set(re.findall(r"'(photo_enhance_\w+)': \(", source))
+        self.assertEqual(len(keys), 17)
+        files = list((root / 'lang').glob('*.json'))
+        self.assertEqual(len(files), 27)
+        for file in files:
+            if file.stem in ('de', 'en'):
+                continue
+            texts = json.loads(file.read_text(encoding='utf-8'))
+            for key in keys:
+                self.assertTrue(texts.get(key), (file.stem, key))
+            self.assertIn('{error}', texts['photo_enhance_error'], file.stem)
 
 
 if __name__ == '__main__':

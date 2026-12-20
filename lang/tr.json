@@ -491,5 +491,22 @@
   "3d_png": "PNG kaydet (1024)",
   "3d_turntable": "Otomatik döndürme",
   "3d_light": "Malzeme aydınlatması",
-  "ok": "Tamam"
+  "ok": "Tamam",
+  "photo_enhance_title": "Fotoğraf Stüdyosu – doğal iyileştirme",
+  "photo_enhance_desc": "Orijinali üretken olmayan bir düzeltmeyle karşılaştırın. Orijinal değişmez; yeni bir PNG kopyası kaydedilir.",
+  "photo_enhance_natural": "Doğal düzeltme · güç",
+  "photo_enhance_refresh": "Önizlemeyi yenile",
+  "photo_enhance_refresh_hint": "Güç değişti – kaydetmeden önce önizlemeyi yenileyin.",
+  "photo_enhance_ai": "Yapay zekâ yeniden yapılandırma (kullanılamıyor)",
+  "photo_enhance_ai_unavailable": "Yapay zekâ yeniden yapılandırma kapalı: doğrulanmış ve lisanslı bir yüz onarım modeli ve bağdaştırıcısı kurulu değil. Yüz ayrıntıları uydurulmaz.",
+  "photo_enhance_before": "Önce · orijinal",
+  "photo_enhance_after": "Sonra · doğal düzeltme",
+  "photo_enhance_processing": "Fotoğraf analiz edilip düzeltiliyor …",
+  "photo_enhance_saving": "Yeni bir kopya yazılıyor; orijinale dokunulmuyor …",
+  "photo_enhance_save": "İyileştirilmiş kopyayı kaydet",
+  "photo_enhance_face_detected": "Yüz algılandı",
+  "photo_enhance_face_missing": "Yüz modeli yok – ölçülü genel düzeltme",
+  "photo_enhance_shadow_done": "Gölge düzeltmesi uygulandı",
+  "photo_enhance_wb_done": "Beyaz dengesi hafifçe ayarlandı",
+  "photo_enhance_error": "Hata: {error}"
 }

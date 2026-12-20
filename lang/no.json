@@ -491,5 +491,22 @@
   "3d_png": "Lagre PNG (1024)",
   "3d_turntable": "Rotasjon",
   "3d_light": "Materialbelysning",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Fotostudio – naturlig forbedring",
+  "photo_enhance_desc": "Sammenlign originalen med en ikke-generativ korreksjon. Originalen forblir uendret; en ny PNG-kopi lagres.",
+  "photo_enhance_natural": "Naturlig korreksjon · styrke",
+  "photo_enhance_refresh": "Oppdater forhåndsvisning",
+  "photo_enhance_refresh_hint": "Styrken er endret – oppdater forhåndsvisningen før du lagrer.",
+  "photo_enhance_ai": "AI-rekonstruksjon (ikke tilgjengelig)",
+  "photo_enhance_ai_unavailable": "AI-rekonstruksjon er slått av: ingen verifisert og lisensiert modell for ansiktsgjenoppretting med adapter er installert. Ingen ansiktsdetaljer diktes opp.",
+  "photo_enhance_before": "Før · original",
+  "photo_enhance_after": "Etter · naturlig korreksjon",
+  "photo_enhance_processing": "Bildet analyseres og korrigeres …",
+  "photo_enhance_saving": "Skriver en ny kopi; originalen røres ikke …",
+  "photo_enhance_save": "Lagre forbedret kopi",
+  "photo_enhance_face_detected": "Ansikt funnet",
+  "photo_enhance_face_missing": "Ansiktsmodell ikke tilgjengelig – forsiktig generell korreksjon",
+  "photo_enhance_shadow_done": "Skyggekorreksjon utført",
+  "photo_enhance_wb_done": "Hvitbalansen er justert litt",
+  "photo_enhance_error": "Feil: {error}"
 }

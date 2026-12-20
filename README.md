@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.0b8** (Beta 8 / bessere Schattenkorrektur) · Windows 64-bit · PES 2021 / Football Life
+Version **0.50.0b9** (Beta 9 / Foto Studio in 27 Sprachen) · Windows 64-bit · PES 2021 / Football Life
 
 ## Neu in 0.50 Beta 6
 

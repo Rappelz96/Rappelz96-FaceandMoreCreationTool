@@ -491,5 +491,22 @@
   "3d_png": "PNG mentése (1024)",
   "3d_turntable": "Forgatás",
   "3d_light": "Anyagmegvilágítás",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Fotóstúdió – természetes javítás",
+  "photo_enhance_desc": "Hasonlítsa össze az eredetit egy nem generatív korrekcióval. Az eredeti változatlan marad; új PNG-másolat készül.",
+  "photo_enhance_natural": "Természetes korrekció · erősség",
+  "photo_enhance_refresh": "Előnézet frissítése",
+  "photo_enhance_refresh_hint": "Az erősség megváltozott – mentés előtt frissítse az előnézetet.",
+  "photo_enhance_ai": "AI-rekonstrukció (nem elérhető)",
+  "photo_enhance_ai_unavailable": "Az AI-rekonstrukció ki van kapcsolva: nincs telepítve ellenőrzött és licencelt arc-helyreállító modell adapterrel. A program nem talál ki arcrészleteket.",
+  "photo_enhance_before": "Előtte · eredeti",
+  "photo_enhance_after": "Utána · természetes korrekció",
+  "photo_enhance_processing": "A fotó elemzése és javítása …",
+  "photo_enhance_saving": "Új másolat írása; az eredeti érintetlen marad …",
+  "photo_enhance_save": "Javított másolat mentése",
+  "photo_enhance_face_detected": "Arc felismerve",
+  "photo_enhance_face_missing": "Arcmodell nem elérhető – visszafogott általános korrekció",
+  "photo_enhance_shadow_done": "Árnyékkorrekció alkalmazva",
+  "photo_enhance_wb_done": "Fehéregyensúly enyhén módosítva",
+  "photo_enhance_error": "Hiba: {error}"
 }

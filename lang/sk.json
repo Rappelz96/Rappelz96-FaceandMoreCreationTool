@@ -491,5 +491,22 @@
   "3d_png": "Uložiť PNG (1024)",
   "3d_turntable": "Otáčanie",
   "3d_light": "Osvetlenie materiálu",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Foto štúdio – prirodzené vylepšenie",
+  "photo_enhance_desc": "Porovnajte originál s negeneratívnou korekciou. Originál zostáva nezmenený; ukladá sa nová kópia PNG.",
+  "photo_enhance_natural": "Prirodzená korekcia · sila",
+  "photo_enhance_refresh": "Obnoviť náhľad",
+  "photo_enhance_refresh_hint": "Sila sa zmenila – pred uložením obnovte náhľad.",
+  "photo_enhance_ai": "AI rekonštrukcia (nedostupná)",
+  "photo_enhance_ai_unavailable": "AI rekonštrukcia je vypnutá: nie je nainštalovaný overený a licencovaný model na obnovu tváre s adaptérom. Žiadne detaily tváre sa nevymýšľajú.",
+  "photo_enhance_before": "Pred · originál",
+  "photo_enhance_after": "Po · prirodzená korekcia",
+  "photo_enhance_processing": "Fotka sa analyzuje a upravuje …",
+  "photo_enhance_saving": "Zapisuje sa nová kópia; originál zostáva nedotknutý …",
+  "photo_enhance_save": "Uložiť vylepšenú kópiu",
+  "photo_enhance_face_detected": "Tvár rozpoznaná",
+  "photo_enhance_face_missing": "Model tváre nie je dostupný – opatrná všeobecná korekcia",
+  "photo_enhance_shadow_done": "Použitá korekcia tieňov",
+  "photo_enhance_wb_done": "Vyváženie bielej mierne upravené",
+  "photo_enhance_error": "Chyba: {error}"
 }

@@ -491,5 +491,22 @@
   "3d_png": "Salvează PNG (1024)",
   "3d_turntable": "Rotire automată",
   "3d_light": "Iluminare material",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Studio foto – îmbunătățire naturală",
+  "photo_enhance_desc": "Comparați originalul cu o corecție negenerativă. Originalul rămâne neschimbat; se salvează o copie PNG nouă.",
+  "photo_enhance_natural": "Corecție naturală · intensitate",
+  "photo_enhance_refresh": "Actualizează previzualizarea",
+  "photo_enhance_refresh_hint": "Intensitatea s-a schimbat – actualizați previzualizarea înainte de salvare.",
+  "photo_enhance_ai": "Reconstrucție AI (indisponibilă)",
+  "photo_enhance_ai_unavailable": "Reconstrucția AI este dezactivată: nu este instalat niciun model de restaurare facială verificat și licențiat, cu adaptor. Nu se inventează detalii ale feței.",
+  "photo_enhance_before": "Înainte · original",
+  "photo_enhance_after": "După · corecție naturală",
+  "photo_enhance_processing": "Fotografia este analizată și corectată …",
+  "photo_enhance_saving": "Se scrie o copie nouă; originalul rămâne neatins …",
+  "photo_enhance_save": "Salvează copia îmbunătățită",
+  "photo_enhance_face_detected": "Față detectată",
+  "photo_enhance_face_missing": "Model facial indisponibil – corecție generală prudentă",
+  "photo_enhance_shadow_done": "Corecția umbrelor aplicată",
+  "photo_enhance_wb_done": "Balans de alb ușor ajustat",
+  "photo_enhance_error": "Eroare: {error}"
 }

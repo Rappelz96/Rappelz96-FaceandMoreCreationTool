@@ -1,3 +1,8 @@
+# v0.50.0b9 – Beta 9 (Foto Studio in allen Sprachen)
+
+- Foto Studio: alle Texte sind jetzt in den 27 Sprachen von FaceForge vorhanden.
+- Photo Studio: all texts are now available in all 27 FaceForge languages.
+
 # v0.50.0b8 – Beta 8 (Schattenkorrektur)
 
 - Foto Studio: Schatten im Gesicht werden deutlich stärker aufgehellt; die Augen bleiben wie im Original.

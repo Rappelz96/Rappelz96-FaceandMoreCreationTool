@@ -491,5 +491,22 @@
   "3d_png": "Enregistrer PNG (1024)",
   "3d_turntable": "Rotation automatique",
   "3d_light": "Éclairage du matériau",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Studio photo – amélioration naturelle",
+  "photo_enhance_desc": "Comparez l’original avec une correction non générative. L’original reste inchangé ; une nouvelle copie PNG est enregistrée.",
+  "photo_enhance_natural": "Correction naturelle · intensité",
+  "photo_enhance_refresh": "Actualiser l’aperçu",
+  "photo_enhance_refresh_hint": "L’intensité a changé : actualisez l’aperçu avant d’enregistrer.",
+  "photo_enhance_ai": "Reconstruction par IA (indisponible)",
+  "photo_enhance_ai_unavailable": "La reconstruction par IA est désactivée : aucun modèle de restauration faciale vérifié et sous licence, avec son adaptateur, n’est installé. Aucun détail du visage n’est inventé.",
+  "photo_enhance_before": "Avant · original",
+  "photo_enhance_after": "Après · correction naturelle",
+  "photo_enhance_processing": "Analyse et correction de la photo …",
+  "photo_enhance_saving": "Écriture d’une nouvelle copie ; l’original n’est pas modifié …",
+  "photo_enhance_save": "Enregistrer la copie améliorée",
+  "photo_enhance_face_detected": "Visage détecté",
+  "photo_enhance_face_missing": "Modèle de visage indisponible – correction générale prudente",
+  "photo_enhance_shadow_done": "Correction des ombres appliquée",
+  "photo_enhance_wb_done": "Balance des blancs légèrement ajustée",
+  "photo_enhance_error": "Erreur : {error}"
 }

@@ -491,5 +491,22 @@
   "3d_png": "Zapisz PNG (1024)",
   "3d_turntable": "Obrót automatyczny",
   "3d_light": "Oświetlenie materiału",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Studio foto – naturalne ulepszenie",
+  "photo_enhance_desc": "Porównaj oryginał z niegeneratywną korekcją. Oryginał pozostaje bez zmian; zapisywana jest nowa kopia PNG.",
+  "photo_enhance_natural": "Naturalna korekcja · siła",
+  "photo_enhance_refresh": "Odśwież podgląd",
+  "photo_enhance_refresh_hint": "Siła została zmieniona – odśwież podgląd przed zapisem.",
+  "photo_enhance_ai": "Rekonstrukcja AI (niedostępna)",
+  "photo_enhance_ai_unavailable": "Rekonstrukcja AI jest wyłączona: nie zainstalowano sprawdzonego i licencjonowanego modelu odtwarzania twarzy z adapterem. Szczegóły twarzy nie są wymyślane.",
+  "photo_enhance_before": "Przed · oryginał",
+  "photo_enhance_after": "Po · naturalna korekcja",
+  "photo_enhance_processing": "Analiza i korekcja zdjęcia …",
+  "photo_enhance_saving": "Zapisywanie nowej kopii; oryginał pozostaje nietknięty …",
+  "photo_enhance_save": "Zapisz ulepszoną kopię",
+  "photo_enhance_face_detected": "Wykryto twarz",
+  "photo_enhance_face_missing": "Brak modelu twarzy – ostrożna korekcja ogólna",
+  "photo_enhance_shadow_done": "Zastosowano korekcję cieni",
+  "photo_enhance_wb_done": "Lekko skorygowano balans bieli",
+  "photo_enhance_error": "Błąd: {error}"
 }

@@ -491,5 +491,22 @@
   "3d_png": "Saglabāt PNG (1024)",
   "3d_turntable": "Rotācija",
   "3d_light": "Materiāla apgaismojums",
-  "ok": "Labi"
+  "ok": "Labi",
+  "photo_enhance_title": "Foto studija – dabisks uzlabojums",
+  "photo_enhance_desc": "Salīdziniet oriģinālu ar neģeneratīvu korekciju. Oriģināls netiek mainīts; tiek saglabāta jauna PNG kopija.",
+  "photo_enhance_natural": "Dabiska korekcija · stiprums",
+  "photo_enhance_refresh": "Atjaunot priekšskatījumu",
+  "photo_enhance_refresh_hint": "Stiprums mainīts – pirms saglabāšanas atjaunojiet priekšskatījumu.",
+  "photo_enhance_ai": "MI rekonstrukcija (nav pieejama)",
+  "photo_enhance_ai_unavailable": "MI rekonstrukcija ir atspējota: nav instalēts pārbaudīts un licencēts sejas atjaunošanas modelis ar adapteri. Sejas detaļas netiek izdomātas.",
+  "photo_enhance_before": "Pirms · oriģināls",
+  "photo_enhance_after": "Pēc · dabiska korekcija",
+  "photo_enhance_processing": "Foto tiek analizēts un koriģēts …",
+  "photo_enhance_saving": "Tiek rakstīta jauna kopija; oriģināls netiek aiztikts …",
+  "photo_enhance_save": "Saglabāt uzlaboto kopiju",
+  "photo_enhance_face_detected": "Seja atpazīta",
+  "photo_enhance_face_missing": "Sejas modelis nav pieejams – piesardzīga vispārēja korekcija",
+  "photo_enhance_shadow_done": "Piemērota ēnu korekcija",
+  "photo_enhance_wb_done": "Baltā balanss nedaudz pielāgots",
+  "photo_enhance_error": "Kļūda: {error}"
 }

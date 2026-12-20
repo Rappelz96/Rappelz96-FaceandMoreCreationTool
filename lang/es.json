@@ -491,5 +491,22 @@
   "3d_png": "Guardar PNG (1024)",
   "3d_turntable": "Giro automático",
   "3d_light": "Iluminación del material",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Estudio fotográfico – mejora natural",
+  "photo_enhance_desc": "Compara el original con una corrección no generativa. El original no cambia; se guarda una copia PNG nueva.",
+  "photo_enhance_natural": "Corrección natural · intensidad",
+  "photo_enhance_refresh": "Actualizar vista previa",
+  "photo_enhance_refresh_hint": "La intensidad ha cambiado: actualiza la vista previa antes de guardar.",
+  "photo_enhance_ai": "Reconstrucción con IA (no disponible)",
+  "photo_enhance_ai_unavailable": "La reconstrucción con IA está desactivada: no hay instalado ningún modelo de restauración facial verificado y con licencia, ni su adaptador. No se inventarán rasgos faciales.",
+  "photo_enhance_before": "Antes · original",
+  "photo_enhance_after": "Después · corrección natural",
+  "photo_enhance_processing": "Analizando y corrigiendo la foto …",
+  "photo_enhance_saving": "Escribiendo una copia nueva; el original no se toca …",
+  "photo_enhance_save": "Guardar copia mejorada",
+  "photo_enhance_face_detected": "Cara detectada",
+  "photo_enhance_face_missing": "Modelo facial no disponible: corrección general moderada",
+  "photo_enhance_shadow_done": "Corrección de sombras aplicada",
+  "photo_enhance_wb_done": "Balance de blancos ligeramente ajustado",
+  "photo_enhance_error": "Error: {error}"
 }

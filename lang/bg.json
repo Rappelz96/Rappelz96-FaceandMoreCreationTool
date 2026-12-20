@@ -491,5 +491,22 @@
   "3d_png": "Запази PNG (1024)",
   "3d_turntable": "Въртене",
   "3d_light": "Осветление на материала",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Фото студио – естествено подобрение",
+  "photo_enhance_desc": "Сравнете оригинала с негенеративна корекция. Оригиналът остава непроменен; записва се ново PNG копие.",
+  "photo_enhance_natural": "Естествена корекция · сила",
+  "photo_enhance_refresh": "Обнови прегледа",
+  "photo_enhance_refresh_hint": "Силата е променена – обновете прегледа преди запис.",
+  "photo_enhance_ai": "AI реконструкция (недостъпна)",
+  "photo_enhance_ai_unavailable": "AI реконструкцията е изключена: не е инсталиран проверен и лицензиран модел за възстановяване на лица с адаптер. Не се измислят черти на лицето.",
+  "photo_enhance_before": "Преди · оригинал",
+  "photo_enhance_after": "След · естествена корекция",
+  "photo_enhance_processing": "Снимката се анализира и коригира …",
+  "photo_enhance_saving": "Записва се ново копие; оригиналът не се променя …",
+  "photo_enhance_save": "Запази подобреното копие",
+  "photo_enhance_face_detected": "Лицето е разпознато",
+  "photo_enhance_face_missing": "Няма модел за лице – предпазлива обща корекция",
+  "photo_enhance_shadow_done": "Приложена е корекция на сенките",
+  "photo_enhance_wb_done": "Балансът на бялото е леко коригиран",
+  "photo_enhance_error": "Грешка: {error}"
 }

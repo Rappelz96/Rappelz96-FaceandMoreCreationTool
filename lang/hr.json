@@ -491,5 +491,22 @@
   "3d_png": "Spremi PNG (1024)",
   "3d_turntable": "Okretanje",
   "3d_light": "Osvjetljenje materijala",
-  "ok": "U redu"
+  "ok": "U redu",
+  "photo_enhance_title": "Foto studio – prirodno poboljšanje",
+  "photo_enhance_desc": "Usporedite original s negenerativnom korekcijom. Original ostaje nepromijenjen; sprema se nova PNG kopija.",
+  "photo_enhance_natural": "Prirodna korekcija · jačina",
+  "photo_enhance_refresh": "Osvježi pregled",
+  "photo_enhance_refresh_hint": "Jačina je promijenjena – osvježite pregled prije spremanja.",
+  "photo_enhance_ai": "AI rekonstrukcija (nedostupna)",
+  "photo_enhance_ai_unavailable": "AI rekonstrukcija je isključena: nije instaliran provjeren i licenciran model za obnovu lica s adapterom. Detalji lica se ne izmišljaju.",
+  "photo_enhance_before": "Prije · original",
+  "photo_enhance_after": "Poslije · prirodna korekcija",
+  "photo_enhance_processing": "Fotografija se analizira i ispravlja …",
+  "photo_enhance_saving": "Zapisuje se nova kopija; original ostaje netaknut …",
+  "photo_enhance_save": "Spremi poboljšanu kopiju",
+  "photo_enhance_face_detected": "Lice prepoznato",
+  "photo_enhance_face_missing": "Model lica nije dostupan – suzdržana opća korekcija",
+  "photo_enhance_shadow_done": "Primijenjena korekcija sjena",
+  "photo_enhance_wb_done": "Balans bijele blago prilagođen",
+  "photo_enhance_error": "Pogreška: {error}"
 }

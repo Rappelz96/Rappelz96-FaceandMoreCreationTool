@@ -491,5 +491,22 @@
   "3d_png": "Gem PNG (1024)",
   "3d_turntable": "Drejning",
   "3d_light": "Materialebelysning",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Fotostudie – naturlig forbedring",
+  "photo_enhance_desc": "Sammenlign originalen med en ikke-generativ korrektion. Originalen forbliver uændret; en ny PNG-kopi gemmes.",
+  "photo_enhance_natural": "Naturlig korrektion · styrke",
+  "photo_enhance_refresh": "Opdater forhåndsvisning",
+  "photo_enhance_refresh_hint": "Styrken er ændret – opdater forhåndsvisningen, før du gemmer.",
+  "photo_enhance_ai": "AI-rekonstruktion (ikke tilgængelig)",
+  "photo_enhance_ai_unavailable": "AI-rekonstruktion er slået fra: der er ikke installeret en verificeret og licenseret ansigtsgendannelsesmodel med adapter. Der opdigtes ingen ansigtsdetaljer.",
+  "photo_enhance_before": "Før · original",
+  "photo_enhance_after": "Efter · naturlig korrektion",
+  "photo_enhance_processing": "Foto analyseres og korrigeres …",
+  "photo_enhance_saving": "Skriver en ny kopi; originalen røres ikke …",
+  "photo_enhance_save": "Gem forbedret kopi",
+  "photo_enhance_face_detected": "Ansigt fundet",
+  "photo_enhance_face_missing": "Ingen ansigtsmodel – forsigtig generel korrektion",
+  "photo_enhance_shadow_done": "Skyggekorrektion anvendt",
+  "photo_enhance_wb_done": "Hvidbalancen er justeret let",
+  "photo_enhance_error": "Fejl: {error}"
 }

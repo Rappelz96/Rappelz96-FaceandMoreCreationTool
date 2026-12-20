@@ -491,5 +491,22 @@
   "3d_png": "Shrani PNG (1024)",
   "3d_turntable": "Vrtenje",
   "3d_light": "Osvetlitev materiala",
-  "ok": "V redu"
+  "ok": "V redu",
+  "photo_enhance_title": "Foto studio – naravna izboljšava",
+  "photo_enhance_desc": "Primerjajte izvirnik z negenerativnim popravkom. Izvirnik ostane nespremenjen; shrani se nova kopija PNG.",
+  "photo_enhance_natural": "Naravni popravek · moč",
+  "photo_enhance_refresh": "Osveži predogled",
+  "photo_enhance_refresh_hint": "Moč je spremenjena – pred shranjevanjem osvežite predogled.",
+  "photo_enhance_ai": "AI rekonstrukcija (ni na voljo)",
+  "photo_enhance_ai_unavailable": "AI rekonstrukcija je izklopljena: preverjen in licenciran model za obnovo obraza z vmesnikom ni nameščen. Podrobnosti obraza se ne izmišljajo.",
+  "photo_enhance_before": "Prej · izvirnik",
+  "photo_enhance_after": "Potem · naravni popravek",
+  "photo_enhance_processing": "Fotografija se analizira in popravlja …",
+  "photo_enhance_saving": "Zapisuje se nova kopija; izvirnik ostane nedotaknjen …",
+  "photo_enhance_save": "Shrani izboljšano kopijo",
+  "photo_enhance_face_detected": "Obraz zaznan",
+  "photo_enhance_face_missing": "Model obraza ni na voljo – zadržan splošni popravek",
+  "photo_enhance_shadow_done": "Popravek senc uporabljen",
+  "photo_enhance_wb_done": "Ravnovesje beline rahlo prilagojeno",
+  "photo_enhance_error": "Napaka: {error}"
 }

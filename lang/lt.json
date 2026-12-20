@@ -491,5 +491,22 @@
   "3d_png": "Išsaugoti PNG (1024)",
   "3d_turntable": "Sukimas",
   "3d_light": "Medžiagos apšvietimas",
-  "ok": "Gerai"
+  "ok": "Gerai",
+  "photo_enhance_title": "Foto studija – natūralus pagerinimas",
+  "photo_enhance_desc": "Palyginkite originalą su negeneratyvine korekcija. Originalas nekeičiamas; įrašoma nauja PNG kopija.",
+  "photo_enhance_natural": "Natūrali korekcija · stiprumas",
+  "photo_enhance_refresh": "Atnaujinti peržiūrą",
+  "photo_enhance_refresh_hint": "Stiprumas pakeistas – prieš įrašydami atnaujinkite peržiūrą.",
+  "photo_enhance_ai": "DI rekonstrukcija (nepasiekiama)",
+  "photo_enhance_ai_unavailable": "DI rekonstrukcija išjungta: neįdiegtas patikrintas ir licencijuotas veido atkūrimo modelis su adapteriu. Veido detalės neprasimanomos.",
+  "photo_enhance_before": "Prieš · originalas",
+  "photo_enhance_after": "Po · natūrali korekcija",
+  "photo_enhance_processing": "Nuotrauka analizuojama ir koreguojama …",
+  "photo_enhance_saving": "Rašoma nauja kopija; originalas neliečiamas …",
+  "photo_enhance_save": "Įrašyti pagerintą kopiją",
+  "photo_enhance_face_detected": "Veidas aptiktas",
+  "photo_enhance_face_missing": "Veido modelis nepasiekiamas – atsargi bendra korekcija",
+  "photo_enhance_shadow_done": "Pritaikyta šešėlių korekcija",
+  "photo_enhance_wb_done": "Šiek tiek pakoreguotas baltos spalvos balansas",
+  "photo_enhance_error": "Klaida: {error}"
 }

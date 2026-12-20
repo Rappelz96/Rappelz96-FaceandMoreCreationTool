@@ -491,5 +491,22 @@
   "3d_png": "PNG opslaan (1024)",
   "3d_turntable": "Automatisch draaien",
   "3d_light": "Materiaalbelichting",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Fotostudio – natuurlijke verbetering",
+  "photo_enhance_desc": "Vergelijk het origineel met een niet-generatieve correctie. Het origineel blijft ongewijzigd; er wordt een nieuwe PNG-kopie opgeslagen.",
+  "photo_enhance_natural": "Natuurlijke correctie · sterkte",
+  "photo_enhance_refresh": "Voorbeeld vernieuwen",
+  "photo_enhance_refresh_hint": "Sterkte gewijzigd – vernieuw het voorbeeld voordat je opslaat.",
+  "photo_enhance_ai": "AI-reconstructie (niet beschikbaar)",
+  "photo_enhance_ai_unavailable": "AI-reconstructie is uitgeschakeld: er is geen geverifieerd en gelicentieerd gezichtsherstelmodel met adapter geïnstalleerd. Er worden geen gezichtsdetails verzonnen.",
+  "photo_enhance_before": "Voor · origineel",
+  "photo_enhance_after": "Na · natuurlijke correctie",
+  "photo_enhance_processing": "Foto wordt geanalyseerd en gecorrigeerd …",
+  "photo_enhance_saving": "Nieuwe kopie wordt geschreven; het origineel blijft onaangeroerd …",
+  "photo_enhance_save": "Verbeterde kopie opslaan",
+  "photo_enhance_face_detected": "Gezicht herkend",
+  "photo_enhance_face_missing": "Gezichtsmodel niet beschikbaar – terughoudende algemene correctie",
+  "photo_enhance_shadow_done": "Schaduwcorrectie toegepast",
+  "photo_enhance_wb_done": "Witbalans licht aangepast",
+  "photo_enhance_error": "Fout: {error}"
 }

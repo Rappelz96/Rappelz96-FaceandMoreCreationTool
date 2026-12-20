@@ -75,3 +75,7 @@ Daher werden beide nicht als Pflichtabhängigkeit eingebaut und keine synthetisc
 - Die konkrete Ausführung mit echtem MediaPipe-Modell, Windows-Python-3.12-Paket und echten Spielerporträts muss zusätzlich auf dem Zielsystem erfolgen.
 - Hair segmentation und AI Reconstruction bleiben aus; die Meta-Information markiert beides explizit als nicht ausgeführt.
 - Kein FMDL-/FPK-Code wurde für Phase 2 verändert.
+
+## Abschluss Phase 2 (v0.50.0b9)
+
+Die Texte des Foto Studios liegen in allen 27 Sprachen vor: Deutsch und Englisch in `FaceForge.pyw`, die übrigen in `lang/*.json`. Ein Test prüft Vollständigkeit und den Platzhalter `{error}`.

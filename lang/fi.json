@@ -491,5 +491,22 @@
   "3d_png": "Tallenna PNG (1024)",
   "3d_turntable": "Pyöritys",
   "3d_light": "Materiaalin valaistus",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Kuvastudio – luonnollinen parannus",
+  "photo_enhance_desc": "Vertaa alkuperäistä ei-generatiiviseen korjaukseen. Alkuperäinen säilyy muuttumattomana; uusi PNG-kopio tallennetaan.",
+  "photo_enhance_natural": "Luonnollinen korjaus · voimakkuus",
+  "photo_enhance_refresh": "Päivitä esikatselu",
+  "photo_enhance_refresh_hint": "Voimakkuus muuttui – päivitä esikatselu ennen tallennusta.",
+  "photo_enhance_ai": "AI-rekonstruktio (ei käytettävissä)",
+  "photo_enhance_ai_unavailable": "AI-rekonstruktio on pois käytöstä: tarkistettua ja lisensoitua kasvojen entistysmallia sovittimineen ei ole asennettu. Kasvonpiirteitä ei keksitä.",
+  "photo_enhance_before": "Ennen · alkuperäinen",
+  "photo_enhance_after": "Jälkeen · luonnollinen korjaus",
+  "photo_enhance_processing": "Kuvaa analysoidaan ja korjataan …",
+  "photo_enhance_saving": "Kirjoitetaan uutta kopiota; alkuperäiseen ei kosketa …",
+  "photo_enhance_save": "Tallenna parannettu kopio",
+  "photo_enhance_face_detected": "Kasvot tunnistettu",
+  "photo_enhance_face_missing": "Kasvomalli ei ole käytettävissä – varovainen yleiskorjaus",
+  "photo_enhance_shadow_done": "Varjojen korjaus tehty",
+  "photo_enhance_wb_done": "Valkotasapainoa säädetty hieman",
+  "photo_enhance_error": "Virhe: {error}"
 }

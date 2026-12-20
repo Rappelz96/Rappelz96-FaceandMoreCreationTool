@@ -491,5 +491,22 @@
   "3d_png": "Uložit PNG (1024)",
   "3d_turntable": "Otáčení",
   "3d_light": "Osvětlení materiálu",
-  "ok": "OK"
+  "ok": "OK",
+  "photo_enhance_title": "Foto studio – přirozené vylepšení",
+  "photo_enhance_desc": "Porovnejte originál s negenerativní korekcí. Originál zůstává beze změny; ukládá se nová kopie PNG.",
+  "photo_enhance_natural": "Přirozená korekce · síla",
+  "photo_enhance_refresh": "Obnovit náhled",
+  "photo_enhance_refresh_hint": "Síla se změnila – před uložením obnovte náhled.",
+  "photo_enhance_ai": "AI rekonstrukce (nedostupná)",
+  "photo_enhance_ai_unavailable": "AI rekonstrukce je vypnutá: není nainstalován ověřený a licencovaný model pro obnovu obličeje s adaptérem. Žádné detaily obličeje se nevymýšlejí.",
+  "photo_enhance_before": "Před · originál",
+  "photo_enhance_after": "Po · přirozená korekce",
+  "photo_enhance_processing": "Fotka se analyzuje a upravuje …",
+  "photo_enhance_saving": "Zapisuje se nová kopie; originál zůstává nedotčen …",
+  "photo_enhance_save": "Uložit vylepšenou kopii",
+  "photo_enhance_face_detected": "Obličej rozpoznán",
+  "photo_enhance_face_missing": "Model obličeje není k dispozici – opatrná obecná korekce",
+  "photo_enhance_shadow_done": "Použita korekce stínů",
+  "photo_enhance_wb_done": "Vyvážení bílé mírně upraveno",
+  "photo_enhance_error": "Chyba: {error}"
 }
