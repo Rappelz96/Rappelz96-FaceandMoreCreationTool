@@ -27,7 +27,7 @@ from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
 APP_NAME = 'Rappelz96 FaceandMoreCreationTool'
-VERSION = '0.50.1'
+VERSION = '0.51.0'
 SETTINGS = os.path.join(HERE, 'settings.json')
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
@@ -55,7 +55,8 @@ DEFAULTS = {
     'update_prereleases': False,
     'miniface': True,
     'memory_limit_gb': 'dynamic',
-    'theme': 'original',
+    'theme': 'cyber',
+    'ui_version': 2,
     'window_size': 'auto',
     'editor_size': 'auto',
     'export_dir': '',
@@ -624,6 +625,90 @@ T = {
     'hair_donor_caption': ('Original-Spender {id}', 'Original donor {id}'),
     'hair_donor_pick': ('Wähle eine gültige Spender-ID.', 'Select a valid donor ID.'),
     'working': ('arbeitet …', 'working …'),
+    'ui_home': ('Start & Projekte',
+        'Start & Projects'),
+    'ui_editor': ('Face Editor',
+        'Face Editor'),
+    'ui_3d': ('3D Workspace',
+        '3D Workspace'),
+    'ui_export': ('Export',
+        'Export'),
+    'ui_quick': ('Schnellzugriff',
+        'Quick access'),
+    'ui_status': ('Status',
+        'Status'),
+    'ui_stat_photos': ('Fotos in der Liste',
+        'Photos in list'),
+    'ui_stat_built': ('Fertige Faces',
+        'Finished faces'),
+    'ui_stat_projects': ('Projekte',
+        'Projects'),
+    'ui_ready': ('Alles eingerichtet.',
+        'Everything is set up.'),
+    'ui_missing': ('Noch nicht eingerichtet: {items}',
+        'Not set up yet: {items}'),
+    'ui_cat_faces': ('Face-Ordner',
+        'Face folders'),
+    'ui_cat_general': ('Allgemein',
+        'General'),
+    'ui_cat_paths': ('Pfade & Spiel',
+        'Paths & Game'),
+    'ui_cat_performance': ('Leistung',
+        'Performance'),
+    'ui_cat_program': ('Programm & Updates',
+        'Program & Updates'),
+    'ui_group_base': ('Grundlage',
+        'Basis'),
+    'ui_group_hair': ('Haare & Bart',
+        'Hair & Beard'),
+    'ui_group_shape': ('Form & Licht',
+        'Shape & Light'),
+    'ui_group_output': ('Vorschau & Ergebnis',
+        'Preview & Result'),
+    'ui_open_3d': ('3D öffnen',
+        'Open 3D'),
+    'ui_no_faces': ('Noch keine fertigen Faces. Erstelle sie zuerst im Face Editor.',
+        'No finished faces yet. Build them in the Face Editor first.'),
+    'ui_pick_face': ('Wähle zuerst ein Face aus der Liste.',
+        'Select a face in the list first.'),
+    'ui_history': ('Abgeschlossene Vorgänge',
+        'Completed operations'),
+    'ui_date': ('Datum',
+        'Date'),
+    'ui_kind': ('Vorgang',
+        'Operation'),
+    'ui_target': ('Ziel',
+        'Target'),
+    'ui_to_export': ('Zum Export →',
+        'Go to export →'),
+    'theme_cyber': ('Cyber Blue',
+        'Cyber Blue'),
+    'ui_intro_home': ('Dein Ausgangspunkt: Projekte anlegen, öffnen und verwalten und den Stand deiner Arbeit sehen.',
+        'Your starting point: create, open and manage projects and see where your work stands.'),
+    'ui_intro_editor': ('Fotos hinzufügen, Einstellungen wählen und daraus Faces erstellen.',
+        'Add photos, choose the settings and build faces from them.'),
+    'ui_intro_assets': ('Deine Bibliothek: vorhandene Gesichter und Face-Packs durchsuchen, filtern und verwenden.',
+        'Your library: search, filter and use existing faces and face packs.'),
+    'ui_intro_workspace': ('Fertige Faces in 3D ansehen, mit dem Pinsel formen und nacharbeiten.',
+        'View finished faces in 3D, shape them with a brush and touch them up.'),
+    'ui_intro_export': ('Fertige Faces als Ordner oder ZIP ausgeben oder ins Spiel installieren.',
+        'Save finished faces as a folder or ZIP, or install them into the game.'),
+    'ui_intro_settings': ('Sprache, Darstellung, Pfade, Face-Packs, Leistung und Updates.',
+        'Language, appearance, paths, face packs, performance and updates.'),
+    'ui_help_home': ('Neue Projekte legst du mit „Neu“ an, ein Doppelklick öffnet ein Projekt. Unter Aktionen findest du Bearbeiten, Duplizieren, Löschen, Versionen, Team-Import und -Export, Prüfen und Reparieren.',
+        'Create a project with New; double-click opens one. Actions offers edit, duplicate, delete, versions, team import and export, check and repair.'),
+    'ui_help_editor': ('Die Spieler-ID wird aus dem Dateinamen gelesen. „Erstellen“ baut alle Faces, „Auswahl erstellen“ nur die markierten. Über Nacharbeiten passt du Regler an; ein Rechtsklick auf ein Foto zeigt weitere Aktionen.',
+        'The player ID is read from the file name. Build creates all faces, Build selected only the marked ones. Use Touch up to move sliders; right-click a photo for more actions.'),
+    'ui_help_assets': ('Mit Suche und Filtern findest du Gesichter schnell. Du kannst sie ansehen, als Favorit merken und als Grundlage verwenden. Face-Packs verwaltest du über die Schaltfläche links.',
+        'Search and filters find faces quickly. You can view them, mark favourites and use one as a base. Manage face packs with the button on the left.'),
+    'ui_help_workspace': ('Face wählen und „3D öffnen“. Zum Formen gibt es Verschieben, Glätten, Aufblasen und Abflachen, auf Wunsch mit X-Symmetrie und Rückgängig. Im Reiter Nacharbeit änderst du Farben und Form. Gespeichert wird nur eine Kopie.',
+        'Pick a face and choose Open 3D. Sculpt with Move, Smooth, Inflate and Flatten, optionally with X symmetry and undo. The Touch up tab changes colours and shape. Only a copy is saved.'),
+    'ui_help_export': ('Ein oder mehrere Faces markieren und exportieren. Ordnerstruktur und Sider-Ordner stellst du darunter ein. Bei der Installation werden vorhandene Ordner vorher gesichert. Unten steht der Verlauf.',
+        'Mark one or more faces and export them. Set the folder layout and Sider folder below. Installing backs up existing folders first. The history is at the bottom.'),
+    'ui_help_settings': ('Trage Player.bin, Ausgabeordner und Face-Ordner unter „Pfade & Spiel“ ein und speichere. Der Einrichtungsassistent führt dich Schritt für Schritt. Updates findest du unter „Programm & Updates“.',
+        'Enter Player.bin, the output folder and face folders under Paths & Game, then save. The setup wizard guides you step by step. Updates are under Program & Updates.'),
+    'ui_help_keys': ('Tastenkürzel: Strg+1 bis Strg+6 wechselt den Bereich, Strg+O fügt Fotos hinzu, Entf entfernt Fotos aus der Liste (die Dateien bleiben erhalten), F1 öffnet die Hilfe.',
+        'Shortcuts: Ctrl+1 to Ctrl+6 switches areas, Ctrl+O adds photos, Delete removes photos from the list (files are kept), F1 opens help.'),
 }
 
 
@@ -750,6 +835,8 @@ def load_settings():
             if not isinstance(stored, dict):
                 raise ValueError('settings.json')
             cfg.update(stored)
+            if 'ui_version' not in stored:       # once: show the new design; old themes stay selectable
+                cfg['theme'] = 'cyber'
         except (OSError, ValueError) as error:
             import logging
             logging.getLogger(__name__).error('Cannot load settings: %s', error)
@@ -914,6 +1001,10 @@ class App:
             self.update_elapsed()
 
     def _refresh_activity_state(self):
+        page = getattr(self, 'export_page', None)
+        if page and page.progress.winfo_exists():
+            page.set_running(any(key in ('manual_export', 'blender_export', 'blender_import')
+                                 for key in self.timed_tasks))
         if not hasattr(self, 'progress') or not self.progress.winfo_exists():
             return
         if getattr(self, 'run_started', None) is not None:
@@ -936,8 +1027,8 @@ class App:
         """Apply the shared FaceForge design system to the selected theme."""
         global C_BG, C_PANEL, C_FIELD, C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE
         from faceforge.ui_style import apply
-        theme = self.cfg.get('theme', 'original')
-        C_BG, C_PANEL, C_FIELD, C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = THEME_PALETTES.get(theme, THEME_PALETTES['original'])
+        theme = self.cfg.get('theme', 'cyber')
+        C_BG, C_PANEL, C_FIELD, C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = THEME_PALETTES.get(theme, THEME_PALETTES['cyber'])
         self.grade_colors = apply(self.root, theme)
 
     def header(self, parent=None):
@@ -990,6 +1081,8 @@ class App:
         self._main_hscrollbar_visible = False
         self._main_scroll_pending = False
         self._active_dimensions = None
+        self.sidebar_slot = ttk.Frame(self.root, style='Nav.TFrame')
+        self.sidebar_slot.pack(side='left', fill='y')
         self.main_canvas = tk.Canvas(self.root, bg=C_BG, highlightthickness=0, yscrollincrement=24,
                                      xscrollincrement=24)
         self.main_canvas.pack(side='left', fill='both', expand=True)
@@ -1009,24 +1102,71 @@ class App:
         self.header(self.main_content)
         from faceforge.performance_ui import ResourceGraph
         self.resource_graph = ResourceGraph(self.main_content, self.t)
-        nb = ttk.Notebook(self.main_content)
-        nb.pack(fill='both', expand=True, padx=12, pady=4)
-        p, s, projects, assets = (ttk.Frame(nb) for _ in range(4))
+        nb = ttk.Notebook(self.main_content, style='Shell.TNotebook')
+        nb.pack(fill='both', expand=True, padx=8, pady=4)
+        keys = ('home', 'editor', 'assets', 'workspace', 'export', 'settings')
+        pages = {key: ttk.Frame(nb) for key in keys}
+        p, s, assets = pages['editor'], pages['settings'], pages['assets']
         self.project_notebook, self.project_photo_tab = nb, p
         if self.cfg.get('performance', {}).get('monitor'):
             self.resource_graph.pack(before=nb, fill='x', padx=12, pady=(8, 0))
-        nb.add(p, text=self.t('tab_photos'))
-        nb.add(projects, text=self.t('pm_projects'))
-        nb.add(assets, text=self.t('ab_tab'))
-        nb.add(s, text=self.t('tab_settings'))
+        for key in keys:
+            nb.add(pages[key])
+        for key in keys:
+            intro = ttk.Label(pages[key], text=self.t('ui_intro_' + key), style='Hint.TLabel',
+                              padding=(10, 6), justify='left')
+            intro.pack(fill='x')
+            intro.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
+        self.history_file = os.path.join(HERE, 'Data', 'export-history.json')
+        from faceforge.pages import HomePage, WorkspacePage, ExportPage
+        self.export_page = ExportPage(self, pages['export'])
         self.build_photos(p)
+        self.build_export_options(self.export_page.options)
         self.build_settings(s)
+        self.home_page = HomePage(self, pages['home'])
+        projects = ttk.Frame(pages['home'])
+        projects.pack(fill='both', expand=True)
         self.projects.build(projects)
         from faceforge.asset_browser import AssetBrowser
         self.asset_browser = AssetBrowser(self, assets, nb, p, HERE)
         self.asset_browser.frame.after(1200, lambda browser=self.asset_browser: browser.detect_packs('startup'))
+        self.workspace_page = WorkspacePage(self, pages['workspace'])
+        from faceforge.shell import Sidebar
+        self.sidebar = Sidebar(self.sidebar_slot, self.t, nb, pages, footer=VERSION)
+        self.sidebar.pack(fill='y', expand=True)
+        for number, key in enumerate(keys, 1):
+            self.root.bind(f'<Control-Key-{number}>', lambda e, name=key: self.sidebar.show(name))
+        self.root.bind('<Control-o>', lambda e: self.quick_add())
+        nb.bind('<<NotebookTabChanged>>', self.refresh_page, add='+')
         nb.bind('<<NotebookTabChanged>>', self._schedule_main_scroll, add='+')
+        self.root.after(800, self.refresh_page)
         self._schedule_main_scroll()
+
+    def refresh_page(self, _event=None):
+        if not hasattr(self, 'sidebar') or not self.sidebar.winfo_exists():
+            return
+        page = {'home': self.home_page, 'workspace': self.workspace_page,
+                'export': self.export_page}.get(self.sidebar.current())
+        if page:
+            page.refresh()
+            self._schedule_main_scroll()
+
+    def quick_add(self):
+        self.sidebar.show('editor')
+        self.add_files()
+
+    def quick_new_project(self):
+        self.projects.create()
+
+    def missing_setup(self):
+        missing = []
+        if not os.path.isfile(self.cfg.get('player_bin', '')):
+            missing.append('Player.bin')
+        if not os.path.isfile(os.path.join(HERE, 'models', 'face_landmarker.task')):
+            missing.append('face_landmarker.task')
+        if not any(os.path.isdir(folder) for folder in self.cfg.get('faces', [])):
+            missing.append(self.t('ui_cat_faces'))
+        return missing
 
     def _resize_main_content(self, event=None):
         if not hasattr(self, 'main_canvas') or not hasattr(self, 'main_window'):
@@ -1126,6 +1266,21 @@ class App:
         hsb.pack(side='bottom', fill='x')
         self.tree.bind('<Double-1>', lambda e: self.edit_row())
         self.tree.bind('<<TreeviewSelect>>', lambda e: self.show_preview())
+        self.tree.bind('<Delete>', lambda e: self.remove_sel())
+        menu = tk.Menu(self.tree, tearoff=False)
+        for key, command in (('touchup', self.touch_up), ('build_sel', lambda: self.start(True)),
+                             ('find_id', self.find_player), ('open_out', self.open_out),
+                             ('remove', self.remove_sel)):
+            menu.add_command(label=self.t(key), command=command)
+
+        def context(event):
+            item = self.tree.identify_row(event.y)
+            if not item:
+                return
+            if item not in self.tree.selection():
+                self.tree.selection_set(item)
+            menu.tk_popup(event.x_root, event.y_root)
+        self.tree.bind('<Button-3>', context)
         from faceforge.ui_style import configure_row_stripes
         configure_row_stripes(self.tree)
         self.tree.tag_configure('good', foreground=self.grade_colors['good'])
@@ -1158,13 +1313,26 @@ class App:
                 self.rows[new]['sides'] = list(r['sides'])
                 self.set_row(new)
 
-        opt = ttk.Frame(f)
-        opt.pack(fill='x', pady=4)
+        groups = ttk.Frame(f)
+        groups.pack(fill='x', pady=4)
+        from faceforge.shell import card
+        rows = {}
+        for key in ('base', 'hair', 'shape', 'output'):
+            outer, body = card(groups, self.t('ui_group_' + key))
+            outer.pack(fill='x', pady=2)
+            rows[key] = body
+        style = ttk.Style(f)
+        panel = style.lookup('Panel.TFrame', 'background')
+        style.configure('Card.TCheckbutton', background=panel)
+        style.map('Card.TCheckbutton', background=[('active', panel)],
+                  indicatorbackground=[('selected', C_ACCENT)])
+        opt = rows['base']
         ttk.Label(opt, text=self.t('base')).pack(side='left')
         self.base_var = tk.StringVar(value=self.t('base_auto') if self.cfg['base'] == 'auto' else self.cfg['base'])
         ttk.Combobox(opt, textvariable=self.base_var, width=11,
                      values=(self.t('base_auto'), '196381')).pack(side='left', padx=(2, 12))
-        ttk.Label(opt, text=self.t('hair')).pack(side='left')
+        opt = rows['hair']
+        ttk.Label(opt, text=self.t('hair'), style='Panel.TLabel').pack(side='left')
         self.hair_var = tk.StringVar(value={'auto': self.t('hair_auto'), 'buzz': self.t('hair_buzz'), 'tail': self.t('hair_tail'), 'bald': self.t('hair_bald'), 'undercut': self.t('hair_undercut'), '': self.t('hair_base')}
                                      .get(self.cfg['hair'], self.cfg['hair']))
         ttk.Combobox(opt, textvariable=self.hair_var, width=16,
@@ -1190,6 +1358,7 @@ class App:
                                       if scalp_key in self.scalp_labels.values() else self.t('scalp_auto'))
         ttk.Combobox(opt, textvariable=self.scalp_var, values=list(self.scalp_labels),
                      width=20, state='readonly').pack(side='left', padx=(2, 12))
+        opt = rows['shape']
         self.shape_var = tk.BooleanVar(value=self.cfg['reshape'])
         ttk.Checkbutton(opt, text=self.t('reshape'), variable=self.shape_var).pack(side='left', padx=4)
         self.flame_var = tk.BooleanVar(value=self.cfg.get('use_flame', False) and os.path.isfile(FLAME_MODEL))
@@ -1201,6 +1370,7 @@ class App:
         self.geometry_light_var = tk.BooleanVar(value=self.cfg.get('geometry_light', False))
         ttk.Checkbutton(opt, text=self.t('geometry_light'), variable=self.geometry_light_var,
                         command=self.persist_options).pack(side='left', padx=4)
+        opt = rows['output']
         self.render_result_var = tk.BooleanVar(value=self.cfg.get('render_result', False))
         self.render_hair_var = tk.BooleanVar(value=self.cfg.get('render_hair', False))
         for key, variable in (('render_result', self.render_result_var), ('render_hair', self.render_hair_var)):
@@ -1212,7 +1382,13 @@ class App:
         self.hair_preview_var = tk.StringVar(value=count if count in HAIR_PREVIEW_COUNTS else '24')
         ttk.Combobox(opt, textvariable=self.hair_preview_var, values=HAIR_PREVIEW_COUNTS,
                      width=4, state='readonly').pack(side='left', padx=(0, 4))
-        flow(opt)
+        for body in rows.values():
+            for child in body.winfo_children():
+                if isinstance(child, ttk.Checkbutton):
+                    child.configure(style='Card.TCheckbutton')
+                elif isinstance(child, ttk.Label):
+                    child.configure(style='Panel.TLabel')
+            flow(body)
 
         act = ttk.Frame(f)
         act.pack(fill='x', pady=2)
@@ -1222,12 +1398,8 @@ class App:
         ttk.Button(act, text=self.t('stop'), style='Danger.TButton', command=self.stop).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('touchup'), style='Accent.TButton',
                    command=self.touch_up).pack(side='left', padx=(14, 2))
-        ttk.Button(act, text=self.t('export_selected'), command=self.export_selected).pack(side='left', padx=2)
-        ttk.Button(act, text=self.t('export_zip'), command=lambda: self.export_selected(as_zip=True)).pack(side='left', padx=2)
-        ttk.Button(act, text=self.t('blender_export'), command=self.export_blender).pack(side='left', padx=2)
-        ttk.Button(act, text='Blender → PES', command=self.import_blender).pack(side='left', padx=2)
-        ttk.Button(act, text=self.t('open_out'), command=self.open_out).pack(side='left', padx=2)
-        ttk.Button(act, text=self.t('install'), command=self.install_sider).pack(side='left', padx=(14, 2))
+        ttk.Button(act, text=self.t('ui_to_export'),
+                   command=lambda: self.sidebar.show('export')).pack(side='left', padx=(14, 2))
         flow(act)
 
         prog = ttk.Frame(f)
@@ -1246,15 +1418,42 @@ class App:
                               highlightbackground=C_LINE)
         self.logbox.pack(fill='x', pady=(4, 0))
 
+    def build_export_options(self, parent):
+        from faceforge.shell import card
+        outer, ex = card(parent, self.t('export_dir').rstrip(':'))
+        outer.pack(fill='x', padx=8)
+        ex.columnconfigure(1, weight=1)
+        ttk.Label(ex, text=self.t('export_dir'), style='Panel.TLabel').grid(row=0, column=0, sticky='w', pady=2)
+        self.export_var = tk.StringVar(value=self.cfg.get('export_dir', ''))
+        ttk.Entry(ex, textvariable=self.export_var).grid(row=0, column=1, sticky='ew')
+        ttk.Button(ex, text=self.t('browse'), command=lambda: self._pick_dir(self.export_var)).grid(row=0, column=2, padx=2)
+        ttk.Label(ex, text=self.t('export_hint'), style='CardHint.TLabel').grid(row=1, column=1, sticky='w')
+        ttk.Button(ex, text=self.t('help_open'), command=lambda: messagebox.showinfo(
+            APP_NAME, self.t('export_help'), parent=self.root)).grid(row=1, column=2)
+        ttk.Label(ex, text=self.t('layout'), style='Panel.TLabel').grid(row=2, column=0, sticky='w', pady=2)
+        self.layout_var = tk.StringVar(value=self.t('layout_' + self.cfg.get('layout', 'C')))
+        ttk.Combobox(ex, textvariable=self.layout_var, state='readonly', width=60,
+                     values=[self.t('layout_' + k) for k in 'ABC']).grid(row=2, column=1, sticky='w')
+        ttk.Label(ex, text=self.t('sider_dir'), style='Panel.TLabel').grid(row=3, column=0, sticky='w', pady=2)
+        self.sider_var = tk.StringVar(value=self.cfg.get('sider_dir', '') or self.guess_sider())
+        ttk.Entry(ex, textvariable=self.sider_var).grid(row=3, column=1, sticky='ew')
+        ttk.Button(ex, text=self.t('browse'), command=lambda: self._pick_dir(self.sider_var)).grid(row=3, column=2, padx=2)
+        ttk.Button(ex, text=self.t('save'), command=self.persist_options).grid(row=4, column=1, sticky='w',
+                                                                               pady=(8, 0))
+
     def build_settings(self, f):
-        body = ttk.Frame(f)
-        body.pack(fill='both', expand=True)
-        body.columnconfigure((0, 1), weight=1)
-        g = ttk.Frame(body, padding=10)
-        g.grid(row=0, column=0, columnspan=2, sticky='nsew')
+        categories = ttk.Notebook(f)
+        categories.pack(fill='both', expand=True, padx=4, pady=4)
+        tabs = {key: ttk.Frame(categories, padding=10) for key in
+                ('general', 'paths', 'packs', 'performance', 'program')}
+        for key, frame in tabs.items():
+            categories.add(frame, text=self.t('pack_title' if key == 'packs' else 'ui_cat_' + key))
+        g = tabs['paths']
         g.columnconfigure(1, weight=1)
-        ttk.Label(g, text=self.t('lang')).grid(row=0, column=0, sticky='w', pady=4)
-        self.lang_picker = LanguagePicker(g, self.cfg['lang'], self.switch_lang, width=30)
+        general = tabs['general']
+        general.columnconfigure(1, weight=1)
+        ttk.Label(general, text=self.t('lang')).grid(row=0, column=0, sticky='w', pady=4)
+        self.lang_picker = LanguagePicker(general, self.cfg['lang'], self.switch_lang, width=30)
         self.lang_picker.grid(row=0, column=1, sticky='w')
 
         ttk.Label(g, text=self.t('player_bin')).grid(row=1, column=0, sticky='w', pady=4)
@@ -1269,24 +1468,6 @@ class App:
         ttk.Entry(g, textvariable=self.out_var).grid(row=2, column=1, sticky='ew')
         ttk.Button(g, text=self.t('browse'), command=lambda: self._pick_dir(self.out_var)).grid(row=2, column=2)
 
-        ex = ttk.Frame(g)
-        ex.grid(row=3, column=0, columnspan=4, sticky='ew', pady=(8, 0))
-        ex.columnconfigure(1, weight=1)
-        ttk.Label(ex, text=self.t('export_dir')).grid(row=0, column=0, sticky='w', pady=2)
-        self.export_var = tk.StringVar(value=self.cfg.get('export_dir', ''))
-        ttk.Entry(ex, textvariable=self.export_var).grid(row=0, column=1, sticky='ew')
-        ttk.Button(ex, text=self.t('browse'), command=lambda: self._pick_dir(self.export_var)).grid(row=0, column=2, padx=2)
-        ttk.Label(ex, text=self.t('export_hint'), style='Hint.TLabel').grid(row=1, column=1, sticky='w')
-        ttk.Button(ex, text=self.t('help_open'), command=lambda: messagebox.showinfo(
-            APP_NAME, self.t('export_help'), parent=self.root)).grid(row=1, column=2)
-        ttk.Label(ex, text=self.t('layout')).grid(row=2, column=0, sticky='w', pady=2)
-        self.layout_var = tk.StringVar(value=self.t('layout_' + self.cfg.get('layout', 'C')))
-        ttk.Combobox(ex, textvariable=self.layout_var, state='readonly', width=60,
-                     values=[self.t('layout_' + k) for k in 'ABC']).grid(row=2, column=1, sticky='w')
-        ttk.Label(ex, text=self.t('sider_dir')).grid(row=3, column=0, sticky='w', pady=2)
-        self.sider_var = tk.StringVar(value=self.cfg.get('sider_dir', '') or self.guess_sider())
-        ttk.Entry(ex, textvariable=self.sider_var).grid(row=3, column=1, sticky='ew')
-        ttk.Button(ex, text=self.t('browse'), command=lambda: self._pick_dir(self.sider_var)).grid(row=3, column=2, padx=2)
         ttk.Label(g, text=self.t('faces')).grid(row=4, column=0, columnspan=3, sticky='w', pady=(10, 2))
         ttk.Button(g, text=self.t('browse'), command=self.pick_face_folder).grid(row=4, column=3, sticky='e', padx=2)
         faces_frame = ttk.Frame(g)
@@ -1304,16 +1485,16 @@ class App:
         self.faces_box.configure(yscrollcommand=faces_scrolled)
         self.faces_box.pack(side='left', expand=True, fill='both')
         self.faces_box.insert('1.0', '\n'.join(self.cfg['faces']))
-        ttk.Label(g, text=self.t('theme')).grid(row=6, column=0, sticky='w', pady=(10, 2))
-        theme_keys = ('original', 'dark', 'light')
+        ttk.Label(general, text=self.t('theme')).grid(row=1, column=0, sticky='w', pady=(10, 2))
+        theme_keys = ('cyber', 'original', 'dark', 'light')
         self.theme_labels = {self.t('theme_' + k): k for k in theme_keys}
-        selected_theme = self.cfg.get('theme', 'original')
+        selected_theme = self.cfg.get('theme', 'cyber')
         if selected_theme not in theme_keys:
-            selected_theme = 'original'
+            selected_theme = 'cyber'
         self.theme_var = tk.StringVar(value=self.t('theme_' + selected_theme))
-        ttk.Combobox(g, textvariable=self.theme_var, state='readonly', width=28,
-                     values=list(self.theme_labels)).grid(row=6, column=1, sticky='w', pady=(10, 2))
-        theme_cb = g.grid_slaves(row=6, column=1)[0]
+        theme_cb = ttk.Combobox(general, textvariable=self.theme_var, state='readonly', width=28,
+                                values=list(self.theme_labels))
+        theme_cb.grid(row=1, column=1, sticky='w', pady=(10, 2))
         theme_cb.bind('<<ComboboxSelected>>', lambda e: self.switch_theme())
         ttk.Button(g, text=self.t('audit_faces'), command=self.audit_face_folders).grid(row=7, column=0,
                                                                                          sticky='w', pady=(8, 2))
@@ -1331,24 +1512,24 @@ class App:
         ttk.Label(g, text=self.t('memory_hint'), style='Hint.TLabel', wraplength=650,
                   justify='left').grid(row=9, column=1, columnspan=3, sticky='w')
         self.sound_var = tk.BooleanVar(value=self.cfg.get('sound', True))
-        ttk.Checkbutton(g, text=self.t('sound'), variable=self.sound_var).grid(row=10, column=0, columnspan=2,
-                                                                                sticky='w', pady=(12, 2))
-        ttk.Label(g, text=self.t('sound_file')).grid(row=11, column=0, columnspan=4, sticky='w')
+        ttk.Checkbutton(general, text=self.t('sound'), variable=self.sound_var).grid(row=10, column=0, columnspan=2,
+                                                                                     sticky='w', pady=(12, 2))
+        ttk.Label(general, text=self.t('sound_file')).grid(row=11, column=0, columnspan=4, sticky='w')
         self.sound_file_var = tk.StringVar(value=self.cfg.get('sound_file', ''))
-        ttk.Entry(g, textvariable=self.sound_file_var).grid(row=12, column=0, columnspan=2, sticky='ew')
-        ttk.Button(g, text=self.t('browse'), command=lambda: self.sound_file_var.set(
+        ttk.Entry(general, textvariable=self.sound_file_var).grid(row=12, column=0, columnspan=2, sticky='ew')
+        ttk.Button(general, text=self.t('browse'), command=lambda: self.sound_file_var.set(
             filedialog.askopenfilename(filetypes=[('WAV', '*.wav')]) or self.sound_file_var.get())
         ).grid(row=12, column=2, padx=2)
-        ttk.Button(g, text=self.t('sound_test'), command=lambda: (self.read_form(), self.play_jingle(True))
+        ttk.Button(general, text=self.t('sound_test'), command=lambda: (self.read_form(), self.play_jingle(True))
                    ).grid(row=12, column=3, padx=2)
-        ttk.Button(g, text=self.t('save'), style='Accent.TButton',
-                   command=self.save_settings).grid(row=13, column=0, sticky='w', pady=12)
+        footer = ttk.Frame(f)
+        footer.pack(fill='x', padx=8, pady=6)
+        ttk.Button(footer, text=self.t('save'), style='Accent.TButton', command=self.save_settings).pack(side='left')
+        self.set_status = ttk.Label(footer, text='')
+        self.set_status.pack(side='left', padx=8)
         from faceforge.face_packs import DEFAULTS as PACK_DEFAULTS
-        advanced = ttk.Frame(body, padding=6)
-        advanced.grid(row=1, column=0, columnspan=2, sticky='nsew')
-        advanced.columnconfigure((0, 1), weight=1)
-        pack = ttk.LabelFrame(advanced, text=self.t('pack_title'), padding=6)
-        pack.grid(row=0, column=0, sticky='nsew', padx=(0, 4), pady=4)
+        pack = ttk.Frame(tabs['packs'])
+        pack.pack(anchor='nw')
         values = dict(PACK_DEFAULTS, **self.cfg.get('face_packs', {}))
         self.pack_vars = {}
         for index, key in enumerate(k for k, value in PACK_DEFAULTS.items() if isinstance(value, bool)):
@@ -1368,11 +1549,10 @@ class App:
             ttk.Spinbox(pack, from_=low, to=high, textvariable=variable, width=8).grid(row=row, column=1, sticky='w', pady=2)
         ttk.Button(pack, text=self.t('pack_scan_now'), command=self.open_pack_management).grid(row=7, column=0, columnspan=2, sticky='ew', pady=(6, 2))
         from faceforge.performance_ui import SettingsPanel
-        self.performance_panel = SettingsPanel(advanced, self)
-        self.performance_panel.configure(padding=6)
-        self.performance_panel.grid(row=0, column=1, sticky='nsew', padx=(4, 0), pady=4)
-        display = ttk.LabelFrame(f, text=self.t('window_options'), padding=5)
-        display.pack(before=body, fill='x', padx=10, pady=(8, 0))
+        self.performance_panel = SettingsPanel(tabs['performance'], self)
+        self.performance_panel.pack(anchor='nw', fill='x')
+        display = ttk.LabelFrame(general, text=self.t('window_options'), padding=5)
+        display.grid(row=13, column=0, columnspan=4, sticky='ew', pady=(14, 0))
         from faceforge.ui_style import WINDOW_SIZES
         self.window_labels = {self.t('window_auto'): 'auto', **{size: size for size in WINDOW_SIZES if size != 'auto'}}
         self.window_vars = {}
@@ -1383,19 +1563,17 @@ class App:
             ttk.Label(display, text=self.t(label)).grid(row=0, column=column, sticky='w', padx=4, pady=2)
             ttk.Combobox(display, textvariable=variable, values=list(self.window_labels), width=20).grid(row=0, column=column+1, sticky='ew', pady=2)
         ttk.Label(display, text=self.t('window_hint'), wraplength=600, style='Hint.TLabel').grid(row=1, column=0, columnspan=5, sticky='w', pady=2)
-        ttk.Button(display, text=self.t('save'), command=self.save_settings).grid(row=0, column=4, sticky='e', padx=4)
-        self.set_status = ttk.Label(g, text='')
-        self.set_status.grid(row=13, column=1, sticky='w')
-        ttk.Button(g, text=self.t('wizard'), command=self.open_wizard).grid(row=13, column=2, columnspan=2,
-                                                                          sticky='e', pady=12)
+        program = tabs['program']
+        program.columnconfigure(0, weight=1)
+        ttk.Button(g, text=self.t('wizard'), command=self.open_wizard).grid(row=13, column=0, sticky='w', pady=12)
         ttk.Button(g, text=self.t('flame_import'), command=self.import_flame).grid(row=14, column=0, sticky='w')
         self.flame_status = ttk.Label(g, text=self.t('flame_ready' if os.path.isfile(FLAME_MODEL) else 'flame_missing'))
         self.flame_status.grid(row=14, column=1, sticky='w')
-        ttk.Label(g, text=f'{APP_NAME} {VERSION}', style='Hint.TLabel').grid(row=15, column=0, sticky='w', pady=20)
-        ttk.Button(g, text=self.t('help_open'), command=self.open_help).grid(row=15, column=2, columnspan=2,
-                                                                             sticky='e', pady=8)
-        updates = ttk.LabelFrame(advanced, text=self.ut('updates'), padding=6)
-        updates.grid(row=1, column=0, columnspan=2, sticky='ew', pady=4)
+        ttk.Label(program, text=f'{APP_NAME} {VERSION}', style='Hint.TLabel').grid(row=1, column=0, sticky='w', pady=12)
+        ttk.Button(program, text=self.t('help_open'), command=self.open_help).grid(row=2, column=0, sticky='w')
+        ttk.Button(program, text=self.t('credits'), command=self.show_credits).grid(row=3, column=0, sticky='w', pady=6)
+        updates = ttk.LabelFrame(program, text=self.ut('updates'), padding=6)
+        updates.grid(row=0, column=0, sticky='ew', pady=4)
         updates.columnconfigure(1, weight=1)
         ttk.Label(updates, text=self.ut('repository')).grid(row=0, column=0, sticky='w', padx=(0, 8))
         self.update_repo_var = tk.StringVar(value=self.cfg.get('update_repository', ''))
@@ -1413,31 +1591,6 @@ class App:
         self.updater.build(updates, flow)
         for control in g.grid_slaves():
             control.grid_configure(pady=2)
-        def arrange_advanced(event=None):
-            if not advanced.winfo_exists():
-                return
-            available = self.main_canvas.winfo_width() - 50
-            right_width = max(pack.winfo_reqwidth(), self.performance_panel.winfo_reqwidth(), updates.winfo_reqwidth()) + 20
-            side_by_side = available >= g.winfo_reqwidth() + right_width + 16
-            three_column = side_by_side and available >= g.winfo_reqwidth() + max(pack.winfo_reqwidth(), self.performance_panel.winfo_reqwidth()) + updates.winfo_reqwidth() + 36
-            inner_wide = not side_by_side and available >= pack.winfo_reqwidth() + self.performance_panel.winfo_reqwidth() + 16
-            layout = side_by_side, inner_wide, three_column
-            if layout == getattr(advanced, '_layout', None):
-                return
-            advanced._layout = layout
-            g.grid_configure(columnspan=1 if side_by_side else 2)
-            advanced.grid_configure(row=0 if side_by_side else 1, column=1 if side_by_side else 0,
-                                    columnspan=1 if side_by_side else 2)
-            pack.grid_configure(row=0, column=0, columnspan=1 if inner_wide or three_column else 2)
-            self.performance_panel.grid_configure(row=0 if inner_wide else 1, column=1 if inner_wide else 0,
-                                                  columnspan=1 if inner_wide or three_column else 2)
-            updates.grid_configure(row=0 if three_column else 1 if inner_wide else 2,
-                                   column=1 if three_column else 0, columnspan=1 if three_column else 2,
-                                   rowspan=2 if three_column else 1, sticky='new' if three_column else 'ew')
-            self._schedule_main_scroll()
-        advanced.bind('<Configure>', arrange_advanced, add='+')
-        self.main_canvas.bind('<Configure>', arrange_advanced, add='+')
-        advanced.after_idle(arrange_advanced)
         if self._update_check_running:
             self.update_button.state(['disabled'])
             self.update_status.configure(text=self.ut('checking'))
@@ -1536,18 +1689,24 @@ class App:
         body = ttk.Frame(win, padding=18)
         body.pack(fill='both', expand=True)
         ttk.Label(body, text=self.t('help_title'), style='HeadSub.TLabel').pack(anchor='w', pady=(0, 10))
-        text = tk.Text(body, wrap='word', height=22, width=88, bg=C_FIELD, fg=C_TEXT,
+        buttons = ttk.Frame(body)
+        buttons.pack(side='bottom', fill='x', pady=(10, 0))
+        text = tk.Text(body, wrap='word', height=22, width=88, bg=C_FIELD, fg=C_TEXT, font=('Segoe UI', 10),
                        insertbackground=C_TEXT, relief='flat', padx=10, pady=8,
                        highlightthickness=1, highlightbackground=C_LINE)
         sb = ttk.Scrollbar(body, orient='vertical', command=text.yview)
         text.configure(yscrollcommand=sb.set)
         text.pack(side='left', fill='both', expand=True)
         sb.pack(side='right', fill='y')
+        text.tag_configure('area', font=('Segoe UI Semibold', 11))
+        for area, title in (('home', 'ui_home'), ('editor', 'ui_editor'), ('assets', 'ab_tab'),
+                            ('workspace', 'ui_3d'), ('export', 'ui_export'), ('settings', 'tab_settings')):
+            text.insert('end', self.t(title) + '\n', 'area')
+            text.insert('end', self.t('ui_intro_' + area) + ' ' + self.t('ui_help_' + area) + '\n\n')
+        text.insert('end', self.t('ui_help_keys') + '\n\n')
         for key in ('help_intro', 'help_workflow', 'help_quality', 'help_limits', 'help_troubleshoot', 'tp_help'):
             text.insert('end', self.t(key) + '\n\n')
         text.configure(state='disabled')
-        buttons = ttk.Frame(body)
-        buttons.pack(side='bottom', fill='x', pady=(10, 0))
         if pdf_path and os.path.isfile(pdf_path):
             ttk.Button(buttons, text=self.t('help_pdf'), command=lambda: os.startfile(pdf_path)).pack(side='left')
         ttk.Button(buttons, text=self.t('help_close'), command=win.destroy).pack(side='right')
@@ -2127,8 +2286,8 @@ class App:
             self.root.bell()
 
     def open_out(self):
-        selected = self.tree.selection()
-        d = self.rows[selected[0]].get('out', self.cfg['out']) if selected else self.cfg['out']
+        selected = self.selected_outputs()
+        d = selected[0]['out'] if selected else self.cfg['out']
         os.makedirs(d, exist_ok=True)
         os.startfile(d)
 
@@ -2144,8 +2303,20 @@ class App:
 
     def selected_outputs(self):
         self.read_form()
+        sidebar = getattr(self, 'sidebar', None)
+        page = sidebar.current() if sidebar else 'editor'
+        if page in ('export', 'workspace'):
+            faces = (self.export_page if page == 'export' else self.workspace_page).faces
+            return [dict(row) for row in faces.selected()]
         return [dict(self.rows[item], out=self.rows[item].get('out', self.cfg['out']))
                 for item in self.tree.selection() if self.rows[item]['id'].isdigit()]
+
+    def record_history(self, kind, target, ok=True):
+        from faceforge.pages import add_history
+        add_history(self.history_file, kind, target, ok)
+        page = getattr(self, 'export_page', None)
+        if page and page.history.winfo_exists():
+            page.refresh_history()
 
     def export_selected(self, as_zip=False):
         from faceforge.delivery import export_player, export_zip
@@ -2169,6 +2340,7 @@ class App:
 
         def finish(error=None):
             self.end_activity('manual_export')
+            self.record_history('export_zip' if as_zip else 'export_selected', target, not error)
             if error:
                 messagebox.showerror(APP_NAME, error, parent=self.root)
             else:
@@ -2209,6 +2381,7 @@ class App:
         self.begin_activity('blender_export', 'working')
         def finish(error=None):
             self.end_activity('blender_export')
+            self.record_history('blender_export', target, not error)
             if error:
                 messagebox.showerror(APP_NAME, error, parent=self.root)
             else:
@@ -2234,6 +2407,7 @@ class App:
         self.begin_activity('blender_import', 'working')
         def finish(result=None, error=None):
             self.end_activity('blender_import')
+            self.record_history('Blender \u2192 PES', result or destination, not error)
             if error:
                 messagebox.showerror(APP_NAME, error, parent=self.root)
             else:
@@ -2259,7 +2433,7 @@ class App:
         existing folders, and offer to add the cpk.root line to sider.ini."""
         import datetime
         self.read_form()
-        sel = [i for i in self.tree.selection() if self.rows[i]['id'].isdigit()]
+        sel = self.selected_outputs()
         if not sel:
             messagebox.showinfo(APP_NAME, self.t('install_pick'))
             return
@@ -2276,9 +2450,9 @@ class App:
             return
         stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
         ok = bak = skip = 0
-        for i in sel:
-            pid = self.rows[i]['id']
-            src = os.path.join(self.cfg['out'], pid)
+        for row in sel:
+            pid = row['id']
+            src = os.path.join(row['out'], pid)
             if not os.path.isdir(os.path.join(src, '#Win')):
                 skip += 1
                 continue
@@ -2303,6 +2477,7 @@ class App:
                 k = next((j for j, l in enumerate(lines) if l.strip().startswith('cpk.root')), len(lines))
                 lines.insert(k, line)
                 open(ini, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(lines) + '\n')
+        self.record_history('install', real, ok > 0)
         self.log(self.t('install_done', ok=ok, bak=bak, skip=skip, p=real))
         messagebox.showinfo(APP_NAME, self.t('install_done', ok=ok, bak=bak, skip=skip, p=real))
 

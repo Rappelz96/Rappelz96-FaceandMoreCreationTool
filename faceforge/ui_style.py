@@ -4,6 +4,7 @@ import tkinter as tk
 from tkinter import ttk
 
 PALETTES = {
+    'cyber': ('#111923', '#1b2938', '#26384a', '#23c5e5', '#48d5ef', '#f1f6fa', '#a9bac8', '#34495e'),
     'original': ('#151c25', '#202c39', '#29394a', '#147bc9', '#8cd2ff', '#f1f5f9', '#b4c5d5', '#3b5267'),
     'dark': ('#10131c', '#191f2c', '#252e40', '#7957d5', '#d2c3ff', '#f2f4f8', '#bcc6d8', '#404d64'),
     'light': ('#eaf0f6', '#ffffff', '#f7faff', '#155fa0', '#0b528d', '#15243a', '#526173', '#c4d3e2'),
@@ -11,10 +12,13 @@ PALETTES = {
 
 
 def apply(root, theme):
-    background, panel, field, accent, glow, text, dim, line = PALETTES.get(theme, PALETTES['original'])
+    background, panel, field, accent, glow, text, dim, line = PALETTES.get(theme, PALETTES['cyber'])
     light = theme == 'light'
     head = '#195b8a' if light else panel
-    hover = '#e0edfa' if light else '#354456'
+    cyber = theme == 'cyber'
+    hover = '#e0edfa' if light else '#223448' if cyber else '#354456'
+    on_accent = '#0b1620' if cyber else 'white'
+    nav = '#d9e6f2' if light else '#223448' if cyber else panel
     style = ttk.Style(root)
     style.theme_use('clam')
     root.configure(background=background)
@@ -23,13 +27,13 @@ def apply(root, theme):
         root.option_add('*TCombobox*Listbox.' + key, value)
     style.configure('.', background=background, foreground=text, fieldbackground=field, bordercolor=line,
                     lightcolor=panel, darkcolor=background, troughcolor=field, focuscolor=accent,
-                    selectbackground=accent, selectforeground='white', font=font)
+                    selectbackground=accent, selectforeground=on_accent, font=font)
     style.configure('TFrame', background=background)
     for name in ('Panel', 'Card', 'Toolbar', 'Overlay'):
         style.configure(name + '.TFrame', background=panel, borderwidth=0)
         style.configure(name + '.TLabel', background=panel, foreground=text)
     style.configure('Card.TFrame', background=panel, borderwidth=1, relief='solid', bordercolor=line)
-    style.configure('Badge.TLabel', background=accent, foreground='white', font=('Segoe UI Semibold', 10), padding=(10, 4))
+    style.configure('Badge.TLabel', background=accent, foreground=on_accent, font=('Segoe UI Semibold', 10), padding=(10, 4))
     style.configure('Metric.TLabel', background=panel, foreground=glow, font=('Segoe UI Semibold', 13))
     style.configure('Head.TFrame', background=head)
     style.configure('Head.TLabel', background=head, foreground='white', font=('Segoe UI Semibold', 21))
@@ -38,7 +42,8 @@ def apply(root, theme):
     style.configure('TLabel', foreground=text, background=background)
     style.configure('Hint.TLabel', foreground=dim)
     style.configure('Section.TLabel', font=('Segoe UI Semibold', 13), foreground=glow)
-    grade = dict(zip(('good', 'ok', 'bad'), ('#166534', '#774600', '#a52727') if light else ('#77e4a0', '#ffd17a', '#ff8585')))
+    grade = dict(zip(('good', 'ok', 'bad'), ('#166534', '#774600', '#a52727') if light else
+                     ('#32c878', '#f0b45a', '#ef6b72') if cyber else ('#77e4a0', '#ffd17a', '#ff8585')))
     style.configure('Note.TLabel', foreground=grade['ok'])
     style.configure('Status.TLabel', foreground=glow, font=('Segoe UI Semibold', 10))
     style.configure('TLabelframe', background=background, bordercolor=line, relief='solid', borderwidth=1)
@@ -46,15 +51,15 @@ def apply(root, theme):
     style.configure('TNotebook', background=background, bordercolor=line, tabmargins=(6, 6, 6, 0), borderwidth=1)
     style.configure('TNotebook.Tab', background=panel, foreground=dim, padding=(18, 9), bordercolor=line,
                     font=('Segoe UI Semibold', 10))
-    style.map('TNotebook.Tab', background=[('selected', accent), ('active', hover)], foreground=[('selected', 'white')])
+    style.map('TNotebook.Tab', background=[('selected', accent), ('active', hover)], foreground=[('selected', on_accent)])
     style.configure('TButton', background=panel, foreground=text, bordercolor=line, padding=(11, 6), focusthickness=1)
     style.map('TButton', background=[('pressed', field), ('active', hover)], bordercolor=[('focus', glow)])
-    style.configure('Accent.TButton', background=accent, foreground='white', padding=(15, 7), font=('Segoe UI Semibold', 10))
-    style.map('Accent.TButton', background=[('pressed', accent), ('active', '#2999e4' if theme != 'dark' else '#9576e8')])
+    style.configure('Accent.TButton', background=accent, foreground=on_accent, padding=(15, 7), font=('Segoe UI Semibold', 10))
+    style.map('Accent.TButton', foreground=[('disabled', dim)], background=[('disabled', field), ('pressed', accent), ('active', glow if cyber else '#2999e4' if theme != 'dark' else '#9576e8')])
     style.configure('Tile.TButton', background=panel, foreground=text, padding=4, bordercolor=line, focusthickness=1)
     style.map('Tile.TButton', background=[('active', hover)], bordercolor=[('active', glow), ('focus', glow)])
-    style.configure('TileSelected.TButton', background=accent, foreground='white', padding=4, bordercolor=glow)
-    style.map('TileSelected.TButton', background=[('active', accent)], foreground=[('active', 'white')])
+    style.configure('TileSelected.TButton', background=accent, foreground=on_accent, padding=4, bordercolor=glow)
+    style.map('TileSelected.TButton', background=[('active', accent)], foreground=[('active', on_accent)])
     style.configure('Danger.TButton', background=panel, foreground=grade['bad'], padding=(11, 6), bordercolor=line)
     style.map('Danger.TButton', background=[('active', hover)])
     style.configure('Donate.TButton', background='#ffc439', foreground='#0a1530', font=('Segoe UI Semibold', 10), padding=(12, 4), bordercolor='#ffc439')
@@ -68,12 +73,29 @@ def apply(root, theme):
     style.configure('Treeview', background=field, fieldbackground=field, foreground=text, rowheight=32, bordercolor=line)
     style.configure('Treeview.Heading', background=panel, foreground=glow, font=('Segoe UI Semibold', 10), relief='flat', padding=(10, 7))
     style.map('Treeview.Heading', background=[('active', hover)])
-    style.map('Treeview', background=[('selected', accent)], foreground=[('selected', 'white')])
+    style.map('Treeview', background=[('selected', accent)], foreground=[('selected', on_accent)])
     for name in ('Horizontal.TProgressbar', 'Glow.Horizontal.TProgressbar'):
         style.configure(name, troughcolor=field, background=accent, bordercolor=line, lightcolor=glow, darkcolor=accent, thickness=10)
     style.configure('TScale', background=background, troughcolor=field)
     style.configure('TScrollbar', background=panel, troughcolor=background, arrowcolor=text, bordercolor=line)
     style.configure('TPanedwindow', background=background)
+    # Modern UI shell: hidden notebook tabs, sidebar and cards.
+    style.layout('Shell.TNotebook.Tab', [])
+    style.configure('Shell.TNotebook', background=background, borderwidth=0, tabmargins=0, padding=0)
+    style.configure('Nav.TFrame', background=nav)
+    style.configure('NavBrand.TLabel', background=nav, foreground=glow, font=('Segoe UI Semibold', 17))
+    style.configure('NavFoot.TLabel', background=nav, foreground=dim, font=('Segoe UI', 9))
+    style.configure('Nav.TButton', background=nav, foreground=text, anchor='w', padding=(14, 10),
+                    borderwidth=0, relief='flat', font=('Segoe UI', 11))
+    style.map('Nav.TButton', background=[('active', hover if not cyber else '#2b4158')])
+    style.configure('NavActive.TButton', background=accent, foreground=on_accent, anchor='w', padding=(14, 10),
+                    borderwidth=0, relief='flat', font=('Segoe UI Semibold', 11))
+    style.map('NavActive.TButton', background=[('active', glow if cyber else accent)])
+    style.configure('CardTitle.TLabel', background=panel, foreground=glow, font=('Segoe UI Semibold', 12))
+    style.configure('CardHint.TLabel', background=panel, foreground=dim)
+    style.configure('Stat.TLabel', background=panel, foreground=text, font=('Segoe UI Semibold', 22))
+    style.configure('Tooltip.TLabel', background=field, foreground=text, padding=(8, 4), borderwidth=1,
+                    relief='solid')
     if not getattr(root, '_faceforge_chrome', False):
         root.bind_all('<Map>', native_chrome, add='+')
         root._faceforge_chrome = True
@@ -109,7 +131,7 @@ def configure_row_stripes(tree):
 def configure_status_tags(tree):
     style = ttk.Style(tree)
     light = style.lookup('TFrame', 'background') == PALETTES['light'][0]
-    ok, warning, error = ('#166534', '#774600', '#a52727') if light else ('#77e4a0', '#ffd17a', '#ff8585')
+    ok, warning, error = ('#166534', '#774600', '#a52727') if light else ('#32c878', '#f0b45a', '#ef6b72')
     configure_row_stripes(tree)
     for name, colour in (('OK', ok), ('WARNING', warning), ('ERROR', error), ('new', warning),
                          ('updated', warning), ('imported', ok), ('error', error), ('duplicate', warning)):

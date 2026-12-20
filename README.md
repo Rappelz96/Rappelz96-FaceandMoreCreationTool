@@ -1,6 +1,10 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.50.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.51.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.51 – Modern UI Edition
+
+Neues Cyber-Blue-Design mit Seitenleiste, sechs Bereiche mit Erklärungstexten, eigener Export-Bereich, neue Hilfe. Details: [Release Notes](Release-Notes-v0.51.0.md).
 
 ## Neu in V 0.50
 
