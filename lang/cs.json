@@ -234,6 +234,7 @@
   "pre_render_bald": "Předběžný render bez vlasů …",
   "optimize_img": "Vylepšit obrázek …",
   "elapsed": "Uplynulý čas: {time}",
+  "remaining": "Zbývající čas: {time}",
   "credits": "Poděkování",
   "help_open": "Otevřít nápovědu (F1)",
   "help_missing": "Průvodce nebyl nalezen: {path}",

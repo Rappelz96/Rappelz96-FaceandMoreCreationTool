@@ -234,6 +234,7 @@
   "pre_render_bald": "Podgląd bez włosów …",
   "optimize_img": "Popraw obraz …",
   "elapsed": "Czas, który upłynął: {time}",
+  "remaining": "Pozostały czas: {time}",
   "credits": "Twórcy",
   "help_open": "Otwórz pomoc (F1)",
   "help_missing": "Nie znaleziono poradnika: {path}",

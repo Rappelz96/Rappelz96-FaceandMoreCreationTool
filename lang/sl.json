@@ -234,6 +234,7 @@
   "pre_render_bald": "Predogled brez las …",
   "optimize_img": "Izboljšaj sliko …",
   "elapsed": "Pretečeni čas: {time}",
+  "remaining": "Preostali čas: {time}",
   "credits": "Zasluge",
   "help_open": "Odpri pomoč (F1)",
   "help_missing": "Vodnik ni bil najden: {path}",

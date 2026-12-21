@@ -234,6 +234,7 @@
   "pre_render_bald": "Pré-rendu sans cheveux …",
   "optimize_img": "Améliorer l’image …",
   "elapsed": "Temps écoulé : {time}",
+  "remaining": "Temps restant : {time}",
   "credits": "Crédits",
   "help_open": "Ouvrir l’aide (F1)",
   "help_missing": "Guide introuvable : {path}",

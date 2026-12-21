@@ -278,6 +278,7 @@ T = {
     'fail_log': ('Fehler bei {id} – letzte Meldungen:', 'Error with {id} – last messages:'),
     'idle': ('Bereit.', 'Ready.'),
     'elapsed': ('Verstrichene Zeit: {time}', 'Elapsed: {time}'),
+    'remaining': ('Restzeit: ca. {time}', 'Remaining: about {time}'),
     'close_background': ('Fenster schließen – Aufgabe läuft weiter', 'Close window – task keeps running'),
     'custom_id_log': ('Kein Spieler-ID im Foto gefunden; neue Face-ID {id} vergeben. Zum Eintrag ins Spiel später diese ID zuweisen.',
                       'No player ID was found; assigned new face ID {id}. Assign this ID to a player in the game database later.'),

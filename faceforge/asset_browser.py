@@ -229,6 +229,8 @@ class AssetBrowser:
         if self.scanning:
             return
         self.scanning = True
+        from .eta import Eta
+        self.scan_eta = Eta()
         self.last_roots = self.roots()
         self.refresh_button.state(['disabled'])
         self.rebuild_button.state(['disabled'])
@@ -295,7 +297,10 @@ class AssetBrowser:
                     elif kind == 'error':
                         self.status.configure(text=self.t('ab_error') + ' ' + value)
                 elif kind == 'progress':
-                    self.status.configure(text=f"{self.t('ab_loading')} {value[0]}/{value[1]}")
+                    self.scan_eta.update(value[0], value[1])
+                    rest = self.scan_eta.text(self.t('remaining'))
+                    self.status.configure(text=f"{self.t('ab_loading')} {value[0]}/{value[1]}"
+                                               + (f'  ·  {rest}' if rest else ''))
                 else:
                     generation, widget, image = value
                     expected = self.generation if kind == 'page' else self.detail_generation

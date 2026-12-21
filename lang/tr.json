@@ -234,6 +234,7 @@
   "pre_render_bald": "Saçsız önizleme …",
   "optimize_img": "Görseli iyileştir …",
   "elapsed": "Geçen süre: {time}",
+  "remaining": "Kalan süre: {time}",
   "credits": "Katkıda bulunanlar",
   "help_open": "Yardımı aç (F1)",
   "help_missing": "Kılavuz bulunamadı: {path}",

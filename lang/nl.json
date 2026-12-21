@@ -234,6 +234,7 @@
   "pre_render_bald": "Voorbeeldrender zonder haar …",
   "optimize_img": "Afbeelding verbeteren …",
   "elapsed": "Verstreken tijd: {time}",
+  "remaining": "Resterende tijd: {time}",
   "credits": "Credits",
   "help_open": "Help openen (F1)",
   "help_missing": "Handleiding niet gevonden: {path}",

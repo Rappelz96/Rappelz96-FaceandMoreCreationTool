@@ -234,6 +234,7 @@
   "pre_render_bald": "Priekšrenderējums bez matiem …",
   "optimize_img": "Uzlabot attēlu …",
   "elapsed": "Pagājušais laiks: {time}",
+  "remaining": "Atlikušais laiks: {time}",
   "credits": "Autori",
   "help_open": "Atvērt palīdzību (F1)",
   "help_missing": "Rokasgrāmata nav atrasta: {path}",

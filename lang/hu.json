@@ -234,6 +234,7 @@
   "pre_render_bald": "Előnézet haj nélkül …",
   "optimize_img": "Kép javítása …",
   "elapsed": "Eltelt idő: {time}",
+  "remaining": "Hátralévő idő: {time}",
   "credits": "Közreműködők",
   "help_open": "Súgó megnyitása (F1)",
   "help_missing": "Az útmutató nem található: {path}",

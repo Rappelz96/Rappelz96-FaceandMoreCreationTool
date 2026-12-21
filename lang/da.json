@@ -234,6 +234,7 @@
   "pre_render_bald": "Forhåndsrender uden hår …",
   "optimize_img": "Forbedr billede …",
   "elapsed": "Forløbet tid: {time}",
+  "remaining": "Resterende tid: {time}",
   "credits": "Medvirkende",
   "help_open": "Åbn hjælp (F1)",
   "help_missing": "Vejledningen blev ikke fundet: {path}",

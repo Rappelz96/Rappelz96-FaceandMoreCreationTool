@@ -101,6 +101,8 @@ class PackDialog:
 
     def submit(self, name, function):
         self.task = name
+        from .eta import Eta
+        self.eta = Eta()
         self.progress_bar.configure(value=0, maximum=1)
         for button in self.buttons:
             button.state(['disabled'])
@@ -118,7 +120,9 @@ class PackDialog:
             while True:
                 name, value = self.queue.get_nowait()
                 if name == 'progress':
-                    self.status.configure(text=f'{value[0]}/{value[1]}')
+                    self.eta.update(value[0], value[1])
+                    rest = self.eta.text(self.t('remaining'))
+                    self.status.configure(text=f'{value[0]}/{value[1]}' + (f'  ·  {rest}' if rest else ''))
                     self.progress_bar.configure(maximum=max(1, value[1]), value=value[0])
                     continue
                 self.task = None
@@ -301,10 +305,13 @@ def show_quality(browser, records):
     tree.configure(xscrollcommand=scrollbar.set)
     scrollbar.pack(fill='x')
     stop, events = Event(), SimpleQueue()
+    from .eta import Eta
+    eta = Eta()
     worker = ThreadPoolExecutor(max_workers=1)
     result = []
     roots = browser.roots()
     def run():
+        eta.reset()
         try:
             events.put(('result', quality.report(records, roots, lambda i, n: events.put(('progress', (i, n))), stop.is_set)))
         except Exception as error:
@@ -344,7 +351,9 @@ def show_quality(browser, records):
                         tree.insert('', 'end', text=entry['status'], tags=(entry['status'],), values=tuple(entry[k] for k in ('check', 'detail', 'action', 'file')))
                     save_button.state(['!disabled'])
                 elif kind == 'progress':
-                    status.configure(text=f'{value[0]}/{value[1]}')
+                    eta.update(value[0], value[1])
+                    rest = eta.text(t('remaining'))
+                    status.configure(text=f'{value[0]}/{value[1]}' + (f'  ·  {rest}' if rest else ''))
                 else:
                     status.configure(text=value)
         except Empty:

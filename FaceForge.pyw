@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.65.0'
+VERSION = '0.65.1b1'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -91,6 +91,7 @@ class App:
         self.timed_tasks = {}
         self._elapsed_after = None
         self._progress_spinning = False
+        self._etas, self._eta_key = {}, None     # remaining-time estimates, see track_eta()
         root.bind_all('<F1>', lambda e: self.open_help())
         from faceforge.ui_style import apply_window_size
         apply_window_size(root, self.cfg.get('window_size', 'auto'), center=True)
@@ -262,6 +263,20 @@ class App:
         self._main_hscrollbar_visible = False
         self._main_scroll_pending = False
         self._active_dimensions = None
+        # Progress bar, status and timers live in a footer outside the scrolled
+        # area, so they stay visible on every page and window size.  Packed first
+        # so the bottom edge is reserved before the other widgets claim space.
+        self.footer = ttk.Frame(self.root, padding=(12, 4, 12, 6))
+        self.footer.pack(side='bottom', fill='x')
+        self.progress = ttk.Progressbar(self.footer, mode='determinate', maximum=1000,
+                                        style='Glow.Horizontal.TProgressbar')
+        self.progress.pack(fill='x')
+        status_row = ttk.Frame(self.footer)
+        status_row.pack(fill='x', pady=(2, 0))
+        self.elapsed_lbl = ttk.Label(status_row, text='', style='Hint.TLabel')
+        self.elapsed_lbl.pack(side='right')
+        self.status_lbl = ttk.Label(status_row, text=self.t('idle'), style='Status.TLabel')
+        self.status_lbl.pack(side='left')
         self.sidebar_slot = ttk.Frame(self.root, style='Nav.TFrame')
         self.sidebar_slot.pack(side='left', fill='y')
         self.main_canvas = tk.Canvas(self.root, bg=C_BG, highlightthickness=0, yscrollincrement=24,
@@ -603,14 +618,6 @@ class App:
                    command=lambda: self.sidebar.show('export')).pack(side='left', padx=(14, 2))
         flow(act)
 
-        prog = ttk.Frame(f)
-        prog.pack(fill='x', pady=(6, 0))
-        self.progress = ttk.Progressbar(prog, mode='determinate', maximum=1000, style='Glow.Horizontal.TProgressbar')
-        self.progress.pack(fill='x')
-        self.status_lbl = ttk.Label(prog, text=self.t('idle'), style='Status.TLabel')
-        self.status_lbl.pack(anchor='w', pady=(2, 0))
-        self.elapsed_lbl = ttk.Label(prog, text='', style='Hint.TLabel')
-        self.elapsed_lbl.pack(anchor='w')
         ttk.Label(f, text=self.t('beta_note') + '  ' + self.t('install_hint'), style='Note.TLabel',
                   wraplength=1050).pack(fill='x', pady=(2, 0))
 
@@ -2617,6 +2624,8 @@ class App:
         ttk.Button(side, text=self.t('show_hair'), command=show_hair).pack(anchor='w', pady=(10, 0))
         dlg_bar.pack(anchor='w', pady=(14, 2))
         status.pack(anchor='w', pady=2)
+        self.dlg_eta = ttk.Label(side, text='', style='Hint.TLabel')
+        self.dlg_eta.pack(anchor='w')
         refresh_live()
 
     # ------------------------------------------------------------ retouch brushes
@@ -2983,6 +2992,7 @@ class App:
     def finish_jobs(self, jobs, ok, bad, stopped, cfg, done_cb):
         from faceforge.job_errors import _MESSAGES
         self.run_started = None
+        self.clear_eta()
         for item, _ in jobs:
             if item in self.rows and self.rows[item].get('status') in (self.t('waiting'), self.t('running')):
                 self.set_row(item, status=self.t('stopped') if stopped else self.t('failed'))
@@ -3017,21 +3027,45 @@ class App:
         elif not (single and done_cb):
             messagebox.showinfo(messages['finished'], self.t('stopped_log') if stopped else text, parent=self.root)
 
+    def track_eta(self, key, done, total):
+        """Feed progress of one phase ('build', 'index', 'audit') to its estimate."""
+        from faceforge.eta import Eta
+        eta = self._etas.get(key)
+        if eta is None:
+            eta = self._etas[key] = Eta()
+        eta.update(done, total)
+        self._eta_key = key
+
+    def clear_eta(self, *keys):
+        for key in keys or list(self._etas):
+            self._etas.pop(key, None)
+        if self._eta_key not in self._etas:
+            self._eta_key = None
+
     def update_elapsed(self):
         self._elapsed_after = None
-        if not hasattr(self, 'elapsed_lbl'):
+        if not hasattr(self, 'elapsed_lbl') or not self.elapsed_lbl.winfo_exists():
             return
         started = getattr(self, 'run_started', None)
         if started is None and self.timed_tasks:
             _, started = min(self.timed_tasks.values(), key=lambda x: x[1])
+        dlg_eta = getattr(self, 'dlg_eta', None)         # touch-up window shows the remaining time too
         if started is None:
+            self.clear_eta()
             self.elapsed_lbl.configure(text='')
+            if dlg_eta is not None and dlg_eta.winfo_exists():
+                dlg_eta.configure(text='')
             return
         seconds = int(time.monotonic() - started)
         hours, rem = divmod(seconds, 3600)
         minutes, seconds = divmod(rem, 60)
         elapsed = f'{hours:02d}:{minutes:02d}:{seconds:02d}' if hours else f'{minutes:02d}:{seconds:02d}'
-        self.elapsed_lbl.configure(text=self.t('elapsed', time=elapsed))
+        text = self.t('elapsed', time=elapsed)
+        eta = self._etas.get(self._eta_key)
+        remaining = eta.text(self.t('remaining')) if eta else ''
+        self.elapsed_lbl.configure(text=f'{text}   ·   {remaining}' if remaining else text)
+        if dlg_eta is not None and dlg_eta.winfo_exists():
+            dlg_eta.configure(text=f'{text}   ·   {remaining}' if remaining else text)
         self._elapsed_after = self.root.after(1000, self.update_elapsed)
 
     def bars(self):
@@ -3077,12 +3111,16 @@ class App:
                 elif m[0] == 'step':
                     _, n, total, k, K, name = m
                     v = 1000 * ((n - 1) + k / K) / total
+                    self.clear_eta('index')            # the one-off index build is over
+                    self.track_eta('build', (n - 1) + k / K, total)
                     for bar in self.bars():
                         bar.configure(mode='determinate', value=v)
                     self.status_lbl.configure(text=self.t('prog', n=n, total=total, name=name, k=max(k, 1), K=K,
                                                           step=self.t('step%d' % min(8, max(k, 1)))))
                 elif m[0] == 'index':
                     _, n, total, i, k, name = m
+                    self.clear_eta('build')            # build time restarts after the index
+                    self.track_eta('index', i, k)
                     for bar in self.bars():
                         bar.configure(mode='determinate', value=1000 * i / max(k, 1))
                     self.status_lbl.configure(text=self.t('indexing', n=n, total=total, name=name,
@@ -3110,6 +3148,7 @@ class App:
                             self.show_check(m[1])
                 elif m[0] == 'audit_progress':
                     _, i, total = m
+                    self.track_eta('audit', i, total)
                     self.progress.stop()
                     self.progress.configure(mode='determinate', maximum=1000,
                                             value=1000 * i / max(total, 1))

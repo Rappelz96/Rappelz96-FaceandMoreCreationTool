@@ -234,6 +234,7 @@
   "pre_render_bald": "Eelrenderdus ilma juusteta …",
   "optimize_img": "Täiusta pilti …",
   "elapsed": "Kulunud aeg: {time}",
+  "remaining": "Järelejäänud aeg: {time}",
   "credits": "Autorid",
   "help_open": "Ava abi (F1)",
   "help_missing": "Juhendit ei leitud: {path}",

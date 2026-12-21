@@ -234,6 +234,7 @@
   "pre_render_bald": "Anteprima senza capelli …",
   "optimize_img": "Migliora immagine …",
   "elapsed": "Tempo trascorso: {time}",
+  "remaining": "Tempo rimanente: {time}",
   "credits": "Crediti",
   "help_open": "Apri guida (F1)",
   "help_missing": "Guida non trovata: {path}",

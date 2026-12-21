@@ -234,6 +234,7 @@
   "pre_render_bald": "Pretprikaz bez kose …",
   "optimize_img": "Poboljšaj sliku …",
   "elapsed": "Proteklo vrijeme: {time}",
+  "remaining": "Preostalo vrijeme: {time}",
   "credits": "Zasluge",
   "help_open": "Otvori pomoć (F1)",
   "help_missing": "Vodič nije pronađen: {path}",

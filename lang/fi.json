@@ -234,6 +234,7 @@
   "pre_render_bald": "Esirenderöi ilman hiuksia …",
   "optimize_img": "Paranna kuvaa …",
   "elapsed": "Kulunut aika: {time}",
+  "remaining": "Jäljellä oleva aika: {time}",
   "credits": "Tekijät",
   "help_open": "Avaa ohje (F1)",
   "help_missing": "Opasta ei löytynyt: {path}",

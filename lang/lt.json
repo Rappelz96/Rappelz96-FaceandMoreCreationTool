@@ -234,6 +234,7 @@
   "pre_render_bald": "Peržiūra be plaukų …",
   "optimize_img": "Pagerinti vaizdą …",
   "elapsed": "Praėjęs laikas: {time}",
+  "remaining": "Likęs laikas: {time}",
   "credits": "Kūrėjai",
   "help_open": "Atverti žinyną (F1)",
   "help_missing": "Vadovas nerastas: {path}",

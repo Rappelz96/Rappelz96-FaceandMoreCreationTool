@@ -234,6 +234,7 @@
   "pre_render_bald": "Previsualizar sin pelo …",
   "optimize_img": "Mejorar imagen …",
   "elapsed": "Tiempo transcurrido: {time}",
+  "remaining": "Tiempo restante: {time}",
   "credits": "Créditos",
   "help_open": "Abrir ayuda (F1)",
   "help_missing": "Guía no encontrada: {path}",

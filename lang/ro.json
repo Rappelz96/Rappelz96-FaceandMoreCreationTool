@@ -234,6 +234,7 @@
   "pre_render_bald": "Previzualizare fără păr …",
   "optimize_img": "Îmbunătățește imaginea …",
   "elapsed": "Timp scurs: {time}",
+  "remaining": "Timp rămas: {time}",
   "credits": "Contribuții",
   "help_open": "Deschide ajutorul (F1)",
   "help_missing": "Ghidul nu a fost găsit: {path}",

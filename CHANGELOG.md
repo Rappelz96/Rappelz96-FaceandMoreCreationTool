@@ -1,3 +1,11 @@
+# v0.65.1b1 (Beta)
+
+- Neu: Fortschrittsleiste, Status und Zeitanzeige liegen jetzt fest am unteren Fensterrand und sind auf jeder Seite und bei jeder Fensterhöhe sichtbar (vorher unter den Schaltflächen und bei kleinen Fenstern abgeschnitten).
+- Neu: Restzeit-Anzeige („Restzeit: ca. mm:ss“) neben der verstrichenen Zeit: beim Erstellen der Faces, beim einmaligen Aufbau des Frisuren-Index, bei der Face-Ordner-Prüfung, im Nachbearbeiten-Fenster, beim Einlesen der Assets sowie in den Face-Pack- und Qualitätsfenstern. Texte in allen 27 Sprachen.
+- New: progress bar, status and timer are now fixed at the bottom edge of the window and visible on every page and window height (before they sat below the buttons and were cut off in small windows).
+- New: remaining-time display ("Remaining: about mm:ss") next to the elapsed time: when building faces, during the one-off hairstyle index build, in the face-folder check, in the touch-up window, when reading assets and in the face-pack and quality windows. Texts in all 27 languages.
+
+
 # v0.65.0
 
 - Neu: Teile-Ansicht im 3D-Fenster (Kopfhaut, Haar, Bart getrennt sichtbar); Bart und Haar lassen sich auf einer Arbeitskopie leicht anpassen (Experiment, im Spiel nur an einem Face geprüft); Bart-Erkennung auch für Bärte, die mit Koteletten zusammenhängen.
