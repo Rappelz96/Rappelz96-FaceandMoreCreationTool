@@ -174,6 +174,25 @@ def has_hair_band(tile, photo_feats, rows=(0.07, 0.27), limit=0.0012):
     return bool(white.mean() > limit)
 
 
+def hair_mismatch(pf, f, overlap=None, best_overlap=None, recolour=True):
+    """Why a donor's hair clearly does not fit the photo (None = fits).  Plausibility checks on top of
+    the distance ranking: much longer, higher or wider than the photo, hair tied back, a poor outline
+    overlap although other donors match, or (without recolouring) a very different colour."""
+    from faceforge import hairmatch
+    if f.get('tail', 0.0) >= hairmatch.TAIL_MIN:
+        return 'hair tied back / long at the back, photo shows none'
+    if f['side'] - pf['side'] > 0.12:
+        return 'much wider at the sides than the photo'
+    if f['top'] - pf['top'] > 0.20:
+        return 'much higher than the photo'
+    if overlap is not None and best_overlap and overlap < 0.20 and best_overlap > 0.35:
+        return f'outline overlaps the photo\'s hair only {overlap:.0%}'
+    if not recolour and pf.get('colour') is not None and f.get('colour') is not None \
+            and hairmatch.colour_difference(pf, f) > 45:
+        return 'hair colour very different from the photo'
+    return None
+
+
 def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, buzz=False, colour=None,
               tail=False, donor_beard='auto', undercut=False, geometry_light=False, render_hair=False):
     """Rank up to n compatible donor heads; save a scrollable preview sheet
@@ -198,7 +217,9 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
     # the photo as skin once (on the base hair), so the tiles look like the result
     skin_tex = np.asarray(photo_texture(head, img, geometry_light=geometry_light), np.float32) if render_hair else None
     tiles, usable = [], []
-    rejected = []
+    rejected, fallback = [], []
+    strict = not (buzz or tail or undercut)
+    best_overlap = max(overlaps.values()) if overlaps else None
     for dist, d, f in best:
         h = copy.deepcopy(head)
         try:
@@ -215,9 +236,15 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
             im = Image.fromarray(h.render(320, hair_layers=8, textures=texs)['image'])
             if has_hair_band(im, pf):
                 raise ValueError('white band in the hair (hair band / cap) does not match the photo')
+            why = hair_mismatch(pf, f, overlaps.get(d), best_overlap, recolour) if strict else None
         except Exception as ex:
             if len(rejected) < 3:
                 rejected.append(f'{os.path.basename(d)}: {ex}')
+            continue
+        if why:                                         # clearly wrong: keep only as a last resort
+            if len(rejected) < 3:
+                rejected.append(f'{os.path.basename(d)}: {why}')
+            fallback.append((dist, d, im))
             continue
         usable.append(d)                               # this donor fits and renders on our head
         dr = ImageDraw.Draw(im)
@@ -226,6 +253,13 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
         tiles.append(im)
         if len(usable) == n:
             break
+    if not usable and fallback:                         # everything looked wrong: better than none
+        for dist, d, im in fallback[:n]:
+            usable.append(d)
+            dr = ImageDraw.Draw(im)
+            dr.rectangle((0, 0, 320, 22), fill=(0, 0, 0))
+            dr.text((6, 5), f'{len(usable)}. {os.path.basename(d)}   Abstand {dist:.2f} (unsicher)', fill=(255, 255, 255))
+            tiles.append(im)
     if not usable:
         raise SystemExit('Keiner der Haar-Vorschläge passt auf diesen Basis-Kopf. ' + ' | '.join(rejected))
     ph = Image.fromarray(img)
@@ -247,10 +281,14 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
         if rejected:
             print('Übersprungene Haar-Spender (Auszug): ' + ' | '.join(rejected))
     SUGGESTED[pid] = usable
+    unsure = (not tiles or (fallback and usable[0] == fallback[0][1])
+              or (usable[0] in overlaps and overlaps[usable[0]] < 0.30))
+    HAIR_NOTES[pid] = 'unsure' if unsure else None
     return usable[0]
 
 
 SUGGESTED = {}      # pid -> donor folders of the last hair ranking
+HAIR_NOTES = {}     # pid -> 'unsure' when only doubtful donors were left or the outline fits poorly
 BASES = {}          # pid -> base heads of the last automatic choice (chosen one first)
 
 
@@ -578,7 +616,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'geometry_light_fit': dbg.get('geometry_light_fit'),
             'scalp_painted': dbg.get('scalp_painted', 0.0),
             'hair': os.path.abspath(hair_dir) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
-            'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'),
+            'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'), 'hair_note': HAIR_NOTES.get(pid),
             'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
             'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
             'base_suggestions': [os.path.basename(d) for d in bases], 'base_dirs': bases, 'adjust': {}}

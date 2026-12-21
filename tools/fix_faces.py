@@ -55,6 +55,22 @@ def repair(out, pid, render):
     touch_up(str(out), pid, render_result=render, auto_fix=True, **adjust)
 
 
+def hints(info, patchiness_before=None):
+    """Codes for what does not match the photo (shown in a list at the end of a run)."""
+    found = []
+    shape = info.get('shape_fit') or {}
+    if (shape.get('expression') or 0) >= 0.5:
+        found.append('mouth_open')
+    if info.get('hair_note') == 'unsure':
+        found.append('hair_unsure')
+    even = info.get('skin_even') or {}
+    if (even.get('before') or 0) >= 5.0 or (patchiness_before or 0) >= 5.0:
+        found.append('skin_patchy')
+    if (shape.get('rigid_error_after_px') or 0) >= 2.5:
+        found.append('head_shape')
+    return found
+
+
 def post_check(out, pid, render=True):
     """Check a face that was just built and repair it if needed.  Returns a short result dict
     (also written to <pid>_info.json as 'check'); never raises."""
@@ -71,6 +87,7 @@ def post_check(out, pid, render=True):
         path = Path(out) / (pid + '_info.json')
         with path.open(encoding='utf-8') as stream:
             info = json.load(stream)
+        result['hints'] = hints(info, tone['before'])
         info['check'] = result
         from faceforge.editor import write_json
         write_json(path, info)

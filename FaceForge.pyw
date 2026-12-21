@@ -3024,6 +3024,8 @@ class App:
         single = (len(jobs) == 1 and ok == 1 and bad == 0 and not stopped
                   and any(str(arg).endswith('photo2face.py') for arg in jobs[0][1][0]))
         text = self.t('all_done', ok=ok, bad=bad, out=cfg['out'])
+        if not stopped:
+            text += self.hint_summary(jobs)
         if single and not done_cb:
             if messagebox.askyesno(messages['finished'], text + '\n\n' + messages['edit'], parent=self.root):
                 item = jobs[0][0]
@@ -3032,6 +3034,26 @@ class App:
                     self.touch_up()
         elif not (single and done_cb):
             messagebox.showinfo(messages['finished'], self.t('stopped_log') if stopped else text, parent=self.root)
+
+    def hint_summary(self, jobs):
+        """List of what does not match the photo yet, from the check of every face just built."""
+        lines = []
+        for item, _ in jobs:
+            row = self.rows.get(item)
+            if not row:
+                continue
+            try:
+                with open(os.path.join(row.get('out', self.cfg['out']), f"{row['id']}_info.json"), encoding='utf-8') as stream:
+                    codes = (json.load(stream).get('check') or {}).get('hints') or []
+            except (OSError, ValueError):
+                continue
+            if codes:
+                lines.append(f"• {row.get('name') or row['id']} ({row['id']}): "
+                             + '; '.join(self.t('hint_' + code) for code in codes))
+        if not lines:
+            return ''
+        more = len(lines) - 25
+        return '\n\n' + self.t('hint_title') + ':\n' + '\n'.join(lines[:25]) + (f'\n… +{more}' if more > 0 else '')
 
     def track_eta(self, key, done, total):
         """Feed progress of one phase ('build', 'index', 'audit') to its estimate."""
