@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.65.1b2'
+VERSION = '0.65.1b3'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -586,6 +586,9 @@ class App:
         self.geometry_light_var = tk.BooleanVar(value=self.cfg.get('geometry_light', False))
         ttk.Checkbutton(opt, text=self.t('geometry_light'), variable=self.geometry_light_var,
                         command=self.persist_options).pack(side='left', padx=4)
+        self.skin_even_var = tk.BooleanVar(value=self.cfg.get('skin_even', True))
+        ttk.Checkbutton(opt, text=self.t('skin_even'), variable=self.skin_even_var,
+                        command=self.persist_options).pack(side='left', padx=4)
         opt = rows['output']
         self.render_result_var = tk.BooleanVar(value=self.cfg.get('render_result', False))
         self.render_hair_var = tk.BooleanVar(value=self.cfg.get('render_hair', False))
@@ -959,6 +962,7 @@ class App:
         self.cfg['reshape'] = bool(self.shape_var.get())
         self.cfg['use_flame'] = bool(self.flame_var.get()) and os.path.isfile(FLAME_MODEL)
         self.cfg['geometry_light'] = bool(self.geometry_light_var.get())
+        self.cfg['skin_even'] = bool(self.skin_even_var.get())
         self.cfg['render_result'] = bool(self.render_result_var.get())
         self.cfg['render_hair'] = bool(self.render_hair_var.get())
         self.cfg['miniface'] = bool(self.mini_var.get())
@@ -1837,6 +1841,8 @@ class App:
             cmd.append('--flame')
         if cfg.get('geometry_light'):
             cmd.append('--geometry-light')
+        if not cfg.get('skin_even', True):
+            cmd.append('--no-skin-even')
         if cfg.get('render_result'):
             cmd.append('--render-result')
         if cfg.get('render_hair'):

@@ -312,6 +312,8 @@
   "export_zip": "Ekspordi mängu ZIP …",
   "blender_export": "Ekspordi Blenderi koopia …",
   "geometry_light": "3D-valgustuse parandus",
+  "skin_even": "Ühtlusta nahatooni",
+  "tp_auto_tone": "Leiti suured heledad või punased nahalaigud ja ühtlustati eelvaates.",
   "step8": "Lõpetamine",
   "flame_fit": "FLAME-peakuju",
   "blender_requirements": "Vajalikud on Blender 4.5 või uuem ja PES Face/Hair Modifieri lisand. Paki ZIP eraldi kausta. Paigalda lisand menüüst Eelistused > Lisandid > Paigalda kettalt. Impordi PES Tools kaudu <ID>/#Win/face.fpk. Välised soengud vajavad UV-koordinaate, tekstuure, PES-materjale ja luuseoseid.",

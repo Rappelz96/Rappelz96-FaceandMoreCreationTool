@@ -312,6 +312,8 @@
   "export_zip": "Exportă ZIP pentru joc …",
   "blender_export": "Exportă copie Blender …",
   "geometry_light": "Corecție lumină 3D",
+  "skin_even": "Uniformizează tenul",
+  "tp_auto_tone": "Au fost găsite pete mari deschise sau roșii pe piele și au fost uniformizate în previzualizare.",
   "step8": "Finalizare",
   "flame_fit": "Forma capului FLAME",
   "blender_requirements": "Sunt necesare Blender 4.5 sau ulterior și extensia PES Face/Hair Modifier. Extrageți ZIP într-un folder propriu. Instalați extensia din Preferințe > Extensii > Instalare de pe disc. Din PES Tools importați <ID>/#Win/face.fpk. Coafurile externe necesită UV, texturi, materiale PES și asociere cu oasele.",

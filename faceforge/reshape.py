@@ -25,7 +25,30 @@ CHIN = 152
 TOP = 10
 
 
+RESHAPE_VERSION = 4       # part of the fit cache key: 2 = expression damping and total-movement cap
 DEPTH_MIX = 0.6          # share of Depth Anything in the landmark depth (rest: MediaPipe)
+
+# Expression: a wide smile or an open mouth pulls cheeks, nose wings and the jaw line of the
+# photo away from the neutral head.  Those landmarks are damped, so the head does not take over the grin.
+JAW = [172, 136, 150, 149, 176, 148, 152, 377, 400, 378, 379, 365, 397, 58, 132, 93, 288, 361, 323]
+CHEEKS = [50, 101, 118, 119, 205, 187, 123, 116, 280, 330, 347, 348, 425, 411, 352, 345, 36, 266]
+NOSE_WINGS = [98, 327, 129, 358, 48, 278]
+EXPRESSION_ZONE = JAW + CHEEKS + NOSE_WINGS
+EXPRESSION_DAMPING = 0.75   # at full expression the zone keeps a quarter of its movement
+MAX_TOTAL_MOVE = 0.045      # m: no face is pushed further than this from the donor head
+MIN_PASS_CAP = 0.004
+
+
+def expression_strength(L):
+    """0 (neutral) .. 1 (broad smile or wide open mouth), from the photo's mouth landmarks."""
+    width = np.linalg.norm(L[61, :2] - L[291, :2]) + 1e-6
+    face = np.linalg.norm(L[234, :2] - L[454, :2]) + 1e-6
+    gap = np.linalg.norm(L[13, :2] - L[14, :2]) / width                        # mouth open
+    smile = width / face                                                        # mouth wide
+    lift = ((L[13, 1] + L[14, 1]) / 2 - (L[61, 1] + L[291, 1]) / 2) / width      # corners up
+    parts = (np.clip((gap - 0.06) / 0.14, 0, 1), np.clip((smile - 0.40) / 0.10, 0, 1),
+             0.8 * np.clip((lift - 0.04) / 0.08, 0, 1))
+    return float(max(parts))
 
 
 def _fit(head, L, photo=None, P3=None, min_points=100):
@@ -91,6 +114,10 @@ def _view_constraints(head, photo, L, P3, depth=0.5, strength=0.9, cap=0.025):
         g = [i for i in group if use[i]]
         if g:
             d[g] = d[g].mean(0)
+    expression = expression_strength(L)
+    zone = [i for i in EXPRESSION_ZONE if use[i]]
+    if expression > 0 and zone:
+        d[zone] *= 1.0 - EXPRESSION_DAMPING * expression
     d *= strength
     norm = np.linalg.norm(d, axis=1, keepdims=True)
     d *= np.minimum(1, cap / np.maximum(norm, 1e-12))
@@ -178,6 +205,7 @@ def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002,
     P3, use, s, R, t, resid, _ = _fit(head, L, photo)
     if debug is not None:
         debug['depth_model_r'] = _fit.depth_r
+        debug['expression'] = round(expression_strength(L), 2)
     # Front and oblique views contribute constraints to the same local-space
     # deformation field. Side views now guide geometry as well as texture.
     front_P, front_d, front_error, front_ids = _view_constraints(
@@ -201,6 +229,13 @@ def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002,
         except (ValueError, RuntimeError, np.linalg.LinAlgError):
             continue
 
+    # expression: the head's own closed mouth is the reference; its lips and corners stay where they are
+    pin = np.zeros((0, 3))
+    if expression_strength(L) > 0.3:
+        ids = [i for i in LIPS_OUTER + list(LIPS_INNER) + [61, 291, 0, 17, 13, 14] if use[i] or not np.isnan(P3[i, 0])]
+        pin = P3[sorted(set(ids))]
+        pin = pin[~np.isnan(pin[:, 0])]
+        points.append(pin); moves.append(np.zeros_like(pin))
     # anchors with no movement: neck, back and top of the head
     skin = np.concatenate([p.pos for p in head.parts if p.material == 'fox_skin_mat'])
     side_depth = P3[SIDE_POINTS, 2]
@@ -228,10 +263,24 @@ def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002,
     # the neck must meet the body exactly: fade the field out below the chin
     fade_top, fade_bottom = chin_y - 0.01, chin_y - 0.05
 
+    # expression: around the mouth the head keeps its own closed shape (smooth fade back to the field)
+    mouth_hold = None
+    expression = expression_strength(L)
+    if expression > 0.3 and use[61] and use[291]:
+        lips = P3[[i for i in LIPS_OUTER if not np.isnan(P3[i, 0])]]
+        centre, width = lips.mean(0), float(np.linalg.norm(P3[61] - P3[291]))
+        mouth_hold = (centre, width, min(1.0, expression * 1.3))
+
     def field(pts):
         pts = np.asarray(pts, np.float64)
         t = np.clip((pts[:, 1] - fade_bottom) / (fade_top - fade_bottom), 0, 1)
-        return rbf_eval(model, pts) * (t * t * (3 - 2 * t))[:, None]
+        out = rbf_eval(model, pts) * (t * t * (3 - 2 * t))[:, None]
+        if mouth_hold is not None:
+            centre, width, amount = mouth_hold
+            d = np.linalg.norm((pts - centre) * np.array([1.0, 1.6, 0.8]), axis=1) / width
+            u = np.clip((d - 0.6) / 0.9, 0, 1)
+            out = out * (1 - amount * (1 - u * u * (3 - 2 * u)))[:, None]
+        return out
     return field
 
 
@@ -271,9 +320,14 @@ def reshape_to_photo(head, photo, side_photos=(), debug=None, passes=3, **kw):
     without one big, rough step).  Returns the field of the last pass."""
     first = None
     skin0 = np.concatenate([p.pos for p in head.parts if p.material == 'fox_skin_mat']).copy()
+    base_cap = kw.pop('cap', 0.025)
     for k in range(passes):
         dk = {}
-        field = shape_field(head, photo, side_photos=side_photos, debug=dk, **kw)
+        # every pass may move less, the further the head already is from the donor: a plausible face
+        now = np.concatenate([p.pos for p in head.parts if p.material == 'fox_skin_mat'])
+        moved = float(np.linalg.norm(now - skin0, axis=1).max()) if now.shape == skin0.shape else 0.0
+        cap = float(np.clip(MAX_TOTAL_MOVE - moved, MIN_PASS_CAP, base_cap))
+        field = shape_field(head, photo, side_photos=side_photos, debug=dk, cap=cap, **kw)
         if first is None:
             first = dk
         apply_field(head, field)

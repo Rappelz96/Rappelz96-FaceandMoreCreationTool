@@ -312,6 +312,8 @@
   "export_zip": "Eksportuoti žaidimo ZIP …",
   "blender_export": "Eksportuoti Blender kopiją …",
   "geometry_light": "3D apšvietimo korekcija",
+  "skin_even": "Išlyginti odos toną",
+  "tp_auto_tone": "Rastos didelės šviesios ar raudonos odos dėmės ir išlygintos peržiūroje.",
   "step8": "Baigiama",
   "flame_fit": "FLAME galvos forma",
   "blender_requirements": "Reikia Blender 4.5 ar naujesnės versijos ir PES Face/Hair Modifier priedo. Išskleiskite ZIP atskirame aplanke. Įdiekite priedą per Nuostatos > Priedai > Įdiegti iš disko. Per PES Tools importuokite <ID>/#Win/face.fpk. Išorinėms šukuosenoms reikia UV, tekstūrų, PES medžiagų ir kaulų priskyrimų.",

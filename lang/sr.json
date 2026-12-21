@@ -312,6 +312,8 @@
   "export_zip": "Izvezi ZIP za igru …",
   "blender_export": "Izvezi Blender kopiju …",
   "geometry_light": "Korekcija 3D osvetljenja",
+  "skin_even": "Izjednači ton kože",
+  "tp_auto_tone": "Pronađene su velike svetle ili crvene mrlje na koži i ujednačene u pregledu.",
   "step8": "Završavanje",
   "flame_fit": "FLAME oblik glave",
   "blender_requirements": "Potrebni su Blender 4.5 ili noviji i dodatak PES Face/Hair Modifier. Raspakujte ZIP u zasebnu fasciklu. Instalirajte dodatak kroz Podešavanja > Dodaci > Instaliraj sa diska. U PES Tools uvezite <ID>/#Win/face.fpk. Spoljne frizure zahtevaju UV, teksture, PES materijale i povezivanje s kostima.",

@@ -312,6 +312,8 @@
   "export_zip": "Izvozi ZIP za igro …",
   "blender_export": "Izvozi kopijo za Blender …",
   "geometry_light": "Popravek 3D osvetlitve",
+  "skin_even": "Izenači barvo kože",
+  "tp_auto_tone": "Najdene so velike svetle ali rdeče lise na koži in izravnane v predogledu.",
   "step8": "Zaključevanje",
   "flame_fit": "Oblika glave FLAME",
   "blender_requirements": "Potrebujete Blender 4.5 ali novejši in dodatek PES Face/Hair Modifier. ZIP razširite v svojo mapo. Dodatek namestite prek Nastavitve > Dodatki > Namesti z diska. V PES Tools uvozite <ID>/#Win/face.fpk. Zunanje pričeske potrebujejo UV, teksture, materiale PES in povezave s kostmi.",

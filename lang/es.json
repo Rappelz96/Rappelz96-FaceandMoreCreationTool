@@ -312,6 +312,8 @@
   "export_zip": "Exportar ZIP para el juego …",
   "blender_export": "Exportar copia para Blender …",
   "geometry_light": "Corrección de luz 3D",
+  "skin_even": "Igualar el tono de piel",
+  "tp_auto_tone": "Se encontraron grandes manchas claras o rojas en la piel y se igualaron en la vista previa.",
   "step8": "Finalizando",
   "flame_fit": "Forma de cabeza FLAME",
   "blender_requirements": "Se necesitan Blender 4.5 o posterior y el complemento PES Face/Hair Modifier. Descomprime el ZIP en una carpeta propia. Instala el complemento en Preferencias > Complementos > Instalar desde disco. En PES Tools importa <ID>/#Win/face.fpk. Los peinados externos requieren UV, texturas, materiales PES y asignación de huesos.",

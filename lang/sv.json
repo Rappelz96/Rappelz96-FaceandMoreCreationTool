@@ -312,6 +312,8 @@
   "export_zip": "Exportera ZIP för spelet …",
   "blender_export": "Exportera Blender-kopia …",
   "geometry_light": "3D-ljuskorrigering",
+  "skin_even": "Jämna ut hudtonen",
+  "tp_auto_tone": "Stora ljusa eller röda hudfläckar hittades och jämnades ut i förhandsvisningen.",
   "step8": "Slutför",
   "flame_fit": "FLAME-huvudform",
   "blender_requirements": "Kräver Blender 4.5 eller senare och tillägget PES Face/Hair Modifier. Packa upp ZIP-filen i en egen mapp. Installera tillägget via Inställningar > Tillägg > Installera från disk. Importera <ID>/#Win/face.fpk via PES Tools. Externa frisyrer behöver UV, texturer, PES-material och bentilldelningar.",

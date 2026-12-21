@@ -235,15 +235,28 @@ class TouchPanel(ttk.Frame):
         from pesfmt.ftex import Ftex
         from tools.touchup import speckle_mask
         source = self.folder.parent / '_original' / self.folder.name / (SKIN + '.ftex')
+        patches = 0.0
         try:
-            count = int(speckle_mask(np.asarray(Ftex.read(source).image())).sum())
+            image = np.asarray(Ftex.read(source).image())
+            count = int(speckle_mask(image).sum())
+            try:
+                from faceforge.hairmatch import reference_uvs
+                from faceforge.skintone import even_skin_tone
+                patches = even_skin_tone(image, reference_uvs(str(self.folder)))[1]['changed']
+            except Exception:  # noqa: BLE001 (the head may not give reference points)
+                LOG.info('skin tone check skipped', exc_info=True)
         except (OSError, ValueError) as error:
             messagebox.showerror(self.t('tp_auto'), str(error), parent=self.ws.win)
             return
-        if count:
+        if count or patches >= 2.0:
             self.auto = True
             self.record()
-        self.note.configure(text=self.t('tp_auto_found', n=count) if count else self.t('tp_auto_none'))
+        parts = []
+        if count:
+            parts.append(self.t('tp_auto_found', n=count))
+        if patches >= 2.0:
+            parts.append(self.t('tp_auto_tone'))
+        self.note.configure(text=' '.join(parts) if parts else self.t('tp_auto_none'))
 
     # ------------------------------------------------------------ commands
     def run_command(self):

@@ -312,6 +312,8 @@
   "export_zip": "Eksportēt spēles ZIP …",
   "blender_export": "Eksportēt Blender kopiju …",
   "geometry_light": "3D apgaismojuma korekcija",
+  "skin_even": "Izlīdzināt ādas toni",
+  "tp_auto_tone": "Atrasti lieli gaiši vai sarkani ādas plankumi, kas izlīdzināti priekšskatījumā.",
   "step8": "Pabeigšana",
   "flame_fit": "FLAME galvas forma",
   "blender_requirements": "Nepieciešams Blender 4.5 vai jaunāks un PES Face/Hair Modifier papildinājums. Izpakojiet ZIP atsevišķā mapē. Instalējiet papildinājumu sadaļā Iestatījumi > Papildinājumi > Instalēt no diska. Ar PES Tools importējiet <ID>/#Win/face.fpk. Ārējām frizūrām vajadzīgi UV, tekstūras, PES materiāli un piesaiste kauliem.",

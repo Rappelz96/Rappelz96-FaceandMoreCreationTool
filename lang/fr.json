@@ -312,6 +312,8 @@
   "export_zip": "Exporter un ZIP pour le jeu …",
   "blender_export": "Exporter une copie Blender …",
   "geometry_light": "Correction de lumière 3D",
+  "skin_even": "Uniformiser le teint",
+  "tp_auto_tone": "De grandes taches claires ou rouges ont été trouvées sur la peau et uniformisées dans l'aperçu.",
   "step8": "Finalisation",
   "flame_fit": "Forme de tête FLAME",
   "blender_requirements": "Blender 4.5 ou ultérieur et le module PES Face/Hair Modifier sont nécessaires. Décompressez le ZIP dans un dossier dédié. Installez le module dans Préférences > Extensions > Installer depuis le disque. Dans PES Tools importez <ID>/#Win/face.fpk. Les coiffures externes exigent des UV, textures, matériaux PES et affectations aux os.",

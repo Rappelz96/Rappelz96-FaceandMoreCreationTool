@@ -1,3 +1,15 @@
+# v0.65.1b3 (Beta)
+
+- Neu: **Hautton ausgleichen**. Große helle oder rote Flecken im Gesicht (entstehen bei ungleichmäßig beleuchteten Fotos) werden beim Erstellen automatisch geglättet; gleichmäßige Haut bleibt unverändert. Abschaltbar in „Form & Licht“ (`--no-skin-even`).
+- Neu: „Fehler automatisch beheben“ im 3D-Fenster gleicht jetzt auch Hautflecken aus, nicht nur türkise Pixel.
+- Neu: `tools/fix_faces.py` prüft einen ganzen Face-Ordner und bessert auffällige Faces automatisch aus (mit `--dry-run` nur Bericht). Frühere Nachbearbeitungen bleiben erhalten.
+- Neu: **Ergonomischere Kopfformen / Lächeln und offener Mund.** Bei breitem Lächeln oder offenem Mund im Foto werden Kiefer, Wangen und Nasenflügel in der Formanpassung gedämpft, jede Anpassungsstufe darf den Kopf weniger weit vom Spender-Kopf wegschieben (Obergrenze 45 mm), und Lachfalten und Mundverzerrung werden nicht mehr auf den neutralen Kopf gemalt (Lippen- und Schnurrbartbereich bleiben). Der Mund selbst behält die geschlossene Form des Spender-Kopfs: seine Lippenpunkte bleiben fest, die Verschiebung wird um den Mund sanft ausgeblendet und die Lippen kommen aus der Spender-Textur, ohne Zähne und Zunge aus dem Foto.
+- New: **even out skin tone**. Large pale or red patches (from unevenly lit photos) are smoothed automatically when building; even skin stays unchanged. Can be switched off in "Shape & light" (`--no-skin-even`).
+- New: "Fix faults automatically" in the 3D window now also levels skin patches, not only turquoise pixels.
+- New: `tools/fix_faces.py` checks a whole face folder and repairs conspicuous faces automatically (`--dry-run` only reports). Earlier touch-ups are kept.
+- New: **more plausible head shapes / smiles and open mouths.** With a broad smile or open mouth in the photo, jaw, cheeks and nose wings are damped in the shape fit, every fit pass may push the head less far from the donor head (45 mm limit), and smile lines and mouth distortion are no longer painted onto the neutral head (lips and moustache area are kept). The mouth itself keeps the donor head's closed shape: its lip points stay fixed, the displacement fades out around the mouth and the lips come from the donor texture, without teeth and tongue from the photo.
+
+
 # v0.65.1b2 (Beta)
 
 - Behoben: Die Restzeit-Schätzung misst die Geschwindigkeit ab dem ersten Fortschrittswert. Ein fortgesetzter Frisuren-Index (nach „Anhalten“) zeigte vorher eine viel zu kurze Restzeit.

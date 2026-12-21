@@ -270,7 +270,8 @@ def fit_key(base_dir, img, fit_sides, use_flame=False):
             inputs.append((str(path), stat.st_size, stat.st_mtime_ns))
     for rgb in (img, *(rgb for _, rgb in fit_sides)):
         inputs.append((rgb.shape, hashlib.sha256(rgb.tobytes()).hexdigest()))
-    return hashlib.sha256(json.dumps([2 if use_flame else 1, inputs]).encode()).hexdigest()
+    from faceforge.reshape import RESHAPE_VERSION
+    return hashlib.sha256(json.dumps([2 if use_flame else 1, RESHAPE_VERSION, inputs]).encode()).hexdigest()
 
 
 def load_head_fit(path, key, head):
@@ -297,7 +298,8 @@ def load_head_fit(path, key, head):
 
 def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=True, quiet=False,
           colour=None, donor_beard='auto', sides=(), name='', extras=False, hair_previews=24, scalp_mode='auto',
-          use_flame=False, geometry_light=False, render_result=False, render_hair=False, beard_colour=None):
+          use_flame=False, geometry_light=False, render_result=False, render_hair=False, beard_colour=None,
+          skin_even=True):
     if reshape and use_flame:
         from faceforge.flame_prior import load_prior
         load_prior()
@@ -385,6 +387,14 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     if speckles:
         tex = Image.fromarray(fix_speckles(np.asarray(tex)), 'RGBA')
         print(f'{pid}: {speckles} türkise Farbfehler in der Haut beseitigt', flush=True)
+    # large pale or red patches of the photo look like stains on the smooth game texture
+    if skin_even:
+        from faceforge.skintone import even_skin_tone
+        toned, tone = even_skin_tone(np.asarray(tex), ref_uv)
+        dbg['skin_even'] = tone
+        if tone['changed'] >= 0.75:
+            tex = Image.fromarray(toned, 'RGBA')
+            print(f"{pid}: Hautton ausgeglichen (Fleckigkeit {tone['before']} -> {tone['after']})", flush=True)
     # shadows of the photo in the eye sockets: the game would shade them twice
     from faceforge.eyeshade import soften_eye_sockets
     base_skin = Head(base_dir).texture('face_bsm_alp')
@@ -553,7 +563,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'geometry_light_fit': dbg.get('geometry_light_fit'),
             'scalp_painted': dbg.get('scalp_painted', 0.0),
             'hair': os.path.abspath(hair_dir) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
-            'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'),
+            'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'),
             'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
             'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
             'base_suggestions': [os.path.basename(d) for d in bases], 'base_dirs': bases, 'adjust': {}}
@@ -633,6 +643,7 @@ def main():
     ap.add_argument('--render-result', action='store_true', help='3D-Ergebnisvorschau erstellen')
     ap.add_argument('--render-hair', action='store_true', help='Frisurenvorschauen und Haarumrissvergleich erstellen')
     ap.add_argument('--geometry-light', action='store_true', help='Beleuchtung aus der 3D-Kopfform schätzen')
+    ap.add_argument('--no-skin-even', action='store_true', help='Hautton nicht ausgleichen (grosse helle/rote Flecken bleiben)')
     ap.add_argument('--hair', help='Kopfordner oder ID des Haar-Spenders (Schritt 4), "auto" für den '
                                    'passendsten aus dem Spielordner, "buzz" für den passendsten '
                                    'Millimeterschnitt, "tail" für Zopf / Dutt, "bald" für Glatze, "undercut" für Dutt mit rasierten Seiten; '
@@ -653,7 +664,8 @@ def main():
           recolour=not a.keep_hair_colour, colour=a.hair_colour or None, donor_beard=a.donor_beard,
           sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
           scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
-          render_result=a.render_result, render_hair=a.render_hair, beard_colour=a.beard_colour)
+          render_result=a.render_result, render_hair=a.render_hair, beard_colour=a.beard_colour,
+          skin_even=not a.no_skin_even)
 
 
 if __name__ == '__main__':

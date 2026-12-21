@@ -364,9 +364,23 @@ def photo_texture(head, photo, base=None, lam=0.02, debug=None, geometry_light=F
     w_face = smoothstep(0.15, 0.55, t_face)
     oval = polygon_mask((ph, pw), L[FACE_OVAL, :2], grow=-0.015, blur=0.02 * pw)
     mouth = polygon_mask((ph, pw), L[LIPS_INNER, :2], grow=0.15, blur=0.006 * pw) * (0.0 if mouth_filled else 1.0)
+    if mouth_filled:
+        # open mouth in the photo: the lips come from the head's own closed mouth, not from the photo
+        mouth = polygon_mask((ph, pw), L[LIPS_OUTER, :2], grow=0.45, blur=0.008 * pw)
     brow_row = L[BROW_POINTS, 1].max()
     forehead = forehead_skin_mask(photo, L) * (1 - photo_hair_mask(photo, pw, below=brow_row))
     w_photo = sample((oval * forehead)[..., None], t_xy)[..., 0] * (1 - sample(mouth[..., None], t_xy)[..., 0])
+    # A broad smile or open mouth: the photo's smile lines, dimples and stretched lips would be
+    # painted onto the neutral head.  Around the mouth the head keeps its own relaxed skin.
+    from .reshape import expression_strength
+    expression = expression_strength(L)
+    if expression > 0.15:
+        zone = polygon_mask((ph, pw), L[LIPS_OUTER, :2], grow=1.1, blur=0.03 * pw)
+        # the band just above and below the lips (moustache, stubble) is real: keep the photo there
+        zone = zone * (1 - polygon_mask((ph, pw), L[LIPS_OUTER, :2], grow=0.55, blur=0.012 * pw))
+        w_photo = w_photo * (1 - 0.9 * expression * sample(zone[..., None], t_xy)[..., 0])
+        if debug is not None:
+            debug['expression_hold'] = round(expression, 2)
     inside = (t_xy[..., 0] > 0) & (t_xy[..., 0] < pw) & (t_xy[..., 1] > 0) & (t_xy[..., 1] < ph)
     w = np.where(covered & inside, vis * w_face * w_photo, 0).astype(np.float32)
     w = np.asarray(Image.fromarray((w * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255

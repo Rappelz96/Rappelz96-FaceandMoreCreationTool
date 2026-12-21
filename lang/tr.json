@@ -312,6 +312,8 @@
   "export_zip": "Oyun ZIP dosyasını dışa aktar …",
   "blender_export": "Blender kopyasını dışa aktar …",
   "geometry_light": "3D ışık düzeltmesi",
+  "skin_even": "Cilt tonunu eşitle",
+  "tp_auto_tone": "Ciltte büyük açık veya kırmızı lekeler bulundu ve önizlemede eşitlendi.",
   "step8": "Tamamlanıyor",
   "flame_fit": "FLAME kafa şekli",
   "blender_requirements": "Blender 4.5 veya üstü ve PES Face/Hair Modifier eklentisi gerekir. ZIP dosyasını ayrı bir klasöre çıkarın. Eklentiyi Tercihler > Eklentiler > Diskten yükle yoluyla kurun. PES Tools üzerinden <ID>/#Win/face.fpk dosyasını içe aktarın. Harici saç modelleri UV, doku, PES malzemeleri ve kemik atamaları gerektirir.",

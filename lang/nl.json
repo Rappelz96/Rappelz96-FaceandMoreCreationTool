@@ -312,6 +312,8 @@
   "export_zip": "ZIP voor het spel exporteren …",
   "blender_export": "Blender-kopie exporteren …",
   "geometry_light": "3D-lichtcorrectie",
+  "skin_even": "Huidtint egaliseren",
+  "tp_auto_tone": "Grote lichte of rode huidvlekken gevonden en gelijkgetrokken in het voorbeeld.",
   "step8": "Afronden",
   "flame_fit": "FLAME-hoofdvorm",
   "blender_requirements": "Vereist Blender 4.5 of nieuwer en de add-on PES Face/Hair Modifier. Pak de ZIP uit in een eigen map. Installeer de add-on via Voorkeuren > Add-ons > Installeren vanaf schijf. Importeer <ID>/#Win/face.fpk via PES Tools. Externe kapsels vereisen UV-coördinaten, texturen, PES-materialen en bottoewijzingen.",

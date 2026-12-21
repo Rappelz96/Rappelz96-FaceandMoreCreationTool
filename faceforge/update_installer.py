@@ -62,6 +62,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/eye_editor.py',
     'faceforge/editor_preview.py',
     'faceforge/eta.py',
+    'faceforge/skintone.py',
     'faceforge/exports.py',
     'faceforge/face_packs.py',
     'faceforge/flame_prior.py',
@@ -152,6 +153,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'pesfmt/preview.py',
     'pesfmt/vertex.py',
     'tools/benchmark.py',
+    'tools/fix_faces.py',
     'tools/hair_gallery.py',
     'tools/import_flame.py',
     'tools/install_update.py',
@@ -314,6 +316,8 @@ def manifest_data(raw, current):
         required = required | {'faceforge/hair_parts.py', 'faceforge/hair_transform.py'}
     if latest >= version('0.65.1b1'):
         required = required | {'faceforge/eta.py'}
+    if latest >= version('0.65.1b3'):
+        required = required | {'faceforge/skintone.py', 'tools/fix_faces.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:
         raise InstallerError('invalid', ', '.join(sorted(required - canonical)))
     return raw

@@ -78,6 +78,18 @@ def fix_speckles(rgba):
     return out
 
 
+def even_face_skin(rgba, face):
+    """Level large pale or red patches; face = (output folder, id). Quietly skipped if the head
+    cannot give its reference points."""
+    from faceforge.hairmatch import HairMatchError, reference_uvs
+    from faceforge.skintone import even_skin_tone
+    try:
+        ref_uv = reference_uvs(os.path.join(*face))
+    except (HairMatchError, OSError, ValueError, KeyError):
+        return np.asarray(rgba)
+    return even_skin_tone(np.asarray(rgba), ref_uv)[0]
+
+
 def texture_args(stem, values):
     get = lambda key: values.get(key, 0)
     if stem in SKIN:
@@ -105,6 +117,8 @@ def edited_texture(image, stem, args, info, face=None):
     result = adjust(image, *args) if any(args) else np.asarray(image)
     if stem in SKIN and info.get('auto_fix'):
         result = fix_speckles(result)
+        if face:
+            result = even_face_skin(result, face)
     if stem in SKIN and info.get('no_hair') and face:
         result = bare_scalp(result, *face)
     if stem in SKIN and info.get('retouch'):

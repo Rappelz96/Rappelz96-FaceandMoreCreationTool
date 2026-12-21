@@ -1,0 +1,123 @@
+"""Even out blotchy skin colour of a face texture.
+
+Some photos carry large pale and red patches (ruddy cheeks, uneven light, flash).
+On the smooth game texture they look like stains.  This keeps the pores, stubble,
+brows and lips, and takes only the *large-scale* colour patches of the face skin
+back towards the skin's median colour.  Small natural differences stay: a dead
+zone leaves every deviation below a few Lab units untouched.
+"""
+import numpy as np
+
+WORK = 256            # the colour field is measured at this size
+# (sigma at WORK px, dead zone L/a/b, strength L/a/b, largest step L/a/b): a coarse pass levels
+# half-face patches, a fine pass the small cells that left-over spots and repairs form.
+PASSES = (
+    (4.0, (3.0, 2.0, 2.0), (0.70, 1.00, 1.00), (14.0, 40.0, 40.0)),
+    (1.6, (4.0, 3.0, 3.0), (0.50, 0.85, 0.85), (6.0, 14.0, 14.0)),
+)
+SIGMA = PASSES[0][0]
+GATE = (2.2, 4.5)      # patchiness (Lab units): even skin stays untouched, strong patches get the full effect
+REGIONS = (('forehead', 2.0), ('cheek_r', 2.4), ('cheek_l', 2.4), ('nose', 2.2), ('chin', 2.0),
+           ('ear_r', 1.6), ('ear_l', 1.6))
+
+
+def _lab(rgb):
+    import cv2
+    return cv2.cvtColor(np.ascontiguousarray(rgb, np.float32), cv2.COLOR_RGB2LAB)
+
+
+def _unlab(lab):
+    import cv2
+    return cv2.cvtColor(np.ascontiguousarray(lab, np.float32), cv2.COLOR_LAB2RGB)
+
+
+def _blur(x, sigma):
+    import cv2
+    return cv2.GaussianBlur(x, (0, 0), sigma, borderType=cv2.BORDER_REFLECT)
+
+
+def face_weights(size, ref_uv):
+    """Soft mask of the face skin in texture space (forehead, cheeks, nose, chin, ears)."""
+    from .skinlight import _blob, _regions
+    regions = _regions(ref_uv)
+    mask = np.zeros((size, size), np.float32)
+    for key, grow in REGIONS:
+        centre, radius = regions[key]
+        mask = np.maximum(mask, _blob((size, size), centre, radius * grow))
+    mask = np.clip(mask * 1.6, 0.0, 1.0)
+    # lips and eyes keep their own colour
+    keep = np.clip(_blob((size, size), regions['lips'][0], regions['lips'][1] * 1.7) * 1.4, 0.0, 1.0)
+    for key in ('brow_r', 'brow_l'):
+        u, v = ref_uv[key]
+        eye = _blob((size, size), (u, v + 0.05), 0.045)
+        keep = np.maximum(keep, np.clip(eye * 1.6, 0.0, 1.0))
+    return mask * (1.0 - keep)
+
+
+def _median(values, weight, floor=0.5):
+    picked = values[weight > floor]
+    return float(np.median(picked)) if picked.size else float(np.median(values))
+
+
+def blotchiness(lab, valid):
+    """Spread (std) of the large-scale chroma over the skin: a measure of the patches."""
+    if not (valid > 0.5).any():
+        return 0.0
+    low = _blur(lab * valid[..., None], SIGMA) / np.maximum(_blur(valid, SIGMA), 1e-3)[..., None]
+    return float(np.sqrt(low[..., 1][valid > 0.5].var() + low[..., 2][valid > 0.5].var()))
+
+
+def even_skin_tone(texture, ref_uv, strength=1.0):
+    """texture: RGBA array/image, PES face skin layout; ref_uv: reference landmark UVs.
+
+    Returns ``(rgba uint8 array, info)``; info has ``before``/``after`` (patchiness in
+    Lab units) and ``changed`` (largest colour step that was applied)."""
+    import cv2
+    rgba = np.array(texture, np.uint8)
+    h, w = rgba.shape[:2]
+    rgb = rgba[..., :3].astype(np.float32) / 255.0
+    small = cv2.resize(rgb, (WORK, WORK), interpolation=cv2.INTER_AREA)
+    lab = _lab(small)
+    mask = face_weights(WORK, ref_uv)
+
+    lightness = lab[..., 0]
+    typical_l = _median(lightness, mask)
+    lit = np.clip((lightness - 0.50 * typical_l) / (0.12 * typical_l + 1e-3), 0.0, 1.0)   # no dark stubble / brows
+    inside = mask * lit
+    med = np.array([_median(lab[..., c], inside) for c in range(3)], np.float32)
+    redder = np.hypot(np.maximum(lab[..., 1] - med[1], 0.0), np.maximum(lab[..., 2] - med[2], 0.0))
+    paler = np.hypot(np.minimum(lab[..., 1] - med[1], 0.0), np.minimum(lab[..., 2] - med[2], 0.0))
+    # pale patches are skin too; only very red spots (lips, wounds) and odd hues are left alone
+    skin_like = np.clip(1.0 - (redder - 30.0) / 12.0, 0.0, 1.0) * np.clip(1.0 - (paler - 45.0) / 15.0, 0.0, 1.0)
+    valid = (inside * skin_like).astype(np.float32)
+
+    before = blotchiness(lab, valid)
+    gate = float(np.clip((before - GATE[0]) / (GATE[1] - GATE[0]), 0.0, 1.0))
+    if gate <= 0.0:
+        return rgba, {'before': round(before, 2), 'after': round(before, 2), 'changed': 0.0, 'gate': 0.0}
+    strength = float(strength) * gate
+    protect = np.clip(mask, 0.0, 1.0) * _blur(skin_like, 1.5) * _blur(lit, 1.5)
+    delta = np.zeros_like(lab)
+    for sigma, dead, gain, limit in PASSES:
+        current = lab + delta
+        weight = _blur(valid, sigma)
+        low = _blur(current * valid[..., None], sigma) / np.maximum(weight, 1e-3)[..., None]
+        confidence = np.clip(weight / 0.25, 0.0, 1.0)
+        deviation = low - med
+        excess = np.sign(deviation) * np.maximum(np.abs(deviation) - np.array(dead, np.float32), 0.0)
+        step = -np.clip(excess * np.array(gain, np.float32) * strength,
+                        -np.array(limit, np.float32), np.array(limit, np.float32))
+        delta += step * (protect * confidence)[..., None]
+    changed = float(np.abs(delta).max())
+
+    corrected = lab + delta
+    after = blotchiness(corrected, valid)
+    info = {'before': round(before, 2), 'after': round(after, 2), 'changed': round(changed, 2), 'gate': round(gate, 2)}
+    if changed < 0.75:                         # nothing worth touching
+        return rgba, info
+
+    field = cv2.resize(delta, (w, h), interpolation=cv2.INTER_CUBIC)
+    full = _lab(rgb) + field
+    out = np.clip(_unlab(full) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    rgba[..., :3] = out
+    return rgba, info

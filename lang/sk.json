@@ -312,6 +312,8 @@
   "export_zip": "Exportovať ZIP pre hru …",
   "blender_export": "Exportovať kópiu pre Blender …",
   "geometry_light": "Korekcia osvetlenia 3D",
+  "skin_even": "Vyrovnať odtieň pleti",
+  "tp_auto_tone": "Nájdené veľké svetlé alebo červené škvrny na pleti a vyrovnané v náhľade.",
   "step8": "Dokončovanie",
   "flame_fit": "Tvar hlavy FLAME",
   "blender_requirements": "Vyžaduje sa Blender 4.5 alebo novší a doplnok PES Face/Hair Modifier. Rozbaľte ZIP do samostatného priečinka. Doplnok nainštalujte cez Predvoľby > Doplnky > Inštalovať z disku. V PES Tools importujte <ID>/#Win/face.fpk. Externé účesy vyžadujú UV, textúry, materiály PES a priradenie kostí.",

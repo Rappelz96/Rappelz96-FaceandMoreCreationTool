@@ -312,6 +312,8 @@
   "export_zip": "Eksportuj ZIP do gry …",
   "blender_export": "Eksportuj kopię Blender …",
   "geometry_light": "Korekcja światła 3D",
+  "skin_even": "Wyrównaj odcień skóry",
+  "tp_auto_tone": "Znaleziono duże jasne lub czerwone plamy na skórze i wyrównano je w podglądzie.",
   "step8": "Kończenie",
   "flame_fit": "Kształt głowy FLAME",
   "blender_requirements": "Wymagany jest Blender 4.5 lub nowszy oraz dodatek PES Face/Hair Modifier. Rozpakuj ZIP do osobnego folderu. Zainstaluj dodatek przez Preferencje > Dodatki > Instaluj z dysku. W PES Tools zaimportuj <ID>/#Win/face.fpk. Zewnętrzne fryzury wymagają UV, tekstur, materiałów PES i przypisania kości.",

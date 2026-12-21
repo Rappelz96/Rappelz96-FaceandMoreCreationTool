@@ -312,6 +312,8 @@
   "export_zip": "Vie ZIP peliä varten …",
   "blender_export": "Vie Blender-kopio …",
   "geometry_light": "3D-valaistuksen korjaus",
+  "skin_even": "Tasoita ihon sävy",
+  "tp_auto_tone": "Löytyi suuria vaaleita tai punaisia ihon läiskiä, jotka tasoitettiin esikatselussa.",
   "step8": "Viimeistellään",
   "flame_fit": "FLAME-päänmuoto",
   "blender_requirements": "Tarvitaan Blender 4.5 tai uudempi sekä PES Face/Hair Modifier -lisäosa. Pura ZIP omaan kansioon. Asenna lisäosa kohdasta Asetukset > Lisäosat > Asenna levyltä. Tuo <ID>/#Win/face.fpk PES Tools -valikosta. Ulkoiset kampaukset tarvitsevat UV:t, tekstuurit, PES-materiaalit ja luusidokset.",
