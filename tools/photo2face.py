@@ -671,6 +671,7 @@ def main():
     ap.add_argument('--beard-colour', choices=tuple(HAIR_COLOURS), help='Independent beard-only texture colour')
     ap.add_argument('--donor-beard', choices=('auto', 'no', 'yes'), default='auto',
                     help='Bart des Haar-Spenders: auto (nur wenn das Foto Vollbart zeigt), no, yes')
+    ap.add_argument('--no-check', action='store_true', help='Fertiges Face nicht automatisch nachprüfen')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     hair = a.hair if a.hair in (None, 'auto', 'buzz', 'tail', 'bald', 'undercut') else find_base(a.hair)
@@ -681,6 +682,12 @@ def main():
           scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
           render_result=a.render_result, render_hair=a.render_hair, beard_colour=a.beard_colour,
           skin_even=not a.no_skin_even)
+    if not a.no_check:
+        from tools.fix_faces import post_check
+        res = post_check(a.out, a.id, render=a.render_result)
+        if res.get('checked'):
+            print(f"{a.id}: Nachprüfung: Fleckigkeit {res['patchiness']}, {res['speckles']} türkise Pixel"
+                  + (' - automatisch nachgebessert' if res.get('repaired') else ' - in Ordnung'), flush=True)
 
 
 if __name__ == '__main__':

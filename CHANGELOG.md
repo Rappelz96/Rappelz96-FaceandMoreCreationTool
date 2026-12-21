@@ -1,5 +1,7 @@
 # v0.65.1b4 (Beta)
 
+- Neu: **Automatische Nachprüfung.** Jedes fertig gebaute Face wird gleich danach geprüft (Hautflecken, türkise Fehlerpixel) und bei Bedarf automatisch nachgebessert; das Ergebnis steht als `check` in der Info-Datei und im Protokoll („Nachprüfung: …“). Abschaltbar mit `--no-check`.
+- New: **automatic post-build check.** Every face is checked right after it was built (skin patches, turquoise fault pixels) and repaired automatically if needed; the result is stored as `check` in the info file and in the log ("Nachprüfung: …"). Can be switched off with `--no-check`.
 - Behoben: Die Frisur-Automatik wählte bei dunklen Haaren teils einen Spender mit weißem Haarband im Haar (z. B. lange, glatt gekämmte Haare statt kurzer, zerzauster). Spender mit hellen Streifen über der Stirn werden jetzt im Vorschaubild erkannt und übersprungen, der nächstbeste wird genommen.
 - Fixed: the hairstyle automation sometimes picked a donor with a white band in the hair for dark-haired people (e.g. long slicked-back hair instead of short, tousled). Donors showing bright streaks above the forehead are now detected in the preview render and skipped; the next best is used.
 

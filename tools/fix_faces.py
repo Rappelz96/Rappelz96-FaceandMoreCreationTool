@@ -55,6 +55,30 @@ def repair(out, pid, render):
     touch_up(str(out), pid, render_result=render, auto_fix=True, **adjust)
 
 
+def post_check(out, pid, render=True):
+    """Check a face that was just built and repair it if needed.  Returns a short result dict
+    (also written to <pid>_info.json as 'check'); never raises."""
+    result = {'checked': True, 'repaired': False}
+    try:
+        found = measure(out, pid)
+        if found is None:
+            return {'checked': False}
+        speckles, tone = found
+        result.update(speckles=speckles, patchiness=tone['before'])
+        if speckles >= MIN_SPECKLES or tone['before'] >= MIN_PATCHINESS:
+            repair(out, pid, render=render)
+            result.update(repaired=True, patchiness_after=tone['after'])
+        path = Path(out) / (pid + '_info.json')
+        with path.open(encoding='utf-8') as stream:
+            info = json.load(stream)
+        info['check'] = result
+        from faceforge.editor import write_json
+        write_json(path, info)
+    except Exception as error:  # noqa: BLE001 (the check must never spoil a finished build)
+        result = {'checked': False, 'error': str(error)}
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out', required=True, help='folder that holds the face folders (<id>\\#Win\\face.fpk)')
