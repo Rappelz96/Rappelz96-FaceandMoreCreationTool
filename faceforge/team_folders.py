@@ -1,0 +1,85 @@
+"""Team of each face, entered by the user, for sorting exports into team folders.
+
+Stored per face ID in Data/face-teams.json as {"<face id>": {"id": "<team id>", "name": "<team>"}}.
+FaceForge does not read teams from the game: only what the user typed is used.
+(Not to be confused with faceforge/teams.py, which packs projects into .ffteam archives.)
+"""
+import json
+import os
+import re
+
+MAX_ID = 12
+
+
+def valid_team_id(value):
+    value = str(value or '').strip()
+    return not value or (value.isascii() and value.isdigit() and len(value) <= MAX_ID)
+
+
+def load(path):
+    try:
+        with open(path, encoding='utf-8') as stream:
+            data = json.load(stream)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    teams = {}
+    for pid, entry in data.items():
+        if not (isinstance(pid, str) and pid.isdigit() and isinstance(entry, dict)):
+            continue
+        tid, name = str(entry.get('id', '')).strip(), str(entry.get('name', '')).strip()
+        if (tid or name) and valid_team_id(tid):
+            teams[pid] = {'id': tid, 'name': name}
+    return teams
+
+
+def save(path, teams):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    temporary = path + '.tmp'
+    with open(temporary, 'w', encoding='utf-8') as stream:
+        json.dump(teams, stream, indent=1, ensure_ascii=False, sort_keys=True)
+    os.replace(temporary, path)
+
+
+def assign(path, face_ids, team_id='', name=''):
+    """Give the faces a team; an empty team ID and name removes it."""
+    team_id, name = str(team_id or '').strip(), str(name or '').strip()
+    if not valid_team_id(team_id):
+        raise ValueError('Invalid team ID')
+    teams = load(path)
+    for pid in face_ids:
+        pid = str(pid)
+        if not pid.isdigit():
+            continue
+        if team_id or name:
+            teams[pid] = {'id': team_id, 'name': name}
+        else:
+            teams.pop(pid, None)
+    save(path, teams)
+    return teams
+
+
+def known(teams):
+    """Distinct (team id, name) pairs, sorted by team ID, then name."""
+    pairs = {(entry['id'], entry['name']) for entry in teams.values()}
+    return sorted(pairs, key=lambda pair: (not pair[0], int(pair[0]) if pair[0] else 0, pair[1].lower()))
+
+
+def label(entry):
+    if not entry:
+        return ''
+    if entry['id'] and entry['name']:
+        return f"{entry['id']} {entry['name']}"
+    return entry['id'] or entry['name']
+
+
+def folder(entry):
+    """Export folder for a team: <team id>_<name>, <team id> or <name>; '' without team."""
+    if not entry:
+        return ''
+    safe = re.sub(r'[^\w.-]+', '_', entry.get('name', '')).strip('._')[:60]
+    tid = entry.get('id', '')
+    if tid and safe:
+        return f'{tid}_{safe}'
+    return tid or safe

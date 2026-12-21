@@ -110,9 +110,10 @@ class FaceList:
         self.body = ttk.Frame(frame, style='Panel.TFrame')
         self.body.pack(fill='both', expand=True)
         self.table = ttk.Frame(self.body, style='Panel.TFrame')
-        self.tree = ttk.Treeview(self.table, columns=('id', 'name', 'folder'), show='headings', height=9,
+        self.tree = ttk.Treeview(self.table, columns=('id', 'name', 'team', 'folder'), show='headings', height=9,
                                  selectmode=selectmode)
-        for column, key, width in (('id', 'col_id', 90), ('name', 'col_name', 200), ('folder', 'out', 360)):
+        for column, key, width in (('id', 'col_id', 90), ('name', 'col_name', 200), ('team', 'col_team', 140),
+                                   ('folder', 'out', 360)):
             self.tree.heading(column, text=app.t(key).rstrip(':'))
             self.tree.column(column, width=width, minwidth=60, anchor='w')
         scroll = ttk.Scrollbar(self.table, orient='vertical', command=self.tree.yview)
@@ -145,7 +146,8 @@ class FaceList:
         self.rows = {row['id']: row for row in built_faces(self.app.cfg['out'], self.app.rows.values())}
         self.tree.delete(*self.tree.get_children())
         for pid, row in self.rows.items():
-            self.tree.insert('', 'end', iid=pid, values=(pid, row.get('name', ''), row['out']))
+            team = self.app.team_label(pid) if hasattr(self.app, 'team_label') else ''
+            self.tree.insert('', 'end', iid=pid, values=(pid, row.get('name', ''), team, row['out']))
         self.tree.selection_set([pid for pid in self.rows if pid in selected])
         self.draw()
 

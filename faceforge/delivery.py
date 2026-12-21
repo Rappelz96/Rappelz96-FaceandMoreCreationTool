@@ -8,8 +8,14 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
-def export_player(source, destination, player_id, name='', layout='C', replace=False):
+def export_player(source, destination, player_id, name='', layout='C', replace=False, group=''):
+    """Copy <source>/<id> to destination in the chosen layout; group is an optional
+    sub-folder (one per team) between destination and the layout."""
     source, destination = Path(source), Path(destination)
+    if group:
+        if group in ('.', '..') or re.search(r'[\\/:*?"<>|]', group):
+            raise ValueError('Invalid group folder')
+        destination = destination / group
     if not str(player_id).isdigit():
         raise ValueError('Invalid player ID')
     player = source / player_id
@@ -58,7 +64,7 @@ def export_zip(rows, destination, layout='A'):
     destination = Path(destination)
     with tempfile.TemporaryDirectory(prefix='faceforge-export-') as scratch:
         for row in rows:
-            export_player(row['out'], scratch, row['id'], row.get('name', ''), layout)
+            export_player(row['out'], scratch, row['id'], row.get('name', ''), layout, group=row.get('group', ''))
         with tempfile.NamedTemporaryFile(dir=destination.parent, suffix='.zip', delete=False) as handle:
             temporary = Path(handle.name)
         try:

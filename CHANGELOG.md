@@ -1,3 +1,11 @@
+# v0.65.1b6 (Beta)
+
+- Neu: **Team zuweisen …** im Rechtsklick-Menü der Fotoliste. Team-ID (nur Ziffern) und Teamname werden vom Nutzer eingetragen und pro Spieler-ID in `Data/face-teams.json` gespeichert; bekannte Teams stehen nach Team-ID sortiert zur Auswahl. Neue Spalte „Team“ in Fotoliste und Export-Seite.
+- Neu: **Export mit einem Ordner pro Team** (`<Team-ID>_<Teamname>`, abschaltbar in den Export-Einstellungen) für Export, ZIP-Export und automatischen Export nach dem Erstellen.
+- New: **Assign team …** in the photo list's right-click menu. Team ID (digits only) and team name are typed by the user and stored per player ID in `Data/face-teams.json`; known teams are offered sorted by team ID. New "Team" column in the photo list and on the Export page.
+- New: **export with one folder per team** (`<team ID>_<team name>`, switchable in the export settings) for export, ZIP export and the automatic export after building.
+
+
 # v0.65.1b5 (Beta)
 
 - Neu: **Output-Ordner einlesen …** auf der Fotos-Seite. Fertige Faces (Ordner mit ID-Namen) kommen wieder in die Fotoliste. Das Originalfoto wird aus `<ID>_info.json` übernommen; fehlt es, wird die Zeile nur angezeigt und bei „Alle erstellen“ übersprungen, damit ein fertiges Face nicht aus seinem eigenen Vorschaubild neu gebaut wird.

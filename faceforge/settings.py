@@ -42,6 +42,7 @@ DEFAULTS = {
     'editor_size': 'auto',
     'export_dir': '',
     'layout': 'C',
+    'team_folders': False,
     'sider_dir': '',
     'sound': True,
     'sound_file': '',

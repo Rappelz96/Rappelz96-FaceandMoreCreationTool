@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.65.1b5'
+VERSION = '0.65.1b6'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -519,9 +519,9 @@ class App:
         mid = ttk.PanedWindow(f, orient='horizontal')
         mid.pack(fill='both', expand=True)
         left = ttk.Frame(mid)
-        cols = ('photo', 'id', 'name', 'check', 'status')
+        cols = ('photo', 'id', 'name', 'team', 'check', 'status')
         self.tree = ttk.Treeview(left, columns=cols, show='headings', selectmode='extended')
-        for c, wdt in zip(cols, (230, 75, 170, 95, 95)):
+        for c, wdt in zip(cols, (230, 75, 170, 120, 95, 95)):
             self.tree.heading(c, text=self.t('col_' + c))
             self.tree.column(c, width=wdt, anchor='w')
         sb = ttk.Scrollbar(left, orient='vertical', command=self.tree.yview)
@@ -535,7 +535,8 @@ class App:
         self.tree.bind('<Delete>', lambda e: self.remove_sel())
         menu = tk.Menu(self.tree, tearoff=False)
         for key, command in (('touchup', self.touch_up), ('build_sel', lambda: self.start(True)),
-                             ('find_id', self.find_player), ('open_out', self.open_out),
+                             ('find_id', self.find_player), ('fteam_assign', self.assign_team),
+                             ('open_out', self.open_out),
                              ('remove', self.remove_sel)):
             menu.add_command(label=self.t(key), command=command)
 
@@ -699,7 +700,10 @@ class App:
         self.sider_var = tk.StringVar(value=self.cfg.get('sider_dir', '') or self.guess_sider())
         ttk.Entry(ex, textvariable=self.sider_var).grid(row=3, column=1, sticky='ew')
         ttk.Button(ex, text=self.t('browse'), command=lambda: self._pick_dir(self.sider_var)).grid(row=3, column=2, padx=2)
-        ttk.Button(ex, text=self.t('save'), command=self.persist_options).grid(row=4, column=1, sticky='w',
+        self.team_folders_var = tk.BooleanVar(value=bool(self.cfg.get('team_folders')))
+        ttk.Checkbutton(ex, text=self.t('fteam_folders'), variable=self.team_folders_var).grid(
+            row=4, column=1, sticky='w', pady=(4, 0))
+        ttk.Button(ex, text=self.t('save'), command=self.persist_options).grid(row=5, column=1, sticky='w',
                                                                                pady=(8, 0))
 
     def build_settings(self, f):
@@ -1020,6 +1024,7 @@ class App:
         self.cfg['memory_limit_gb'] = self.memory_labels.get(self.memory_var.get(), 'dynamic')
         self.cfg['export_dir'] = self.export_var.get().strip()
         self.cfg['layout'] = next((k for k in 'ABCD' if self.t('layout_' + k) == self.layout_var.get()), 'C')
+        self.cfg['team_folders'] = bool(self.team_folders_var.get())
         self.cfg['sider_dir'] = self.sider_var.get().strip()
         self.cfg['sound'] = bool(self.sound_var.get())
         from faceforge.face_packs import bounded_integer
@@ -1200,7 +1205,8 @@ class App:
             name = name or fname
         status = status or (self.t('ready') if pid else self.t('no_id'))
         stripe = 'row_even' if len(self.rows) % 2 == 0 else 'row_odd'
-        item = self.tree.insert('', 'end', values=(os.path.basename(photo), pid, name, '', status), tags=(stripe,))
+        item = self.tree.insert('', 'end', values=(os.path.basename(photo), pid, name, self.team_label(pid), '', status),
+                                tags=(stripe,))
         self.rows[item] = {'source_photo': photo, 'photo': photo, 'id': pid, 'name': name, 'status': status, 'check': check}
         if check:
             self.set_row(item)
@@ -1348,6 +1354,7 @@ class App:
         c = r.get('check')
         side_txt = self.t('sides_n', n=len(r['sides'])) if r.get('sides') else ''
         self.tree.item(item, values=(os.path.basename(r['photo']) + side_txt, r['id'], r['name'],
+                                     self.team_label(r['id']),
                                      self.t('q_' + c[0]) if c else self.t('q_wait'), r['status']),
                        tags=(('row_even' if self.tree.index(item) % 2 == 0 else 'row_odd'), c[0]) if c else
                        (('row_even' if self.tree.index(item) % 2 == 0 else 'row_odd'),))
@@ -1424,7 +1431,7 @@ class App:
             if not os.path.isfile(photo):
                 photo = os.path.join(base, fn)
             name = self.players.get(int(fn), '') if self.players else ''
-            item = self.tree.insert('', 'end', values=('', fn, name, '', ''),
+            item = self.tree.insert('', 'end', values=('', fn, name, '', '', ''),
                                     tags=('row_even' if len(self.rows) % 2 == 0 else 'row_odd',))
             self.rows[item] = {'source_photo': photo, 'photo': photo, 'id': fn, 'name': name,
                                'status': self.t('done'), 'status_key': 'done', 'check': None, 'out': base}
@@ -1439,6 +1446,92 @@ class App:
             self.log(self.t('import_output_done', n=n, d=base))
         else:
             messagebox.showinfo(APP_NAME, self.t('import_output_none'), parent=self.root)
+
+    # ------------------------------------------------------------ teams
+    TEAMS_FILE = os.path.join(HERE, 'Data', 'face-teams.json')
+
+    def face_teams(self):
+        if getattr(self, '_face_teams', None) is None:
+            from faceforge import team_folders
+            self._face_teams = team_folders.load(self.TEAMS_FILE)
+        return self._face_teams
+
+    def team_label(self, pid):
+        from faceforge import team_folders
+        return team_folders.label(self.face_teams().get(str(pid)))
+
+    def team_folder(self, pid, cfg=None):
+        """Sub-folder for exports, only when "one folder per team" is switched on."""
+        from faceforge import team_folders
+        if not (cfg or self.cfg).get('team_folders'):
+            return ''
+        return team_folders.folder(self.face_teams().get(str(pid)))
+
+    def assign_team(self):
+        """Let the user type the team (ID and/or name) of the selected faces."""
+        from faceforge import team_folders
+        items = [i for i in self.tree.selection() if str(self.rows[i].get('id', '')).isdigit()]
+        if not items:
+            messagebox.showinfo(APP_NAME, self.t('fteam_need_id'), parent=self.root)
+            return
+        ids = [self.rows[i]['id'] for i in items]
+        current = self.face_teams().get(ids[0], {'id': '', 'name': ''})
+        pairs = team_folders.known(self.face_teams())
+        dlg = tk.Toplevel(self.root)
+        dlg.title(self.t('fteam_assign').rstrip(' …'))
+        dlg.transient(self.root)
+        dlg.configure(bg=C_BG)
+        dlg.resizable(False, False)
+        body = ttk.Frame(dlg, padding=10)
+        body.pack(fill='both', expand=True)
+        ttk.Label(body, text=self.t('fteam_for', n=len(ids))).grid(row=0, column=0, columnspan=2, sticky='w', pady=(0, 6))
+        ttk.Label(body, text=self.t('fteam_id')).grid(row=1, column=0, sticky='w', pady=2)
+        tid = tk.StringVar(value=current['id'])
+        ttk.Entry(body, textvariable=tid, width=14).grid(row=1, column=1, sticky='w', pady=2)
+        ttk.Label(body, text=self.t('fteam_name')).grid(row=2, column=0, sticky='w', pady=2)
+        name = tk.StringVar(value=current['name'])
+        box = ttk.Combobox(body, textvariable=name, width=34,
+                           values=[team_folders.label({'id': a, 'name': b}) for a, b in pairs])
+        box.grid(row=2, column=1, sticky='w', pady=2)
+
+        def picked(_=None):
+            index = box.current()
+            if 0 <= index < len(pairs):
+                tid.set(pairs[index][0])
+                name.set(pairs[index][1])
+        box.bind('<<ComboboxSelected>>', picked)
+        ttk.Label(body, text=self.t('fteam_hint'), style='Hint.TLabel', wraplength=320, justify='left').grid(
+            row=3, column=0, columnspan=2, sticky='w', pady=(6, 0))
+
+        def apply(clear=False):
+            team_id, team_name = ('', '') if clear else (tid.get().strip(), name.get().strip())
+            if not team_folders.valid_team_id(team_id):
+                messagebox.showerror(APP_NAME, self.t('fteam_bad_id'), parent=dlg)
+                return
+            try:
+                self._face_teams = team_folders.assign(self.TEAMS_FILE, ids, team_id, team_name)
+            except (OSError, ValueError) as error:
+                messagebox.showerror(APP_NAME, str(error), parent=dlg)
+                return
+            for item in items:
+                self.set_row(item)
+            for page in (getattr(self, 'export_page', None), getattr(self, 'workspace_page', None)):
+                if page is not None and hasattr(page, 'faces'):
+                    try:
+                        page.faces.refresh()
+                    except tk.TclError:
+                        pass
+            self.log(self.t('fteam_removed', n=len(ids)) if clear or not (team_id or team_name)
+                     else self.t('fteam_set', n=len(ids), team=team_folders.label({'id': team_id, 'name': team_name})))
+            dlg.destroy()
+        buttons = ttk.Frame(body)
+        buttons.grid(row=4, column=0, columnspan=2, sticky='e', pady=(10, 0))
+        ttk.Button(buttons, text=self.t('take'), command=apply).pack(side='left', padx=2)
+        ttk.Button(buttons, text=self.t('fteam_clear'), command=lambda: apply(True)).pack(side='left', padx=2)
+        ttk.Button(buttons, text=self.t('cancel'), command=dlg.destroy).pack(side='left', padx=2)
+        dlg.bind('<Return>', lambda _: apply())
+        dlg.bind('<Escape>', lambda _: dlg.destroy())
+        box.focus_set()
 
     def remove_sel(self):
         for item in self.tree.selection():
@@ -1675,12 +1768,14 @@ class App:
 
         def work():
             try:
+                for row in rows:
+                    row['group'] = self.team_folder(row['id'], cfg)
                 if as_zip:
                     export_zip(rows, target, 'A')
                 else:
                     for row in rows:
                         export_player(row['out'], target, row['id'], row.get('name', ''),
-                                      cfg.get('layout', 'C'), replace=replace)
+                                      cfg.get('layout', 'C'), replace=replace, group=row['group'])
             except Exception as ex:
                 self.q.put(('call', lambda error=str(ex): finish(error)))
             else:
@@ -1749,7 +1844,7 @@ class App:
         from faceforge.delivery import export_player
         if cfg.get('export_dir'):
             return str(export_player(cfg['out'], cfg['export_dir'], r['id'], r.get('name', ''),
-                                     cfg.get('layout', 'C'), replace=True))
+                                     cfg.get('layout', 'C'), replace=True, group=self.team_folder(r['id'], cfg)))
 
     def install_sider(self):
         """Only on this click: copy the selected finished faces into
