@@ -1,3 +1,9 @@
+# v0.65.1b4 (Beta)
+
+- Behoben: Die Frisur-Automatik wählte bei dunklen Haaren teils einen Spender mit weißem Haarband im Haar (z. B. lange, glatt gekämmte Haare statt kurzer, zerzauster). Spender mit hellen Streifen über der Stirn werden jetzt im Vorschaubild erkannt und übersprungen, der nächstbeste wird genommen.
+- Fixed: the hairstyle automation sometimes picked a donor with a white band in the hair for dark-haired people (e.g. long slicked-back hair instead of short, tousled). Donors showing bright streaks above the forehead are now detected in the preview render and skipped; the next best is used.
+
+
 # v0.65.1b3 (Beta)
 
 - Neu: **Hautton ausgleichen**. Große helle oder rote Flecken im Gesicht (entstehen bei ungleichmäßig beleuchteten Fotos) werden beim Erstellen automatisch geglättet; gleichmäßige Haut bleibt unverändert. Abschaltbar in „Form & Licht“ (`--no-skin-even`).

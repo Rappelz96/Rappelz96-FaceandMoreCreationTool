@@ -161,6 +161,19 @@ def hair_colour(img, hair_dir, skin_tex, idx, colour=None, photo_feats=None, don
     return hairmatch.recoloured_hair_textures(hair_dir, df, target), (df['colour'], target)
 
 
+def has_hair_band(tile, photo_feats, rows=(0.07, 0.27), limit=0.0012):
+    """A donor whose hair carries a bright band (hair band, cap rim) shows white streaks above the
+    forehead in the render.  Only counts when the photo's own hair is dark (no white/blond hair)."""
+    colour = photo_feats.get('colour')
+    if colour is None or float(np.dot(colour, (0.299, 0.587, 0.114))) > 140:
+        return False
+    a = np.asarray(tile)[..., :3]
+    h = a.shape[0]
+    band = a[int(rows[0] * h):int(rows[1] * h)]
+    white = band.min(-1) > 195
+    return bool(white.mean() > limit)
+
+
 def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, buzz=False, colour=None,
               tail=False, donor_beard='auto', undercut=False, geometry_light=False, render_hair=False):
     """Rank up to n compatible donor heads; save a scrollable preview sheet
@@ -200,6 +213,8 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
             if recolour:
                 texs.update(hair_colour(img, d, skin_tex, idx, colour, photo_feats=pf, donor_feats=f)[0])
             im = Image.fromarray(h.render(320, hair_layers=8, textures=texs)['image'])
+            if has_hair_band(im, pf):
+                raise ValueError('white band in the hair (hair band / cap) does not match the photo')
         except Exception as ex:
             if len(rejected) < 3:
                 rejected.append(f'{os.path.basename(d)}: {ex}')
