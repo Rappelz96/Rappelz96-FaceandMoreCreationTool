@@ -1,3 +1,15 @@
+# v0.65.1b5 (Beta)
+
+- Neu: **Output-Ordner einlesen …** auf der Fotos-Seite. Fertige Faces (Ordner mit ID-Namen) kommen wieder in die Fotoliste. Das Originalfoto wird aus `<ID>_info.json` übernommen; fehlt es, wird die Zeile nur angezeigt und bei „Alle erstellen“ übersprungen, damit ein fertiges Face nicht aus seinem eigenen Vorschaubild neu gebaut wird.
+- Neu: **Sitzung wird gemerkt.** Die Fotoliste wird beim Schließen in `Data/session.json` gespeichert und beim Start wiederhergestellt.
+- Neu: **Export-Layout D – nach ID:** `…\<ID>\Asset\…\real\<ID>`.
+- New: **Load output folder …** on the Photos page. Finished faces (ID-named folders) go back into the photo list. The original photo is taken from `<ID>_info.json`; without it the row is only shown and skipped by "Build all", so a finished face is not rebuilt from its own preview render.
+- New: **session is remembered.** The photo list is saved to `Data/session.json` on close and restored on start.
+- New: **export layout D – by ID:** `…\<ID>\Asset\…\real\<ID>`.
+- Behoben: Updates ab Beta 3 wurden von den Update-Funktionen in 0.50.0, 0.50.1 und 0.51.0 abgelehnt („Unknown existing file: faceforge/touch_panel.py“). `touch_panel.py` ist wieder unverändert wie in 0.51.0; die Hautfleck-Prüfung von „Fehler automatisch beheben“ steckt jetzt in `faceforge/touch_panel_tone.py`.
+- Fixed: updates since beta 3 were refused by the updaters of 0.50.0, 0.50.1 and 0.51.0 ("Unknown existing file: faceforge/touch_panel.py"). `touch_panel.py` is unchanged from 0.51.0 again; the skin-patch check of "Fix faults automatically" now lives in `faceforge/touch_panel_tone.py`.
+
+
 # v0.65.1b4 (Beta)
 
 - Neu: **Hinweisliste am Ende eines Laufs:** Was bei einem Face noch nicht zum Foto passt (Mund im Foto offen, Frisur unsicher, Foto ungleichmäßig beleuchtet, Kopfform nur ungefähr), steht gesammelt im Abschlussfenster und als `check.hints` in der Info-Datei.

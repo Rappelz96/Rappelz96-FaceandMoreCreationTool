@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.65.1b4'
+VERSION = '0.65.1b5'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -167,7 +167,7 @@ class App:
                 r = self.rows.get(item)
                 if not r or r.get('project'):
                     continue
-                rows.append({k: r[k] for k in ('source_photo', 'photo', 'id', 'name', 'out', 'status_key', 'sides')
+                rows.append({k: r[k] for k in ('source_photo', 'photo', 'id', 'name', 'out', 'status_key', 'sides', 'imported')
                              if k in r and r[k] not in (None, '')})
             os.makedirs(os.path.dirname(self.SESSION_FILE), exist_ok=True)
             tmp = self.SESSION_FILE + '.tmp'
@@ -193,7 +193,7 @@ class App:
             before = set(self.rows)
             self.add_row(photo, str(r.get('id', '')), r.get('name', ''))
             for item in set(self.rows) - before:
-                extra = {k: r[k] for k in ('out', 'status_key') if k in r}
+                extra = {k: r[k] for k in ('out', 'status_key', 'imported') if k in r}
                 self.rows[item].update(extra)
                 for side in r.get('sides', []):
                     if os.path.isfile(side):
@@ -694,7 +694,7 @@ class App:
         ttk.Label(ex, text=self.t('layout'), style='Panel.TLabel').grid(row=2, column=0, sticky='w', pady=2)
         self.layout_var = tk.StringVar(value=self.t('layout_' + self.cfg.get('layout', 'C')))
         ttk.Combobox(ex, textvariable=self.layout_var, state='readonly', width=60,
-                     values=[self.t('layout_' + k) for k in 'ABC']).grid(row=2, column=1, sticky='w')
+                     values=[self.t('layout_' + k) for k in 'ABCD']).grid(row=2, column=1, sticky='w')
         ttk.Label(ex, text=self.t('sider_dir'), style='Panel.TLabel').grid(row=3, column=0, sticky='w', pady=2)
         self.sider_var = tk.StringVar(value=self.cfg.get('sider_dir', '') or self.guess_sider())
         ttk.Entry(ex, textvariable=self.sider_var).grid(row=3, column=1, sticky='ew')
@@ -1019,7 +1019,7 @@ class App:
         self.cfg['hair_previews'] = int(self.hair_preview_var.get())
         self.cfg['memory_limit_gb'] = self.memory_labels.get(self.memory_var.get(), 'dynamic')
         self.cfg['export_dir'] = self.export_var.get().strip()
-        self.cfg['layout'] = next((k for k in 'ABC' if self.t('layout_' + k) == self.layout_var.get()), 'C')
+        self.cfg['layout'] = next((k for k in 'ABCD' if self.t('layout_' + k) == self.layout_var.get()), 'C')
         self.cfg['sider_dir'] = self.sider_var.get().strip()
         self.cfg['sound'] = bool(self.sound_var.get())
         from faceforge.face_packs import bounded_integer
@@ -1410,7 +1410,17 @@ class App:
                 continue
             if only and fn != only:
                 continue
-            photo = os.path.join(base, fn + '_vorschau.png')
+            # The original photo is listed in <id>_info.json; without it the row is only
+            # shown and never rebuilt, so the finished face is not rebuilt from its own render.
+            info = {}
+            try:
+                with open(os.path.join(base, fn + '_info.json'), encoding='utf-8') as f:
+                    info = json.load(f)
+            except Exception:
+                pass
+            source = info.get('photo') if isinstance(info, dict) else None
+            source = source if isinstance(source, str) and os.path.isfile(source) else ''
+            photo = source or os.path.join(base, fn + '_vorschau.png')
             if not os.path.isfile(photo):
                 photo = os.path.join(base, fn)
             name = self.players.get(int(fn), '') if self.players else ''
@@ -1418,6 +1428,11 @@ class App:
                                     tags=('row_even' if len(self.rows) % 2 == 0 else 'row_odd',))
             self.rows[item] = {'source_photo': photo, 'photo': photo, 'id': fn, 'name': name,
                                'status': self.t('done'), 'status_key': 'done', 'check': None, 'out': base}
+            if not source:
+                self.rows[item]['imported'] = True
+            sides = info.get('sides') if isinstance(info, dict) else None
+            if source and isinstance(sides, list):
+                self.rows[item]['sides'] = [x for x in sides if isinstance(x, str) and os.path.isfile(x)]
             self.set_row(item)
             n += 1
         if n:
@@ -1825,6 +1840,12 @@ class App:
         if not items:
             messagebox.showinfo(APP_NAME, self.t('nothing'))
             return
+        imported = [i for i in items if self.rows[i].get('imported')]
+        if imported:
+            self.log(self.t('import_skipped', n=len(imported)))
+            items = [i for i in items if i not in imported]
+            if not items:
+                return
         if not self.active_face_roots(self.cfg) and any(not os.path.isdir(self.projects.options_for(
                 self.rows[item], self.cfg).get('base', '')) for item in items):
             messagebox.showinfo(APP_NAME, self.t('no_faces'))

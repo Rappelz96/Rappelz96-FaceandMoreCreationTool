@@ -21,6 +21,8 @@ def export_player(source, destination, player_id, name='', layout='C', replace=F
     elif layout == 'B':
         safe = re.sub(r'[^\w-]+', '_', name or 'Player').strip('_') or 'Player'
         relative = Path(f'{safe}_{player_id}') / relative
+    elif layout == 'D':
+        relative = Path(player_id) / relative
     target = destination / relative
     if os.path.normcase(str(target.resolve())) == os.path.normcase(str(player.resolve())):
         return target

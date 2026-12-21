@@ -140,7 +140,7 @@ class Workspace:
         self.build_adjust(right)
         self.info = tk.Text(right, wrap='word', state='disabled', width=30)
         self.info.pack(fill='both', expand=True)
-        from .touch_panel import TouchPanel
+        from .touch_panel_tone import TouchPanel
         self.panel = TouchPanel(tabs, self)
         # three translated buttons do not fit in one row: save on top, undo/redo below
         save = self.panel.save_button
