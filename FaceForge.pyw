@@ -105,6 +105,7 @@ class App:
             pass
         self.load_players()
         if self.cfg.get('setup_done'):
+            root.after(250, self.restore_session)
             root.after(350, self.projects.recover)
         root.after(100, self.poll)
         if not self.cfg.get('setup_done'):
@@ -156,7 +157,55 @@ class App:
             return
         self._close_saved()
 
+    SESSION_FILE = os.path.join(HERE, 'Data', 'session.json')
+
+    def save_session(self):
+        """Remember the photo list so it is back after the next start."""
+        try:
+            rows = []
+            for item in self.tree.get_children():
+                r = self.rows.get(item)
+                if not r or r.get('project'):
+                    continue
+                rows.append({k: r[k] for k in ('source_photo', 'photo', 'id', 'name', 'out', 'status_key', 'sides')
+                             if k in r and r[k] not in (None, '')})
+            os.makedirs(os.path.dirname(self.SESSION_FILE), exist_ok=True)
+            tmp = self.SESSION_FILE + '.tmp'
+            with open(tmp, 'w', encoding='utf-8') as f:
+                json.dump({'rows': rows}, f, indent=1, ensure_ascii=False)
+            os.replace(tmp, self.SESSION_FILE)
+        except Exception:
+            pass
+
+    def restore_session(self):
+        if self.rows or not os.path.isfile(self.SESSION_FILE):
+            return
+        try:
+            with open(self.SESSION_FILE, encoding='utf-8') as f:
+                data = json.load(f)
+        except Exception:
+            return
+        n = 0
+        for r in data.get('rows', []):
+            photo = r.get('source_photo') or r.get('photo')
+            if not photo or not os.path.isfile(photo):
+                continue
+            before = set(self.rows)
+            self.add_row(photo, str(r.get('id', '')), r.get('name', ''))
+            for item in set(self.rows) - before:
+                extra = {k: r[k] for k in ('out', 'status_key') if k in r}
+                self.rows[item].update(extra)
+                for side in r.get('sides', []):
+                    if os.path.isfile(side):
+                        self.attach_side(item, side)
+                if r.get('status_key'):
+                    self.set_row(item, status=self.t(r['status_key']))
+                n += 1
+        if n:
+            self.log(self.t('session_restored', n=n))
+
     def _close_saved(self):
+        self.save_session()
         self.persist_options()
         if self.projects.active:
             self.projects.active.release()
@@ -458,6 +507,7 @@ class App:
         bar = ttk.Frame(f, style='Toolbar.TFrame', padding=3)
         bar.pack(fill='x', pady=(4, 2))
         for key, cmd in (('add_files', self.add_files), ('add_folder', self.add_folder),
+                         ('import_output', self.import_output),
                          ('photo_sources', self.open_photo_sources), ('batch', self.batch),
                          ('add_side', self.add_side),
                          ('optimize_img', self.optimize_image), ('find_id', self.find_player),
@@ -1341,6 +1391,39 @@ class App:
                 if fn.lower().endswith(PHOTO_TYPES):
                     self.add_row(os.path.normpath(os.path.join(d, fn)))
         return d
+
+    def import_output(self):
+        """Read an already built output folder (<id>/ + <id>_vorschau.png) back into the list."""
+        self.read_form()
+        init = self.cfg['out'] if os.path.isdir(self.cfg['out']) else None
+        d = filedialog.askdirectory(initialdir=init, title=self.t('import_output'))
+        if not d:
+            return
+        d = os.path.normpath(d)
+        base, only = d, None
+        if os.path.basename(d).isdigit():          # a single <id> folder was picked
+            base, only = os.path.dirname(d), os.path.basename(d)
+        known = {r.get('id') for r in self.rows.values() if r.get('out') == base}
+        n = 0
+        for fn in sorted(os.listdir(base)):
+            if not fn.isdigit() or not os.path.isdir(os.path.join(base, fn)) or fn in known:
+                continue
+            if only and fn != only:
+                continue
+            photo = os.path.join(base, fn + '_vorschau.png')
+            if not os.path.isfile(photo):
+                photo = os.path.join(base, fn)
+            name = self.players.get(int(fn), '') if self.players else ''
+            item = self.tree.insert('', 'end', values=('', fn, name, '', ''),
+                                    tags=('row_even' if len(self.rows) % 2 == 0 else 'row_odd',))
+            self.rows[item] = {'source_photo': photo, 'photo': photo, 'id': fn, 'name': name,
+                               'status': self.t('done'), 'status_key': 'done', 'check': None, 'out': base}
+            self.set_row(item)
+            n += 1
+        if n:
+            self.log(self.t('import_output_done', n=n, d=base))
+        else:
+            messagebox.showinfo(APP_NAME, self.t('import_output_none'), parent=self.root)
 
     def remove_sel(self):
         for item in self.tree.selection():
