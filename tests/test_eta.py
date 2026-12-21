@@ -29,6 +29,7 @@ class EtaTests(unittest.TestCase):
     def test_linear_progress(self):
         clock = Clock()
         eta = Eta(clock)
+        eta.update(0, 4)
         clock.now += 10
         self.assertAlmostEqual(eta.update(1, 4), 30.0)   # 10 s per quarter
         clock.now += 10
@@ -37,6 +38,7 @@ class EtaTests(unittest.TestCase):
     def test_counts_down_between_updates(self):
         clock = Clock()
         eta = Eta(clock)
+        eta.update(0, 2)
         clock.now += 10
         eta.update(1, 2)
         clock.now += 4
@@ -51,9 +53,17 @@ class EtaTests(unittest.TestCase):
         self.assertEqual(eta.update(5, 5), 0.0)
         self.assertEqual(eta.text('Rest {time}'), 'Rest 00:00')
 
+    def test_resumed_run_is_not_read_as_fast(self):
+        clock = Clock()
+        eta = Eta(clock)
+        eta.update(600, 1000)              # saved index: starts at 60 %
+        clock.now += 10
+        self.assertAlmostEqual(eta.update(700, 1000), 30.0)   # 100 faces per 10 s
+
     def test_reset(self):
         clock = Clock()
         eta = Eta(clock)
+        eta.update(0, 2)
         clock.now += 10
         eta.update(1, 2)
         eta.reset()

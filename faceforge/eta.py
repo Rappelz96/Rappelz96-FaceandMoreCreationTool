@@ -27,7 +27,7 @@ class Eta:
         self.reset()
 
     def reset(self):
-        self.started = self.clock()
+        self.base = None         # (fraction, time) of the first update
         self.smoothed = None
         self.stamp = None
 
@@ -37,13 +37,19 @@ class Eta:
             return None
         fraction = min(1.0, max(0.0, done / total))
         now = self.clock()
-        elapsed = now - self.started
+        if self.base is None:
+            # The speed is measured from the first update on, so a run that
+            # resumes at 60 % (saved hairstyle index) is not read as "60 % in
+            # a moment".
+            self.base = (fraction, now)
         if fraction >= 1.0:
             self.smoothed, self.stamp = 0.0, now
             return 0.0
-        if fraction < self.MIN_FRACTION or elapsed < self.MIN_SECONDS:
+        elapsed = now - self.base[1]
+        gained = fraction - self.base[0]
+        if gained < self.MIN_FRACTION or elapsed < self.MIN_SECONDS:
             return None
-        raw = elapsed * (1.0 - fraction) / fraction
+        raw = elapsed * (1.0 - fraction) / gained
         current = self.remaining(now)
         self.smoothed = raw if current is None else current + self.SMOOTHING * (raw - current)
         self.stamp = now

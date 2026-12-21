@@ -1,3 +1,9 @@
+# v0.65.1b2 (Beta)
+
+- Behoben: Die Restzeit-Schätzung misst die Geschwindigkeit ab dem ersten Fortschrittswert. Ein fortgesetzter Frisuren-Index (nach „Anhalten“) zeigte vorher eine viel zu kurze Restzeit.
+- Fixed: the remaining-time estimate measures speed from the first progress value on. A resumed hairstyle index (after "Stop") used to show a far too short remaining time.
+
+
 # v0.65.1b1 (Beta)
 
 - Neu: Fortschrittsleiste, Status und Zeitanzeige liegen jetzt fest am unteren Fensterrand und sind auf jeder Seite und bei jeder Fensterhöhe sichtbar (vorher unter den Schaltflächen und bei kleinen Fenstern abgeschnitten).
