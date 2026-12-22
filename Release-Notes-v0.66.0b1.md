@@ -15,6 +15,7 @@
 
 - **Tutorial-Button** in der Seitenleiste: Anfänger-Tutorial in allen 27 Sprachen (Übersetzungen nicht von Muttersprachlern geprüft), Englisch als Ersatz.
 - **Dein Weg** auf der Startseite: zeigt Schritt für Schritt Foto → Gesicht → 3D → Export, markiert den nächsten logischen Schritt und nennt die Exportmöglichkeiten.
+- **Spiel-Integration** (Export-Seite, „Ins Spiel installieren …“): sucht Mod-Ordner, installiert Gesichter und Miniface mit Sicherung und Journal, „Letzte Installation rückgängig“. **Am echten Spiel noch nicht getestet.**
 - Sprachprüfung: 7 nicht übersetzte Texte und ein fehlerhafter Platzhaltertext in 25 Sprachen korrigiert; Test sichert das ab.
 
 ## Bekannte Grenzen
