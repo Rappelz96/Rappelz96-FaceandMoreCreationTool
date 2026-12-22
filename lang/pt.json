@@ -853,5 +853,21 @@
   "lay_guides": "Guias",
   "lay_snap": "Ajustar",
   "lay_grid": "Grelha",
-  "lay_mirror": "Cópia espelhada"
+  "lay_mirror": "Cópia espelhada",
+  "sc_btn": "Tom de pele e transição …",
+  "sc_title": "Tom de pele e transição",
+  "sc_no_ref": "Não foi possível determinar pontos de referência para este rosto: {e}",
+  "sc_target": "Tom alvo",
+  "sc_pick": "Escolher cor …",
+  "sc_from_face": "De outro rosto …",
+  "sc_match": "Aproximação ao tom alvo %",
+  "sc_softness": "Suavidade da borda %",
+  "sc_brightness": "Brilho",
+  "sc_warmth": "Calor",
+  "sc_original": "Mostrar original",
+  "sc_reset": "Repor",
+  "sc_apply": "Escrever numa cópia …",
+  "sc_info": "Deslocamento: L {l}, a {a}, b {b}",
+  "sc_done": "Concluído. O resultado está numa cópia: {p}",
+  "sc_note": "Só a cor da pele do rosto é deslocada; poros e barba ficam. Lábios, olhos e o canal alfa da textura não mudam. O original não é alterado: o resultado é escrito numa cópia do rosto."
 }

@@ -853,5 +853,21 @@
   "lay_guides": "Linie pomocnicze",
   "lay_snap": "Przyciągaj",
   "lay_grid": "Siatka",
-  "lay_mirror": "Kopia lustrzana"
+  "lay_mirror": "Kopia lustrzana",
+  "sc_btn": "Odcień skóry i przejście …",
+  "sc_title": "Odcień skóry i przejście",
+  "sc_no_ref": "Dla tej twarzy nie można wyznaczyć punktów odniesienia: {e}",
+  "sc_target": "Odcień docelowy",
+  "sc_pick": "Wybierz kolor …",
+  "sc_from_face": "Z innej twarzy …",
+  "sc_match": "Zbliżenie do odcienia docelowego %",
+  "sc_softness": "Miękkość krawędzi %",
+  "sc_brightness": "Jasność",
+  "sc_warmth": "Ciepło",
+  "sc_original": "Pokaż oryginał",
+  "sc_reset": "Resetuj",
+  "sc_apply": "Zapisz do kopii …",
+  "sc_info": "Przesunięcie: L {l}, a {a}, b {b}",
+  "sc_done": "Gotowe. Wynik jest w kopii: {p}",
+  "sc_note": "Przesuwany jest tylko kolor skóry twarzy; pory i zarost zostają. Usta, oczy i kanał alfa tekstury pozostają bez zmian. Oryginał nie jest zmieniany: wynik trafia do kopii twarzy."
 }

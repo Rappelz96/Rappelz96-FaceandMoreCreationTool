@@ -853,5 +853,21 @@
   "lay_guides": "Linii ajutătoare",
   "lay_snap": "Fixează",
   "lay_grid": "Grilă",
-  "lay_mirror": "Copie în oglindă"
+  "lay_mirror": "Copie în oglindă",
+  "sc_btn": "Ton al pielii și tranziție …",
+  "sc_title": "Ton al pielii și tranziție",
+  "sc_no_ref": "Nu s-au putut determina puncte de referință pentru această față: {e}",
+  "sc_target": "Ton țintă",
+  "sc_pick": "Alege culoarea …",
+  "sc_from_face": "De la altă față …",
+  "sc_match": "Apropiere de tonul țintă %",
+  "sc_softness": "Moliciunea marginilor %",
+  "sc_brightness": "Luminozitate",
+  "sc_warmth": "Căldură",
+  "sc_original": "Arată originalul",
+  "sc_reset": "Resetează",
+  "sc_apply": "Scrie într-o copie …",
+  "sc_info": "Deplasare: L {l}, a {a}, b {b}",
+  "sc_done": "Gata. Rezultatul este într-o copie: {p}",
+  "sc_note": "Se deplasează doar culoarea pielii feței; porii și barba rămân. Buzele, ochii și canalul alfa al texturii rămân neschimbate. Originalul nu se modifică: rezultatul este scris într-o copie a feței."
 }

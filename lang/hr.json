@@ -853,5 +853,21 @@
   "lay_guides": "Pomoćne linije",
   "lay_snap": "Prianjanje",
   "lay_grid": "Mreža",
-  "lay_mirror": "Zrcalna kopija"
+  "lay_mirror": "Zrcalna kopija",
+  "sc_btn": "Ton kože i prijelaz …",
+  "sc_title": "Ton kože i prijelaz",
+  "sc_no_ref": "Za ovo lice nije moguće odrediti referentne točke: {e}",
+  "sc_target": "Ciljni ton",
+  "sc_pick": "Odaberi boju …",
+  "sc_from_face": "S drugog lica …",
+  "sc_match": "Približavanje ciljnom tonu %",
+  "sc_softness": "Mekoća rubova %",
+  "sc_brightness": "Svjetlina",
+  "sc_warmth": "Toplina",
+  "sc_original": "Prikaži original",
+  "sc_reset": "Poništi",
+  "sc_apply": "Zapiši u kopiju …",
+  "sc_info": "Pomak: L {l}, a {a}, b {b}",
+  "sc_done": "Gotovo. Rezultat je u kopiji: {p}",
+  "sc_note": "Pomiče se samo boja kože lica; pore i brada ostaju. Usne, oči i alfa kanal teksture ostaju kakvi jesu. Original se ne mijenja: rezultat se zapisuje u kopiju lica."
 }

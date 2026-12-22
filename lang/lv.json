@@ -853,5 +853,21 @@
   "lay_guides": "Palīglīnijas",
   "lay_snap": "Piesaistīt",
   "lay_grid": "Režģis",
-  "lay_mirror": "Spoguļkopija"
+  "lay_mirror": "Spoguļkopija",
+  "sc_btn": "Ādas tonis un pāreja …",
+  "sc_title": "Ādas tonis un pāreja",
+  "sc_no_ref": "Šai sejai neizdevās atrast atsauces punktus: {e}",
+  "sc_target": "Mērķa tonis",
+  "sc_pick": "Izvēlēties krāsu …",
+  "sc_from_face": "No citas sejas …",
+  "sc_match": "Tuvināšana mērķa tonim %",
+  "sc_softness": "Malu mīkstums %",
+  "sc_brightness": "Spilgtums",
+  "sc_warmth": "Siltums",
+  "sc_original": "Rādīt oriģinālu",
+  "sc_reset": "Atiestatīt",
+  "sc_apply": "Ierakstīt kopijā …",
+  "sc_info": "Nobīde: L {l}, a {a}, b {b}",
+  "sc_done": "Gatavs. Rezultāts ir kopijā: {p}",
+  "sc_note": "Tiek pārbīdīta tikai sejas ādas krāsa; poras un rugāji paliek. Lūpas, acis un tekstūras alfa kanāls netiek mainīti. Oriģināls netiek mainīts: rezultāts tiek ierakstīts sejas kopijā."
 }

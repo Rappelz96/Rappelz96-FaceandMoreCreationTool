@@ -853,5 +853,21 @@
   "lay_guides": "Pomocné čáry",
   "lay_snap": "Přichytávat",
   "lay_grid": "Mřížka",
-  "lay_mirror": "Zrcadlová kopie"
+  "lay_mirror": "Zrcadlová kopie",
+  "sc_btn": "Odstín pleti a přechod …",
+  "sc_title": "Odstín pleti a přechod",
+  "sc_no_ref": "Pro tento obličej nelze určit referenční body: {e}",
+  "sc_target": "Cílový odstín",
+  "sc_pick": "Vybrat barvu …",
+  "sc_from_face": "Z jiného obličeje …",
+  "sc_match": "Přiblížení k cílovému odstínu %",
+  "sc_softness": "Měkkost okrajů %",
+  "sc_brightness": "Jas",
+  "sc_warmth": "Teplota",
+  "sc_original": "Zobrazit originál",
+  "sc_reset": "Obnovit",
+  "sc_apply": "Zapsat do kopie …",
+  "sc_info": "Posun: L {l}, a {a}, b {b}",
+  "sc_done": "Hotovo. Výsledek je v kopii: {p}",
+  "sc_note": "Posouvá se jen barva pleti obličeje, póry a strniště zůstávají. Rty, oči i alfa kanál textury se nemění. Originál zůstává beze změny: výsledek se zapíše do kopie obličeje."
 }

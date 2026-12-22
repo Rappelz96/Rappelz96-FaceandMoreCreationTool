@@ -853,5 +853,21 @@
   "lay_guides": "Kılavuz çizgileri",
   "lay_snap": "Yapıştır",
   "lay_grid": "Izgara",
-  "lay_mirror": "Aynalı kopya"
+  "lay_mirror": "Aynalı kopya",
+  "sc_btn": "Ten rengi ve geçiş …",
+  "sc_title": "Ten rengi ve geçiş",
+  "sc_no_ref": "Bu yüz için referans noktaları belirlenemedi: {e}",
+  "sc_target": "Hedef ton",
+  "sc_pick": "Renk seç …",
+  "sc_from_face": "Başka bir yüzden …",
+  "sc_match": "Hedef tona yaklaştırma %",
+  "sc_softness": "Kenar yumuşaklığı %",
+  "sc_brightness": "Parlaklık",
+  "sc_warmth": "Sıcaklık",
+  "sc_original": "Orijinali göster",
+  "sc_reset": "Sıfırla",
+  "sc_apply": "Kopyaya yaz …",
+  "sc_info": "Kayma: L {l}, a {a}, b {b}",
+  "sc_done": "Bitti. Sonuç bir kopyada: {p}",
+  "sc_note": "Yalnızca yüz derisinin rengi kaydırılır; gözenekler ve sakal kalır. Dudaklar, gözler ve dokunun alfa kanalı değişmez. Orijinal değiştirilmez: sonuç yüzün bir kopyasına yazılır."
 }

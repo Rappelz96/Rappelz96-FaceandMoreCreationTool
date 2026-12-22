@@ -139,6 +139,7 @@ class Workspace:
         self.selection_info.pack(fill='x', pady=4)
         ttk.Button(right, text=self.t('tex_btn'), command=self.open_texture_studio).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('lay_btn'), command=self.open_layer_studio).pack(fill='x', pady=(0, 4))
+        ttk.Button(right, text=self.t('sc_btn'), command=self.open_skin_color).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('mini_btn'), command=self.open_miniface_studio).pack(fill='x', pady=(0, 4))
         self.build_adjust(right)
         self.info = tk.Text(right, wrap='word', state='disabled', width=30)
@@ -848,6 +849,13 @@ class Workspace:
             return
         from .texture_layers_ui import LayerStudio
         self.layer_studio = LayerStudio(self.win, self.t, self.folder)
+
+    def open_skin_color(self):
+        if getattr(self, 'skin_color', None) is not None and self.skin_color.win.winfo_exists():
+            self.skin_color.win.lift()
+            return
+        from .skin_color_ui import SkinColorDialog
+        self.skin_color = SkinColorDialog(self.win, self.t, self.folder)
 
     def open_miniface_studio(self):
         if getattr(self, 'mini_studio', None) is not None and self.mini_studio.win.winfo_exists():

@@ -853,5 +853,21 @@
   "lay_guides": "Hulplijnen",
   "lay_snap": "Magnetisch",
   "lay_grid": "Raster",
-  "lay_mirror": "Gespiegelde kopie"
+  "lay_mirror": "Gespiegelde kopie",
+  "sc_btn": "Huidtint en overgang …",
+  "sc_title": "Huidtint en overgang",
+  "sc_no_ref": "Voor dit gezicht konden geen referentiepunten worden bepaald: {e}",
+  "sc_target": "Doeltint",
+  "sc_pick": "Kleur kiezen …",
+  "sc_from_face": "Van een ander gezicht …",
+  "sc_match": "Aanpassing aan doeltint %",
+  "sc_softness": "Randzachtheid %",
+  "sc_brightness": "Helderheid",
+  "sc_warmth": "Warmte",
+  "sc_original": "Origineel tonen",
+  "sc_reset": "Herstellen",
+  "sc_apply": "In een kopie schrijven …",
+  "sc_info": "Verschuiving: L {l}, a {a}, b {b}",
+  "sc_done": "Klaar. Het resultaat staat in een kopie: {p}",
+  "sc_note": "Alleen de kleur van de gezichtshuid wordt verschoven; poriën en stoppels blijven. Lippen, ogen en het alfakanaal van de textuur blijven ongewijzigd. Het origineel wordt niet gewijzigd: het resultaat wordt in een kopie van het gezicht geschreven."
 }

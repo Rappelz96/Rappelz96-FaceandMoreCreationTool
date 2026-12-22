@@ -853,5 +853,21 @@
   "lay_guides": "Guide",
   "lay_snap": "Aggancia",
   "lay_grid": "Griglia",
-  "lay_mirror": "Copia speculare"
+  "lay_mirror": "Copia speculare",
+  "sc_btn": "Tono della pelle e sfumatura …",
+  "sc_title": "Tono della pelle e sfumatura",
+  "sc_no_ref": "Impossibile determinare punti di riferimento per questo volto: {e}",
+  "sc_target": "Tono di destinazione",
+  "sc_pick": "Scegli colore …",
+  "sc_from_face": "Da un altro volto …",
+  "sc_match": "Avvicinamento al tono %",
+  "sc_softness": "Morbidezza dei bordi %",
+  "sc_brightness": "Luminosità",
+  "sc_warmth": "Calore",
+  "sc_original": "Mostra originale",
+  "sc_reset": "Ripristina",
+  "sc_apply": "Scrivi in una copia …",
+  "sc_info": "Spostamento: L {l}, a {a}, b {b}",
+  "sc_done": "Fatto. Il risultato è in una copia: {p}",
+  "sc_note": "Viene spostato solo il colore della pelle del viso; pori e barba restano. Labbra, occhi e canale alfa della texture non cambiano. L’originale non viene modificato: il risultato è scritto in una copia del volto."
 }

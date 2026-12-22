@@ -853,5 +853,21 @@
   "lay_guides": "Pagalbinės linijos",
   "lay_snap": "Prilipdyti",
   "lay_grid": "Tinklelis",
-  "lay_mirror": "Veidrodinė kopija"
+  "lay_mirror": "Veidrodinė kopija",
+  "sc_btn": "Odos tonas ir perėjimas …",
+  "sc_title": "Odos tonas ir perėjimas",
+  "sc_no_ref": "Šiam veidui nepavyko rasti atskaitos taškų: {e}",
+  "sc_target": "Tikslinis tonas",
+  "sc_pick": "Pasirinkti spalvą …",
+  "sc_from_face": "Iš kito veido …",
+  "sc_match": "Priartinimas prie tikslinio tono %",
+  "sc_softness": "Kraštų minkštumas %",
+  "sc_brightness": "Ryškumas",
+  "sc_warmth": "Šiluma",
+  "sc_original": "Rodyti originalą",
+  "sc_reset": "Atkurti",
+  "sc_apply": "Įrašyti į kopiją …",
+  "sc_info": "Poslinkis: L {l}, a {a}, b {b}",
+  "sc_done": "Baigta. Rezultatas yra kopijoje: {p}",
+  "sc_note": "Perkeliama tik veido odos spalva; poros ir barzdos šeriai lieka. Lūpos, akys ir tekstūros alfa kanalas nekeičiami. Originalas nekeičiamas: rezultatas įrašomas į veido kopiją."
 }

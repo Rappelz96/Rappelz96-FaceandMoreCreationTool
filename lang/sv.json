@@ -853,5 +853,21 @@
   "lay_guides": "Hjälplinjer",
   "lay_snap": "Fäst",
   "lay_grid": "Rutnät",
-  "lay_mirror": "Spegelvänd kopia"
+  "lay_mirror": "Spegelvänd kopia",
+  "sc_btn": "Hudton och övergång …",
+  "sc_title": "Hudton och övergång",
+  "sc_no_ref": "Inga referenspunkter kunde hittas för detta ansikte: {e}",
+  "sc_target": "Måltton",
+  "sc_pick": "Välj färg …",
+  "sc_from_face": "Från ett annat ansikte …",
+  "sc_match": "Anpassning till måltonen %",
+  "sc_softness": "Kantmjukhet %",
+  "sc_brightness": "Ljusstyrka",
+  "sc_warmth": "Värme",
+  "sc_original": "Visa original",
+  "sc_reset": "Återställ",
+  "sc_apply": "Skriv till kopia …",
+  "sc_info": "Förskjutning: L {l}, a {a}, b {b}",
+  "sc_done": "Klart. Resultatet ligger i en kopia: {p}",
+  "sc_note": "Bara färgen på ansiktshuden förskjuts; porer och skäggstubb bevaras. Läppar, ögon och texturens alfakanal förblir oförändrade. Originalet ändras inte: resultatet skrivs till en kopia av ansiktet."
 }

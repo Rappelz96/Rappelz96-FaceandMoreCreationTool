@@ -853,5 +853,21 @@
   "lay_guides": "Hjelpelinjer",
   "lay_snap": "Fest til",
   "lay_grid": "Rutenett",
-  "lay_mirror": "Speilvendt kopi"
+  "lay_mirror": "Speilvendt kopi",
+  "sc_btn": "Hudtone og overgang …",
+  "sc_title": "Hudtone og overgang",
+  "sc_no_ref": "Fant ingen referansepunkter for dette ansiktet: {e}",
+  "sc_target": "Måltone",
+  "sc_pick": "Velg farge …",
+  "sc_from_face": "Fra et annet ansikt …",
+  "sc_match": "Tilpasning til måltone %",
+  "sc_softness": "Kantmykhet %",
+  "sc_brightness": "Lysstyrke",
+  "sc_warmth": "Varme",
+  "sc_original": "Vis original",
+  "sc_reset": "Tilbakestill",
+  "sc_apply": "Skriv til kopi …",
+  "sc_info": "Forskyvning: L {l}, a {a}, b {b}",
+  "sc_done": "Ferdig. Resultatet ligger i en kopi: {p}",
+  "sc_note": "Bare fargen på ansiktshuden forskyves; porer og skjeggstubber beholdes. Lepper, øyne og teksturens alfakanal forblir uendret. Originalen endres ikke: resultatet skrives til en kopi av ansiktet."
 }

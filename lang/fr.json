@@ -853,5 +853,21 @@
   "lay_guides": "Repères",
   "lay_snap": "Magnétisme",
   "lay_grid": "Grille",
-  "lay_mirror": "Copie miroir"
+  "lay_mirror": "Copie miroir",
+  "sc_btn": "Teint de peau et fondu …",
+  "sc_title": "Teint de peau et fondu",
+  "sc_no_ref": "Aucun point de référence trouvé pour ce visage : {e}",
+  "sc_target": "Teinte cible",
+  "sc_pick": "Choisir une couleur …",
+  "sc_from_face": "D’un autre visage …",
+  "sc_match": "Rapprochement de la teinte cible %",
+  "sc_softness": "Douceur des bords %",
+  "sc_brightness": "Luminosité",
+  "sc_warmth": "Chaleur",
+  "sc_original": "Afficher l’original",
+  "sc_reset": "Réinitialiser",
+  "sc_apply": "Écrire dans une copie …",
+  "sc_info": "Décalage : L {l}, a {a}, b {b}",
+  "sc_done": "Terminé. Le résultat est dans une copie : {p}",
+  "sc_note": "Seule la couleur de la peau du visage est décalée ; pores et barbe restent. Les lèvres, les yeux et le canal alpha de la texture ne changent pas. L’original n’est pas modifié : le résultat est écrit dans une copie du visage."
 }

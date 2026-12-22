@@ -853,5 +853,21 @@
   "lay_guides": "Vodila",
   "lay_snap": "Prilepi",
   "lay_grid": "Mreža",
-  "lay_mirror": "Zrcalna kopija"
+  "lay_mirror": "Zrcalna kopija",
+  "sc_btn": "Ton kože in prehod …",
+  "sc_title": "Ton kože in prehod",
+  "sc_no_ref": "Za ta obraz ni bilo mogoče določiti referenčnih točk: {e}",
+  "sc_target": "Ciljni ton",
+  "sc_pick": "Izberi barvo …",
+  "sc_from_face": "Z drugega obraza …",
+  "sc_match": "Približanje ciljnemu tonu %",
+  "sc_softness": "Mehkoba robov %",
+  "sc_brightness": "Svetlost",
+  "sc_warmth": "Toplina",
+  "sc_original": "Pokaži original",
+  "sc_reset": "Ponastavi",
+  "sc_apply": "Zapiši v kopijo …",
+  "sc_info": "Premik: L {l}, a {a}, b {b}",
+  "sc_done": "Končano. Rezultat je v kopiji: {p}",
+  "sc_note": "Premakne se le barva kože obraza; pore in strnišče ostanejo. Ustnice, oči in alfa kanal teksture ostanejo nespremenjeni. Original se ne spremeni: rezultat se zapiše v kopijo obraza."
 }

@@ -853,5 +853,21 @@
   "lay_guides": "Hjælpelinjer",
   "lay_snap": "Fastgør",
   "lay_grid": "Gitter",
-  "lay_mirror": "Spejlet kopi"
+  "lay_mirror": "Spejlet kopi",
+  "sc_btn": "Hudtone og overgang …",
+  "sc_title": "Hudtone og overgang",
+  "sc_no_ref": "Der kunne ikke findes referencepunkter for dette ansigt: {e}",
+  "sc_target": "Måltone",
+  "sc_pick": "Vælg farve …",
+  "sc_from_face": "Fra et andet ansigt …",
+  "sc_match": "Tilpasning til måltone %",
+  "sc_softness": "Kantbløde %",
+  "sc_brightness": "Lysstyrke",
+  "sc_warmth": "Varme",
+  "sc_original": "Vis original",
+  "sc_reset": "Nulstil",
+  "sc_apply": "Skriv til kopi …",
+  "sc_info": "Forskydning: L {l}, a {a}, b {b}",
+  "sc_done": "Færdig. Resultatet ligger i en kopi: {p}",
+  "sc_note": "Kun ansigtshudens farve forskydes; porer og skægstubbe bevares. Læber, øjne og teksturens alfakanal forbliver uændrede. Originalen ændres ikke: resultatet skrives til en kopi af ansigtet."
 }

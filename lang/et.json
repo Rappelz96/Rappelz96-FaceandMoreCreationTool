@@ -853,5 +853,21 @@
   "lay_guides": "Juhtjooned",
   "lay_snap": "Joonda",
   "lay_grid": "Ruudustik",
-  "lay_mirror": "Peegelkoopia"
+  "lay_mirror": "Peegelkoopia",
+  "sc_btn": "Nahatoon ja üleminek …",
+  "sc_title": "Nahatoon ja üleminek",
+  "sc_no_ref": "Selle näo jaoks ei leitud tugipunkte: {e}",
+  "sc_target": "Sihttoon",
+  "sc_pick": "Vali värv …",
+  "sc_from_face": "Teisest näost …",
+  "sc_match": "Sihttooni lähendamine %",
+  "sc_softness": "Servade pehmus %",
+  "sc_brightness": "Heledus",
+  "sc_warmth": "Soojus",
+  "sc_original": "Näita originaali",
+  "sc_reset": "Lähtesta",
+  "sc_apply": "Kirjuta koopiasse …",
+  "sc_info": "Nihe: L {l}, a {a}, b {b}",
+  "sc_done": "Valmis. Tulemus on koopias: {p}",
+  "sc_note": "Nihutatakse ainult näonaha värvi; poorid ja habemetüükad jäävad. Huuled, silmad ja tekstuuri alfakanal jäävad muutmata. Originaali ei muudeta: tulemus kirjutatakse näo koopiasse."
 }

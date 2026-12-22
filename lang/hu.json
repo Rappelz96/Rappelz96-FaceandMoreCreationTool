@@ -853,5 +853,21 @@
   "lay_guides": "Segédvonalak",
   "lay_snap": "Illesztés",
   "lay_grid": "Rács",
-  "lay_mirror": "Tükrözött másolat"
+  "lay_mirror": "Tükrözött másolat",
+  "sc_btn": "Bőrtónus és átmenet …",
+  "sc_title": "Bőrtónus és átmenet",
+  "sc_no_ref": "Ehhez az archoz nem találhatók referenciapontok: {e}",
+  "sc_target": "Célárnyalat",
+  "sc_pick": "Szín választása …",
+  "sc_from_face": "Másik arcról …",
+  "sc_match": "Közelítés a célárnyalathoz %",
+  "sc_softness": "Szélpuhaság %",
+  "sc_brightness": "Fényerő",
+  "sc_warmth": "Melegség",
+  "sc_original": "Eredeti mutatása",
+  "sc_reset": "Visszaállítás",
+  "sc_apply": "Írás másolatba …",
+  "sc_info": "Eltolás: L {l}, a {a}, b {b}",
+  "sc_done": "Kész. Az eredmény egy másolatban van: {p}",
+  "sc_note": "Csak az arcbőr színe tolódik el; a pórusok és a borosták megmaradnak. Az ajkak, a szemek és a textúra alfacsatornája változatlan marad. Az eredeti nem módosul: az eredmény az arc másolatába íródik."
 }

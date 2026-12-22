@@ -853,5 +853,21 @@
   "lay_guides": "Apuviivat",
   "lay_snap": "Kohdista",
   "lay_grid": "Ruudukko",
-  "lay_mirror": "Peilattu kopio"
+  "lay_mirror": "Peilattu kopio",
+  "sc_btn": "Ihon sävy ja häivytys …",
+  "sc_title": "Ihon sävy ja häivytys",
+  "sc_no_ref": "Tälle kasvolle ei löytynyt vertailupisteitä: {e}",
+  "sc_target": "Tavoitesävy",
+  "sc_pick": "Valitse väri …",
+  "sc_from_face": "Toisesta kasvosta …",
+  "sc_match": "Sovitus tavoitesävyyn %",
+  "sc_softness": "Reunan pehmeys %",
+  "sc_brightness": "Kirkkaus",
+  "sc_warmth": "Lämpö",
+  "sc_original": "Näytä alkuperäinen",
+  "sc_reset": "Nollaa",
+  "sc_apply": "Kirjoita kopioon …",
+  "sc_info": "Siirtymä: L {l}, a {a}, b {b}",
+  "sc_done": "Valmis. Tulos on kopiossa: {p}",
+  "sc_note": "Vain kasvojen ihon väriä siirretään; huokoset ja parransänki säilyvät. Huulet, silmät ja tekstuurin alfakanava pysyvät ennallaan. Alkuperäistä ei muuteta: tulos kirjoitetaan kasvojen kopioon."
 }
