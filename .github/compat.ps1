@@ -14,7 +14,8 @@ foreach ($tag in 'v0.44-beta','v0.45','v0.45.1','v0.48','v0.49','v0.49.1','v0.49
     } else {
         $out = python (Join-Path $root 'tools/install_update.py') $Package --root $root 2>&1
     }
-    $ok = $LASTEXITCODE -eq 0 -and (Select-String -LiteralPath (Join-Path $root 'FaceForge.pyw') -SimpleMatch "VERSION = '0.65.0'" -Quiet)
+    $expected = (Select-String -LiteralPath 'FaceForge.pyw' -Pattern "^VERSION = '([^']+)'").Matches[0].Groups[1].Value
+    $ok = $LASTEXITCODE -eq 0 -and (Select-String -LiteralPath (Join-Path $root 'FaceForge.pyw') -SimpleMatch "VERSION = '$expected'" -Quiet)
     if ($ok) { Write-Host "OK   $tag" }
     else {
         $failed += $tag

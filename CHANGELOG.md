@@ -1,3 +1,10 @@
+# v0.66.0b1 (Beta)
+
+- Neu: Augen-Kalibrierung auf eigenem Augenmodell (Verknüpfen, Spiegeln, Mitteln, Undo/Redo, Diagnose) mit 3D-Ansichtsfenster; Cyber-Blue-Theme; 3D-Viewport-Overlay; Foto-Hilfslinien; Dashboard; Export-Prüfung; Textur-Studio; Miniface-Studio; alle neuen Texte in 27 Sprachen.
+- New: eye calibration on its own eye model (link, mirror, average, undo/redo, diagnosis) with a 3D view window; Cyber Blue theme; 3D viewport overlay; photo guides; dashboard; export check; Texture Studio; Miniface Studio; all new texts in 27 languages.
+- Nicht enthalten / not included: Haar-Spiegeln (blockiert), Spieltest der neuen Funktionen (auf Augen-Achsen begrenzt).
+
+
 # v0.65.1b6 (Beta)
 
 - Neu: **Team zuweisen …** im Rechtsklick-Menü der Fotoliste. Team-ID (nur Ziffern) und Teamname werden vom Nutzer eingetragen und pro Spieler-ID in `Data/face-teams.json` gespeichert; bekannte Teams stehen nach Team-ID sortiert zur Auswahl. Neue Spalte „Team“ in Fotoliste und Export-Seite.
