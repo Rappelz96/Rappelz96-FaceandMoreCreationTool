@@ -47,5 +47,20 @@ class MinifaceStudioTests(unittest.TestCase):
             self.assertFalse(os.path.exists(str(path) + '.tmp'))
 
 
+
+
+class KeepPersonTests(unittest.TestCase):
+    def test_stray_blob_is_removed_and_nearby_part_kept(self):
+        from faceforge.exports import keep_person
+        alpha = np.zeros((200, 300), np.uint8)
+        alpha[50:150, 50:120] = 255          # person
+        alpha[60:70, 123:130] = 255          # strand 3 px from the person: kept
+        alpha[40:180, 250:290] = 255         # far blob: removed
+        out = keep_person(alpha, (80, 100))
+        self.assertEqual(int(out[100, 270]), 0)
+        self.assertEqual(int(out[100, 80]), 255)
+        self.assertEqual(int(out[65, 126]), 255)
+
+
 if __name__ == '__main__':
     unittest.main()

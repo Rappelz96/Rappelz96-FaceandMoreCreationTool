@@ -28,6 +28,22 @@ def cutout(photo):
     return (lab > 0).astype(np.uint8) * 255
 
 
+def keep_person(alpha, point, gap=6):
+    """Keep only the connected part of the mask that contains `point` (x, y); stray blobs are removed.
+    Parts separated by at most `gap` pixels count as connected (hair strands, ears)."""
+    from PIL import ImageDraw
+    alpha = np.asarray(alpha)
+    h, w = alpha.shape
+    mask = Image.fromarray(((alpha > 0) * 255).astype(np.uint8))
+    if gap:
+        mask = mask.filter(ImageFilter.MaxFilter(2 * gap + 1))
+    x, y = min(max(int(round(point[0])), 0), w - 1), min(max(int(round(point[1])), 0), h - 1)
+    if mask.getpixel((x, y)) == 0:
+        return alpha                              # the face point is not on the mask: change nothing
+    ImageDraw.floodfill(mask, (x, y), 128)        # the connected part around the point
+    return np.where(np.asarray(mask) == 128, alpha, 0).astype(np.uint8)
+
+
 def miniface(photo, L, size=MINI_SIZE, alpha=None, zoom=1.0, dx=0.0, dy=0.0):
     """RGBA miniface (PIL) from an RGB uint8 photo and its landmarks L.
 
@@ -35,6 +51,7 @@ def miniface(photo, L, size=MINI_SIZE, alpha=None, zoom=1.0, dx=0.0, dy=0.0):
     photo = np.ascontiguousarray(np.asarray(photo)[..., :3], np.uint8)
     if alpha is None:
         alpha = cutout(photo)
+    alpha = keep_person(alpha, L[1, :2])
     fh = float(np.linalg.norm(L[10, :2] - L[152, :2]))
     side = 2.4 * fh / zoom                       # head and shoulders
     cx = float(L[1, 0]) + dx * side

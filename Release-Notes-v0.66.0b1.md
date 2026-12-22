@@ -1,6 +1,6 @@
 # FaceForge v0.66.0b1 – Beta 1 (Complete 3D Studio, erste Stufe)
 
-**Dies ist eine Beta.** Neue Funktionen sind getestet, aber bis auf die Augen-Achsen **nicht im Spiel geprüft**.
+**Dies ist eine Beta.** Im Spiel bestätigt (Face 125831): Augen-Achsen X/Y, Textur-Import des Textur-Studios, Miniface-Datei. Alles andere ist getestet, aber **nicht im Spiel geprüft**.
 
 ## Neu
 - **Augen-Kalibrierung:** Editor neu auf einem Augenmodell: Rechts/Links verknüpfen, Spiegeln, Mitteln, Rückgängig/Wiederholen (Strg+Z/Y), laufende Diagnose, Achsenbeschriftung (Höhe / Tiefe / Abstand). Schrittweite 0,005. Neues Fenster **3D-Ansicht …** mit fünf Ansichten (vorn, Seite, schräg, rechtes, linkes Auge).
@@ -14,16 +14,16 @@
 - Neue Texte in allen 27 Sprachen (Übersetzungen nicht muttersprachlich geprüft).
 
 ## Bekannte Grenzen
-- Augen: Die Richtung der X-Achse (vermutlich „nach oben“) ist nicht bestätigt; Y (nach hinten) und Z (seitlich, gespiegelt) sind im Spiel an einem Face beobachtet.
+- Augen: X = oben und Y = nach hinten sind im Spiel bestätigt; Z (seitlich, gespiegelt) ist aus Bildern abgeleitet.
 - Haar-Spiegeln ist **nicht** enthalten (Bart und Haar teilen Vertices und Knochen; Zuordnung nicht belegt).
-- PNG-Import und Miniface-Speichern sind im Spiel nicht geprüft; Block-Kompression rauscht beim Neu-Kodieren leicht.
+- PNG-Import und Miniface-Datei sind im Spiel bestätigt; Block-Kompression rauscht beim Neu-Kodieren leicht. Das Miniface-Fenster mit Foto statt Render ist im Spiel nicht geprüft.
 
 ## Installation
 - **Einstellungen → FaceForge-Updates**. Vorher Faces sichern.
 
 # FaceForge v0.66.0b1 – Beta 1 (Complete 3D Studio, first stage)
 
-**This is a beta.** New features are tested, but apart from the eye axes **not verified in game**.
+**This is a beta.** Verified in game (face 125831): eye axes X/Y, the Texture Studio's texture import, the miniface file. Everything else is tested but **not verified in game**.
 
 ## New
 - **Eye calibration:** editor rebuilt on an eye model: link right/left, mirror, average, undo/redo (Ctrl+Z/Y), live diagnosis, axis labels (height / depth / distance). Step 0.005. New **3D view …** window with five views (front, side, angled, right eye, left eye).
@@ -37,9 +37,9 @@
 - New texts in all 27 languages (translations not reviewed by native speakers).
 
 ## Known limits
-- Eyes: the direction of the X axis (probably "up") is unconfirmed; Y (backward) and Z (lateral, mirrored) were observed in game on one face.
+- Eyes: X = up and Y = backward are verified in game; Z (lateral, mirrored) is inferred from pictures.
 - Hair mirroring is **not** included (beard and hair share vertices and bones; assignment not verified).
-- PNG import and miniface saving are not verified in game; re-encoding block compression adds slight noise.
+- PNG import and the miniface file are verified in game; re-encoding block compression adds slight noise. The Miniface Studio window with a photo instead of a render is not verified in game.
 
 ## Installation
 - **Settings → FaceForge updates**. Back up your faces first.
