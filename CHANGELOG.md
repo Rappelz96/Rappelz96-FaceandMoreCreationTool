@@ -1,3 +1,8 @@
+# v0.69.1 (Stable Release)
+
+- Neu: schärfere 3D-Ansicht (Nachrendern in Stufen, Einstellung Schnell/Ausgewogen/Höchste Qualität), optionale Grafikkarten-Beschleunigung (moderngl, CPU-Rückfall), Hilfe-Knopf und elf neue Befehle, Ein-Klick-Anpassung immer verfügbar, Hautton aus dem Foto, Foto-Details, flache Glanzkarte, Hauptfenster ohne Scrollen.
+- New: sharper 3D view (staged re-render, Fast/Balanced/Highest setting), optional graphics-card acceleration (moderngl, CPU fallback), help button and eleven new commands, one-click fit always available, skin tone from the photo, photo detail, flat gloss map, main window without scrolling.
+
 # v0.69.0 (Stable Release)
 
 - Neu: Vergleichsansicht mit Passungswert, Knochenstruktur, Gesichtsdritteln und Symmetrie, Kopfsuche und „Als Basis-Kopf übernehmen“. Foto zu Face: Oberlippen-/Kinnbart erkannt, Bartfarbe aus dem Foto (bei eigener Bart-Textur), Hautporen, kräftigere Brauen.
