@@ -137,7 +137,7 @@ HAIR_COLOURS = {'schwarz': (20, 18, 17), 'dunkelbraun': (45, 33, 25), 'braun': (
                 'hellblond': (215, 192, 145), 'rot': (135, 66, 34), 'grau': (140, 137, 132)}
 
 
-HAIR_SKIN_RATIO = 0.55   # dark hair is at most this bright (luminance) relative to the skin next to it
+HAIR_SKIN_RATIO = 0.40   # dark hair is at most this bright (luminance) relative to the skin next to it
 
 
 def hair_below_skin(colour, skin):
