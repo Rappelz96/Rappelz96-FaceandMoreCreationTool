@@ -1,0 +1,135 @@
+"""Texture Studio window: texture list, channel view, before/after slider, PNG export and import into a copy."""
+import tkinter as tk
+from tkinter import filedialog, messagebox, ttk
+from pathlib import Path
+
+from PIL import ImageTk
+
+from . import texture_studio as ts
+
+
+class TextureStudio:
+    SIZE = 512
+
+    def __init__(self, parent, translate, face_dir, original_dir=None):
+        self.t = translate
+        self.face_dir = Path(face_dir)
+        self.original_dir = Path(original_dir) if original_dir and Path(original_dir).is_dir() else None
+        self.win = tk.Toplevel(parent)
+        self.win.title(self.t('tex_title'))
+        self.win.transient(parent)
+        self.textures = ts.list_textures(self.face_dir)
+        side = ttk.Frame(self.win, padding=8)
+        side.pack(side='left', fill='y')
+        self.listbox = tk.Listbox(side, width=26, height=14, exportselection=False)
+        for stem, _ in self.textures:
+            self.listbox.insert('end', stem)
+        self.listbox.pack(fill='y')
+        self.listbox.bind('<<ListboxSelect>>', lambda _e: self.refresh())
+        self.info = ttk.Label(side, wraplength=200, justify='left')
+        self.info.pack(fill='x', pady=4)
+        ttk.Label(side, text=self.t('tex_channel')).pack(anchor='w')
+        self.channel = ttk.Combobox(side, state='readonly', values=[c.upper() for c in ts.CHANNELS], width=8)
+        self.channel.current(0)
+        self.channel.pack(anchor='w')
+        self.channel.bind('<<ComboboxSelected>>', lambda _e: self.refresh())
+        self.split = tk.DoubleVar(value=0.0)
+        self.slider = ttk.Scale(side, from_=0, to=1, variable=self.split, command=lambda _v: self.refresh())
+        if self.original_dir:
+            ttk.Label(side, text=self.t('tex_before_after')).pack(anchor='w', pady=(8, 0))
+            self.slider.pack(fill='x')
+        ttk.Button(side, text=self.t('tex_export'), command=self.export).pack(fill='x', pady=(10, 2))
+        ttk.Button(side, text=self.t('tex_import'), command=self.import_copy).pack(fill='x')
+        ttk.Label(side, text=self.t('tex_note'), wraplength=200, justify='left', foreground='#888888').pack(
+            fill='x', pady=8)
+        main = ttk.Frame(self.win)
+        main.pack(side='left', fill='both', expand=True)
+        self.view = ttk.Label(main)
+        self.view.pack(padx=8, pady=8)
+        self.strip = ttk.Frame(main)
+        self.strip.pack(fill='x', padx=8, pady=(0, 8))
+        self.thumbs = []
+        for index, (stem, path) in enumerate(self.textures):
+            try:
+                from pesfmt.ftex import Ftex
+                small = ts.channel_image(Ftex.read(path).image(), 'rgba')
+                small.thumbnail((72, 72))
+                photo = ImageTk.PhotoImage(small, master=self.win)
+            except Exception:
+                continue
+            self.thumbs.append(photo)
+            cell = ttk.Frame(self.strip)
+            cell.pack(side='left', padx=3)
+            button = ttk.Button(cell, image=photo, style='Icon.TButton', command=lambda i=index: self.select(i))
+            button.pack()
+            ttk.Label(cell, text=stem.replace('_alp', '')[:12]).pack()
+        if self.textures:
+            self.listbox.selection_set(0)
+            self.refresh()
+
+    def select(self, index):
+        self.listbox.selection_clear(0, 'end')
+        self.listbox.selection_set(index)
+        self.refresh()
+
+    def current(self):
+        sel = self.listbox.curselection()
+        return self.textures[sel[0]] if sel else None
+
+    def refresh(self):
+        item = self.current()
+        if not item:
+            return
+        stem, path = item
+        try:
+            meta = ts.describe(path)
+            from pesfmt.ftex import Ftex
+            image = Ftex.read(path).image()
+            shown = ts.channel_image(image, self.channel.get().lower())
+            before = next((p for p in (self.original_dir / 'sourceimages' / '#windx11' / (stem + '.ftex'),
+                                       self.original_dir / (stem + '.ftex')) if p.is_file()), None) \
+                if self.original_dir else None
+            if before and self.split.get() > 0:
+                other = ts.channel_image(Ftex.read(before).image(), self.channel.get().lower())
+                if other.size == shown.size:
+                    shown = ts.compare_image(other, shown, self.split.get())
+            self.info.configure(text=f"{stem}.ftex\n{meta['width']} × {meta['height']} · {meta['mips']} mips · fmt {meta['format']}")
+            shown.thumbnail((self.SIZE, self.SIZE))
+            self.photo = ImageTk.PhotoImage(shown, master=self.win)
+            self.view.configure(image=self.photo)
+        except Exception as error:
+            self.info.configure(text=f'{stem}: {error}')
+
+    def export(self):
+        item = self.current()
+        if not item:
+            return
+        target = filedialog.asksaveasfilename(parent=self.win, defaultextension='.png', initialfile=item[0] + '.png',
+                                              filetypes=[('PNG', '*.png')])
+        if not target:
+            return
+        try:
+            Path(target).unlink(missing_ok=True)         # the dialog already asked about replacing
+            ts.export_png(item[1], target)
+            messagebox.showinfo(self.t('tex_title'), self.t('tex_exported', p=target), parent=self.win)
+        except Exception as error:
+            messagebox.showerror(self.t('tex_title'), str(error), parent=self.win)
+
+    def import_copy(self):
+        item = self.current()
+        if not item:
+            return
+        png = filedialog.askopenfilename(parent=self.win, filetypes=[('PNG', '*.png')])
+        if not png:
+            return
+        folder = filedialog.askdirectory(parent=self.win, title=self.t('tex_import_to'))
+        if not folder:
+            return
+        destination = Path(folder) / self.face_dir.name
+        try:
+            written = ts.import_png(self.face_dir, item[0], png, destination)
+            messagebox.showinfo(self.t('tex_title'), self.t('tex_imported', p=str(destination)), parent=self.win)
+        except ValueError as error:
+            messagebox.showerror(self.t('tex_title'), self.t('tex_size', e=str(error)), parent=self.win)
+        except Exception as error:
+            messagebox.showerror(self.t('tex_title'), str(error), parent=self.win)

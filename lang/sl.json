@@ -735,5 +735,16 @@
   "ec_replace": "{id}: bo zamenjan ({path}); stara različica ostane ob njem kot mapa .backup",
   "ec_inside": "{id}: cilj je v izvorni mapi obraza",
   "ec_no_write": "V cilj ni mogoče pisati: {path}",
-  "ec_more": "… in še {n}"
+  "ec_more": "… in še {n}",
+  "tex_title": "Studio tekstur",
+  "tex_btn": "Studio tekstur …",
+  "tex_channel": "Kanal",
+  "tex_before_after": "Pred / po",
+  "tex_export": "Izvozi kot PNG",
+  "tex_import": "Uvozi PNG v kopijo",
+  "tex_import_to": "Ciljna mapa za kopijo obraza",
+  "tex_exported": "Izvoženo: {p}",
+  "tex_imported": "Kopija zapisana: {p}\nOriginal ni spremenjen.",
+  "tex_size": "PNG ima drugo velikost: {e}",
+  "tex_note": "Kanali so prikazani surovo kot R/G/B/A, brez razlage. Uvoz piše samo v kopijo in samo v enaki velikosti. V igri ni preverjeno."
 }

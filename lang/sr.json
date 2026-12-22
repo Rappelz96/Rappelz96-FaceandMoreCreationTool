@@ -735,5 +735,16 @@
   "ec_replace": "{id}: biće zamijenjeno ({path}); stara verzija ostaje pored kao folder .backup",
   "ec_inside": "{id}: odredište je unutar izvornog foldera lica",
   "ec_no_write": "Odredište nije moguće upisati: {path}",
-  "ec_more": "… i još {n}"
+  "ec_more": "… i još {n}",
+  "tex_title": "Studio tekstura",
+  "tex_btn": "Studio tekstura …",
+  "tex_channel": "Kanal",
+  "tex_before_after": "Prije / poslije",
+  "tex_export": "Izvezi kao PNG",
+  "tex_import": "Uvezi PNG u kopiju",
+  "tex_import_to": "Odredišni folder za kopiju lica",
+  "tex_exported": "Izvezeno: {p}",
+  "tex_imported": "Kopija zapisana: {p}\nOriginal nije promijenjen.",
+  "tex_size": "PNG ima drugu veličinu: {e}",
+  "tex_note": "Kanali se prikazuju sirovo kao R/G/B/A, bez tumačenja. Uvoz piše samo u kopiju i samo iste veličine. Nije provjereno u igri."
 }

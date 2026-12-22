@@ -735,5 +735,16 @@
   "ec_replace": "{id}: se reemplazará ({path}); la versión anterior queda al lado como carpeta .backup",
   "ec_inside": "{id}: el destino está dentro de la carpeta de origen de la cara",
   "ec_no_write": "El destino no se puede escribir: {path}",
-  "ec_more": "… y {n} más"
+  "ec_more": "… y {n} más",
+  "tex_title": "Estudio de texturas",
+  "tex_btn": "Estudio de texturas …",
+  "tex_channel": "Canal",
+  "tex_before_after": "Antes / después",
+  "tex_export": "Exportar como PNG",
+  "tex_import": "Importar PNG en una copia",
+  "tex_import_to": "Carpeta de destino para la copia de la cara",
+  "tex_exported": "Exportado: {p}",
+  "tex_imported": "Copia escrita: {p}\nEl original no se modificó.",
+  "tex_size": "El PNG tiene otro tamaño: {e}",
+  "tex_note": "Los canales se muestran en bruto como R/G/B/A, sin interpretar. La importación solo escribe en una copia y solo con el mismo tamaño. No verificado en el juego."
 }

@@ -735,5 +735,16 @@
   "ec_replace": "{id}: bude nahradené ({path}); stará verzia zostane vedľa ako priečinok .backup",
   "ec_inside": "{id}: cieľ leží v zdrojovom priečinku tváre",
   "ec_no_write": "Do cieľa sa nedá zapisovať: {path}",
-  "ec_more": "… a ďalších {n}"
+  "ec_more": "… a ďalších {n}",
+  "tex_title": "Textúrové štúdio",
+  "tex_btn": "Textúrové štúdio …",
+  "tex_channel": "Kanál",
+  "tex_before_after": "Pred / po",
+  "tex_export": "Exportovať ako PNG",
+  "tex_import": "Importovať PNG do kópie",
+  "tex_import_to": "Cieľový priečinok pre kópiu tváre",
+  "tex_exported": "Exportované: {p}",
+  "tex_imported": "Kópia zapísaná: {p}\nOriginál sa nezmenil.",
+  "tex_size": "PNG má inú veľkosť: {e}",
+  "tex_note": "Kanály sa zobrazujú surovo ako R/G/B/A, bez výkladu. Import zapisuje len do kópie a len v rovnakej veľkosti. V hre neoverené."
 }

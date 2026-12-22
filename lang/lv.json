@@ -735,5 +735,16 @@
   "ec_replace": "{id}: tiks aizstāts ({path}); vecā versija paliek blakus kā .backup mape",
   "ec_inside": "{id}: mērķis atrodas sejas avota mapē",
   "ec_no_write": "Mērķī nevar rakstīt: {path}",
-  "ec_more": "… un vēl {n}"
+  "ec_more": "… un vēl {n}",
+  "tex_title": "Tekstūru studija",
+  "tex_btn": "Tekstūru studija …",
+  "tex_channel": "Kanāls",
+  "tex_before_after": "Pirms / pēc",
+  "tex_export": "Eksportēt kā PNG",
+  "tex_import": "Importēt PNG kopijā",
+  "tex_import_to": "Sejas kopijas mērķa mape",
+  "tex_exported": "Eksportēts: {p}",
+  "tex_imported": "Kopija ierakstīta: {p}\nOriģināls netika mainīts.",
+  "tex_size": "PNG ir cits izmērs: {e}",
+  "tex_note": "Kanāli tiek rādīti neapstrādāti kā R/G/B/A, bez skaidrojuma. Imports raksta tikai kopijā un tikai tāda paša izmēra. Spēlē nepārbaudīts."
 }

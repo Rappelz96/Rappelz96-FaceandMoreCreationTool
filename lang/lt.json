@@ -735,5 +735,16 @@
   "ec_replace": "{id}: bus pakeista ({path}); senoji versija liks šalia kaip .backup aplankas",
   "ec_inside": "{id}: paskirties vieta yra veido šaltinio aplanke",
   "ec_no_write": "Į paskirties vietą rašyti negalima: {path}",
-  "ec_more": "… ir dar {n}"
+  "ec_more": "… ir dar {n}",
+  "tex_title": "Tekstūrų studija",
+  "tex_btn": "Tekstūrų studija …",
+  "tex_channel": "Kanalas",
+  "tex_before_after": "Prieš / po",
+  "tex_export": "Eksportuoti kaip PNG",
+  "tex_import": "Importuoti PNG į kopiją",
+  "tex_import_to": "Veido kopijos paskirties aplankas",
+  "tex_exported": "Eksportuota: {p}",
+  "tex_imported": "Kopija įrašyta: {p}\nOriginalas nepakeistas.",
+  "tex_size": "PNG kitokio dydžio: {e}",
+  "tex_note": "Kanalai rodomi neapdoroti kaip R/G/B/A, be aiškinimo. Importas rašo tik į kopiją ir tik to paties dydžio. Žaidime nepatikrinta."
 }

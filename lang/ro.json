@@ -735,5 +735,16 @@
   "ec_replace": "{id}: va fi înlocuit ({path}); versiunea veche rămâne alături ca folder .backup",
   "ec_inside": "{id}: destinația se află în folderul sursă al feței",
   "ec_no_write": "Destinația nu poate fi scrisă: {path}",
-  "ec_more": "… și încă {n}"
+  "ec_more": "… și încă {n}",
+  "tex_title": "Studio de texturi",
+  "tex_btn": "Studio de texturi …",
+  "tex_channel": "Canal",
+  "tex_before_after": "Înainte / după",
+  "tex_export": "Exportă ca PNG",
+  "tex_import": "Importă PNG într-o copie",
+  "tex_import_to": "Folder țintă pentru copia feței",
+  "tex_exported": "Exportat: {p}",
+  "tex_imported": "Copie scrisă: {p}\nOriginalul nu a fost modificat.",
+  "tex_size": "PNG-ul are altă dimensiune: {e}",
+  "tex_note": "Canalele sunt afișate brut ca R/G/B/A, fără interpretare. Importul scrie doar într-o copie și doar la aceeași dimensiune. Neverificat în joc."
 }

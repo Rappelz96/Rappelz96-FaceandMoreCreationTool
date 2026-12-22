@@ -735,5 +735,16 @@
   "ec_replace": "{id} : sera remplacé ({path}) ; l'ancienne version reste à côté dans un dossier .backup",
   "ec_inside": "{id} : la destination se trouve dans le dossier source du visage",
   "ec_no_write": "Destination non inscriptible : {path}",
-  "ec_more": "… et {n} autres"
+  "ec_more": "… et {n} autres",
+  "tex_title": "Studio de textures",
+  "tex_btn": "Studio de textures …",
+  "tex_channel": "Canal",
+  "tex_before_after": "Avant / après",
+  "tex_export": "Exporter en PNG",
+  "tex_import": "Importer un PNG dans une copie",
+  "tex_import_to": "Dossier de destination pour la copie du visage",
+  "tex_exported": "Exporté : {p}",
+  "tex_imported": "Copie écrite : {p}\nL'original n'a pas été modifié.",
+  "tex_size": "Le PNG a une autre taille : {e}",
+  "tex_note": "Les canaux sont affichés bruts en R/V/B/A, sans interprétation. L'import n'écrit que dans une copie et à la même taille. Non vérifié en jeu."
 }

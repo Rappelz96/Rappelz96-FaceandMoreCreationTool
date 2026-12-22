@@ -735,5 +735,16 @@
   "ec_replace": "{id}: asendatakse ({path}); vana versioon jääb kõrvale .backup-kaustana",
   "ec_inside": "{id}: sihtkoht asub näo lähtekaustas",
   "ec_no_write": "Sihtkohta ei saa kirjutada: {path}",
-  "ec_more": "… ja veel {n}"
+  "ec_more": "… ja veel {n}",
+  "tex_title": "Tekstuuristuudio",
+  "tex_btn": "Tekstuuristuudio …",
+  "tex_channel": "Kanal",
+  "tex_before_after": "Enne / pärast",
+  "tex_export": "Ekspordi PNG-na",
+  "tex_import": "Impordi PNG koopiasse",
+  "tex_import_to": "Näokoopia sihtkaust",
+  "tex_exported": "Eksporditud: {p}",
+  "tex_imported": "Koopia kirjutatud: {p}\nOriginaali ei muudetud.",
+  "tex_size": "PNG-l on teine suurus: {e}",
+  "tex_note": "Kanaleid näidatakse toorelt kui R/G/B/A, ilma tõlgendamata. Import kirjutab ainult koopiasse ja ainult sama suurusega. Mängus kontrollimata."
 }

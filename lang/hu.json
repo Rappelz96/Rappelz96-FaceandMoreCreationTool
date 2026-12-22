@@ -735,5 +735,16 @@
   "ec_replace": "{id}: le lesz cserélve ({path}); a régi változat .backup mappaként mellette marad",
   "ec_inside": "{id}: a cél az arc forrásmappájában van",
   "ec_no_write": "A cél nem írható: {path}",
-  "ec_more": "… és még {n}"
+  "ec_more": "… és még {n}",
+  "tex_title": "Textúrastúdió",
+  "tex_btn": "Textúrastúdió …",
+  "tex_channel": "Csatorna",
+  "tex_before_after": "Előtte / utána",
+  "tex_export": "Exportálás PNG-ként",
+  "tex_import": "PNG importálása másolatba",
+  "tex_import_to": "Az arcmásolat célmappája",
+  "tex_exported": "Exportálva: {p}",
+  "tex_imported": "Másolat kiírva: {p}\nAz eredeti nem változott.",
+  "tex_size": "A PNG mérete eltér: {e}",
+  "tex_note": "A csatornák nyersen jelennek meg R/G/B/A-ként, értelmezés nélkül. Az import csak másolatba ír, és csak azonos méretben. Játékban nem ellenőrizve."
 }

@@ -735,5 +735,16 @@
   "ec_replace": "{id}: bude nahrazeno ({path}); stará verze zůstane vedle jako složka .backup",
   "ec_inside": "{id}: cíl leží ve zdrojové složce obličeje",
   "ec_no_write": "Cíl není zapisovatelný: {path}",
-  "ec_more": "… a dalších {n}"
+  "ec_more": "… a dalších {n}",
+  "tex_title": "Texturové studio",
+  "tex_btn": "Texturové studio …",
+  "tex_channel": "Kanál",
+  "tex_before_after": "Před / po",
+  "tex_export": "Exportovat jako PNG",
+  "tex_import": "Importovat PNG do kopie",
+  "tex_import_to": "Cílová složka pro kopii obličeje",
+  "tex_exported": "Exportováno: {p}",
+  "tex_imported": "Kopie zapsána: {p}\nOriginál nebyl změněn.",
+  "tex_size": "PNG má jinou velikost: {e}",
+  "tex_note": "Kanály se zobrazují syrově jako R/G/B/A, bez výkladu. Import zapisuje jen do kopie a jen ve stejné velikosti. Ve hře neověřeno."
 }

@@ -735,5 +735,16 @@
   "ec_replace": "{id}: verrà sostituito ({path}); la vecchia versione resta accanto come cartella .backup",
   "ec_inside": "{id}: la destinazione si trova nella cartella di origine del volto",
   "ec_no_write": "Destinazione non scrivibile: {path}",
-  "ec_more": "… e altri {n}"
+  "ec_more": "… e altri {n}",
+  "tex_title": "Studio texture",
+  "tex_btn": "Studio texture …",
+  "tex_channel": "Canale",
+  "tex_before_after": "Prima / dopo",
+  "tex_export": "Esporta come PNG",
+  "tex_import": "Importa PNG in una copia",
+  "tex_import_to": "Cartella di destinazione per la copia del volto",
+  "tex_exported": "Esportato: {p}",
+  "tex_imported": "Copia scritta: {p}\nL'originale non è stato modificato.",
+  "tex_size": "Il PNG ha una dimensione diversa: {e}",
+  "tex_note": "I canali sono mostrati grezzi come R/G/B/A, senza interpretazione. L'importazione scrive solo in una copia e solo con la stessa dimensione. Non verificato nel gioco."
 }

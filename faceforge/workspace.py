@@ -137,6 +137,7 @@ class Workspace:
         self.texture.pack(fill='x')
         self.selection_info = ttk.Label(right, wraplength=280, justify='left')
         self.selection_info.pack(fill='x', pady=4)
+        ttk.Button(right, text=self.t('tex_btn'), command=self.open_texture_studio).pack(fill='x', pady=(0, 4))
         self.build_adjust(right)
         self.info = tk.Text(right, wrap='word', state='disabled', width=30)
         self.info.pack(fill='both', expand=True)
@@ -831,6 +832,13 @@ class Workspace:
             self.future = self.pool.submit(self.render, self.folder, None if self.stale else self.scene, self.camera, size, self.mode, self.scene_factory, index, self.light_dir,
                                     self.compare.get(), self.original)
         self.tick = self.win.after(30, self.poll)
+
+    def open_texture_studio(self):
+        if getattr(self, 'studio', None) is not None and self.studio.win.winfo_exists():
+            self.studio.win.lift()
+            return
+        from .texture_studio_ui import TextureStudio
+        self.studio = TextureStudio(self.win, self.t, self.folder, self.folder.parent / '_original' / self.folder.name)
 
     def texture_preview(self, _event):
         if self.scene and self.parts.curselection():

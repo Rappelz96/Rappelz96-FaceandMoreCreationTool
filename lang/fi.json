@@ -735,5 +735,16 @@
   "ec_replace": "{id}: korvataan ({path}); vanha versio jää viereen .backup-kansiona",
   "ec_inside": "{id}: kohde on kasvojen lähdekansion sisällä",
   "ec_no_write": "Kohteeseen ei voi kirjoittaa: {path}",
-  "ec_more": "… ja {n} muuta"
+  "ec_more": "… ja {n} muuta",
+  "tex_title": "Tekstuuristudio",
+  "tex_btn": "Tekstuuristudio …",
+  "tex_channel": "Kanava",
+  "tex_before_after": "Ennen / jälkeen",
+  "tex_export": "Vie PNG:nä",
+  "tex_import": "Tuo PNG kopioon",
+  "tex_import_to": "Kasvokopion kohdekansio",
+  "tex_exported": "Viety: {p}",
+  "tex_imported": "Kopio kirjoitettu: {p}\nAlkuperäistä ei muutettu.",
+  "tex_size": "PNG:n koko on eri: {e}",
+  "tex_note": "Kanavat näytetään raakoina R/G/B/A ilman tulkintaa. Tuonti kirjoittaa vain kopioon ja vain samassa koossa. Ei vahvistettu pelissä."
 }

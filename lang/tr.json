@@ -735,5 +735,16 @@
   "ec_replace": "{id}: değiştirilecek ({path}); eski sürüm yanında .backup klasörü olarak kalır",
   "ec_inside": "{id}: hedef yüzün kaynak klasörünün içinde",
   "ec_no_write": "Hedefe yazılamıyor: {path}",
-  "ec_more": "… ve {n} tane daha"
+  "ec_more": "… ve {n} tane daha",
+  "tex_title": "Doku stüdyosu",
+  "tex_btn": "Doku stüdyosu …",
+  "tex_channel": "Kanal",
+  "tex_before_after": "Önce / sonra",
+  "tex_export": "PNG olarak dışa aktar",
+  "tex_import": "PNG'yi kopyaya içe aktar",
+  "tex_import_to": "Yüz kopyası için hedef klasör",
+  "tex_exported": "Dışa aktarıldı: {p}",
+  "tex_imported": "Kopya yazıldı: {p}\nOrijinal değiştirilmedi.",
+  "tex_size": "PNG farklı boyutta: {e}",
+  "tex_note": "Kanallar yorumlanmadan ham R/G/B/A olarak gösterilir. İçe aktarma yalnızca kopyaya ve yalnızca aynı boyutta yazar. Oyunda doğrulanmadı."
 }

@@ -735,5 +735,16 @@
   "ec_replace": "{id}: será substituído ({path}); a versão antiga fica ao lado como pasta .backup",
   "ec_inside": "{id}: o destino está dentro da pasta de origem do rosto",
   "ec_no_write": "O destino não é gravável: {path}",
-  "ec_more": "… e mais {n}"
+  "ec_more": "… e mais {n}",
+  "tex_title": "Estúdio de texturas",
+  "tex_btn": "Estúdio de texturas …",
+  "tex_channel": "Canal",
+  "tex_before_after": "Antes / depois",
+  "tex_export": "Exportar como PNG",
+  "tex_import": "Importar PNG numa cópia",
+  "tex_import_to": "Pasta de destino para a cópia do rosto",
+  "tex_exported": "Exportado: {p}",
+  "tex_imported": "Cópia gravada: {p}\nO original não foi alterado.",
+  "tex_size": "O PNG tem outro tamanho: {e}",
+  "tex_note": "Os canais são mostrados em bruto como R/G/B/A, sem interpretação. A importação só grava numa cópia e só com o mesmo tamanho. Não verificado no jogo."
 }

@@ -735,5 +735,16 @@
   "ec_replace": "{id}: bliver erstattet ({path}); den gamle version bliver ved siden af som .backup-mappe",
   "ec_inside": "{id}: målet ligger i ansigtets kildemappe",
   "ec_no_write": "Målet kan ikke skrives til: {path}",
-  "ec_more": "… og {n} flere"
+  "ec_more": "… og {n} flere",
+  "tex_title": "Teksturstudie",
+  "tex_btn": "Teksturstudie …",
+  "tex_channel": "Kanal",
+  "tex_before_after": "Før / efter",
+  "tex_export": "Eksportér som PNG",
+  "tex_import": "Importér PNG i en kopi",
+  "tex_import_to": "Målmappe til ansigtets kopi",
+  "tex_exported": "Eksporteret: {p}",
+  "tex_imported": "Kopi skrevet: {p}\nOriginalen er ikke ændret.",
+  "tex_size": "PNG'en har en anden størrelse: {e}",
+  "tex_note": "Kanaler vises rå som R/G/B/A uden fortolkning. Import skriver kun i en kopi og kun i samme størrelse. Ikke verificeret i spillet."
 }

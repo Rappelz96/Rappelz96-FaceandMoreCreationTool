@@ -735,5 +735,16 @@
   "ec_replace": "{id}: wordt vervangen ({path}); de oude versie blijft ernaast staan als .backup-map",
   "ec_inside": "{id}: doel ligt in de bronmap van het gezicht",
   "ec_no_write": "Doel is niet beschrijfbaar: {path}",
-  "ec_more": "… en nog {n}"
+  "ec_more": "… en nog {n}",
+  "tex_title": "Texturenstudio",
+  "tex_btn": "Texturenstudio …",
+  "tex_channel": "Kanaal",
+  "tex_before_after": "Voor / na",
+  "tex_export": "Exporteren als PNG",
+  "tex_import": "PNG importeren in een kopie",
+  "tex_import_to": "Doelmap voor de kopie van het gezicht",
+  "tex_exported": "Geëxporteerd: {p}",
+  "tex_imported": "Kopie geschreven: {p}\nHet origineel is niet gewijzigd.",
+  "tex_size": "De PNG heeft een andere grootte: {e}",
+  "tex_note": "Kanalen worden ruw getoond als R/G/B/A, zonder interpretatie. Import schrijft alleen naar een kopie en alleen bij dezelfde grootte. Niet in het spel gecontroleerd."
 }
