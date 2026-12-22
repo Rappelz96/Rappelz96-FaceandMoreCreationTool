@@ -849,5 +849,9 @@
   "mb_r_bad_number": "número inválido",
   "mb_r_exists": "já existe",
   "mb_r_cancelled": "cancelado",
-  "mb_r_no_face": "nenhum rosto encontrado na foto"
+  "mb_r_no_face": "nenhum rosto encontrado na foto",
+  "lay_guides": "Guias",
+  "lay_snap": "Ajustar",
+  "lay_grid": "Grelha",
+  "lay_mirror": "Cópia espelhada"
 }

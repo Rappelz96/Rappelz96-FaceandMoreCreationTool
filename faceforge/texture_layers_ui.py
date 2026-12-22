@@ -47,6 +47,20 @@ class LayerStudio:
         self.blend.bind('<<ComboboxSelected>>', lambda _e: self.changed())
         self.enabled = tk.BooleanVar(value=True)
         ttk.Checkbutton(side, text=self.t('lay_on'), variable=self.enabled, command=self.changed).pack(anchor='w')
+        guides = ttk.Frame(side)
+        guides.pack(fill='x', pady=(4, 0))
+        self.show_guides = tk.BooleanVar(value=True)
+        self.snap_on = tk.BooleanVar(value=True)
+        ttk.Checkbutton(guides, text=self.t('lay_guides'), variable=self.show_guides, command=self.refresh).pack(side='left')
+        ttk.Checkbutton(guides, text=self.t('lay_snap'), variable=self.snap_on).pack(side='left', padx=(8, 0))
+        grid = ttk.Frame(side)
+        grid.pack(fill='x')
+        ttk.Label(grid, text=self.t('lay_grid')).pack(side='left')
+        self.grid_n = ttk.Combobox(grid, state='readonly', width=4, values=[str(n) for n in tl.GRID_CHOICES])
+        self.grid_n.current(1)
+        self.grid_n.pack(side='left', padx=4)
+        self.grid_n.bind('<<ComboboxSelected>>', lambda _e: self.refresh())
+        ttk.Button(grid, text=self.t('lay_mirror'), command=self.mirror).pack(side='left', fill='x', expand=True)
         row = ttk.Frame(side)
         row.pack(fill='x', pady=(8, 0))
         ttk.Button(row, text=self.t('lay_save'), command=self.save).pack(side='left', fill='x', expand=True)
@@ -118,11 +132,43 @@ class LayerStudio:
     def drag(self, event):
         layer = self.selected()
         if layer and self.base:
-            layer.x = min(max(event.x / self.base.width, 0), 1)
-            layer.y = min(max(event.y / self.base.height, 0), 1)
+            n, on = self.divisions(), bool(self.snap_on.get())
+            layer.x = tl.snap(min(max(event.x / self.base.width, 0), 1), n, on)
+            layer.y = tl.snap(min(max(event.y / self.base.height, 0), 1), n, on)
             self.vars['x'].set(layer.x)
             self.vars['y'].set(layer.y)
             self.refresh()
+
+    def divisions(self):
+        return tl.GRID_CHOICES[max(0, self.grid_n.current())]
+
+    def mirror(self):
+        """Add a mirrored copy of the selected layer on the other side of the centre axis."""
+        layer = self.selected()
+        if not layer:
+            return
+        self.layers.append(tl.mirrored(layer))
+        self.listbox.insert('end', Path(layer.path).name)
+        self.listbox.selection_clear(0, 'end')
+        self.listbox.selection_set('end')
+        self.load_controls()
+        self.refresh()
+
+    def draw_guides(self, size):
+        """Helper lines on the preview only; they are never part of the composite that gets applied."""
+        xs, ys = tl.guide_lines(size, self.divisions())
+        centre = round(size[0] / 2)
+        for x in xs:
+            self.view.create_line(x, 0, x, size[1], fill='#ff4040' if x == centre else '#40c0ff',
+                                  dash=() if x == centre else (2, 4))
+        for y in ys:
+            self.view.create_line(0, y, size[0], y, fill='#40c0ff', dash=(2, 4))
+        layer = self.selected()
+        if layer and layer.path in self.images:
+            corners = tl.outline(self.images[layer.path], layer, size)
+            self.view.create_polygon(*[c for pt in corners for c in pt], outline='#ffd000', fill='', width=2)
+            self.view.create_oval(layer.x * size[0] - 3, layer.y * size[1] - 3,
+                                  layer.x * size[0] + 3, layer.y * size[1] + 3, outline='#ffd000')
 
     def refresh(self):
         if not self.base:
@@ -132,6 +178,8 @@ class LayerStudio:
         self.view.configure(width=shown.width, height=shown.height)
         self.view.delete('all')
         self.view.create_image(0, 0, anchor='nw', image=self.photo)
+        if self.show_guides.get():
+            self.draw_guides(shown.size)
 
     def save(self):
         target = filedialog.asksaveasfilename(parent=self.win, defaultextension='.json', filetypes=[('JSON', '*.json')])

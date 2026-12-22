@@ -849,5 +849,9 @@
   "mb_r_bad_number": "érvénytelen szám",
   "mb_r_exists": "már létezik",
   "mb_r_cancelled": "megszakítva",
-  "mb_r_no_face": "a fotón nem található arc"
+  "mb_r_no_face": "a fotón nem található arc",
+  "lay_guides": "Segédvonalak",
+  "lay_snap": "Illesztés",
+  "lay_grid": "Rács",
+  "lay_mirror": "Tükrözött másolat"
 }

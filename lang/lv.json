@@ -849,5 +849,9 @@
   "mb_r_bad_number": "nederīgs skaitlis",
   "mb_r_exists": "jau pastāv",
   "mb_r_cancelled": "atcelts",
-  "mb_r_no_face": "foto nav atrasta seja"
+  "mb_r_no_face": "foto nav atrasta seja",
+  "lay_guides": "Palīglīnijas",
+  "lay_snap": "Piesaistīt",
+  "lay_grid": "Režģis",
+  "lay_mirror": "Spoguļkopija"
 }

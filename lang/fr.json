@@ -849,5 +849,9 @@
   "mb_r_bad_number": "nombre invalide",
   "mb_r_exists": "existe déjà",
   "mb_r_cancelled": "annulé",
-  "mb_r_no_face": "aucun visage trouvé dans la photo"
+  "mb_r_no_face": "aucun visage trouvé dans la photo",
+  "lay_guides": "Repères",
+  "lay_snap": "Magnétisme",
+  "lay_grid": "Grille",
+  "lay_mirror": "Copie miroir"
 }

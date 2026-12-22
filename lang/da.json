@@ -849,5 +849,9 @@
   "mb_r_bad_number": "ugyldigt tal",
   "mb_r_exists": "findes allerede",
   "mb_r_cancelled": "afbrudt",
-  "mb_r_no_face": "intet ansigt fundet i fotoet"
+  "mb_r_no_face": "intet ansigt fundet i fotoet",
+  "lay_guides": "Hjælpelinjer",
+  "lay_snap": "Fastgør",
+  "lay_grid": "Gitter",
+  "lay_mirror": "Spejlet kopi"
 }

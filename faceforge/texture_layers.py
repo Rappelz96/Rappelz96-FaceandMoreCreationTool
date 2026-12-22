@@ -26,6 +26,7 @@ class Layer:
     opacity: float = 1.0
     blend: str = 'normal'
     enabled: bool = True
+    flip: bool = False      # mirrored left-right before rotating
 
 
 def load_png(path):
@@ -40,9 +41,53 @@ def place(layer_image, layer, size):
     w = max(1, int(round(layer_image.width * factor)))
     h = max(1, int(round(layer_image.height * factor)))
     moved = layer_image.resize((w, h), Image.LANCZOS)
+    if layer.flip:
+        moved = moved.transpose(Image.FLIP_LEFT_RIGHT)
     if layer.rotation % 360:
         moved = moved.rotate(layer.rotation, expand=True, resample=Image.BICUBIC)
     return moved, (int(round(layer.x * width - moved.width / 2)), int(round(layer.y * height - moved.height / 2)))
+
+
+GRID_CHOICES = (4, 8, 16)
+
+
+def guide_lines(size, divisions=8):
+    """Preview-only helper lines for a texture of `size`: (vertical x positions, horizontal y positions) in pixels.
+    The centre line (x = width / 2) is always included; it is the usual mirror axis of a face texture."""
+    width, height = size
+    divisions = max(1, int(divisions))
+    xs = sorted({round(width * i / divisions) for i in range(divisions + 1)} | {round(width / 2)})
+    ys = sorted({round(height * i / divisions) for i in range(divisions + 1)})
+    return xs, ys
+
+
+def snap(value, divisions=8, enabled=True, tolerance=0.012):
+    """Pull a 0..1 position onto the nearest grid line when it is within `tolerance`; otherwise unchanged."""
+    if not enabled:
+        return value
+    nearest = round(value * divisions) / divisions
+    return nearest if abs(value - nearest) <= tolerance else value
+
+
+def outline(layer_image, layer, size):
+    """The four corners (pixels in texture space, clockwise from top-left) of the placed layer, including scale and
+    rotation, independent of how transparent the PNG is."""
+    import math
+    width, height = size
+    factor = layer.scale * width / 1024.0
+    half_w, half_h = layer_image.width * factor / 2, layer_image.height * factor / 2
+    angle = math.radians(layer.rotation)
+    cos, sin = math.cos(angle), math.sin(angle)
+    cx, cy = layer.x * width, layer.y * height
+    # texture y points down; the rotation is counter-clockwise on screen (same as PIL's rotate)
+    return [(cx + dx * cos + dy * sin, cy - dx * sin + dy * cos)
+            for dx, dy in ((-half_w, -half_h), (half_w, -half_h), (half_w, half_h), (-half_w, half_h))]
+
+
+def mirrored(layer):
+    """A copy of the layer on the opposite side of the centre axis (x -> 1 - x, rotation reversed, image flipped)."""
+    from dataclasses import replace
+    return replace(layer, flip=not layer.flip, x=1.0 - layer.x, rotation=(-layer.rotation) % 360 if layer.rotation % 360 else 0.0)
 
 
 def render(base, layers, images):

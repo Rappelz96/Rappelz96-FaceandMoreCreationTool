@@ -849,5 +849,9 @@
   "mb_r_bad_number": "neplatné číslo",
   "mb_r_exists": "již existuje",
   "mb_r_cancelled": "zrušeno",
-  "mb_r_no_face": "na fotce nenalezen obličej"
+  "mb_r_no_face": "na fotce nenalezen obličej",
+  "lay_guides": "Pomocné čáry",
+  "lay_snap": "Přichytávat",
+  "lay_grid": "Mřížka",
+  "lay_mirror": "Zrcadlová kopie"
 }

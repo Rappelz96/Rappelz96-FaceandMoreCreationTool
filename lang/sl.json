@@ -849,5 +849,9 @@
   "mb_r_bad_number": "neveljavno število",
   "mb_r_exists": "že obstaja",
   "mb_r_cancelled": "preklicano",
-  "mb_r_no_face": "na fotografiji ni najdenega obraza"
+  "mb_r_no_face": "na fotografiji ni najdenega obraza",
+  "lay_guides": "Vodila",
+  "lay_snap": "Prilepi",
+  "lay_grid": "Mreža",
+  "lay_mirror": "Zrcalna kopija"
 }

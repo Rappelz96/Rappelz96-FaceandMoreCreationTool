@@ -849,5 +849,9 @@
   "mb_r_bad_number": "ogiltigt tal",
   "mb_r_exists": "finns redan",
   "mb_r_cancelled": "avbrutet",
-  "mb_r_no_face": "inget ansikte hittades i fotot"
+  "mb_r_no_face": "inget ansikte hittades i fotot",
+  "lay_guides": "Hjälplinjer",
+  "lay_snap": "Fäst",
+  "lay_grid": "Rutnät",
+  "lay_mirror": "Spegelvänd kopia"
 }

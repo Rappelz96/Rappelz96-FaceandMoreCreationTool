@@ -849,5 +849,9 @@
   "mb_r_bad_number": "netinkamas skaičius",
   "mb_r_exists": "jau yra",
   "mb_r_cancelled": "nutraukta",
-  "mb_r_no_face": "nuotraukoje veido nerasta"
+  "mb_r_no_face": "nuotraukoje veido nerasta",
+  "lay_guides": "Pagalbinės linijos",
+  "lay_snap": "Prilipdyti",
+  "lay_grid": "Tinklelis",
+  "lay_mirror": "Veidrodinė kopija"
 }

@@ -140,8 +140,12 @@ Offen vor dem Bauen: wie der Editor die 29 Werte heute auf ein Face schreibt (Fa
 ## Phase 14 – Ebenen-Studio für Texturen (IMPLEMENTED, TESTED, IN-GAME VERIFIED: Ebenen sichtbar)
 - `faceforge/texture_layers.py` (Logik: Layer, render, save/load JSON, apply_to_copy über `texture_studio.import_png`), `texture_layers_ui.py` (Fenster, Maus-Verschieben, Live-Vorschau), Knopf `lay_btn` auf der 3D-Seite. 19 Texte `lay_*` × 27 Sprachen, 5 Tests (inkl. echte Textur von Face 125831 in eine Kopie).
 - Nur RGB wird überblendet; der Alphakanal der Textur bleibt unverändert, weil seine Bedeutung je Textur verschieden ist (nichts erfunden). Mischmodi: Normal, Multiplizieren.
-- Grenzen: Platzierung nur in Texturkoordinaten (kein direktes Malen auf dem 3D-Kopf), keine UV-Hilfslinien, keine Gruppen/Masken. Spieltest mit sichtbarem Tattoo steht aus.
+- Grenzen: Platzierung nur in Texturkoordinaten (kein direktes Malen auf dem 3D-Kopf), keine Gruppen/Masken. Spieltest mit sichtbarem Tattoo steht aus.
 - Spieltest 2026-12-22 (Face 125831 über Game Center installiert, danach rückgängig, Mod wie vorher): Ring+Kreuz auf der Stirn und Naht auf der Wange sind im Spiel sichtbar (Nutzerbestätigung). Ob die Lage exakt der Textur-Vorschau entspricht, wurde nicht ausdrücklich bestätigt.
+
+### UV-Hilfslinien im Ebenen-Studio (IMPLEMENTED, TESTED, IN-GAME NOT VERIFIED)
+- Nur Vorschau, nie Teil des angewendeten Ergebnisses: Raster (4/8/16) mit roter Mittellinie, gelber Umriss der gewählten Ebene (Skalierung und Drehung), Einrasten auf Rasterlinien, „Spiegelkopie“ (x → 1−x, Drehung umgekehrt, Bild gespiegelt). Neues Layer-Feld `flip`; alte Ebenen-JSONs laden weiter.
+- 4 Texte `lay_*` × 27 Sprachen (25 maschinell übersetzt, nicht muttersprachlich geprüft), 6 Tests (`tests/test_uv_guides.py`). Nicht gebaut: echte UV-Karte des Meshes; die Linien sind ein Texturraster, keine Kopf-UV-Inseln. Fenster nicht mit echter Textur von Hand durchgeklickt.
 
 ## Phase 15 – Miniface-Stapel (IMPLEMENTED, TESTED)
 - `faceforge/miniface_batch.py`, `miniface_batch_ui.py`; Knopf `mb_btn` auf der Export-Seite. CSV `id;foto;zoom;dx;dy` (Trennzeichen ; oder ,, Kopfzeile optional, Zoom/Versatz geklammert), Vorlage, Überspringen/Ersetzen (Sicherung durch `miniface_studio.save`), Bericht je Zeile, Abbrechen. 18 Texte `mb_*` × 27 Sprachen, 4 Tests (mit simulierter Gesichtserkennung). Das erzeugte Format ist das im Spiel bestätigte Miniface-Format. Echter Lauf mit mehreren Fotos steht aus.

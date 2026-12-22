@@ -849,5 +849,9 @@
   "mb_r_bad_number": "geçersiz sayı",
   "mb_r_exists": "zaten var",
   "mb_r_cancelled": "iptal edildi",
-  "mb_r_no_face": "fotoğrafta yüz bulunamadı"
+  "mb_r_no_face": "fotoğrafta yüz bulunamadı",
+  "lay_guides": "Kılavuz çizgileri",
+  "lay_snap": "Yapıştır",
+  "lay_grid": "Izgara",
+  "lay_mirror": "Aynalı kopya"
 }

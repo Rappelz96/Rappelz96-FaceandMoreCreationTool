@@ -849,5 +849,9 @@
   "mb_r_bad_number": "neispravan broj",
   "mb_r_exists": "već postoji",
   "mb_r_cancelled": "prekinuto",
-  "mb_r_no_face": "na fotografiji nije pronađeno lice"
+  "mb_r_no_face": "na fotografiji nije pronađeno lice",
+  "lay_guides": "Pomoćne linije",
+  "lay_snap": "Prianjanje",
+  "lay_grid": "Mreža",
+  "lay_mirror": "Zrcalna kopija"
 }

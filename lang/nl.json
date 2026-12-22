@@ -849,5 +849,9 @@
   "mb_r_bad_number": "ongeldig getal",
   "mb_r_exists": "bestaat al",
   "mb_r_cancelled": "geannuleerd",
-  "mb_r_no_face": "geen gezicht gevonden in de foto"
+  "mb_r_no_face": "geen gezicht gevonden in de foto",
+  "lay_guides": "Hulplijnen",
+  "lay_snap": "Magnetisch",
+  "lay_grid": "Raster",
+  "lay_mirror": "Gespiegelde kopie"
 }

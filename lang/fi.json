@@ -849,5 +849,9 @@
   "mb_r_bad_number": "virheellinen luku",
   "mb_r_exists": "on jo olemassa",
   "mb_r_cancelled": "peruutettu",
-  "mb_r_no_face": "kuvasta ei löytynyt kasvoja"
+  "mb_r_no_face": "kuvasta ei löytynyt kasvoja",
+  "lay_guides": "Apuviivat",
+  "lay_snap": "Kohdista",
+  "lay_grid": "Ruudukko",
+  "lay_mirror": "Peilattu kopio"
 }

@@ -849,5 +849,9 @@
   "mb_r_bad_number": "nieprawidłowa liczba",
   "mb_r_exists": "już istnieje",
   "mb_r_cancelled": "anulowano",
-  "mb_r_no_face": "na zdjęciu nie znaleziono twarzy"
+  "mb_r_no_face": "na zdjęciu nie znaleziono twarzy",
+  "lay_guides": "Linie pomocnicze",
+  "lay_snap": "Przyciągaj",
+  "lay_grid": "Siatka",
+  "lay_mirror": "Kopia lustrzana"
 }

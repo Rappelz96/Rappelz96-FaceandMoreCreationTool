@@ -849,5 +849,9 @@
   "mb_r_bad_number": "vigane arv",
   "mb_r_exists": "on juba olemas",
   "mb_r_cancelled": "katkestatud",
-  "mb_r_no_face": "fotolt ei leitud nägu"
+  "mb_r_no_face": "fotolt ei leitud nägu",
+  "lay_guides": "Juhtjooned",
+  "lay_snap": "Joonda",
+  "lay_grid": "Ruudustik",
+  "lay_mirror": "Peegelkoopia"
 }

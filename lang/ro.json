@@ -849,5 +849,9 @@
   "mb_r_bad_number": "număr nevalid",
   "mb_r_exists": "există deja",
   "mb_r_cancelled": "anulat",
-  "mb_r_no_face": "nu s-a găsit nicio față în fotografie"
+  "mb_r_no_face": "nu s-a găsit nicio față în fotografie",
+  "lay_guides": "Linii ajutătoare",
+  "lay_snap": "Fixează",
+  "lay_grid": "Grilă",
+  "lay_mirror": "Copie în oglindă"
 }

@@ -849,5 +849,9 @@
   "mb_r_bad_number": "ugyldig tall",
   "mb_r_exists": "finnes allerede",
   "mb_r_cancelled": "avbrutt",
-  "mb_r_no_face": "fant ikke noe ansikt i bildet"
+  "mb_r_no_face": "fant ikke noe ansikt i bildet",
+  "lay_guides": "Hjelpelinjer",
+  "lay_snap": "Fest til",
+  "lay_grid": "Rutenett",
+  "lay_mirror": "Speilvendt kopi"
 }
