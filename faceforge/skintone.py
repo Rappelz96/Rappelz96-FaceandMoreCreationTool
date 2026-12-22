@@ -131,6 +131,8 @@ RING_KEEP = 0.1       # share of the lightness above that which is kept
 RING_RADIUS = 0.085   # reach round the lid, in texture units
 RING_CHROMA = 0.3     # share of the colour distance to the skin median (beyond RING_FREE) that is kept
 RING_FREE = 10.0
+RING_HUE = 0.9        # pull of the colour (Lab a/b) in the ring towards the skin's typical colour, lightness stays
+RING_HUE_KEEP = 0.3   # share of the local colour deviation that stays on top (texture)
 
 
 def calm_eye_surround(texture, ref_uv):
@@ -168,3 +170,28 @@ def calm_eye_surround(texture, ref_uv):
     lab[..., 1:] = lab[..., 1:] * (1 - hot) + (med + vec * scale[..., None]) * hot
     rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     return rgba, {'changed': round(changed, 2)}
+
+
+def match_eye_hue(texture, ref_uv):
+    """The band over the eyes stays orange against the greyer skin around it even when it is no brighter (seen in the
+    game).  Pull the colour (Lab a/b) in the whole brow/lid ring towards the skin's typical colour; lightness stays.
+    Run it on the finished skin texture.  Returns an RGBA uint8 array."""
+    import cv2
+    from .skinlight import _blob
+    rgba = np.array(texture, np.uint8)
+    h, w = rgba.shape[:2]
+    rgb = rgba[..., :3].astype(np.float32) / 255.0
+    small = _lab(cv2.resize(rgb, (WORK, WORK), interpolation=cv2.INTER_AREA))
+    mask = face_weights(WORK, ref_uv) > 0.5
+    if mask.sum() < 200:
+        return rgba
+    med = np.array([np.median(small[..., c][mask]) for c in (1, 2)], np.float32)
+    ring = np.zeros((h, w), np.float32)
+    for key in ('brow_r', 'brow_l'):
+        u, v = ref_uv[key]
+        ring = np.maximum(ring, _blob((h, w), (u, v + 0.05), RING_RADIUS))
+    pull = np.clip(ring * 1.5, 0.0, 1.0)[..., None] * RING_HUE
+    lab = _lab(rgb)
+    lab[..., 1:] = lab[..., 1:] * (1 - pull) + (med + (lab[..., 1:] - med) * RING_HUE_KEEP) * pull
+    rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    return rgba

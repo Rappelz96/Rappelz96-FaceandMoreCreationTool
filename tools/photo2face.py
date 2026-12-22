@@ -523,6 +523,10 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
                                        photo_weight=np.asarray(dbg['weight'], np.float32) / 255.0
                                        if 'weight' in dbg else None)
             dbg['scalp_painted'] = painted
+    # last skin step: the colour of the band over the eyes to the skin's (lightness stays)
+    from faceforge.skintone import match_eye_hue
+    tex = Image.fromarray(match_eye_hue(np.asarray(tex), ref_uv), 'RGBA')
+    print(f"{pid}: Farbton an Brauen und Lidern zur Haut angeglichen", flush=True)
     from faceforge.skinstage import texture_stage
     dbg['skin_stage'], _ = texture_stage(tex, ref_uv)
     if dbg['skin_stage']:
