@@ -979,5 +979,7 @@
   "perf_view_quality": "Vue 3D",
   "perf_view_fast": "Rapide (fluide, moins nette)",
   "perf_view_balanced": "Équilibrée (plus nette après rotation)",
-  "perf_view_best": "Qualité maximale (rendu par étapes)"
+  "perf_view_best": "Qualité maximale (rendu par étapes)",
+  "hs_loading": "Chargement des aperçus … {a} / {b}",
+  "hs_calc": "Mise en place de la coiffure sur la tête …"
 }

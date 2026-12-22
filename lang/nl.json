@@ -979,5 +979,7 @@
   "perf_view_quality": "3D-weergave",
   "perf_view_fast": "Snel (vloeiend, minder scherp)",
   "perf_view_balanced": "Gebalanceerd (scherper na het draaien)",
-  "perf_view_best": "Hoogste kwaliteit (in stappen)"
+  "perf_view_best": "Hoogste kwaliteit (in stappen)",
+  "hs_loading": "Voorbeelden laden … {a} / {b}",
+  "hs_calc": "Kapsel op het hoofd zetten …"
 }

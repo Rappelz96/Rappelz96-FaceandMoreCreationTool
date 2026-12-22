@@ -979,5 +979,7 @@
   "perf_view_quality": "3D nézet",
   "perf_view_fast": "Gyors (folyamatos, kevésbé éles)",
   "perf_view_balanced": "Kiegyensúlyozott (forgatás után élesebb)",
-  "perf_view_best": "Legjobb minőség (lépésenként)"
+  "perf_view_best": "Legjobb minőség (lépésenként)",
+  "hs_loading": "Előnézetek betöltése … {a} / {b}",
+  "hs_calc": "A frizura a fejre kerül …"
 }

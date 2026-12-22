@@ -550,6 +550,8 @@ T = {
     'hs_no_library': ('Keine Bibliothek gefunden. Öffne einmal den Tab Assets und klicke auf Aktualisieren.', 'No library found. Open the Assets tab once and click Refresh.'),
     'hs_none_selected': ('Bitte zuerst eine Frisur wählen.', 'Please pick a hairstyle first.'),
     'hs_page': ('Seite {a}/{b} · {n} Frisuren', 'Page {a}/{b} · {n} hairstyles'),
+    'hs_loading': ('Vorschauen werden geladen … {a} / {b}', 'Loading previews … {a} / {b}'),
+    'hs_calc': ('Frisur wird auf den Kopf gesetzt …', 'Fitting the hairstyle onto the head …'),
     'hs_working': ('Wird berechnet …', 'Working …'),
     'hs_problem': ('Dieser Spender lässt sich nicht verwenden: {e}', 'This donor cannot be used: {e}'),
     'hs_done': ('Fertig. Das Ergebnis liegt in einer Kopie: {p}', 'Done. The result is in a copy: {p}'),

@@ -979,5 +979,7 @@
   "perf_view_quality": "Vista 3D",
   "perf_view_fast": "Rápida (fluida, menos nítida)",
   "perf_view_balanced": "Equilibrada (mais nítida após girar)",
-  "perf_view_best": "Qualidade máxima (em etapas)"
+  "perf_view_best": "Qualidade máxima (em etapas)",
+  "hs_loading": "A carregar pré-visualizações … {a} / {b}",
+  "hs_calc": "A colocar o penteado na cabeça …"
 }

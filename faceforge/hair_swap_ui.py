@@ -1,6 +1,8 @@
 """Hairstyle library window: pick a donor hairstyle, preview it on the open face, write the result into a copy."""
+import queue
 import shutil
 import tempfile
+import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import colorchooser, filedialog, messagebox, ttk
@@ -19,10 +21,13 @@ COLOUR_FILTERS = ('dark', 'brown', 'light', 'red', 'grey')
 
 
 class HairSwapWindow:
-    def __init__(self, parent, translate, face_dir):
+    def __init__(self, parent, translate, face_dir, report=None, cache=None):
+        """report(text, fraction): shows the progress on the page that opened the window (fraction None = busy, False =
+        finished); cache: the asset library folder (default: the program's own)."""
         self.t, self.face_dir = translate, Path(face_dir)
+        self.report = report or (lambda *_: None)
         self.lang = getattr(getattr(translate, '__self__', None), 'cfg', {}).get('lang', 'de')
-        self.cache = Path(hairmatch.ROOT) / 'cache' / 'asset-library'
+        self.cache = Path(cache) if cache else Path(hairmatch.ROOT) / 'cache' / 'asset-library'
         self.records = catalog.read_dict(self.cache / 'index.json')
         self.win = tk.Toplevel(parent)
         self.win.title(self.t('hs_title'))
@@ -43,11 +48,20 @@ class HairSwapWindow:
         entry = ttk.Entry(bar, textvariable=self.query, width=14)
         entry.pack(side='left')
         entry.bind('<KeyRelease>', lambda _e: self.filter_changed())
-        self.type_names = {self.t('hair_cat_all'): '',
-                           **{self.t('ab_beard' if k == 'beard' else 'hair_cat_' + k): k for k in HAIR_TYPES}}
-        self.type_box = self.dropdown(bar, self.type_names)
+        self.category = tk.StringVar(value='')
+        self.queue = queue.SimpleQueue()
+        self.generation = 0
+        self.busy = False
         self.colour_names = {self.t('hair_cat_all'): '', **{self.t('ab_' + k): k for k in COLOUR_FILTERS}}
         self.colour_box = self.dropdown(bar, self.colour_names)
+        self.chips = ttk.Frame(top)                 # one button per hairstyle category, with the number of styles
+        self.chips.pack(fill='x', pady=(6, 0))
+        self.chip_buttons = {}
+        for index, key in enumerate(('',) + tuple(HAIR_TYPES)):
+            button = ttk.Radiobutton(self.chips, style='Toolbutton', variable=self.category, value=key,
+                                     command=self.filter_changed)
+            button.grid(row=index // 5, column=index % 5, padx=2, pady=2, sticky='ew')
+            self.chip_buttons[key] = button
         self.grid = ttk.Frame(top)
         self.grid.pack(fill='both', expand=True, pady=6)
         nav = ttk.Frame(top)
@@ -56,6 +70,8 @@ class HairSwapWindow:
         self.page_label = ttk.Label(nav, text='')
         self.page_label.pack(side='left', expand=True)
         ttk.Button(nav, text='>', width=3, command=lambda: self.move(1)).pack(side='left')
+        self.progress = ttk.Progressbar(top, mode='determinate', maximum=1.0)
+        self.progress_text = ttk.Label(top, text='', style='Hint.TLabel')
         side = ttk.Frame(self.win, padding=8)
         side.pack(side='left', fill='y')
         self.view = tk.Label(side, width=48, height=22, relief='sunken')
@@ -85,10 +101,14 @@ class HairSwapWindow:
         ttk.Entry(saver, textvariable=self.preset_name, width=22).pack(side='left')
         ttk.Button(saver, text=self.t('hs_preset_save'), command=self.save_preset).pack(side='left', padx=2)
         self.refresh_presets()
-        ttk.Button(side, text=self.t('hs_write'), style='Accent.TButton', command=self.write).pack(fill='x', pady=2)
+        ttk.Button(side, text=self.t('hs_write'), command=self.write).pack(fill='x', pady=2)
+        ttk.Button(side, text='OK', style='Accent.TButton', command=lambda: self.write(close=True)).pack(fill='x', pady=2)
         ttk.Label(side, text=self.t('hs_note'), wraplength=340, justify='left', foreground='#888888').pack(fill='x', pady=6)
         if not self.records:
             self.info.configure(text=self.t('hs_no_library'))
+        self.cells = {}
+        self.count_chips()
+        self.win.after(50, self.poll)
         self.filter_changed()
 
     def dropdown(self, parent, names):
@@ -101,7 +121,7 @@ class HairSwapWindow:
     def donors(self):
         own = self.face_dir.name
         query = self.query.get().strip()
-        category = self.type_names.get(self.type_box.get(), '')
+        category = self.category.get()
         colour = self.colour_names.get(self.colour_box.get(), '')
         rows = [r for r in self.records.values()
                 if r.get('compatible') and 'hair_high.fmdl' in r.get('models', []) and r['id'] != own
@@ -112,6 +132,59 @@ class HairSwapWindow:
     def filter_changed(self):
         self.page = 0
         self.draw()
+
+    def count_chips(self):
+        """Write the number of available styles on every category button (colour and search ignored)."""
+        own = self.face_dir.name
+        usable = [r for r in self.records.values()
+                  if r.get('compatible') and 'hair_high.fmdl' in r.get('models', []) and r['id'] != own]
+        for key, button in self.chip_buttons.items():
+            name = self.t('hair_cat_all') if not key else self.t('ab_beard' if key == 'beard' else 'hair_cat_' + key)
+            number = len(usable) if not key else sum(1 for r in usable if catalog.matches(r, '', 'hair', key, '', {}))
+            button.configure(text=f'{name} ({number})')
+
+    # ----------------------------------------------------------- background work with a visible progress
+    def busy_state(self, text, fraction):
+        """Show progress under the grid and on the page that opened this window."""
+        if fraction is False:
+            self.progress.pack_forget()
+            self.progress_text.pack_forget()
+            self.progress.stop()
+        else:
+            if not self.progress.winfo_ismapped():
+                self.progress_text.pack(fill='x')
+                self.progress.pack(fill='x', pady=(0, 4))
+            if fraction is None:
+                self.progress.configure(mode='indeterminate')
+                self.progress.start(14)
+            else:
+                self.progress.stop()
+                self.progress.configure(mode='determinate', value=fraction)
+            self.progress_text.configure(text=text)
+        self.report(text, fraction)
+
+    def poll(self):
+        try:
+            while True:
+                kind, generation, *data = self.queue.get_nowait()
+                if kind == 'thumb' and generation == self.generation:
+                    index, image, done, total = data
+                    button = self.cells.get(index)
+                    if button is not None and button.winfo_exists():
+                        photo = ImageTk.PhotoImage(image.convert('RGBA').resize((THUMB, THUMB)) if image else
+                                                   Image.new('RGBA', (THUMB, THUMB), (60, 60, 60, 255)), master=self.win)
+                        self.photos.append(photo)
+                        button.configure(image=photo)
+                    if done >= total:
+                        self.busy_state('', False)
+                    else:
+                        self.busy_state(self.t('hs_loading', a=done, b=total), done / total)
+                elif kind == 'preview':
+                    self.preview_done(*data)
+        except queue.Empty:
+            pass
+        if self.win.winfo_exists():
+            self.win.after(50, self.poll)
 
     def move(self, offset):
         pages = max(1, -(-len(self.donors()) // PAGE))
@@ -126,13 +199,32 @@ class HairSwapWindow:
         for child in self.grid.winfo_children():
             child.destroy()
         self.photos = []
-        for index, record in enumerate(rows[self.page * PAGE:(self.page + 1) * PAGE]):
-            image = catalog.preview(record, 'hair', THUMB, self.cache)
-            photo = ImageTk.PhotoImage(image.convert('RGBA').resize((THUMB, THUMB)) if image else
-                                       Image.new('RGBA', (THUMB, THUMB), (60, 60, 60, 255)), master=self.win)
-            self.photos.append(photo)
-            ttk.Button(self.grid, image=photo, text=record['id'], compound='top',
-                       command=lambda r=record: self.select(r)).grid(row=index // COLUMNS, column=index % COLUMNS, padx=2, pady=2)
+        self.cells = {}
+        self.generation += 1
+        shown = rows[self.page * PAGE:(self.page + 1) * PAGE]
+        blank = ImageTk.PhotoImage(Image.new('RGBA', (THUMB, THUMB), (50, 54, 60, 255)), master=self.win)
+        self.photos.append(blank)
+        for index, record in enumerate(shown):
+            button = ttk.Button(self.grid, image=blank, text=record['id'], compound='top',
+                                command=lambda r=record: self.select(r))
+            button.grid(row=index // COLUMNS, column=index % COLUMNS, padx=2, pady=2)
+            self.cells[index] = button
+        if shown:
+            self.busy_state(self.t('hs_loading', a=0, b=len(shown)), 0.0)
+            threading.Thread(target=self.load_thumbnails, args=(self.generation, shown), daemon=True).start()
+        else:
+            self.busy_state('', False)
+
+    def load_thumbnails(self, generation, records):
+        """Worker thread: the previews of one page (from the cache, else rendered), reported one by one."""
+        for index, record in enumerate(records):
+            if generation != self.generation:
+                return
+            try:
+                image = catalog.preview(record, 'hair', THUMB, self.cache)
+            except Exception:  # noqa: BLE001 (an unreadable donor shows a grey tile)
+                image = None
+            self.queue.put(('thumb', generation, index, image, index + 1, len(records)))
 
     def select(self, record):
         self.selected = record
@@ -230,30 +322,44 @@ class HairSwapWindow:
         return hair_swap.swap_hair(self.face_dir, self.selected['path'], destination, ref_uv=self.ref(), **self.options())
 
     def preview(self):
-        if not self.ready():
+        """Compute the swapped face in a worker thread (the window stays usable, progress shows here and on the page)."""
+        if not self.ready() or self.busy:
             return
+        self.busy = True
         self.win.configure(cursor='watch')
         self.info.configure(text=self.t('hs_working'))
-        self.win.update_idletasks()
+        self.busy_state(self.t('hs_calc'), None)
+        options, donor = self.options(), self.selected['path']
+        threading.Thread(target=self.compute_preview, args=(donor, options), daemon=True).start()
+
+    def compute_preview(self, donor, options):
         scratch = Path(tempfile.mkdtemp(prefix='faceforge-hairswap-'))
         try:
-            folder = self.swap_into(scratch / self.face_dir.name)
+            folder = hair_swap.swap_hair(self.face_dir, donor, scratch / self.face_dir.name, ref_uv=self.ref(), **options)
             image = catalog.donor_thumbnail(folder, 360, scratch / 'thumb')
-            if image is not None:
-                self.preview_photo = ImageTk.PhotoImage(image.convert('RGBA'), master=self.win)
-                before = catalog.donor_thumbnail(self.face_dir, 360, scratch / 'before')
-                self.before_photo = ImageTk.PhotoImage(before.convert('RGBA'), master=self.win) if before is not None else None
-                self.showing_after = True
-                self.toggle.configure(state='normal' if self.before_photo is not None else 'disabled')
-                self.show()
-            self.info.configure(text=f"{self.selected['id']} · {self.t('ed_after')}")
+            before = catalog.donor_thumbnail(self.face_dir, 360, scratch / 'before') if image is not None else None
+            self.queue.put(('preview', 0, image, before, None))
         except Exception as error:  # noqa: BLE001 (unusable donors raise HairError)
-            self.info.configure(text=self.t('hs_problem', e=str(error)))
+            self.queue.put(('preview', 0, None, None, str(error)))
         finally:
-            self.win.configure(cursor='')
             shutil.rmtree(scratch, ignore_errors=True)
 
-    def write(self):
+    def preview_done(self, image, before, error):
+        self.busy = False
+        self.win.configure(cursor='')
+        self.busy_state('', False)
+        if error is not None:
+            self.info.configure(text=self.t('hs_problem', e=error))
+            return
+        if image is not None:
+            self.preview_photo = ImageTk.PhotoImage(image.convert('RGBA'), master=self.win)
+            self.before_photo = ImageTk.PhotoImage(before.convert('RGBA'), master=self.win) if before is not None else None
+            self.showing_after = True
+            self.toggle.configure(state='normal' if self.before_photo is not None else 'disabled')
+            self.show()
+        self.info.configure(text=f"{self.selected['id']} · {self.t('ed_after')}")
+
+    def write(self, close=False):
         if not self.ready():
             return
         folder = filedialog.askdirectory(parent=self.win, title=self.t('tex_import_to'))
@@ -265,7 +371,10 @@ class HairSwapWindow:
         try:
             self.swap_into(destination)
             messagebox.showinfo(self.t('hs_title'), self.t('hs_done', p=str(destination)), parent=self.win)
+            if close:
+                self.win.destroy()
         except Exception as error:  # noqa: BLE001
             messagebox.showerror(self.t('hs_title'), self.t('hs_problem', e=str(error)), parent=self.win)
         finally:
-            self.win.configure(cursor='')
+            if self.win.winfo_exists():
+                self.win.configure(cursor='')

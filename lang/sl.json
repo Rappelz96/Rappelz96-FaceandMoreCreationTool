@@ -979,5 +979,7 @@
   "perf_view_quality": "3D pogled",
   "perf_view_fast": "Hitro (tekoče, manj ostro)",
   "perf_view_balanced": "Uravnoteženo (ostreje po vrtenju)",
-  "perf_view_best": "Najvišja kakovost (po korakih)"
+  "perf_view_best": "Najvišja kakovost (po korakih)",
+  "hs_loading": "Nalaganje predogledov … {a} / {b}",
+  "hs_calc": "Pričeska se namešča na glavo …"
 }

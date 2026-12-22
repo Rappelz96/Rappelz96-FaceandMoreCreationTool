@@ -979,5 +979,7 @@
   "perf_view_quality": "Vista 3D",
   "perf_view_fast": "Veloce (fluida, meno nitida)",
   "perf_view_balanced": "Bilanciata (più nitida dopo la rotazione)",
-  "perf_view_best": "Massima qualità (a stadi)"
+  "perf_view_best": "Massima qualità (a stadi)",
+  "hs_loading": "Caricamento anteprime … {a} / {b}",
+  "hs_calc": "Applicazione dell’acconciatura alla testa …"
 }

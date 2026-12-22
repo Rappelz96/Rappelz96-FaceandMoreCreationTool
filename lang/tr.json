@@ -979,5 +979,7 @@
   "perf_view_quality": "3B görünüm",
   "perf_view_fast": "Hızlı (akıcı, daha az keskin)",
   "perf_view_balanced": "Dengeli (döndürdükten sonra daha keskin)",
-  "perf_view_best": "En yüksek kalite (aşamalı)"
+  "perf_view_best": "En yüksek kalite (aşamalı)",
+  "hs_loading": "Önizlemeler yükleniyor … {a} / {b}",
+  "hs_calc": "Saç modeli kafaya yerleştiriliyor …"
 }

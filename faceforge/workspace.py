@@ -125,8 +125,11 @@ class Workspace:
         ttk.Button(brush, text=self.t('sculpt_save'), command=self.save_sculpt).pack(side='right')
         ttk.Button(brush, text=self.t('sculpt_redo'), command=self.redo).pack(side='right', padx=4)
         ttk.Button(brush, text=self.t('sculpt_undo'), command=self.undo).pack(side='right')
-        self.status = ttk.Label(self.win, padding=5, style='Status.TLabel')
-        self.status.pack(side='bottom', fill='x')
+        bottom = ttk.Frame(self.win)
+        bottom.pack(side='bottom', fill='x')
+        self.busy_bar = ttk.Progressbar(bottom, mode='determinate', maximum=1.0, length=180)     # shown while something loads
+        self.status = ttk.Label(bottom, padding=5, style='Status.TLabel')
+        self.status.pack(side='left', fill='x', expand=True)
         left = ttk.Frame(self.win, padding=8, style='Card.TFrame')
         left.pack(side='left', fill='y')
         ttk.Button(left, text=self.t('ab_faces'), command=self.choose).pack(fill='x')
@@ -955,7 +958,24 @@ class Workspace:
             self.hair_swap.win.lift()
             return
         from .hair_swap_ui import HairSwapWindow
-        self.hair_swap = HairSwapWindow(self.win, self.t, self.folder)
+        self.hair_swap = HairSwapWindow(self.win, self.t, self.folder, report=self.show_progress)
+
+    def show_progress(self, text='', fraction=False):
+        """Loading progress on the 3D page: a text and a bar in the status line (fraction None = busy, False = done)."""
+        if fraction is False:
+            self.busy_bar.stop()
+            self.busy_bar.pack_forget()
+            self.status.configure(text=self.t('3d_compare_on') if self.compare.get() else str(self.folder))
+            return
+        if not self.busy_bar.winfo_ismapped():
+            self.busy_bar.pack(side='right', padx=8, pady=4)
+        if fraction is None:
+            self.busy_bar.configure(mode='indeterminate')
+            self.busy_bar.start(14)
+        else:
+            self.busy_bar.stop()
+            self.busy_bar.configure(mode='determinate', value=fraction)
+        self.status.configure(text=text)
 
     def open_photo_compare(self):
         if getattr(self, 'photo_compare', None) is not None and self.photo_compare.win.winfo_exists():

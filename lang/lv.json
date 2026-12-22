@@ -979,5 +979,7 @@
   "perf_view_quality": "3D skats",
   "perf_view_fast": "Ātrs (plūstošs, mazāk skaidrs)",
   "perf_view_balanced": "Sabalansēts (pēc pagriešanas skaidrāks)",
-  "perf_view_best": "Augstākā kvalitāte (pa posmiem)"
+  "perf_view_best": "Augstākā kvalitāte (pa posmiem)",
+  "hs_loading": "Priekšskatījumi tiek ielādēti … {a} / {b}",
+  "hs_calc": "Frizūra tiek uzlikta galvai …"
 }

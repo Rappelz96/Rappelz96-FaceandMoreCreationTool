@@ -979,5 +979,7 @@
   "perf_view_quality": "3D-vy",
   "perf_view_fast": "Snabb (flytande, mindre skarp)",
   "perf_view_balanced": "Balanserad (skarpare efter vridning)",
-  "perf_view_best": "Högsta kvalitet (i steg)"
+  "perf_view_best": "Högsta kvalitet (i steg)",
+  "hs_loading": "Läser in förhandsvisningar … {a} / {b}",
+  "hs_calc": "Frisyren sätts på huvudet …"
 }

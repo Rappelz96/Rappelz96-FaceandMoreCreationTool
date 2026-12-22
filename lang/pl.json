@@ -979,5 +979,7 @@
   "perf_view_quality": "Widok 3D",
   "perf_view_fast": "Szybki (płynny, mniej ostry)",
   "perf_view_balanced": "Zrównoważony (ostrzejszy po obrocie)",
-  "perf_view_best": "Najwyższa jakość (etapami)"
+  "perf_view_best": "Najwyższa jakość (etapami)",
+  "hs_loading": "Wczytywanie podglądów … {a} / {b}",
+  "hs_calc": "Fryzura jest nakładana na głowę …"
 }

@@ -979,5 +979,7 @@
   "perf_view_quality": "3D prikaz",
   "perf_view_fast": "Brzo (glatko, manje oštro)",
   "perf_view_balanced": "Uravnoteženo (oštrije nakon okretanja)",
-  "perf_view_best": "Najviši kvalitet (u koracima)"
+  "perf_view_best": "Najviši kvalitet (u koracima)",
+  "hs_loading": "Učitavanje pregleda … {a} / {b}",
+  "hs_calc": "Frizura se postavlja na glavu …"
 }

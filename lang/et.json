@@ -979,5 +979,7 @@
   "perf_view_quality": "3D-vaade",
   "perf_view_fast": "Kiire (sujuv, vähem terav)",
   "perf_view_balanced": "Tasakaalustatud (pärast pööramist teravam)",
-  "perf_view_best": "Parim kvaliteet (etappidena)"
+  "perf_view_best": "Parim kvaliteet (etappidena)",
+  "hs_loading": "Eelvaateid laaditakse … {a} / {b}",
+  "hs_calc": "Soeng pannakse peale …"
 }

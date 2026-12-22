@@ -979,5 +979,7 @@
   "perf_view_quality": "3D-visning",
   "perf_view_fast": "Hurtig (flydende, mindre skarp)",
   "perf_view_balanced": "Afbalanceret (skarpere efter drejning)",
-  "perf_view_best": "Højeste kvalitet (gentegnet i trin)"
+  "perf_view_best": "Højeste kvalitet (gentegnet i trin)",
+  "hs_loading": "Indlæser forhåndsvisninger … {a} / {b}",
+  "hs_calc": "Frisuren sættes på hovedet …"
 }

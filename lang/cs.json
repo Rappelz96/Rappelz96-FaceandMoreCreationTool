@@ -979,5 +979,7 @@
   "perf_view_quality": "3D zobrazení",
   "perf_view_fast": "Rychlé (plynulé, méně ostré)",
   "perf_view_balanced": "Vyvážené (po otočení ostřejší)",
-  "perf_view_best": "Nejvyšší kvalita (po krocích)"
+  "perf_view_best": "Nejvyšší kvalita (po krocích)",
+  "hs_loading": "Načítání náhledů … {a} / {b}",
+  "hs_calc": "Účes se nasazuje na hlavu …"
 }
