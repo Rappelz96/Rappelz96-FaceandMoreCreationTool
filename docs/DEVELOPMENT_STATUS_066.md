@@ -149,3 +149,7 @@ Offen vor dem Bauen: wie der Editor die 29 Werte heute auf ein Face schreibt (Fa
 
 ## Phase 15 – Miniface-Stapel (IMPLEMENTED, TESTED)
 - `faceforge/miniface_batch.py`, `miniface_batch_ui.py`; Knopf `mb_btn` auf der Export-Seite. CSV `id;foto;zoom;dx;dy` (Trennzeichen ; oder ,, Kopfzeile optional, Zoom/Versatz geklammert), Vorlage, Überspringen/Ersetzen (Sicherung durch `miniface_studio.save`), Bericht je Zeile, Abbrechen. 18 Texte `mb_*` × 27 Sprachen, 4 Tests (mit simulierter Gesichtserkennung). Das erzeugte Format ist das im Spiel bestätigte Miniface-Format. Echter Lauf mit mehreren Fotos steht aus.
+
+### Miniface: Randreinigung (IMPLEMENTED, TESTED, IN-GAME VERIFIED an 1 Beispiel)
+- `exports.clean_edges`: Maske um 1 px einziehen, Randstreifen (4 px) aus den Innenpixeln neu einfärben; entfernt den hellen Hintergrundsaum. Gilt für alle Minifaces (Studio, Stapel, Export). 2 Tests.
+- Echter Stapellauf mit 3 Fotos (400 px, 300 px, 1200x628 Breitformat): alle erkannt. Spiel 2026-12-22: Foto 2 als Miniface 203302 (Spielerinfo) ohne sichtbaren Saum, Nutzerscreenshot. Bekannt: einzelne Fremdpixel im Foto bleiben möglich; Qualität an weiteren Fotos nicht geprüft.
