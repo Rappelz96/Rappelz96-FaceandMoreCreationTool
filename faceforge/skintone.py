@@ -121,3 +121,50 @@ def even_skin_tone(texture, ref_uv, strength=1.0):
     out = np.clip(_unlab(full) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     rgba[..., :3] = out
     return rgba, info
+
+
+# Bright patches on the brow ridge and the eyelids (flash or sheen on the photographed skin) look like orange glow
+# on the smooth game texture.  Lightness above "typical skin + OVER" is brought down there; where that happened
+# the colour also moves back towards the skin's own.
+RING_OVER = 5.0       # Lab L units above the typical skin lightness that stay as they are
+RING_KEEP = 0.2       # share of the lightness above that which is kept
+RING_RADIUS = 0.085   # reach round the lid, in texture units
+RING_CHROMA = 0.5     # share of the colour distance to the skin median (beyond RING_FREE) that is kept
+RING_FREE = 10.0
+
+
+def calm_eye_surround(texture, ref_uv):
+    """texture: RGBA array/image (PES face skin layout).  Returns ``(rgba uint8 array, info)``; info['changed'] is the
+    largest lightness step (Lab L units)."""
+    import cv2
+    from .skinlight import _blob
+    rgba = np.array(texture, np.uint8)
+    h, w = rgba.shape[:2]
+    rgb = rgba[..., :3].astype(np.float32) / 255.0
+    small = _lab(cv2.resize(rgb, (WORK, WORK), interpolation=cv2.INTER_AREA))
+    mask = face_weights(WORK, ref_uv) > 0.5
+    if mask.sum() < 200:
+        return rgba, {'changed': 0.0}
+    typical = float(np.median(small[..., 0][mask]))
+    med = np.array([np.median(small[..., c][mask]) for c in (1, 2)], np.float32)
+    ring = np.zeros((h, w), np.float32)
+    for key in ('brow_r', 'brow_l'):
+        u, v = ref_uv[key]
+        ring = np.maximum(ring, _blob((h, w), (u, v + 0.05), RING_RADIUS))
+    ring = np.clip(ring * 1.5, 0.0, 1.0)
+    lab = _lab(rgb)
+    excess = lab[..., 0] - (typical + RING_OVER)
+    new_l = np.where(excess > 0, typical + RING_OVER + RING_KEEP * excess, lab[..., 0])
+    shift = (new_l - lab[..., 0]) * ring
+    changed = float(-shift.min())
+    if changed < 1.0:
+        return rgba, {'changed': round(changed, 2)}
+    vec = lab[..., 1:] - med
+    size = np.hypot(vec[..., 0], vec[..., 1])
+    target = np.where(size > RING_FREE, RING_FREE + RING_CHROMA * (size - RING_FREE), size)
+    scale = np.where(size > 1e-3, target / np.maximum(size, 1e-3), 1.0)
+    hot = (np.clip(-shift / 6.0, 0.0, 1.0))[..., None]
+    lab[..., 0] = lab[..., 0] + shift
+    lab[..., 1:] = lab[..., 1:] * (1 - hot) + (med + vec * scale[..., None]) * hot
+    rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    return rgba, {'changed': round(changed, 2)}

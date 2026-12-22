@@ -448,6 +448,13 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         if tone['changed'] >= 0.75:
             tex = Image.fromarray(toned, 'RGBA')
             print(f"{pid}: Hautton ausgeglichen (Fleckigkeit {tone['before']} -> {tone['after']})", flush=True)
+    # bright patches on the brow ridge and lids (orange glow in the game)
+    from faceforge.skintone import calm_eye_surround
+    calmed, calm = calm_eye_surround(np.asarray(tex), ref_uv)
+    dbg['eye_surround'] = calm
+    if calm['changed'] >= 1.0:
+        tex = Image.fromarray(calmed, 'RGBA')
+        print(f"{pid}: Glanzflecken an Brauen und Lidern gedämpft (bis {calm['changed']} Helligkeitsstufen)", flush=True)
     # shadows of the photo in the eye sockets: the game would shade them twice
     from faceforge.eyeshade import soften_eye_sockets
     base_skin = Head(base_dir).texture('face_bsm_alp')
