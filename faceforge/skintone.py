@@ -126,10 +126,10 @@ def even_skin_tone(texture, ref_uv, strength=1.0):
 # Bright patches on the brow ridge and the eyelids (flash or sheen on the photographed skin) look like orange glow
 # on the smooth game texture.  Lightness above "typical skin + OVER" is brought down there; where that happened
 # the colour also moves back towards the skin's own.
-RING_OVER = 5.0       # Lab L units above the typical skin lightness that stay as they are
-RING_KEEP = 0.2       # share of the lightness above that which is kept
+RING_OVER = 3.0       # Lab L units above the typical skin lightness that stay as they are
+RING_KEEP = 0.1       # share of the lightness above that which is kept
 RING_RADIUS = 0.085   # reach round the lid, in texture units
-RING_CHROMA = 0.5     # share of the colour distance to the skin median (beyond RING_FREE) that is kept
+RING_CHROMA = 0.3     # share of the colour distance to the skin median (beyond RING_FREE) that is kept
 RING_FREE = 10.0
 
 
