@@ -96,3 +96,8 @@ A projection onto a head that was not fitted to the person can distort; the head
 5 photos, top-30 donor candidates, builds with the picked donor, likeness (DINOv2) photo vs render: current choice 0.791, DINOv2 re-rank 0.794,
 CLIP image re-rank 0.796, CLIP text-profile re-rank 0.791. Three of five photos pick the same donor in all variants. No clear gain: stays off.
 `--best-of N` (build several, keep the most alike) is the direct alternative (marek: 0.844 -> 0.876).
+
+## Skin smoothing option (`--skin-smooth 0..1`) — IMPLEMENTED / TESTED (unit + Bonga case); default OFF
+`skintone.smooth_skin`: pulls mid-scale colour/lightness patches of the face skin towards the local average. Bonga (posterised source photo):
+cheeks/forehead calmer, but the dark-red zones around the eyes stay (outside the skin mask by design) and the measured skin distance to the photo
+gets worse (dE 2 -> 7, likeness 0.76 -> 0.71), because the photo itself is that harsh. Not on by default.

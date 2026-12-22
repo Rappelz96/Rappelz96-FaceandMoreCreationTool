@@ -352,7 +352,7 @@ def load_head_fit(path, key, head):
 def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=True, quiet=False,
           colour=None, donor_beard='auto', sides=(), name='', extras=False, hair_previews=24, scalp_mode='auto',
           use_flame=False, geometry_light=False, render_result=False, render_hair=False, beard_colour=None,
-          skin_even=True):
+          skin_even=True, skin_smooth=0.0):
     if reshape and use_flame:
         from faceforge.flame_prior import load_prior
         load_prior()
@@ -448,6 +448,10 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         if tone['changed'] >= 0.75:
             tex = Image.fromarray(toned, 'RGBA')
             print(f"{pid}: Hautton ausgeglichen (Fleckigkeit {tone['before']} -> {tone['after']})", flush=True)
+    if skin_smooth > 0:                 # optional: calm mid-scale patches of posterised / harshly lit photos
+        from faceforge.skintone import smooth_skin
+        tex = Image.fromarray(smooth_skin(np.asarray(tex), ref_uv, skin_smooth, sigma=14.0, light=0.9), 'RGBA')
+        print(f'{pid}: Haut geglättet (Stärke {skin_smooth:g})', flush=True)
     # bright patches on the brow ridge and lids (orange glow in the game)
     from faceforge.skintone import calm_eye_surround
     calmed, calm = calm_eye_surround(np.asarray(tex), ref_uv)
@@ -785,6 +789,8 @@ def main():
     ap.add_argument('--render-result', action='store_true', help='3D-Ergebnisvorschau erstellen')
     ap.add_argument('--render-hair', action='store_true', help='Frisurenvorschauen und Haarumrissvergleich erstellen')
     ap.add_argument('--geometry-light', action='store_true', help='Beleuchtung aus der 3D-Kopfform schätzen')
+    ap.add_argument('--skin-smooth', type=float, default=0.0, metavar='0..1',
+                    help='Hautflecken eines kontrastreichen Fotos glätten (0 = aus, 1 = stark)')
     ap.add_argument('--no-skin-even', action='store_true', help='Hautton nicht ausgleichen (grosse helle/rote Flecken bleiben)')
     ap.add_argument('--hair', help='Kopfordner oder ID des Haar-Spenders (Schritt 4), "auto" für den '
                                    'passendsten aus dem Spielordner, "buzz" für den passendsten '
@@ -813,7 +819,7 @@ def main():
               sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
               scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
               render_result=render_result, render_hair=a.render_hair or best_of > 1, beard_colour=a.beard_colour,
-              skin_even=not a.no_skin_even)
+              skin_even=not a.no_skin_even, skin_smooth=a.skin_smooth)
 
     run(a.out, hair, a.render_result or best_of > 1)
     if best_of > 1:

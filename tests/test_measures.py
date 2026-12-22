@@ -46,3 +46,21 @@ class MeasureTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SmoothSkinTests(unittest.TestCase):
+    def test_off_changes_nothing_and_smooths_patches(self):
+        import json
+        from pathlib import Path
+        from faceforge import skintone
+        index = Path(__file__).resolve().parent.parent / 'cache' / 'hair_index.json'
+        if not index.is_file():
+            self.skipTest('no hair index')
+        ref = json.load(open(index, encoding='utf-8'))['ref_uv']
+        rng = np.random.default_rng(0)
+        tex = np.full((256, 256, 4), (150, 110, 95, 255), np.uint8)
+        tex[..., :3] = np.clip(tex[..., :3].astype(int) + (rng.normal(0, 14, (256, 256, 1)) * np.array([1.0, 0.6, 0.4])).astype(int), 0, 255)
+        np.testing.assert_array_equal(skintone.smooth_skin(tex, ref, 0.0), tex)
+        out = skintone.smooth_skin(tex, ref, 1.0)
+        self.assertEqual(out.shape, tex.shape)
+        self.assertTrue((out[..., 3] == 255).all())

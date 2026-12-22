@@ -323,3 +323,38 @@ def pull_to_tone(texture, ref_uv, target_rgb, strength=0.7):
     lab[..., 1:] += ab * weight[..., None]
     rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     return rgba, (d_l, float(np.hypot(*ab)))
+
+
+def smooth_skin(texture, ref_uv, strength=0.6, sigma=7.0, light=0.35):
+    """Calm the mid-scale patches of a photographed skin (posterised or harshly lit photos): the colour (a, b) of the
+    face skin is pulled towards its local average, and light/dark outliers of the lightness a little towards theirs.
+    Fine detail (pores, stubble edges) and the overall tone stay; lips, brows and dark stubble are left alone.
+    strength 0 = off, 1 = full.  Returns an RGBA uint8 array."""
+    import cv2
+    rgba = np.array(texture, np.uint8)
+    strength = float(np.clip(strength, 0.0, 1.0))
+    if strength <= 0.0:
+        return rgba
+    h, w = rgba.shape[:2]
+    rgb = rgba[..., :3].astype(np.float32) / 255.0
+    small = cv2.resize(rgb, (WORK, WORK), interpolation=cv2.INTER_AREA)
+    lab = _lab(small)
+    mask = face_weights(WORK, ref_uv)
+    typical_l = _median(lab[..., 0], mask)
+    dark = float(np.clip((DARK_L[1] - typical_l) / (DARK_L[1] - DARK_L[0]), 0.0, 1.0))        # 1 = very dark skin
+    floor = 0.50 - 0.20 * dark                      # dark skin: shadows are skin, only the very dark is brow / stubble
+    lit = np.clip((lab[..., 0] - floor * typical_l) / (0.12 * typical_l + 1e-3), 0.0, 1.0)
+    med = np.array([_median(lab[..., c], mask * lit) for c in range(3)], np.float32)
+    redder = np.hypot(np.maximum(lab[..., 1] - med[1], 0.0), np.maximum(lab[..., 2] - med[2], 0.0))
+    skin_like = np.clip(1.0 - (redder - 35.0 - 25.0 * dark) / 12.0, 0.0, 1.0)                    # not lips
+    valid = (mask * lit * skin_like).astype(np.float32)
+    weight = _blur(valid, sigma)
+    low = _blur(lab * valid[..., None], sigma) / np.maximum(weight, 1e-3)[..., None]
+    confidence = np.clip(weight / 0.25, 0.0, 1.0)
+    protect = np.clip(mask, 0.0, 1.0) * _blur(skin_like, 1.5) * _blur(lit, 1.5) * confidence
+    gain = np.array([light, 1.0, 1.0], np.float32)
+    delta = (low - lab) * gain * strength * protect[..., None]
+    field = cv2.resize(delta, (w, h), interpolation=cv2.INTER_CUBIC)
+    out = np.clip(_unlab(_lab(rgb) + field) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    rgba[..., :3] = out
+    return rgba
