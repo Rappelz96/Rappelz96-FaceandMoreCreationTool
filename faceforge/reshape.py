@@ -14,6 +14,8 @@ Expression in the photo is held back: the eyelids and lips only move as a
 whole (a smile or squint does not close the eyes or stretch the mouth), and
 the field is damped and capped.
 """
+import os
+
 import numpy as np
 
 from .landmarks import detect, LEFT_EYE, RIGHT_EYE, LIPS_INNER, IRIS
@@ -256,6 +258,7 @@ def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002,
     A = np.concatenate(anchors)
     X = np.concatenate([*points, A])
     Y = np.concatenate([*moves, np.zeros_like(A)])
+    X, Y = _shape_model_constraints(head, points, moves, X, Y, A, debug)
     model = rbf_fit(X, Y, lam)
     if debug is not None:
         debug['rigid_error_px'] = front_error
@@ -296,6 +299,49 @@ def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002,
                 out[:, 0] += mouth_hold[3] * (pts[:, 0] - centre[0]) * inside
         return out
     return field
+
+
+SHAPE_MODEL_MODE = os.environ.get('FACEFORGE_SHAPE', '')      # '' (off), 'mix' or 'pca'  (experiment)
+SHAPE_MODEL_PRIOR = float(os.environ.get('FACEFORGE_SHAPE_PRIOR', '0.2'))
+SHAPE_MODEL_EXTRA = 400
+
+
+def _shape_model_constraints(head, points, moves, X, Y, anchors, debug=None):
+    """Optional: the landmark moves are replaced/blended by what the head-shape model (PCA of real heads) makes of
+    them, and the model's move at more points of the face is added, so the whole head follows as real heads do."""
+    if not SHAPE_MODEL_MODE:
+        return X, Y
+    from . import shape_model
+    model = shape_model.load()
+    part = shape_model.face_part(head)
+    if model is None or part is None:
+        return X, Y
+    idx = shape_model.reorder(part, model.uv)
+    if idx is None:
+        return X, Y
+    base = np.asarray(part.pos, np.float64)[idx]
+    P = np.concatenate(points[:1]); D = np.concatenate(moves[:1])
+    nearest = np.linalg.norm(P[:, None, :] - base[None, :, :], axis=2)
+    ids = nearest.argmin(1)
+    keep = nearest.min(1) < 0.012                         # constraint points that sit on the face mesh
+    if keep.sum() < 20:
+        return X, Y
+    dc = model.fit_delta(base, ids[keep], P[keep] + D[keep], prior=SHAPE_MODEL_PRIOR)
+    shape_delta = model.delta(dc)
+    rng = np.random.default_rng(1)
+    extra = rng.choice(len(base), SHAPE_MODEL_EXTRA, replace=False)
+    n_front = len(P)
+    rest = X[n_front:-len(anchors)] if len(anchors) else X[n_front:]
+    rest_y = Y[n_front:-len(anchors)] if len(anchors) else Y[n_front:]
+    if SHAPE_MODEL_MODE == 'pca':
+        front_move = shape_delta[ids]
+    else:
+        front_move = 0.5 * (D + shape_delta[ids])
+    if debug is not None:
+        debug['shape_model_heads'] = model.count
+        debug['shape_model_move_mm'] = float(np.linalg.norm(shape_delta, axis=1).mean() * 1000)
+    return (np.concatenate([P, base[extra], rest, anchors]),
+            np.concatenate([front_move, shape_delta[extra], rest_y, np.zeros_like(anchors)]))
 
 
 def apply_field(head, field):
