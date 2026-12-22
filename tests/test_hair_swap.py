@@ -121,5 +121,18 @@ class RecolourExactTests(unittest.TestCase):
         self.assertGreater(float(np.abs(median(old) - (20, 18, 17)).max()), 3.0)       # the old estimate misses it
 
 
+class HairBelowSkinTests(unittest.TestCase):
+    def test_stubble_on_dark_skin_is_darkened_to_the_ratio(self):
+        from faceforge import hairmatch
+        out = hairmatch.hair_below_skin((82, 68, 66), (110, 79, 72))
+        y = lambda c: float(np.asarray(c) @ [0.299, 0.587, 0.114])
+        self.assertAlmostEqual(y(out) / y((110, 79, 72)), hairmatch.HAIR_SKIN_RATIO, places=3)
+
+    def test_clearly_dark_hair_and_hair_brighter_than_skin_stay(self):
+        from faceforge import hairmatch
+        for colour, skin in (((15, 16, 17), (114, 67, 57)), ((160, 160, 160), (110, 79, 72)), ((185, 155, 105), (110, 79, 72))):
+            self.assertTrue((hairmatch.hair_below_skin(colour, skin) == np.asarray(colour, float)).all())
+
+
 if __name__ == '__main__':
     unittest.main()

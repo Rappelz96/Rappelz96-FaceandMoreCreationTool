@@ -137,12 +137,28 @@ HAIR_COLOURS = {'schwarz': (20, 18, 17), 'dunkelbraun': (45, 33, 25), 'braun': (
                 'hellblond': (215, 192, 145), 'rot': (135, 66, 34), 'grau': (140, 137, 132)}
 
 
+HAIR_SKIN_RATIO = 0.55   # dark hair is at most this bright (luminance) relative to the skin next to it
+
+
+def hair_below_skin(colour, skin):
+    """Short or thin hair photographed with the scalp showing through measures too bright: the measured colour is the
+    mix of hair and scalp.  When the hair is darker than the skin but not clearly so (above HAIR_SKIN_RATIO of the
+    skin's luminance), it is darkened to that ratio.  Hair that is brighter than the skin (grey, blond on dark skin)
+    and clearly dark hair stay as measured."""
+    lum = lambda c: float(np.asarray(c, np.float64) @ [0.299, 0.587, 0.114])
+    yc, ys = lum(colour), lum(skin)
+    if ys <= 0 or yc >= ys or yc <= HAIR_SKIN_RATIO * ys:
+        return np.asarray(colour, np.float64)
+    return np.asarray(colour, np.float64) * (HAIR_SKIN_RATIO * ys / yc)
+
+
 def texture_target(photo_feats, skin_rgb):
     """The hair texture colour that, next to a skin texture of colour skin_rgb,
     looks like the photo's hair next to the photo's skin."""
     f = dict(photo_feats)
     if f.get('skin') is None or skin_rgb is None:
         return np.asarray(f['colour'], np.float64)
+    f['colour'] = hair_below_skin(f['colour'], f['skin'])
     t = np.clip(np.asarray(f['colour']) / np.maximum(np.asarray(f['skin']), 1) * np.asarray(skin_rgb), 0, 255)
     # dark hair stays dark: next to a lighter skin texture the ratio would make
     # black hair on dark skin grey.  Never much lighter than the photo shows it.
