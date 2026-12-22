@@ -82,6 +82,8 @@ class LayerStudio:
         ttk.Label(side, text=self.t('lay_note'), wraplength=230, justify='left', foreground='#888888').pack(fill='x', pady=6)
         self.show_uv = tk.BooleanVar(value=False)
         ttk.Checkbutton(guides, text='UV', variable=self.show_uv, command=self.refresh).pack(side='left', padx=(8, 0))
+        self.show_alpha = tk.BooleanVar(value=False)       # off: colours as written (skin visible), on: with transparency
+        ttk.Checkbutton(guides, text='\u03b1', variable=self.show_alpha, command=self.refresh).pack(side='left', padx=(8, 0))
         self.live = tk.BooleanVar(value=False)
         if on_preview:
             ttk.Checkbutton(side, text='3D live', variable=self.live, command=self.schedule_preview).pack(anchor='w')
@@ -242,7 +244,7 @@ class LayerStudio:
         if not self.base:
             return
         shown = tl.render(self.base, self.layers, self.images)
-        self.photo = ImageTk.PhotoImage(ts.channel_image(shown, 'rgba'), master=self.win)
+        self.photo = ImageTk.PhotoImage(ts.channel_image(shown, 'rgba' if self.show_alpha.get() else 'rgb'), master=self.win)
         self.view.configure(width=shown.width, height=shown.height)
         self.view.delete('all')
         self.view.create_image(0, 0, anchor='nw', image=self.photo)
