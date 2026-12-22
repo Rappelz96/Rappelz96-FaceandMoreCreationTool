@@ -259,3 +259,29 @@ def deepen_brows(texture, ref_uv, gain=BROW_GAIN):
     lab[..., 1:] *= (1 - 0.25 * weight)[..., None]
     rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     return rgba, float((before - lab[..., 0])[inside].mean())
+
+
+GLOSS_JUMP = 25.0       # temple / hairline gloss that differs from the face by more than this (0..255) is levelled
+
+
+def level_gloss(srm, ref_uv):
+    """Some base heads carry a gloss map (face_srm) whose forehead edge and temples differ strongly from the face; in
+    the game that shows as a bright or pale strip along the temple.  When the difference is large, the whole map gets
+    the typical value of the face skin (flat gloss, seen without the strip in the game); otherwise it stays.
+    srm: float array (H, W, 4).  Returns (array, True when it was levelled)."""
+    import cv2
+    a = np.asarray(srm, np.float32)
+    h, w = a.shape[:2]
+    mask = cv2.resize(face_weights(WORK, ref_uv), (w, h), interpolation=cv2.INTER_LINEAR) > 0.5
+    if mask.sum() < 200:
+        return a, False
+    flat = np.array([np.median(a[..., c][mask]) for c in range(3)], np.float32)
+    zones = (a[:int(.12 * h), int(.3 * w):int(.7 * w), :3],            # upper edge of the forehead
+             a[int(.12 * h):int(.35 * h), int(.08 * w):int(.26 * w), :3],   # temples
+             a[int(.12 * h):int(.35 * h), int(.74 * w):int(.92 * w), :3])
+    jump = max(float(np.abs(z.reshape(-1, 3).mean(0) - flat).max()) for z in zones)
+    if jump <= GLOSS_JUMP:
+        return a, False
+    out = a.copy()
+    out[..., :3] = flat
+    return out, True

@@ -49,5 +49,20 @@ class BrowTests(unittest.TestCase):
         self.assertTrue((same == flat).all())
 
 
+class GlossTests(unittest.TestCase):
+    def test_strong_temple_difference_is_levelled_even_gloss_stays(self):
+        ref = _ref_uv()
+        srm = np.zeros((512, 512, 4), np.float32)
+        srm[..., :3] = (160, 170, 0)
+        same, levelled = skintone.level_gloss(srm, ref)
+        self.assertFalse(levelled)
+        self.assertTrue((same == srm).all())
+        srm[:60, 150:360, :3] = (50, 225, 0)                 # forehead edge as on the base head 203218
+        srm[60:180, 40:130, :3] = (90, 206, 0)
+        out, levelled = skintone.level_gloss(srm, ref)
+        self.assertTrue(levelled)
+        self.assertEqual(float(np.ptp(out[..., :3].reshape(-1, 3), axis=0).max()), 0.0)
+
+
 if __name__ == '__main__':
     unittest.main()

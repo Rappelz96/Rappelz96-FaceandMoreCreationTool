@@ -579,6 +579,10 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             m = soften_features(np.asarray(ft.image(), np.float32), dbg['replaced'])
             if stem == 'face_srm':
                 m = srm_gloss(m, ref_uv)
+                from faceforge.skintone import level_gloss
+                m, levelled = level_gloss(m, ref_uv)
+                if levelled:
+                    print(f"{pid}: Glanzkarte des Basis-Kopfes an Stirnrand und Schläfen abgeglichen (flach)", flush=True)
             ft.write_with(Image.fromarray(np.clip(m + 0.5, 0, 255).astype(np.uint8), 'RGBA'),
                           os.path.join(tdir, stem + '.ftex'))
         elif stem in hair_tex and os.path.exists(src):
