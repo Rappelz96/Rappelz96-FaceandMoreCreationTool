@@ -104,6 +104,22 @@ class RecolourExactTests(unittest.TestCase):
         b = hair_swap.recolour_exact(tex, (80, 58, 40), median=(60, 40, 30))
         self.assertGreater(float(np.abs(a - b).mean()), 1.0)
 
+    def test_hairmatch_uses_the_exact_recolour_by_default(self):
+        import tempfile
+        from unittest import mock
+        from faceforge import hairmatch
+        tex = self.texture()
+        calls = []
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch('os.path.exists', return_value=True), \
+                mock.patch.object(hairmatch.Ftex, 'read', return_value=mock.Mock(image=lambda: tex)):
+            feats = {'colour': (120, 90, 70), 'hair_textures': ['hair_x']}
+            exact = hairmatch.recoloured_hair_textures(folder, feats, (20, 18, 17))['hair_x']
+            old = hairmatch.recoloured_hair_textures(folder, feats, (20, 18, 17), exact=False)['hair_x']
+        median = lambda a: np.median(a[..., :3][a[..., 3] > 128], axis=0)
+        self.assertLess(float(np.abs(median(exact) - (20, 18, 17)).max()), 3.0)
+        self.assertGreater(float(np.abs(median(old) - (20, 18, 17)).max()), 3.0)       # the old estimate misses it
+
 
 if __name__ == '__main__':
     unittest.main()

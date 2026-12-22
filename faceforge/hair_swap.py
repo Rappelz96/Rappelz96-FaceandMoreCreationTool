@@ -37,37 +37,8 @@ def target_colour(colour):
     return np.asarray(hairmatch.HAIR_COLOURS.get(colour, colour), np.float64)
 
 
-KEEP_VARIATION = 0.6   # how much of the texture's own colour variation (strands, shading) around its median stays
-
-
-def recolour_exact(tex, target, keep=KEEP_VARIATION, median=None):
-    """Recolour a hair texture (float RGBA array) so that its typical colour (the median over the opaque pixels)
-    becomes `target` (RGB 0..255).
-
-    Unlike `hairmatch.recolour` this measures the typical colour in the texture itself (not an estimate from the
-    render) and moves the chroma fully to the target's, so black does not keep the donor's brown cast and dark brown
-    is not left lighter than asked.  Lightness follows a monotonic curve that keeps black and white;
-    the colour variation around the median is kept by `keep`.  `median` overrides the measured typical colour.
-    Alpha is copied as it is."""
-    out = np.array(tex, np.float32, copy=True)
-    pixels = out[..., :3]
-    opaque = out[..., 3] > 128 if out.shape[-1] == 4 else np.ones(out.shape[:2], bool)
-    if opaque.sum() < 64:
-        opaque = np.ones(out.shape[:2], bool)
-    if median is None:
-        median = np.median(pixels[opaque], axis=0)
-    lc, lt = hairmatch.lab(median), hairmatch.lab(np.asarray(target, np.float64))
-    mid, goal = np.clip(lc[0] / 100, 0.01, 0.99), np.clip(lt[0] / 100, 0.01, 0.99)
-    gamma = np.log(goal) / np.log(mid)
-    for row in range(0, len(out), 128):
-        part = pixels[row:row + 128]
-        colour = hairmatch.lab(part)
-        lightness = np.clip(colour[..., 0] / 100, 0, 1) ** gamma
-        colour[..., 0] = 100 * lightness
-        colour[..., 1] = lt[1] + (colour[..., 1] - lc[1]) * keep
-        colour[..., 2] = lt[2] + (colour[..., 2] - lc[2]) * keep
-        part[:] = hairmatch.lab_to_rgb(colour)
-    return out
+KEEP_VARIATION = hairmatch.KEEP_VARIATION
+recolour_exact = hairmatch.recolour_exact       # kept here for the callers and tests of the hair swap
 
 
 def recoloured_textures(donor_dir, features, target):
@@ -76,7 +47,7 @@ def recoloured_textures(donor_dir, features, target):
     for stem in (features or {}).get('hair_textures', []):
         path = os.path.join(donor_dir, 'sourceimages', '#windx11', stem + '.ftex')
         if os.path.exists(path):
-            out[stem] = recolour_exact(np.asarray(Ftex.read(path).image(), np.float32), target)
+            out[stem] = hairmatch.recolour_exact(np.asarray(Ftex.read(path).image(), np.float32), target)
     return out
 
 
@@ -104,7 +75,7 @@ def recolour_scalp_hair(skin, face_dir, donor_dir, ref_uv, median, target):
         changed = cv2.GaussianBlur(changed.astype(np.float32), (0, 0), 2.0)
         skin_like = np.clip(skin_color.skin_weights(skin, ref_uv, 0.0, donor_median) * 1.0, 0.0, 1.0)
         weight = (changed * (1.0 - skin_like))[..., None]
-        moved = recolour_exact(skin, target, median=median)
+        moved = hairmatch.recolour_exact(skin, target, median=median)
         return skin * (1.0 - weight) + moved * weight
     except Exception:  # noqa: BLE001 (a failed recolour of the scalp must not fail the swap)
         return skin

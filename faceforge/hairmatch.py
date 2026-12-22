@@ -98,6 +98,39 @@ def recolour(tex, current, target, hue=0.5):
     return out
 
 
+KEEP_VARIATION = 0.6   # how much of the texture's own colour variation (strands, shading) around its median stays
+
+
+def recolour_exact(tex, target, keep=KEEP_VARIATION, median=None):
+    """Recolour a hair texture (float RGBA array) so that its typical colour (the median over the opaque pixels)
+    becomes `target` (RGB 0..255).
+
+    Unlike `hairmatch.recolour` this measures the typical colour in the texture itself (not an estimate from the
+    render) and moves the chroma fully to the target's, so black does not keep the donor's brown cast and dark brown
+    is not left lighter than asked.  Lightness follows a monotonic curve that keeps black and white;
+    the colour variation around the median is kept by `keep`.  `median` overrides the measured typical colour.
+    Alpha is copied as it is."""
+    out = np.array(tex, np.float32, copy=True)
+    pixels = out[..., :3]
+    opaque = out[..., 3] > 128 if out.shape[-1] == 4 else np.ones(out.shape[:2], bool)
+    if opaque.sum() < 64:
+        opaque = np.ones(out.shape[:2], bool)
+    if median is None:
+        median = np.median(pixels[opaque], axis=0)
+    lc, lt = lab(median), lab(np.asarray(target, np.float64))
+    mid, goal = np.clip(lc[0] / 100, 0.01, 0.99), np.clip(lt[0] / 100, 0.01, 0.99)
+    gamma = np.log(goal) / np.log(mid)
+    for row in range(0, len(out), 128):
+        part = pixels[row:row + 128]
+        colour = lab(part)
+        lightness = np.clip(colour[..., 0] / 100, 0, 1) ** gamma
+        colour[..., 0] = 100 * lightness
+        colour[..., 1] = lt[1] + (colour[..., 1] - lc[1]) * keep
+        colour[..., 2] = lt[2] + (colour[..., 2] - lc[2]) * keep
+        part[:] = lab_to_rgb(colour)
+    return out
+
+
 # fixed hair colours (texture RGB, as PES hair textures paint them)
 HAIR_COLOURS = {'schwarz': (20, 18, 17), 'dunkelbraun': (45, 33, 25), 'braun': (80, 58, 40),
                 'hellbraun': (120, 90, 60), 'dunkelblond': (150, 120, 82), 'blond': (185, 155, 105),
@@ -408,15 +441,19 @@ def _tail(hm, hp, s_pos, P, H):
     return back - side
 
 
-def recoloured_hair_textures(donor_dir, donor_feats, target):
-    """{stem: recoloured texture} for the donor's hair base textures."""
+def recoloured_hair_textures(donor_dir, donor_feats, target, exact=True):
+    """{stem: recoloured texture} for the donor's hair base textures.
+
+    exact=True (default) measures the typical colour in the texture and reaches the target; exact=False is the
+    older estimate-based `recolour`."""
     out = {}
     if donor_feats.get('colour') is None:
         return out
     for stem in donor_feats.get('hair_textures', []):
         p = os.path.join(donor_dir, 'sourceimages', '#windx11', stem + '.ftex')
         if os.path.exists(p):
-            out[stem] = recolour(np.asarray(Ftex.read(p).image(), np.float32), donor_feats['colour'], target)
+            tex = np.asarray(Ftex.read(p).image(), np.float32)
+            out[stem] = recolour_exact(tex, target) if exact else recolour(tex, donor_feats['colour'], target)
     return out
 
 
