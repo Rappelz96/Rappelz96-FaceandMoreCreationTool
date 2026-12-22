@@ -914,5 +914,14 @@
   "cmp_before_title": "Kies de map van het gezicht voor de wijziging",
   "cmp_mix_change": "Voor ← → Na",
   "cmp_change_share": "{p} % van het hoofd ziet er nu zichtbaar anders uit.",
-  "cmp_nochange": "Geen zichtbaar verschil."
+  "cmp_nochange": "Geen zichtbaar verschil.",
+  "hs_custom": "Eigen kleur …",
+  "hs_pick_title": "Haarkleur kiezen",
+  "hs_toggle": "Voor / na omschakelen",
+  "hs_preset": "Voorinstellingen",
+  "hs_preset_load": "Laden",
+  "hs_preset_save": "Opslaan als voorinstelling",
+  "hs_preset_saved": "Voorinstelling „{n}” opgeslagen.",
+  "hs_preset_missing": "De donor {id} van deze voorinstelling staat niet in de bibliotheek.",
+  "hs_preset_bad": "Geef de voorinstelling een naam."
 }

@@ -914,5 +914,14 @@
   "cmp_before_title": "Pasirinkite veido aplanką prieš pakeitimą",
   "cmp_mix_change": "Prieš ← → Po",
   "cmp_change_share": "{p} % galvos dabar atrodo matomai kitaip.",
-  "cmp_nochange": "Matomo skirtumo nėra."
+  "cmp_nochange": "Matomo skirtumo nėra.",
+  "hs_custom": "Sava spalva …",
+  "hs_pick_title": "Pasirinkti plaukų spalvą",
+  "hs_toggle": "Perjungti prieš / po",
+  "hs_preset": "Šablonai",
+  "hs_preset_load": "Įkelti",
+  "hs_preset_save": "Išsaugoti kaip šabloną",
+  "hs_preset_saved": "Šablonas „{n}“ išsaugotas.",
+  "hs_preset_missing": "Šio šablono donoras {id} nėra bibliotekoje.",
+  "hs_preset_bad": "Įveskite šablono pavadinimą."
 }

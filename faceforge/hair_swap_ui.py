@@ -3,12 +3,12 @@ import shutil
 import tempfile
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import colorchooser, filedialog, messagebox, ttk
 
 from PIL import Image, ImageTk
 
 from . import asset_catalog as catalog
-from . import hair_swap, hairmatch
+from . import hair_presets, hair_swap, hairmatch
 from .asset_browser import HAIR_TYPES
 from .options import COLOURS, colour_label
 
@@ -31,6 +31,9 @@ class HairSwapWindow:
         self.page = 0
         self.photos = []
         self.preview_photo = None
+        self.before_photo = None
+        self.showing_after = True
+        self.custom = None                      # (r, g, b) of the free colour
         self.ref_uv = None
         top = ttk.Frame(self.win, padding=8)
         top.pack(side='left', fill='both')
@@ -60,13 +63,28 @@ class HairSwapWindow:
         self.info = ttk.Label(side, text='', wraplength=340, justify='left')
         self.info.pack(fill='x', pady=4)
         ttk.Label(side, text=self.t('hs_colour')).pack(anchor='w')
-        self.colour = ttk.Combobox(side, state='readonly', width=24,
-                                   values=[colour_label(key, self.lang) if key else self.t('hs_keep') for key, *_ in COLOURS])
+        self.colour_values = [colour_label(key, self.lang) if key else self.t('hs_keep') for key, *_ in COLOURS]
+        self.colour = ttk.Combobox(side, state='readonly', width=24, values=self.colour_values + [self.t('hs_custom')])
         self.colour.current(0)
         self.colour.pack(anchor='w')
+        self.colour.bind('<<ComboboxSelected>>', self.colour_picked)
         self.beard = tk.BooleanVar(value=False)
         ttk.Checkbutton(side, text=self.t('hs_beard'), variable=self.beard).pack(anchor='w', pady=(6, 0))
         ttk.Button(side, text=self.t('hs_preview'), command=self.preview).pack(fill='x', pady=(8, 2))
+        self.toggle = ttk.Button(side, text=self.t('hs_toggle'), command=self.toggle_view, state='disabled')
+        self.toggle.pack(fill='x', pady=2)
+        presets = ttk.LabelFrame(side, text=self.t('hs_preset'), padding=4)
+        presets.pack(fill='x', pady=(6, 2))
+        self.preset_box = ttk.Combobox(presets, state='readonly', width=22)
+        self.preset_box.pack(side='left')
+        ttk.Button(presets, text=self.t('hs_preset_load'), width=7, command=self.load_preset).pack(side='left', padx=2)
+        ttk.Button(presets, text='\u2715', width=3, command=self.delete_preset).pack(side='left')
+        saver = ttk.Frame(side)
+        saver.pack(fill='x')
+        self.preset_name = tk.StringVar()
+        ttk.Entry(saver, textvariable=self.preset_name, width=22).pack(side='left')
+        ttk.Button(saver, text=self.t('hs_preset_save'), command=self.save_preset).pack(side='left', padx=2)
+        self.refresh_presets()
         ttk.Button(side, text=self.t('hs_write'), style='Accent.TButton', command=self.write).pack(fill='x', pady=2)
         ttk.Label(side, text=self.t('hs_note'), wraplength=340, justify='left', foreground='#888888').pack(fill='x', pady=6)
         if not self.records:
@@ -126,9 +144,82 @@ class HairSwapWindow:
             return False
         return True
 
+    def colour_picked(self, _event=None):
+        if self.colour.current() != len(self.colour_values):
+            return
+        chosen = colorchooser.askcolor(color=hair_presets.to_hex(self.custom) if self.custom else None,
+                                       parent=self.win, title=self.t('hs_pick_title'))
+        if chosen and chosen[0]:
+            self.set_custom(tuple(int(v) for v in chosen[0]))
+        else:
+            self.colour.current(0 if self.custom is None else len(self.colour_values))
+
+    def set_custom(self, rgb):
+        self.custom = tuple(rgb)
+        self.colour.configure(values=self.colour_values + [f"{self.t('hs_custom')} {hair_presets.to_hex(rgb)}"])
+        self.colour.current(len(self.colour_values))
+
+    def colour_choice(self):
+        """None (donor colour), a colour name, or (r, g, b)."""
+        index = self.colour.current()
+        if index >= len(self.colour_values):
+            return self.custom
+        return COLOURS[max(0, index)][0] or None
+
     def options(self):
-        key = COLOURS[max(0, self.colour.current())][0]
-        return dict(colour=key or None, keep_beard=bool(self.beard.get()))
+        return dict(colour=self.colour_choice(), keep_beard=bool(self.beard.get()))
+
+    def toggle_view(self):
+        self.showing_after = not self.showing_after
+        self.show()
+
+    def show(self):
+        photo = self.preview_photo if self.showing_after else self.before_photo
+        if photo is not None:
+            self.view.configure(image=photo, width=photo.width(), height=photo.height())
+            self.info.configure(text=self.t('ed_after' if self.showing_after else 'ed_before'))
+
+    def refresh_presets(self, pick=None):
+        names = sorted(hair_presets.load())
+        self.preset_box.configure(values=names)
+        if pick in names:
+            self.preset_box.set(pick)
+        elif self.preset_box.get() not in names:
+            self.preset_box.set('')
+
+    def save_preset(self):
+        if not self.ready():
+            return
+        try:
+            name = hair_presets.save(self.preset_name.get(), self.selected['id'], self.colour_choice(), self.beard.get())
+        except hair_presets.PresetError:
+            self.info.configure(text=self.t('hs_preset_bad'))
+            return
+        self.refresh_presets(name)
+        self.info.configure(text=self.t('hs_preset_saved', n=name))
+
+    def load_preset(self):
+        item = hair_presets.load().get(self.preset_box.get())
+        if item is None:
+            return
+        record = next((r for r in self.donors() if r['id'] == item['donor']), None)
+        if record is None:
+            self.info.configure(text=self.t('hs_preset_missing', id=item['donor']))
+            return
+        self.select(record)
+        colour = item['colour']
+        if isinstance(colour, list):
+            self.set_custom(colour)
+        else:
+            keys = [key for key, *_ in COLOURS]
+            self.colour.configure(values=self.colour_values + [self.t('hs_custom')])
+            self.colour.current(keys.index(colour or ''))
+        self.beard.set(item['beard'])
+
+    def delete_preset(self):
+        name = self.preset_box.get()
+        if name and hair_presets.delete(name):
+            self.refresh_presets()
 
     def ref(self):
         if self.ref_uv is None:
@@ -150,8 +241,12 @@ class HairSwapWindow:
             image = catalog.donor_thumbnail(folder, 360, scratch / 'thumb')
             if image is not None:
                 self.preview_photo = ImageTk.PhotoImage(image.convert('RGBA'), master=self.win)
-                self.view.configure(image=self.preview_photo, width=image.width, height=image.height)
-            self.info.configure(text=f"{self.selected['id']}")
+                before = catalog.donor_thumbnail(self.face_dir, 360, scratch / 'before')
+                self.before_photo = ImageTk.PhotoImage(before.convert('RGBA'), master=self.win) if before is not None else None
+                self.showing_after = True
+                self.toggle.configure(state='normal' if self.before_photo is not None else 'disabled')
+                self.show()
+            self.info.configure(text=f"{self.selected['id']} · {self.t('ed_after')}")
         except Exception as error:  # noqa: BLE001 (unusable donors raise HairError)
             self.info.configure(text=self.t('hs_problem', e=str(error)))
         finally:

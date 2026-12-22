@@ -914,5 +914,14 @@
   "cmp_before_title": "Elige la carpeta de la cara antes del cambio",
   "cmp_mix_change": "Antes ← → Después",
   "cmp_change_share": "El {p} % de la cabeza se ve ahora claramente distinto.",
-  "cmp_nochange": "Ninguna diferencia visible."
+  "cmp_nochange": "Ninguna diferencia visible.",
+  "hs_custom": "Color propio …",
+  "hs_pick_title": "Elegir color de pelo",
+  "hs_toggle": "Alternar antes / después",
+  "hs_preset": "Ajustes guardados",
+  "hs_preset_load": "Cargar",
+  "hs_preset_save": "Guardar como ajuste",
+  "hs_preset_saved": "Ajuste «{n}» guardado.",
+  "hs_preset_missing": "El donante {id} de este ajuste no está en la biblioteca.",
+  "hs_preset_bad": "Introduce un nombre para el ajuste."
 }

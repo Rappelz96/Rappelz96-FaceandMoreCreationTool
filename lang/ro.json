@@ -914,5 +914,14 @@
   "cmp_before_title": "Alege folderul chipului dinainte de modificare",
   "cmp_mix_change": "Înainte ← → După",
   "cmp_change_share": "{p} % din cap arată acum vizibil diferit.",
-  "cmp_nochange": "Nicio diferență vizibilă."
+  "cmp_nochange": "Nicio diferență vizibilă.",
+  "hs_custom": "Culoare proprie …",
+  "hs_pick_title": "Alege culoarea părului",
+  "hs_toggle": "Comută înainte / după",
+  "hs_preset": "Presetări",
+  "hs_preset_load": "Încarcă",
+  "hs_preset_save": "Salvează ca presetare",
+  "hs_preset_saved": "Presetarea „{n}” a fost salvată.",
+  "hs_preset_missing": "Donatorul {id} al acestei presetări nu este în bibliotecă.",
+  "hs_preset_bad": "Introdu un nume pentru presetare."
 }

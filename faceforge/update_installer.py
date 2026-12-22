@@ -86,6 +86,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/skin_color_ui.py',
     'faceforge/hair_swap.py',
     'faceforge/hair_swap_ui.py',
+    'faceforge/hair_presets.py',
     'faceforge/photo_compare.py',
     'faceforge/photo_compare_ui.py',
     'faceforge/donate_prompt.py',
@@ -400,6 +401,8 @@ def manifest_data(raw, current):
         required = required | {'faceforge/photo_compare.py', 'faceforge/photo_compare_ui.py'}
     if latest >= version('0.66.0b9'):
         required = required | {'faceforge/donate_prompt.py', 'faceforge/donate_prompt_ui.py'}
+    if latest >= version('0.66.0b12'):
+        required = required | {'faceforge/hair_presets.py'}
     if latest >= version('0.65.1b6'):
         required = required | {'faceforge/team_folders.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:

@@ -914,5 +914,14 @@
   "cmp_before_title": "Vali näo kaust enne muudatust",
   "cmp_mix_change": "Enne ← → Pärast",
   "cmp_change_share": "{p} % peast näeb nüüd nähtavalt teistsugune välja.",
-  "cmp_nochange": "Nähtavat vahet pole."
+  "cmp_nochange": "Nähtavat vahet pole.",
+  "hs_custom": "Oma värv …",
+  "hs_pick_title": "Vali juuksevärv",
+  "hs_toggle": "Lülita enne / pärast",
+  "hs_preset": "Eelseaded",
+  "hs_preset_load": "Laadi",
+  "hs_preset_save": "Salvesta eelseadena",
+  "hs_preset_saved": "Eelseade „{n}“ salvestatud.",
+  "hs_preset_missing": "Selle eelseade doonorit {id} pole teegis.",
+  "hs_preset_bad": "Sisesta eelseade nimi."
 }

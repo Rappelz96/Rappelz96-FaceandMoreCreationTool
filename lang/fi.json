@@ -914,5 +914,14 @@
   "cmp_before_title": "Valitse kasvojen kansio ennen muutosta",
   "cmp_mix_change": "Ennen ← → Jälkeen",
   "cmp_change_share": "{p} % päästä näyttää nyt selvästi erilaiselta.",
-  "cmp_nochange": "Ei näkyvää eroa."
+  "cmp_nochange": "Ei näkyvää eroa.",
+  "hs_custom": "Oma väri …",
+  "hs_pick_title": "Valitse hiusten väri",
+  "hs_toggle": "Vaihda ennen / jälkeen",
+  "hs_preset": "Esiasetukset",
+  "hs_preset_load": "Lataa",
+  "hs_preset_save": "Tallenna esiasetukseksi",
+  "hs_preset_saved": "Esiasetus ”{n}” tallennettu.",
+  "hs_preset_missing": "Tämän esiasetuksen luovuttaja {id} ei ole kirjastossa.",
+  "hs_preset_bad": "Anna esiasetukselle nimi."
 }

@@ -914,5 +914,14 @@
   "cmp_before_title": "Değişiklikten önceki yüzün klasörünü seçin",
   "cmp_mix_change": "Önce ← → Sonra",
   "cmp_change_share": "Kafanın %{p} kadarı artık gözle görülür biçimde farklı.",
-  "cmp_nochange": "Görünür fark yok."
+  "cmp_nochange": "Görünür fark yok.",
+  "hs_custom": "Özel renk …",
+  "hs_pick_title": "Saç rengini seç",
+  "hs_toggle": "Önce / sonra arasında geçiş yap",
+  "hs_preset": "Hazır ayarlar",
+  "hs_preset_load": "Yükle",
+  "hs_preset_save": "Hazır ayar olarak kaydet",
+  "hs_preset_saved": "„{n}“ hazır ayarı kaydedildi.",
+  "hs_preset_missing": "Bu hazır ayarın vericisi {id} kitaplıkta yok.",
+  "hs_preset_bad": "Hazır ayar için bir ad gir."
 }

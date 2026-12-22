@@ -914,5 +914,14 @@
   "cmp_before_title": "Odaberi mapu lica prije promjene",
   "cmp_mix_change": "Prije ← → Poslije",
   "cmp_change_share": "{p} % glave sada izgleda vidljivo drukčije.",
-  "cmp_nochange": "Nema vidljive razlike."
+  "cmp_nochange": "Nema vidljive razlike.",
+  "hs_custom": "Vlastita boja …",
+  "hs_pick_title": "Odaberi boju kose",
+  "hs_toggle": "Prebaci prije / poslije",
+  "hs_preset": "Predlošci",
+  "hs_preset_load": "Učitaj",
+  "hs_preset_save": "Spremi kao predložak",
+  "hs_preset_saved": "Predložak „{n}“ je spremljen.",
+  "hs_preset_missing": "Donor {id} ovog predloška nije u biblioteci.",
+  "hs_preset_bad": "Unesi naziv predloška."
 }

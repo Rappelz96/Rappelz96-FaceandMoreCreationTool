@@ -914,5 +914,14 @@
   "cmp_before_title": "Izaberi fasciklu lica pre promene",
   "cmp_mix_change": "Pre ← → Posle",
   "cmp_change_share": "{p} % glave sada izgleda vidljivo drugačije.",
-  "cmp_nochange": "Nema vidljive razlike."
+  "cmp_nochange": "Nema vidljive razlike.",
+  "hs_custom": "Sopstvena boja …",
+  "hs_pick_title": "Izaberi boju kose",
+  "hs_toggle": "Prebaci pre / posle",
+  "hs_preset": "Šabloni",
+  "hs_preset_load": "Učitaj",
+  "hs_preset_save": "Sačuvaj kao šablon",
+  "hs_preset_saved": "Šablon „{n}“ je sačuvan.",
+  "hs_preset_missing": "Donor {id} ovog šablona nije u biblioteci.",
+  "hs_preset_bad": "Unesi naziv šablona."
 }

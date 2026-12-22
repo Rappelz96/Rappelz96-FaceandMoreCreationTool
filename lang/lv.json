@@ -914,5 +914,14 @@
   "cmp_before_title": "Izvēlieties sejas mapi pirms izmaiņām",
   "cmp_mix_change": "Pirms ← → Pēc",
   "cmp_change_share": "{p} % galvas tagad izskatās redzami citādi.",
-  "cmp_nochange": "Redzamas atšķirības nav."
+  "cmp_nochange": "Redzamas atšķirības nav.",
+  "hs_custom": "Sava krāsa …",
+  "hs_pick_title": "Izvēlēties matu krāsu",
+  "hs_toggle": "Pārslēgt pirms / pēc",
+  "hs_preset": "Sagataves",
+  "hs_preset_load": "Ielādēt",
+  "hs_preset_save": "Saglabāt kā sagatavi",
+  "hs_preset_saved": "Sagatave „{n}“ saglabāta.",
+  "hs_preset_missing": "Šīs sagataves donors {id} nav bibliotēkā.",
+  "hs_preset_bad": "Ievadiet sagataves nosaukumu."
 }

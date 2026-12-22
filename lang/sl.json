@@ -914,5 +914,14 @@
   "cmp_before_title": "Izberi mapo obraza pred spremembo",
   "cmp_mix_change": "Prej ← → Potem",
   "cmp_change_share": "{p} % glave zdaj izgleda vidno drugače.",
-  "cmp_nochange": "Ni vidne razlike."
+  "cmp_nochange": "Ni vidne razlike.",
+  "hs_custom": "Lastna barva …",
+  "hs_pick_title": "Izberi barvo las",
+  "hs_toggle": "Preklopi pred / po",
+  "hs_preset": "Predloge",
+  "hs_preset_load": "Naloži",
+  "hs_preset_save": "Shrani kot predlogo",
+  "hs_preset_saved": "Predloga „{n}“ je shranjena.",
+  "hs_preset_missing": "Darovalca {id} te predloge ni v knjižnici.",
+  "hs_preset_bad": "Vnesi ime predloge."
 }

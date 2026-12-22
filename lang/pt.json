@@ -914,5 +914,14 @@
   "cmp_before_title": "Escolher a pasta do rosto antes da alteração",
   "cmp_mix_change": "Antes ← → Depois",
   "cmp_change_share": "{p} % da cabeça parece agora visivelmente diferente.",
-  "cmp_nochange": "Nenhuma diferença visível."
+  "cmp_nochange": "Nenhuma diferença visível.",
+  "hs_custom": "Cor própria …",
+  "hs_pick_title": "Escolher cor do cabelo",
+  "hs_toggle": "Alternar antes / depois",
+  "hs_preset": "Predefinições",
+  "hs_preset_load": "Carregar",
+  "hs_preset_save": "Guardar como predefinição",
+  "hs_preset_saved": "Predefinição «{n}» guardada.",
+  "hs_preset_missing": "O doador {id} desta predefinição não está na biblioteca.",
+  "hs_preset_bad": "Introduz um nome para a predefinição."
 }

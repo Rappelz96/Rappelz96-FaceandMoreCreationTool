@@ -914,5 +914,14 @@
   "cmp_before_title": "Vælg mappen med ansigtet før ændringen",
   "cmp_mix_change": "Før ← → Efter",
   "cmp_change_share": "{p} % af hovedet ser nu synligt anderledes ud.",
-  "cmp_nochange": "Ingen synlig forskel."
+  "cmp_nochange": "Ingen synlig forskel.",
+  "hs_custom": "Egen farve …",
+  "hs_pick_title": "Vælg hårfarve",
+  "hs_toggle": "Skift før / efter",
+  "hs_preset": "Forudindstillinger",
+  "hs_preset_load": "Indlæs",
+  "hs_preset_save": "Gem som forudindstilling",
+  "hs_preset_saved": "Forudindstillingen „{n}“ er gemt.",
+  "hs_preset_missing": "Donoren {id} til denne forudindstilling findes ikke i biblioteket.",
+  "hs_preset_bad": "Indtast et navn til forudindstillingen."
 }

@@ -914,5 +914,14 @@
   "cmp_before_title": "Choisir le dossier du visage avant la modification",
   "cmp_mix_change": "Avant ← → Après",
   "cmp_change_share": "{p} % de la tête a maintenant un aspect visiblement différent.",
-  "cmp_nochange": "Aucune différence visible."
+  "cmp_nochange": "Aucune différence visible.",
+  "hs_custom": "Couleur personnalisée …",
+  "hs_pick_title": "Choisir la couleur des cheveux",
+  "hs_toggle": "Basculer avant / après",
+  "hs_preset": "Préréglages",
+  "hs_preset_load": "Charger",
+  "hs_preset_save": "Enregistrer comme préréglage",
+  "hs_preset_saved": "Préréglage « {n} » enregistré.",
+  "hs_preset_missing": "Le donneur {id} de ce préréglage n’est pas dans la bibliothèque.",
+  "hs_preset_bad": "Saisis un nom pour le préréglage."
 }

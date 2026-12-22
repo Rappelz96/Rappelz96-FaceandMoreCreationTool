@@ -914,5 +914,14 @@
   "cmp_before_title": "Wybierz folder twarzy sprzed zmiany",
   "cmp_mix_change": "Przed ← → Po",
   "cmp_change_share": "{p} % głowy wygląda teraz widocznie inaczej.",
-  "cmp_nochange": "Brak widocznej różnicy."
+  "cmp_nochange": "Brak widocznej różnicy.",
+  "hs_custom": "Własny kolor …",
+  "hs_pick_title": "Wybierz kolor włosów",
+  "hs_toggle": "Przełącz przed / po",
+  "hs_preset": "Szablony",
+  "hs_preset_load": "Wczytaj",
+  "hs_preset_save": "Zapisz jako szablon",
+  "hs_preset_saved": "Szablon „{n}” zapisany.",
+  "hs_preset_missing": "Dawcy {id} tego szablonu nie ma w bibliotece.",
+  "hs_preset_bad": "Podaj nazwę szablonu."
 }

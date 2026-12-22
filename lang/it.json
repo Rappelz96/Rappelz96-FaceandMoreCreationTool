@@ -914,5 +914,14 @@
   "cmp_before_title": "Scegli la cartella del volto prima della modifica",
   "cmp_mix_change": "Prima ← → Dopo",
   "cmp_change_share": "Il {p} % della testa ora appare visibilmente diverso.",
-  "cmp_nochange": "Nessuna differenza visibile."
+  "cmp_nochange": "Nessuna differenza visibile.",
+  "hs_custom": "Colore personalizzato …",
+  "hs_pick_title": "Scegli il colore dei capelli",
+  "hs_toggle": "Alterna prima / dopo",
+  "hs_preset": "Preimpostazioni",
+  "hs_preset_load": "Carica",
+  "hs_preset_save": "Salva come preimpostazione",
+  "hs_preset_saved": "Preimpostazione «{n}» salvata.",
+  "hs_preset_missing": "Il donatore {id} di questa preimpostazione non è nella libreria.",
+  "hs_preset_bad": "Inserisci un nome per la preimpostazione."
 }

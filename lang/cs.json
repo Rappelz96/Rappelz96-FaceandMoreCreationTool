@@ -914,5 +914,14 @@
   "cmp_before_title": "Vyberte složku obličeje před změnou",
   "cmp_mix_change": "Před ← → Po",
   "cmp_change_share": "{p} % hlavy teď vypadá viditelně jinak.",
-  "cmp_nochange": "Žádný viditelný rozdíl."
+  "cmp_nochange": "Žádný viditelný rozdíl.",
+  "hs_custom": "Vlastní barva …",
+  "hs_pick_title": "Vybrat barvu vlasů",
+  "hs_toggle": "Přepnout před / po",
+  "hs_preset": "Předvolby",
+  "hs_preset_load": "Načíst",
+  "hs_preset_save": "Uložit jako předvolbu",
+  "hs_preset_saved": "Předvolba „{n}“ uložena.",
+  "hs_preset_missing": "Dárce {id} této předvolby není v knihovně.",
+  "hs_preset_bad": "Zadejte název předvolby."
 }
