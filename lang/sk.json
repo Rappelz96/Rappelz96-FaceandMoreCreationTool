@@ -984,5 +984,10 @@
   "hs_calc": "Účes sa nasadzuje na hlavu …",
   "hs_add_folder": "Pridať priečinok s účesmi …",
   "hs_scanning": "Načítavanie priečinka … {a} / {b}",
-  "hs_added": "{n} účesov v knižnici"
+  "hs_added": "{n} účesov v knižnici",
+  "tut_tour": "Spustiť prehliadku",
+  "tut_tour_step": "Prehliadka {a}/{b}",
+  "tut_tour_prev": "Späť",
+  "tut_tour_next": "Ďalej",
+  "tut_tour_end": "Koniec"
 }

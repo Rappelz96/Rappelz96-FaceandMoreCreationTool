@@ -984,5 +984,10 @@
   "hs_calc": "Šukuosena dedama ant galvos …",
   "hs_add_folder": "Pridėti šukuosenų aplanką …",
   "hs_scanning": "Skaitomas aplankas … {a} / {b}",
-  "hs_added": "{n} šukuosenų bibliotekoje"
+  "hs_added": "{n} šukuosenų bibliotekoje",
+  "tut_tour": "Pradėti ekskursiją",
+  "tut_tour_step": "Ekskursija {a}/{b}",
+  "tut_tour_prev": "Atgal",
+  "tut_tour_next": "Toliau",
+  "tut_tour_end": "Baigti"
 }

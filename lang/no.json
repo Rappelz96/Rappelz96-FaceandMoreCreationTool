@@ -984,5 +984,10 @@
   "hs_calc": "Frisyren settes på hodet …",
   "hs_add_folder": "Legg til frisyremappe …",
   "hs_scanning": "Leser mappe … {a} / {b}",
-  "hs_added": "{n} frisyrer i biblioteket"
+  "hs_added": "{n} frisyrer i biblioteket",
+  "tut_tour": "Start omvisning",
+  "tut_tour_step": "Omvisning {a}/{b}",
+  "tut_tour_prev": "Tilbake",
+  "tut_tour_next": "Neste",
+  "tut_tour_end": "Slutt"
 }

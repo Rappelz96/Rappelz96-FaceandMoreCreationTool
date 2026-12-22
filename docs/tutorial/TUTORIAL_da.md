@@ -68,3 +68,12 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Søg et bedre passende hoved:** først den nærmeste hudtone, så formen. „Brug som basishoved“ sætter det som basis for nye ansigter.
 - **Foto til ansigt:** overskæg og hagetot genkendes, huden får fine porer, blege bryn bliver kraftigere. Skægfarven fra fotoet gælder kun for donorer med egen skægtekstur.
 - **Teststatus:** set i spillet: hovedsøgning med passende hudtone. Kun testet: porer, bryn, skægfarve, nye målepunkter.
+
+## 16. Nyt i version 0.69.1
+
+- **Skarpere 3D-visning:** når du holder op med at dreje, tegnes billedet i baggrunden igen større i to trin. Under Indstillinger → Ydelse vælger du „3D-visning“: Hurtig, Afbalanceret eller Højeste kvalitet.
+- **Grafikkort:** med pakken `moderngl` hjælper grafikkortet med at tegne 3D-billedet; ellers bruges CPU’en automatisk. Tilstanden „CPU“ eller „Strømsparing“ slår grafikkortet fra.
+- **Frisureforhåndsvisning:** i 3D-vinduet „Skift hår“ vælger du en kategori (Kort, Mellem, Lang, Meget volumen, Hestehale/knold, Skæg-klip, Uden hår, Skæg), ser forhåndsvisninger og sætter en frisure på dit ansigt. „Tilføj frisuremappe …“ fylder kategorierne op.
+- **Indlæsning og OK:** mens forhåndsvisninger indlæses og en frisure beregnes, viser en bjælke i vinduet og i statuslinjen på 3D-siden fremdriften. „OK“ skriver den valgte frisure i en kopi og lukker vinduet; originalen ændres ikke.
+- **Hold i ansigtseditoren:** i kortet „Grundlag“ skriver du hold-ID og holdnavn og klikker „Tag“ – det gælder de markerede ansigter. I „Find spiller“ står holdet ved siden af spiller-ID’et; dobbeltklik på kolonnen „Hold“ åbner „Tildel hold“.
+- **Kommandoer og hjælp i 3D-vinduet:** knappen „Hjælp og kommandoer“ er altid synlig. Skriv fx „varmere hud“, „større ører“, „bredere mund“, „øjne tættere“, „match hud“ eller „skift hår“. „Tilpas automatisk“ virker med ét klik, også uden markering.

@@ -68,3 +68,12 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Buscar una cabeza que encaje mejor:** primero el tono de piel más cercano, luego la forma. «Usar como cabeza base» la fija como base para caras nuevas.
 - **Foto a cara:** se reconocen bigote y perilla, la piel recibe poros finos y las cejas pálidas se refuerzan. El color de barba de la foto solo vale para donantes con textura de barba propia.
 - **Estado de la verificación:** visto en el juego: búsqueda de cabeza con tono de piel adecuado. Solo probado: poros, cejas, color de barba, nuevos puntos de medida.
+
+## 16. Novedades de la versión 0.69.1
+
+- **Vista 3D más nítida:** cuando dejas de girar, la imagen se vuelve a renderizar en segundo plano en dos etapas, más grande. En Ajustes → Rendimiento elige «Vista 3D»: Rápida, Equilibrada o Máxima calidad.
+- **Tarjeta gráfica:** con el paquete `moderngl` la tarjeta gráfica ayuda a dibujar la imagen 3D; si no, se usa la CPU automáticamente. El modo «CPU» o «Ahorro de energía» desactiva la tarjeta gráfica.
+- **Vista previa de peinados:** en la ventana 3D «Cambiar pelo» elige una categoría (Corto, Medio, Largo, Mucho volumen, Coleta/moño, Rapado, Sin pelo, Barba), mira las vistas previas y pon un peinado en tu cara. «Añadir carpeta de peinados …» llena las categorías.
+- **Progreso y OK:** mientras se cargan las vistas previas y se calcula un peinado, una barra en la ventana y en la barra de estado de la página 3D muestra el progreso. «OK» escribe el peinado elegido en una copia y cierra la ventana; el original no cambia.
+- **Equipo en el editor de caras:** en la tarjeta «Base» escribe el ID y el nombre del equipo y pulsa «Aceptar»: vale para las caras marcadas. En «Buscar jugador» el equipo está junto al ID; doble clic en la columna «Equipo» abre «Asignar equipo».
+- **Comandos y ayuda en la ventana 3D:** el botón «Ayuda y comandos» está siempre visible. Escribe p. ej. «piel más cálida», «orejas más grandes», «boca más ancha», «ojos más juntos», «igualar piel» o «cambiar pelo». «Ajustar automáticamente» funciona con un clic, también sin selección.

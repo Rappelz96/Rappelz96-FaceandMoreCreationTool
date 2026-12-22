@@ -68,3 +68,12 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Sök ett bättre passande huvud:** först närmaste hudton, sedan formen. ”Använd som basshuvud” sätter det som bas för nya ansikten.
 - **Foto till ansikte:** mustasch och hakbit känns igen, huden får fina porer, bleka ögonbryn blir kraftigare. Skäggfärgen från fotot gäller bara donatorer med egen skäggtextur.
 - **Teststatus:** sett i spelet: huvudsökning med passande hudton. Bara testat: porer, ögonbryn, skäggfärg, nya mätpunkter.
+
+## 16. Nytt i version 0.69.1
+
+- **Skarpare 3D-vy:** när du slutar vrida ritas bilden om i bakgrunden i två steg, större. Under Inställningar → Prestanda väljer du ”3D-vy”: Snabb, Balanserad eller Högsta kvalitet.
+- **Grafikkort:** med paketet `moderngl` hjälper grafikkortet till att rita 3D-bilden; annars används processorn automatiskt. Läget ”CPU” eller ”Energisparläge” stänger av grafikkortet.
+- **Förhandsvisning av frisyrer:** i 3D-fönstret ”Byt hår” väljer du en kategori (Kort, Medellångt, Långt, Mycket volym, Hästsvans/knut, Raggarkort, Utan hår, Skägg), tittar på förhandsvisningar och sätter en frisyr på ansiktet. ”Lägg till frisyrmapp …” fyller kategorierna.
+- **Framsteg och OK:** medan förhandsvisningar läses in och en frisyr beräknas visar en stapel i fönstret och i statusraden på 3D-sidan framstegen. ”OK” skriver den valda frisyren till en kopia och stänger fönstret; originalet ändras inte.
+- **Lag i ansiktsredigeraren:** i kortet ”Grund” skriver du lag-ID och lagnamn och klickar ”Ta över” – gäller de markerade ansiktena. I ”Sök spelare” står laget bredvid spelar-ID:t; dubbelklick på kolumnen ”Lag” öppnar ”Tilldela lag”.
+- **Kommandon och hjälp i 3D-fönstret:** knappen ”Hjälp och kommandon” är alltid synlig. Skriv t.ex. ”varmare hud”, ”större öron”, ”bredare mun”, ”ögon närmare”, ”matcha hud” eller ”byt hår”. ”Anpassa automatiskt” fungerar med ett klick, även utan markering.

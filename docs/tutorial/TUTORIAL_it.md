@@ -68,3 +68,12 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Cercare una testa più adatta:** prima il tono di pelle più vicino, poi la forma. «Usa come testa base» la imposta come base per nuovi volti.
 - **Foto in volto:** baffi e pizzetto vengono riconosciuti, la pelle riceve pori sottili, le sopracciglia chiare diventano più forti. Il colore della barba dalla foto vale solo per donatori con una texture di barba propria.
 - **Stato delle verifiche:** visto nel gioco: ricerca della testa con tono di pelle adatto. Solo testato: pori, sopracciglia, colore della barba, nuovi punti di misura.
+
+## 16. Novità della versione 0.69.1
+
+- **Vista 3D più nitida:** quando smetti di ruotare, l’immagine viene ridisegnata in secondo piano in due fasi, più grande. In Impostazioni → Prestazioni scegli «Vista 3D»: Veloce, Bilanciata o Massima qualità.
+- **Scheda grafica:** con il pacchetto `moderngl` la scheda grafica aiuta a disegnare l’immagine 3D; altrimenti si usa automaticamente la CPU. La modalità «CPU» o «Risparmio energetico» disattiva la scheda grafica.
+- **Anteprima acconciature:** nella finestra 3D «Cambia capelli» scegli una categoria (Corti, Medi, Lunghi, Molto volume, Coda/chignon, Rasati, Senza capelli, Barba), guarda le anteprime e metti un’acconciatura sul tuo viso. «Aggiungi cartella di acconciature …» riempie le categorie.
+- **Avanzamento e OK:** mentre si caricano le anteprime e si calcola un’acconciatura, una barra nella finestra e nella barra di stato della pagina 3D mostra l’avanzamento. «OK» scrive l’acconciatura scelta in una copia e chiude la finestra; l’originale resta invariato.
+- **Squadra nell’editor dei volti:** nella scheda «Base» scrivi ID e nome della squadra e fai clic su «Applica» – vale per i volti selezionati. In «Cerca giocatore» la squadra è accanto all’ID; doppio clic sulla colonna «Squadra» apre «Assegna squadra».
+- **Comandi e aiuto nella finestra 3D:** il pulsante «Aiuto e comandi» è sempre visibile. Scrivi ad es. «pelle più calda», «orecchie più grandi», «bocca più larga», «occhi più vicini», «abbina pelle» o «cambia capelli». «Adatta automaticamente» funziona con un clic, anche senza selezione.

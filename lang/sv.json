@@ -984,5 +984,10 @@
   "hs_calc": "Frisyren sätts på huvudet …",
   "hs_add_folder": "Lägg till frisyrmapp …",
   "hs_scanning": "Läser mapp … {a} / {b}",
-  "hs_added": "{n} frisyrer i biblioteket"
+  "hs_added": "{n} frisyrer i biblioteket",
+  "tut_tour": "Starta rundtur",
+  "tut_tour_step": "Rundtur {a}/{b}",
+  "tut_tour_prev": "Tillbaka",
+  "tut_tour_next": "Nästa",
+  "tut_tour_end": "Avsluta"
 }

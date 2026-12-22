@@ -68,3 +68,12 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Szukanie lepiej pasującej głowy:** najpierw najbliższy odcień skóry, potem kształt. „Użyj jako głowy bazowej” ustawia ją jako bazę dla nowych twarzy.
 - **Zdjęcie na twarz:** rozpoznawane są wąsy i kozia bródka, skóra dostaje drobne pory, blade brwi stają się mocniejsze. Kolor brody ze zdjęcia dotyczy tylko dawców z własną teksturą brody.
 - **Stan sprawdzenia:** widziane w grze: szukanie głowy z pasującym odcieniem skóry. Tylko przetestowane: pory, brwi, kolor brody, nowe punkty pomiarowe.
+
+## 16. Nowości w wersji 0.69.1
+
+- **Ostrzejszy widok 3D:** gdy przestajesz obracać, obraz jest w tle rysowany ponownie w dwóch etapach, w większym rozmiarze. W Ustawienia → Wydajność wybierz „Widok 3D”: Szybki, Wyważony lub Najwyższa jakość.
+- **Karta graficzna:** z pakietem `moderngl` karta graficzna pomaga rysować obraz 3D; w przeciwnym razie automatycznie działa procesor. Tryb „CPU” lub „Oszczędzanie energii” wyłącza kartę graficzną.
+- **Podgląd fryzur:** w oknie 3D „Zamień włosy” wybierz kategorię (Krótkie, Średnie, Długie, Duża objętość, Kucyk/kok, Na zero, Bez włosów, Broda), obejrzyj podglądy i załóż fryzurę na twarz. „Dodaj folder z fryzurami …” wypełnia kategorie.
+- **Postęp i OK:** podczas wczytywania podglądów i obliczania fryzury pasek w oknie i na pasku stanu strony 3D pokazuje postęp. „OK” zapisuje wybraną fryzurę do kopii i zamyka okno; oryginał pozostaje bez zmian.
+- **Drużyna w edytorze twarzy:** w karcie „Podstawa” wpisz ID i nazwę drużyny i kliknij „Zastosuj” – dotyczy zaznaczonych twarzy. W „Szukaj gracza” drużyna stoi obok ID gracza; dwukrotne kliknięcie kolumny „Drużyna” otwiera „Przypisz drużynę”.
+- **Polecenia i pomoc w oknie 3D:** przycisk „Pomoc i polecenia” jest zawsze widoczny. Wpisz np. „cieplejsza skóra”, „większe uszy”, „szersze usta”, „oczy bliżej”, „dopasuj skórę” lub „zamień włosy”. „Dopasuj automatycznie” działa jednym kliknięciem, także bez zaznaczenia.

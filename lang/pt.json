@@ -984,5 +984,10 @@
   "hs_calc": "A colocar o penteado na cabeça …",
   "hs_add_folder": "Adicionar pasta de penteados …",
   "hs_scanning": "A ler a pasta … {a} / {b}",
-  "hs_added": "{n} penteados na biblioteca"
+  "hs_added": "{n} penteados na biblioteca",
+  "tut_tour": "Iniciar visita",
+  "tut_tour_step": "Visita {a}/{b}",
+  "tut_tour_prev": "Voltar",
+  "tut_tour_next": "Seguinte",
+  "tut_tour_end": "Terminar"
 }

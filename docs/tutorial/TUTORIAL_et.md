@@ -68,3 +68,12 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Paremini sobiva pea otsimine:** kõigepealt lähim nahatoon, siis kuju. „Kasuta baaspeana“ määrab selle uute nägude aluseks.
 - **Foto näoks:** tuvastatakse vurrud ja lõuasakk, nahk saab peened poorid, kahvatud kulmud muutuvad tugevamaks. Foto habemevärv kehtib ainult doonoritel, kellel on oma habemetekstuur.
 - **Kontrolli seis:** mängus nähtud: pea otsing sobiva nahatooniga. Ainult testitud: poorid, kulmud, habemevärv, uued mõõtepunktid.
+
+## 16. Uus versioonis 0.69.1
+
+- **Teravam 3D-vaade:** kui lõpetad pööramise, renderdatakse pilt taustal kahes etapis suuremana uuesti. Seadetes → Jõudlus vali „3D-vaade“: Kiire, Tasakaalustatud või Parim kvaliteet.
+- **Graafikakaart:** paketiga `moderngl` aitab graafikakaart 3D-pilti joonistada; muidu kasutatakse automaatselt protsessorit. Režiim „CPU“ või „Energiasääst“ lülitab graafikakaardi välja.
+- **Soengute eelvaade:** 3D-aknas „Vaheta juuksed“ vali kategooria (Lühike, Keskmine, Pikk, Suur maht, Hobusesaba/krunn, Püstine, Ilma juukseteta, Habe), vaata eelvaateid ja pane soeng näole. „Lisa soengute kaust …“ täidab kategooriaid.
+- **Laadimine ja OK:** eelvaadete laadimisel ja soengu arvutamisel näitab edenemist riba aknas ja 3D-lehe olekuribal. „OK“ kirjutab valitud soengu koopiasse ja sulgeb akna; originaal ei muutu.
+- **Meeskond näoredaktoris:** kaardil „Alus“ sisesta meeskonna ID ja nimi ning klõpsa „Võta“ – kehtib märgitud nägudele. „Otsi mängijat“ aknas on meeskond mängija ID kõrval; topeltklõps veerul „Meeskond“ avab „Määra meeskond“.
+- **Käsud ja abi 3D-aknas:** nupp „Abi ja käsud“ on alati nähtav. Kirjuta nt „soojem nahk“, „suuremad kõrvad“, „laiem suu“, „silmad lähemale“, „sobita nahk“ või „vaheta juuksed“. „Kohanda automaatselt“ töötab ühe klõpsuga ka ilma valikuta.

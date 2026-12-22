@@ -68,3 +68,12 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Iskanje bolj ustrezne glave:** najprej najbližji ton kože, nato oblika. „Uporabi kot osnovno glavo“ jo nastavi kot osnovo za nove obraze.
 - **Fotografija v obraz:** prepoznajo se brki in kozja bradica, koža dobi drobne pore, bledi obrvi postanejo močnejši. Barva brade s fotografije velja le za donorje z lastno teksturo brade.
 - **Stanje preverjanja:** v igri videno: iskanje glave z ustreznim tonom kože. Samo testirano: pore, obrvi, barva brade, nove merilne točke.
+
+## 16. Novosti v različici 0.69.1
+
+- **Ostrejši 3D pogled:** ko nehaš vrteti, se slika v ozadju v dveh korakih znova nariše večja. V Nastavitve → Zmogljivost izberi „3D pogled“: Hitro, Uravnoteženo ali Najvišja kakovost.
+- **Grafična kartica:** s paketom `moderngl` grafična kartica pomaga risati 3D sliko; sicer samodejno dela procesor. Način „CPU“ ali „Varčevanje z energijo“ izklopi grafično kartico.
+- **Predogled pričesk:** v 3D oknu „Zamenjaj lase“ izberi kategorijo (Kratki, Srednji, Dolgi, Velik volumen, Čop/figa, Na kratko, Brez las, Brada), poglej predoglede in daj pričesko na obraz. „Dodaj mapo s pričeskami …“ napolni kategorije.
+- **Napredek in OK:** med nalaganjem predogledov in izračunom pričeske vrstica v oknu in v vrstici stanja 3D strani kaže napredek. „OK“ zapiše izbrano pričesko v kopijo in zapre okno; izvirnik ostane nespremenjen.
+- **Ekipa v urejevalniku obrazov:** v kartici „Osnova“ vpiši ID in ime ekipe ter klikni „Prevzemi“ – velja za označene obraze. V „Poišči igralca“ je ekipa ob ID-ju igralca; dvoklik na stolpec „Ekipa“ odpre „Dodeli ekipo“.
+- **Ukazi in pomoč v 3D oknu:** gumb „Pomoč in ukazi“ je vedno viden. Vpiši npr. „toplejša koža“, „večja ušesa“, „širša usta“, „oči bližje“, „uskladi kožo“ ali „zamenjaj lase“. „Samodejno prilagodi“ deluje z enim klikom, tudi brez izbire.

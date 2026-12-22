@@ -68,3 +68,12 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Paremmin sopivan pään haku:** ensin lähin ihonsävy, sitten muoto. ”Käytä peruspäänä” asettaa sen uusien kasvojen pohjaksi.
 - **Kuva kasvoiksi:** viikset ja leukaparta tunnistetaan, iho saa hienot huokoset ja vaaleat kulmakarvat vahvistuvat. Kuvan partaväri koskee vain luovuttajia, joilla on oma partatekstuuri.
 - **Tarkistuksen tila:** pelissä nähty: pään haku sopivalla ihonsävyllä. Vain testattu: huokoset, kulmakarvat, partaväri, uudet mittapisteet.
+
+## 16. Uutta versiossa 0.69.1
+
+- **Terävämpi 3D-näkymä:** kun lopetat kääntämisen, kuva piirretään taustalla uudelleen suurempana kahdessa vaiheessa. Asetukset → Suorituskyky: valitse „3D-näkymä“: Nopea, Tasapainoinen tai Paras laatu.
+- **Näytönohjain:** `moderngl`-paketin kanssa näytönohjain auttaa piirtämään 3D-kuvan; muuten käytetään automaattisesti suoritinta. Tila „CPU“ tai „Virransäästö“ kytkee näytönohjaimen pois.
+- **Kampausten esikatselu:** 3D-ikkunassa „Vaihda hiukset“ valitse luokka (Lyhyt, Keskipitkä, Pitkä, Paljon tilavuutta, Poninhäntä/nuttura, Raakaleikkaus, Kalju, Parta), katso esikatselut ja laita kampaus kasvoillesi. „Lisää kampauskansio …“ täyttää luokkia.
+- **Latauksen eteneminen ja OK:** esikatselujen latauksen ja kampauksen laskennan aikana palkki ikkunassa ja 3D-sivun tilarivillä näyttää etenemisen. „OK“ kirjoittaa valitun kampauksen kopioon ja sulkee ikkunan; alkuperäinen ei muutu.
+- **Joukkue kasvoeditorissa:** „Perusta“-kortissa kirjoita joukkueen tunnus ja nimi ja napsauta „Ota käyttöön“ – koskee valittuja kasvoja. „Etsi pelaaja“ -ikkunassa joukkue on pelaajan tunnuksen vieressä; kaksoisnapsautus „Joukkue“-sarakkeessa avaa „Anna joukkue“.
+- **Komennot ja ohje 3D-ikkunassa:** „Ohje ja komennot“ -painike näkyy aina. Kirjoita esim. „lämpimämpi iho“, „isommat korvat“, „leveämpi suu“, „silmät lähemmäs“, „sovita iho“ tai „vaihda hiukset“. „Sovita automaattisesti“ toimii yhdellä napsautuksella ilman valintaakin.

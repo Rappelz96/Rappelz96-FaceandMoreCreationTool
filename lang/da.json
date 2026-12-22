@@ -984,5 +984,10 @@
   "hs_calc": "Frisuren sættes på hovedet …",
   "hs_add_folder": "Tilføj frisuremappe …",
   "hs_scanning": "Læser mappe … {a} / {b}",
-  "hs_added": "{n} frisurer i biblioteket"
+  "hs_added": "{n} frisurer i biblioteket",
+  "tut_tour": "Start rundtur",
+  "tut_tour_step": "Rundtur {a}/{b}",
+  "tut_tour_prev": "Tilbage",
+  "tut_tour_next": "Næste",
+  "tut_tour_end": "Slut"
 }

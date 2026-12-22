@@ -68,3 +68,12 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Chercher une tête mieux adaptée :** d’abord le ton de peau le plus proche, puis la forme. « Utiliser comme tête de base » la définit comme base pour de nouveaux visages.
 - **Photo vers visage :** moustache et barbiche sont reconnues, la peau reçoit de fins pores, les sourcils pâles sont renforcés. La couleur de barbe de la photo ne s’applique qu’aux donneurs ayant leur propre texture de barbe.
 - **État des vérifications :** vu dans le jeu : recherche de tête avec un ton de peau adapté. Seulement testé : pores, sourcils, couleur de barbe, nouveaux points de mesure.
+
+## 16. Nouveautés de la version 0.69.1
+
+- **Vue 3D plus nette :** quand vous arrêtez de tourner, l’image est recalculée en arrière-plan en deux étapes, plus grande. Dans Paramètres → Performances, choisissez « Vue 3D » : Rapide, Équilibrée ou Qualité maximale.
+- **Carte graphique :** avec le paquet `moderngl`, la carte graphique aide à dessiner l’image 3D ; sinon le processeur est utilisé automatiquement. Le mode « CPU » ou « Économie d’énergie » désactive la carte graphique.
+- **Aperçu des coiffures :** dans la fenêtre 3D « Changer les cheveux », choisissez une catégorie (Courts, Mi-longs, Longs, Beaucoup de volume, Queue/chignon, Rasés, Sans cheveux, Barbe), regardez les aperçus et posez une coiffure sur votre visage. « Ajouter un dossier de coiffures … » remplit les catégories.
+- **Progression et OK :** pendant le chargement des aperçus et le calcul d’une coiffure, une barre dans la fenêtre et dans la barre d’état de la page 3D montre l’avancement. « OK » écrit la coiffure choisie dans une copie et ferme la fenêtre ; l’original reste inchangé.
+- **Équipe dans l’éditeur de visages :** dans la carte « Base », saisissez l’ID et le nom de l’équipe puis cliquez sur « Prendre » – cela s’applique aux visages sélectionnés. Dans « Chercher un joueur », l’équipe est à côté de l’ID ; un double-clic sur la colonne « Équipe » ouvre « Attribuer une équipe ».
+- **Commandes et aide dans la fenêtre 3D :** le bouton « Aide et commandes » est toujours visible. Tapez par ex. « peau plus chaude », « oreilles plus grandes », « bouche plus large », « yeux plus proches », « accorder la peau » ou « changer les cheveux ». « Ajuster automatiquement » fonctionne en un clic, même sans sélection.

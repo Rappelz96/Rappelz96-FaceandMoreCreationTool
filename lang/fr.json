@@ -984,5 +984,10 @@
   "hs_calc": "Mise en place de la coiffure sur la tête …",
   "hs_add_folder": "Ajouter un dossier de coiffures …",
   "hs_scanning": "Lecture du dossier … {a} / {b}",
-  "hs_added": "{n} coiffures dans la bibliothèque"
+  "hs_added": "{n} coiffures dans la bibliothèque",
+  "tut_tour": "Démarrer la visite",
+  "tut_tour_step": "Visite {a}/{b}",
+  "tut_tour_prev": "Retour",
+  "tut_tour_next": "Suivant",
+  "tut_tour_end": "Terminer"
 }

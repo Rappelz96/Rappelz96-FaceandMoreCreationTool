@@ -984,5 +984,10 @@
   "hs_calc": "Saç modeli kafaya yerleştiriliyor …",
   "hs_add_folder": "Saç modeli klasörü ekle …",
   "hs_scanning": "Klasör okunuyor … {a} / {b}",
-  "hs_added": "Kitaplıkta {n} saç modeli"
+  "hs_added": "Kitaplıkta {n} saç modeli",
+  "tut_tour": "Turu başlat",
+  "tut_tour_step": "Tur {a}/{b}",
+  "tut_tour_prev": "Geri",
+  "tut_tour_next": "İleri",
+  "tut_tour_end": "Bitir"
 }

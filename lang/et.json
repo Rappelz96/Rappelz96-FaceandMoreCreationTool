@@ -984,5 +984,10 @@
   "hs_calc": "Soeng pannakse peale …",
   "hs_add_folder": "Lisa soengute kaust …",
   "hs_scanning": "Kausta loetakse … {a} / {b}",
-  "hs_added": "{n} soengut kogus"
+  "hs_added": "{n} soengut kogus",
+  "tut_tour": "Alusta ringkäiku",
+  "tut_tour_step": "Ringkäik {a}/{b}",
+  "tut_tour_prev": "Tagasi",
+  "tut_tour_next": "Edasi",
+  "tut_tour_end": "Lõpeta"
 }

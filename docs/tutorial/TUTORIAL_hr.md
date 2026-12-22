@@ -68,3 +68,12 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Traženje bolje glave:** prvo najbliži ton kože, zatim oblik. „Koristi kao osnovnu glavu“ postavlja je kao osnovu za nova lica.
 - **Fotografija u lice:** prepoznaju se brkovi i čuperak brade, koža dobiva fine pore, blijede obrve postaju jače. Boja brade s fotografije vrijedi samo za donore s vlastitom teksturom brade.
 - **Stanje provjere:** viđeno u igri: traženje glave s odgovarajućim tonom kože. Samo testirano: pore, obrve, boja brade, nove mjerne točke.
+
+## 16. Novo u verziji 0.69.1
+
+- **Oštriji 3D prikaz:** kad prestaneš okretati, slika se u pozadini u dva koraka ponovno iscrta veća. U Postavke → Performanse odaberi „3D prikaz“: Brzo, Uravnoteženo ili Najviša kvaliteta.
+- **Grafička kartica:** s paketom `moderngl` grafička kartica pomaže crtati 3D sliku; inače se automatski koristi procesor. Način „CPU“ ili „Štednja energije“ isključuje grafičku karticu.
+- **Pregled frizura:** u 3D prozoru „Zamijeni kosu“ odaberi kategoriju (Kratko, Srednje, Dugo, Puno volumena, Rep/punđa, Ošišano, Bez kose, Brada), pogledaj preglede i stavi frizuru na lice. „Dodaj mapu s frizurama …“ popunjava kategorije.
+- **Napredak i OK:** dok se pregledi učitavaju i frizura računa, traka u prozoru i u statusnoj traci 3D stranice prikazuje napredak. „OK“ zapisuje odabranu frizuru u kopiju i zatvara prozor; original ostaje nepromijenjen.
+- **Momčad u uređivaču lica:** u kartici „Osnova“ upiši ID i naziv momčadi i klikni „Preuzmi“ – vrijedi za označena lica. U „Traži igrača“ momčad je pored ID-a igrača; dvoklik na stupac „Momčad“ otvara „Dodijeli momčad“.
+- **Naredbe i pomoć u 3D prozoru:** gumb „Pomoć i naredbe“ uvijek je vidljiv. Upiši npr. „toplija koža“, „veće uši“, „šira usta“, „oči bliže“, „uskladi kožu“ ili „zamijeni kosu“. „Prilagodi automatski“ radi jednim klikom, i bez odabira.

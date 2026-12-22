@@ -31,5 +31,16 @@ class TutorialTests(unittest.TestCase):
             self.assertIn(f'docs/tutorial/{path.name}', set(KNOWN_PROGRAM), path.name)
 
 
+class TourTests(unittest.TestCase):
+    def test_every_tour_chapter_exists_in_every_language(self):
+        import re
+        from faceforge.tutorial_ui import TOUR
+        for path in sorted(tutorial.FOLDER.glob('TUTORIAL_*.md')):
+            numbers = {int(m.group(1)) for m in re.finditer(r'^## (\d+)\.', path.read_text(encoding='utf-8'), re.M)}
+            for _page, chapter in TOUR:
+                self.assertIn(chapter, numbers, path.name)
+            self.assertIn(16, numbers, path.name)       # "New in version 0.69.1"
+
+
 if __name__ == '__main__':
     unittest.main()

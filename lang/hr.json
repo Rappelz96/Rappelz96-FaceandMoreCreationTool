@@ -984,5 +984,10 @@
   "hs_calc": "Frizura se postavlja na glavu …",
   "hs_add_folder": "Dodaj mapu s frizurama …",
   "hs_scanning": "Čitanje mape … {a} / {b}",
-  "hs_added": "{n} frizura u biblioteci"
+  "hs_added": "{n} frizura u biblioteci",
+  "tut_tour": "Pokreni obilazak",
+  "tut_tour_step": "Obilazak {a}/{b}",
+  "tut_tour_prev": "Natrag",
+  "tut_tour_next": "Dalje",
+  "tut_tour_end": "Kraj"
 }

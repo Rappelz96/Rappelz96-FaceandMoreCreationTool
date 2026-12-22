@@ -147,3 +147,12 @@ Please report feedback and bugs as an issue on GitHub.
 - **Search for a better head:** skin tone first, then shape. "Use as base head" sets the found head as the base for new faces.
 - **Photo to face:** moustache and chin tuft are detected, the skin gets fine pores, pale brows become stronger. The beard colour from the photo only applies to donors with their own beard texture.
 - **Status:** seen in game: head search with matching skin tone. Only tested: pores, brows, beard colour, new measuring points.
+
+## 16. New in version 0.69.1
+
+- **Sharper 3D view:** when you stop turning, the picture is re-rendered larger in the background in two stages. In Settings → Performance choose "3D view": Fast, Balanced or Highest quality.
+- **Graphics card:** with the `moderngl` package the graphics card helps draw the 3D picture; otherwise the CPU is used automatically. Mode "CPU" or "Energy saving" switches the graphics card off.
+- **Hairstyle preview:** in the 3D window "Swap hair" pick a category (Short, Medium, Long, High volume, Ponytail/bun, Buzz cut, Bald, Beard), see previews and put a hairstyle on your face. "Add hairstyle folder …" fills the categories with more folders.
+- **Loading progress and OK:** while previews load and while a style is computed, a bar in the window and in the status line of the 3D page shows the progress. "OK" writes the chosen hairstyle into a copy and closes the window; the original stays unchanged.
+- **Team in the Face Editor:** in the "Base" card type the team ID and team name and click "Take" – it applies to the marked faces. In "Find player" the team sits next to the player ID; double-clicking the "Team" column opens "Assign team".
+- **Commands and help in the 3D window:** the "Help and commands" button is always visible. Type e.g. "warmer skin", "bigger ears", "wider mouth", "eyes closer", "match skin" or "swap hair". "Fit automatically" works with one click, also without a selection.

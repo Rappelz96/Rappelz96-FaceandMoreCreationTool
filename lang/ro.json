@@ -984,5 +984,10 @@
   "hs_calc": "Coafura este așezată pe cap …",
   "hs_add_folder": "Adaugă un dosar cu coafuri …",
   "hs_scanning": "Se citește dosarul … {a} / {b}",
-  "hs_added": "{n} coafuri în bibliotecă"
+  "hs_added": "{n} coafuri în bibliotecă",
+  "tut_tour": "Începe turul",
+  "tut_tour_step": "Tur {a}/{b}",
+  "tut_tour_prev": "Înapoi",
+  "tut_tour_next": "Înainte",
+  "tut_tour_end": "Sfârșit"
 }

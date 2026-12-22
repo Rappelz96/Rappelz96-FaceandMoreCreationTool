@@ -984,5 +984,10 @@
   "hs_calc": "Applicazione dell’acconciatura alla testa …",
   "hs_add_folder": "Aggiungi cartella di acconciature …",
   "hs_scanning": "Lettura cartella … {a} / {b}",
-  "hs_added": "{n} acconciature nella libreria"
+  "hs_added": "{n} acconciature nella libreria",
+  "tut_tour": "Avvia il giro",
+  "tut_tour_step": "Giro {a}/{b}",
+  "tut_tour_prev": "Indietro",
+  "tut_tour_next": "Avanti",
+  "tut_tour_end": "Fine"
 }

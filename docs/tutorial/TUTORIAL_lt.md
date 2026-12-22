@@ -68,3 +68,12 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Geriau tinkančios galvos paieška:** pirmiausia artimiausias odos tonas, tada forma. „Naudoti kaip bazinę galvą“ nustato ją naujų veidų pagrindu.
 - **Nuotrauka į veidą:** atpažįstami ūsai ir barzdelė, oda gauna smulkių porų, blyškios antakiai sustiprėja. Barzdos spalva iš nuotraukos galioja tik donorams su sava barzdos tekstūra.
 - **Patikros būsena:** žaidime matyta: galvos paieška su tinkamu odos tonu. Tik išbandyta: porai, antakiai, barzdos spalva, nauji matavimo taškai.
+
+## 16. Nauja versijoje 0.69.1
+
+- **Ryškesnis 3D vaizdas:** nustojus sukti, vaizdas fone dviem etapais perpiešiamas didesnis. Nustatymai → Našumas: pasirink „3D vaizdas“: Greitas, Subalansuotas arba Aukščiausia kokybė.
+- **Vaizdo plokštė:** su paketu `moderngl` vaizdo plokštė padeda piešti 3D vaizdą; kitu atveju automatiškai naudojamas procesorius. Režimas „CPU“ ar „Energijos taupymas“ išjungia vaizdo plokštę.
+- **Šukuosenų peržiūra:** 3D lange „Keisti plaukus“ pasirink kategoriją (Trumpi, Vidutiniai, Ilgi, Didelis tūris, Kuodas/ketera, Trumpai kirpti, Be plaukų, Barzda), pamatyk peržiūras ir uždėk šukuoseną ant veido. „Pridėti šukuosenų aplanką …“ užpildo kategorijas.
+- **Pažanga ir OK:** kraunant peržiūras ir skaičiuojant šukuoseną, juosta lange ir 3D puslapio būsenos eilutėje rodo pažangą. „OK“ įrašo pasirinktą šukuoseną į kopiją ir uždaro langą; originalas nesikeičia.
+- **Komanda veidų redaktoriuje:** kortelėje „Pagrindas“ įrašyk komandos ID ir pavadinimą ir spustelėk „Priimti“ – galioja pažymėtiems veidams. Lange „Ieškoti žaidėjo“ komanda yra šalia žaidėjo ID; dukart spustelėjus stulpelį „Komanda“ atsidaro „Priskirti komandą“.
+- **Komandos ir pagalba 3D lange:** mygtukas „Pagalba ir komandos“ visada matomas. Įrašyk pvz. „šiltesnė oda“, „didesnės ausys“, „platesnė burna“, „akys arčiau“, „suderinti odą“ arba „keisti plaukus“. „Pritaikyti automatiškai“ veikia vienu spustelėjimu ir be pasirinkimo.

@@ -70,6 +70,8 @@ class Scene:
         self.low, self.high = self.pos.min(0), self.pos.max(0)
         self.center = (self.low + self.high) / 2
         self.span = max(float(np.linalg.norm(self.high - self.low)), 1e-5)
+        self.realistic_eyes = True        # preview-only eyeballs (faceforge.eyeballs); the face files never get them
+        self.iris = (112, 78, 48)
         self.textures = {}
         self.errors = {}
         for part in self.head.parts:
@@ -105,6 +107,13 @@ class Scene:
             if base is not None:
                 group.pos, group.nrm = base.pos, base.nrm
 
+    def eyeballs(self):
+        """The preview eyeballs (built once, they follow the eye bones of the loaded model)."""
+        if getattr(self, '_eyeballs', None) is None:
+            from . import eyeballs
+            self._eyeballs = eyeballs.parts(self)
+        return self._eyeballs
+
     def part(self, index):
         """A mesh part, or - after the meshes - one of the hair groups."""
         parts = self.head.parts
@@ -123,12 +132,20 @@ class Scene:
         if mode in ('textured', 'material'):
             light = (light_dir or (0.4, 0.6, 1)) if mode == 'material' else None
             head = self.head
+            textures = None
             if part_index is not None:
                 # The shallow working view shares immutable geometry and cached textures.
                 head = copy(head)
                 head.parts = [part]
+            elif self.realistic_eyes:
+                from . import eyeballs
+                balls = self.eyeballs()
+                if balls:
+                    head = copy(head)
+                    head.parts = list(head.parts) + balls
+                    textures = {eyeballs.STEM: eyeballs.texture(self.iris)}
             layers = 2 if any(not p.alpha_test for p in head.parts) else 0
-            return Image.fromarray(head.render(size, rotation=rotation, frame=(center, mpp),
+            return Image.fromarray(head.render(size, rotation=rotation, frame=(center, mpp), textures=textures,
                                                     background=(38, 42, 48), light_dir=light, hair_layers=layers, rasterizer=rasterize_view)['image'])
         points = pos @ rotation.T
         xy = (points[:, :2] - center) / mpp * [1, -1] + size / 2

@@ -984,5 +984,10 @@
   "hs_calc": "A frizura a fejre kerül …",
   "hs_add_folder": "Frizuramappa hozzáadása …",
   "hs_scanning": "Mappa beolvasása … {a} / {b}",
-  "hs_added": "{n} frizura a könyvtárban"
+  "hs_added": "{n} frizura a könyvtárban",
+  "tut_tour": "Körút indítása",
+  "tut_tour_step": "Körút {a}/{b}",
+  "tut_tour_prev": "Vissza",
+  "tut_tour_next": "Tovább",
+  "tut_tour_end": "Vége"
 }

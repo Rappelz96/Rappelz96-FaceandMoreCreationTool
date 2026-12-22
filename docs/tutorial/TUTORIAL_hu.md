@@ -68,3 +68,12 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Jobban illő fej keresése:** először a legközelebbi bőrtónus, aztán az alak. A „Alapfejként használ” új arcok alapjává teszi.
 - **Fotóból arc:** a bajusz és az állszakáll felismerése, a bőr finom pórusokat kap, a halvány szemöldök erősebb lesz. A fotó szakállszíne csak saját szakálltextúrával rendelkező donoroknál érvényes.
 - **Ellenőrzés állapota:** játékban látott: fejkeresés megfelelő bőrtónussal. Csak tesztelt: pórusok, szemöldök, szakállszín, új mérési pontok.
+
+## 16. Újdonságok a 0.69.1 verzióban
+
+- **Élesebb 3D nézet:** ha abbahagyod a forgatást, a kép a háttérben két lépésben nagyobban újrarajzolódik. Beállítások → Teljesítmény: válaszd a „3D nézet” opciót: Gyors, Kiegyensúlyozott vagy Legjobb minőség.
+- **Videókártya:** a `moderngl` csomaggal a videókártya segít a 3D kép rajzolásában; egyébként automatikusan a processzor dolgozik. A „CPU” vagy „Energiatakarékos” mód kikapcsolja a videókártyát.
+- **Frizura-előnézet:** a 3D ablak „Haj cseréje” funkciójában válassz kategóriát (Rövid, Közepes, Hosszú, Nagy volumen, Copf/kontyfrizura, Zéró, Kopasz, Szakáll), nézd az előnézeteket, és tedd a frizurát az arcodra. A „Frizuramappa hozzáadása …” feltölti a kategóriákat.
+- **Betöltés és OK:** az előnézetek betöltésekor és a frizura kiszámításakor egy sáv az ablakban és a 3D oldal állapotsorában mutatja az előrehaladást. Az „OK” a választott frizurát másolatba írja és bezárja az ablakot; az eredeti nem változik.
+- **Csapat az arcszerkesztőben:** az „Alap” kártyán írd be a csapat azonosítóját és nevét, majd kattints az „Átvétel” gombra – a kijelölt arcokra érvényes. A „Játékos keresése” ablakban a csapat a játékosazonosító mellett áll; a „Csapat” oszlopra duplán kattintva megnyílik a „Csapat hozzárendelése”.
+- **Parancsok és súgó a 3D ablakban:** a „Súgó és parancsok” gomb mindig látszik. Írd be pl. „melegebb bőr”, „nagyobb fülek”, „szélesebb száj”, „szemek közelebb”, „bőr illesztése” vagy „haj cseréje”. Az „Automatikus igazítás” egy kattintással, kijelölés nélkül is működik.

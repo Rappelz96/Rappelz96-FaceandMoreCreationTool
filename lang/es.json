@@ -984,5 +984,10 @@
   "hs_calc": "Colocando el peinado en la cabeza …",
   "hs_add_folder": "Añadir carpeta de peinados …",
   "hs_scanning": "Leyendo carpeta … {a} / {b}",
-  "hs_added": "{n} peinados en la biblioteca"
+  "hs_added": "{n} peinados en la biblioteca",
+  "tut_tour": "Iniciar recorrido",
+  "tut_tour_step": "Recorrido {a}/{b}",
+  "tut_tour_prev": "Atrás",
+  "tut_tour_next": "Siguiente",
+  "tut_tour_end": "Terminar"
 }

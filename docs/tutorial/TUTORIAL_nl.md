@@ -68,3 +68,12 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Beter passend hoofd zoeken:** eerst de dichtstbijzijnde huidtint, dan de vorm. „Als basishoofd gebruiken” stelt het in als basis voor nieuwe gezichten.
 - **Foto naar gezicht:** snor en sikje worden herkend, de huid krijgt fijne poriën, bleke wenkbrauwen worden sterker. De baardkleur uit de foto geldt alleen voor donoren met een eigen baardtextuur.
 - **Teststand:** in het spel gezien: hoofdzoektocht met passende huidtint. Alleen getest: poriën, wenkbrauwen, baardkleur, nieuwe meetpunten.
+
+## 16. Nieuw in versie 0.69.1
+
+- **Scherpere 3D-weergave:** als je stopt met draaien, wordt het beeld op de achtergrond in twee stappen groter opnieuw getekend. Kies in Instellingen → Prestaties „3D-weergave”: Snel, Gebalanceerd of Hoogste kwaliteit.
+- **Grafische kaart:** met het pakket `moderngl` helpt de grafische kaart het 3D-beeld te tekenen; anders wordt automatisch de processor gebruikt. De modus „CPU” of „Energiebesparing” schakelt de grafische kaart uit.
+- **Kapselvoorbeeld:** kies in het 3D-venster „Haar wisselen” een categorie (Kort, Halflang, Lang, Veel volume, Staart/knot, Stoppelkop, Kaal, Baard), bekijk voorbeelden en zet een kapsel op je gezicht. „Kapselmap toevoegen …” vult de categorieën.
+- **Voortgang en OK:** tijdens het laden van voorbeelden en het berekenen van een kapsel toont een balk in het venster en in de statusbalk van de 3D-pagina de voortgang. „OK” schrijft het gekozen kapsel in een kopie en sluit het venster; het origineel blijft ongewijzigd.
+- **Team in de gezichtseditor:** typ in de kaart „Basis” de team-ID en teamnaam en klik op „Overnemen” – dit geldt voor de gemarkeerde gezichten. In „Speler zoeken” staat het team naast de speler-ID; dubbelklik op de kolom „Team” opent „Team toewijzen”.
+- **Commando’s en hulp in het 3D-venster:** de knop „Hulp en commando’s” is altijd zichtbaar. Typ bijv. „warmere huid”, „grotere oren”, „bredere mond”, „ogen dichterbij”, „huid afstemmen” of „haar wisselen”. „Automatisch aanpassen” werkt met één klik, ook zonder selectie.

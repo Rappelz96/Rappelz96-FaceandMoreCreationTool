@@ -984,5 +984,10 @@
   "hs_calc": "Pričeska se namešča na glavo …",
   "hs_add_folder": "Dodaj mapo s frizurami …",
   "hs_scanning": "Branje mape … {a} / {b}",
-  "hs_added": "{n} pričesk v knjižnici"
+  "hs_added": "{n} pričesk v knjižnici",
+  "tut_tour": "Začni ogled",
+  "tut_tour_step": "Ogled {a}/{b}",
+  "tut_tour_prev": "Nazaj",
+  "tut_tour_next": "Naprej",
+  "tut_tour_end": "Konec"
 }

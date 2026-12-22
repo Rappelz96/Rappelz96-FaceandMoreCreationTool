@@ -984,5 +984,10 @@
   "hs_calc": "Kapsel op het hoofd zetten …",
   "hs_add_folder": "Kapselmap toevoegen …",
   "hs_scanning": "Map wordt gelezen … {a} / {b}",
-  "hs_added": "{n} kapsels in de bibliotheek"
+  "hs_added": "{n} kapsels in de bibliotheek",
+  "tut_tour": "Rondleiding starten",
+  "tut_tour_step": "Rondleiding {a}/{b}",
+  "tut_tour_prev": "Terug",
+  "tut_tour_next": "Verder",
+  "tut_tour_end": "Einde"
 }

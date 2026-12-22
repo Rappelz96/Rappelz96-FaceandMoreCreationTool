@@ -68,3 +68,12 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Hľadanie lepšie sediacej hlavy:** najprv najbližší odtieň pleti, potom tvar. „Použiť ako základnú hlavu“ ju nastaví pre nové tváre.
 - **Foto na tvár:** rozpoznajú sa fúzy a briadka, pokožka dostane jemné póry, bledé obočie zosilnie. Farba brady z fotografie platí iba pre darcov s vlastnou textúrou brady.
 - **Stav overenia:** vo hre videné: hľadanie hlavy s vhodným odtieňom pleti. Iba testované: póry, obočie, farba brady, nové merané body.
+
+## 16. Novinky vo verzii 0.69.1
+
+- **Ostrejšie 3D zobrazenie:** keď prestaneš otáčať, obraz sa na pozadí v dvoch krokoch prekreslí väčší. V Nastavenia → Výkon vyber „3D zobrazenie“: Rýchle, Vyvážené alebo Najvyššia kvalita.
+- **Grafická karta:** s balíkom `moderngl` pomáha grafická karta kresliť 3D obraz; inak automaticky beží procesor. Režim „CPU“ alebo „Úspora energie“ grafickú kartu vypne.
+- **Ukážka účesov:** v 3D okne „Vymeniť vlasy“ vyber kategóriu (Krátke, Stredné, Dlhé, Veľký objem, Chvost/drdol, Na ježka, Bez vlasov, Brada), pozri si ukážky a nasaď účes na tvár. „Pridať priečinok s účesmi …“ kategórie doplní.
+- **Priebeh a OK:** pri načítaní ukážok a výpočte účesu ukazuje priebeh lišta v okne aj v stavovom riadku 3D stránky. „OK“ zapíše vybraný účes do kópie a okno zavrie; originál sa nemení.
+- **Tím v editore tvárí:** v karte „Základ“ napíš ID a názov tímu a klikni na „Prevziať“ – platí pre označené tváre. V „Hľadať hráča“ je tím vedľa ID hráča; dvojklik na stĺpec „Tím“ otvorí „Priradiť tím“.
+- **Príkazy a pomoc v 3D okne:** tlačidlo „Pomoc a príkazy“ je vždy viditeľné. Napíš napr. „teplejšia pleť“, „väčšie uši“, „širšie ústa“, „oči bližšie“, „zladiť pleť“ alebo „vymeniť vlasy“. „Prispôsobiť automaticky“ funguje jedným kliknutím aj bez výberu.

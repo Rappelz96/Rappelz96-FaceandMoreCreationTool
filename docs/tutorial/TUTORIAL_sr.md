@@ -68,3 +68,12 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Traženje bolje glave:** prvo najbliži ton kože, zatim oblik. „Koristi kao osnovnu glavu“ postavlja je kao osnovu za nova lica.
 - **Fotografija u lice:** prepoznaju se brkovi i čuperak brade, koža dobija fine pore, blede obrve postaju jače. Boja brade sa fotografije važi samo za donore sa sopstvenom teksturom brade.
 - **Stanje provere:** viđeno u igri: traženje glave sa odgovarajućim tonom kože. Samo testirano: pore, obrve, boja brade, nove merne tačke.
+
+## 16. Novo u verziji 0.69.1
+
+- **Oštriji 3D prikaz:** kad prestaneš da okrećeš, slika se u pozadini u dva koraka ponovo iscrta veća. U Podešavanja → Performanse izaberi „3D prikaz“: Brzo, Uravnoteženo ili Najviši kvalitet.
+- **Grafička kartica:** sa paketom `moderngl` grafička kartica pomaže da se nacrta 3D slika; inače se automatski koristi procesor. Režim „CPU“ ili „Štednja energije“ isključuje grafičku karticu.
+- **Pregled frizura:** u 3D prozoru „Zameni kosu“ izaberi kategoriju (Kratko, Srednje, Dugo, Mnogo volumena, Rep/punđa, Ošišano, Bez kose, Brada), pogledaj preglede i stavi frizuru na lice. „Dodaj fasciklu sa frizurama …“ popunjava kategorije.
+- **Napredak i OK:** dok se pregledi učitavaju i frizura računa, traka u prozoru i u statusnoj liniji 3D strane prikazuje napredak. „OK“ upisuje izabranu frizuru u kopiju i zatvara prozor; original ostaje nepromenjen.
+- **Tim u uređivaču lica:** u kartici „Osnova“ upiši ID i naziv tima i klikni „Preuzmi“ – važi za označena lica. U „Traži igrača“ tim je pored ID-a igrača; dvoklik na kolonu „Tim“ otvara „Dodeli tim“.
+- **Komande i pomoć u 3D prozoru:** dugme „Pomoć i komande“ je uvek vidljivo. Upiši npr. „toplija koža“, „veće uši“, „šira usta“, „oči bliže“, „uskladi kožu“ ili „zameni kosu“. „Prilagodi automatski“ radi jednim klikom, i bez izbora.

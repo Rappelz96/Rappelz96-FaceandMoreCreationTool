@@ -68,3 +68,12 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Căutarea unui cap mai potrivit:** întâi cel mai apropiat ton al pielii, apoi forma. „Folosește ca cap de bază” îl setează ca bază pentru fețe noi.
 - **Fotografie în față:** mustața și barbișonul sunt recunoscute, pielea primește pori fini, sprâncenele palide devin mai puternice. Culoarea bărbii din fotografie se aplică doar donatorilor cu textură proprie de barbă.
 - **Starea verificării:** văzut în joc: căutarea unui cap cu ton de piele potrivit. Doar testat: pori, sprâncene, culoarea bărbii, puncte noi de măsurare.
+
+## 16. Noutăți în versiunea 0.69.1
+
+- **Vedere 3D mai clară:** când nu mai rotești, imaginea este redesenată în fundal în două etape, mai mare. În Setări → Performanță alege „Vizualizare 3D”: Rapid, Echilibrat sau Calitate maximă.
+- **Placă video:** cu pachetul `moderngl` placa video ajută la desenarea imaginii 3D; altfel se folosește automat procesorul. Modul „CPU” sau „Economisire energie” oprește placa video.
+- **Previzualizare coafuri:** în fereastra 3D „Schimbă părul” alege o categorie (Scurt, Mediu, Lung, Volum mare, Coadă/coc, Ras, Fără păr, Barbă), vezi previzualizările și pune o coafură pe fața ta. „Adaugă dosar cu coafuri …” umple categoriile.
+- **Progres și OK:** cât timp se încarcă previzualizările și se calculează o coafură, o bară în fereastră și în bara de stare a paginii 3D arată progresul. „OK” scrie coafura aleasă într-o copie și închide fereastra; originalul rămâne neschimbat.
+- **Echipă în editorul de fețe:** în cardul „Bază” scrie ID-ul și numele echipei și apasă „Preia” – se aplică fețelor marcate. În „Caută jucător” echipa este lângă ID; dublu clic pe coloana „Echipă” deschide „Atribuie echipă”.
+- **Comenzi și ajutor în fereastra 3D:** butonul „Ajutor și comenzi” este mereu vizibil. Scrie de ex. „piele mai caldă”, „urechi mai mari”, „gură mai lată”, „ochi mai aproape”, „potrivește pielea” sau „schimbă părul”. „Potrivire automată” funcționează cu un clic, și fără selecție.

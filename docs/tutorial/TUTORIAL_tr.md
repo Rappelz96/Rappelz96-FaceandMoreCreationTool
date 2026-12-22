@@ -68,3 +68,12 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Daha uygun kafa arama:** önce en yakın ten rengi, sonra biçim. “Temel kafa olarak kullan” onu yeni yüzler için temel yapar.
 - **Fotoğraftan yüze:** bıyık ve çene sakalı tanınır, cilt ince gözenekler alır, soluk kaşlar güçlenir. Fotoğraftaki sakal rengi yalnızca kendi sakal dokusu olan vericiler için geçerlidir.
 - **Doğrulama durumu:** oyunda görüldü: uygun ten rengiyle kafa arama. Yalnızca test edildi: gözenekler, kaşlar, sakal rengi, yeni ölçüm noktaları.
+
+## 16. 0.69.1 sürümündeki yenilikler
+
+- **Daha net 3B görünüm:** döndürmeyi bıraktığında görüntü arka planda iki aşamada daha büyük olarak yeniden çizilir. Ayarlar → Performans bölümünde „3B görünüm“ seç: Hızlı, Dengeli veya En yüksek kalite.
+- **Ekran kartı:** `moderngl` paketiyle ekran kartı 3B görüntüyü çizmeye yardım eder; yoksa işlemci otomatik kullanılır. „CPU“ veya „Enerji tasarrufu“ modu ekran kartını kapatır.
+- **Saç modeli önizlemesi:** 3B penceresinde „Saçı değiştir“ ile bir kategori seç (Kısa, Orta, Uzun, Çok hacim, At kuyruğu/topuz, Sıfır, Saçsız, Sakal), önizlemelere bak ve bir saç modelini yüzüne koy. „Saç modeli klasörü ekle …“ kategorileri doldurur.
+- **İlerleme ve Tamam:** önizlemeler yüklenirken ve saç modeli hesaplanırken pencerede ve 3B sayfasının durum çubuğunda bir çubuk ilerlemeyi gösterir. „Tamam“ seçilen saç modelini bir kopyaya yazar ve pencereyi kapatır; orijinal değişmez.
+- **Yüz düzenleyicide takım:** „Temel“ kartına takım kimliğini ve adını yaz, „Al“ düğmesine tıkla – işaretli yüzler için geçerlidir. „Oyuncu ara“ penceresinde takım oyuncu kimliğinin yanındadır; „Takım“ sütununa çift tıklamak „Takım ata“ penceresini açar.
+- **3B penceresinde komutlar ve yardım:** „Yardım ve komutlar“ düğmesi her zaman görünür. Örneğin „daha sıcak cilt“, „daha büyük kulaklar“, „daha geniş ağız“, „gözler yakın“, „cildi eşle“ veya „saçı değiştir“ yaz. „Otomatik uyarla“ tek tıkla, seçim olmadan da çalışır.

@@ -984,5 +984,10 @@
   "hs_calc": "Fryzura jest nakładana na głowę …",
   "hs_add_folder": "Dodaj folder z fryzurami …",
   "hs_scanning": "Wczytywanie folderu … {a} / {b}",
-  "hs_added": "{n} fryzur w bibliotece"
+  "hs_added": "{n} fryzur w bibliotece",
+  "tut_tour": "Rozpocznij wycieczkę",
+  "tut_tour_step": "Wycieczka {a}/{b}",
+  "tut_tour_prev": "Wstecz",
+  "tut_tour_next": "Dalej",
+  "tut_tour_end": "Koniec"
 }

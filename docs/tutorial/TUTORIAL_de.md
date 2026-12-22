@@ -147,3 +147,12 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Besser passenden Kopf suchen:** Die Suche nimmt zuerst den ähnlichsten Hautton, dann die Form. „Als Basis-Kopf übernehmen“ setzt den gefundenen Kopf als Basis für neue Faces.
 - **Foto zu Face:** Oberlippen- und Kinnbart werden erkannt, die Haut bekommt feine Poren, blasse Brauen werden kräftiger. Die Bartfarbe aus dem Foto gilt nur bei Spendern mit eigener Bart-Textur.
 - **Stand der Prüfung:** Im Spiel gesehen: Kopfsuche mit passendem Hautton. Nur getestet: Poren, Brauen, Bartfarbe, neue Messpunkte.
+
+## 16. Neu in Version 0.69.1
+
+- **Schärfere 3D-Ansicht:** Wenn du aufhörst zu drehen, wird das Bild im Hintergrund in zwei Stufen größer nachgerendert. Unter Einstellungen → Leistung wählst du „3D-Darstellung“: Schnell, Ausgewogen oder Höchste Qualität.
+- **Grafikkarte:** Ist das Paket `moderngl` vorhanden, rechnet die Grafikkarte das 3D-Bild mit; sonst läuft automatisch die CPU. Der Modus „CPU“ oder „Energiesparen“ schaltet die Grafikkarte ab.
+- **Frisuren-Vorschau:** Im 3D-Fenster „Haar tauschen“ wählst du eine Kategorie (Kurz, Mittellang, Lang, Viel Volumen, Zopf/Dutt, Buzz Cut, ohne Haare, Bart), siehst Vorschaubilder und setzt eine Frisur auf dein Gesicht. Mit „Frisuren-Ordner hinzufügen …“ füllst du die Kategorien mit weiteren Ordnern.
+- **Ladefortschritt und OK:** Beim Laden der Vorschauen und beim Berechnen zeigen ein Balken im Fenster und in der Statusleiste der 3D-Seite den Fortschritt. „OK“ schreibt die gewählte Frisur in eine Kopie und schließt das Fenster; das Original bleibt unverändert.
+- **Team im Face-Editor:** In der Karte „Grundlage“ tippst du Team-ID und Team-Name und klickst „Übernehmen“ – das gilt für die markierten Faces. Im Fenster „Spieler suchen“ steht das Team neben der Spieler-ID; Doppelklick auf die Spalte „Team“ öffnet „Team zuweisen“.
+- **Befehle und Hilfe im 3D-Fenster:** Der Knopf „Hilfe und Befehle“ ist immer sichtbar. Du kannst z. B. „Haut wärmer“, „Ohren größer“, „Mund breiter“, „Augen näher“, „Haut angleichen“ oder „Haar tauschen“ eintippen. „Automatisch anpassen“ funktioniert mit einem Klick, auch ohne Auswahl.

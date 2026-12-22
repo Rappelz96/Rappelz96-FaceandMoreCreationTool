@@ -68,3 +68,12 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Søk etter bedre passende hode:** først nærmeste hudtone, så formen. «Bruk som basishode» setter det som basis for nye ansikter.
 - **Bilde til ansikt:** bart og haketstore gjenkjennes, huden får fine porer, bleke bryn blir kraftigere. Skjeggfargen fra bildet gjelder bare donorer med egen skjeggtekstur.
 - **Teststatus:** sett i spillet: hodesøk med passende hudtone. Bare testet: porer, bryn, skjeggfarge, nye målepunkter.
+
+## 16. Nytt i versjon 0.69.1
+
+- **Skarpere 3D-visning:** når du slutter å dreie, tegnes bildet på nytt i bakgrunnen i to trinn, større. Under Innstillinger → Ytelse velger du «3D-visning»: Rask, Balansert eller Høyeste kvalitet.
+- **Grafikkort:** med pakken `moderngl` hjelper grafikkortet til med å tegne 3D-bildet; ellers brukes prosessoren automatisk. Modusen «CPU» eller «Strømsparing» slår av grafikkortet.
+- **Frisyreforhåndsvisning:** i 3D-vinduet «Bytt hår» velger du en kategori (Kort, Middels, Langt, Mye volum, Hestehale/knute, Raggkort, Uten hår, Skjegg), ser forhåndsvisninger og setter en frisyre på ansiktet. «Legg til frisyremappe …» fyller kategoriene.
+- **Innlasting og OK:** mens forhåndsvisninger lastes og en frisyre beregnes, viser en linje i vinduet og i statuslinjen på 3D-siden fremdriften. «OK» skriver den valgte frisyren til en kopi og lukker vinduet; originalen endres ikke.
+- **Lag i ansiktsredigereren:** i kortet «Grunnlag» skriver du lag-ID og lagnavn og klikker «Ta med» – gjelder de markerte ansiktene. I «Finn spiller» står laget ved siden av spiller-ID-en; dobbeltklikk på kolonnen «Lag» åpner «Tildel lag».
+- **Kommandoer og hjelp i 3D-vinduet:** knappen «Hjelp og kommandoer» er alltid synlig. Skriv f.eks. «varmere hud», «større ører», «bredere munn», «øyne nærmere», «tilpass hud» eller «bytt hår». «Tilpass automatisk» virker med ett klikk, også uten markering.

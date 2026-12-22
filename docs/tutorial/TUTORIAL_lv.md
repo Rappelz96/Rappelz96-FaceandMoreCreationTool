@@ -68,3 +68,12 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Labāk piemērotas galvas meklēšana:** vispirms tuvākais ādas tonis, tad forma. „Izmantot kā bāzes galvu“ iestata to jaunu seju pamatam.
 - **Foto uz seju:** tiek atpazīti ūsas un zoda bārdiņa, āda iegūst smalkas poras, bālie uzacis kļūst stiprākas. Bārdas krāsa no foto attiecas tikai uz donoriem ar savu bārdas tekstūru.
 - **Pārbaudes stāvoklis:** spēlē redzēts: galvas meklēšana ar piemērotu ādas toni. Tikai pārbaudīts: poras, uzacis, bārdas krāsa, jauni mērpunkti.
+
+## 16. Jaunumi versijā 0.69.1
+
+- **Skaidrāks 3D skats:** kad pārtrauc griezt, attēls fonā divos posmos tiek uzzīmēts lielāks. Iestatījumi → Veiktspēja: izvēlies „3D skats“: Ātrs, Sabalansēts vai Augstākā kvalitāte.
+- **Grafiskā karte:** ar pakotni `moderngl` grafiskā karte palīdz zīmēt 3D attēlu; citādi automātiski tiek izmantots procesors. Režīms „CPU“ vai „Enerģijas taupīšana“ izslēdz grafisko karti.
+- **Frizūru priekšskatījums:** 3D logā „Mainīt matus“ izvēlies kategoriju (Īsi, Vidēji, Gari, Liels apjoms, Zirgaste/mezgls, Īsi apcirpti, Bez matiem, Bārda), apskati priekšskatījumus un uzliec frizūru uz sejas. „Pievienot frizūru mapi …“ aizpilda kategorijas.
+- **Progress un OK:** kamēr tiek ielādēti priekšskatījumi un aprēķināta frizūra, josla logā un 3D lapas statusa joslā rāda progresu. „OK“ ieraksta izvēlēto frizūru kopijā un aizver logu; oriģināls nemainās.
+- **Komanda seju redaktorā:** kartītē „Pamats“ ieraksti komandas ID un nosaukumu un noklikšķini „Pārņemt“ – attiecas uz atzīmētajām sejām. Logā „Meklēt spēlētāju“ komanda ir blakus spēlētāja ID; dubultklikšķis uz kolonnas „Komanda“ atver „Piešķirt komandu“.
+- **Komandas un palīdzība 3D logā:** poga „Palīdzība un komandas“ vienmēr ir redzama. Ieraksti, piemēram, „siltāka āda“, „lielākas ausis“, „platāka mute“, „acis tuvāk“, „saskaņot ādu“ vai „mainīt matus“. „Pielāgot automātiski“ darbojas ar vienu klikšķi arī bez atlases.
