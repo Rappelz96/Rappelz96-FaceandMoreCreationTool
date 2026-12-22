@@ -77,7 +77,7 @@ class EyeRingTests(unittest.TestCase):
         ref = json.load(open(index, encoding='utf-8'))['ref_uv']
         tex = np.full((512, 512, 4), (140, 100, 85, 255), np.uint8)
         u, v = ref['brow_r']
-        cx, cy = int(u * 512), int((v + 0.05) * 512)
+        cx, cy = int(u * 512), int((v + 0.0) * 512)   # above the lid gap, inside the ring
         tex[cy - 18:cy + 18, cx - 18:cx + 18, :3] = (95, 45, 40)            # a dark red blotch round the eye
         np.testing.assert_array_equal(skintone.calm_eye_rings(tex, ref, 0.0)[0], tex)
         out, info = skintone.calm_eye_rings(tex, ref, 1.0)
