@@ -990,5 +990,10 @@
   "tut_tour_prev": "Wstecz",
   "tut_tour_next": "Dalej",
   "tut_tour_end": "Koniec",
-  "lay_text_ask": "Tekst dla warstwy pisma (np. imię lub zdanie):"
+  "lay_text_ask": "Tekst dla warstwy pisma (np. imię lub zdanie):",
+  "sfp_btn": "Skóra ze zdjęcia …",
+  "sfp_pick_photo": "Wybierz zdjęcie osoby",
+  "sfp_pick_dest": "Wybierz folder na kopię (nowy lub pusty)",
+  "sfp_working": "Skóra jest tworzona ze zdjęcia …",
+  "sfp_done": "Gotowe: kopia w {path}. Odległość skóry od zdjęcia (Delta E, mniej znaczy lepiej): przed {a}, po {b}."
 }

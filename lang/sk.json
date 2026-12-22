@@ -990,5 +990,10 @@
   "tut_tour_prev": "Späť",
   "tut_tour_next": "Ďalej",
   "tut_tour_end": "Koniec",
-  "lay_text_ask": "Text pre textovú vrstvu (napr. meno alebo veta):"
+  "lay_text_ask": "Text pre textovú vrstvu (napr. meno alebo veta):",
+  "sfp_btn": "Pleť z fotografie …",
+  "sfp_pick_photo": "Vyberte fotografiu osoby",
+  "sfp_pick_dest": "Vyberte priečinok pre kópiu (nový alebo prázdny)",
+  "sfp_working": "Pleť sa vytvára z fotografie …",
+  "sfp_done": "Hotovo: kópia v {path}. Rozdiel pleti od fotografie (Delta E, menej je lepšie): predtým {a}, potom {b}."
 }

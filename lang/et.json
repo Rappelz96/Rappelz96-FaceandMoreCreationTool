@@ -990,5 +990,10 @@
   "tut_tour_prev": "Tagasi",
   "tut_tour_next": "Edasi",
   "tut_tour_end": "Lõpeta",
-  "lay_text_ask": "Kirjakihi tekst (nt nimi või lause):"
+  "lay_text_ask": "Kirjakihi tekst (nt nimi või lause):",
+  "sfp_btn": "Nahk fotolt …",
+  "sfp_pick_photo": "Vali inimese foto",
+  "sfp_pick_dest": "Vali koopia kaust (uus või tühi)",
+  "sfp_working": "Nahka ehitatakse fotost …",
+  "sfp_done": "Valmis: koopia kaustas {path}. Naha kaugus fotost (Delta E, väiksem on parem): enne {a}, pärast {b}."
 }

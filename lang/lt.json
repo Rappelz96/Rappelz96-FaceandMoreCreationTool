@@ -990,5 +990,10 @@
   "tut_tour_prev": "Atgal",
   "tut_tour_next": "Toliau",
   "tut_tour_end": "Baigti",
-  "lay_text_ask": "Rašto sluoksnio tekstas (pvz., vardas ar frazė):"
+  "lay_text_ask": "Rašto sluoksnio tekstas (pvz., vardas ar frazė):",
+  "sfp_btn": "Oda iš nuotraukos …",
+  "sfp_pick_photo": "Pasirinkite asmens nuotrauką",
+  "sfp_pick_dest": "Pasirinkite kopijos aplanką (naują arba tuščią)",
+  "sfp_working": "Oda kuriama iš nuotraukos …",
+  "sfp_done": "Baigta: kopija aplanke {path}. Odos skirtumas nuo nuotraukos (Delta E, mažiau yra geriau): prieš {a}, po {b}."
 }

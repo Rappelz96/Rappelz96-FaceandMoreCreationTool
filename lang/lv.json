@@ -990,5 +990,10 @@
   "tut_tour_prev": "Atpakaļ",
   "tut_tour_next": "Tālāk",
   "tut_tour_end": "Beigt",
-  "lay_text_ask": "Teksts rakstu slānim (piem., vārds vai frāze):"
+  "lay_text_ask": "Teksts rakstu slānim (piem., vārds vai frāze):",
+  "sfp_btn": "Āda no fotoattēla …",
+  "sfp_pick_photo": "Izvēlieties personas fotoattēlu",
+  "sfp_pick_dest": "Izvēlieties mapi kopijai (jaunu vai tukšu)",
+  "sfp_working": "Āda tiek veidota no fotoattēla …",
+  "sfp_done": "Gatavs: kopija mapē {path}. Ādas atšķirība no fotoattēla (Delta E, mazāks ir labāk): pirms {a}, pēc {b}."
 }

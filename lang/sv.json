@@ -990,5 +990,10 @@
   "tut_tour_prev": "Tillbaka",
   "tut_tour_next": "Nästa",
   "tut_tour_end": "Avsluta",
-  "lay_text_ask": "Text för skriftlagret (t.ex. ett namn eller en mening):"
+  "lay_text_ask": "Text för skriftlagret (t.ex. ett namn eller en mening):",
+  "sfp_btn": "Hud från foto …",
+  "sfp_pick_photo": "Välj personens foto",
+  "sfp_pick_dest": "Välj mappen för kopian (ny eller tom)",
+  "sfp_working": "Huden byggs från fotot …",
+  "sfp_done": "Klart: kopia i {path}. Hudavstånd till fotot (Delta E, lägre är bättre): före {a}, efter {b}."
 }

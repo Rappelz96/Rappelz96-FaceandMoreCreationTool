@@ -990,5 +990,10 @@
   "tut_tour_prev": "Indietro",
   "tut_tour_next": "Avanti",
   "tut_tour_end": "Fine",
-  "lay_text_ask": "Testo per il livello di scrittura (ad es. un nome o una frase):"
+  "lay_text_ask": "Testo per il livello di scrittura (ad es. un nome o una frase):",
+  "sfp_btn": "Pelle da foto …",
+  "sfp_pick_photo": "Scegli la foto della persona",
+  "sfp_pick_dest": "Scegli la cartella per la copia (nuova o vuota)",
+  "sfp_working": "Creazione della pelle dalla foto …",
+  "sfp_done": "Fatto: copia in {path}. Distanza della pelle dalla foto (Delta E, più basso è meglio): prima {a}, dopo {b}."
 }

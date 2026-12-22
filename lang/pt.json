@@ -990,5 +990,10 @@
   "tut_tour_prev": "Voltar",
   "tut_tour_next": "Seguinte",
   "tut_tour_end": "Terminar",
-  "lay_text_ask": "Texto para a camada de escrita (p. ex., um nome ou uma frase):"
+  "lay_text_ask": "Texto para a camada de escrita (p. ex., um nome ou uma frase):",
+  "sfp_btn": "Pele a partir de foto …",
+  "sfp_pick_photo": "Escolha a foto da pessoa",
+  "sfp_pick_dest": "Escolha a pasta da cópia (nova ou vazia)",
+  "sfp_working": "A criar a pele a partir da foto …",
+  "sfp_done": "Concluído: cópia em {path}. Distância da pele à foto (Delta E, menor é melhor): antes {a}, depois {b}."
 }

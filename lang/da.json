@@ -990,5 +990,10 @@
   "tut_tour_prev": "Tilbage",
   "tut_tour_next": "Næste",
   "tut_tour_end": "Slut",
-  "lay_text_ask": "Tekst til skriftlaget (f.eks. et navn eller en sætning):"
+  "lay_text_ask": "Tekst til skriftlaget (f.eks. et navn eller en sætning):",
+  "sfp_btn": "Hud fra foto …",
+  "sfp_pick_photo": "Vælg personens foto",
+  "sfp_pick_dest": "Vælg mappen til kopien (ny eller tom)",
+  "sfp_working": "Huden bygges ud fra fotoet …",
+  "sfp_done": "Færdig: kopi i {path}. Hudafstand til fotoet (Delta E, mindre er bedre): før {a}, efter {b}."
 }

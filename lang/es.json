@@ -990,5 +990,10 @@
   "tut_tour_prev": "Atrás",
   "tut_tour_next": "Siguiente",
   "tut_tour_end": "Terminar",
-  "lay_text_ask": "Texto para la capa de escritura (p. ej., un nombre o una frase):"
+  "lay_text_ask": "Texto para la capa de escritura (p. ej., un nombre o una frase):",
+  "sfp_btn": "Piel desde foto …",
+  "sfp_pick_photo": "Elige la foto de la persona",
+  "sfp_pick_dest": "Elige la carpeta para la copia (nueva o vacía)",
+  "sfp_working": "Creando la piel a partir de la foto …",
+  "sfp_done": "Listo: copia en {path}. Distancia de la piel a la foto (Delta E, menor es mejor): antes {a}, después {b}."
 }

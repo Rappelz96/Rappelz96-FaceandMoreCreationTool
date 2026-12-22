@@ -990,5 +990,10 @@
   "tut_tour_prev": "Takaisin",
   "tut_tour_next": "Seuraava",
   "tut_tour_end": "Lopeta",
-  "lay_text_ask": "Tekstikerroksen teksti (esim. nimi tai lause):"
+  "lay_text_ask": "Tekstikerroksen teksti (esim. nimi tai lause):",
+  "sfp_btn": "Iho valokuvasta …",
+  "sfp_pick_photo": "Valitse henkilön valokuva",
+  "sfp_pick_dest": "Valitse kopion kansio (uusi tai tyhjä)",
+  "sfp_working": "Ihoa rakennetaan valokuvasta …",
+  "sfp_done": "Valmis: kopio kansiossa {path}. Ihon etäisyys valokuvasta (Delta E, pienempi on parempi): ennen {a}, jälkeen {b}."
 }

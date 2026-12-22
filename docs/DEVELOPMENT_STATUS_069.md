@@ -86,3 +86,13 @@ for comparing variants of one person. `faceforge/hair_embed.py` (hair region) is
 ("Gesamteindruck 0.75 · Haut mittel (dE 10) · Haar weit (dE 21) · Iris weit (dE 25)"); stored as `measures` and `likeness` in `<id>_info.json`.
 `photo2face.py --hair auto --best-of N`: builds the N best hair suggestions and keeps the one with the highest likeness (marek test: 0.844 -> 0.876 with N=2).
 Grades (good/fair thresholds in dE) are first guesses, not calibrated.
+
+## Skin from photo (photo -> .ftex skin of an existing face) — IMPLEMENTED / TESTED (real face + one photo, unit tests); IN-GAME NOT VERIFIED
+`faceforge/skin_from_photo.py` + button "Skin from photo …" in the face editor (`skin_from_photo_ui.py`): projects the photo onto the face's own head
+(phototex), cleans it like a full build, writes face_bsm_alp into a COPY. Shape, hair and eyes stay. Measured on one case: skin dE 31.7 -> 6.5.
+A projection onto a head that was not fitted to the person can distort; the head shape is not changed by this command.
+
+## Hairstyle choice by embeddings — measured, NOT switched on
+5 photos, top-30 donor candidates, builds with the picked donor, likeness (DINOv2) photo vs render: current choice 0.791, DINOv2 re-rank 0.794,
+CLIP image re-rank 0.796, CLIP text-profile re-rank 0.791. Three of five photos pick the same donor in all variants. No clear gain: stays off.
+`--best-of N` (build several, keep the most alike) is the direct alternative (marek: 0.844 -> 0.876).

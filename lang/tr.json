@@ -990,5 +990,10 @@
   "tut_tour_prev": "Geri",
   "tut_tour_next": "İleri",
   "tut_tour_end": "Bitir",
-  "lay_text_ask": "Yazı katmanı için metin (ör. bir ad veya cümle):"
+  "lay_text_ask": "Yazı katmanı için metin (ör. bir ad veya cümle):",
+  "sfp_btn": "Fotoğraftan cilt …",
+  "sfp_pick_photo": "Kişinin fotoğrafını seçin",
+  "sfp_pick_dest": "Kopya için klasörü seçin (yeni veya boş)",
+  "sfp_working": "Cilt fotoğraftan oluşturuluyor …",
+  "sfp_done": "Tamam: kopya {path} içinde. Cildin fotoğrafa uzaklığı (Delta E, küçük olan iyidir): önce {a}, sonra {b}."
 }

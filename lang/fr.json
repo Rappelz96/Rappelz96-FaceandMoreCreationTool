@@ -990,5 +990,10 @@
   "tut_tour_prev": "Retour",
   "tut_tour_next": "Suivant",
   "tut_tour_end": "Terminer",
-  "lay_text_ask": "Texte pour le calque d’écriture (p. ex. un nom ou une phrase) :"
+  "lay_text_ask": "Texte pour le calque d’écriture (p. ex. un nom ou une phrase) :",
+  "sfp_btn": "Peau à partir d’une photo …",
+  "sfp_pick_photo": "Choisissez la photo de la personne",
+  "sfp_pick_dest": "Choisissez le dossier de la copie (nouveau ou vide)",
+  "sfp_working": "Création de la peau à partir de la photo …",
+  "sfp_done": "Terminé : copie dans {path}. Écart de la peau avec la photo (Delta E, plus petit = mieux) : avant {a}, après {b}."
 }
