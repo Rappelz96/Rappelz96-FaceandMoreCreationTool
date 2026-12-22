@@ -869,5 +869,19 @@
   "sc_apply": "Kopyaya yaz …",
   "sc_info": "Kayma: L {l}, a {a}, b {b}",
   "sc_done": "Bitti. Sonuç bir kopyada: {p}",
-  "sc_note": "Yalnızca yüz derisinin rengi kaydırılır; gözenekler ve sakal kalır. Dudaklar, gözler ve dokunun alfa kanalı değişmez. Orijinal değiştirilmez: sonuç yüzün bir kopyasına yazılır."
+  "sc_note": "Yalnızca yüz derisinin rengi kaydırılır; gözenekler ve sakal kalır. Dudaklar, gözler ve dokunun alfa kanalı değişmez. Orijinal değiştirilmez: sonuç yüzün bir kopyasına yazılır.",
+  "hs_btn": "Saçı değiştir …",
+  "hs_title": "Saç stili kitaplığı",
+  "hs_colour": "Saç rengi",
+  "hs_keep": "Vericinin rengini koru",
+  "hs_beard": "Vericinin sakalını da al",
+  "hs_preview": "Yüzümde önizleme",
+  "hs_write": "Kopyaya yaz …",
+  "hs_note": "Yalnızca saç değiştirilir: yüz, gözler ve saç derisi dışındaki cilt kalır. Orijinal ve verici değiştirilmez; sonuç yüzün bir kopyasına yazılır. Saç stilleri yüz kitaplığından gelir (Assets sekmesi).",
+  "hs_no_library": "Kitaplık bulunamadı. Assets sekmesini bir kez aç ve Yenile’ye tıkla.",
+  "hs_none_selected": "Önce bir saç stili seç.",
+  "hs_page": "Sayfa {a}/{b} · {n} saç stili",
+  "hs_working": "Hesaplanıyor …",
+  "hs_problem": "Bu verici kullanılamıyor: {e}",
+  "hs_done": "Bitti. Sonuç bir kopyada: {p}"
 }

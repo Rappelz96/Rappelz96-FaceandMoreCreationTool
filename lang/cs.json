@@ -869,5 +869,19 @@
   "sc_apply": "Zapsat do kopie …",
   "sc_info": "Posun: L {l}, a {a}, b {b}",
   "sc_done": "Hotovo. Výsledek je v kopii: {p}",
-  "sc_note": "Posouvá se jen barva pleti obličeje, póry a strniště zůstávají. Rty, oči i alfa kanál textury se nemění. Originál zůstává beze změny: výsledek se zapíše do kopie obličeje."
+  "sc_note": "Posouvá se jen barva pleti obličeje, póry a strniště zůstávají. Rty, oči i alfa kanál textury se nemění. Originál zůstává beze změny: výsledek se zapíše do kopie obličeje.",
+  "hs_btn": "Změnit vlasy …",
+  "hs_title": "Knihovna účesů",
+  "hs_colour": "Barva vlasů",
+  "hs_keep": "Ponechat barvu dárce",
+  "hs_beard": "Převzít i vousy dárce",
+  "hs_preview": "Náhled na mém obličeji",
+  "hs_write": "Zapsat do kopie …",
+  "hs_note": "Vymění se jen vlasy: obličej, oči a kůže mimo pokožku hlavy zůstávají. Originál a dárce se nemění, výsledek se zapíše do kopie obličeje. Účesy pocházejí z tvé knihovny obličejů (karta Assets).",
+  "hs_no_library": "Knihovna nenalezena. Jednou otevři kartu Assets a klikni na Aktualizovat.",
+  "hs_none_selected": "Nejprve vyber účes.",
+  "hs_page": "Strana {a}/{b} · {n} účesů",
+  "hs_working": "Počítá se …",
+  "hs_problem": "Tohoto dárce nelze použít: {e}",
+  "hs_done": "Hotovo. Výsledek je v kopii: {p}"
 }

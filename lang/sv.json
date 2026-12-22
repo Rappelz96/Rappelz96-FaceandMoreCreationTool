@@ -869,5 +869,19 @@
   "sc_apply": "Skriv till kopia …",
   "sc_info": "Förskjutning: L {l}, a {a}, b {b}",
   "sc_done": "Klart. Resultatet ligger i en kopia: {p}",
-  "sc_note": "Bara färgen på ansiktshuden förskjuts; porer och skäggstubb bevaras. Läppar, ögon och texturens alfakanal förblir oförändrade. Originalet ändras inte: resultatet skrivs till en kopia av ansiktet."
+  "sc_note": "Bara färgen på ansiktshuden förskjuts; porer och skäggstubb bevaras. Läppar, ögon och texturens alfakanal förblir oförändrade. Originalet ändras inte: resultatet skrivs till en kopia av ansiktet.",
+  "hs_btn": "Byt hår …",
+  "hs_title": "Frisyrbibliotek",
+  "hs_colour": "Hårfärg",
+  "hs_keep": "Behåll donatorns färg",
+  "hs_beard": "Ta även med donatorns skägg",
+  "hs_preview": "Förhandsvisning på mitt ansikte",
+  "hs_write": "Skriv till kopia …",
+  "hs_note": "Bara håret byts: ansikte, ögon och huden utanför hjässan behålls. Originalet och donatorn ändras inte; resultatet skrivs till en kopia av ansiktet. Frisyrerna kommer från ditt ansiktsbibliotek (fliken Assets).",
+  "hs_no_library": "Inget bibliotek hittades. Öppna fliken Assets en gång och klicka på Uppdatera.",
+  "hs_none_selected": "Välj en frisyr först.",
+  "hs_page": "Sida {a}/{b} · {n} frisyrer",
+  "hs_working": "Beräknar …",
+  "hs_problem": "Den här donatorn kan inte användas: {e}",
+  "hs_done": "Klart. Resultatet ligger i en kopia: {p}"
 }

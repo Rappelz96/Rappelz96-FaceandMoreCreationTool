@@ -869,5 +869,19 @@
   "sc_apply": "Kirjuta koopiasse …",
   "sc_info": "Nihe: L {l}, a {a}, b {b}",
   "sc_done": "Valmis. Tulemus on koopias: {p}",
-  "sc_note": "Nihutatakse ainult näonaha värvi; poorid ja habemetüükad jäävad. Huuled, silmad ja tekstuuri alfakanal jäävad muutmata. Originaali ei muudeta: tulemus kirjutatakse näo koopiasse."
+  "sc_note": "Nihutatakse ainult näonaha värvi; poorid ja habemetüükad jäävad. Huuled, silmad ja tekstuuri alfakanal jäävad muutmata. Originaali ei muudeta: tulemus kirjutatakse näo koopiasse.",
+  "hs_btn": "Vaheta juuksed …",
+  "hs_title": "Soengute teek",
+  "hs_colour": "Juuksevärv",
+  "hs_keep": "Säilita doonori värv",
+  "hs_beard": "Võta ka doonori habe",
+  "hs_preview": "Eelvaade minu näol",
+  "hs_write": "Kirjuta koopiasse …",
+  "hs_note": "Vahetatakse ainult juuksed: nägu, silmad ja pealaest väljaspool olev nahk jäävad. Originaali ja doonorit ei muudeta; tulemus kirjutatakse näo koopiasse. Soengud pärinevad sinu näoteegist (vaheleht Assets).",
+  "hs_no_library": "Teeki ei leitud. Ava vaheleht Assets üks kord ja klõpsa Värskenda.",
+  "hs_none_selected": "Vali kõigepealt soeng.",
+  "hs_page": "Leht {a}/{b} · {n} soengut",
+  "hs_working": "Arvutan …",
+  "hs_problem": "Seda doonorit ei saa kasutada: {e}",
+  "hs_done": "Valmis. Tulemus on koopias: {p}"
 }

@@ -869,5 +869,19 @@
   "sc_apply": "In een kopie schrijven …",
   "sc_info": "Verschuiving: L {l}, a {a}, b {b}",
   "sc_done": "Klaar. Het resultaat staat in een kopie: {p}",
-  "sc_note": "Alleen de kleur van de gezichtshuid wordt verschoven; poriën en stoppels blijven. Lippen, ogen en het alfakanaal van de textuur blijven ongewijzigd. Het origineel wordt niet gewijzigd: het resultaat wordt in een kopie van het gezicht geschreven."
+  "sc_note": "Alleen de kleur van de gezichtshuid wordt verschoven; poriën en stoppels blijven. Lippen, ogen en het alfakanaal van de textuur blijven ongewijzigd. Het origineel wordt niet gewijzigd: het resultaat wordt in een kopie van het gezicht geschreven.",
+  "hs_btn": "Haar wisselen …",
+  "hs_title": "Kapselbibliotheek",
+  "hs_colour": "Haarkleur",
+  "hs_keep": "Kleur van de donor behouden",
+  "hs_beard": "Ook de baard van de donor overnemen",
+  "hs_preview": "Voorbeeld op mijn gezicht",
+  "hs_write": "In een kopie schrijven …",
+  "hs_note": "Alleen het haar wordt verwisseld: gezicht, ogen en de huid buiten de hoofdhuid blijven. Het origineel en de donor worden niet gewijzigd; het resultaat wordt in een kopie van het gezicht geschreven. De kapsels komen uit je gezichtenbibliotheek (tabblad Assets).",
+  "hs_no_library": "Geen bibliotheek gevonden. Open één keer het tabblad Assets en klik op Vernieuwen.",
+  "hs_none_selected": "Kies eerst een kapsel.",
+  "hs_page": "Pagina {a}/{b} · {n} kapsels",
+  "hs_working": "Bezig met berekenen …",
+  "hs_problem": "Deze donor kan niet worden gebruikt: {e}",
+  "hs_done": "Klaar. Het resultaat staat in een kopie: {p}"
 }

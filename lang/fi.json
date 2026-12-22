@@ -869,5 +869,19 @@
   "sc_apply": "Kirjoita kopioon …",
   "sc_info": "Siirtymä: L {l}, a {a}, b {b}",
   "sc_done": "Valmis. Tulos on kopiossa: {p}",
-  "sc_note": "Vain kasvojen ihon väriä siirretään; huokoset ja parransänki säilyvät. Huulet, silmät ja tekstuurin alfakanava pysyvät ennallaan. Alkuperäistä ei muuteta: tulos kirjoitetaan kasvojen kopioon."
+  "sc_note": "Vain kasvojen ihon väriä siirretään; huokoset ja parransänki säilyvät. Huulet, silmät ja tekstuurin alfakanava pysyvät ennallaan. Alkuperäistä ei muuteta: tulos kirjoitetaan kasvojen kopioon.",
+  "hs_btn": "Vaihda hiukset …",
+  "hs_title": "Kampauskirjasto",
+  "hs_colour": "Hiusväri",
+  "hs_keep": "Säilytä luovuttajan väri",
+  "hs_beard": "Ota myös luovuttajan parta",
+  "hs_preview": "Esikatselu kasvoillani",
+  "hs_write": "Kirjoita kopioon …",
+  "hs_note": "Vain hiukset vaihdetaan: kasvot, silmät ja päänahan ulkopuolinen iho säilyvät. Alkuperäistä ja luovuttajaa ei muuteta; tulos kirjoitetaan kasvojen kopioon. Kampaukset tulevat kasvokirjastostasi (Assets-välilehti).",
+  "hs_no_library": "Kirjastoa ei löytynyt. Avaa Assets-välilehti kerran ja napsauta Päivitä.",
+  "hs_none_selected": "Valitse ensin kampaus.",
+  "hs_page": "Sivu {a}/{b} · {n} kampausta",
+  "hs_working": "Lasketaan …",
+  "hs_problem": "Tätä luovuttajaa ei voi käyttää: {e}",
+  "hs_done": "Valmis. Tulos on kopiossa: {p}"
 }

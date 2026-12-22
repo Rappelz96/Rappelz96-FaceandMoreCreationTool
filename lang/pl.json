@@ -869,5 +869,19 @@
   "sc_apply": "Zapisz do kopii …",
   "sc_info": "Przesunięcie: L {l}, a {a}, b {b}",
   "sc_done": "Gotowe. Wynik jest w kopii: {p}",
-  "sc_note": "Przesuwany jest tylko kolor skóry twarzy; pory i zarost zostają. Usta, oczy i kanał alfa tekstury pozostają bez zmian. Oryginał nie jest zmieniany: wynik trafia do kopii twarzy."
+  "sc_note": "Przesuwany jest tylko kolor skóry twarzy; pory i zarost zostają. Usta, oczy i kanał alfa tekstury pozostają bez zmian. Oryginał nie jest zmieniany: wynik trafia do kopii twarzy.",
+  "hs_btn": "Zmień włosy …",
+  "hs_title": "Biblioteka fryzur",
+  "hs_colour": "Kolor włosów",
+  "hs_keep": "Zachowaj kolor dawcy",
+  "hs_beard": "Weź także zarost dawcy",
+  "hs_preview": "Podgląd na mojej twarzy",
+  "hs_write": "Zapisz do kopii …",
+  "hs_note": "Wymieniane są tylko włosy: twarz, oczy i skóra poza skórą głowy zostają. Oryginał i dawca nie są zmieniane; wynik trafia do kopii twarzy. Fryzury pochodzą z Twojej biblioteki twarzy (karta Assets).",
+  "hs_no_library": "Nie znaleziono biblioteki. Otwórz raz kartę Assets i kliknij Odśwież.",
+  "hs_none_selected": "Najpierw wybierz fryzurę.",
+  "hs_page": "Strona {a}/{b} · {n} fryzur",
+  "hs_working": "Obliczanie …",
+  "hs_problem": "Tego dawcy nie można użyć: {e}",
+  "hs_done": "Gotowe. Wynik jest w kopii: {p}"
 }

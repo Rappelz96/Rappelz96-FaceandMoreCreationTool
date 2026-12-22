@@ -869,5 +869,19 @@
   "sc_apply": "Skriv til kopi …",
   "sc_info": "Forskydning: L {l}, a {a}, b {b}",
   "sc_done": "Færdig. Resultatet ligger i en kopi: {p}",
-  "sc_note": "Kun ansigtshudens farve forskydes; porer og skægstubbe bevares. Læber, øjne og teksturens alfakanal forbliver uændrede. Originalen ændres ikke: resultatet skrives til en kopi af ansigtet."
+  "sc_note": "Kun ansigtshudens farve forskydes; porer og skægstubbe bevares. Læber, øjne og teksturens alfakanal forbliver uændrede. Originalen ændres ikke: resultatet skrives til en kopi af ansigtet.",
+  "hs_btn": "Skift hår …",
+  "hs_title": "Frisurebibliotek",
+  "hs_colour": "Hårfarve",
+  "hs_keep": "Behold donorens farve",
+  "hs_beard": "Tag også donorens skæg",
+  "hs_preview": "Vis på mit ansigt",
+  "hs_write": "Skriv til kopi …",
+  "hs_note": "Kun håret skiftes: ansigt, øjne og huden uden for issen bevares. Originalen og donoren ændres ikke; resultatet skrives til en kopi af ansigtet. Frisurerne kommer fra dit ansigtsbibliotek (fanen Assets).",
+  "hs_no_library": "Intet bibliotek fundet. Åbn fanen Assets én gang og klik på Opdater.",
+  "hs_none_selected": "Vælg først en frisure.",
+  "hs_page": "Side {a}/{b} · {n} frisurer",
+  "hs_working": "Beregner …",
+  "hs_problem": "Denne donor kan ikke bruges: {e}",
+  "hs_done": "Færdig. Resultatet ligger i en kopi: {p}"
 }

@@ -869,5 +869,19 @@
   "sc_apply": "Escribir en una copia …",
   "sc_info": "Desplazamiento: L {l}, a {a}, b {b}",
   "sc_done": "Listo. El resultado está en una copia: {p}",
-  "sc_note": "Solo se desplaza el color de la piel de la cara; los poros y la barba se conservan. Labios, ojos y el canal alfa de la textura no cambian. El original no se modifica: el resultado se escribe en una copia de la cara."
+  "sc_note": "Solo se desplaza el color de la piel de la cara; los poros y la barba se conservan. Labios, ojos y el canal alfa de la textura no cambian. El original no se modifica: el resultado se escribe en una copia de la cara.",
+  "hs_btn": "Cambiar el pelo …",
+  "hs_title": "Biblioteca de peinados",
+  "hs_colour": "Color de pelo",
+  "hs_keep": "Mantener el color del donante",
+  "hs_beard": "Llevar también la barba del donante",
+  "hs_preview": "Vista previa en mi cara",
+  "hs_write": "Escribir en una copia …",
+  "hs_note": "Solo se cambia el pelo: la cara, los ojos y la piel fuera del cuero cabelludo se conservan. El original y el donante no se modifican; el resultado se escribe en una copia de la cara. Los peinados vienen de tu biblioteca de caras (pestaña Assets).",
+  "hs_no_library": "No se encontró biblioteca. Abre una vez la pestaña Assets y pulsa Actualizar.",
+  "hs_none_selected": "Elige primero un peinado.",
+  "hs_page": "Página {a}/{b} · {n} peinados",
+  "hs_working": "Calculando …",
+  "hs_problem": "Este donante no se puede usar: {e}",
+  "hs_done": "Listo. El resultado está en una copia: {p}"
 }

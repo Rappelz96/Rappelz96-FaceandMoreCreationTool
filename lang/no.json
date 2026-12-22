@@ -869,5 +869,19 @@
   "sc_apply": "Skriv til kopi …",
   "sc_info": "Forskyvning: L {l}, a {a}, b {b}",
   "sc_done": "Ferdig. Resultatet ligger i en kopi: {p}",
-  "sc_note": "Bare fargen på ansiktshuden forskyves; porer og skjeggstubber beholdes. Lepper, øyne og teksturens alfakanal forblir uendret. Originalen endres ikke: resultatet skrives til en kopi av ansiktet."
+  "sc_note": "Bare fargen på ansiktshuden forskyves; porer og skjeggstubber beholdes. Lepper, øyne og teksturens alfakanal forblir uendret. Originalen endres ikke: resultatet skrives til en kopi av ansiktet.",
+  "hs_btn": "Bytt hår …",
+  "hs_title": "Frisyrebibliotek",
+  "hs_colour": "Hårfarge",
+  "hs_keep": "Behold donorens farge",
+  "hs_beard": "Ta med donorens skjegg også",
+  "hs_preview": "Forhåndsvisning på mitt ansikt",
+  "hs_write": "Skriv til kopi …",
+  "hs_note": "Bare håret byttes: ansikt, øyne og huden utenfor issen beholdes. Originalen og donoren endres ikke; resultatet skrives til en kopi av ansiktet. Frisyrene kommer fra ansiktsbiblioteket ditt (fanen Assets).",
+  "hs_no_library": "Fant ikke noe bibliotek. Åpne fanen Assets én gang og klikk Oppdater.",
+  "hs_none_selected": "Velg en frisyre først.",
+  "hs_page": "Side {a}/{b} · {n} frisyrer",
+  "hs_working": "Beregner …",
+  "hs_problem": "Denne donoren kan ikke brukes: {e}",
+  "hs_done": "Ferdig. Resultatet ligger i en kopi: {p}"
 }

@@ -869,5 +869,19 @@
   "sc_apply": "Écrire dans une copie …",
   "sc_info": "Décalage : L {l}, a {a}, b {b}",
   "sc_done": "Terminé. Le résultat est dans une copie : {p}",
-  "sc_note": "Seule la couleur de la peau du visage est décalée ; pores et barbe restent. Les lèvres, les yeux et le canal alpha de la texture ne changent pas. L’original n’est pas modifié : le résultat est écrit dans une copie du visage."
+  "sc_note": "Seule la couleur de la peau du visage est décalée ; pores et barbe restent. Les lèvres, les yeux et le canal alpha de la texture ne changent pas. L’original n’est pas modifié : le résultat est écrit dans une copie du visage.",
+  "hs_btn": "Changer les cheveux …",
+  "hs_title": "Bibliothèque de coiffures",
+  "hs_colour": "Couleur des cheveux",
+  "hs_keep": "Garder la couleur du donneur",
+  "hs_beard": "Prendre aussi la barbe du donneur",
+  "hs_preview": "Aperçu sur mon visage",
+  "hs_write": "Écrire dans une copie …",
+  "hs_note": "Seuls les cheveux sont remplacés : le visage, les yeux et la peau hors du cuir chevelu restent. L’original et le donneur ne sont pas modifiés ; le résultat est écrit dans une copie du visage. Les coiffures viennent de ta bibliothèque de visages (onglet Assets).",
+  "hs_no_library": "Aucune bibliothèque trouvée. Ouvre une fois l’onglet Assets et clique sur Actualiser.",
+  "hs_none_selected": "Choisis d’abord une coiffure.",
+  "hs_page": "Page {a}/{b} · {n} coiffures",
+  "hs_working": "Calcul en cours …",
+  "hs_problem": "Ce donneur est inutilisable : {e}",
+  "hs_done": "Terminé. Le résultat est dans une copie : {p}"
 }

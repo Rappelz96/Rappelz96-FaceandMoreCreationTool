@@ -869,5 +869,19 @@
   "sc_apply": "Ierakstīt kopijā …",
   "sc_info": "Nobīde: L {l}, a {a}, b {b}",
   "sc_done": "Gatavs. Rezultāts ir kopijā: {p}",
-  "sc_note": "Tiek pārbīdīta tikai sejas ādas krāsa; poras un rugāji paliek. Lūpas, acis un tekstūras alfa kanāls netiek mainīti. Oriģināls netiek mainīts: rezultāts tiek ierakstīts sejas kopijā."
+  "sc_note": "Tiek pārbīdīta tikai sejas ādas krāsa; poras un rugāji paliek. Lūpas, acis un tekstūras alfa kanāls netiek mainīti. Oriģināls netiek mainīts: rezultāts tiek ierakstīts sejas kopijā.",
+  "hs_btn": "Mainīt matus …",
+  "hs_title": "Frizūru bibliotēka",
+  "hs_colour": "Matu krāsa",
+  "hs_keep": "Paturēt donora krāsu",
+  "hs_beard": "Ņemt arī donora bārdu",
+  "hs_preview": "Priekšskatījums uz manas sejas",
+  "hs_write": "Ierakstīt kopijā …",
+  "hs_note": "Tiek mainīti tikai mati: seja, acis un āda ārpus galvas ādas paliek. Oriģināls un donors netiek mainīti; rezultāts tiek ierakstīts sejas kopijā. Frizūras nāk no tavas seju bibliotēkas (cilne Assets).",
+  "hs_no_library": "Bibliotēka nav atrasta. Vienreiz atver cilni Assets un noklikšķini uz Atjaunot.",
+  "hs_none_selected": "Vispirms izvēlies frizūru.",
+  "hs_page": "{a}/{b}. lappuse · {n} frizūras",
+  "hs_working": "Aprēķina …",
+  "hs_problem": "Šo donoru nevar izmantot: {e}",
+  "hs_done": "Gatavs. Rezultāts ir kopijā: {p}"
 }

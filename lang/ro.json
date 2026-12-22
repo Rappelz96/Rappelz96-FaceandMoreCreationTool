@@ -869,5 +869,19 @@
   "sc_apply": "Scrie într-o copie …",
   "sc_info": "Deplasare: L {l}, a {a}, b {b}",
   "sc_done": "Gata. Rezultatul este într-o copie: {p}",
-  "sc_note": "Se deplasează doar culoarea pielii feței; porii și barba rămân. Buzele, ochii și canalul alfa al texturii rămân neschimbate. Originalul nu se modifică: rezultatul este scris într-o copie a feței."
+  "sc_note": "Se deplasează doar culoarea pielii feței; porii și barba rămân. Buzele, ochii și canalul alfa al texturii rămân neschimbate. Originalul nu se modifică: rezultatul este scris într-o copie a feței.",
+  "hs_btn": "Schimbă părul …",
+  "hs_title": "Bibliotecă de coafuri",
+  "hs_colour": "Culoarea părului",
+  "hs_keep": "Păstrează culoarea donatorului",
+  "hs_beard": "Preia și barba donatorului",
+  "hs_preview": "Previzualizare pe fața mea",
+  "hs_write": "Scrie într-o copie …",
+  "hs_note": "Se schimbă doar părul: fața, ochii și pielea din afara scalpului rămân. Originalul și donatorul nu se modifică; rezultatul este scris într-o copie a feței. Coafurile provin din biblioteca ta de fețe (fila Assets).",
+  "hs_no_library": "Nu s-a găsit nicio bibliotecă. Deschide o dată fila Assets și apasă Actualizează.",
+  "hs_none_selected": "Alege mai întâi o coafură.",
+  "hs_page": "Pagina {a}/{b} · {n} coafuri",
+  "hs_working": "Se calculează …",
+  "hs_problem": "Acest donator nu poate fi folosit: {e}",
+  "hs_done": "Gata. Rezultatul este într-o copie: {p}"
 }

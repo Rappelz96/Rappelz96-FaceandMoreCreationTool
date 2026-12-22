@@ -869,5 +869,19 @@
   "sc_apply": "Zapiši u kopiju …",
   "sc_info": "Pomak: L {l}, a {a}, b {b}",
   "sc_done": "Gotovo. Rezultat je u kopiji: {p}",
-  "sc_note": "Pomiče se samo boja kože lica; pore i brada ostaju. Usne, oči i alfa kanal teksture ostaju kakvi jesu. Original se ne mijenja: rezultat se zapisuje u kopiju lica."
+  "sc_note": "Pomiče se samo boja kože lica; pore i brada ostaju. Usne, oči i alfa kanal teksture ostaju kakvi jesu. Original se ne mijenja: rezultat se zapisuje u kopiju lica.",
+  "hs_btn": "Promijeni kosu …",
+  "hs_title": "Biblioteka frizura",
+  "hs_colour": "Boja kose",
+  "hs_keep": "Zadrži boju donora",
+  "hs_beard": "Preuzmi i bradu donora",
+  "hs_preview": "Pregled na mom licu",
+  "hs_write": "Zapiši u kopiju …",
+  "hs_note": "Mijenja se samo kosa: lice, oči i koža izvan tjemena ostaju. Original i donor se ne mijenjaju; rezultat se zapisuje u kopiju lica. Frizure dolaze iz tvoje biblioteke lica (kartica Assets).",
+  "hs_no_library": "Biblioteka nije pronađena. Jednom otvori karticu Assets i klikni Osvježi.",
+  "hs_none_selected": "Prvo odaberi frizuru.",
+  "hs_page": "Stranica {a}/{b} · {n} frizura",
+  "hs_working": "Računanje …",
+  "hs_problem": "Ovaj donor se ne može upotrijebiti: {e}",
+  "hs_done": "Gotovo. Rezultat je u kopiji: {p}"
 }

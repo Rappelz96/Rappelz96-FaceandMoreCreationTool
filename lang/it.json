@@ -869,5 +869,19 @@
   "sc_apply": "Scrivi in una copia …",
   "sc_info": "Spostamento: L {l}, a {a}, b {b}",
   "sc_done": "Fatto. Il risultato è in una copia: {p}",
-  "sc_note": "Viene spostato solo il colore della pelle del viso; pori e barba restano. Labbra, occhi e canale alfa della texture non cambiano. L’originale non viene modificato: il risultato è scritto in una copia del volto."
+  "sc_note": "Viene spostato solo il colore della pelle del viso; pori e barba restano. Labbra, occhi e canale alfa della texture non cambiano. L’originale non viene modificato: il risultato è scritto in una copia del volto.",
+  "hs_btn": "Cambia i capelli …",
+  "hs_title": "Libreria di acconciature",
+  "hs_colour": "Colore dei capelli",
+  "hs_keep": "Mantieni il colore del donatore",
+  "hs_beard": "Prendi anche la barba del donatore",
+  "hs_preview": "Anteprima sul mio volto",
+  "hs_write": "Scrivi in una copia …",
+  "hs_note": "Vengono sostituiti solo i capelli: volto, occhi e pelle fuori dal cuoio capelluto restano. L’originale e il donatore non vengono modificati; il risultato è scritto in una copia del volto. Le acconciature provengono dalla tua libreria di volti (scheda Assets).",
+  "hs_no_library": "Nessuna libreria trovata. Apri una volta la scheda Assets e fai clic su Aggiorna.",
+  "hs_none_selected": "Scegli prima un’acconciatura.",
+  "hs_page": "Pagina {a}/{b} · {n} acconciature",
+  "hs_working": "Calcolo in corso …",
+  "hs_problem": "Questo donatore non è utilizzabile: {e}",
+  "hs_done": "Fatto. Il risultato è in una copia: {p}"
 }

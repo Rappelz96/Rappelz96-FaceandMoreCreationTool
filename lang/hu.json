@@ -869,5 +869,19 @@
   "sc_apply": "Írás másolatba …",
   "sc_info": "Eltolás: L {l}, a {a}, b {b}",
   "sc_done": "Kész. Az eredmény egy másolatban van: {p}",
-  "sc_note": "Csak az arcbőr színe tolódik el; a pórusok és a borosták megmaradnak. Az ajkak, a szemek és a textúra alfacsatornája változatlan marad. Az eredeti nem módosul: az eredmény az arc másolatába íródik."
+  "sc_note": "Csak az arcbőr színe tolódik el; a pórusok és a borosták megmaradnak. Az ajkak, a szemek és a textúra alfacsatornája változatlan marad. Az eredeti nem módosul: az eredmény az arc másolatába íródik.",
+  "hs_btn": "Haj cseréje …",
+  "hs_title": "Frizurakönyvtár",
+  "hs_colour": "Hajszín",
+  "hs_keep": "A donor színének megtartása",
+  "hs_beard": "A donor szakállának átvétele is",
+  "hs_preview": "Előnézet az arcomon",
+  "hs_write": "Írás másolatba …",
+  "hs_note": "Csak a haj cserélődik: az arc, a szem és a fejbőrön kívüli bőr marad. Az eredeti és a donor nem módosul; az eredmény az arc másolatába íródik. A frizurák az arckönyvtáradból származnak (Assets fül).",
+  "hs_no_library": "Nem található könyvtár. Nyisd meg egyszer az Assets fület, és kattints a Frissítés gombra.",
+  "hs_none_selected": "Először válassz egy frizurát.",
+  "hs_page": "{a}/{b}. oldal · {n} frizura",
+  "hs_working": "Számítás …",
+  "hs_problem": "Ez a donor nem használható: {e}",
+  "hs_done": "Kész. Az eredmény egy másolatban van: {p}"
 }

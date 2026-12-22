@@ -869,5 +869,19 @@
   "sc_apply": "Escrever numa cópia …",
   "sc_info": "Deslocamento: L {l}, a {a}, b {b}",
   "sc_done": "Concluído. O resultado está numa cópia: {p}",
-  "sc_note": "Só a cor da pele do rosto é deslocada; poros e barba ficam. Lábios, olhos e o canal alfa da textura não mudam. O original não é alterado: o resultado é escrito numa cópia do rosto."
+  "sc_note": "Só a cor da pele do rosto é deslocada; poros e barba ficam. Lábios, olhos e o canal alfa da textura não mudam. O original não é alterado: o resultado é escrito numa cópia do rosto.",
+  "hs_btn": "Mudar o cabelo …",
+  "hs_title": "Biblioteca de penteados",
+  "hs_colour": "Cor do cabelo",
+  "hs_keep": "Manter a cor do doador",
+  "hs_beard": "Levar também a barba do doador",
+  "hs_preview": "Pré-visualização no meu rosto",
+  "hs_write": "Escrever numa cópia …",
+  "hs_note": "Só o cabelo é trocado: o rosto, os olhos e a pele fora do couro cabeludo ficam. O original e o doador não são alterados; o resultado é escrito numa cópia do rosto. Os penteados vêm da tua biblioteca de rostos (separador Assets).",
+  "hs_no_library": "Nenhuma biblioteca encontrada. Abre uma vez o separador Assets e clica em Atualizar.",
+  "hs_none_selected": "Escolhe primeiro um penteado.",
+  "hs_page": "Página {a}/{b} · {n} penteados",
+  "hs_working": "A calcular …",
+  "hs_problem": "Este doador não pode ser usado: {e}",
+  "hs_done": "Concluído. O resultado está numa cópia: {p}"
 }

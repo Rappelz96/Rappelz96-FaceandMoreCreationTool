@@ -869,5 +869,19 @@
   "sc_apply": "Zapiši v kopijo …",
   "sc_info": "Premik: L {l}, a {a}, b {b}",
   "sc_done": "Končano. Rezultat je v kopiji: {p}",
-  "sc_note": "Premakne se le barva kože obraza; pore in strnišče ostanejo. Ustnice, oči in alfa kanal teksture ostanejo nespremenjeni. Original se ne spremeni: rezultat se zapiše v kopijo obraza."
+  "sc_note": "Premakne se le barva kože obraza; pore in strnišče ostanejo. Ustnice, oči in alfa kanal teksture ostanejo nespremenjeni. Original se ne spremeni: rezultat se zapiše v kopijo obraza.",
+  "hs_btn": "Zamenjaj lase …",
+  "hs_title": "Knjižnica pričesk",
+  "hs_colour": "Barva las",
+  "hs_keep": "Obdrži barvo donorja",
+  "hs_beard": "Vzemi tudi brado donorja",
+  "hs_preview": "Predogled na mojem obrazu",
+  "hs_write": "Zapiši v kopijo …",
+  "hs_note": "Zamenjajo se le lasje: obraz, oči in koža zunaj lasišča ostanejo. Original in donor se ne spremenita; rezultat se zapiše v kopijo obraza. Pričeske izvirajo iz tvoje knjižnice obrazov (zavihek Assets).",
+  "hs_no_library": "Knjižnica ni najdena. Enkrat odpri zavihek Assets in klikni Osveži.",
+  "hs_none_selected": "Najprej izberi pričesko.",
+  "hs_page": "Stran {a}/{b} · {n} pričesk",
+  "hs_working": "Računanje …",
+  "hs_problem": "Tega donorja ni mogoče uporabiti: {e}",
+  "hs_done": "Končano. Rezultat je v kopiji: {p}"
 }

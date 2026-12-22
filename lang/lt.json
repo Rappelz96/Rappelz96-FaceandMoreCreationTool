@@ -869,5 +869,19 @@
   "sc_apply": "Įrašyti į kopiją …",
   "sc_info": "Poslinkis: L {l}, a {a}, b {b}",
   "sc_done": "Baigta. Rezultatas yra kopijoje: {p}",
-  "sc_note": "Perkeliama tik veido odos spalva; poros ir barzdos šeriai lieka. Lūpos, akys ir tekstūros alfa kanalas nekeičiami. Originalas nekeičiamas: rezultatas įrašomas į veido kopiją."
+  "sc_note": "Perkeliama tik veido odos spalva; poros ir barzdos šeriai lieka. Lūpos, akys ir tekstūros alfa kanalas nekeičiami. Originalas nekeičiamas: rezultatas įrašomas į veido kopiją.",
+  "hs_btn": "Keisti plaukus …",
+  "hs_title": "Šukuosenų biblioteka",
+  "hs_colour": "Plaukų spalva",
+  "hs_keep": "Palikti donoro spalvą",
+  "hs_beard": "Paimti ir donoro barzdą",
+  "hs_preview": "Peržiūra mano veide",
+  "hs_write": "Įrašyti į kopiją …",
+  "hs_note": "Keičiami tik plaukai: veidas, akys ir oda už galvos odos ribų lieka. Originalas ir donoras nekeičiami; rezultatas įrašomas į veido kopiją. Šukuosenos paimtos iš tavo veidų bibliotekos (skirtukas Assets).",
+  "hs_no_library": "Bibliotekos nerasta. Vieną kartą atidaryk skirtuką Assets ir spustelėk Atnaujinti.",
+  "hs_none_selected": "Pirmiausia pasirink šukuoseną.",
+  "hs_page": "Puslapis {a}/{b} · {n} šukuosenų",
+  "hs_working": "Skaičiuojama …",
+  "hs_problem": "Šio donoro naudoti negalima: {e}",
+  "hs_done": "Baigta. Rezultatas yra kopijoje: {p}"
 }
