@@ -761,5 +761,19 @@
   "mini_working": "Analyse de la photo …",
   "mini_nofaces": "Aucun visage trouvé dans la photo.",
   "mini_saved": "Enregistré : {p}",
-  "mini_backup": "Sauvegarde : {p}"
+  "mini_backup": "Sauvegarde : {p}",
+  "bp_menu": "Appliquer un profil à la sélection …",
+  "bp_title": "Profil pour plusieurs visages",
+  "bp_for": "Appliquer à {n} visages sélectionnés :",
+  "bp_none": "Aucun profil enregistré. Réglez les curseurs dans l’éditeur et enregistrez-les comme profil.",
+  "bp_start": "Appliquer",
+  "bp_cancel": "Annuler",
+  "bp_undo": "Annuler",
+  "bp_note": "Toujours en absolu depuis l’original (_original), rien ne s’additionne. « Annuler » rétablit les valeurs précédentes. Non vérifié en jeu.",
+  "bp_running": "Application du profil « {name} » …",
+  "bp_ok": "{id} : appliqué",
+  "bp_no_info": "{id} : ignoré (pas de fichier info, uniquement des visages créés avec FaceForge)",
+  "bp_cancelled": "{id} : annulé",
+  "bp_summary": "Terminé : {ok} appliqués ({warn} avec remarque), {skipped} ignorés, {error} erreurs.",
+  "bp_undone": "Rétablissement des valeurs précédentes …"
 }

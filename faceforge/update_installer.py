@@ -73,6 +73,8 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/texture_studio_ui.py',
     'faceforge/miniface_studio.py',
     'faceforge/miniface_studio_ui.py',
+    'faceforge/batch_preset.py',
+    'faceforge/batch_preset_ui.py',
     'faceforge/skintone.py',
     'faceforge/exports.py',
     'faceforge/face_packs.py',
@@ -339,7 +341,8 @@ def manifest_data(raw, current):
                                'faceforge/viewport_overlay.py', 'faceforge/photo_overlay.py',
                                'faceforge/export_check.py', 'faceforge/texture_studio.py',
                                'faceforge/texture_studio_ui.py', 'faceforge/miniface_studio.py',
-                               'faceforge/miniface_studio_ui.py'}
+                               'faceforge/miniface_studio_ui.py', 'faceforge/batch_preset.py',
+                               'faceforge/batch_preset_ui.py'}
     if latest >= version('0.65.1b6'):
         required = required | {'faceforge/team_folders.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:

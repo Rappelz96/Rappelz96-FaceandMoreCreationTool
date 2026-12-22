@@ -761,5 +761,19 @@
   "mini_working": "Analiza fotografije …",
   "mini_nofaces": "Na fotografiji nije pronađeno lice.",
   "mini_saved": "Sačuvano: {p}",
-  "mini_backup": "Rezervna kopija: {p}"
+  "mini_backup": "Rezervna kopija: {p}",
+  "bp_menu": "Primijeni profil na izbor …",
+  "bp_title": "Profil za više lica",
+  "bp_for": "Primijeni na {n} izabranih lica:",
+  "bp_none": "Nema sačuvanih profila. Podesite klizače u uređivaču i sačuvajte ih kao profil.",
+  "bp_start": "Primijeni",
+  "bp_cancel": "Otkaži",
+  "bp_undo": "Poništi",
+  "bp_note": "Uvijek apsolutno od originala (_original), ništa se ne sabira. „Poništi“ vraća prethodne vrijednosti. Nije provjereno u igri.",
+  "bp_running": "Primjenjuje se profil „{name}“ …",
+  "bp_ok": "{id}: primijenjeno",
+  "bp_no_info": "{id}: preskočeno (nema info datoteke, samo lica napravljena u FaceForge-u)",
+  "bp_cancelled": "{id}: otkazano",
+  "bp_summary": "Gotovo: {ok} primijenjeno ({warn} s napomenom), {skipped} preskočeno, {error} grešaka.",
+  "bp_undone": "Vraćaju se prethodne vrijednosti …"
 }

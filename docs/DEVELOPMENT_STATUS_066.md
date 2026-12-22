@@ -108,3 +108,11 @@ Getestet: 8 Unit-Tests, End-to-End in der echten App mit einem echten Face (saub
 
 ## Phase 9 – Miniface Studio (intern, IN-GAME NOT VERIFIED)
 `miniface_studio.py` + `miniface_studio_ui.py` (Knopf „Miniface …“ im 3D-Arbeitsbereich). `exports.miniface` um `alpha/zoom/dx/dy` erweitert (Standardwerte = bisheriges Verhalten), `exports.cutout` und `exports.dds_bytes` herausgelöst. Fenster: aktuelles Miniface auf Schachbrett, neues aus Foto (Landmarks + Freisteller im Thread), Zoom 0,7–1,6 und Verschiebung ±0,3, Speichern als 256×256 DXT5 mit `.backup-<Zeit>` des vorhandenen Minifaces (atomar über .tmp). 3 Tests, 15 Texte × 27 Sprachen; 201 Tests grün. Nicht gebaut: Miniface aus dem 3D-Kopf (Ausschnitt/Hintergrund nicht belegt), andere Größen/Formate. Test mit gerendertem Kopf statt echtem Foto (Freisteller dort ungenau).
+
+## Plan – Presets auf mehrere Faces anwenden (Inventur, noch kein Code)
+Vorhanden: Vorher/Nachher für ein Face (3D-Arbeitsbereich „Vergleich“ = gespeicherter Stand statt Arbeitsstand; Editor-Vorschau Seite/Split gegen `_original`). Benannte Profile im Editor (`editor.ProfileStore`, `Data/editor-profiles.json`, 29 Regler Farbe+Form, portabel, Undo-Verlauf `editor.History`), aber nur auf das gerade geöffnete Face anwendbar.
+Lücke: Profil auf eine Auswahl von Faces anwenden (Fortschritt, Abbruch, Bericht je Face, danach Export-Prüfung) und Vorher/Nachher-Galerie mehrerer Faces.
+Offen vor dem Bauen: wie der Editor die 29 Werte heute auf ein Face schreibt (Farbe über `tools/touchup`, Form über `reshape`?) – wiederverwenden, nicht neu schreiben; Ergebnis immer in `_original`-basierter, absoluter Form (kein Aufsummieren).
+
+## Phase 11 – Profil auf mehrere Faces (intern, IN-GAME NOT VERIFIED)
+`batch_preset.py` + `batch_preset_ui.py`, Eintrag „Profil auf Auswahl anwenden …“ im Kontextmenü der Fotoliste. Nutzt `editor.ProfileStore` und `tools.touchup.touch_up` (dieselbe Funktion wie der Editor). Pro Face ok/übersprungen/Fehler, Fehler stoppen die übrigen nicht, Abbrechen, Fortschritt, Bericht, Face-Prüfung nach dem Schreiben, „Rückgängig“ (vorherige `adjust`-Werte). Real getestet an Face 125831: absolut (zweiter Lauf bytegleich), `_original` unverändert, Rückgängig bytegleich zum Original. 3 Tests, 14 Texte × 27 Sprachen; 204 Tests grün. Nicht gebaut: Vorher/Nachher-Galerie mehrerer Faces.

@@ -537,6 +537,7 @@ class App:
         menu = tk.Menu(self.tree, tearoff=False)
         for key, command in (('touchup', self.touch_up), ('build_sel', lambda: self.start(True)),
                              ('find_id', self.find_player), ('fteam_assign', self.assign_team),
+                             ('bp_menu', self.apply_profile_to_selected),
                              ('open_out', self.open_out),
                              ('remove', self.remove_sel)):
             menu.add_command(label=self.t(key), command=command)
@@ -1471,6 +1472,22 @@ class App:
         if not (cfg or self.cfg).get('team_folders'):
             return ''
         return team_folders.folder(self.face_teams().get(str(pid)))
+
+    def apply_profile_to_selected(self):
+        """Apply a saved editor profile to the selected faces (faceforge.batch_preset)."""
+        from faceforge.batch_preset_ui import BatchPresetDialog
+        from faceforge.editor import ProfileStore
+        self.read_form()
+        rows = [dict(self.rows[i], out=self.rows[i].get('out', self.cfg['out']))
+                for i in self.tree.selection() if str(self.rows[i].get('id', '')).isdigit()]
+        if not rows:
+            messagebox.showinfo(APP_NAME, self.t('fteam_need_id'), parent=self.root)
+            return
+        if (self.worker and self.worker.is_alive()) or self.timed_tasks:
+            messagebox.showinfo(APP_NAME, self.t('busy'), parent=self.root)
+            return
+        BatchPresetDialog(self.root, self.t, rows, ProfileStore(os.path.join(HERE, 'Data', 'editor-profiles.json')),
+                          C_BG)
 
     def assign_team(self):
         """Let the user type the team (ID and/or name) of the selected faces."""

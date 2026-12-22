@@ -761,5 +761,19 @@
   "mini_working": "Analizando la foto …",
   "mini_nofaces": "No se encontró ninguna cara en la foto.",
   "mini_saved": "Guardado: {p}",
-  "mini_backup": "Copia de seguridad: {p}"
+  "mini_backup": "Copia de seguridad: {p}",
+  "bp_menu": "Aplicar perfil a la selección …",
+  "bp_title": "Perfil para varias caras",
+  "bp_for": "Aplicar a {n} caras seleccionadas:",
+  "bp_none": "No hay perfiles guardados. Ajuste los controles en el editor y guárdelos como perfil.",
+  "bp_start": "Aplicar",
+  "bp_cancel": "Cancelar",
+  "bp_undo": "Deshacer",
+  "bp_note": "Siempre absoluto desde el original (_original), nada se acumula. «Deshacer» restaura los valores anteriores. No verificado en el juego.",
+  "bp_running": "Aplicando el perfil «{name}» …",
+  "bp_ok": "{id}: aplicado",
+  "bp_no_info": "{id}: omitido (sin archivo info, solo caras creadas con FaceForge)",
+  "bp_cancelled": "{id}: cancelado",
+  "bp_summary": "Listo: {ok} aplicados ({warn} con aviso), {skipped} omitidos, {error} errores.",
+  "bp_undone": "Restaurando los valores anteriores …"
 }

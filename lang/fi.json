@@ -761,5 +761,19 @@
   "mini_working": "Kuvaa analysoidaan …",
   "mini_nofaces": "Kuvasta ei löytynyt kasvoja.",
   "mini_saved": "Tallennettu: {p}",
-  "mini_backup": "Varmuuskopio: {p}"
+  "mini_backup": "Varmuuskopio: {p}",
+  "bp_menu": "Käytä profiilia valintaan …",
+  "bp_title": "Profiili useille kasvoille",
+  "bp_for": "Käytä {n} valittuun kasvoon:",
+  "bp_none": "Ei tallennettuja profiileja. Säädä liukusäätimet editorissa ja tallenna ne profiiliksi.",
+  "bp_start": "Käytä",
+  "bp_cancel": "Peruuta",
+  "bp_undo": "Kumoa",
+  "bp_note": "Aina absoluuttisesti alkuperäisestä (_original), mikään ei kasaannu. ”Kumoa” palauttaa aiemmat arvot. Ei vahvistettu pelissä.",
+  "bp_running": "Käytetään profiilia ”{name}” …",
+  "bp_ok": "{id}: käytetty",
+  "bp_no_info": "{id}: ohitettu (ei info-tiedostoa, vain FaceForgella luodut kasvot)",
+  "bp_cancelled": "{id}: peruttu",
+  "bp_summary": "Valmis: {ok} käytetty ({warn} huomautuksella), {skipped} ohitettu, {error} virhettä.",
+  "bp_undone": "Palautetaan aiemmat arvot …"
 }

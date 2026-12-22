@@ -761,5 +761,19 @@
   "mini_working": "Bildet analyseres …",
   "mini_nofaces": "Fant ikke noe ansikt i bildet.",
   "mini_saved": "Lagret: {p}",
-  "mini_backup": "Sikkerhetskopi: {p}"
+  "mini_backup": "Sikkerhetskopi: {p}",
+  "bp_menu": "Bruk profil på utvalget …",
+  "bp_title": "Profil for flere ansikter",
+  "bp_for": "Bruk på {n} valgte ansikter:",
+  "bp_none": "Ingen lagrede profiler. Still inn glidebryterne i editoren og lagre dem som profil.",
+  "bp_start": "Bruk",
+  "bp_cancel": "Avbryt",
+  "bp_undo": "Angre",
+  "bp_note": "Alltid absolutt fra originalen (_original), ingenting legges sammen. «Angre» gjenoppretter de forrige verdiene. Ikke verifisert i spillet.",
+  "bp_running": "Profilen «{name}» brukes …",
+  "bp_ok": "{id}: brukt",
+  "bp_no_info": "{id}: hoppet over (ingen info-fil, bare ansikter laget med FaceForge)",
+  "bp_cancelled": "{id}: avbrutt",
+  "bp_summary": "Ferdig: {ok} brukt ({warn} med merknad), {skipped} hoppet over, {error} feil.",
+  "bp_undone": "Forrige verdier gjenopprettes …"
 }

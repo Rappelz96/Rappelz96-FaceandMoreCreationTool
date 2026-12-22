@@ -761,5 +761,19 @@
   "mini_working": "Fotoğraf analiz ediliyor …",
   "mini_nofaces": "Fotoğrafta yüz bulunamadı.",
   "mini_saved": "Kaydedildi: {p}",
-  "mini_backup": "Yedek: {p}"
+  "mini_backup": "Yedek: {p}",
+  "bp_menu": "Profili seçime uygula …",
+  "bp_title": "Birden çok yüz için profil",
+  "bp_for": "{n} seçili yüze uygula:",
+  "bp_none": "Kayıtlı profil yok. Düzenleyicide kaydırıcıları ayarlayıp profil olarak kaydedin.",
+  "bp_start": "Uygula",
+  "bp_cancel": "İptal",
+  "bp_undo": "Geri al",
+  "bp_note": "Her zaman orijinalden (_original) mutlak olarak, hiçbir şey toplanmaz. „Geri al“ önceki değerleri geri yükler. Oyunda doğrulanmadı.",
+  "bp_running": "„{name}“ profili uygulanıyor …",
+  "bp_ok": "{id}: uygulandı",
+  "bp_no_info": "{id}: atlandı (info dosyası yok, yalnızca FaceForge ile oluşturulan yüzler)",
+  "bp_cancelled": "{id}: iptal edildi",
+  "bp_summary": "Bitti: {ok} uygulandı ({warn} notlu), {skipped} atlandı, {error} hata.",
+  "bp_undone": "Önceki değerler geri yükleniyor …"
 }

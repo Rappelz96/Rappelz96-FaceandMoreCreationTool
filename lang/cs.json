@@ -761,5 +761,19 @@
   "mini_working": "Fotka se analyzuje …",
   "mini_nofaces": "Na fotce nebyl nalezen obličej.",
   "mini_saved": "Uloženo: {p}",
-  "mini_backup": "Záloha: {p}"
+  "mini_backup": "Záloha: {p}",
+  "bp_menu": "Použít profil na výběr …",
+  "bp_title": "Profil pro více obličejů",
+  "bp_for": "Použít na {n} vybraných obličejů:",
+  "bp_none": "Žádné uložené profily. V editoru nastavte posuvníky a uložte je jako profil.",
+  "bp_start": "Použít",
+  "bp_cancel": "Zrušit",
+  "bp_undo": "Zpět",
+  "bp_note": "Vždy absolutně od originálu (_original), nic se nesčítá. „Zpět“ obnoví předchozí hodnoty. Ve hře neověřeno.",
+  "bp_running": "Používá se profil „{name}“ …",
+  "bp_ok": "{id}: použito",
+  "bp_no_info": "{id}: přeskočeno (žádný soubor info, pouze obličeje vytvořené ve FaceForge)",
+  "bp_cancelled": "{id}: zrušeno",
+  "bp_summary": "Hotovo: {ok} použito ({warn} s poznámkou), {skipped} přeskočeno, {error} chyb.",
+  "bp_undone": "Obnovují se předchozí hodnoty …"
 }

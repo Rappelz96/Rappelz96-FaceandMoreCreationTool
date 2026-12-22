@@ -761,5 +761,19 @@
   "mini_working": "Fotot analüüsitakse …",
   "mini_nofaces": "Fotolt ei leitud nägu.",
   "mini_saved": "Salvestatud: {p}",
-  "mini_backup": "Varukoopia: {p}"
+  "mini_backup": "Varukoopia: {p}",
+  "bp_menu": "Rakenda profiil valikule …",
+  "bp_title": "Profiil mitmele näole",
+  "bp_for": "Rakenda {n} valitud näole:",
+  "bp_none": "Salvestatud profiile pole. Seadke redaktoris liugurid ja salvestage need profiilina.",
+  "bp_start": "Rakenda",
+  "bp_cancel": "Loobu",
+  "bp_undo": "Võta tagasi",
+  "bp_note": "Alati absoluutselt originaalist (_original), midagi ei liideta. „Võta tagasi“ taastab eelmised väärtused. Mängus kontrollimata.",
+  "bp_running": "Profiili „{name}“ rakendatakse …",
+  "bp_ok": "{id}: rakendatud",
+  "bp_no_info": "{id}: vahele jäetud (info-faili pole, ainult FaceForge’iga loodud näod)",
+  "bp_cancelled": "{id}: katkestatud",
+  "bp_summary": "Valmis: {ok} rakendatud ({warn} märkusega), {skipped} vahele jäetud, {error} viga.",
+  "bp_undone": "Eelmisi väärtusi taastatakse …"
 }

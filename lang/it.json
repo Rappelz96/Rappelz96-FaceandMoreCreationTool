@@ -761,5 +761,19 @@
   "mini_working": "Analisi della foto …",
   "mini_nofaces": "Nessun volto trovato nella foto.",
   "mini_saved": "Salvato: {p}",
-  "mini_backup": "Backup: {p}"
+  "mini_backup": "Backup: {p}",
+  "bp_menu": "Applica profilo alla selezione …",
+  "bp_title": "Profilo per più volti",
+  "bp_for": "Applica a {n} volti selezionati:",
+  "bp_none": "Nessun profilo salvato. Imposta i cursori nell’editor e salvali come profilo.",
+  "bp_start": "Applica",
+  "bp_cancel": "Annulla",
+  "bp_undo": "Annulla modifica",
+  "bp_note": "Sempre in modo assoluto dall’originale (_original), nulla si somma. «Annulla modifica» ripristina i valori precedenti. Non verificato nel gioco.",
+  "bp_running": "Applicazione del profilo «{name}» …",
+  "bp_ok": "{id}: applicato",
+  "bp_no_info": "{id}: saltato (nessun file info, solo volti creati con FaceForge)",
+  "bp_cancelled": "{id}: annullato",
+  "bp_summary": "Fatto: {ok} applicati ({warn} con avviso), {skipped} saltati, {error} errori.",
+  "bp_undone": "Ripristino dei valori precedenti …"
 }

@@ -761,5 +761,19 @@
   "mini_working": "Analiza zdjęcia …",
   "mini_nofaces": "Na zdjęciu nie znaleziono twarzy.",
   "mini_saved": "Zapisano: {p}",
-  "mini_backup": "Kopia zapasowa: {p}"
+  "mini_backup": "Kopia zapasowa: {p}",
+  "bp_menu": "Zastosuj profil do zaznaczenia …",
+  "bp_title": "Profil dla wielu twarzy",
+  "bp_for": "Zastosuj do {n} zaznaczonych twarzy:",
+  "bp_none": "Brak zapisanych profili. Ustaw suwaki w edytorze i zapisz je jako profil.",
+  "bp_start": "Zastosuj",
+  "bp_cancel": "Anuluj",
+  "bp_undo": "Cofnij",
+  "bp_note": "Zawsze absolutnie od oryginału (_original), nic się nie sumuje. „Cofnij” przywraca poprzednie wartości. Niesprawdzone w grze.",
+  "bp_running": "Stosowanie profilu „{name}” …",
+  "bp_ok": "{id}: zastosowano",
+  "bp_no_info": "{id}: pominięto (brak pliku info, tylko twarze utworzone w FaceForge)",
+  "bp_cancelled": "{id}: anulowano",
+  "bp_summary": "Gotowe: {ok} zastosowano ({warn} z uwagą), {skipped} pominięto, {error} błędów.",
+  "bp_undone": "Przywracanie poprzednich wartości …"
 }

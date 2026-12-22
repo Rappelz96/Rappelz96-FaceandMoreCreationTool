@@ -761,5 +761,19 @@
   "mini_working": "Analiza fotografije …",
   "mini_nofaces": "Na fotografiji ni najdenega obraza.",
   "mini_saved": "Shranjeno: {p}",
-  "mini_backup": "Varnostna kopija: {p}"
+  "mini_backup": "Varnostna kopija: {p}",
+  "bp_menu": "Uporabi profil za izbor …",
+  "bp_title": "Profil za več obrazov",
+  "bp_for": "Uporabi za {n} izbranih obrazov:",
+  "bp_none": "Ni shranjenih profilov. V urejevalniku nastavite drsnike in jih shranite kot profil.",
+  "bp_start": "Uporabi",
+  "bp_cancel": "Prekliči",
+  "bp_undo": "Razveljavi",
+  "bp_note": "Vedno absolutno od originala (_original), nič se ne seštevа. „Razveljavi“ obnovi prejšnje vrednosti. V igri ni preverjeno.",
+  "bp_running": "Uporablja se profil „{name}“ …",
+  "bp_ok": "{id}: uporabljeno",
+  "bp_no_info": "{id}: preskočeno (ni datoteke info, samo obrazi, ustvarjeni s FaceForge)",
+  "bp_cancelled": "{id}: preklicano",
+  "bp_summary": "Končano: {ok} uporabljenih ({warn} z opombo), {skipped} preskočenih, {error} napak.",
+  "bp_undone": "Obnavljajo se prejšnje vrednosti …"
 }

@@ -761,5 +761,19 @@
   "mini_working": "Foto wordt geanalyseerd …",
   "mini_nofaces": "Geen gezicht gevonden in de foto.",
   "mini_saved": "Opgeslagen: {p}",
-  "mini_backup": "Back-up: {p}"
+  "mini_backup": "Back-up: {p}",
+  "bp_menu": "Profiel toepassen op selectie …",
+  "bp_title": "Profiel voor meerdere gezichten",
+  "bp_for": "Toepassen op {n} geselecteerde gezichten:",
+  "bp_none": "Geen profielen opgeslagen. Stel de schuifregelaars in de editor in en sla ze op als profiel.",
+  "bp_start": "Toepassen",
+  "bp_cancel": "Annuleren",
+  "bp_undo": "Ongedaan maken",
+  "bp_note": "Altijd absoluut vanaf het origineel (_original), niets telt op. „Ongedaan maken” herstelt de vorige waarden. Niet in het spel gecontroleerd.",
+  "bp_running": "Profiel „{name}” wordt toegepast …",
+  "bp_ok": "{id}: toegepast",
+  "bp_no_info": "{id}: overgeslagen (geen info-bestand, alleen gezichten gemaakt met FaceForge)",
+  "bp_cancelled": "{id}: afgebroken",
+  "bp_summary": "Klaar: {ok} toegepast ({warn} met opmerking), {skipped} overgeslagen, {error} fouten.",
+  "bp_undone": "Vorige waarden worden hersteld …"
 }

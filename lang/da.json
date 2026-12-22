@@ -761,5 +761,19 @@
   "mini_working": "Fotoet analyseres …",
   "mini_nofaces": "Der blev ikke fundet noget ansigt i fotoet.",
   "mini_saved": "Gemt: {p}",
-  "mini_backup": "Sikkerhedskopi: {p}"
+  "mini_backup": "Sikkerhedskopi: {p}",
+  "bp_menu": "Anvend profil på markering …",
+  "bp_title": "Profil til flere ansigter",
+  "bp_for": "Anvend på {n} markerede ansigter:",
+  "bp_none": "Ingen gemte profiler. Indstil skyderne i editoren og gem dem som profil.",
+  "bp_start": "Anvend",
+  "bp_cancel": "Annuller",
+  "bp_undo": "Fortryd",
+  "bp_note": "Altid absolut fra originalen (_original), intet lægges sammen. „Fortryd“ gendanner de tidligere værdier. Ikke verificeret i spillet.",
+  "bp_running": "Profilen „{name}“ anvendes …",
+  "bp_ok": "{id}: anvendt",
+  "bp_no_info": "{id}: sprunget over (ingen info-fil, kun ansigter lavet med FaceForge)",
+  "bp_cancelled": "{id}: afbrudt",
+  "bp_summary": "Færdig: {ok} anvendt ({warn} med bemærkning), {skipped} sprunget over, {error} fejl.",
+  "bp_undone": "Tidligere værdier gendannes …"
 }

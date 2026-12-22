@@ -761,5 +761,19 @@
   "mini_working": "Se analizează fotografia …",
   "mini_nofaces": "Nu s-a găsit nicio față în fotografie.",
   "mini_saved": "Salvat: {p}",
-  "mini_backup": "Copie de siguranță: {p}"
+  "mini_backup": "Copie de siguranță: {p}",
+  "bp_menu": "Aplică profilul la selecție …",
+  "bp_title": "Profil pentru mai multe fețe",
+  "bp_for": "Aplică la {n} fețe selectate:",
+  "bp_none": "Niciun profil salvat. Reglați cursoarele în editor și salvați-le ca profil.",
+  "bp_start": "Aplică",
+  "bp_cancel": "Anulează",
+  "bp_undo": "Anulare",
+  "bp_note": "Întotdeauna absolut față de original (_original), nimic nu se adună. „Anulare” restabilește valorile anterioare. Neverificat în joc.",
+  "bp_running": "Se aplică profilul „{name}” …",
+  "bp_ok": "{id}: aplicat",
+  "bp_no_info": "{id}: omis (fără fișier info, doar fețe create cu FaceForge)",
+  "bp_cancelled": "{id}: anulat",
+  "bp_summary": "Gata: {ok} aplicate ({warn} cu observație), {skipped} omise, {error} erori.",
+  "bp_undone": "Se restabilesc valorile anterioare …"
 }

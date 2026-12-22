@@ -761,5 +761,19 @@
   "mini_working": "A analisar a foto …",
   "mini_nofaces": "Nenhum rosto encontrado na foto.",
   "mini_saved": "Guardado: {p}",
-  "mini_backup": "Cópia de segurança: {p}"
+  "mini_backup": "Cópia de segurança: {p}",
+  "bp_menu": "Aplicar perfil à seleção …",
+  "bp_title": "Perfil para vários rostos",
+  "bp_for": "Aplicar a {n} rostos selecionados:",
+  "bp_none": "Sem perfis guardados. Ajuste os controlos no editor e guarde-os como perfil.",
+  "bp_start": "Aplicar",
+  "bp_cancel": "Cancelar",
+  "bp_undo": "Anular",
+  "bp_note": "Sempre absoluto a partir do original (_original), nada se acumula. «Anular» repõe os valores anteriores. Não verificado no jogo.",
+  "bp_running": "A aplicar o perfil «{name}» …",
+  "bp_ok": "{id}: aplicado",
+  "bp_no_info": "{id}: ignorado (sem ficheiro info, só rostos criados com o FaceForge)",
+  "bp_cancelled": "{id}: cancelado",
+  "bp_summary": "Concluído: {ok} aplicados ({warn} com aviso), {skipped} ignorados, {error} erros.",
+  "bp_undone": "A repor os valores anteriores …"
 }

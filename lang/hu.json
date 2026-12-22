@@ -761,5 +761,19 @@
   "mini_working": "Fotó elemzése …",
   "mini_nofaces": "A fotón nem található arc.",
   "mini_saved": "Mentve: {p}",
-  "mini_backup": "Biztonsági mentés: {p}"
+  "mini_backup": "Biztonsági mentés: {p}",
+  "bp_menu": "Profil alkalmazása a kijelölésre …",
+  "bp_title": "Profil több archoz",
+  "bp_for": "Alkalmazás {n} kijelölt arcra:",
+  "bp_none": "Nincs mentett profil. Állítsa be a csúszkákat a szerkesztőben, és mentse profilként.",
+  "bp_start": "Alkalmaz",
+  "bp_cancel": "Mégse",
+  "bp_undo": "Visszavonás",
+  "bp_note": "Mindig abszolút az eredetiből (_original), semmi sem adódik össze. A „Visszavonás” helyreállítja az előző értékeket. Játékban nem ellenőrizve.",
+  "bp_running": "A(z) „{name}” profil alkalmazása …",
+  "bp_ok": "{id}: alkalmazva",
+  "bp_no_info": "{id}: kihagyva (nincs info fájl, csak FaceForge-gal készített arcok)",
+  "bp_cancelled": "{id}: megszakítva",
+  "bp_summary": "Kész: {ok} alkalmazva ({warn} megjegyzéssel), {skipped} kihagyva, {error} hiba.",
+  "bp_undone": "Előző értékek visszaállítása …"
 }

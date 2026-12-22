@@ -761,5 +761,19 @@
   "mini_working": "Fotot analyseras …",
   "mini_nofaces": "Inget ansikte hittades i fotot.",
   "mini_saved": "Sparat: {p}",
-  "mini_backup": "Säkerhetskopia: {p}"
+  "mini_backup": "Säkerhetskopia: {p}",
+  "bp_menu": "Tillämpa profil på markeringen …",
+  "bp_title": "Profil för flera ansikten",
+  "bp_for": "Tillämpa på {n} markerade ansikten:",
+  "bp_none": "Inga sparade profiler. Ställ in reglagen i editorn och spara dem som profil.",
+  "bp_start": "Tillämpa",
+  "bp_cancel": "Avbryt",
+  "bp_undo": "Ångra",
+  "bp_note": "Alltid absolut från originalet (_original), inget summeras. ”Ångra” återställer de tidigare värdena. Inte verifierat i spelet.",
+  "bp_running": "Profilen ”{name}” tillämpas …",
+  "bp_ok": "{id}: tillämpad",
+  "bp_no_info": "{id}: hoppades över (ingen info-fil, bara ansikten skapade med FaceForge)",
+  "bp_cancelled": "{id}: avbruten",
+  "bp_summary": "Klart: {ok} tillämpade ({warn} med anmärkning), {skipped} överhoppade, {error} fel.",
+  "bp_undone": "Tidigare värden återställs …"
 }

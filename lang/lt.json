@@ -761,5 +761,19 @@
   "mini_working": "Analizuojama nuotrauka …",
   "mini_nofaces": "Nuotraukoje veido nerasta.",
   "mini_saved": "Įrašyta: {p}",
-  "mini_backup": "Atsarginė kopija: {p}"
+  "mini_backup": "Atsarginė kopija: {p}",
+  "bp_menu": "Taikyti profilį pasirinkimui …",
+  "bp_title": "Profilis keliems veidams",
+  "bp_for": "Taikyti {n} pasirinktiems veidams:",
+  "bp_none": "Nėra išsaugotų profilių. Redaktoriuje nustatykite šliaužiklius ir išsaugokite kaip profilį.",
+  "bp_start": "Taikyti",
+  "bp_cancel": "Atšaukti",
+  "bp_undo": "Atšaukti veiksmą",
+  "bp_note": "Visada absoliučiai nuo originalo (_original), niekas nesumuojama. „Atšaukti veiksmą“ atkuria ankstesnes reikšmes. Žaidime nepatikrinta.",
+  "bp_running": "Taikomas profilis „{name}“ …",
+  "bp_ok": "{id}: pritaikyta",
+  "bp_no_info": "{id}: praleista (nėra info failo, tik su FaceForge sukurti veidai)",
+  "bp_cancelled": "{id}: nutraukta",
+  "bp_summary": "Baigta: {ok} pritaikyta ({warn} su pastaba), {skipped} praleista, {error} klaidų.",
+  "bp_undone": "Atkuriamos ankstesnės reikšmės …"
 }

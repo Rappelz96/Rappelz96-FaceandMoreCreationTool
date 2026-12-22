@@ -761,5 +761,19 @@
   "mini_working": "Foto tiek analizēts …",
   "mini_nofaces": "Fotoattēlā seja nav atrasta.",
   "mini_saved": "Saglabāts: {p}",
-  "mini_backup": "Rezerves kopija: {p}"
+  "mini_backup": "Rezerves kopija: {p}",
+  "bp_menu": "Lietot profilu atlasītajiem …",
+  "bp_title": "Profils vairākām sejām",
+  "bp_for": "Lietot {n} atlasītajām sejām:",
+  "bp_none": "Nav saglabātu profilu. Redaktorā iestatiet slīdņus un saglabājiet tos kā profilu.",
+  "bp_start": "Lietot",
+  "bp_cancel": "Atcelt",
+  "bp_undo": "Atsaukt",
+  "bp_note": "Vienmēr absolūti no oriģināla (_original), nekas netiek summēts. „Atsaukt“ atjauno iepriekšējās vērtības. Spēlē nepārbaudīts.",
+  "bp_running": "Tiek lietots profils „{name}“ …",
+  "bp_ok": "{id}: pielietots",
+  "bp_no_info": "{id}: izlaists (nav info faila, tikai ar FaceForge izveidotas sejas)",
+  "bp_cancelled": "{id}: atcelts",
+  "bp_summary": "Gatavs: {ok} pielietoti ({warn} ar piezīmi), {skipped} izlaisti, {error} kļūdas.",
+  "bp_undone": "Tiek atjaunotas iepriekšējās vērtības …"
 }
