@@ -101,7 +101,7 @@ def differences(L_photo, L_render):
     return {name: 100.0 * (r[name] / p[name] - 1.0) for name in p}
 
 
-GOOD, WEAK = 5.0, 9.0     # fit value (percent of the face height): up to GOOD fits well, above WEAK does not fit
+GOOD, WEAK = 4.0, 7.0     # fit value (percent of the face height): up to GOOD fits well, above WEAK does not fit
 SKIN_WEIGHT = 0.25        # a candidate head's skin-tone distance counts this much next to the shape misfit
 
 
