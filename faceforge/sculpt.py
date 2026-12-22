@@ -117,6 +117,7 @@ class Sculptor:
                        for i, mesh in enumerate(self.face.model(name).meshes)]
         self.undo_stack, self.redo_stack = [], []
         self.stroke = None
+        self.frozen = []            # (centre, radius) spheres: no brush moves anything inside them (mask)
         self.saved_state = 0        # id of the history entry that is on disk
 
     @property
@@ -156,7 +157,7 @@ class Sculptor:
         stroke = dict(items=items, brush=brush, symmetry=bool(symmetry), radius=float(radius),
                       strength=float(np.clip(strength, 0, 1)), falloff=falloff,
                       start=everything[first], faces=faces, point=np.asarray(point, np.float64),
-                      factor=0.0)
+                      factor=0.0, frozen=list(self.frozen))
         stroke['current'] = stroke['start'].copy()
         sides = self._sides(stroke, stroke['point'])
         reach = np.zeros(len(first), bool)
@@ -177,14 +178,32 @@ class Sculptor:
             self.dab(point)
         return int(reach[weld].sum())
 
+    # ------------------------------------------------------------- mask
+    def freeze(self, point, radius, symmetry=False):
+        """Protect the area around `point` (and its mirror image) from all brushes."""
+        for p in ([point, np.asarray(point) * MIRROR] if symmetry else [point]):
+            self.frozen.append((np.asarray(p, np.float64).copy(), float(radius)))
+
+    def unfreeze(self, point, radius, symmetry=False):
+        """Remove every protected sphere that touches the brush circle; returns how many were removed."""
+        centres = [np.asarray(point, np.float64)] + ([np.asarray(point) * MIRROR] if symmetry else [])
+        keep = [(c, r) for c, r in self.frozen
+                if all(np.linalg.norm(c - q) > r + radius for q in centres)]
+        removed = len(self.frozen) - len(keep)
+        self.frozen = keep
+        return removed
+
     @staticmethod
     def _sides(stroke, point):
         return [point, point * MIRROR] if stroke['symmetry'] else [point]
 
     @staticmethod
     def _weights(stroke, pos, centre):
-        return falloff_weights(np.linalg.norm(pos - centre, axis=1), stroke['radius'],
-                               stroke['falloff'])
+        w = falloff_weights(np.linalg.norm(pos - centre, axis=1), stroke['radius'], stroke['falloff'])
+        for c, r in stroke.get('frozen', ()):
+            t = np.clip((np.linalg.norm(pos - c, axis=1) / r - 0.7) / 0.3, 0, 1)       # 0 inside 70 %, 1 outside r
+            w = w * (t * t * (3 - 2 * t))
+        return w
 
     @staticmethod
     def _blend(weights, moves):

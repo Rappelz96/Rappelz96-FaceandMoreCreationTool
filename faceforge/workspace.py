@@ -72,6 +72,7 @@ class Workspace:
         self.brush_strength = tk.DoubleVar(self.win, 50)
         self.brush_falloff = tk.DoubleVar(self.win, 50)
         self.symmetry = tk.BooleanVar(self.win, False)
+        self.mask_mode = tk.BooleanVar(self.win, False)     # click protects an area, Shift+click frees it
         self.brushes = {self.t('sculpt_' + name): name for name in sculpt.BRUSHES}
         self.brush = tk.StringVar(self.win, self.t('sculpt_move'))
         self.last_dab = None
@@ -114,6 +115,9 @@ class Workspace:
                                  state='readonly', width=12)
         brush_box.pack(side='left')
         brush_box.bind('<<ComboboxSelected>>', self.brush_changed)
+        ttk.Checkbutton(brush, text='\u2744', variable=self.mask_mode, style='Toolbutton',
+                        command=self.mask_changed).pack(side='left', padx=(6, 0))
+        ttk.Button(brush, text='\u2744\u2715', width=4, command=self.clear_mask).pack(side='left')
         ttk.Checkbutton(brush, text=self.t('sculpt_symmetry'), variable=self.symmetry,
                         command=self.draw_cursor).pack(side='left', padx=(8, 0))
         for key, variable, low, high in (('sculpt_size', self.brush_size, 1, 40),
@@ -606,6 +610,7 @@ class Workspace:
 
     def draw_cursor(self):
         self.canvas.delete('cursor')
+        self.draw_mask()
         if self.pointer is None:
             return
         hit = self.pick(*self.pointer)
@@ -630,12 +635,44 @@ class Workspace:
             self.pointer = None
             self.canvas.delete('cursor')
 
+    def mask_changed(self):
+        if self.mask_mode.get() and not self.sculpt_on.get():
+            self.sculpt_on.set(True)
+            self.toggle_sculpt()
+        self.draw_cursor()
+
+    def clear_mask(self):
+        if self.sculptor is not None:
+            self.sculptor.frozen = []
+            self.draw_cursor()
+
+    def draw_mask(self):
+        if self.sculptor is None or self.sculptor.scene is not self.scene or not self.sculptor.frozen:
+            return
+        left, top, side = self.picture_box
+        for centre, radius in self.sculptor.frozen:
+            axis = self.camera_normal()
+            points = sculpt.to_screen(sculpt.ring(centre, axis, radius), self.scene.center, self.scene.span,
+                                      self.camera, side) + (left, top)
+            self.canvas.create_line(*points.ravel().tolist(), fill='#4a8cff', width=2, dash=(4, 3), tags='cursor')
+
+    def camera_normal(self):
+        """Unit vector from the model towards the viewer (rings are drawn facing the camera)."""
+        return self.camera.rotation().T @ np.array((0.0, 0.0, 1.0))
+
     def begin_stroke(self, event):
         hit = self.pick(event.x, event.y)
         if hit is None:
             return
         if self.sculptor is None or self.sculptor.scene is not self.scene:
             self.sculptor = sculpt.Sculptor(self.scene)
+        if self.mask_mode.get():                                  # mask: protect / free an area, nothing is moved
+            if event.state & 0x1:
+                self.sculptor.unfreeze(hit[0], self.brush_radius(), self.symmetry.get())
+            else:
+                self.sculptor.freeze(hit[0], self.brush_radius(), self.symmetry.get())
+            self.draw_cursor()
+            return
         only = None
         if self.isolated.get() and self.mesh_index is not None:
             part = self.scene.part(self.mesh_index)

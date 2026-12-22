@@ -55,3 +55,7 @@
 - `faceforge/shape_model.py`: liest lokal (nur lesend) die Haut-Meshes vieler Faces, ordnet sie über das gemeinsame UV-Layout (Nachbar-UV, weil die Eckpunktzahl 1787–1806 schwankt) und bildet Mittel + 40 Hauptrichtungen (1470 Köpfe aus den Quellen Spielordner, ModStudio, PeCho, VirtuaRED; Rekonstruktionsfehler 1,9 mm). Modell nur in `cache/` (git-ignoriert), nicht ausgeliefert.
 - Einbindung in `reshape.py` nur per Umgebungsvariable `FACEFORGE_SHAPE` (`mix`/`pca`, `FACEFORGE_SHAPE_PRIOR`), Standard aus.
 - Messung an 6 Fotos (mittlere Abweichung %, kleiner = besser): heutige Anpassung 4,13; mix (Prior 0,2) 4,56; pca 5,23; mix Prior 1: 4,59; mix Prior 5: 4,25. Kinnhöhe wurde teils besser (z. B. 18,8 → 12,2), Breiten/Kinnbreite dafür schlechter. Fazit: keine Verbesserung, daher nicht aktiviert.
+
+## Phase 35 – Sculpting: Sperrmaske (IMPLEMENTED / TESTED, IN-GAME NOT VERIFIED)
+- Bestand geprüft: Sculpt-Pinsel hatten schon Verschieben/Glätten/Aufblasen/Abflachen, Abfall (weiches Mitziehen), X-Symmetrie, Rückgängig/Wiederholen (50), Wireframe-Ansicht. Neu: Sperrmaske (`Sculptor.freeze/unfreeze`, Kugeln, innen 70 % unberührt, weicher Rand; Symmetrie spiegelt), Knöpfe ❄ / ❄✕ (Symbole, keine neuen Übersetzungstexte), blau gestrichelte Ringe. Echtes Fenster mit echtem Face: im gesperrten Bereich 0,0 mm Bewegung. 2 Tests. Tutorial Kapitel 17 ergänzt (de/en).
+- Nicht gebaut: Maske als Pinselfläche (nur Kugeln), Vertex-Gruppen.

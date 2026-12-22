@@ -163,3 +163,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **UV-Ansicht:** Das Häkchen „UV“ legt die Dreiecke des Kopfmodells über die Textur, so siehst du, wo ein Tattoo oder eine Narbe auf dem Kopf landet. Unter der Liste stehen Größe, Format und Mip-Stufen der Textur.
 - **3D live:** Mit „3D live“ siehst du die Ebenen sofort im 3D-Kopf. Beim Schließen des Fensters oder Abhaken springt die Vorschau zurück auf das gespeicherte Gesicht.
 - **Prüfung vor dem Schreiben:** „Anwenden“ meldet unsichtbare, komplett transparente oder außerhalb der Textur liegende Ebenen und schreibt nur in eine Kopie; das Original bleibt unverändert.
+- **Sperrmaske im Sculpting (❄):** Mit ❄ schützt ein Klick einen Bereich, Umschalt+Klick gibt ihn frei, ❄✕ löscht alle Sperren. Gesperrte Bereiche (blau gestrichelt) bewegt kein Pinsel; die X-Symmetrie spiegelt die Sperre mit.
