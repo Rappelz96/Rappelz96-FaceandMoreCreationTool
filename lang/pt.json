@@ -939,5 +939,16 @@
   "hair_auto_btn": "Ajustar automaticamente (1 clique)",
   "hair_auto_none": "Ajuste automático não possível: a distância à pele não pode ser medida neste grupo.",
   "hair_auto_fits": "Já assenta bem na cabeça: nada foi alterado.",
-  "hair_auto_done": "Ajustado: distância média à pele {a} → {b} mm. Anular com Ctrl+Z."
+  "hair_auto_done": "Ajustado: distância média à pele {a} → {b} mm. Anular com Ctrl+Z.",
+  "cmp_find_btn": "Procurar uma cabeça que encaixe melhor …",
+  "cmp_find_wait": "A procurar: as cabeças são comparadas com a foto …",
+  "cmp_find_done": "Encontradas: {n} cabeças, a melhor primeiro. Escolhe uma para ver a foto por cima.",
+  "cmp_find_none": "Não foi encontrada nenhuma cabeça adequada.",
+  "cmp_noindex": "Sem cabeças onde procurar (falta o índice de cabelo e não há outros rostos junto a este).",
+  "cmp_head_row": "Cabeça {n}: ajuste {f} ({v})",
+  "cmp_v_good": "bom",
+  "cmp_v_medium": "médio",
+  "cmp_v_weak": "fraco",
+  "cmp_fit": "Ajuste da cabeça na foto: {f} ({v}); quanto menor, melhor.",
+  "cmp_other_head": "Cabeça mostrada: {n}"
 }

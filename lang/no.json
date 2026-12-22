@@ -939,5 +939,16 @@
   "hair_auto_btn": "Tilpass automatisk (1 klikk)",
   "hair_auto_none": "Automatikk er ikke mulig: avstanden til huden kan ikke måles for denne gruppen.",
   "hair_auto_fits": "Sitter allerede godt på hodet: ingenting endret.",
-  "hair_auto_done": "Tilpasset: gjennomsnittlig avstand til huden {a} → {b} mm. Angre med Ctrl+Z."
+  "hair_auto_done": "Tilpasset: gjennomsnittlig avstand til huden {a} → {b} mm. Angre med Ctrl+Z.",
+  "cmp_find_btn": "Finn et bedre passende hode …",
+  "cmp_find_wait": "Søker: hoder sammenlignes med bildet …",
+  "cmp_find_done": "Funnet: {n} hoder, best passform først. Velg ett for å se bildet over det.",
+  "cmp_find_none": "Fant ikke noe passende hode.",
+  "cmp_noindex": "Ingen hoder å søke i (hårindeksen mangler, og det finnes ingen andre ansikter ved siden av dette).",
+  "cmp_head_row": "Hode {n}: passform {f} ({v})",
+  "cmp_v_good": "god",
+  "cmp_v_medium": "middels",
+  "cmp_v_weak": "svak",
+  "cmp_fit": "Hodets passform på bildet: {f} ({v}); jo mindre, desto bedre.",
+  "cmp_other_head": "Vist hode: {n}"
 }

@@ -939,5 +939,16 @@
   "hair_auto_btn": "Ajustează automat (1 clic)",
   "hair_auto_none": "Ajustarea automată nu este posibilă: distanța până la piele nu poate fi măsurată pentru acest grup.",
   "hair_auto_fits": "Se potrivește deja bine pe cap: nimic nu a fost schimbat.",
-  "hair_auto_done": "Ajustat: distanța medie până la piele {a} → {b} mm. Anulare cu Ctrl+Z."
+  "hair_auto_done": "Ajustat: distanța medie până la piele {a} → {b} mm. Anulare cu Ctrl+Z.",
+  "cmp_find_btn": "Caută un cap care se potrivește mai bine …",
+  "cmp_find_wait": "Se caută: capetele sunt comparate cu fotografia …",
+  "cmp_find_done": "Găsite: {n} capete, cea mai bună potrivire întâi. Alege unul ca să vezi fotografia peste el.",
+  "cmp_find_none": "Nu s-a găsit niciun cap potrivit.",
+  "cmp_noindex": "Niciun cap în care să se caute (lipsește indexul de păr și lângă acest chip nu sunt alte chipuri).",
+  "cmp_head_row": "Cap {n}: potrivire {f} ({v})",
+  "cmp_v_good": "bună",
+  "cmp_v_medium": "medie",
+  "cmp_v_weak": "slabă",
+  "cmp_fit": "Potrivirea capului pe fotografie: {f} ({v}); cu cât mai mică, cu atât mai bine.",
+  "cmp_other_head": "Cap afișat: {n}"
 }

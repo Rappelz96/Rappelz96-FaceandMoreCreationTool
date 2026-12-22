@@ -939,5 +939,16 @@
   "hair_auto_btn": "Pielāgot automātiski (1 klikšķis)",
   "hair_auto_none": "Automātiska pielāgošana nav iespējama: šīs grupas attālumu līdz ādai nevar izmērīt.",
   "hair_auto_fits": "Jau labi pieguļ galvai: nekas nav mainīts.",
-  "hair_auto_done": "Pielāgots: vidējais attālums līdz ādai {a} → {b} mm. Atcelt ar Ctrl+Z."
+  "hair_auto_done": "Pielāgots: vidējais attālums līdz ādai {a} → {b} mm. Atcelt ar Ctrl+Z.",
+  "cmp_find_btn": "Atrast labāk piemērotu galvu …",
+  "cmp_find_wait": "Meklēšana: galvas tiek salīdzinātas ar fotogrāfiju …",
+  "cmp_find_done": "Atrastas: {n} galvas, labākā atbilstība pirmā. Izvēlies vienu, lai redzētu fotogrāfiju virs tās.",
+  "cmp_find_none": "Piemērota galva netika atrasta.",
+  "cmp_noindex": "Nav galvu meklēšanai (trūkst matu indeksa un blakus šai sejai nav citu seju).",
+  "cmp_head_row": "Galva {n}: atbilstība {f} ({v})",
+  "cmp_v_good": "laba",
+  "cmp_v_medium": "vidēja",
+  "cmp_v_weak": "vāja",
+  "cmp_fit": "Galvas atbilstība fotogrāfijai: {f} ({v}); jo mazāk, jo labāk.",
+  "cmp_other_head": "Rādītā galva: {n}"
 }

@@ -939,5 +939,16 @@
   "hair_auto_btn": "Automatikus igazítás (1 kattintás)",
   "hair_auto_none": "Az automatikus igazítás nem lehetséges: ennél a csoportnál a bőrtől mért távolság nem mérhető.",
   "hair_auto_fits": "Már jól illeszkedik a fejhez: nem változott semmi.",
-  "hair_auto_done": "Igazítva: átlagos távolság a bőrtől {a} → {b} mm. Visszavonás: Ctrl+Z."
+  "hair_auto_done": "Igazítva: átlagos távolság a bőrtől {a} → {b} mm. Visszavonás: Ctrl+Z.",
+  "cmp_find_btn": "Jobban illő fej keresése …",
+  "cmp_find_wait": "Keresés: a fejeket összehasonlítjuk a fotóval …",
+  "cmp_find_done": "Találat: {n} fej, a legjobb illeszkedés elöl. Válassz egyet, hogy lásd rajta a fotót.",
+  "cmp_find_none": "Nem található megfelelő fej.",
+  "cmp_noindex": "Nincs fej a kereséshez (hiányzik a hajindex, és e mellett az arc mellett nincs másik arc).",
+  "cmp_head_row": "Fej {n}: illeszkedés {f} ({v})",
+  "cmp_v_good": "jó",
+  "cmp_v_medium": "közepes",
+  "cmp_v_weak": "gyenge",
+  "cmp_fit": "A fej illeszkedése a fotóra: {f} ({v}); minél kisebb, annál jobb.",
+  "cmp_other_head": "Megjelenített fej: {n}"
 }

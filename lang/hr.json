@@ -939,5 +939,16 @@
   "hair_auto_btn": "Prilagodi automatski (1 klik)",
   "hair_auto_none": "Automatsko prilagođavanje nije moguće: udaljenost od kože za ovu skupinu nije mjerljiva.",
   "hair_auto_fits": "Već dobro sjedi na glavi: ništa nije promijenjeno.",
-  "hair_auto_done": "Prilagođeno: prosječna udaljenost od kože {a} → {b} mm. Poništi s Ctrl+Z."
+  "hair_auto_done": "Prilagođeno: prosječna udaljenost od kože {a} → {b} mm. Poništi s Ctrl+Z.",
+  "cmp_find_btn": "Pronađi bolje prilagođenu glavu …",
+  "cmp_find_wait": "Traženje: glave se uspoređuju s fotografijom …",
+  "cmp_find_done": "Pronađeno: {n} glava, najbolje podudaranje prvo. Odaberi jednu da vidiš fotografiju preko nje.",
+  "cmp_find_none": "Nije pronađena odgovarajuća glava.",
+  "cmp_noindex": "Nema glava za pretraživanje (nedostaje indeks kose i uz ovo lice nema drugih lica).",
+  "cmp_head_row": "Glava {n}: podudaranje {f} ({v})",
+  "cmp_v_good": "dobro",
+  "cmp_v_medium": "srednje",
+  "cmp_v_weak": "slabo",
+  "cmp_fit": "Podudaranje glave s fotografijom: {f} ({v}); što manje, to bolje.",
+  "cmp_other_head": "Prikazana glava: {n}"
 }

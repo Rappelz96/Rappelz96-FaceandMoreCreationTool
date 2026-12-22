@@ -939,5 +939,16 @@
   "hair_auto_btn": "Upraviť automaticky (1 klik)",
   "hair_auto_none": "Automatika nie je možná: vzdialenosť od pleti sa pri tejto skupine nedá zmerať.",
   "hair_auto_fits": "Už dobre sedí na hlave: nič sa nezmenilo.",
-  "hair_auto_done": "Upravené: priemerná vzdialenosť od pleti {a} → {b} mm. Späť cez Ctrl+Z."
+  "hair_auto_done": "Upravené: priemerná vzdialenosť od pleti {a} → {b} mm. Späť cez Ctrl+Z.",
+  "cmp_find_btn": "Nájsť lepšie sediacu hlavu …",
+  "cmp_find_wait": "Hľadanie: hlavy sa porovnávajú s fotografiou …",
+  "cmp_find_done": "Nájdené: {n} hláv, najlepšia zhoda prvá. Vyber jednu, aby si videl fotografiu cez ňu.",
+  "cmp_find_none": "Nenašla sa žiadna vhodná hlava.",
+  "cmp_noindex": "Nie sú hlavy na prehľadanie (chýba index vlasov a vedľa tejto tváre nie sú iné tváre).",
+  "cmp_head_row": "Hlava {n}: zhoda {f} ({v})",
+  "cmp_v_good": "dobrá",
+  "cmp_v_medium": "stredná",
+  "cmp_v_weak": "slabá",
+  "cmp_fit": "Zhoda hlavy s fotografiou: {f} ({v}); čím menšia, tým lepšia.",
+  "cmp_other_head": "Zobrazená hlava: {n}"
 }

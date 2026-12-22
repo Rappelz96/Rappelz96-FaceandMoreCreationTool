@@ -939,5 +939,16 @@
   "hair_auto_btn": "Anpassa automatiskt (1 klick)",
   "hair_auto_none": "Automatik är inte möjlig: avståndet till huden går inte att mäta för den här gruppen.",
   "hair_auto_fits": "Sitter redan bra på huvudet: inget ändrat.",
-  "hair_auto_done": "Anpassat: genomsnittligt avstånd till huden {a} → {b} mm. Ångra med Ctrl+Z."
+  "hair_auto_done": "Anpassat: genomsnittligt avstånd till huden {a} → {b} mm. Ångra med Ctrl+Z.",
+  "cmp_find_btn": "Hitta ett bättre passande huvud …",
+  "cmp_find_wait": "Söker: huvuden jämförs med fotot …",
+  "cmp_find_done": "Hittade: {n} huvuden, bäst passform först. Välj ett för att se fotot över det.",
+  "cmp_find_none": "Inget passande huvud hittades.",
+  "cmp_noindex": "Inga huvuden att söka bland (hårindexet saknas och det finns inga andra ansikten bredvid det här).",
+  "cmp_head_row": "Huvud {n}: passform {f} ({v})",
+  "cmp_v_good": "bra",
+  "cmp_v_medium": "medel",
+  "cmp_v_weak": "svag",
+  "cmp_fit": "Huvudets passform på fotot: {f} ({v}); ju mindre, desto bättre.",
+  "cmp_other_head": "Visat huvud: {n}"
 }

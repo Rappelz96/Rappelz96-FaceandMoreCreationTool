@@ -101,8 +101,31 @@ def differences(L_photo, L_render):
     return {name: 100.0 * (r[name] / p[name] - 1.0) for name in p}
 
 
+GOOD, WEAK = 5.0, 9.0     # fit value (percent of the face height): up to GOOD fits well, above WEAK does not fit
+SKIN_WEIGHT = 0.25        # a candidate head's skin-tone distance counts this much next to the shape misfit
+
+
+def measure(L_photo, L_render):
+    """How well a head lies on the photo after the similarity fit, both landmark sets in the same picture.
+    -> (diff, fit): diff as in differences(); fit = root mean square of the proportion differences and the
+    distances of the anchor points that remain after fitting (percent of the face height)."""
+    matrix = fit_matrix(L_render, L_photo)
+    fitted = _transform(L_render, matrix)
+    height = float(np.hypot(*(L_photo[HEIGHT[0], :2] - L_photo[HEIGHT[1], :2]))) or 1.0
+    left = [100.0 * float(np.hypot(*(fitted[i, :2] - L_photo[i, :2]))) / height for i in ANCHORS]
+    diff = differences(L_photo, fitted)
+    values = list(diff.values()) + left
+    return diff, float(np.sqrt(np.mean(np.square(values))))
+
+
+def verdict(fit):
+    """'good', 'medium' or 'weak' for a fit value."""
+    return 'good' if fit <= GOOD else 'medium' if fit <= WEAK else 'weak'
+
+
 def compare(face_dir, photo_path, size=512):
-    """-> dict(photo=PIL, warped=array, mask=array, yaw=photo head turn in degrees, diff={metric: percent})."""
+    """-> dict(photo=PIL, warped=array, mask=array, yaw=photo head turn in degrees, diff={metric: percent},
+    fit=fit value, see measure())."""
     photo = load_photo(photo_path)
     L_photo = landmarks.detect_any(np.asarray(photo))
     if L_photo is None:
@@ -116,8 +139,57 @@ def compare(face_dir, photo_path, size=512):
     cut = cut.resize((size, size), Image.LANCZOS)
     L_cut = L_cut * scale
     warped, mask = warp_render(render, fit_matrix(L_render, L_cut), size)
-    return dict(photo=cut, warped=warped, mask=mask, yaw=landmarks.yaw_degrees(L_photo),
-                diff=differences(L_cut, _transform(L_render, fit_matrix(L_render, L_cut))))
+    diff, fit = measure(L_cut, L_render)
+    return dict(photo=cut, warped=warped, mask=mask, yaw=landmarks.yaw_degrees(L_photo), diff=diff, fit=fit)
+
+
+def rank_heads(photo_path, candidates, progress=None):
+    """Which of the candidate heads lies best on the photo?  candidates: [(skin-tone distance, folder)].
+    -> [(score, folder, fit, diff)] best first; score = fit + SKIN_WEIGHT * skin distance.  Heads that cannot be
+    rendered or measured are left out.  Only looks; nothing is written."""
+    photo = load_photo(photo_path)
+    L_photo = landmarks.detect_any(np.asarray(photo))
+    if L_photo is None:
+        raise CompareError('photo')
+    out = []
+    for i, (skin_distance, folder) in enumerate(candidates, 1):
+        try:
+            L_render = landmarks.detect(np.asarray(render_front(folder, 384)))
+            if L_render is None:
+                continue
+            diff, fit = measure(L_photo, L_render)
+        except Exception:  # noqa: BLE001 (one unreadable head must not stop the search)
+            continue
+        out.append((fit + SKIN_WEIGHT * float(skin_distance), str(folder), fit, diff))
+        if progress:
+            progress(i, len(candidates))
+    return sorted(out, key=lambda row: row[0])
+
+
+def candidate_heads(photo_path, n=12, exclude=(), folder=None):
+    """Base heads for the photo by skin tone, from the hair index: [(skin distance, folder)].
+    Without a usable index the face folders next to `folder` are taken instead (skin distance 0, at most 3 * n)."""
+    import json
+    from pathlib import Path
+    from . import hairmatch
+    index = {}
+    try:
+        with open(hairmatch.INDEX, encoding='utf-8') as handle:
+            index = json.load(handle)
+    except (OSError, ValueError):
+        pass
+    found = []
+    if index.get('heads'):
+        features = hairmatch.photo_features(np.asarray(load_photo(photo_path)))
+        found = hairmatch.suggest_base(features, index, n=n, exclude=exclude) if features else []
+    if not found and folder is not None:
+        skip = {os.path.normcase(os.path.abspath(e)) for e in exclude}
+        siblings = [d for d in sorted(Path(folder).iterdir())
+                    if (d / '#Win' / 'face.fpk').is_file() and os.path.normcase(os.path.abspath(d)) not in skip]
+        found = [(0.0, str(d)) for d in siblings[:3 * n]]
+    if not found:
+        raise CompareError('index')
+    return found
 
 
 CHANGE_STEP = 12          # a pixel counts as changed when one colour channel differs by more than this

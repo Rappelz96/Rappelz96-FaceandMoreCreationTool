@@ -939,5 +939,16 @@
   "hair_auto_btn": "Adatta automaticamente (1 clic)",
   "hair_auto_none": "Adattamento automatico non possibile: la distanza dalla pelle non è misurabile per questo gruppo.",
   "hair_auto_fits": "Aderisce già bene alla testa: nulla è stato cambiato.",
-  "hair_auto_done": "Adattato: distanza media dalla pelle {a} → {b} mm. Annulla con Ctrl+Z."
+  "hair_auto_done": "Adattato: distanza media dalla pelle {a} → {b} mm. Annulla con Ctrl+Z.",
+  "cmp_find_btn": "Cerca una testa più adatta …",
+  "cmp_find_wait": "Ricerca: le teste vengono confrontate con la foto …",
+  "cmp_find_done": "Trovate: {n} teste, la migliore corrispondenza per prima. Sceglierne una per vedere la foto sopra.",
+  "cmp_find_none": "Nessuna testa adatta trovata.",
+  "cmp_noindex": "Nessuna testa in cui cercare (manca l’indice dei capelli e accanto a questo volto non ci sono altri volti).",
+  "cmp_head_row": "Testa {n}: corrispondenza {f} ({v})",
+  "cmp_v_good": "buona",
+  "cmp_v_medium": "media",
+  "cmp_v_weak": "debole",
+  "cmp_fit": "Corrispondenza della testa con la foto: {f} ({v}); più è piccolo, meglio è.",
+  "cmp_other_head": "Testa mostrata: {n}"
 }

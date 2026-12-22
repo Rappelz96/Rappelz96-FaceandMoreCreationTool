@@ -939,5 +939,16 @@
   "hair_auto_btn": "Kohanda automaatselt (1 klõps)",
   "hair_auto_none": "Automaatne sobitus pole võimalik: selle rühma kaugust nahast ei saa mõõta.",
   "hair_auto_fits": "Istub juba hästi peas: midagi ei muudetud.",
-  "hair_auto_done": "Kohandatud: keskmine kaugus nahast {a} → {b} mm. Võta tagasi Ctrl+Z."
+  "hair_auto_done": "Kohandatud: keskmine kaugus nahast {a} → {b} mm. Võta tagasi Ctrl+Z.",
+  "cmp_find_btn": "Leia paremini sobiv pea …",
+  "cmp_find_wait": "Otsin: päid võrreldakse fotoga …",
+  "cmp_find_done": "Leitud: {n} pead, parim sobivus ees. Vali üks, et näha fotot selle peal.",
+  "cmp_find_none": "Sobivat pead ei leitud.",
+  "cmp_noindex": "Otsimiseks pole päid (juuste indeks puudub ja selle näo kõrval pole teisi nägusid).",
+  "cmp_head_row": "Pea {n}: sobivus {f} ({v})",
+  "cmp_v_good": "hea",
+  "cmp_v_medium": "keskmine",
+  "cmp_v_weak": "nõrk",
+  "cmp_fit": "Pea sobivus fotoga: {f} ({v}); mida väiksem, seda parem.",
+  "cmp_other_head": "Näidatud pea: {n}"
 }

@@ -939,5 +939,16 @@
   "hair_auto_btn": "Otomatik uydur (1 tık)",
   "hair_auto_none": "Otomatik uydurma mümkün değil: bu grup için cilde olan mesafe ölçülemiyor.",
   "hair_auto_fits": "Zaten kafaya iyi oturuyor: hiçbir şey değişmedi.",
-  "hair_auto_done": "Uyduruldu: cilde ortalama mesafe {a} → {b} mm. Ctrl+Z ile geri al."
+  "hair_auto_done": "Uyduruldu: cilde ortalama mesafe {a} → {b} mm. Ctrl+Z ile geri al.",
+  "cmp_find_btn": "Daha iyi uyan bir kafa bul …",
+  "cmp_find_wait": "Aranıyor: kafalar fotoğrafla karşılaştırılıyor …",
+  "cmp_find_done": "Bulundu: {n} kafa, en iyi uyum önce. Fotoğrafı üzerinde görmek için birini seç.",
+  "cmp_find_none": "Uygun bir kafa bulunamadı.",
+  "cmp_noindex": "Aranacak kafa yok (saç dizini eksik ve bu yüzün yanında başka yüz yok).",
+  "cmp_head_row": "Kafa {n}: uyum {f} ({v})",
+  "cmp_v_good": "iyi",
+  "cmp_v_medium": "orta",
+  "cmp_v_weak": "zayıf",
+  "cmp_fit": "Kafanın fotoğrafa uyumu: {f} ({v}); ne kadar küçükse o kadar iyi.",
+  "cmp_other_head": "Gösterilen kafa: {n}"
 }

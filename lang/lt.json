@@ -939,5 +939,16 @@
   "hair_auto_btn": "Pritaikyti automatiškai (1 spustelėjimas)",
   "hair_auto_none": "Automatinis pritaikymas negalimas: šios grupės atstumo iki odos išmatuoti nepavyksta.",
   "hair_auto_fits": "Jau gerai priglunda prie galvos: nieko nepakeista.",
-  "hair_auto_done": "Pritaikyta: vidutinis atstumas iki odos {a} → {b} mm. Anuliuoti: Ctrl+Z."
+  "hair_auto_done": "Pritaikyta: vidutinis atstumas iki odos {a} → {b} mm. Anuliuoti: Ctrl+Z.",
+  "cmp_find_btn": "Rasti labiau tinkančią galvą …",
+  "cmp_find_wait": "Ieškoma: galvos lyginamos su nuotrauka …",
+  "cmp_find_done": "Rasta: {n} galvų, geriausias atitikimas pirmas. Pasirink vieną, kad pamatytum nuotrauką ant jos.",
+  "cmp_find_none": "Tinkamos galvos nerasta.",
+  "cmp_noindex": "Nėra galvų paieškai (trūksta plaukų indekso, o šalia šio veido nėra kitų veidų).",
+  "cmp_head_row": "Galva {n}: atitikimas {f} ({v})",
+  "cmp_v_good": "geras",
+  "cmp_v_medium": "vidutinis",
+  "cmp_v_weak": "silpnas",
+  "cmp_fit": "Galvos atitikimas nuotraukai: {f} ({v}); kuo mažiau, tuo geriau.",
+  "cmp_other_head": "Rodoma galva: {n}"
 }

@@ -939,5 +939,16 @@
   "hair_auto_btn": "Automatisch aanpassen (1 klik)",
   "hair_auto_none": "Automatisch aanpassen niet mogelijk: de afstand tot de huid is voor deze groep niet te meten.",
   "hair_auto_fits": "Zit al goed op het hoofd: niets gewijzigd.",
-  "hair_auto_done": "Aangepast: gemiddelde afstand tot de huid {a} → {b} mm. Ongedaan maken met Ctrl+Z."
+  "hair_auto_done": "Aangepast: gemiddelde afstand tot de huid {a} → {b} mm. Ongedaan maken met Ctrl+Z.",
+  "cmp_find_btn": "Zoek een beter passend hoofd …",
+  "cmp_find_wait": "Zoeken: hoofden worden met de foto vergeleken …",
+  "cmp_find_done": "Gevonden: {n} hoofden, beste pasvorm eerst. Kies er een om de foto erover te zien.",
+  "cmp_find_none": "Er is geen passend hoofd gevonden.",
+  "cmp_noindex": "Geen hoofden om in te zoeken (de haarindex ontbreekt en naast dit gezicht staan geen andere gezichten).",
+  "cmp_head_row": "Hoofd {n}: pasvorm {f} ({v})",
+  "cmp_v_good": "goed",
+  "cmp_v_medium": "gemiddeld",
+  "cmp_v_weak": "zwak",
+  "cmp_fit": "Pasvorm van het hoofd op de foto: {f} ({v}); hoe kleiner, hoe beter.",
+  "cmp_other_head": "Getoond hoofd: {n}"
 }

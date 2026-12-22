@@ -939,5 +939,16 @@
   "hair_auto_btn": "Sovita automaattisesti (1 klikkaus)",
   "hair_auto_none": "Automaattinen sovitus ei onnistu: tämän ryhmän etäisyyttä ihoon ei voi mitata.",
   "hair_auto_fits": "Istuu jo hyvin päähän: mitään ei muutettu.",
-  "hair_auto_done": "Sovitettu: keskimääräinen etäisyys ihoon {a} → {b} mm. Kumoa Ctrl+Z."
+  "hair_auto_done": "Sovitettu: keskimääräinen etäisyys ihoon {a} → {b} mm. Kumoa Ctrl+Z.",
+  "cmp_find_btn": "Etsi paremmin sopiva pää …",
+  "cmp_find_wait": "Haku käynnissä: päitä verrataan valokuvaan …",
+  "cmp_find_done": "Löytyi: {n} päätä, paras sopivuus ensin. Valitse yksi nähdäksesi valokuvan sen päällä.",
+  "cmp_find_none": "Sopivaa päätä ei löytynyt.",
+  "cmp_noindex": "Ei päitä, joista etsiä (hiusindeksi puuttuu eikä tämän kasvon vieressä ole muita kasvoja).",
+  "cmp_head_row": "Pää {n}: sopivuus {f} ({v})",
+  "cmp_v_good": "hyvä",
+  "cmp_v_medium": "kohtalainen",
+  "cmp_v_weak": "heikko",
+  "cmp_fit": "Pään sopivuus valokuvaan: {f} ({v}); mitä pienempi, sen parempi.",
+  "cmp_other_head": "Näytetty pää: {n}"
 }

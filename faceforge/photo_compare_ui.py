@@ -1,4 +1,5 @@
 """Window: compare a face photo with the 3D head of the open face (side by side or cross-fade, plus the proportions)."""
+import os
 import queue
 import threading
 import tkinter as tk
@@ -43,6 +44,13 @@ class PhotoCompareWindow:
         self.view.pack(padx=8, pady=6)
         self.report = ttk.Label(self.win, text='', justify='left', wraplength=520)
         self.report.pack(fill='x', padx=8)
+        self.photo_path = None
+        self.shown_dir = self.face_dir
+        self.heads = []
+        self.find_button = ttk.Button(self.win, text=self.t('cmp_find_btn'), command=self.find_heads, state='disabled')
+        self.find_button.pack(anchor='w', padx=8, pady=(4, 0))
+        self.head_box = ttk.Combobox(self.win, state='readonly', width=60)
+        self.head_box.bind('<<ComboboxSelected>>', lambda _e: self.pick_head())
         ttk.Label(self.win, text=self.t('cmp_note'), foreground='#888888', wraplength=520, justify='left').pack(fill='x', padx=8, pady=6)
 
     def choose(self):
@@ -59,12 +67,38 @@ class PhotoCompareWindow:
             self.report.configure(text=self.t('cmp_wait'))
             threading.Thread(target=self.work, args=(folder, True), daemon=True).start()
 
-    def work(self, path, change=False):
+    def find_heads(self):
+        if self.busy or not self.photo_path:
+            return
+        self.busy = True
+        self.report.configure(text=self.t('cmp_find_wait'))
+        threading.Thread(target=self.search, args=(self.photo_path,), daemon=True).start()
+
+    def search(self, path):
+        try:
+            candidates = pc.candidate_heads(path, 12, exclude=[self.face_dir], folder=self.face_dir.parent)
+            rows = pc.rank_heads(path, candidates)
+            result, error = dict(kind='search', rows=rows), None
+        except pc.CompareError as exc:
+            result, error = None, str(exc)
+        except Exception as exc:  # noqa: BLE001
+            result, error = None, str(exc)
+        self.done.put((result, error))
+
+    def pick_head(self):
+        index = self.head_box.current()
+        if 0 <= index < len(self.heads) and not self.busy and self.photo_path:
+            self.busy = True
+            self.report.configure(text=self.t('cmp_wait'))
+            threading.Thread(target=self.work, args=(self.photo_path, False, self.heads[index]), daemon=True).start()
+
+    def work(self, path, change=False, head=None):
         try:
             if change:
                 result, error = pc.compare_change(path, self.face_dir, size=VIEW), None
             else:
-                result, error = pc.compare(self.face_dir, path, size=VIEW), None
+                result, error = pc.compare(head or self.face_dir, path, size=VIEW), None
+                result['head'], result['path'] = str(head or self.face_dir), path
         except pc.CompareError as exc:
             result, error = None, str(exc)
         except Exception as exc:  # noqa: BLE001 (show any failure in the window, never crash the studio)
@@ -83,10 +117,24 @@ class PhotoCompareWindow:
     def finish(self, result, error):
         self.busy = False
         if error is not None:
-            key = {'photo': 'cmp_nophoto', 'render': 'cmp_norender'}.get(error)
+            key = {'photo': 'cmp_nophoto', 'render': 'cmp_norender', 'index': 'cmp_noindex'}.get(error)
             self.report.configure(text=self.t(key) if key else self.t('cmp_problem', e=error))
             return
+        if result.get('kind') == 'search':
+            self.heads = [row[1] for row in result['rows']]
+            names = [self.t('cmp_head_row', n=os.path.basename(row[1]), f=f'{row[2]:.1f}', v=self.t('cmp_v_' + pc.verdict(row[2])))
+                     for row in result['rows']]
+            self.head_box.configure(values=names)
+            if names:
+                self.head_box.pack(anchor='w', padx=8, pady=(2, 0))
+                self.report.configure(text=self.t('cmp_find_done', n=len(names)))
+            else:
+                self.report.configure(text=self.t('cmp_find_none'))
+            return
         self.result = result
+        if result.get('kind') != 'change':
+            self.photo_path = result.get('path')
+            self.find_button.configure(state='normal' if self.photo_path else 'disabled')
         self.mix_label.configure(text=self.t('cmp_mix_change' if result.get('kind') == 'change' else 'cmp_mix'))
         self.report.configure(text=self.summary(result))
         self.draw()
@@ -95,7 +143,9 @@ class PhotoCompareWindow:
         if result.get('kind') == 'change':
             share = 100.0 * result['changed']
             return self.t('cmp_nochange') if share < 0.5 else self.t('cmp_change_share', p=f'{share:.0f}')
-        lines = []
+        lines = [self.t('cmp_fit', f=f"{result['fit']:.1f}", v=self.t('cmp_v_' + pc.verdict(result['fit'])))]
+        if result.get('head') and os.path.normcase(result['head']) != os.path.normcase(str(self.face_dir)):
+            lines.append(self.t('cmp_other_head', n=os.path.basename(result['head'])))
         if abs(result['yaw']) > 12:
             lines.append(self.t('cmp_yaw', a=f"{abs(result['yaw']):.0f}"))
         lines.append(self.t('cmp_head'))

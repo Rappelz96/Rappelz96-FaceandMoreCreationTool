@@ -939,5 +939,16 @@
   "hair_auto_btn": "Dopasuj automatycznie (1 klik)",
   "hair_auto_none": "Automatyczne dopasowanie niemożliwe: odległości tej grupy od skóry nie da się zmierzyć.",
   "hair_auto_fits": "Już dobrze przylega do głowy: nic nie zmieniono.",
-  "hair_auto_done": "Dopasowano: średnia odległość od skóry {a} → {b} mm. Cofnij: Ctrl+Z."
+  "hair_auto_done": "Dopasowano: średnia odległość od skóry {a} → {b} mm. Cofnij: Ctrl+Z.",
+  "cmp_find_btn": "Znajdź lepiej pasującą głowę …",
+  "cmp_find_wait": "Wyszukiwanie: głowy są porównywane ze zdjęciem …",
+  "cmp_find_done": "Znaleziono: {n} głów, najlepsze dopasowanie pierwsze. Wybierz jedną, aby zobaczyć zdjęcie na niej.",
+  "cmp_find_none": "Nie znaleziono pasującej głowy.",
+  "cmp_noindex": "Brak głów do przeszukania (brakuje indeksu włosów i obok tej twarzy nie ma innych twarzy).",
+  "cmp_head_row": "Głowa {n}: dopasowanie {f} ({v})",
+  "cmp_v_good": "dobre",
+  "cmp_v_medium": "średnie",
+  "cmp_v_weak": "słabe",
+  "cmp_fit": "Dopasowanie głowy do zdjęcia: {f} ({v}); im mniej, tym lepiej.",
+  "cmp_other_head": "Pokazana głowa: {n}"
 }

@@ -1,0 +1,71 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
+
+from faceforge import photo_compare as pc
+
+
+def _landmarks(widen=1.0, shift=0.0):
+    """A synthetic landmark set: every index on a plain oval, face width scaled by `widen`."""
+    t = np.linspace(0, 2 * np.pi, 478, endpoint=False)
+    L = np.zeros((478, 3), np.float32)
+    L[:, 0] = 200 + 100 * np.cos(t) * widen + shift
+    L[:, 1] = 200 + 150 * np.sin(t)
+    return L
+
+
+class FitTests(unittest.TestCase):
+    def test_the_same_head_fits_and_a_much_wider_one_does_not(self):
+        diff, fit = pc.measure(_landmarks(), _landmarks(shift=30))      # only shifted: the similarity fit removes it
+        self.assertLess(fit, 1.0)
+        self.assertEqual(pc.verdict(fit), 'good')
+        _diff, bad = pc.measure(_landmarks(), _landmarks(widen=1.5))
+        self.assertGreater(bad, pc.WEAK)
+        self.assertEqual(pc.verdict(bad), 'weak')
+
+    def test_verdict_limits(self):
+        self.assertEqual([pc.verdict(v) for v in (0, pc.GOOD, pc.GOOD + 0.1, pc.WEAK, pc.WEAK + 0.1)],
+                         ['good', 'good', 'medium', 'medium', 'weak'])
+
+    def test_ranking_puts_the_best_fit_first_and_skips_unreadable_heads(self):
+        shapes = {'a': 1.4, 'b': 1.0, 'c': 1.15}
+
+        def detect(image):
+            return _landmarks(widen=float(np.asarray(image)[0, 0, 0]) / 100)
+        with mock.patch.object(pc, 'load_photo', return_value=np.zeros((4, 4, 3), np.uint8)), \
+                mock.patch.object(pc.landmarks, 'detect_any', return_value=_landmarks()), \
+                mock.patch.object(pc, 'render_front', side_effect=lambda d, s=0: (
+                    (_ for _ in ()).throw(OSError('x')) if d == 'bad' else
+                    np.full((4, 4, 3), int(shapes[d] * 100), np.uint8))), \
+                mock.patch.object(pc.landmarks, 'detect', side_effect=detect):
+            rows = pc.rank_heads('photo.png', [(0.0, 'a'), (0.0, 'bad'), (0.0, 'b'), (0.0, 'c')])
+        self.assertEqual([r[1] for r in rows], ['b', 'c', 'a'])
+        self.assertLess(rows[0][2], rows[-1][2])
+
+    def test_skin_tone_distance_counts_in_the_score(self):
+        with mock.patch.object(pc, 'load_photo', return_value=np.zeros((4, 4, 3), np.uint8)), \
+                mock.patch.object(pc.landmarks, 'detect_any', return_value=_landmarks()), \
+                mock.patch.object(pc, 'render_front', return_value=np.zeros((4, 4, 3), np.uint8)), \
+                mock.patch.object(pc.landmarks, 'detect', return_value=_landmarks()):
+            rows = pc.rank_heads('photo.png', [(20.0, 'far'), (1.0, 'near')])
+        self.assertEqual([r[1] for r in rows], ['near', 'far'])
+
+    def test_candidates_fall_back_to_the_faces_next_to_the_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('111', '222', '333'):
+                (root / name / '#Win').mkdir(parents=True)
+                (root / name / '#Win' / 'face.fpk').write_bytes(b'x')
+            (root / 'notes').mkdir()
+            with mock.patch('faceforge.hairmatch.INDEX', str(root / 'missing.json')):
+                found = pc.candidate_heads('p.png', 5, exclude=[root / '222'], folder=root)
+                self.assertEqual([Path(d).name for _s, d in found], ['111', '333'])
+                with self.assertRaises(pc.CompareError):
+                    pc.candidate_heads('p.png', 5)
+
+
+if __name__ == '__main__':
+    unittest.main()
