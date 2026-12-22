@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Navodila za začetnike
 
-> Prevod je naredil asistent, izvorni govorci ga niso preverili. Predloga: [TUTORIAL_en.md](TUTORIAL_en.md). Opisana različica: **0.66.0b1 (beta)**.
+> Prevod je naredil asistent, izvorni govorci ga niso preverili. Predloga: [TUTORIAL_en.md](TUTORIAL_en.md). Opisana različica: **0.68.0 (beta)**.
 
 Program iz fotografij ustvarja obraze za PES 2021 / Football Life (Windows).
 
@@ -50,5 +50,14 @@ Mapa ali ZIP, z razporeditvijo (A–D). Pred vsakim izvozom **preverjanje** iš�
 ## 12. Ko kaj ne deluje
 Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urejevalniku. Madeži: samodejni popravek/čopič. Pričeska: druga izbira v Virih. Oči: majhni koraki + 3D pogled. Izvoz ustavljen: rešite seznam preverjanja. V igri se nič ne spremeni: prava mapa moda? pravi ID? Znova odprite zaslon igralca.
 
-## 13. Kaj je preverjeno v igri (0.66.0b1, en obraz)
+## 13. Kaj je preverjeno v igri (0.68.0, en obraz)
 **Potrjeno**: osi oči X in Y, uvoz tekstur, datoteka miniface. **Preizkušeno, v igri nepreverjeno**: ostalo. **Še ne**: zrcaljenje las.
+
+## 14. Novosti v različici 0.68
+
+- **Menjava las:** Prenese lase (in po želji brado) drugega obraza na tvoj obraz. Barvo las lahko izbereš, tudi prosto z izbirnikom barv. „Prej / potem“ preklaplja pogled, dobre nastavitve pa shraniš kot prednastavitev. Ko je „Vzemi donorjevo brado“ izklopljeno, ne ostane niti polna brada.
+- **Uskladi kožo:** V 3D delovnem prostoru je gumb „Uskladi kožo …“. Izravna ton, sijaj in barvo na obrveh in vekah, pokaže predogled na 3D glavi in zapiše rezultat v kopijo.
+- **Samodejno prilagajanje las / brade:** Gumb „Prilagodi samodejno (1 klik)“ namesto tebe nastavi drsnike. Razveljavi s Ctrl+Z.
+- **Pogled primerjave:** Fotografijo in obraz lahko položiš enega čez drugega ali drugega ob drugem. Kot „prej / potem“ pokaže tudi, kaj je sprememba naredila obrazu.
+- **Koža iz fotografij:** Sijaj in oranžni toni na obrveh in vekah se ob izdelavi omilijo, barva pa se uskladi s preostalo kožo.
+- **Stanje preverjanja:** V igri potrjeno: sijaj in barva kože na obrveh in vekah, menjava las s polno brado in brez nje. Samo preizkušeno, v igri nevideno: Uskladi kožo, samodejno prilagajanje, pogled primerjave, prednastavitve menjave las.

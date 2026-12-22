@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial pentru începători
 
-> Traducere realizată de asistent, nerevizuită de vorbitori nativi. Model: [TUTORIAL_en.md](TUTORIAL_en.md). Versiunea descrisă: **0.66.0b1 (beta)**.
+> Traducere realizată de asistent, nerevizuită de vorbitori nativi. Model: [TUTORIAL_en.md](TUTORIAL_en.md). Versiunea descrisă: **0.68.0 (beta)**.
 
 Programul creează fețe pentru PES 2021 / Football Life (Windows) pornind de la fotografii.
 
@@ -50,5 +50,14 @@ Folder sau ZIP, cu un aranjament (A–D). Înainte de fiecare export, **verifica
 ## 12. Dacă ceva nu merge
 Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectează în editor. Pete: corectare automată/pensulă. Coafură: altă alegere în Resurse. Ochi: pași mici + vedere 3D. Export oprit: rezolvă lista de verificare. În joc nu se schimbă nimic: folderul de mod corect? ID corect? Redeschide ecranul jucătorului.
 
-## 13. Ce este verificat în joc (0.66.0b1, o față)
+## 13. Ce este verificat în joc (0.68.0, o față)
 **Confirmat**: axele ochilor X și Y, importul texturilor, fișierul miniface. **Testat, neverificat în joc**: restul. **Încă nu**: oglindirea părului.
+
+## 14. Noutăți în versiunea 0.68
+
+- **Schimbarea părului:** Mută părul (și, dacă vrei, barba) unui alt chip pe chipul tău. Culoarea părului se poate alege, și liber cu selectorul de culoare. „Înainte / după” comută vizualizarea, iar setările bune le salvezi ca presetare. Cu „Ia barba donatorului” oprit, nu rămâne nici barbă completă.
+- **Uniformizează pielea:** În spațiul de lucru 3D, butonul „Uniformizează pielea …” uniformizează tonul, luciul și culoarea de pe sprâncene și pleoape, arată o previzualizare pe capul 3D și scrie rezultatul într-o copie.
+- **Ajustare automată păr / barbă:** Butonul „Ajustează automat (1 clic)” setează cursoarele în locul tău. Anulare cu Ctrl+Z.
+- **Vizualizare de comparare:** Fotografia și chipul pot fi suprapuse sau puse alături. Arată și, ca înainte / după, ce a schimbat o modificare la chip.
+- **Piele din fotografii:** Luciul și tonurile portocalii de pe sprâncene și pleoape sunt atenuate la creare, iar culoarea este potrivită cu restul pielii.
+- **Starea verificării:** Confirmat în joc: luciul și culoarea pielii pe sprâncene și pleoape, schimbarea părului cu și fără barbă completă. Doar testat, nevăzut în joc: Uniformizează pielea, ajustarea automată, vizualizarea de comparare, presetările schimbării părului.

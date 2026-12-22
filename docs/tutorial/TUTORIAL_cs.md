@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Návod pro začátečníky
 
-> Překlad vytvořil asistent, rodilými mluvčími nebyl zkontrolován. Předloha: [TUTORIAL_en.md](TUTORIAL_en.md). Popsaná verze: **0.66.0b1 (beta)**.
+> Překlad vytvořil asistent, rodilými mluvčími nebyl zkontrolován. Předloha: [TUTORIAL_en.md](TUTORIAL_en.md). Popsaná verze: **0.68.0 (beta)**.
 
 Program vytváří z fotografií obličeje pro PES 2021 / Football Life (Windows).
 
@@ -50,5 +50,14 @@ Složka nebo ZIP, s rozvržením (A–D). Před každým exportem **kontrola** h
 ## 12. Když něco nejde
 Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. Skvrny: automatická oprava/štětec. Účes: jiná volba ve Zdrojích. Oči: malé kroky + 3D pohled. Export zastaven: vyřešte seznam kontroly. Ve hře se nic nemění: správná složka modu? správné ID? Znovu otevřete obrazovku hráče.
 
-## 13. Co je ve hře ověřeno (0.66.0b1, jeden obličej)
+## 13. Co je ve hře ověřeno (0.68.0, jeden obličej)
 **Potvrzeno**: osy očí X a Y, import textur, soubor miniface. **Testováno, ve hře neověřeno**: zbytek. **Zatím ne**: zrcadlení vlasů.
+
+## 14. Novinky ve verzi 0.68
+
+- **Výměna vlasů:** Přenese vlasy (a podle přání i vousy) jiného obličeje na tvůj obličej. Barvu vlasů lze zvolit, i volně v nástroji pro výběr barvy. „Před / po“ přepíná zobrazení, dobrá nastavení uložíš jako předvolbu. Když je „Převzít vousy dárce“ vypnuto, nezůstane ani plnovous.
+- **Sjednotit pleť:** V 3D pracovním prostoru je tlačítko „Sjednotit pleť …“. Vyrovná odstín, lesk a barvu na obočí a víčkách, ukáže náhled na 3D hlavě a výsledek zapíše do kopie.
+- **Automatické přizpůsobení vlasů / vousů:** Tlačítko „Upravit automaticky (1 klik)“ nastaví posuvníky za tebe. Zpět pomocí Ctrl+Z.
+- **Porovnání:** Fotografii a obličej lze položit přes sebe nebo vedle sebe. Jako „před / po“ ukáže také, co změna na obličeji způsobila.
+- **Pleť z fotografií:** Lesk a oranžové tóny na obočí a víčkách se při tvorbě zmírní a barva se sladí se zbytkem pleti.
+- **Stav ověření:** Ve hře potvrzeno: lesk a barva pleti na obočí a víčkách, výměna vlasů s plnovousem i bez něj. Jen otestováno, ve hře neviděno: Sjednotit pleť, automatické přizpůsobení, porovnání, předvolby výměny vlasů.

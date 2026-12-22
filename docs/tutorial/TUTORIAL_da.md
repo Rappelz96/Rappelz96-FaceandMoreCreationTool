@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Vejledning for begyndere
 
-> Oversat af assistenten, ikke gennemgået af modersmålstalere. Forlæg: [TUTORIAL_en.md](TUTORIAL_en.md). Beskrevet version: **0.66.0b1 (beta)**.
+> Oversat af assistenten, ikke gennemgået af modersmålstalere. Forlæg: [TUTORIAL_en.md](TUTORIAL_en.md). Beskrevet version: **0.68.0 (beta)**.
 
 Programmet laver ansigter til PES 2021 / Football Life (Windows) ud fra fotos.
 
@@ -50,5 +50,14 @@ Mappe eller ZIP, med et layout (A–D). Før hver eksport kontrollerer **eksport
 ## 12. Hvis noget går galt
 Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: automatisk rettelse/pensel. Frisure: andet valg under Ressourcer. Øjne: små trin + 3D-visning. Eksport stoppet: ret punkterne på tjeklisten. Intet ændrer sig i spillet: rigtig modmappe? rigtigt ID? Åbn spillerskærmen igen.
 
-## 13. Hvad er verificeret i spillet (0.66.0b1, ét ansigt)
+## 13. Hvad er verificeret i spillet (0.68.0, ét ansigt)
 **Bekræftet**: øjenakser X og Y, teksturimport, miniface-filen. **Testet, ikke verificeret i spillet**: resten. **Endnu ikke**: spejling af hår.
+
+## 14. Nyt i version 0.68
+
+- **Hårskifte:** Overfører håret (og om ønsket skægget) fra et andet ansigt til dit ansigt. Hårfarven kan vælges, også frit med farvevælgeren. „Før / efter“ skifter visningen, gode indstillinger gemmer du som forudindstilling. Er „Tag donorens skæg med“ slået fra, bliver selv et fuldskæg væk.
+- **Afstem huden:** I 3D-arbejdsområdet findes knappen „Afstem huden …“. Den udjævner hudtone, glans og farve på bryn og øjenlåg, viser en forhåndsvisning på 3D-hovedet og skriver resultatet til en kopi.
+- **Tilpas hår / skæg automatisk:** Knappen „Tilpas automatisk (1 klik)“ indstiller skyderne for dig. Fortryd med Ctrl+Z.
+- **Sammenligningsvisning:** Foto og ansigt kan lægges oven på hinanden eller side om side. Den viser også som før / efter, hvad en ændring har gjort ved ansigtet.
+- **Hud fra fotos:** Glans og orange toner på bryn og øjenlåg dæmpes, når et ansigt laves, og farven afstemmes efter resten af huden.
+- **Status for kontrollen:** Bekræftet i spillet: hudglans og farve på bryn og øjenlåg, hårskifte med og uden fuldskæg. Kun testet, ikke set i spillet: Afstem huden, automatisk tilpasning, sammenligningsvisning, forudindstillinger til hårskifte.

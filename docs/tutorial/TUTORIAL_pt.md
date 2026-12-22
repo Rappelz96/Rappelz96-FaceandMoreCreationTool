@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial para iniciantes
 
-> Tradução feita pelo assistente, não revista por falantes nativos. Versão de referência: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.66.0b1 (beta)**.
+> Tradução feita pelo assistente, não revista por falantes nativos. Versão de referência: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.68.0 (beta)**.
 
 O programa cria rostos para PES 2021 / Football Life (Windows) a partir de fotografias.
 
@@ -50,5 +50,14 @@ Pasta ou ZIP, com uma disposição (A a D). Antes de cada exportação, a **veri
 ## 12. Se algo correr mal
 Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correção automática/pincel. Penteado: outra escolha em Assets. Olhos: passos pequenos + vista 3D. Exportação parada: resolva a lista da verificação. Nada muda no jogo: pasta de mod certa? ID certo? Reabra o ecrã do jogador.
 
-## 13. O que está verificado no jogo (0.66.0b1, um rosto)
+## 13. O que está verificado no jogo (0.68.0, um rosto)
 **Confirmado**: eixos dos olhos X e Y, importação de texturas, ficheiro de miniface. **Testado, não verificado no jogo**: o resto. **Ainda não**: espelhar cabelo.
+
+## 14. Novidades da versão 0.68
+
+- **Troca de cabelo:** Passa o cabelo (e, se quiseres, a barba) de outro rosto para o teu. A cor do cabelo pode ser escolhida, também livremente com o seletor de cor. «Antes / depois» alterna a vista e as boas definições guardam-se como predefinição. Com «Levar a barba do doador» desligado, nem uma barba cheia fica.
+- **Igualar a pele:** No espaço de trabalho 3D, o botão «Igualar a pele …» uniformiza o tom, o brilho e a cor em sobrancelhas e pálpebras, mostra uma pré-visualização na cabeça 3D e escreve o resultado numa cópia.
+- **Ajuste automático de cabelo / barba:** O botão «Ajustar automaticamente (1 clique)» define os controlos por ti. Anular com Ctrl+Z.
+- **Vista de comparação:** A foto e o rosto podem ser sobrepostos ou postos lado a lado. Mostra também, como antes / depois, o que uma alteração fez ao rosto.
+- **Pele a partir de fotos:** O brilho e os tons alaranjados em sobrancelhas e pálpebras são atenuados na criação e a cor é ajustada ao resto da pele.
+- **Estado das verificações:** Confirmado no jogo: brilho e cor da pele em sobrancelhas e pálpebras, troca de cabelo com e sem barba cheia. Só testado, não visto no jogo: Igualar a pele, ajuste automático, vista de comparação, predefinições da troca de cabelo.

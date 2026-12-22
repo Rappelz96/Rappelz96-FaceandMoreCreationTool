@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Beginner's tutorial
 
-**Rappelz96 FaceandMore CreationTool** builds faces for PES 2021 / Football Life (Windows) from photos. This tutorial takes you from installation to a finished face in the game. It describes version **0.66.0b1 (beta)**.
+**Rappelz96 FaceandMore CreationTool** builds faces for PES 2021 / Football Life (Windows) from photos. This tutorial takes you from installation to a finished face in the game. It describes version **0.68.0 (beta)**.
 German: [TUTORIAL_de.md](TUTORIAL_de.md)
 
 > **Please note**
@@ -124,10 +124,19 @@ Open the **Export page**, select the faces and choose:
 
 ## 13. What is verified in the game
 
-Status 0.66.0b1, checked on one face:
+Status 0.68.0, checked on one face:
 
 - **Verified:** eye axis X (up) and Y (backward), the Texture Studio's texture import, the miniface file.
 - **Tested but not verified in game:** all other features, including adjust hair / beard, profiles for several faces, export check.
 - **Not included yet:** hair mirroring (hair and beard share vertices and bones, the assignment is not verified).
 
 Please report feedback and bugs as an issue on GitHub.
+
+## 14. New in version 0.68
+
+- **Hair swap:** Puts the hair (and, if you want, the beard) of another face on your face. The hair colour can be chosen, also freely with the colour picker. “Before / after” toggles the view, and good settings can be saved as a preset. With “Take the donor’s beard” off, even a full beard stays away.
+- **Match skin:** In the 3D workspace the button “Match skin …”. It evens out skin tone, shine and colour on brows and lids, shows a preview on the 3D head and writes the result into a copy.
+- **Adjust hair / beard automatically:** The button “Adjust automatically (1 click)” sets the sliders for you. Undo it with Ctrl+Z.
+- **Comparison view:** Photo and face can be laid over each other or side by side. It also shows, as before / after, what a change did to the face.
+- **Skin from photos:** Shine and orange tones on brows and lids are toned down when a face is made, and the colour is matched to the rest of the skin.
+- **State of testing:** Confirmed in game: skin shine and colour on brows and lids, hair swap with and without a full beard. Only tested, not seen in game: Match skin, the automatic slider fit, the comparison view, hair swap presets.

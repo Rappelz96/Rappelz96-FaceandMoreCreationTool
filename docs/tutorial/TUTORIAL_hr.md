@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Vodič za početnike
 
-> Prijevod je napravio asistent, izvorni govornici ga nisu provjerili. Predložak: [TUTORIAL_en.md](TUTORIAL_en.md). Opisana verzija: **0.66.0b1 (beta)**.
+> Prijevod je napravio asistent, izvorni govornici ga nisu provjerili. Predložak: [TUTORIAL_en.md](TUTORIAL_en.md). Opisana verzija: **0.68.0 (beta)**.
 
 Program iz fotografija izrađuje lica za PES 2021 / Football Life (Windows).
 
@@ -50,5 +50,14 @@ Mapa ili ZIP, s rasporedom (A–D). Prije svakog izvoza **provjera** traži ošt
 ## 12. Kad nešto ne radi
 Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređivaču. Mrlje: automatski popravak/kist. Frizura: drugi izbor u Resursima. Oči: mali koraci + 3D prikaz. Izvoz zaustavljen: riješite popis provjere. U igri se ništa ne mijenja: prava mapa moda? pravi ID? Ponovno otvorite zaslon igrača.
 
-## 13. Što je provjereno u igri (0.66.0b1, jedno lice)
+## 13. Što je provjereno u igri (0.68.0, jedno lice)
 **Potvrđeno**: osi očiju X i Y, uvoz tekstura, datoteka miniface. **Testirano, u igri nije provjereno**: ostalo. **Još ne**: zrcaljenje kose.
+
+## 14. Novo u verziji 0.68
+
+- **Zamjena kose:** Prenosi kosu (i po želji bradu) drugog lica na tvoje lice. Boja kose se može birati, i slobodno alatom za odabir boje. „Prije / poslije“ prebacuje prikaz, a dobre postavke spremaš kao predložak. Kad je „Preuzmi bradu donora“ isključeno, ne ostaje ni puna brada.
+- **Uskladi kožu:** U 3D radnom prostoru je gumb „Uskladi kožu …“. Izravnava ton, sjaj i boju na obrvama i kapcima, prikazuje pregled na 3D glavi i zapisuje rezultat u kopiju.
+- **Automatsko prilagođavanje kose / brade:** Gumb „Prilagodi automatski (1 klik)“ umjesto tebe postavlja klizače. Poništi s Ctrl+Z.
+- **Prikaz usporedbe:** Fotografija i lice mogu se postaviti jedno preko drugog ili jedno uz drugo. Pokazuje i kao prije / poslije što je promjena učinila na licu.
+- **Koža iz fotografija:** Sjaj i narančasti tonovi na obrvama i kapcima ublažuju se pri izradi, a boja se usklađuje s ostatkom kože.
+- **Stanje provjere:** Potvrđeno u igri: sjaj i boja kože na obrvama i kapcima, zamjena kose sa i bez pune brade. Samo testirano, nije viđeno u igri: Uskladi kožu, automatsko prilagođavanje, prikaz usporedbe, predlošci zamjene kose.

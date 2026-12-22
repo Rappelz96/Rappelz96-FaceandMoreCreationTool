@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Návod pre začiatočníkov
 
-> Preklad vytvoril asistent, rodení hovoriaci ho nekontrolovali. Predloha: [TUTORIAL_en.md](TUTORIAL_en.md). Popísaná verzia: **0.66.0b1 (beta)**.
+> Preklad vytvoril asistent, rodení hovoriaci ho nekontrolovali. Predloha: [TUTORIAL_en.md](TUTORIAL_en.md). Popísaná verzia: **0.68.0 (beta)**.
 
 Program vytvára z fotografií tváre pre PES 2021 / Football Life (Windows).
 
@@ -50,5 +50,14 @@ Priečinok alebo ZIP, s rozložením (A–D). Pred každým exportom **kontrola*
 ## 12. Keď niečo nejde
 Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škvrny: automatická oprava/štetec. Účes: iná voľba v Zdrojoch. Oči: malé kroky + 3D pohľad. Export zastavený: vyriešte zoznam kontroly. V hre sa nič nemení: správny priečinok módu? správne ID? Znova otvorte obrazovku hráča.
 
-## 13. Čo je v hre overené (0.66.0b1, jedna tvár)
+## 13. Čo je v hre overené (0.68.0, jedna tvár)
 **Potvrdené**: osi očí X a Y, import textúr, súbor miniface. **Testované, v hre neoverené**: zvyšok. **Zatiaľ nie**: zrkadlenie vlasov.
+
+## 14. Novinky vo verzii 0.68
+
+- **Výmena vlasov:** Prenesie vlasy (a podľa želania aj bradu) inej tváre na tvoju tvár. Farbu vlasov možno zvoliť, aj voľne nástrojom na výber farby. „Pred / po“ prepína zobrazenie a dobré nastavenia uložíš ako predvoľbu. Keď je „Prevziať bradu darcu“ vypnuté, nezostane ani plná brada.
+- **Zjednotiť pleť:** V 3D pracovnom priestore je tlačidlo „Zjednotiť pleť …“. Vyrovná odtieň, lesk a farbu na obočí a viečkach, ukáže náhľad na 3D hlave a výsledok zapíše do kópie.
+- **Automatické prispôsobenie vlasov / brady:** Tlačidlo „Upraviť automaticky (1 klik)“ nastaví posuvníky za teba. Späť cez Ctrl+Z.
+- **Porovnanie:** Fotografiu a tvár možno položiť na seba alebo vedľa seba. Ako „pred / po“ ukáže aj to, čo zmena na tvári spôsobila.
+- **Pleť z fotografií:** Lesk a oranžové tóny na obočí a viečkach sa pri tvorbe zmierňujú a farba sa zladí so zvyškom pleti.
+- **Stav overenia:** V hre potvrdené: lesk a farba pleti na obočí a viečkach, výmena vlasov s plnou bradou aj bez nej. Len otestované, v hre nevidené: Zjednotiť pleť, automatické prispôsobenie, porovnanie, predvoľby výmeny vlasov.

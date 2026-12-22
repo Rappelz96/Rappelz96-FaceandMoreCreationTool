@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Juhend algajatele
 
-> Tõlke tegi assistent, emakeelsed kõnelejad pole seda kontrollinud. Eeskuju: [TUTORIAL_en.md](TUTORIAL_en.md). Kirjeldatud versioon: **0.66.0b1 (beeta)**.
+> Tõlke tegi assistent, emakeelsed kõnelejad pole seda kontrollinud. Eeskuju: [TUTORIAL_en.md](TUTORIAL_en.md). Kirjeldatud versioon: **0.68.0 (beeta)**.
 
 Programm loob fotodest nägusid mängule PES 2021 / Football Life (Windows).
 
@@ -50,5 +50,14 @@ Kaust või ZIP, paigutusega (A–D). Enne iga eksporti otsib **kontroll** katkis
 ## 12. Kui midagi ei tööta
 Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatne parandus/pintsel. Soeng: teine valik Varades. Silmad: väikesed sammud + 3D-vaade. Eksport peatus: lahenda kontrollnimekiri. Mängus ei muutu miski: õige modi kaust? õige ID? Ava mängijaekraan uuesti.
 
-## 13. Mis on mängus kontrollitud (0.66.0b1, üks nägu)
+## 13. Mis on mängus kontrollitud (0.68.0, üks nägu)
 **Kinnitatud**: silmade teljed X ja Y, tekstuuri import, miniface-fail. **Testitud, mängus kontrollimata**: ülejäänu. **Veel mitte**: juuste peegeldamine.
+
+## 14. Uut versioonis 0.68
+
+- **Juuste vahetus:** Kannab teise näo juuksed (soovi korral ka habeme) sinu näole. Juuksevärvi saab valida, ka vabalt värvivalijaga. „Enne / pärast“ lülitab vaadet ja head seaded salvestad eelseadena. Kui „Võta doonori habe kaasa“ on väljas, ei jää ka täishabet.
+- **Ühtlusta nahk:** 3D-tööalas on nupp „Ühtlusta nahk …“. See ühtlustab nahatooni, läike ja värvi kulmudel ja silmalaugudel, näitab eelvaadet 3D-peal ja kirjutab tulemuse koopiasse.
+- **Juuste / habeme automaatne kohandamine:** Nupp „Kohanda automaatselt (1 klõps)“ seab liugurid sinu eest. Võta tagasi Ctrl+Z.
+- **Võrdlusvaade:** Foto ja näo saab asetada üksteise peale või kõrvuti. Samuti näitab see „enne / pärast“, mida muudatus näole tegi.
+- **Nahk fotodest:** Läige ja oranžid toonid kulmudel ja silmalaugudel vaigistatakse loomisel ning värv sobitatakse ülejäänud nahaga.
+- **Kontrolli seis:** Mängus kinnitatud: naha läige ja värv kulmudel ja silmalaugudel, juuste vahetus täishabemega ja ilma. Ainult testitud, mängus nägemata: Ühtlusta nahk, automaatne kohandamine, võrdlusvaade, juuste vahetuse eelseaded.

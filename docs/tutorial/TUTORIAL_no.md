@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Veiledning for nybegynnere
 
-> Oversatt av assistenten, ikke gjennomgått av morsmålsbrukere. Mal: [TUTORIAL_en.md](TUTORIAL_en.md). Beskrevet versjon: **0.66.0b1 (beta)**.
+> Oversatt av assistenten, ikke gjennomgått av morsmålsbrukere. Mal: [TUTORIAL_en.md](TUTORIAL_en.md). Beskrevet versjon: **0.68.0 (beta)**.
 
 Programmet lager ansikter til PES 2021 / Football Life (Windows) ut fra bilder.
 
@@ -50,5 +50,14 @@ Mappe eller ZIP, med en layout (A–D). Før hver eksport kontrollerer **eksport
 ## 12. Hvis noe går galt
 Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automatisk retting/pensel. Frisyre: annet valg under Ressurser. Øyne: små steg + 3D-visning. Eksport stoppet: ta tak i sjekklisten. Ingenting endres i spillet: riktig modmappe? riktig ID? Åpne spillerskjermen på nytt.
 
-## 13. Hva er verifisert i spillet (0.66.0b1, ett ansikt)
+## 13. Hva er verifisert i spillet (0.68.0, ett ansikt)
 **Bekreftet**: øyeaksene X og Y, teksturimport, miniface-filen. **Testet, ikke verifisert i spillet**: resten. **Ennå ikke**: speiling av hår.
+
+## 14. Nytt i versjon 0.68
+
+- **Hårbytte:** Overfører håret (og om ønsket skjegget) fra et annet ansikt til ditt. Hårfargen kan velges, også fritt med fargevelgeren. «Før / etter» bytter visning, og gode innstillinger lagrer du som forhåndsinnstilling. Er «Ta med donorens skjegg» av, blir selv fullskjegg borte.
+- **Tilpass huden:** I 3D-arbeidsområdet finnes knappen «Tilpass huden …». Den jevner ut hudtone, glans og farge på bryn og øyelokk, viser forhåndsvisning på 3D-hodet og skriver resultatet til en kopi.
+- **Tilpass hår / skjegg automatisk:** Knappen «Tilpass automatisk (1 klikk)» stiller inn glidebryterne for deg. Angre med Ctrl+Z.
+- **Sammenligningsvisning:** Foto og ansikt kan legges oppå hverandre eller side om side. Den viser også som før / etter hva en endring gjorde med ansiktet.
+- **Hud fra bilder:** Glans og oransje toner på bryn og øyelokk dempes når et ansikt lages, og fargen tilpasses resten av huden.
+- **Status for kontrollen:** Bekreftet i spillet: hudglans og farge på bryn og øyelokk, hårbytte med og uten fullskjegg. Bare testet, ikke sett i spillet: Tilpass huden, automatisk tilpasning, sammenligningsvisning, forhåndsinnstillinger for hårbytte.

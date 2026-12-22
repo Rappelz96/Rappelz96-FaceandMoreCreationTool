@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial per principianti
 
-> Traduzione dell'assistente, non verificata da madrelingua. Versione di riferimento: [TUTORIAL_en.md](TUTORIAL_en.md). Stato descritto: **0.66.0b1 (beta)**.
+> Traduzione dell'assistente, non verificata da madrelingua. Versione di riferimento: [TUTORIAL_en.md](TUTORIAL_en.md). Stato descritto: **0.68.0 (beta)**.
 
 Il programma crea volti per PES 2021 / Football Life (Windows) a partire da foto.
 
@@ -50,5 +50,14 @@ Cartella o ZIP, con un layout (da A a D). Prima di ogni esportazione il **contro
 ## 12. Se qualcosa non va
 Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: correzione automatica/pennello. Acconciatura: altra scelta in Asset. Occhi: passi piccoli + vista 3D. Esportazione bloccata: risolvi l'elenco del controllo. Nel gioco non cambia nulla: cartella mod giusta? ID giusto? Riapri la schermata del giocatore.
 
-## 13. Cosa è verificato nel gioco (0.66.0b1, un volto)
+## 13. Cosa è verificato nel gioco (0.68.0, un volto)
 **Confermato**: assi degli occhi X e Y, importazione texture, file miniface. **Testato, non verificato nel gioco**: il resto. **Non ancora**: specchio dei capelli.
+
+## 14. Novità della versione 0.68
+
+- **Cambio capelli:** Porta i capelli (e, se vuoi, la barba) di un altro volto sul tuo. Il colore dei capelli si può scegliere, anche liberamente con il selettore colore. «Prima / dopo» cambia la vista e le buone impostazioni si salvano come preset. Con «Prendi la barba del donatore» disattivato non resta nemmeno una barba piena.
+- **Uniforma la pelle:** Nello spazio di lavoro 3D il pulsante «Uniforma la pelle …» uniforma tono, lucentezza e colore su sopracciglia e palpebre, mostra l’anteprima sulla testa 3D e scrive il risultato in una copia.
+- **Adattamento automatico capelli / barba:** Il pulsante «Adatta automaticamente (1 clic)» imposta i cursori al posto tuo. Annulla con Ctrl+Z.
+- **Vista di confronto:** Foto e volto si possono sovrapporre o affiancare. Mostra anche, come prima / dopo, cosa ha cambiato una modifica sul volto.
+- **Pelle da foto:** Lucentezza e toni arancioni su sopracciglia e palpebre vengono attenuati alla creazione e il colore viene accordato al resto della pelle.
+- **Stato delle verifiche:** Confermato nel gioco: lucentezza e colore della pelle su sopracciglia e palpebre, cambio capelli con e senza barba piena. Solo testato, non visto nel gioco: Uniforma la pelle, adattamento automatico, vista di confronto, preset del cambio capelli.

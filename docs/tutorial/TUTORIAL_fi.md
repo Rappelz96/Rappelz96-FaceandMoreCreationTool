@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Opas aloittelijoille
 
-> Avustajan tekemä käännös, äidinkielisten tarkistamaton. Pohja: [TUTORIAL_en.md](TUTORIAL_en.md). Kuvattu versio: **0.66.0b1 (beta)**.
+> Avustajan tekemä käännös, äidinkielisten tarkistamaton. Pohja: [TUTORIAL_en.md](TUTORIAL_en.md). Kuvattu versio: **0.68.0 (beta)**.
 
 Ohjelma luo kasvoja PES 2021 / Football Life -peliin (Windows) valokuvista.
 
@@ -50,5 +50,14 @@ Kansio tai ZIP, asettelulla (A–D). Ennen jokaista vientiä **vientitarkistus**
 ## 12. Jos jokin menee pieleen
 Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: automaattinen korjaus/sivellin. Kampaus: toinen valinta Resursseissa. Silmät: pienet askeleet + 3D-näkymä. Vienti pysähtyi: käy tarkistuslista läpi. Pelissä ei muutu mikään: oikea modikansio? oikea ID? Avaa pelaajanäkymä uudelleen.
 
-## 13. Mikä on vahvistettu pelissä (0.66.0b1, yhdet kasvot)
+## 13. Mikä on vahvistettu pelissä (0.68.0, yhdet kasvot)
 **Vahvistettu**: silmien akselit X ja Y, tekstuurituonti, miniface-tiedosto. **Testattu, ei vahvistettu pelissä**: loput. **Ei vielä**: hiusten peilaus.
+
+## 14. Uutta versiossa 0.68
+
+- **Hiusten vaihto:** Siirtää toisen kasvon hiukset (halutessasi myös parran) sinun kasvoillesi. Hiusten värin voi valita, myös vapaasti värinvalitsimella. „Ennen / jälkeen“ vaihtaa näkymää ja hyvät asetukset tallennetaan esiasetukseksi. Kun „Ota luovuttajan parta mukaan“ on pois, ei jää täysipartaakaan.
+- **Tasaa iho:** 3D-työtilassa on painike „Tasaa iho …“. Se tasaa ihon sävyn, kiillon ja värin kulmissa ja silmäluomissa, näyttää esikatselun 3D-päässä ja kirjoittaa tuloksen kopioon.
+- **Hiusten / parran automaattinen sovitus:** Painike „Sovita automaattisesti (1 klikkaus)“ asettaa liukusäätimet puolestasi. Kumoa Ctrl+Z.
+- **Vertailunäkymä:** Valokuvan ja kasvot voi asettaa päällekkäin tai vierekkäin. Se näyttää myös ennen / jälkeen -tavalla, mitä muutos teki kasvoille.
+- **Iho valokuvista:** Kiilto ja oranssit sävyt kulmissa ja silmäluomissa vaimennetaan luotaessa, ja väri sovitetaan muuhun ihoon.
+- **Tarkistuksen tila:** Pelissä vahvistettu: ihon kiilto ja väri kulmissa ja silmäluomissa, hiusten vaihto täysipartaisena ja ilman. Vain testattu, ei nähty pelissä: Tasaa iho, automaattinen sovitus, vertailunäkymä, hiusten vaihdon esiasetukset.

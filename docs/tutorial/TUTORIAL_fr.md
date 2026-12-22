@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutoriel pour débutants
 
-> Traduction réalisée par l'assistant, non relue par un locuteur natif. Version de référence : [TUTORIAL_en.md](TUTORIAL_en.md). État décrit : **0.66.0b1 (bêta)**.
+> Traduction réalisée par l'assistant, non relue par un locuteur natif. Version de référence : [TUTORIAL_en.md](TUTORIAL_en.md). État décrit : **0.68.0 (bêta)**.
 
 Le programme crée à partir de photos des visages pour PES 2021 / Football Life (Windows).
 
@@ -50,5 +50,14 @@ Dossier ou ZIP, avec une disposition (A à D). Avant chaque export, la **vérifi
 ## 12. En cas de problème
 Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'éditeur. Taches : correction automatique/pinceau. Coiffure : autre choix dans Assets. Yeux : petits pas + vue 3D. Export bloqué : traitez la liste de vérification. Rien ne change dans le jeu : bon dossier de mod ? bon ID ? rouvrir l'écran du joueur.
 
-## 13. Ce qui est vérifié dans le jeu (0.66.0b1, un visage)
+## 13. Ce qui est vérifié dans le jeu (0.68.0, un visage)
 **Confirmé** : axes des yeux X et Y, import de texture, fichier miniface. **Testé, non vérifié dans le jeu** : le reste. **Pas encore** : miroir des cheveux.
+
+## 14. Nouveautés de la version 0.68
+
+- **Échange de cheveux:** Transfère les cheveux (et, si tu veux, la barbe) d’un autre visage sur le tien. La couleur des cheveux se choisit, aussi librement avec le sélecteur de couleur. « Avant / après » bascule l’affichage et les bons réglages se gardent comme préréglage. Avec « Prendre la barbe du donneur » désactivé, même une barbe complète reste absente.
+- **Harmoniser la peau:** Dans l’espace de travail 3D, le bouton « Harmoniser la peau … » uniformise le teint, le brillant et la couleur des sourcils et paupières, montre un aperçu sur la tête 3D et écrit le résultat dans une copie.
+- **Ajustement automatique cheveux / barbe:** Le bouton « Ajuster automatiquement (1 clic) » règle les curseurs à ta place. Annuler avec Ctrl+Z.
+- **Vue de comparaison:** La photo et le visage peuvent être superposés ou placés côte à côte. Elle montre aussi, en avant / après, ce qu’une modification a changé sur le visage.
+- **Peau issue de photos:** Le brillant et les tons orangés sur les sourcils et paupières sont atténués à la création, et la couleur est accordée au reste de la peau.
+- **État des vérifications:** Confirmé dans le jeu : brillant et couleur de la peau aux sourcils et paupières, échange de cheveux avec et sans barbe complète. Seulement testé, pas vu dans le jeu : Harmoniser la peau, ajustement automatique, vue de comparaison, préréglages de l’échange de cheveux.

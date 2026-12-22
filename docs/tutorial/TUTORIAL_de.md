@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial für Einsteiger
 
-**Rappelz96 FaceandMore CreationTool** erstellt aus Fotos Gesichter für PES 2021 / Football Life (Windows). Dieses Tutorial führt dich von der Installation bis zum fertigen Face im Spiel. Es beschreibt den Stand **0.66.0b1 (Beta)**.
+**Rappelz96 FaceandMore CreationTool** erstellt aus Fotos Gesichter für PES 2021 / Football Life (Windows). Dieses Tutorial führt dich von der Installation bis zum fertigen Face im Spiel. Es beschreibt den Stand **0.68.0**.
 Englisch: [TUTORIAL_en.md](TUTORIAL_en.md)
 
 > **Wichtig vorab**
@@ -124,10 +124,19 @@ Das Miniface ist das kleine Spielerbild in Aufstellung und Spielerkarte. Im 3D-A
 
 ## 13. Was im Spiel geprüft ist
 
-Stand 0.66.0b1, geprüft an einem Face:
+Stand 0.68.0, geprüft an einem Face:
 
 - **Bestätigt:** Augenachse X (oben) und Y (nach hinten), Textur-Import des Textur-Studios, Miniface-Datei.
 - **Getestet, aber nicht im Spiel geprüft:** alle weiteren Funktionen, darunter Haar / Bart anpassen, Profile für mehrere Faces, Export-Prüfung.
 - **Noch nicht enthalten:** Haar spiegeln (Haar und Bart teilen Vertices und Knochen, die Zuordnung ist nicht belegt).
 
 Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
+
+## 14. Neu in Version 0.68
+
+- **Haartausch:** Überträgt das Haar (auf Wunsch auch den Bart) eines anderen Faces auf dein Face. Die Haarfarbe ist wählbar, auch frei über den Farbwähler. „Vorher / Nachher“ schaltet um, gute Einstellungen speicherst du als Vorlage. Ist „Bart des Spenders mitnehmen“ aus, bleibt auch ein Vollbart weg.
+- **Haut angleichen:** Im 3D-Arbeitsbereich der Knopf „Haut angleichen …“. Er gleicht Hautton, Glanz und Farbton an Brauen und Lidern an, zeigt die Vorschau am 3D-Kopf und schreibt das Ergebnis in eine Kopie.
+- **Haar / Bart anpassen automatisch:** Der Knopf „Automatisch anpassen (1 Klick)“ stellt die Regler selbst ein. Mit Strg+Z nimmst du es zurück.
+- **Vergleichsansicht:** Foto und Face lassen sich übereinander oder nebeneinander legen. Außerdem zeigt sie als Vorher / Nachher, was eine Änderung am Face bewirkt hat.
+- **Haut aus Fotos:** Glanzflecken und orange Töne an Brauen und Lidern werden beim Erstellen gedämpft, der Farbton wird an die übrige Haut angeglichen.
+- **Stand der Prüfung:** Im Spiel bestätigt: Hautglanz und Farbton an Brauen und Lidern, Haartausch mit und ohne Vollbart. Nur getestet, nicht im Spiel gesehen: Haut angleichen, automatische Reglerfunktion, Vergleichsansicht, Vorlagen des Haartauschs.

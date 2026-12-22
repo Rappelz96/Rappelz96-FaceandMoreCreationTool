@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Samouczek dla początkujących
 
-> Tłumaczenie wykonane przez asystenta, niesprawdzone przez native speakerów. Wersja wzorcowa: [TUTORIAL_en.md](TUTORIAL_en.md). Opisany stan: **0.66.0b1 (beta)**.
+> Tłumaczenie wykonane przez asystenta, niesprawdzone przez native speakerów. Wersja wzorcowa: [TUTORIAL_en.md](TUTORIAL_en.md). Opisany stan: **0.68.0 (beta)**.
 
 Program tworzy twarze do PES 2021 / Football Life (Windows) na podstawie zdjęć.
 
@@ -50,5 +50,14 @@ Folder lub ZIP, z układem (A do D). Przed każdym eksportem **kontrola** sprawd
 ## 12. Gdy coś nie działa
 Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy: korekta automatyczna/pędzel. Fryzura: inny wybór w Zasobach. Oczy: małe kroki + widok 3D. Eksport zatrzymany: przejdź listę kontroli. W grze nic się nie zmienia: dobry folder moda? dobre ID? Otwórz ekran zawodnika ponownie.
 
-## 13. Co jest sprawdzone w grze (0.66.0b1, jedna twarz)
+## 13. Co jest sprawdzone w grze (0.68.0, jedna twarz)
 **Potwierdzone**: osie oczu X i Y, import tekstur, plik miniface. **Przetestowane, niesprawdzone w grze**: reszta. **Jeszcze nie**: odbicie włosów.
+
+## 14. Nowości w wersji 0.68
+
+- **Wymiana włosów:** Przenosi włosy (a na życzenie także brodę) innej twarzy na twoją twarz. Kolor włosów można wybrać, także dowolnie za pomocą próbnika kolorów. „Przed / po” przełącza widok, a dobre ustawienia zapisujesz jako wzorzec. Gdy „Zabierz brodę dawcy” jest wyłączone, nie zostaje nawet pełna broda.
+- **Wyrównaj skórę:** W przestrzeni roboczej 3D jest przycisk „Wyrównaj skórę …”. Wyrównuje odcień, połysk i kolor na brwiach i powiekach, pokazuje podgląd na głowie 3D i zapisuje wynik do kopii.
+- **Automatyczne dopasowanie włosów / brody:** Przycisk „Dopasuj automatycznie (1 klik)” ustawia suwaki za ciebie. Cofnij: Ctrl+Z.
+- **Widok porównania:** Zdjęcie i twarz można nałożyć na siebie albo ustawić obok siebie. Pokazuje też jako przed / po, co zmiana zrobiła z twarzą.
+- **Skóra ze zdjęć:** Połysk i pomarańczowe tony na brwiach i powiekach są przy tworzeniu przytłumiane, a kolor dopasowany do reszty skóry.
+- **Stan sprawdzenia:** Potwierdzone w grze: połysk i kolor skóry na brwiach i powiekach, wymiana włosów z pełną brodą i bez niej. Tylko przetestowane, niewidziane w grze: Wyrównaj skórę, automatyczne dopasowanie, widok porównania, wzorce wymiany włosów.

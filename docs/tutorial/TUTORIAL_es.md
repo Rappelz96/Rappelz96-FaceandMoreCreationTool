@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial para principiantes
 
-> Traducción hecha por el asistente, sin revisión de hablantes nativos. Versión de referencia: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.66.0b1 (beta)**.
+> Traducción hecha por el asistente, sin revisión de hablantes nativos. Versión de referencia: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.68.0 (beta)**.
 
 El programa crea caras para PES 2021 / Football Life (Windows) a partir de fotos.
 
@@ -50,5 +50,14 @@ Carpeta o ZIP, con una disposición (A a D). Antes de cada exportación, la **co
 ## 12. Si algo falla
 Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: corrección automática/pincel. Peinado: elige otro en Assets. Ojos: pasos pequeños + vista 3D. Exportación detenida: resuelve la lista de la comprobación. Nada cambia en el juego: ¿carpeta de mod correcta? ¿ID correcto? Reabre la pantalla del jugador.
 
-## 13. Qué está verificado en el juego (0.66.0b1, una cara)
+## 13. Qué está verificado en el juego (0.68.0, una cara)
 **Confirmado**: ejes de ojos X e Y, importación de texturas, archivo de miniface. **Probado, no verificado en el juego**: el resto. **Aún no**: espejo de pelo.
+
+## 14. Novedades de la versión 0.68
+
+- **Cambio de pelo:** Pasa el pelo (y, si quieres, la barba) de otra cara a la tuya. El color del pelo se puede elegir, también libremente con el selector de color. «Antes / después» alterna la vista y los buenos ajustes se guardan como preajuste. Con «Llevar la barba del donante» desactivado, tampoco queda una barba completa.
+- **Igualar la piel:** En el espacio de trabajo 3D está el botón «Igualar la piel …». Iguala el tono, el brillo y el color en cejas y párpados, muestra una vista previa en la cabeza 3D y escribe el resultado en una copia.
+- **Ajuste automático de pelo / barba:** El botón «Ajustar automáticamente (1 clic)» coloca los controles por ti. Se deshace con Ctrl+Z.
+- **Vista de comparación:** La foto y la cara se pueden superponer o poner lado a lado. También muestra, como antes / después, lo que ha cambiado una modificación en la cara.
+- **Piel a partir de fotos:** El brillo y los tonos naranjas en cejas y párpados se atenúan al crear la cara y el color se ajusta al resto de la piel.
+- **Estado de las pruebas:** Confirmado en el juego: brillo y color de la piel en cejas y párpados, cambio de pelo con y sin barba completa. Solo probado, no visto en el juego: Igualar la piel, ajuste automático, vista de comparación, preajustes del cambio de pelo.

@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Pamācība iesācējiem
 
-> Tulkojumu veicis asistents, dzimtās valodas pārstāvji to nav pārbaudījuši. Paraugs: [TUTORIAL_en.md](TUTORIAL_en.md). Aprakstītā versija: **0.66.0b1 (beta)**.
+> Tulkojumu veicis asistents, dzimtās valodas pārstāvji to nav pārbaudījuši. Paraugs: [TUTORIAL_en.md](TUTORIAL_en.md). Aprakstītā versija: **0.68.0 (beta)**.
 
 Programma no fotoattēliem veido sejas spēlei PES 2021 / Football Life (Windows).
 
@@ -50,5 +50,14 @@ Mape vai ZIP, ar izkārtojumu (A–D). Pirms katra eksporta **pārbaude** meklē
 ## 12. Ja kaut kas nedarbojas
 Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: automātiska labošana/ota. Frizūra: cita izvēle Resursos. Acis: mazi soļi + 3D skats. Eksports apstājies: atrisiniet pārbaudes sarakstu. Spēlē nekas nemainās: pareiza moda mape? pareizs ID? Atveriet spēlētāja ekrānu vēlreiz.
 
-## 13. Kas pārbaudīts spēlē (0.66.0b1, viena seja)
+## 13. Kas pārbaudīts spēlē (0.68.0, viena seja)
 **Apstiprināts**: acu asis X un Y, tekstūru imports, miniface fails. **Pārbaudīts, spēlē neapstiprināts**: pārējais. **Vēl nē**: matu spoguļošana.
+
+## 14. Jaunumi versijā 0.68
+
+- **Matu maiņa:** Pārnes citas sejas matus (un, ja vēlies, bārdu) uz tavu seju. Matu krāsu var izvēlēties, arī brīvi ar krāsu atlasītāju. „Pirms / pēc“ pārslēdz skatu, bet labos iestatījumus saglabā kā sagatavi. Ja „Ņemt donora bārdu“ ir izslēgts, nepaliek arī pilna bārda.
+- **Saskaņot ādu:** 3D darba vidē ir poga „Saskaņot ādu …“. Tā izlīdzina ādas toni, spīdumu un krāsu uz uzacīm un plakstiņiem, parāda priekšskatījumu uz 3D galvas un ieraksta rezultātu kopijā.
+- **Matu / bārdas automātiska pielāgošana:** Poga „Pielāgot automātiski (1 klikšķis)“ iestata slīdņus tavā vietā. Atcelt ar Ctrl+Z.
+- **Salīdzināšanas skats:** Fotogrāfiju un seju var novietot vienu virs otras vai blakus. Tas arī parāda kā „pirms / pēc“, ko izmaiņa ir izdarījusi sejai.
+- **Āda no fotogrāfijām:** Spīdums un oranži toņi uz uzacīm un plakstiņiem veidošanas laikā tiek mīkstināti, un krāsa tiek saskaņota ar pārējo ādu.
+- **Pārbaudes stāvoklis:** Spēlē apstiprināts: ādas spīdums un krāsa uz uzacīm un plakstiņiem, matu maiņa ar pilnu bārdu un bez tās. Tikai pārbaudīts, spēlē neredzēts: Saskaņot ādu, automātiskā pielāgošana, salīdzināšanas skats, matu maiņas sagataves.

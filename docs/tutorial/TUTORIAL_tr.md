@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Yeni başlayanlar için eğitim
 
-> Çeviri asistan tarafından yapılmıştır, anadili konuşanlarca kontrol edilmemiştir. Kaynak: [TUTORIAL_en.md](TUTORIAL_en.md). Anlatılan sürüm: **0.66.0b1 (beta)**.
+> Çeviri asistan tarafından yapılmıştır, anadili konuşanlarca kontrol edilmemiştir. Kaynak: [TUTORIAL_en.md](TUTORIAL_en.md). Anlatılan sürüm: **0.68.0 (beta)**.
 
 Program, fotoğraflardan PES 2021 / Football Life (Windows) için yüzler oluşturur.
 
@@ -50,5 +50,14 @@ Klasör veya ZIP, bir düzenle (A–D). Her dışa aktarmadan önce **denetim** 
 ## 12. Bir şey ters giderse
 Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düzeltin. Lekeler: otomatik düzeltme/fırça. Saç stili: Varlıklar'da başka seçim. Gözler: küçük adımlar + 3D görünüm. Dışa aktarma durdu: denetim listesini giderin. Oyunda hiçbir şey değişmiyor: doğru mod klasörü? doğru kimlik? Oyuncu ekranını yeniden açın.
 
-## 13. Oyunda neler doğrulandı (0.66.0b1, bir yüz)
+## 13. Oyunda neler doğrulandı (0.68.0, bir yüz)
 **Doğrulandı**: göz eksenleri X ve Y, doku içe aktarma, miniface dosyası. **Test edildi, oyunda doğrulanmadı**: geri kalanı. **Henüz değil**: saç yansıtma.
+
+## 14. Sürüm 0.68'deki yenilikler
+
+- **Saç değişimi:** Başka bir yüzün saçını (istersen sakalını da) senin yüzüne aktarır. Saç rengi seçilebilir, renk seçiciyle serbestçe de. „Önce / sonra“ görünümü değiştirir, iyi ayarları ön ayar olarak kaydedersin. „Vericinin sakalını al“ kapalıyken dolgun sakal bile kalmaz.
+- **Cildi eşitle:** 3D çalışma alanındaki „Cildi eşitle …“ düğmesi kaş ve göz kapaklarındaki cilt tonunu, parlaklığı ve rengi eşitler, 3D kafada önizleme gösterir ve sonucu bir kopyaya yazar.
+- **Saç / sakalı otomatik uydurma:** „Otomatik uydur (1 tık)“ düğmesi kaydırıcıları senin yerine ayarlar. Ctrl+Z ile geri al.
+- **Karşılaştırma görünümü:** Fotoğraf ve yüz üst üste ya da yan yana konabilir. Ayrıca bir değişikliğin yüzde ne yaptığını önce / sonra olarak gösterir.
+- **Fotoğraftan cilt:** Kaş ve göz kapaklarındaki parlaklık ve turuncu tonlar oluşturma sırasında azaltılır, renk de cildin geri kalanına uydurulur.
+- **Denetim durumu:** Oyunda doğrulandı: kaş ve göz kapaklarında cilt parlaklığı ve rengi, dolgun sakallı ve sakalsız saç değişimi. Yalnızca denendi, oyunda görülmedi: Cildi eşitle, otomatik uydurma, karşılaştırma görünümü, saç değişimi ön ayarları.

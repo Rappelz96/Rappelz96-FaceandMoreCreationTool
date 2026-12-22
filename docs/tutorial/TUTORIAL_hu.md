@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Útmutató kezdőknek
 
-> A fordítást az asszisztens készítette, anyanyelvi beszélők nem ellenőrizték. Minta: [TUTORIAL_en.md](TUTORIAL_en.md). Leírt verzió: **0.66.0b1 (béta)**.
+> A fordítást az asszisztens készítette, anyanyelvi beszélők nem ellenőrizték. Minta: [TUTORIAL_en.md](TUTORIAL_en.md). Leírt verzió: **0.68.0 (béta)**.
 
 A program fényképekből készít arcokat a PES 2021 / Football Life (Windows) játékhoz.
 
@@ -50,5 +50,14 @@ Mappa vagy ZIP, elrendezéssel (A–D). Minden export előtt az **exportellenőr
 ## 12. Ha valami nem működik
 Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben. Foltok: automatikus javítás/ecset. Frizura: más választás az Erőforrásokban. Szemek: kis lépések + 3D nézet. Az export megállt: oldd meg az ellenőrzőlistát. A játékban semmi nem változik: jó modmappa? jó azonosító? Nyisd meg újra a játékosképernyőt.
 
-## 13. Mi van a játékban ellenőrizve (0.66.0b1, egy arc)
+## 13. Mi van a játékban ellenőrizve (0.68.0, egy arc)
 **Megerősítve**: a szemek X és Y tengelye, textúraimport, a miniface fájl. **Tesztelve, a játékban nem ellenőrizve**: a többi. **Még nem**: haj tükrözése.
+
+## 14. Újdonságok a 0.68-as verzióban
+
+- **Hajcsere:** Egy másik arc haját (kívánságra a szakállát is) átviszi a te arcodra. A hajszín választható, szabadon is a színválasztóval. Az „Előtte / utána” váltja a nézetet, a jó beállításokat előbeállításként mentheted. Ha a „Donor szakállának átvétele” ki van kapcsolva, teljes szakáll sem marad.
+- **Bőr kiegyenlítése:** A 3D munkaterületen a „Bőr kiegyenlítése …” gomb kiegyenlíti a bőrtónust, a fényt és a színt a szemöldökön és a szemhéjon, előnézetet mutat a 3D fejen, és az eredményt másolatba írja.
+- **Haj / szakáll automatikus igazítása:** Az „Automatikus igazítás (1 kattintás)” gomb helyetted állítja be a csúszkákat. Visszavonás: Ctrl+Z.
+- **Összehasonlító nézet:** A fotó és az arc egymásra vagy egymás mellé tehető. „Előtte / utána” módban azt is mutatja, mit változtatott egy módosítás az arcon.
+- **Bőr fotókból:** A szemöldökön és a szemhéjon a fény és a narancsos tónusok létrehozáskor csillapodnak, a szín pedig illeszkedik a többi bőrhöz.
+- **Az ellenőrzés állása:** A játékban megerősítve: bőrfény és szín a szemöldökön és szemhéjon, hajcsere teljes szakállal és anélkül. Csak tesztelve, a játékban nem látva: Bőr kiegyenlítése, automatikus igazítás, összehasonlító nézet, a hajcsere előbeállításai.
