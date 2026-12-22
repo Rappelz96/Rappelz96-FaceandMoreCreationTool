@@ -199,6 +199,8 @@ class Workspace:
         warn.pack(fill='x', pady=(4, 0))
         warn.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(160, e.width - 8)))
         self.adjust_sliders = []
+        self.auto_button = ttk.Button(box, text=self.t('hair_auto_btn'), command=self.auto_fit)
+        self.auto_button.pack(fill='x', pady=(6, 0))
         rows = (('hair_adjust_move', 'dx', -5, 5), ('', 'dy', -5, 5), ('', 'dz', -5, 5),
                 ('hair_adjust_scale', 'scale', 95, 105), ('hair_adjust_tilt', 'turn_x', -5, 5),
                 ('hair_adjust_turn', 'turn_y', -5, 5))
@@ -245,6 +247,8 @@ class Workspace:
         state = 'normal' if self.adjust_kind() else 'disabled'
         for slider in getattr(self, 'adjust_sliders', ()):
             slider.configure(state=state)
+        if getattr(self, 'auto_button', None) is not None:
+            self.auto_button.configure(state=state)
 
     def adjust_targets(self):
         """[(mesh, vertex index, weights, skin points, distances to the skin)] of every group of the selected
@@ -268,6 +272,33 @@ class Workspace:
                     weights = hair_transform.reach_weights(weights, gap)
                 targets.append((mesh, index, weights, skin, gap))
         return targets, (None if low is None else (low + high) / 2)
+
+    def auto_fit(self):
+        """One click: find the adjustment that brings the selected hair/beard closest to the head, put it on the
+        sliders and commit it as one undo step (the usual limits and the gap budget still apply)."""
+        if self.adjust is not None:
+            self.adjust_commit()
+        targets, pivot = self.adjust_targets()
+        search = [(mesh.vertices, index, weights, skin) for mesh, index, weights, skin, _gap in targets]
+        if not search or all(skin is None for *_rest, skin in search):
+            self.gap_label.configure(text=self.t('hair_auto_none'))
+            return
+        self.win.configure(cursor='watch')
+        self.win.update_idletasks()
+        try:
+            best, info = hair_transform.auto_adjust(search, pivot)
+        finally:
+            self.win.configure(cursor='')
+        if best.identity or info['after'] >= info['before'] - 1e-5:
+            self.gap_label.configure(text=self.t('hair_auto_fits'))
+            return
+        values = dict(dx=best.dx * 1000, dy=best.dy * 1000, dz=best.dz * 1000, scale=best.scale * 100,
+                      turn_x=best.turn_x, turn_y=best.turn_y)
+        for key, value in values.items():
+            self.adjust_vars[key].set(value)
+        self.adjust_changed()
+        self.adjust_commit()
+        self.gap_label.configure(text=self.t('hair_auto_done', a=f"{info['before'] * 1000:.1f}", b=f"{info['after'] * 1000:.1f}"))
 
     def adjust_values(self):
         v = {key: var.get() for key, var in self.adjust_vars.items()}

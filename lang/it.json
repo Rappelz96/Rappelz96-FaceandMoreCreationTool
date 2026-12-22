@@ -935,5 +935,9 @@
   "sm_nothing": "Niente da cambiare: la pelle è già uniforme.",
   "sm_problem": "Non è andata: {e}",
   "sm_info_tone": "Tono della pelle: irregolarità {a} → {b}",
-  "sm_info_shine": "Lucentezza: attenuata fino a {a} livelli di luminosità"
+  "sm_info_shine": "Lucentezza: attenuata fino a {a} livelli di luminosità",
+  "hair_auto_btn": "Adatta automaticamente (1 clic)",
+  "hair_auto_none": "Adattamento automatico non possibile: la distanza dalla pelle non è misurabile per questo gruppo.",
+  "hair_auto_fits": "Aderisce già bene alla testa: nulla è stato cambiato.",
+  "hair_auto_done": "Adattato: distanza media dalla pelle {a} → {b} mm. Annulla con Ctrl+Z."
 }

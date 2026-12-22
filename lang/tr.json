@@ -935,5 +935,9 @@
   "sm_nothing": "Değiştirecek bir şey yok: cilt zaten düzgün.",
   "sm_problem": "Olmadı: {e}",
   "sm_info_tone": "Cilt tonu: lekelilik {a} → {b}",
-  "sm_info_shine": "Parlaklık: en çok {a} aydınlık basamağı azaltıldı"
+  "sm_info_shine": "Parlaklık: en çok {a} aydınlık basamağı azaltıldı",
+  "hair_auto_btn": "Otomatik uydur (1 tık)",
+  "hair_auto_none": "Otomatik uydurma mümkün değil: bu grup için cilde olan mesafe ölçülemiyor.",
+  "hair_auto_fits": "Zaten kafaya iyi oturuyor: hiçbir şey değişmedi.",
+  "hair_auto_done": "Uyduruldu: cilde ortalama mesafe {a} → {b} mm. Ctrl+Z ile geri al."
 }

@@ -935,5 +935,9 @@
   "sm_nothing": "Ei muutettavaa: iho on jo tasainen.",
   "sm_problem": "Ei onnistunut: {e}",
   "sm_info_tone": "Ihon sävy: läikikkyys {a} → {b}",
-  "sm_info_shine": "Kiilto: vaimennettu jopa {a} kirkkausporrasta"
+  "sm_info_shine": "Kiilto: vaimennettu jopa {a} kirkkausporrasta",
+  "hair_auto_btn": "Sovita automaattisesti (1 klikkaus)",
+  "hair_auto_none": "Automaattinen sovitus ei onnistu: tämän ryhmän etäisyyttä ihoon ei voi mitata.",
+  "hair_auto_fits": "Istuu jo hyvin päähän: mitään ei muutettu.",
+  "hair_auto_done": "Sovitettu: keskimääräinen etäisyys ihoon {a} → {b} mm. Kumoa Ctrl+Z."
 }

@@ -935,5 +935,9 @@
   "sm_nothing": "Nema šta da se menja: koža je već ujednačena.",
   "sm_problem": "Nije uspelo: {e}",
   "sm_info_tone": "Ton kože: mrljavost {a} → {b}",
-  "sm_info_shine": "Sjaj: smanjen do {a} stepeni svetline"
+  "sm_info_shine": "Sjaj: smanjen do {a} stepeni svetline",
+  "hair_auto_btn": "Prilagodi automatski (1 klik)",
+  "hair_auto_none": "Automatsko prilagođavanje nije moguće: rastojanje od kože se za ovu grupu ne može izmeriti.",
+  "hair_auto_fits": "Već dobro naleže na glavu: ništa nije promenjeno.",
+  "hair_auto_done": "Prilagođeno: prosečno rastojanje od kože {a} → {b} mm. Poništi sa Ctrl+Z."
 }

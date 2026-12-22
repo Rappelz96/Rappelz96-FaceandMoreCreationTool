@@ -935,5 +935,9 @@
   "sm_nothing": "Nimic de schimbat: pielea este deja uniformă.",
   "sm_problem": "Nu a mers: {e}",
   "sm_info_tone": "Tonul pielii: pătare {a} → {b}",
-  "sm_info_shine": "Luciu: atenuat cu până la {a} trepte de luminozitate"
+  "sm_info_shine": "Luciu: atenuat cu până la {a} trepte de luminozitate",
+  "hair_auto_btn": "Ajustează automat (1 clic)",
+  "hair_auto_none": "Ajustarea automată nu este posibilă: distanța până la piele nu poate fi măsurată pentru acest grup.",
+  "hair_auto_fits": "Se potrivește deja bine pe cap: nimic nu a fost schimbat.",
+  "hair_auto_done": "Ajustat: distanța medie până la piele {a} → {b} mm. Anulare cu Ctrl+Z."
 }

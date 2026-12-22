@@ -935,5 +935,9 @@
   "sm_nothing": "Nav ko mainīt: āda jau ir vienmērīga.",
   "sm_problem": "Neizdevās: {e}",
   "sm_info_tone": "Ādas tonis: plankumainība {a} → {b}",
-  "sm_info_shine": "Spīdums: samazināts līdz pat {a} gaišuma pakāpēm"
+  "sm_info_shine": "Spīdums: samazināts līdz pat {a} gaišuma pakāpēm",
+  "hair_auto_btn": "Pielāgot automātiski (1 klikšķis)",
+  "hair_auto_none": "Automātiska pielāgošana nav iespējama: šīs grupas attālumu līdz ādai nevar izmērīt.",
+  "hair_auto_fits": "Jau labi pieguļ galvai: nekas nav mainīts.",
+  "hair_auto_done": "Pielāgots: vidējais attālums līdz ādai {a} → {b} mm. Atcelt ar Ctrl+Z."
 }

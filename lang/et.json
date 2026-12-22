@@ -935,5 +935,9 @@
   "sm_nothing": "Pole midagi muuta: nahk on juba ühtlane.",
   "sm_problem": "See ei õnnestunud: {e}",
   "sm_info_tone": "Nahatoon: laiguline {a} → {b}",
-  "sm_info_shine": "Läige: vähendatud kuni {a} heleduse astet"
+  "sm_info_shine": "Läige: vähendatud kuni {a} heleduse astet",
+  "hair_auto_btn": "Kohanda automaatselt (1 klõps)",
+  "hair_auto_none": "Automaatne sobitus pole võimalik: selle rühma kaugust nahast ei saa mõõta.",
+  "hair_auto_fits": "Istub juba hästi peas: midagi ei muudetud.",
+  "hair_auto_done": "Kohandatud: keskmine kaugus nahast {a} → {b} mm. Võta tagasi Ctrl+Z."
 }

@@ -935,5 +935,9 @@
   "sm_nothing": "Niets te wijzigen: de huid is al gelijkmatig.",
   "sm_problem": "Dat is niet gelukt: {e}",
   "sm_info_tone": "Huidtint: vlekkerigheid {a} → {b}",
-  "sm_info_shine": "Glans: gedempt met maximaal {a} helderheidsstappen"
+  "sm_info_shine": "Glans: gedempt met maximaal {a} helderheidsstappen",
+  "hair_auto_btn": "Automatisch aanpassen (1 klik)",
+  "hair_auto_none": "Automatisch aanpassen niet mogelijk: de afstand tot de huid is voor deze groep niet te meten.",
+  "hair_auto_fits": "Zit al goed op het hoofd: niets gewijzigd.",
+  "hair_auto_done": "Aangepast: gemiddelde afstand tot de huid {a} → {b} mm. Ongedaan maken met Ctrl+Z."
 }

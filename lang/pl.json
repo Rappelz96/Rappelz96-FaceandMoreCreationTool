@@ -935,5 +935,9 @@
   "sm_nothing": "Nie ma czego zmieniać: skóra jest już równa.",
   "sm_problem": "Nie udało się: {e}",
   "sm_info_tone": "Odcień skóry: plamistość {a} → {b}",
-  "sm_info_shine": "Połysk: przytłumiony o maks. {a} stopni jasności"
+  "sm_info_shine": "Połysk: przytłumiony o maks. {a} stopni jasności",
+  "hair_auto_btn": "Dopasuj automatycznie (1 klik)",
+  "hair_auto_none": "Automatyczne dopasowanie niemożliwe: odległości tej grupy od skóry nie da się zmierzyć.",
+  "hair_auto_fits": "Już dobrze przylega do głowy: nic nie zmieniono.",
+  "hair_auto_done": "Dopasowano: średnia odległość od skóry {a} → {b} mm. Cofnij: Ctrl+Z."
 }

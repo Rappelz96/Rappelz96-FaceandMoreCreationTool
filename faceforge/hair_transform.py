@@ -144,3 +144,51 @@ def entry(mesh, index, weights, adjust, pivot):
     for key, value in after.items():
         mesh.vertices[key] = value
     return [(mesh, before, after)]
+
+
+FIT_CAP = 0.010        # a gap larger than this counts as 10 mm (long hair hangs free on purpose)
+FIT_POINTS = 1500      # vertices per group used while searching
+
+
+def fit_cost(targets, adjust, pivot):
+    """Mean distance to the skin (capped at FIT_CAP) of the vertices that may move, over all targets.
+    A target is (vertices, index, weights, skin); the lower the cost, the closer the group sits to the head."""
+    total, count = 0.0, 0
+    for vertices, index, weights, skin in targets:
+        _before, after = apply(vertices, index, weights, adjust, pivot)
+        gap = skin_gap(after['position'][index, :3], skin)
+        if gap is None:
+            continue
+        movable = np.asarray(weights) > 1e-6
+        total += float(np.minimum(gap[movable], FIT_CAP).sum())
+        count += int(movable.sum())
+    return total / count if count else 0.0
+
+
+def auto_adjust(targets, pivot, rounds=4):
+    """One-click fit: the Adjust (inside LIMITS) that brings the free parts of the group closest to the skin.
+
+    targets: [(vertices, index, weights, skin)] with the weights from reach_weights(), so vertices on the skin
+    stay out of the search.  Returns ``(Adjust, {'before': cost, 'after': cost})`` in metres; the result is
+    never worse than the neutral adjustment.  Coordinate search, no randomness: the same input gives the same output."""
+    search = []
+    for vertices, index, weights, skin in targets:
+        index, weights = np.asarray(index), np.asarray(weights)
+        if len(index) > FIT_POINTS:
+            keep = np.linspace(0, len(index) - 1, FIT_POINTS).astype(int)
+            index, weights = index[keep], weights[keep]
+        search.append((vertices, index, weights, skin))
+    best = Adjust()
+    cost = start = fit_cost(search, best, pivot)
+    steps = {k: (hi - lo) / 4 for k, (lo, hi) in LIMITS.items()}
+    for _ in range(rounds):
+        for key in LIMITS:
+            for sign in (1, -1):
+                value = getattr(best, key) + sign * steps[key]
+                trial = Adjust(**{**best.__dict__, key: value}).clamped()
+                trial_cost = fit_cost(search, trial, pivot)
+                if trial_cost < cost - 1e-7:
+                    best, cost = trial, trial_cost
+                    break
+        steps = {k: v / 2 for k, v in steps.items()}
+    return best, {'before': start, 'after': cost}

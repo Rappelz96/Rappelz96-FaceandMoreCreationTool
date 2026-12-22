@@ -935,5 +935,9 @@
   "sm_nothing": "Nie je čo meniť: pleť je už vyrovnaná.",
   "sm_problem": "Nepodarilo sa: {e}",
   "sm_info_tone": "Odtieň pleti: škvrnitosť {a} → {b}",
-  "sm_info_shine": "Lesk: zmierený až o {a} stupňov jasu"
+  "sm_info_shine": "Lesk: zmierený až o {a} stupňov jasu",
+  "hair_auto_btn": "Upraviť automaticky (1 klik)",
+  "hair_auto_none": "Automatika nie je možná: vzdialenosť od pleti sa pri tejto skupine nedá zmerať.",
+  "hair_auto_fits": "Už dobre sedí na hlave: nič sa nezmenilo.",
+  "hair_auto_done": "Upravené: priemerná vzdialenosť od pleti {a} → {b} mm. Späť cez Ctrl+Z."
 }

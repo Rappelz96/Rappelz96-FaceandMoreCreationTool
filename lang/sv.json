@@ -935,5 +935,9 @@
   "sm_nothing": "Inget att ändra: huden är redan jämn.",
   "sm_problem": "Det gick inte: {e}",
   "sm_info_tone": "Hudton: fläckighet {a} → {b}",
-  "sm_info_shine": "Glans: dämpad med upp till {a} ljushetssteg"
+  "sm_info_shine": "Glans: dämpad med upp till {a} ljushetssteg",
+  "hair_auto_btn": "Anpassa automatiskt (1 klick)",
+  "hair_auto_none": "Automatik är inte möjlig: avståndet till huden går inte att mäta för den här gruppen.",
+  "hair_auto_fits": "Sitter redan bra på huvudet: inget ändrat.",
+  "hair_auto_done": "Anpassat: genomsnittligt avstånd till huden {a} → {b} mm. Ångra med Ctrl+Z."
 }

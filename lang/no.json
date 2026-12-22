@@ -935,5 +935,9 @@
   "sm_nothing": "Ingenting å endre: huden er allerede jevn.",
   "sm_problem": "Det gikk ikke: {e}",
   "sm_info_tone": "Hudtone: flekkethet {a} → {b}",
-  "sm_info_shine": "Glans: dempet med opptil {a} lysstyrketrinn"
+  "sm_info_shine": "Glans: dempet med opptil {a} lysstyrketrinn",
+  "hair_auto_btn": "Tilpass automatisk (1 klikk)",
+  "hair_auto_none": "Automatikk er ikke mulig: avstanden til huden kan ikke måles for denne gruppen.",
+  "hair_auto_fits": "Sitter allerede godt på hodet: ingenting endret.",
+  "hair_auto_done": "Tilpasset: gjennomsnittlig avstand til huden {a} → {b} mm. Angre med Ctrl+Z."
 }

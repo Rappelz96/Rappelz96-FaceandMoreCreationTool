@@ -935,5 +935,9 @@
   "sm_nothing": "Nada que cambiar: la piel ya es uniforme.",
   "sm_problem": "No ha funcionado: {e}",
   "sm_info_tone": "Tono de piel: manchas {a} → {b}",
-  "sm_info_shine": "Brillo: reducido hasta {a} niveles de luminosidad"
+  "sm_info_shine": "Brillo: reducido hasta {a} niveles de luminosidad",
+  "hair_auto_btn": "Ajustar automáticamente (1 clic)",
+  "hair_auto_none": "Ajuste automático no posible: no se puede medir la distancia a la piel de este grupo.",
+  "hair_auto_fits": "Ya encaja bien en la cabeza: no se ha cambiado nada.",
+  "hair_auto_done": "Ajustado: distancia media a la piel {a} → {b} mm. Deshacer con Ctrl+Z."
 }

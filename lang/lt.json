@@ -935,5 +935,9 @@
   "sm_nothing": "Nėra ką keisti: oda jau tolygi.",
   "sm_problem": "Nepavyko: {e}",
   "sm_info_tone": "Odos tonas: dėmėtumas {a} → {b}",
-  "sm_info_shine": "Blizgesys: sumažintas iki {a} šviesumo laipsnių"
+  "sm_info_shine": "Blizgesys: sumažintas iki {a} šviesumo laipsnių",
+  "hair_auto_btn": "Pritaikyti automatiškai (1 spustelėjimas)",
+  "hair_auto_none": "Automatinis pritaikymas negalimas: šios grupės atstumo iki odos išmatuoti nepavyksta.",
+  "hair_auto_fits": "Jau gerai priglunda prie galvos: nieko nepakeista.",
+  "hair_auto_done": "Pritaikyta: vidutinis atstumas iki odos {a} → {b} mm. Anuliuoti: Ctrl+Z."
 }

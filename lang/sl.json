@@ -935,5 +935,9 @@
   "sm_nothing": "Ni kaj spreminjati: koža je že enakomerna.",
   "sm_problem": "Ni uspelo: {e}",
   "sm_info_tone": "Ton kože: pegavost {a} → {b}",
-  "sm_info_shine": "Sijaj: zmanjšan do {a} stopenj svetlosti"
+  "sm_info_shine": "Sijaj: zmanjšan do {a} stopenj svetlosti",
+  "hair_auto_btn": "Prilagodi samodejno (1 klik)",
+  "hair_auto_none": "Samodejno prilagajanje ni mogoče: razdalje te skupine do kože ni mogoče izmeriti.",
+  "hair_auto_fits": "Že dobro sedi na glavi: nič ni spremenjeno.",
+  "hair_auto_done": "Prilagojeno: povprečna razdalja do kože {a} → {b} mm. Razveljavi s Ctrl+Z."
 }

@@ -935,5 +935,9 @@
   "sm_nothing": "Nada a alterar: a pele já é uniforme.",
   "sm_problem": "Não correu bem: {e}",
   "sm_info_tone": "Tom da pele: manchas {a} → {b}",
-  "sm_info_shine": "Brilho: reduzido até {a} níveis de luminosidade"
+  "sm_info_shine": "Brilho: reduzido até {a} níveis de luminosidade",
+  "hair_auto_btn": "Ajustar automaticamente (1 clique)",
+  "hair_auto_none": "Ajuste automático não possível: a distância à pele não pode ser medida neste grupo.",
+  "hair_auto_fits": "Já assenta bem na cabeça: nada foi alterado.",
+  "hair_auto_done": "Ajustado: distância média à pele {a} → {b} mm. Anular com Ctrl+Z."
 }
