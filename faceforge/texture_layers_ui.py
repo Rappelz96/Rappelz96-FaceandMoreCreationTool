@@ -118,6 +118,11 @@ class LayerStudio:
         path = tl.text_png(text or '', Path(__file__).resolve().parent.parent / 'cache' / 'text_layers')
         if path:
             self.add(path)
+            if self.layers and self.layers[-1].path == path:
+                self.layers[-1].scale = 0.45            # a script is wide: start small, the slider grows it
+                self.load_controls()
+                self.refresh()
+                self.history.record(self.layers)
 
     def add(self, path=None):
         path = path or filedialog.askopenfilename(parent=self.win, filetypes=[('PNG', '*.png')])
