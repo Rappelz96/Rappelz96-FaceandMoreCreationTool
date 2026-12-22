@@ -981,5 +981,8 @@
   "perf_view_balanced": "Subalansuotas (po sukimo ryškesnis)",
   "perf_view_best": "Aukščiausia kokybė (etapais)",
   "hs_loading": "Įkeliamos peržiūros … {a} / {b}",
-  "hs_calc": "Šukuosena dedama ant galvos …"
+  "hs_calc": "Šukuosena dedama ant galvos …",
+  "hs_add_folder": "Pridėti šukuosenų aplanką …",
+  "hs_scanning": "Skaitomas aplankas … {a} / {b}",
+  "hs_added": "{n} šukuosenų bibliotekoje"
 }

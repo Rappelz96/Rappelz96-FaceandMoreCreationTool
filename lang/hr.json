@@ -981,5 +981,8 @@
   "perf_view_balanced": "Uravnoteženo (oštrije nakon okretanja)",
   "perf_view_best": "Najviša kvaliteta (u koracima)",
   "hs_loading": "Učitavanje pregleda … {a} / {b}",
-  "hs_calc": "Frizura se postavlja na glavu …"
+  "hs_calc": "Frizura se postavlja na glavu …",
+  "hs_add_folder": "Dodaj mapu s frizurama …",
+  "hs_scanning": "Čitanje mape … {a} / {b}",
+  "hs_added": "{n} frizura u biblioteci"
 }

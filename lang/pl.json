@@ -981,5 +981,8 @@
   "perf_view_balanced": "Zrównoważony (ostrzejszy po obrocie)",
   "perf_view_best": "Najwyższa jakość (etapami)",
   "hs_loading": "Wczytywanie podglądów … {a} / {b}",
-  "hs_calc": "Fryzura jest nakładana na głowę …"
+  "hs_calc": "Fryzura jest nakładana na głowę …",
+  "hs_add_folder": "Dodaj folder z fryzurami …",
+  "hs_scanning": "Wczytywanie folderu … {a} / {b}",
+  "hs_added": "{n} fryzur w bibliotece"
 }

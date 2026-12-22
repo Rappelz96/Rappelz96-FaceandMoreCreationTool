@@ -981,5 +981,8 @@
   "perf_view_balanced": "Balansert (skarpere etter dreiing)",
   "perf_view_best": "Høyeste kvalitet (i trinn)",
   "hs_loading": "Laster inn forhåndsvisninger … {a} / {b}",
-  "hs_calc": "Frisyren settes på hodet …"
+  "hs_calc": "Frisyren settes på hodet …",
+  "hs_add_folder": "Legg til frisyremappe …",
+  "hs_scanning": "Leser mappe … {a} / {b}",
+  "hs_added": "{n} frisyrer i biblioteket"
 }

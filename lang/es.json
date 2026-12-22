@@ -981,5 +981,8 @@
   "perf_view_balanced": "Equilibrada (más nítida tras girar)",
   "perf_view_best": "Máxima calidad (renderizado por etapas)",
   "hs_loading": "Cargando vistas previas … {a} / {b}",
-  "hs_calc": "Colocando el peinado en la cabeza …"
+  "hs_calc": "Colocando el peinado en la cabeza …",
+  "hs_add_folder": "Añadir carpeta de peinados …",
+  "hs_scanning": "Leyendo carpeta … {a} / {b}",
+  "hs_added": "{n} peinados en la biblioteca"
 }

@@ -981,5 +981,8 @@
   "perf_view_balanced": "Tasakaalustatud (pärast pööramist teravam)",
   "perf_view_best": "Parim kvaliteet (etappidena)",
   "hs_loading": "Eelvaateid laaditakse … {a} / {b}",
-  "hs_calc": "Soeng pannakse peale …"
+  "hs_calc": "Soeng pannakse peale …",
+  "hs_add_folder": "Lisa soengute kaust …",
+  "hs_scanning": "Kausta loetakse … {a} / {b}",
+  "hs_added": "{n} soengut kogus"
 }

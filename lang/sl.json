@@ -981,5 +981,8 @@
   "perf_view_balanced": "Uravnoteženo (ostreje po vrtenju)",
   "perf_view_best": "Najvišja kakovost (po korakih)",
   "hs_loading": "Nalaganje predogledov … {a} / {b}",
-  "hs_calc": "Pričeska se namešča na glavo …"
+  "hs_calc": "Pričeska se namešča na glavo …",
+  "hs_add_folder": "Dodaj mapo s frizurami …",
+  "hs_scanning": "Branje mape … {a} / {b}",
+  "hs_added": "{n} pričesk v knjižnici"
 }

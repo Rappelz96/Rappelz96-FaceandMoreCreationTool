@@ -981,5 +981,8 @@
   "perf_view_balanced": "Echilibrat (mai clar după rotire)",
   "perf_view_best": "Calitate maximă (pe etape)",
   "hs_loading": "Se încarcă previzualizările … {a} / {b}",
-  "hs_calc": "Coafura este așezată pe cap …"
+  "hs_calc": "Coafura este așezată pe cap …",
+  "hs_add_folder": "Adaugă un dosar cu coafuri …",
+  "hs_scanning": "Se citește dosarul … {a} / {b}",
+  "hs_added": "{n} coafuri în bibliotecă"
 }

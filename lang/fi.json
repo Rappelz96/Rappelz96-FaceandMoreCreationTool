@@ -981,5 +981,8 @@
   "perf_view_balanced": "Tasapainoinen (kääntämisen jälkeen terävämpi)",
   "perf_view_best": "Paras laatu (vaiheittain)",
   "hs_loading": "Ladataan esikatseluja … {a} / {b}",
-  "hs_calc": "Kampausta sovitetaan päähän …"
+  "hs_calc": "Kampausta sovitetaan päähän …",
+  "hs_add_folder": "Lisää kampauskansio …",
+  "hs_scanning": "Luetaan kansiota … {a} / {b}",
+  "hs_added": "{n} kampausta kirjastossa"
 }

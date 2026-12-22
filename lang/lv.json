@@ -981,5 +981,8 @@
   "perf_view_balanced": "Sabalansēts (pēc pagriešanas skaidrāks)",
   "perf_view_best": "Augstākā kvalitāte (pa posmiem)",
   "hs_loading": "Priekšskatījumi tiek ielādēti … {a} / {b}",
-  "hs_calc": "Frizūra tiek uzlikta galvai …"
+  "hs_calc": "Frizūra tiek uzlikta galvai …",
+  "hs_add_folder": "Pievienot frizūru mapi …",
+  "hs_scanning": "Tiek lasīta mape … {a} / {b}",
+  "hs_added": "{n} frizūru bibliotēkā"
 }

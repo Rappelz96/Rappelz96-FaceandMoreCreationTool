@@ -981,5 +981,8 @@
   "perf_view_balanced": "Equilibrada (mais nítida após girar)",
   "perf_view_best": "Qualidade máxima (em etapas)",
   "hs_loading": "A carregar pré-visualizações … {a} / {b}",
-  "hs_calc": "A colocar o penteado na cabeça …"
+  "hs_calc": "A colocar o penteado na cabeça …",
+  "hs_add_folder": "Adicionar pasta de penteados …",
+  "hs_scanning": "A ler a pasta … {a} / {b}",
+  "hs_added": "{n} penteados na biblioteca"
 }

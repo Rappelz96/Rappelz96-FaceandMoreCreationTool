@@ -54,6 +54,7 @@ class HairSwapWindow:
         self.busy = False
         self.colour_names = {self.t('hair_cat_all'): '', **{self.t('ab_' + k): k for k in COLOUR_FILTERS}}
         self.colour_box = self.dropdown(bar, self.colour_names)
+        ttk.Button(bar, text=self.t('hs_add_folder'), command=self.add_folder).pack(side='right')
         self.chips = ttk.Frame(top)                 # one button per hairstyle category, with the number of styles
         self.chips.pack(fill='x', pady=(6, 0))
         self.chip_buttons = {}
@@ -133,6 +134,25 @@ class HairSwapWindow:
         self.page = 0
         self.draw()
 
+    def add_folder(self):
+        """Add more hairstyles to the library: read a folder of face folders in the background."""
+        if self.busy:
+            return
+        folder = filedialog.askdirectory(parent=self.win, title=self.t('hs_add_folder'))
+        if not folder:
+            return
+        self.busy = True
+        self.busy_state(self.t('hs_scanning', a=0, b=1), None)
+
+        def work():
+            try:
+                catalog.scan([folder], self.cache, merge=True, workers=4,
+                             progress=lambda a, b: self.queue.put(('scan', 0, a, b, False)))
+            except Exception:  # noqa: BLE001 (an unreadable folder just adds nothing)
+                pass
+            self.queue.put(('scan', 0, 0, 0, True))
+        threading.Thread(target=work, daemon=True).start()
+
     def count_chips(self):
         """Write the number of available styles on every category button (colour and search ignored)."""
         own = self.face_dir.name
@@ -181,6 +201,17 @@ class HairSwapWindow:
                         self.busy_state(self.t('hs_loading', a=done, b=total), done / total)
                 elif kind == 'preview':
                     self.preview_done(*data)
+                elif kind == 'scan':
+                    done, total, finished = data
+                    if finished:
+                        self.records = catalog.read_dict(self.cache / 'index.json')
+                        self.count_chips()
+                        self.busy_state('', False)
+                        self.busy = False
+                        self.info.configure(text=self.t('hs_added', n=len(self.records)))
+                        self.filter_changed()
+                    else:
+                        self.busy_state(self.t('hs_scanning', a=done, b=max(total, 1)), done / max(total, 1))
         except queue.Empty:
             pass
         if self.win.winfo_exists():

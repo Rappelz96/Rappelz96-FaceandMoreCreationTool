@@ -981,5 +981,8 @@
   "perf_view_balanced": "Vyvážené (po otočení ostřejší)",
   "perf_view_best": "Nejvyšší kvalita (po krocích)",
   "hs_loading": "Načítání náhledů … {a} / {b}",
-  "hs_calc": "Účes se nasazuje na hlavu …"
+  "hs_calc": "Účes se nasazuje na hlavu …",
+  "hs_add_folder": "Přidat složku s účesy …",
+  "hs_scanning": "Čtení složky … {a} / {b}",
+  "hs_added": "{n} účesů v knihovně"
 }

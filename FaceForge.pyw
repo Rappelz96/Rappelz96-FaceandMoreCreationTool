@@ -563,7 +563,7 @@ class App:
         self.tree.pack(side='left', fill='both', expand=True)
         sb.pack(side='left', fill='y')
         hsb.pack(side='bottom', fill='x')
-        self.tree.bind('<Double-1>', lambda e: self.edit_row())
+        self.tree.bind('<Double-1>', self.edit_row)
         self.tree.bind('<<TreeviewSelect>>', lambda e: self.show_preview())
         self.tree.bind('<Delete>', lambda e: self.remove_sel())
         menu = tk.Menu(self.tree, tearoff=False)
@@ -636,6 +636,17 @@ class App:
         self.base_var = tk.StringVar(value=self.t('base_auto') if self.cfg['base'] == 'auto' else self.cfg['base'])
         ttk.Combobox(opt, textvariable=self.base_var, width=11,
                      values=(self.t('base_auto'), '196381')).pack(side='left', padx=(2, 12))
+        # free team fields: the team ID (and name) typed here goes to the faces marked in the list
+        ttk.Label(opt, text=self.t('fteam_id')).pack(side='left')
+        self.team_id_var, self.team_name_var = tk.StringVar(), tk.StringVar()
+        team_id_entry = ttk.Entry(opt, textvariable=self.team_id_var, width=9)
+        team_id_entry.pack(side='left', padx=(2, 6))
+        ttk.Label(opt, text=self.t('fteam_name')).pack(side='left')
+        team_name_entry = ttk.Entry(opt, textvariable=self.team_name_var, width=18)
+        team_name_entry.pack(side='left', padx=(2, 4))
+        ttk.Button(opt, text=self.t('take'), width=8, command=self.apply_team_fields).pack(side='left', padx=(0, 12))
+        for entry in (team_id_entry, team_name_entry):
+            entry.bind('<Return>', lambda _e: self.apply_team_fields())
         from faceforge import photo_compare_ui
         photo_compare_ui.use_head = self.use_base_head
         opt = rows['hair']
@@ -1534,6 +1545,29 @@ class App:
         BatchPresetDialog(self.root, self.t, rows, ProfileStore(os.path.join(HERE, 'Data', 'editor-profiles.json')),
                           C_BG)
 
+    def apply_team_fields(self):
+        """Give the marked faces the team typed into the free Team-ID / name fields (an empty team removes it)."""
+        from faceforge import team_folders
+        items = [i for i in self.tree.selection() if str(self.rows[i].get('id', '')).isdigit()]
+        if not items:
+            messagebox.showinfo(APP_NAME, self.t('fteam_need_id'), parent=self.root)
+            return
+        team_id, team_name = self.team_id_var.get().strip(), self.team_name_var.get().strip()
+        if not team_folders.valid_team_id(team_id):
+            messagebox.showerror(APP_NAME, self.t('fteam_bad_id'), parent=self.root)
+            return
+        if team_id and not team_name:                       # a team already in use keeps its name
+            team_name = next((b for a, b in team_folders.known(self.face_teams()) if a == team_id and b), '')
+        try:
+            self._face_teams = team_folders.assign(self.TEAMS_FILE, [self.rows[i]['id'] for i in items], team_id, team_name)
+        except (OSError, ValueError) as error:
+            messagebox.showerror(APP_NAME, str(error), parent=self.root)
+            return
+        for item in items:
+            self.set_row(item)
+        self.log(self.t('fteam_removed', n=len(items)) if not (team_id or team_name)
+                 else self.t('fteam_set', n=len(items), team=team_folders.label({'id': team_id, 'name': team_name})))
+
     def assign_team(self):
         """Let the user type the team (ID and/or name) of the selected faces."""
         from faceforge import team_folders
@@ -1612,16 +1646,20 @@ class App:
             self.tree.delete(item)
         self.rows.clear()
 
-    def edit_row(self):
+    def edit_row(self, event=None):
         sel = self.tree.selection()
-        if sel:
-            self.find_player(sel[0])
+        if not sel:
+            return
+        if event is not None and self.tree.identify_column(event.x) == '#4':       # the team column: assign a team
+            self.assign_team()
+            return
+        self.find_player(sel[0])
 
     def find_player(self, item=None):
         item = item or (self.tree.selection() or [None])[0]
         dlg = tk.Toplevel(self.root)
         dlg.title(self.t('search_title'))
-        dlg.geometry('460x420')
+        dlg.geometry('460x500')
         dlg.transient(self.root)
         dlg.configure(bg=C_BG)
         ttk.Label(dlg, text=self.t('search_hint')).pack(anchor='w', padx=8, pady=(8, 2))
@@ -1632,6 +1670,30 @@ class App:
                         highlightthickness=1, highlightbackground=C_LINE, font=('Consolas', 10))
         lb.pack(fill='both', expand=True, padx=8, pady=6)
         hits = []
+        # the team of the player, next to the player ID: optional, typed here or picked from the teams already used
+        from faceforge import team_folders
+        teams = ttk.Frame(dlg)
+        teams.pack(fill='x', padx=8, pady=(0, 6))
+        team_id, team_name = tk.StringVar(), tk.StringVar()
+        ttk.Label(teams, text=self.t('fteam_id')).grid(row=0, column=0, sticky='w')
+        ttk.Label(teams, text=self.t('fteam_name')).grid(row=0, column=1, sticky='w', padx=(8, 0))
+        known = team_folders.known(self.face_teams())
+        id_box = ttk.Combobox(teams, textvariable=team_id, width=10, values=[a for a, _ in known if a])
+        id_box.grid(row=1, column=0, sticky='w')
+        name_box = ttk.Combobox(teams, textvariable=team_name, width=30, values=sorted({b for _, b in known if b}))
+        name_box.grid(row=1, column=1, sticky='ew', padx=(8, 0))
+        teams.columnconfigure(1, weight=1)
+
+        def known_team(_event=None):
+            for a, b in known:
+                if a and a == team_id.get().strip() and not team_name.get().strip():
+                    team_name.set(b)
+        id_box.bind('<<ComboboxSelected>>', known_team)
+        id_box.bind('<FocusOut>', known_team)
+        current = self.face_teams().get(str(self.rows[item]['id'])) if item and self.rows[item].get('id') else None
+        if current:
+            team_id.set(current['id'])
+            team_name.set(current['name'])
 
         def refresh(*_):
             hits[:] = search(self.players, q.get(), 200)
@@ -1647,6 +1709,16 @@ class App:
                 dlg.destroy()
                 return
             pid, name = hits[cur[0]]
+            new_id, new_name = team_id.get().strip(), team_name.get().strip()
+            if (new_id or new_name) and (current is None or (new_id, new_name) != (current['id'], current['name'])):
+                if not team_folders.valid_team_id(new_id):
+                    messagebox.showerror(APP_NAME, self.t('fteam_bad_id'), parent=dlg)
+                    return
+                try:
+                    self._face_teams = team_folders.assign(self.TEAMS_FILE, [str(pid)], new_id, new_name)
+                except (OSError, ValueError) as error:
+                    messagebox.showerror(APP_NAME, str(error), parent=dlg)
+                    return
             self.set_row(item, id=str(pid), name=name or self.rows[item]['name'], status=self.t('ready'))
             dlg.destroy()
         q.trace_add('write', refresh)

@@ -981,5 +981,8 @@
   "perf_view_balanced": "Gebalanceerd (scherper na het draaien)",
   "perf_view_best": "Hoogste kwaliteit (in stappen)",
   "hs_loading": "Voorbeelden laden … {a} / {b}",
-  "hs_calc": "Kapsel op het hoofd zetten …"
+  "hs_calc": "Kapsel op het hoofd zetten …",
+  "hs_add_folder": "Kapselmap toevoegen …",
+  "hs_scanning": "Map wordt gelezen … {a} / {b}",
+  "hs_added": "{n} kapsels in de bibliotheek"
 }

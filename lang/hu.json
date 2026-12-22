@@ -981,5 +981,8 @@
   "perf_view_balanced": "Kiegyensúlyozott (forgatás után élesebb)",
   "perf_view_best": "Legjobb minőség (lépésenként)",
   "hs_loading": "Előnézetek betöltése … {a} / {b}",
-  "hs_calc": "A frizura a fejre kerül …"
+  "hs_calc": "A frizura a fejre kerül …",
+  "hs_add_folder": "Frizuramappa hozzáadása …",
+  "hs_scanning": "Mappa beolvasása … {a} / {b}",
+  "hs_added": "{n} frizura a könyvtárban"
 }
