@@ -9,7 +9,7 @@ from .head import Part
 
 STEM = '__eyeball__'
 RADIUS = 0.0112            # m: about the radius of a real eyeball
-DEPTH = 0.0055             # m: the eyeball centre lies this far behind the lid edge
+DEPTH = 0.0065             # m: the eyeball centre lies this far behind the lid edge
 RAISE = 0.0065             # m: the bone sits a little below the middle of the eye opening
 SINK = 0.0040              # m: the eyeball sits this far behind the eye bone, so the lids close over it
 CAP = np.radians(105.0)    # how far round the sphere the cap reaches from the front pole
@@ -50,7 +50,7 @@ def texture(iris=IRIS, size=256):
     img *= (1.0 - 0.22 * np.clip((r - 0.62) / 0.38, 0, 1) ** 1.5)[..., None]          # darker towards the rim
     veins = rng.random((size, size)).astype(np.float32)
     img[..., 1:] -= (np.clip(veins - 0.985, 0, 1) * 900)[..., None] * np.array([0.5, 0.7], np.float32) * (r > 0.6)[..., None]
-    iris_r, pupil_r = 0.47, 0.19
+    iris_r, pupil_r = 0.52, 0.2         # iris diameter 11.7 mm on a 22.4 mm eyeball
     inside = r < iris_r
     fibres = 0.82 + 0.18 * np.sin(angle * 38 + rng.random() * 6) * np.sin(angle * 17 + 1.3)
     fibres = fibres.astype(np.float32)

@@ -137,13 +137,13 @@ class Scene:
                 # The shallow working view shares immutable geometry and cached textures.
                 head = copy(head)
                 head.parts = [part]
-            elif self.realistic_eyes:
+            elif getattr(self, "realistic_eyes", False):
                 from . import eyeballs
                 balls = self.eyeballs()
                 if balls:
                     head = copy(head)
                     head.parts = list(head.parts) + balls
-                    textures = {eyeballs.STEM: eyeballs.texture(self.iris)}
+                    textures = {eyeballs.STEM: eyeballs.texture(getattr(self, "iris", eyeballs.IRIS))}
             layers = 2 if any(not p.alpha_test for p in head.parts) else 0
             return Image.fromarray(head.render(size, rotation=rotation, frame=(center, mpp), textures=textures,
                                                     background=(38, 42, 48), light_dir=light, hair_layers=layers, rasterizer=rasterize_view)['image'])
