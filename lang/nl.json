@@ -746,5 +746,20 @@
   "tex_exported": "Geëxporteerd: {p}",
   "tex_imported": "Kopie geschreven: {p}\nHet origineel is niet gewijzigd.",
   "tex_size": "De PNG heeft een andere grootte: {e}",
-  "tex_note": "Kanalen worden ruw getoond als R/G/B/A, zonder interpretatie. Import schrijft alleen naar een kopie en alleen bij dezelfde grootte. Niet in het spel gecontroleerd."
+  "tex_note": "Kanalen worden ruw getoond als R/G/B/A, zonder interpretatie. Import schrijft alleen naar een kopie en alleen bij dezelfde grootte. Niet in het spel gecontroleerd.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Huidig",
+  "mini_new": "Nieuw",
+  "mini_zoom": "Zoom",
+  "mini_dx": "Verschuiven ←→",
+  "mini_dy": "Verschuiven ↑↓",
+  "mini_photo": "Foto kiezen …",
+  "mini_save": "Opslaan",
+  "mini_note": "256×256, DXT5 zoals voorheen. Een bestaand miniface wordt eerst als .backup bewaard. Niet in het spel gecontroleerd.",
+  "mini_none": "Nog geen miniface",
+  "mini_working": "Foto wordt geanalyseerd …",
+  "mini_nofaces": "Geen gezicht gevonden in de foto.",
+  "mini_saved": "Opgeslagen: {p}",
+  "mini_backup": "Back-up: {p}"
 }

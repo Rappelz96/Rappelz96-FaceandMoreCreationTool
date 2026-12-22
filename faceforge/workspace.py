@@ -138,6 +138,7 @@ class Workspace:
         self.selection_info = ttk.Label(right, wraplength=280, justify='left')
         self.selection_info.pack(fill='x', pady=4)
         ttk.Button(right, text=self.t('tex_btn'), command=self.open_texture_studio).pack(fill='x', pady=(0, 4))
+        ttk.Button(right, text=self.t('mini_btn'), command=self.open_miniface_studio).pack(fill='x', pady=(0, 4))
         self.build_adjust(right)
         self.info = tk.Text(right, wrap='word', state='disabled', width=30)
         self.info.pack(fill='both', expand=True)
@@ -839,6 +840,13 @@ class Workspace:
             return
         from .texture_studio_ui import TextureStudio
         self.studio = TextureStudio(self.win, self.t, self.folder, self.folder.parent / '_original' / self.folder.name)
+
+    def open_miniface_studio(self):
+        if getattr(self, 'mini_studio', None) is not None and self.mini_studio.win.winfo_exists():
+            self.mini_studio.win.lift()
+            return
+        from .miniface_studio_ui import MinifaceStudio
+        self.mini_studio = MinifaceStudio(self.win, self.t, self.folder.parent, self.folder.name)
 
     def texture_preview(self, _event):
         if self.scene and self.parts.curselection():

@@ -746,5 +746,20 @@
   "tex_exported": "Exportováno: {p}",
   "tex_imported": "Kopie zapsána: {p}\nOriginál nebyl změněn.",
   "tex_size": "PNG má jinou velikost: {e}",
-  "tex_note": "Kanály se zobrazují syrově jako R/G/B/A, bez výkladu. Import zapisuje jen do kopie a jen ve stejné velikosti. Ve hře neověřeno."
+  "tex_note": "Kanály se zobrazují syrově jako R/G/B/A, bez výkladu. Import zapisuje jen do kopie a jen ve stejné velikosti. Ve hře neověřeno.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Aktuální",
+  "mini_new": "Nový",
+  "mini_zoom": "Zoom",
+  "mini_dx": "Posun ←→",
+  "mini_dy": "Posun ↑↓",
+  "mini_photo": "Vybrat fotku …",
+  "mini_save": "Uložit",
+  "mini_note": "256×256, DXT5 jako dosud. Existující miniface se předtím zálohuje jako .backup. Ve hře neověřeno.",
+  "mini_none": "Zatím žádný miniface",
+  "mini_working": "Fotka se analyzuje …",
+  "mini_nofaces": "Na fotce nebyl nalezen obličej.",
+  "mini_saved": "Uloženo: {p}",
+  "mini_backup": "Záloha: {p}"
 }

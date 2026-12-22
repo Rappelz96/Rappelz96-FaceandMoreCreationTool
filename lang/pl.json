@@ -746,5 +746,20 @@
   "tex_exported": "Wyeksportowano: {p}",
   "tex_imported": "Kopia zapisana: {p}\nOryginał nie został zmieniony.",
   "tex_size": "PNG ma inny rozmiar: {e}",
-  "tex_note": "Kanały są pokazywane surowo jako R/G/B/A, bez interpretacji. Import zapisuje tylko do kopii i tylko w tym samym rozmiarze. Niesprawdzone w grze."
+  "tex_note": "Kanały są pokazywane surowo jako R/G/B/A, bez interpretacji. Import zapisuje tylko do kopii i tylko w tym samym rozmiarze. Niesprawdzone w grze.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Aktualny",
+  "mini_new": "Nowy",
+  "mini_zoom": "Powiększenie",
+  "mini_dx": "Przesuń ←→",
+  "mini_dy": "Przesuń ↑↓",
+  "mini_photo": "Wybierz zdjęcie …",
+  "mini_save": "Zapisz",
+  "mini_note": "256×256, DXT5 jak dotąd. Istniejący miniface jest wcześniej zapisywany jako .backup. Niesprawdzone w grze.",
+  "mini_none": "Brak minifejsa",
+  "mini_working": "Analiza zdjęcia …",
+  "mini_nofaces": "Na zdjęciu nie znaleziono twarzy.",
+  "mini_saved": "Zapisano: {p}",
+  "mini_backup": "Kopia zapasowa: {p}"
 }

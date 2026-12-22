@@ -746,5 +746,20 @@
   "tex_exported": "Eksportēts: {p}",
   "tex_imported": "Kopija ierakstīta: {p}\nOriģināls netika mainīts.",
   "tex_size": "PNG ir cits izmērs: {e}",
-  "tex_note": "Kanāli tiek rādīti neapstrādāti kā R/G/B/A, bez skaidrojuma. Imports raksta tikai kopijā un tikai tāda paša izmēra. Spēlē nepārbaudīts."
+  "tex_note": "Kanāli tiek rādīti neapstrādāti kā R/G/B/A, bez skaidrojuma. Imports raksta tikai kopijā un tikai tāda paša izmēra. Spēlē nepārbaudīts.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Pašreizējais",
+  "mini_new": "Jauns",
+  "mini_zoom": "Tālummaiņa",
+  "mini_dx": "Pārvietot ←→",
+  "mini_dy": "Pārvietot ↑↓",
+  "mini_photo": "Izvēlēties foto …",
+  "mini_save": "Saglabāt",
+  "mini_note": "256×256, DXT5 kā līdz šim. Esošais miniface vispirms tiek saglabāts kā .backup. Spēlē nepārbaudīts.",
+  "mini_none": "Vēl nav miniface",
+  "mini_working": "Foto tiek analizēts …",
+  "mini_nofaces": "Fotoattēlā seja nav atrasta.",
+  "mini_saved": "Saglabāts: {p}",
+  "mini_backup": "Rezerves kopija: {p}"
 }

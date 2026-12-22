@@ -746,5 +746,20 @@
   "tex_exported": "Exporterat: {p}",
   "tex_imported": "Kopia skriven: {p}\nOriginalet ändrades inte.",
   "tex_size": "PNG:n har en annan storlek: {e}",
-  "tex_note": "Kanaler visas råa som R/G/B/A utan tolkning. Import skriver bara i en kopia och bara i samma storlek. Inte verifierat i spelet."
+  "tex_note": "Kanaler visas råa som R/G/B/A utan tolkning. Import skriver bara i en kopia och bara i samma storlek. Inte verifierat i spelet.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Nuvarande",
+  "mini_new": "Ny",
+  "mini_zoom": "Zoom",
+  "mini_dx": "Flytta ←→",
+  "mini_dy": "Flytta ↑↓",
+  "mini_photo": "Välj foto …",
+  "mini_save": "Spara",
+  "mini_note": "256×256, DXT5 som tidigare. Ett befintligt miniface säkerhetskopieras först som .backup. Inte verifierat i spelet.",
+  "mini_none": "Inget miniface ännu",
+  "mini_working": "Fotot analyseras …",
+  "mini_nofaces": "Inget ansikte hittades i fotot.",
+  "mini_saved": "Sparat: {p}",
+  "mini_backup": "Säkerhetskopia: {p}"
 }

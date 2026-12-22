@@ -746,5 +746,20 @@
   "tex_exported": "Dışa aktarıldı: {p}",
   "tex_imported": "Kopya yazıldı: {p}\nOrijinal değiştirilmedi.",
   "tex_size": "PNG farklı boyutta: {e}",
-  "tex_note": "Kanallar yorumlanmadan ham R/G/B/A olarak gösterilir. İçe aktarma yalnızca kopyaya ve yalnızca aynı boyutta yazar. Oyunda doğrulanmadı."
+  "tex_note": "Kanallar yorumlanmadan ham R/G/B/A olarak gösterilir. İçe aktarma yalnızca kopyaya ve yalnızca aynı boyutta yazar. Oyunda doğrulanmadı.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Mevcut",
+  "mini_new": "Yeni",
+  "mini_zoom": "Yakınlaştırma",
+  "mini_dx": "Kaydır ←→",
+  "mini_dy": "Kaydır ↑↓",
+  "mini_photo": "Fotoğraf seç …",
+  "mini_save": "Kaydet",
+  "mini_note": "256×256, DXT5 daha önceki gibi. Mevcut miniface önce .backup olarak yedeklenir. Oyunda doğrulanmadı.",
+  "mini_none": "Henüz miniface yok",
+  "mini_working": "Fotoğraf analiz ediliyor …",
+  "mini_nofaces": "Fotoğrafta yüz bulunamadı.",
+  "mini_saved": "Kaydedildi: {p}",
+  "mini_backup": "Yedek: {p}"
 }

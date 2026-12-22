@@ -746,5 +746,20 @@
   "tex_exported": "Exportat: {p}",
   "tex_imported": "Copie scrisă: {p}\nOriginalul nu a fost modificat.",
   "tex_size": "PNG-ul are altă dimensiune: {e}",
-  "tex_note": "Canalele sunt afișate brut ca R/G/B/A, fără interpretare. Importul scrie doar într-o copie și doar la aceeași dimensiune. Neverificat în joc."
+  "tex_note": "Canalele sunt afișate brut ca R/G/B/A, fără interpretare. Importul scrie doar într-o copie și doar la aceeași dimensiune. Neverificat în joc.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Curent",
+  "mini_new": "Nou",
+  "mini_zoom": "Zoom",
+  "mini_dx": "Mută ←→",
+  "mini_dy": "Mută ↑↓",
+  "mini_photo": "Alege fotografia …",
+  "mini_save": "Salvează",
+  "mini_note": "256×256, DXT5 ca până acum. Un miniface existent este salvat mai întâi ca .backup. Neverificat în joc.",
+  "mini_none": "Încă niciun miniface",
+  "mini_working": "Se analizează fotografia …",
+  "mini_nofaces": "Nu s-a găsit nicio față în fotografie.",
+  "mini_saved": "Salvat: {p}",
+  "mini_backup": "Copie de siguranță: {p}"
 }

@@ -746,5 +746,20 @@
   "tex_exported": "Viety: {p}",
   "tex_imported": "Kopio kirjoitettu: {p}\nAlkuperäistä ei muutettu.",
   "tex_size": "PNG:n koko on eri: {e}",
-  "tex_note": "Kanavat näytetään raakoina R/G/B/A ilman tulkintaa. Tuonti kirjoittaa vain kopioon ja vain samassa koossa. Ei vahvistettu pelissä."
+  "tex_note": "Kanavat näytetään raakoina R/G/B/A ilman tulkintaa. Tuonti kirjoittaa vain kopioon ja vain samassa koossa. Ei vahvistettu pelissä.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Nykyinen",
+  "mini_new": "Uusi",
+  "mini_zoom": "Zoom",
+  "mini_dx": "Siirrä ←→",
+  "mini_dy": "Siirrä ↑↓",
+  "mini_photo": "Valitse kuva …",
+  "mini_save": "Tallenna",
+  "mini_note": "256×256, DXT5 kuten ennenkin. Olemassa oleva miniface varmuuskopioidaan ensin .backup-tiedostoksi. Ei vahvistettu pelissä.",
+  "mini_none": "Ei vielä minifacea",
+  "mini_working": "Kuvaa analysoidaan …",
+  "mini_nofaces": "Kuvasta ei löytynyt kasvoja.",
+  "mini_saved": "Tallennettu: {p}",
+  "mini_backup": "Varmuuskopio: {p}"
 }

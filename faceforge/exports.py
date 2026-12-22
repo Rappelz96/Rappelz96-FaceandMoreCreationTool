@@ -17,19 +17,28 @@ from pesfmt.ftex import DXT5, _dds_header, encode_dxt
 MINI_SIZE = 256
 
 
-def miniface(photo, L, size=MINI_SIZE):
-    """RGBA miniface (PIL) from an RGB uint8 photo and its landmarks L."""
+def cutout(photo):
+    """Alpha mask (uint8, photo size) of the person; the slow part, so callers can keep it."""
     from .hairmatch import _segment
     photo = np.ascontiguousarray(np.asarray(photo)[..., :3], np.uint8)
     ph, pw = photo.shape[:2]
     lab = _segment(photo)
     if lab.shape != (ph, pw):
         lab = np.asarray(Image.fromarray(lab.astype(np.uint8)).resize((pw, ph), Image.NEAREST))
-    alpha = (lab > 0).astype(np.uint8) * 255
+    return (lab > 0).astype(np.uint8) * 255
+
+
+def miniface(photo, L, size=MINI_SIZE, alpha=None, zoom=1.0, dx=0.0, dy=0.0):
+    """RGBA miniface (PIL) from an RGB uint8 photo and its landmarks L.
+
+    zoom > 1 shows less around the head, dx/dy move the frame (in shares of the frame size)."""
+    photo = np.ascontiguousarray(np.asarray(photo)[..., :3], np.uint8)
+    if alpha is None:
+        alpha = cutout(photo)
     fh = float(np.linalg.norm(L[10, :2] - L[152, :2]))
-    cx = float(L[1, 0])
-    top = float(L[10, 1]) - 0.75 * fh            # room for the hair
-    side = 2.4 * fh                              # head and shoulders
+    side = 2.4 * fh / zoom                       # head and shoulders
+    cx = float(L[1, 0]) + dx * side
+    top = float(L[10, 1]) - 0.75 * fh / zoom + dy * side   # room for the hair
     box = (int(round(cx - side / 2)), int(round(top)), int(round(cx + side / 2)), int(round(top + side)))
     rgba = Image.fromarray(np.dstack([photo, alpha]), 'RGBA')
     # outside the photo stays transparent
@@ -45,11 +54,15 @@ def miniface(photo, L, size=MINI_SIZE):
     return Image.fromarray(arr, 'RGBA')
 
 
+def dds_bytes(im):
+    return _dds_header(encode_dxt(im, DXT5), im.width, im.height, DXT5)
+
+
 def write_miniface(photo, L, out_root, pid):
     d = os.path.join(out_root, 'minifaces')
     os.makedirs(d, exist_ok=True)
     im = miniface(photo, L)
     path = os.path.join(d, 'player_%s.dds' % pid)
     with open(path, 'wb') as f:
-        f.write(_dds_header(encode_dxt(im, DXT5), im.width, im.height, DXT5))
+        f.write(dds_bytes(im))
     return path

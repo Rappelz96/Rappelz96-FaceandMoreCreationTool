@@ -746,5 +746,20 @@
   "tex_exported": "Izvoženo: {p}",
   "tex_imported": "Kopija zapisana: {p}\nOriginal ni spremenjen.",
   "tex_size": "PNG ima drugo velikost: {e}",
-  "tex_note": "Kanali so prikazani surovo kot R/G/B/A, brez razlage. Uvoz piše samo v kopijo in samo v enaki velikosti. V igri ni preverjeno."
+  "tex_note": "Kanali so prikazani surovo kot R/G/B/A, brez razlage. Uvoz piše samo v kopijo in samo v enaki velikosti. V igri ni preverjeno.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Trenutni",
+  "mini_new": "Nov",
+  "mini_zoom": "Povečava",
+  "mini_dx": "Premik ←→",
+  "mini_dy": "Premik ↑↓",
+  "mini_photo": "Izberi fotografijo …",
+  "mini_save": "Shrani",
+  "mini_note": "256×256, DXT5 kot doslej. Obstoječi miniface se najprej shrani kot .backup. V igri ni preverjeno.",
+  "mini_none": "Še ni minifacea",
+  "mini_working": "Analiza fotografije …",
+  "mini_nofaces": "Na fotografiji ni najdenega obraza.",
+  "mini_saved": "Shranjeno: {p}",
+  "mini_backup": "Varnostna kopija: {p}"
 }

@@ -746,5 +746,20 @@
   "tex_exported": "Eksportuota: {p}",
   "tex_imported": "Kopija įrašyta: {p}\nOriginalas nepakeistas.",
   "tex_size": "PNG kitokio dydžio: {e}",
-  "tex_note": "Kanalai rodomi neapdoroti kaip R/G/B/A, be aiškinimo. Importas rašo tik į kopiją ir tik to paties dydžio. Žaidime nepatikrinta."
+  "tex_note": "Kanalai rodomi neapdoroti kaip R/G/B/A, be aiškinimo. Importas rašo tik į kopiją ir tik to paties dydžio. Žaidime nepatikrinta.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Dabartinis",
+  "mini_new": "Naujas",
+  "mini_zoom": "Mastelis",
+  "mini_dx": "Perkelti ←→",
+  "mini_dy": "Perkelti ↑↓",
+  "mini_photo": "Pasirinkti nuotrauką …",
+  "mini_save": "Įrašyti",
+  "mini_note": "256×256, DXT5 kaip anksčiau. Esamas miniface pirmiausia išsaugomas kaip .backup. Žaidime nepatikrinta.",
+  "mini_none": "Dar nėra miniface",
+  "mini_working": "Analizuojama nuotrauka …",
+  "mini_nofaces": "Nuotraukoje veido nerasta.",
+  "mini_saved": "Įrašyta: {p}",
+  "mini_backup": "Atsarginė kopija: {p}"
 }

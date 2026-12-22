@@ -746,5 +746,20 @@
   "tex_exported": "Eksporditud: {p}",
   "tex_imported": "Koopia kirjutatud: {p}\nOriginaali ei muudetud.",
   "tex_size": "PNG-l on teine suurus: {e}",
-  "tex_note": "Kanaleid näidatakse toorelt kui R/G/B/A, ilma tõlgendamata. Import kirjutab ainult koopiasse ja ainult sama suurusega. Mängus kontrollimata."
+  "tex_note": "Kanaleid näidatakse toorelt kui R/G/B/A, ilma tõlgendamata. Import kirjutab ainult koopiasse ja ainult sama suurusega. Mängus kontrollimata.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Praegune",
+  "mini_new": "Uus",
+  "mini_zoom": "Suum",
+  "mini_dx": "Nihuta ←→",
+  "mini_dy": "Nihuta ↑↓",
+  "mini_photo": "Vali foto …",
+  "mini_save": "Salvesta",
+  "mini_note": "256×256, DXT5 nagu varem. Olemasolevast minifacest tehakse enne .backup-koopia. Mängus kontrollimata.",
+  "mini_none": "Minifacet veel pole",
+  "mini_working": "Fotot analüüsitakse …",
+  "mini_nofaces": "Fotolt ei leitud nägu.",
+  "mini_saved": "Salvestatud: {p}",
+  "mini_backup": "Varukoopia: {p}"
 }

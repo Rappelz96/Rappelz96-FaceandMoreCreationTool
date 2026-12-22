@@ -746,5 +746,20 @@
   "tex_exported": "Esportato: {p}",
   "tex_imported": "Copia scritta: {p}\nL'originale non è stato modificato.",
   "tex_size": "Il PNG ha una dimensione diversa: {e}",
-  "tex_note": "I canali sono mostrati grezzi come R/G/B/A, senza interpretazione. L'importazione scrive solo in una copia e solo con la stessa dimensione. Non verificato nel gioco."
+  "tex_note": "I canali sono mostrati grezzi come R/G/B/A, senza interpretazione. L'importazione scrive solo in una copia e solo con la stessa dimensione. Non verificato nel gioco.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Attuale",
+  "mini_new": "Nuovo",
+  "mini_zoom": "Zoom",
+  "mini_dx": "Sposta ←→",
+  "mini_dy": "Sposta ↑↓",
+  "mini_photo": "Scegli foto …",
+  "mini_save": "Salva",
+  "mini_note": "256×256, DXT5 come prima. Un miniface esistente viene prima salvato come .backup. Non verificato nel gioco.",
+  "mini_none": "Nessun miniface",
+  "mini_working": "Analisi della foto …",
+  "mini_nofaces": "Nessun volto trovato nella foto.",
+  "mini_saved": "Salvato: {p}",
+  "mini_backup": "Backup: {p}"
 }

@@ -746,5 +746,20 @@
   "tex_exported": "Exportálva: {p}",
   "tex_imported": "Másolat kiírva: {p}\nAz eredeti nem változott.",
   "tex_size": "A PNG mérete eltér: {e}",
-  "tex_note": "A csatornák nyersen jelennek meg R/G/B/A-ként, értelmezés nélkül. Az import csak másolatba ír, és csak azonos méretben. Játékban nem ellenőrizve."
+  "tex_note": "A csatornák nyersen jelennek meg R/G/B/A-ként, értelmezés nélkül. Az import csak másolatba ír, és csak azonos méretben. Játékban nem ellenőrizve.",
+  "mini_title": "Miniface {id}",
+  "mini_btn": "Miniface …",
+  "mini_current": "Jelenlegi",
+  "mini_new": "Új",
+  "mini_zoom": "Nagyítás",
+  "mini_dx": "Eltolás ←→",
+  "mini_dy": "Eltolás ↑↓",
+  "mini_photo": "Fotó választása …",
+  "mini_save": "Mentés",
+  "mini_note": "256×256, DXT5 a korábbiak szerint. A meglévő minifacet előbb .backup néven menti. Játékban nem ellenőrizve.",
+  "mini_none": "Még nincs miniface",
+  "mini_working": "Fotó elemzése …",
+  "mini_nofaces": "A fotón nem található arc.",
+  "mini_saved": "Mentve: {p}",
+  "mini_backup": "Biztonsági mentés: {p}"
 }
