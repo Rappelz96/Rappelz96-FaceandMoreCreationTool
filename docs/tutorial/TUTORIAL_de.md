@@ -156,3 +156,10 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Ladefortschritt und OK:** Beim Laden der Vorschauen und beim Berechnen zeigen ein Balken im Fenster und in der Statusleiste der 3D-Seite den Fortschritt. „OK“ schreibt die gewählte Frisur in eine Kopie und schließt das Fenster; das Original bleibt unverändert.
 - **Team im Face-Editor:** In der Karte „Grundlage“ tippst du Team-ID und Team-Name und klickst „Übernehmen“ – das gilt für die markierten Faces. Im Fenster „Spieler suchen“ steht das Team neben der Spieler-ID; Doppelklick auf die Spalte „Team“ öffnet „Team zuweisen“.
 - **Befehle und Hilfe im 3D-Fenster:** Der Knopf „Hilfe und Befehle“ ist immer sichtbar. Du kannst z. B. „Haut wärmer“, „Ohren größer“, „Mund breiter“, „Augen näher“, „Haut angleichen“ oder „Haar tauschen“ eintippen. „Automatisch anpassen“ funktioniert mit einem Klick, auch ohne Auswahl.
+
+## 17. Neu in Version 0.70 (in Arbeit)
+
+- **Ebenen-Studio:** Mit den Knöpfen ↶ und ↷ (oder Strg+Z / Strg+Y) machst du Änderungen rückgängig und stellst sie wieder her; ▲ und ▼ ändern die Reihenfolge der Ebenen.
+- **UV-Ansicht:** Das Häkchen „UV“ legt die Dreiecke des Kopfmodells über die Textur, so siehst du, wo ein Tattoo oder eine Narbe auf dem Kopf landet. Unter der Liste stehen Größe, Format und Mip-Stufen der Textur.
+- **3D live:** Mit „3D live“ siehst du die Ebenen sofort im 3D-Kopf. Beim Schließen des Fensters oder Abhaken springt die Vorschau zurück auf das gespeicherte Gesicht.
+- **Prüfung vor dem Schreiben:** „Anwenden“ meldet unsichtbare, komplett transparente oder außerhalb der Textur liegende Ebenen und schreibt nur in eine Kopie; das Original bleibt unverändert.

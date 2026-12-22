@@ -77,3 +77,10 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Progression et OK :** pendant le chargement des aperçus et le calcul d’une coiffure, une barre dans la fenêtre et dans la barre d’état de la page 3D montre l’avancement. « OK » écrit la coiffure choisie dans une copie et ferme la fenêtre ; l’original reste inchangé.
 - **Équipe dans l’éditeur de visages :** dans la carte « Base », saisissez l’ID et le nom de l’équipe puis cliquez sur « Prendre » – cela s’applique aux visages sélectionnés. Dans « Chercher un joueur », l’équipe est à côté de l’ID ; un double-clic sur la colonne « Équipe » ouvre « Attribuer une équipe ».
 - **Commandes et aide dans la fenêtre 3D :** le bouton « Aide et commandes » est toujours visible. Tapez par ex. « peau plus chaude », « oreilles plus grandes », « bouche plus large », « yeux plus proches », « accorder la peau » ou « changer les cheveux ». « Ajuster automatiquement » fonctionne en un clic, même sans sélection.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

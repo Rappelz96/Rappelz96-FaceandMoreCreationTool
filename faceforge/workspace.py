@@ -937,7 +937,17 @@ class Workspace:
             self.layer_studio.win.lift()
             return
         from .texture_layers_ui import LayerStudio
-        self.layer_studio = LayerStudio(self.win, self.t, self.folder)
+        self.layer_studio = LayerStudio(self.win, self.t, self.folder, on_preview=self.preview_texture)
+
+    def preview_texture(self, stem, image):
+        """Live 3D preview of an edited texture (PIL RGBA, full size); None goes back to the saved face."""
+        if image is None:
+            self.scene_factory = None
+            self.refresh()
+            return
+        import numpy as np
+        folder, array = self.folder, np.asarray(image.convert('RGBA'), np.float32)
+        self.set_draft(lambda: Scene(folder, texture_overrides={stem: array}))
 
     def open_skin_color(self):
         if getattr(self, 'skin_color', None) is not None and self.skin_color.win.winfo_exists():

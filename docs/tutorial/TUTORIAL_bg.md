@@ -77,3 +77,10 @@ Miniface е малката снимка на играча (състав, кар�
 - **Напредък и OK:** докато се зареждат прегледите и докато се изчислява прическа, лента в прозореца и в лентата за състояние на 3D страницата показва напредъка. „OK“ записва избраната прическа в копие и затваря прозореца; оригиналът не се променя.
 - **Отбор в редактора на лица:** в картата „Основа“ въведи ID и име на отбора и натисни „Приемане“ – важи за маркираните лица. В „Търсене на играч“ отборът е до ID на играча; двоен клик върху колоната „Отбор“ отваря „Задаване на отбор“.
 - **Команди и помощ в 3D прозореца:** бутонът „Помощ и команди“ е винаги видим. Напиши например „по-топла кожа“, „по-големи уши“, „по-широка уста“, „очи по-близо“, „изравни кожата“ или „смени косата“. „Автоматично напасване“ работи с един клик и без избор.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

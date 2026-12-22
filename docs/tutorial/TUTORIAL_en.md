@@ -156,3 +156,10 @@ Please report feedback and bugs as an issue on GitHub.
 - **Loading progress and OK:** while previews load and while a style is computed, a bar in the window and in the status line of the 3D page shows the progress. "OK" writes the chosen hairstyle into a copy and closes the window; the original stays unchanged.
 - **Team in the Face Editor:** in the "Base" card type the team ID and team name and click "Take" – it applies to the marked faces. In "Find player" the team sits next to the player ID; double-clicking the "Team" column opens "Assign team".
 - **Commands and help in the 3D window:** the "Help and commands" button is always visible. Type e.g. "warmer skin", "bigger ears", "wider mouth", "eyes closer", "match skin" or "swap hair". "Fit automatically" works with one click, also without a selection.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

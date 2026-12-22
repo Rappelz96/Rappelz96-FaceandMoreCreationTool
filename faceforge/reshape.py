@@ -37,6 +37,8 @@ EXPRESSION_ZONE = JAW + CHEEKS + NOSE_WINGS
 EXPRESSION_DAMPING = 0.75   # at full expression the zone keeps a quarter of its movement
 MAX_TOTAL_MOVE = 0.045      # m: no face is pushed further than this from the donor head
 MIN_PASS_CAP = 0.004
+SMILE_WIDENING = 0.22     # a full smile makes the mouth about this much wider than at rest (measured on photos)
+MOUTH_SCALE_LIMIT = 0.15  # the neutral mouth width may differ at most this much from the donor's
 
 
 def expression_strength(L):
@@ -270,16 +272,28 @@ def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002,
         lips = P3[[i for i in LIPS_OUTER if not np.isnan(P3[i, 0])]]
         centre, width = lips.mean(0), float(np.linalg.norm(P3[61] - P3[291]))
         mouth_hold = (centre, width, min(1.0, expression * 1.3))
+        # the smile widens the mouth in the photo: take over the width the mouth has at rest (photo width taken back by the
+        # smile) instead of keeping the donor's, so the mouth still fits the person
+        photo_ratio = np.linalg.norm(L[61, :2] - L[291, :2]) / (np.linalg.norm(L[234, :2] - L[454, :2]) + 1e-6)
+        donor_ratio = width / (float(np.linalg.norm(P3[234] - P3[454])) + 1e-9) if not np.isnan(P3[[234, 454]]).any() else 0
+        if donor_ratio > 0:
+            scale = photo_ratio / (1 + SMILE_WIDENING * expression) / donor_ratio
+            mouth_scale = float(np.clip(scale, 1 - MOUTH_SCALE_LIMIT, 1 + MOUTH_SCALE_LIMIT)) - 1
+            mouth_hold = mouth_hold + (mouth_scale,)
 
     def field(pts):
         pts = np.asarray(pts, np.float64)
         t = np.clip((pts[:, 1] - fade_bottom) / (fade_top - fade_bottom), 0, 1)
         out = rbf_eval(model, pts) * (t * t * (3 - 2 * t))[:, None]
         if mouth_hold is not None:
-            centre, width, amount = mouth_hold
+            centre, width, amount = mouth_hold[:3]
             d = np.linalg.norm((pts - centre) * np.array([1.0, 1.6, 0.8]), axis=1) / width
             u = np.clip((d - 0.6) / 0.9, 0, 1)
-            out = out * (1 - amount * (1 - u * u * (3 - 2 * u)))[:, None]
+            inside = 1 - u * u * (3 - 2 * u)
+            out = out * (1 - amount * inside)[:, None]
+            if len(mouth_hold) > 3:                                    # neutral mouth width: stretch sideways round the mouth
+                out = out.copy()
+                out[:, 0] += mouth_hold[3] * (pts[:, 0] - centre[0]) * inside
         return out
     return field
 

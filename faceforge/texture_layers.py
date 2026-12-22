@@ -5,6 +5,7 @@ because what that channel means (mask, specular, ...) differs per texture and is
 The result is written through Texture Studio's import into a copy of the face, never into the original."""
 import json
 import tempfile
+import dataclasses
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -132,8 +133,83 @@ def apply_to_copy(face_dir, stem, layers, destination):
     source = texture_studio.texture_dir(face_dir) / (stem + '.ftex')
     base = Ftex.read(source).image().convert('RGBA')
     images = {l.path: load_png(l.path) for l in layers}
+    problems = validate(layers, base.size, images)
+    if problems:
+        raise ValueError('; '.join(problems))
     result = render(base, layers, images)
     with tempfile.TemporaryDirectory(prefix='faceforge-layers-') as scratch:
         png = Path(scratch) / 'composite.png'
         result.save(png)
         return texture_studio.import_png(face_dir, stem, png, destination)
+
+
+class History:
+    """Undo/redo for a layer list: snapshots of the whole list (layers are small), newest last."""
+
+    LIMIT = 100
+
+    def __init__(self, layers=()):
+        self.states = [self._copy(layers)]
+        self.index = 0
+
+    @staticmethod
+    def _copy(layers):
+        return [dataclasses.replace(l) for l in layers]
+
+    def record(self, layers):
+        """Store the current layers as a new step; returns False when nothing changed since the last step."""
+        snapshot = self._copy(layers)
+        if snapshot == self.states[self.index]:
+            return False
+        del self.states[self.index + 1:]
+        self.states.append(snapshot)
+        if len(self.states) > self.LIMIT:
+            del self.states[0]
+        self.index = len(self.states) - 1
+        return True
+
+    def can_undo(self):
+        return self.index > 0
+
+    def can_redo(self):
+        return self.index < len(self.states) - 1
+
+    def undo(self):
+        if self.can_undo():
+            self.index -= 1
+        return self._copy(self.states[self.index])
+
+    def redo(self):
+        if self.can_redo():
+            self.index += 1
+        return self._copy(self.states[self.index])
+
+
+def move(layers, index, direction):
+    """Move layer `index` up (-1, towards the bottom of the stack) or down; returns its new index."""
+    target = index + direction
+    if 0 <= index < len(layers) and 0 <= target < len(layers):
+        layers[index], layers[target] = layers[target], layers[index]
+        return target
+    return index
+
+
+def validate(layers, size, images):
+    """Problems that would make an export useless; an empty list means the layers can be applied."""
+    problems = []
+    if not any(l.enabled and l.opacity > 0 for l in layers):
+        problems.append('no visible layer')
+    for l in layers:
+        if l.blend not in BLENDS:
+            problems.append(f'{Path(l.path).name}: unknown blend mode')
+        if not l.enabled or l.opacity <= 0:
+            continue
+        if l.path not in images:
+            problems.append(f'{Path(l.path).name}: image missing')
+            continue
+        moved, (left, top) = place(images[l.path], l, size)
+        if left >= size[0] or top >= size[1] or left + moved.width <= 0 or top + moved.height <= 0:
+            problems.append(f'{Path(l.path).name}: lies completely outside the texture')
+        elif not np.asarray(moved)[..., 3].any():
+            problems.append(f'{Path(l.path).name}: fully transparent')
+    return problems

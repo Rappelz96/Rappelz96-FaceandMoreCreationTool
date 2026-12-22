@@ -77,3 +77,10 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Progreso y OK:** mientras se cargan las vistas previas y se calcula un peinado, una barra en la ventana y en la barra de estado de la página 3D muestra el progreso. «OK» escribe el peinado elegido en una copia y cierra la ventana; el original no cambia.
 - **Equipo en el editor de caras:** en la tarjeta «Base» escribe el ID y el nombre del equipo y pulsa «Aceptar»: vale para las caras marcadas. En «Buscar jugador» el equipo está junto al ID; doble clic en la columna «Equipo» abre «Asignar equipo».
 - **Comandos y ayuda en la ventana 3D:** el botón «Ayuda y comandos» está siempre visible. Escribe p. ej. «piel más cálida», «orejas más grandes», «boca más ancha», «ojos más juntos», «igualar piel» o «cambiar pelo». «Ajustar automáticamente» funciona con un clic, también sin selección.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

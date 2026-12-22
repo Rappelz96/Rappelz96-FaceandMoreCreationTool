@@ -77,3 +77,10 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Progres și OK:** cât timp se încarcă previzualizările și se calculează o coafură, o bară în fereastră și în bara de stare a paginii 3D arată progresul. „OK” scrie coafura aleasă într-o copie și închide fereastra; originalul rămâne neschimbat.
 - **Echipă în editorul de fețe:** în cardul „Bază” scrie ID-ul și numele echipei și apasă „Preia” – se aplică fețelor marcate. În „Caută jucător” echipa este lângă ID; dublu clic pe coloana „Echipă” deschide „Atribuie echipă”.
 - **Comenzi și ajutor în fereastra 3D:** butonul „Ajutor și comenzi” este mereu vizibil. Scrie de ex. „piele mai caldă”, „urechi mai mari”, „gură mai lată”, „ochi mai aproape”, „potrivește pielea” sau „schimbă părul”. „Potrivire automată” funcționează cu un clic, și fără selecție.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

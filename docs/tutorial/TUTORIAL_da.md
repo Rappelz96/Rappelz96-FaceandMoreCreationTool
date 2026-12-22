@@ -77,3 +77,10 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Indlæsning og OK:** mens forhåndsvisninger indlæses og en frisure beregnes, viser en bjælke i vinduet og i statuslinjen på 3D-siden fremdriften. „OK“ skriver den valgte frisure i en kopi og lukker vinduet; originalen ændres ikke.
 - **Hold i ansigtseditoren:** i kortet „Grundlag“ skriver du hold-ID og holdnavn og klikker „Tag“ – det gælder de markerede ansigter. I „Find spiller“ står holdet ved siden af spiller-ID’et; dobbeltklik på kolonnen „Hold“ åbner „Tildel hold“.
 - **Kommandoer og hjælp i 3D-vinduet:** knappen „Hjælp og kommandoer“ er altid synlig. Skriv fx „varmere hud“, „større ører“, „bredere mund“, „øjne tættere“, „match hud“ eller „skift hår“. „Tilpas automatisk“ virker med ét klik, også uden markering.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

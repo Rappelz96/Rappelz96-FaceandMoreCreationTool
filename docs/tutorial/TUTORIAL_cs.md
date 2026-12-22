@@ -77,3 +77,10 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Průběh načítání a OK:** při načítání náhledů a výpočtu účesu ukazuje průběh lišta v okně i ve stavovém řádku 3D stránky. „OK“ zapíše vybraný účes do kopie a okno zavře; originál se nemění.
 - **Tým v editoru obličejů:** v kartě „Základ“ napiš ID a název týmu a klikni na „Použít“ – platí pro označené obličeje. V „Hledat hráče“ je tým vedle ID hráče; dvojklik na sloupec „Tým“ otevře „Přiřadit tým“.
 - **Příkazy a nápověda v 3D okně:** tlačítko „Nápověda a příkazy“ je vždy vidět. Napiš např. „teplejší pleť“, „větší uši“, „širší ústa“, „oči blíž“, „sladit pleť“ nebo „vyměnit vlasy“. „Přizpůsobit automaticky“ funguje jedním kliknutím i bez výběru.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

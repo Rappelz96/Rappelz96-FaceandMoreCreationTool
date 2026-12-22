@@ -77,3 +77,10 @@
 - **Прогрес і OK:** поки завантажуються превʼю і розраховується зачіска, смуга у вікні та в рядку стану 3D-сторінки показує прогрес. «OK» записує обрану зачіску в копію і закриває вікно; оригінал не змінюється.
 - **Команда в редакторі облич:** у картці «Основа» введіть ID і назву команди та натисніть «Прийняти» – це стосується позначених облич. У «Пошуку гравця» команда стоїть поруч з ID; подвійний клік по стовпцю «Команда» відкриває «Призначити команду».
 - **Команди і довідка у вікні 3D:** кнопка «Довідка і команди» завжди видна. Введіть, наприклад, «шкіра тепліша», «вуха більші», «рот ширший», «очі ближче», «підігнати шкіру» або «замінити волосся». «Підігнати автоматично» працює одним кліком, навіть без вибору.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

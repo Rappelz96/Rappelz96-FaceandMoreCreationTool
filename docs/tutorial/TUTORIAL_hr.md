@@ -77,3 +77,10 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Napredak i OK:** dok se pregledi učitavaju i frizura računa, traka u prozoru i u statusnoj traci 3D stranice prikazuje napredak. „OK“ zapisuje odabranu frizuru u kopiju i zatvara prozor; original ostaje nepromijenjen.
 - **Momčad u uređivaču lica:** u kartici „Osnova“ upiši ID i naziv momčadi i klikni „Preuzmi“ – vrijedi za označena lica. U „Traži igrača“ momčad je pored ID-a igrača; dvoklik na stupac „Momčad“ otvara „Dodijeli momčad“.
 - **Naredbe i pomoć u 3D prozoru:** gumb „Pomoć i naredbe“ uvijek je vidljiv. Upiši npr. „toplija koža“, „veće uši“, „šira usta“, „oči bliže“, „uskladi kožu“ ili „zamijeni kosu“. „Prilagodi automatski“ radi jednim klikom, i bez odabira.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

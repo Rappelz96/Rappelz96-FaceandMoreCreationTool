@@ -77,3 +77,10 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Voortgang en OK:** tijdens het laden van voorbeelden en het berekenen van een kapsel toont een balk in het venster en in de statusbalk van de 3D-pagina de voortgang. „OK” schrijft het gekozen kapsel in een kopie en sluit het venster; het origineel blijft ongewijzigd.
 - **Team in de gezichtseditor:** typ in de kaart „Basis” de team-ID en teamnaam en klik op „Overnemen” – dit geldt voor de gemarkeerde gezichten. In „Speler zoeken” staat het team naast de speler-ID; dubbelklik op de kolom „Team” opent „Team toewijzen”.
 - **Commando’s en hulp in het 3D-venster:** de knop „Hulp en commando’s” is altijd zichtbaar. Typ bijv. „warmere huid”, „grotere oren”, „bredere mond”, „ogen dichterbij”, „huid afstemmen” of „haar wisselen”. „Automatisch aanpassen” werkt met één klik, ook zonder selectie.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

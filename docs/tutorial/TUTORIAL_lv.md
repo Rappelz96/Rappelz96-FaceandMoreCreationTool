@@ -77,3 +77,10 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Progress un OK:** kamēr tiek ielādēti priekšskatījumi un aprēķināta frizūra, josla logā un 3D lapas statusa joslā rāda progresu. „OK“ ieraksta izvēlēto frizūru kopijā un aizver logu; oriģināls nemainās.
 - **Komanda seju redaktorā:** kartītē „Pamats“ ieraksti komandas ID un nosaukumu un noklikšķini „Pārņemt“ – attiecas uz atzīmētajām sejām. Logā „Meklēt spēlētāju“ komanda ir blakus spēlētāja ID; dubultklikšķis uz kolonnas „Komanda“ atver „Piešķirt komandu“.
 - **Komandas un palīdzība 3D logā:** poga „Palīdzība un komandas“ vienmēr ir redzama. Ieraksti, piemēram, „siltāka āda“, „lielākas ausis“, „platāka mute“, „acis tuvāk“, „saskaņot ādu“ vai „mainīt matus“. „Pielāgot automātiski“ darbojas ar vienu klikšķi arī bez atlases.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

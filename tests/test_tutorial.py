@@ -40,6 +40,7 @@ class TourTests(unittest.TestCase):
             for _page, chapter in TOUR:
                 self.assertIn(chapter, numbers, path.name)
             self.assertIn(16, numbers, path.name)       # "New in version 0.69.1"
+            self.assertIn(17, numbers, path.name)       # "New in version 0.70"
 
 
 if __name__ == '__main__':

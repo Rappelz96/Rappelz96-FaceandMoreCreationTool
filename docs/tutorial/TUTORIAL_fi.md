@@ -77,3 +77,10 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Latauksen eteneminen ja OK:** esikatselujen latauksen ja kampauksen laskennan aikana palkki ikkunassa ja 3D-sivun tilarivillä näyttää etenemisen. „OK“ kirjoittaa valitun kampauksen kopioon ja sulkee ikkunan; alkuperäinen ei muutu.
 - **Joukkue kasvoeditorissa:** „Perusta“-kortissa kirjoita joukkueen tunnus ja nimi ja napsauta „Ota käyttöön“ – koskee valittuja kasvoja. „Etsi pelaaja“ -ikkunassa joukkue on pelaajan tunnuksen vieressä; kaksoisnapsautus „Joukkue“-sarakkeessa avaa „Anna joukkue“.
 - **Komennot ja ohje 3D-ikkunassa:** „Ohje ja komennot“ -painike näkyy aina. Kirjoita esim. „lämpimämpi iho“, „isommat korvat“, „leveämpi suu“, „silmät lähemmäs“, „sovita iho“ tai „vaihda hiukset“. „Sovita automaattisesti“ toimii yhdellä napsautuksella ilman valintaakin.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

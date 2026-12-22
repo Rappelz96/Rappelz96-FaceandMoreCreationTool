@@ -77,3 +77,10 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Innlasting og OK:** mens forhåndsvisninger lastes og en frisyre beregnes, viser en linje i vinduet og i statuslinjen på 3D-siden fremdriften. «OK» skriver den valgte frisyren til en kopi og lukker vinduet; originalen endres ikke.
 - **Lag i ansiktsredigereren:** i kortet «Grunnlag» skriver du lag-ID og lagnavn og klikker «Ta med» – gjelder de markerte ansiktene. I «Finn spiller» står laget ved siden av spiller-ID-en; dobbeltklikk på kolonnen «Lag» åpner «Tildel lag».
 - **Kommandoer og hjelp i 3D-vinduet:** knappen «Hjelp og kommandoer» er alltid synlig. Skriv f.eks. «varmere hud», «større ører», «bredere munn», «øyne nærmere», «tilpass hud» eller «bytt hår». «Tilpass automatisk» virker med ett klikk, også uten markering.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

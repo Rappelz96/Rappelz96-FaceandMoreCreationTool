@@ -77,3 +77,10 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Postęp i OK:** podczas wczytywania podglądów i obliczania fryzury pasek w oknie i na pasku stanu strony 3D pokazuje postęp. „OK” zapisuje wybraną fryzurę do kopii i zamyka okno; oryginał pozostaje bez zmian.
 - **Drużyna w edytorze twarzy:** w karcie „Podstawa” wpisz ID i nazwę drużyny i kliknij „Zastosuj” – dotyczy zaznaczonych twarzy. W „Szukaj gracza” drużyna stoi obok ID gracza; dwukrotne kliknięcie kolumny „Drużyna” otwiera „Przypisz drużynę”.
 - **Polecenia i pomoc w oknie 3D:** przycisk „Pomoc i polecenia” jest zawsze widoczny. Wpisz np. „cieplejsza skóra”, „większe uszy”, „szersze usta”, „oczy bliżej”, „dopasuj skórę” lub „zamień włosy”. „Dopasuj automatycznie” działa jednym kliknięciem, także bez zaznaczenia.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

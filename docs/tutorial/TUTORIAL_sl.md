@@ -77,3 +77,10 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Napredek in OK:** med nalaganjem predogledov in izračunom pričeske vrstica v oknu in v vrstici stanja 3D strani kaže napredek. „OK“ zapiše izbrano pričesko v kopijo in zapre okno; izvirnik ostane nespremenjen.
 - **Ekipa v urejevalniku obrazov:** v kartici „Osnova“ vpiši ID in ime ekipe ter klikni „Prevzemi“ – velja za označene obraze. V „Poišči igralca“ je ekipa ob ID-ju igralca; dvoklik na stolpec „Ekipa“ odpre „Dodeli ekipo“.
 - **Ukazi in pomoč v 3D oknu:** gumb „Pomoč in ukazi“ je vedno viden. Vpiši npr. „toplejša koža“, „večja ušesa“, „širša usta“, „oči bližje“, „uskladi kožo“ ali „zamenjaj lase“. „Samodejno prilagodi“ deluje z enim klikom, tudi brez izbire.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)

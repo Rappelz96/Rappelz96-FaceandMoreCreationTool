@@ -77,3 +77,10 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Betöltés és OK:** az előnézetek betöltésekor és a frizura kiszámításakor egy sáv az ablakban és a 3D oldal állapotsorában mutatja az előrehaladást. Az „OK” a választott frizurát másolatba írja és bezárja az ablakot; az eredeti nem változik.
 - **Csapat az arcszerkesztőben:** az „Alap” kártyán írd be a csapat azonosítóját és nevét, majd kattints az „Átvétel” gombra – a kijelölt arcokra érvényes. A „Játékos keresése” ablakban a csapat a játékosazonosító mellett áll; a „Csapat” oszlopra duplán kattintva megnyílik a „Csapat hozzárendelése”.
 - **Parancsok és súgó a 3D ablakban:** a „Súgó és parancsok” gomb mindig látszik. Írd be pl. „melegebb bőr”, „nagyobb fülek”, „szélesebb száj”, „szemek közelebb”, „bőr illesztése” vagy „haj cseréje”. Az „Automatikus igazítás” egy kattintással, kijelölés nélkül is működik.
+
+## 17. New in version 0.70 (in progress)
+
+- **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
+- **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
+- **3D live:** "3D live" shows the layers on the 3D head at once. Closing the window or unticking it returns the preview to the saved face.
+- **Check before writing:** "Apply" reports invisible, fully transparent or off-texture layers and writes only into a copy; the original stays unchanged. (Text in this chapter is English in languages that have no translation yet.)
