@@ -1,3 +1,8 @@
+# v0.69.2 (Stable Release)
+
+- Neu: Grafikkarte auch für Interpolation und Texturen, realistische Augen in der 3D-Vorschau, Frisuren-Fenster mit Kategorien/Ladefortschritt/OK/Ordner hinzufügen, Team-ID-Felder im Face-Editor, Tutorial-Kapitel 16 und Rundgang (27 Sprachen), Hauptfenster ohne Scrollen.
+- New: graphics card also for interpolation and textures, realistic eyes in the 3D preview, hairstyle window with categories/progress/OK/add folder, team ID fields in the Face Editor, tutorial chapter 16 and guided tour (27 languages), main window without scrolling.
+
 # v0.69.1 (Stable Release)
 
 - Neu: schärfere 3D-Ansicht (Nachrendern in Stufen, Einstellung Schnell/Ausgewogen/Höchste Qualität), optionale Grafikkarten-Beschleunigung (moderngl, CPU-Rückfall), Hilfe-Knopf und elf neue Befehle, Ein-Klick-Anpassung immer verfügbar, Hautton aus dem Foto, Foto-Details, flache Glanzkarte, Hauptfenster ohne Scrollen.

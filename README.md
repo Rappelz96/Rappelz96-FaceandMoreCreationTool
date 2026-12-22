@@ -1,6 +1,11 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.69.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.69.2** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.69.2
+
+- Grafikkarte für die ganze 3D-Darstellung, realistische Augen in der Vorschau, Frisuren-Fenster mit Kategorien, Team-ID im Face-Editor, Tutorial-Rundgang.
+- Details: Release-Notes-v0.69.2.md.
 
 ## Neu in V 0.69.1
 

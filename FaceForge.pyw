@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.69.1'
+VERSION = '0.69.2'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -1527,7 +1527,8 @@ class App:
         if window is not None and window.win.winfo_exists():
             window.win.lift()
             return
-        self._tutorial = TutorialWindow(self.root, self.t, self.cfg.get('lang', 'en'), C_BG, C_TEXT, C_GLOW, C_PANEL)
+        self._tutorial = TutorialWindow(self.root, self.t, self.cfg.get('lang', 'en'), C_BG, C_TEXT, C_GLOW, C_PANEL,
+                                        goto=self.sidebar.show)
 
     def apply_profile_to_selected(self):
         """Apply a saved editor profile to the selected faces (faceforge.batch_preset)."""
