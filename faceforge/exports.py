@@ -44,6 +44,24 @@ def keep_person(alpha, point, gap=6):
     return np.where(np.asarray(mask) == 128, alpha, 0).astype(np.uint8)
 
 
+def clean_edges(photo, alpha, erode=1, band=4):
+    """Remove the background halo at the cut-out edge: shrink the mask by `erode` pixels and give the remaining
+    edge band (`band` pixels) the colour of the nearest inner pixels instead of the mixed edge colour."""
+    photo = np.asarray(photo)[..., :3].astype(np.float32)
+    mask = Image.fromarray(((np.asarray(alpha) > 0) * 255).astype(np.uint8))
+    if erode:
+        mask = mask.filter(ImageFilter.MinFilter(2 * erode + 1))
+    inner = np.asarray(mask.filter(ImageFilter.MinFilter(2 * band + 1)), np.float32) / 255.0
+    outer = np.asarray(mask) > 0
+    radius = band * 1.5
+    weight = np.asarray(Image.fromarray((inner * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius)), np.float32) / 255.0
+    channels = [np.asarray(Image.fromarray(np.clip(photo[..., c] * inner, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius)), np.float32) for c in range(3)]
+    fill = np.dstack([c / np.maximum(weight, 1e-3) for c in channels])
+    edge = (outer & (inner < 0.5) & (weight > 0.25))[..., None]
+    out = np.where(edge, np.clip(fill, 0, 255), photo).astype(np.uint8)
+    return out, (np.asarray(mask) > 0).astype(np.uint8) * np.asarray(alpha)
+
+
 def miniface(photo, L, size=MINI_SIZE, alpha=None, zoom=1.0, dx=0.0, dy=0.0):
     """RGBA miniface (PIL) from an RGB uint8 photo and its landmarks L.
 
@@ -52,6 +70,7 @@ def miniface(photo, L, size=MINI_SIZE, alpha=None, zoom=1.0, dx=0.0, dy=0.0):
     if alpha is None:
         alpha = cutout(photo)
     alpha = keep_person(alpha, L[1, :2])
+    photo, alpha = clean_edges(photo, alpha)
     fh = float(np.linalg.norm(L[10, :2] - L[152, :2]))
     side = 2.4 * fh / zoom                       # head and shoulders
     cx = float(L[1, 0]) + dx * side
