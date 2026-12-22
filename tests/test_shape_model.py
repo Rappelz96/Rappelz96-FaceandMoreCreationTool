@@ -24,12 +24,13 @@ class ShapeModelTests(unittest.TestCase):
         got = model.shape(model.project(model.mean.reshape(-1, 3)) + dc)
         self.assertLess(np.abs(got - target).max(), 0.05)
 
-    def test_prior_shrinks_move(self):
+    def test_prior_holds_back_rare_directions(self):
         base, mode, model = self.make()
         ids = np.arange(50)
-        t = base + 1.5 * mode
-        free = np.linalg.norm(model.fit_delta(base, ids, t, prior=0.0))
-        held = np.linalg.norm(model.fit_delta(base, ids, t, prior=50.0))
+        rare = model.basis[-1].reshape(-1, 3)                  # direction in which real heads differ least
+        t = model.mean.reshape(-1, 3) + 0.5 * rare
+        free = np.linalg.norm(model.fit_delta(model.mean.reshape(-1, 3), ids, t, prior=0.0))
+        held = np.linalg.norm(model.fit_delta(model.mean.reshape(-1, 3), ids, t, prior=50.0))
         self.assertLess(held, free)
 
 
