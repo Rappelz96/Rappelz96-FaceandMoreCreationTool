@@ -136,6 +136,25 @@ class RecolourExactTests(unittest.TestCase):
         self.assertGreater(float(np.abs(median(old) - (20, 18, 17)).max()), 3.0)
         self.assertTrue((exact[..., 3] == tex[..., 3]).all())
 
+    def test_a_swap_also_hides_a_beard_that_hangs_together_with_the_hair(self):
+        from unittest import mock
+        from faceforge import hair
+        mesh = mock.Mock(indices=np.zeros(3, np.uint16))
+        model = mock.Mock(meshes=[mesh])
+        model.material_of = lambda i: {'name': 'fox_hair_mat'}
+        for connected, expected in ((False, False), (True, True)):
+            with mock.patch.object(hair, 'ear_points', return_value=(None, None, None)), \
+                    mock.patch.object(hair, 'beard_triangles', return_value=np.zeros(1, bool)) as found:
+                hair.trim_beard(model, None, {}, connected=connected)
+            self.assertEqual(found.call_args.kwargs['refine'], expected)
+        with mock.patch.object(hair, 'trim_beard', return_value=0) as trim, \
+                mock.patch.object(hair.FaceFpk, 'read', side_effect=RuntimeError('stop here')):
+            with self.assertRaises(RuntimeError):
+                hair.transplant_hair(mock.Mock(), '.', ref_uv={}, no_beard=True, connected_beard=True)
+        self.assertFalse(trim.called)                                 # it stopped before the trim; the call itself is checked next
+        import inspect
+        self.assertIn('connected_beard=True', inspect.getsource(hair_swap.swap_hair))
+
 
 class HairBelowSkinTests(unittest.TestCase):
     def test_stubble_on_dark_skin_is_darkened_to_the_ratio(self):

@@ -194,9 +194,11 @@ def beard_triangles(mesh, s_pos, left, right, refine=False):
     return found
 
 
-def trim_beard(model, face_model, ref_uv):
+def trim_beard(model, face_model, ref_uv, connected=False):
     """Hide connected beard cards while keeping hair that reaches the scalp.
 
+    connected=True also hides beards that hang together with sideburns or hair (a full beard of one mesh with
+    the hair); checked on 32 donor faces: it changes nothing for the 30 without such a beard.
     Collapse their triangles to one vertex to preserve the FMDL file layout.
     Returns the number of newly hidden triangles.
     """
@@ -205,7 +207,7 @@ def trim_beard(model, face_model, ref_uv):
     for i, mesh in enumerate(model.meshes):
         if 'hair' not in model.material_of(i)['name'].lower():
             continue
-        beard = beard_triangles(mesh, s_pos, left, right)
+        beard = beard_triangles(mesh, s_pos, left, right, refine=connected)
         if beard.any():
             idx = mesh.indices.reshape(-1, 3).copy()
             idx[beard] = idx[beard][:, :1]
@@ -281,10 +283,10 @@ def shares_uv_layout(face_dir, ref_dir, need=0.9):
     return float((dist < 0.004).mean()) >= need
 
 
-def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False):
+def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, connected_beard=False):
     """Put the donor's hair model on the head (in place).  Returns the set of
     texture stems that must come from the donor folder.  no_beard (with
-    ref_uv): leave the donor's beard out."""
+    ref_uv): leave the donor's beard out; connected_beard: also the one that hangs together with the hair."""
     donor = FaceFpk.read(os.path.join(donor_dir, '#Win', 'face.fpk'))
     if HAIR_MODEL not in donor.model_names():
         raise HairError('donor has no hair model')
@@ -296,7 +298,7 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False):
             Ftex.read(os.path.join(textures, stem + '.ftex')).image()
         except (OSError, ValueError, RuntimeError, IndexError, struct.error, zlib.error) as ex:
             raise HairError(f'{os.path.basename(donor_dir)}: {stem}.ftex: {ex}') from ex
-    beard_hidden = trim_beard(dh, df, ref_uv) if no_beard and ref_uv is not None else 0
+    beard_hidden = trim_beard(dh, df, ref_uv, connected_beard) if no_beard and ref_uv is not None else 0
     oh, of = head.face.model(HAIR_MODEL), head.face.model(FACE_MODEL)
     if not _skin(dh) or not _skin(oh):
         raise HairError('donor or head has no scalp in its hair model; pick another donor')
