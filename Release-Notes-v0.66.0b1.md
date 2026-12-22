@@ -1,4 +1,4 @@
-# FaceForge v0.66.0b1 – Beta 1 (Complete 3D Studio, erste Stufe)
+# Rappelz96 FaceandMore CreationTool v0.66.0b1 – Beta 1 (Complete 3D Studio, erste Stufe)
 
 **Dies ist eine Beta.** Im Spiel bestätigt (Face 125831): Augen-Achsen X/Y, Textur-Import des Textur-Studios, Miniface-Datei. Alles andere ist getestet, aber **nicht im Spiel geprüft**.
 
@@ -21,7 +21,7 @@
 ## Installation
 - **Einstellungen → FaceForge-Updates**. Vorher Faces sichern.
 
-# FaceForge v0.66.0b1 – Beta 1 (Complete 3D Studio, first stage)
+# Rappelz96 FaceandMore CreationTool v0.66.0b1 – Beta 1 (Complete 3D Studio, first stage)
 
 **This is a beta.** Verified in game (face 125831): eye axes X/Y, the Texture Studio's texture import, the miniface file. Everything else is tested but **not verified in game**.
 
