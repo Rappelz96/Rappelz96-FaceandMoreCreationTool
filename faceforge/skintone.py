@@ -361,6 +361,7 @@ def smooth_skin(texture, ref_uv, strength=0.6, sigma=7.0, light=0.35):
 
 
 EYE_DETAIL_KEEP = 0.35    # share of the ring's own fine lightness detail that stays (lid creases)
+EYE_GAP = (0.075, 0.03, 0.075)   # half width, half height, drop below the brow point (texture units)
 EYE_REACH = 0.95          # ring radius as a multiple of RING_RADIUS
 
 
@@ -401,7 +402,14 @@ def calm_eye_rings(texture, ref_uv, strength=1.0):
     target = fill.copy()
     target[..., 0] = fill[..., 0] + EYE_DETAIL_KEEP * detail
     dark = np.clip((0.45 * typical - lab[..., 0]) / (0.10 * typical + 1e-3), 0.0, 1.0)      # lashes, pupil, iris
-    weight = (ring * strength * (1.0 - dark))[..., None]
+    # the lid gap (eyeball, lashes) is left exactly as it is: an ellipse round each eye opening, soft edge
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32) / np.array([h, w], np.float32)[:, None, None]
+    gap = np.zeros((h, w), np.float32)
+    for key in ('brow_r', 'brow_l'):
+        u, v = ref_uv[key]
+        d = np.hypot((xx - u) / EYE_GAP[0], (yy - (v + EYE_GAP[2])) / EYE_GAP[1])
+        gap = np.maximum(gap, np.clip((1.35 - d) / 0.35, 0.0, 1.0))
+    weight = (ring * strength * (1.0 - dark) * (1.0 - gap))[..., None]
     out = lab * (1 - weight) + target * weight
     changed = float(np.abs(out - lab)[..., 0].max())
     rgba[..., :3] = np.clip(_unlab(out) * 255.0 + 0.5, 0, 255).astype(np.uint8)
