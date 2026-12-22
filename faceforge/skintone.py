@@ -361,7 +361,7 @@ def smooth_skin(texture, ref_uv, strength=0.6, sigma=7.0, light=0.35):
 
 
 EYE_DETAIL_KEEP = 0.35    # share of the ring's own fine lightness detail that stays (lid creases)
-EYE_REACH = 1.15          # ring radius as a multiple of RING_RADIUS
+EYE_REACH = 0.95          # ring radius as a multiple of RING_RADIUS
 
 
 def calm_eye_rings(texture, ref_uv, strength=1.0):
@@ -400,8 +400,8 @@ def calm_eye_rings(texture, ref_uv, strength=1.0):
     detail = lab[..., 0] - _blur(lab[..., 0], 3.0 * w / 1024.0)
     target = fill.copy()
     target[..., 0] = fill[..., 0] + EYE_DETAIL_KEEP * detail
-    dark = np.clip((0.45 * typical - lab[..., 0]) / (0.20 * typical + 1e-3), 0.0, 1.0)      # lashes, brow hair
-    weight = (ring * strength * (1.0 - 0.8 * dark))[..., None]
+    dark = np.clip((0.45 * typical - lab[..., 0]) / (0.10 * typical + 1e-3), 0.0, 1.0)      # lashes, pupil, iris
+    weight = (ring * strength * (1.0 - dark))[..., None]
     out = lab * (1 - weight) + target * weight
     changed = float(np.abs(out - lab)[..., 0].max())
     rgba[..., :3] = np.clip(_unlab(out) * 255.0 + 0.5, 0, 255).astype(np.uint8)
