@@ -141,6 +141,7 @@ class Workspace:
         ttk.Button(right, text=self.t('lay_btn'), command=self.open_layer_studio).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('sc_btn'), command=self.open_skin_color).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('hs_btn'), command=self.open_hair_swap).pack(fill='x', pady=(0, 4))
+        ttk.Button(right, text=self.t('cmp_btn'), command=self.open_photo_compare).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('mini_btn'), command=self.open_miniface_studio).pack(fill='x', pady=(0, 4))
         self.build_adjust(right)
         self.info = tk.Text(right, wrap='word', state='disabled', width=30)
@@ -864,6 +865,13 @@ class Workspace:
             return
         from .hair_swap_ui import HairSwapWindow
         self.hair_swap = HairSwapWindow(self.win, self.t, self.folder)
+
+    def open_photo_compare(self):
+        if getattr(self, 'photo_compare', None) is not None and self.photo_compare.win.winfo_exists():
+            self.photo_compare.win.lift()
+            return
+        from .photo_compare_ui import PhotoCompareWindow
+        self.photo_compare = PhotoCompareWindow(self.win, self.t, self.folder)
 
     def open_miniface_studio(self):
         if getattr(self, 'mini_studio', None) is not None and self.mini_studio.win.winfo_exists():

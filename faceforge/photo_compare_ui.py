@@ -1,0 +1,102 @@
+"""Window: compare a face photo with the 3D head of the open face (side by side or cross-fade, plus the proportions)."""
+import queue
+import threading
+import tkinter as tk
+from pathlib import Path
+from tkinter import filedialog, ttk
+
+from PIL import Image, ImageTk
+
+from . import photo_compare as pc
+
+VIEW = 400
+SIDE = 340
+PHOTO_TYPES = (('*.png *.jpg *.jpeg *.webp *.bmp', '*.png *.jpg *.jpeg *.webp *.bmp'),)
+
+
+class PhotoCompareWindow:
+    def __init__(self, parent, translate, face_dir):
+        self.t, self.face_dir = translate, Path(face_dir)
+        self.win = tk.Toplevel(parent)
+        self.win.title(self.t('cmp_title'))
+        self.win.transient(parent)
+        self.result = None
+        self.shown = None
+        self.busy = False
+        self.done = queue.Queue()
+        self.win.after(100, self.poll)
+        bar = ttk.Frame(self.win, padding=8)
+        bar.pack(fill='x')
+        ttk.Button(bar, text=self.t('cmp_open'), command=self.choose).pack(side='left')
+        self.mode = tk.StringVar(value='over')
+        ttk.Radiobutton(bar, text=self.t('cmp_over'), value='over', variable=self.mode, command=self.draw).pack(side='left', padx=(12, 0))
+        ttk.Radiobutton(bar, text=self.t('cmp_side'), value='side', variable=self.mode, command=self.draw).pack(side='left', padx=(8, 0))
+        self.mix = tk.DoubleVar(value=0.5)
+        row = ttk.Frame(self.win, padding=(8, 0))
+        row.pack(fill='x')
+        ttk.Label(row, text=self.t('cmp_mix')).pack(side='left')
+        ttk.Scale(row, from_=0, to=1, variable=self.mix, command=lambda _v: self.draw()).pack(side='left', fill='x', expand=True, padx=8)
+        self.view = tk.Label(self.win, width=VIEW, height=VIEW, relief='sunken')
+        self.view.configure(width=60, height=26)
+        self.view.pack(padx=8, pady=6)
+        self.report = ttk.Label(self.win, text='', justify='left', wraplength=520)
+        self.report.pack(fill='x', padx=8)
+        ttk.Label(self.win, text=self.t('cmp_note'), foreground='#888888', wraplength=520, justify='left').pack(fill='x', padx=8, pady=6)
+
+    def choose(self):
+        path = filedialog.askopenfilename(parent=self.win, title=self.t('cmp_open'), filetypes=PHOTO_TYPES)
+        if path and not self.busy:
+            self.busy = True
+            self.report.configure(text=self.t('cmp_wait'))
+            threading.Thread(target=self.work, args=(path,), daemon=True).start()
+
+    def work(self, path):
+        try:
+            result, error = pc.compare(self.face_dir, path, size=VIEW), None
+        except pc.CompareError as exc:
+            result, error = None, str(exc)
+        except Exception as exc:  # noqa: BLE001 (show any failure in the window, never crash the studio)
+            result, error = None, str(exc)
+        self.done.put((result, error))      # the main thread picks it up in poll(): tkinter is not thread safe
+
+    def poll(self):
+        try:
+            while True:
+                self.finish(*self.done.get_nowait())
+        except queue.Empty:
+            pass
+        if self.win.winfo_exists():
+            self.win.after(100, self.poll)
+
+    def finish(self, result, error):
+        self.busy = False
+        if error is not None:
+            key = {'photo': 'cmp_nophoto', 'render': 'cmp_norender'}.get(error)
+            self.report.configure(text=self.t(key) if key else self.t('cmp_problem', e=error))
+            return
+        self.result = result
+        self.report.configure(text=self.summary(result))
+        self.draw()
+
+    def summary(self, result):
+        lines = []
+        if abs(result['yaw']) > 12:
+            lines.append(self.t('cmp_yaw', a=f"{abs(result['yaw']):.0f}"))
+        lines.append(self.t('cmp_head'))
+        for name, value in result['diff'].items():
+            word = self.t('cmp_equal') if abs(value) < 3 else self.t('cmp_wider' if value > 0 else 'cmp_narrower')
+            lines.append(f"  {self.t('cmp_m_' + name)}: {value:+.0f} %  ({word})")
+        return '\n'.join(lines)
+
+    def draw(self):
+        if not self.result:
+            return
+        r = self.result
+        if self.mode.get() == 'side':
+            image = Image.new('RGB', (2 * SIDE, SIDE))
+            image.paste(r['photo'].resize((SIDE, SIDE)), (0, 0))
+            image.paste(pc.blend(r['photo'], r['warped'], r['mask'], 1.0).resize((SIDE, SIDE)), (SIDE, 0))
+        else:
+            image = pc.blend(r['photo'], r['warped'], r['mask'], self.mix.get())
+        self.shown = ImageTk.PhotoImage(image, master=self.win)
+        self.view.configure(image=self.shown, width=image.width, height=image.height)

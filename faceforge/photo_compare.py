@@ -1,0 +1,126 @@
+"""Compare a face photo with the 3D head: both cut to the same square, the render fitted onto the photo
+by eyes, nose, mouth and chin, plus the proportions that differ.  Only looks; no file is changed.
+
+MediaPipe landmarks are searched in the photo and in the front render of the head; the render is warped by a
+similarity transform (shift, turn, scale; no shear) so that the two faces lie on each other as well as they can.
+"""
+import os
+
+import numpy as np
+from PIL import Image, ImageOps
+
+from . import landmarks
+
+ANCHORS = (33, 263, 133, 362, 1, 152, 61, 291)          # eye corners, nose tip, chin, mouth corners
+# name key -> (first, second) landmark; the size is shown relative to the brow-to-chin height
+METRICS = (('width', (234, 454)), ('eyes', (133, 362)), ('nose', (129, 358)), ('mouth', (61, 291)), ('jaw', (172, 397)))
+HEIGHT = (9, 152)
+MAX_PHOTO = 1024
+BACKGROUND = (128, 128, 128)
+
+
+class CompareError(RuntimeError):
+    pass
+
+
+def load_photo(path):
+    """The photo as RGB, turned upright by its EXIF tag and shrunk to at most MAX_PHOTO px."""
+    try:
+        with Image.open(path) as source:
+            image = ImageOps.exif_transpose(source).convert('RGB')
+    except (OSError, ValueError) as error:
+        raise CompareError(str(error)) from error
+    if max(image.size) > MAX_PHOTO:
+        k = MAX_PHOTO / max(image.size)
+        image = image.resize((max(1, round(image.width * k)), max(1, round(image.height * k))), Image.LANCZOS)
+    return image
+
+
+def render_front(face_dir, size=768):
+    """Textured front view of the head (hair included) as RGB, on a grey background."""
+    from .head import Head
+    from .raster import rasterize_view
+    head = Head(str(face_dir))
+    return Image.fromarray(head.render(size, hair_layers=4, rasterizer=rasterize_view)['image']).convert('RGB')
+
+
+def crop_square(image, L, margin=0.45):
+    """Square crop round the face oval (margin = share of the face size added on every side).
+    Returns (cropped image, landmarks in the crop, crop box)."""
+    xs, ys = L[:, 0], L[:, 1]
+    size = max(xs.max() - xs.min(), ys.max() - ys.min()) * (1 + 2 * margin)
+    cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+    box = (int(round(cx - size / 2)), int(round(cy - size / 2)), int(round(cx + size / 2)), int(round(cy + size / 2)))
+    out = Image.new('RGB', (box[2] - box[0], box[3] - box[1]), BACKGROUND)   # grey where the crop leaves the picture
+    out.paste(image, (-box[0], -box[1]))
+    shifted = L.copy()
+    shifted[:, 0] -= box[0]
+    shifted[:, 1] -= box[1]
+    return out, shifted, box
+
+
+def fit_matrix(src, dst):
+    """2x3 similarity matrix taking the render landmarks src onto the photo landmarks dst (anchor points only)."""
+    import cv2
+    a = np.asarray([src[i, :2] for i in ANCHORS], np.float32)
+    b = np.asarray([dst[i, :2] for i in ANCHORS], np.float32)
+    matrix, _ = cv2.estimateAffinePartial2D(a, b, method=cv2.LMEDS)
+    if matrix is None:
+        raise CompareError('fit')
+    return matrix
+
+
+def warp_render(render, matrix, size):
+    """The render warped by matrix into a size x size picture; returns (RGB array, mask 0..1 where the head is)."""
+    import cv2
+    rgb = np.asarray(render, np.uint8)
+    solid = (np.abs(rgb.astype(np.int16) - np.array(BACKGROUND)).max(-1) > 2).astype(np.uint8) * 255
+    warped = cv2.warpAffine(rgb, matrix, (size, size), flags=cv2.INTER_LINEAR, borderValue=BACKGROUND)
+    mask = cv2.warpAffine(solid, matrix, (size, size), flags=cv2.INTER_LINEAR, borderValue=0)
+    mask = cv2.GaussianBlur(mask, (0, 0), 1.2).astype(np.float32) / 255.0
+    return warped, mask
+
+
+def blend(photo, warped, mask, mix):
+    """mix 0 = only the photo, 1 = only the head render (over the photo), in between a cross-fade."""
+    p = np.asarray(photo, np.float32)
+    w = np.asarray(warped, np.float32)
+    k = (float(np.clip(mix, 0, 1)) * mask)[..., None]
+    return Image.fromarray(np.clip(p * (1 - k) + w * k, 0, 255).astype(np.uint8))
+
+
+def proportions(L):
+    """{metric: width relative to the brow-to-chin height} for one landmark set."""
+    height = float(np.hypot(*(L[HEIGHT[0], :2] - L[HEIGHT[1], :2])))
+    return {name: float(np.hypot(*(L[a, :2] - L[b, :2]))) / height for name, (a, b) in METRICS}
+
+
+def differences(L_photo, L_render):
+    """{metric: percent the 3D head is wider (+) or narrower (-) than the photo, relative to the face height}."""
+    p, r = proportions(L_photo), proportions(L_render)
+    return {name: 100.0 * (r[name] / p[name] - 1.0) for name in p}
+
+
+def compare(face_dir, photo_path, size=512):
+    """-> dict(photo=PIL, warped=array, mask=array, yaw=photo head turn in degrees, diff={metric: percent})."""
+    photo = load_photo(photo_path)
+    L_photo = landmarks.detect_any(np.asarray(photo))
+    if L_photo is None:
+        raise CompareError('photo')
+    render = render_front(face_dir)
+    L_render = landmarks.detect(np.asarray(render))
+    if L_render is None:
+        raise CompareError('render')
+    cut, L_cut, _box = crop_square(photo, L_photo)
+    scale = size / cut.width
+    cut = cut.resize((size, size), Image.LANCZOS)
+    L_cut = L_cut * scale
+    warped, mask = warp_render(render, fit_matrix(L_render, L_cut), size)
+    return dict(photo=cut, warped=warped, mask=mask, yaw=landmarks.yaw_degrees(L_photo),
+                diff=differences(L_cut, _transform(L_render, fit_matrix(L_render, L_cut))))
+
+
+def _transform(L, matrix):
+    out = L.copy()
+    out[:, :2] = L[:, :2] @ matrix[:, :2].T + matrix[:, 2]
+    return out
