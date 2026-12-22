@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from faceforge import commands, skin_match, skintone, texts
+from faceforge import commands, commands_more, skin_match, skintone, texts  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
 NEW = ('warmer', 'cooler', 'ears_bigger', 'mouth_wider', 'mouth_narrower', 'eyes_closer', 'eyes_apart',

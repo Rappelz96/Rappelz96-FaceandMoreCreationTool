@@ -8,6 +8,7 @@ from tkinter import messagebox
 
 import numpy as np
 
+from . import commands_more  # noqa: F401 (adds the 0.69 commands to commands.py before the panel uses them)
 from .touch_panel import LOG, SKIN, TouchPanel as BasePanel
 
 TONE_LIMIT = 2.0  # per cent of the skin that even_skin_tone would change
@@ -47,7 +48,7 @@ class TouchPanel(BasePanel):
     def apply_command(self, name):
         """Commands that open a window or run a one-click function of the 3D workspace come first; the sliders and
         the rest are handled by the frozen base panel."""
-        from . import commands
+        from . import commands, commands_more  # noqa: F401 (adds the 0.69 commands)
         if name in commands.ACTIONS:
             return getattr(self.ws, commands.ACTIONS[name])()
         return super().apply_command(name)

@@ -7,19 +7,11 @@ understanding: what does not match is reported as unknown."""
 import re
 
 COMMANDS = ('hair_off', 'hair_on', 'goatee', 'goatee_off', 'fix', 'lighter', 'darker',
-            'nose_smaller', 'nose_bigger', 'chin_smaller', 'chin_bigger', 'ears_smaller', 'undo', 'reset',
-            'warmer', 'cooler', 'ears_bigger', 'mouth_wider', 'mouth_narrower', 'eyes_closer', 'eyes_apart',
-            'match_skin', 'auto_fit', 'compare', 'hair_swap')
-# commands that open a window or run a one-click function of the 3D workspace (method of the workspace)
-ACTIONS = {'match_skin': 'open_skin_match', 'auto_fit': 'auto_fit', 'compare': 'open_photo_compare',
-           'hair_swap': 'open_hair_swap'}
+            'nose_smaller', 'nose_bigger', 'chin_smaller', 'chin_bigger', 'ears_smaller', 'undo', 'reset')
 # command -> (slider, step)
 STEPS = {'lighter': ('skin_bright', 8), 'darker': ('skin_bright', -8),
          'nose_smaller': ('nose_width_mm', -1), 'nose_bigger': ('nose_width_mm', 1),
-         'chin_smaller': ('chin', -3), 'chin_bigger': ('chin', 3), 'ears_smaller': ('ears', -2),
-         'warmer': ('skin_warm', 2), 'cooler': ('skin_warm', -2), 'ears_bigger': ('ears', 2),
-         'mouth_wider': ('mouth_width_mm', 1), 'mouth_narrower': ('mouth_width_mm', -1),
-         'eyes_closer': ('eye_spacing_mm', -1), 'eyes_apart': ('eye_spacing_mm', 1)}
+         'chin_smaller': ('chin', -3), 'chin_bigger': ('chin', 3), 'ears_smaller': ('ears', -2)}
 
 
 def words(text):
