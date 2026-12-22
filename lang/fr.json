@@ -724,5 +724,16 @@
   "dash_diag": "Diagnostic du système",
   "dash_model": "Modèle de repères présent",
   "dash_disk": "Espace libre dans le dossier de sortie",
-  "dash_empty": "Rien pour le moment"
+  "dash_empty": "Rien pour le moment",
+  "ec_title": "Vérification de l'export",
+  "ec_errors": "L'export n'a pas démarré. Corrigez d'abord :",
+  "ec_warn": "Remarques sur l'export. Exporter quand même ?",
+  "ec_invalid_id": "{id} : ID de joueur invalide",
+  "ec_duplicate": "{id} : sélectionné plusieurs fois",
+  "ec_face_issue": "{id} : {detail}",
+  "ec_exists": "{id} : la destination existe déjà : {path}",
+  "ec_replace": "{id} : sera remplacé ({path}) ; l'ancienne version reste à côté dans un dossier .backup",
+  "ec_inside": "{id} : la destination se trouve dans le dossier source du visage",
+  "ec_no_write": "Destination non inscriptible : {path}",
+  "ec_more": "… et {n} autres"
 }

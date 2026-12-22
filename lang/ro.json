@@ -724,5 +724,16 @@
   "dash_diag": "Diagnosticul sistemului",
   "dash_model": "Modelul de repere este prezent",
   "dash_disk": "Spațiu liber în folderul de ieșire",
-  "dash_empty": "Încă nimic"
+  "dash_empty": "Încă nimic",
+  "ec_title": "Verificarea exportului",
+  "ec_errors": "Exportul nu a început. Remediați mai întâi:",
+  "ec_warn": "Observații despre export. Exportați oricum?",
+  "ec_invalid_id": "{id}: ID de jucător nevalid",
+  "ec_duplicate": "{id}: selectat de mai multe ori",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: destinația există deja: {path}",
+  "ec_replace": "{id}: va fi înlocuit ({path}); versiunea veche rămâne alături ca folder .backup",
+  "ec_inside": "{id}: destinația se află în folderul sursă al feței",
+  "ec_no_write": "Destinația nu poate fi scrisă: {path}",
+  "ec_more": "… și încă {n}"
 }

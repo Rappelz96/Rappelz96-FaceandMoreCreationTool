@@ -8,19 +8,15 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
-def export_player(source, destination, player_id, name='', layout='C', replace=False, group=''):
-    """Copy <source>/<id> to destination in the chosen layout; group is an optional
-    sub-folder (one per team) between destination and the layout."""
-    source, destination = Path(source), Path(destination)
+def target_path(destination, player_id, name='', layout='C', group=''):
+    """Folder the face of `player_id` is written to, and the export root (destination plus team folder)."""
+    destination = Path(destination)
     if group:
         if group in ('.', '..') or re.search(r'[\\/:*?"<>|]', group):
             raise ValueError('Invalid group folder')
         destination = destination / group
     if not str(player_id).isdigit():
         raise ValueError('Invalid player ID')
-    player = source / player_id
-    if not (player / '#Win/face.fpk').is_file():
-        raise FileNotFoundError(player / '#Win/face.fpk')
     relative = Path('Asset/model/character/face/real') / player_id
     if layout == 'C':
         relative = Path(player_id)
@@ -29,7 +25,17 @@ def export_player(source, destination, player_id, name='', layout='C', replace=F
         relative = Path(f'{safe}_{player_id}') / relative
     elif layout == 'D':
         relative = Path(player_id) / relative
-    target = destination / relative
+    return destination / relative, destination
+
+
+def export_player(source, destination, player_id, name='', layout='C', replace=False, group=''):
+    """Copy <source>/<id> to destination in the chosen layout; group is an optional
+    sub-folder (one per team) between destination and the layout."""
+    source = Path(source)
+    target, destination = target_path(destination, player_id, name, layout, group)
+    player = source / player_id
+    if not (player / '#Win/face.fpk').is_file():
+        raise FileNotFoundError(player / '#Win/face.fpk')
     if os.path.normcase(str(target.resolve())) == os.path.normcase(str(player.resolve())):
         return target
     # Keep exports outside the source tree, including aliases and nested folders.

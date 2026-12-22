@@ -724,5 +724,16 @@
   "dash_diag": "Systemdiagnose",
   "dash_model": "Landemerkemodell finnes",
   "dash_disk": "Ledig plass i utdatamappen",
-  "dash_empty": "Ingenting ennå"
+  "dash_empty": "Ingenting ennå",
+  "ec_title": "Eksportkontroll",
+  "ec_errors": "Eksporten ble ikke startet. Rett opp først:",
+  "ec_warn": "Merknader om eksporten. Eksportere likevel?",
+  "ec_invalid_id": "{id}: ugyldig spiller-ID",
+  "ec_duplicate": "{id}: valgt flere ganger",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: målet finnes allerede: {path}",
+  "ec_replace": "{id}: blir erstattet ({path}); den gamle versjonen blir liggende ved siden av som .backup-mappe",
+  "ec_inside": "{id}: målet ligger i ansiktets kildemappe",
+  "ec_no_write": "Målet kan ikke skrives til: {path}",
+  "ec_more": "… og {n} til"
 }

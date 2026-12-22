@@ -724,5 +724,16 @@
   "dash_diag": "Systemdiagnose",
   "dash_model": "Landmark-model til stede",
   "dash_disk": "Ledig plads i outputmappen",
-  "dash_empty": "Intet endnu"
+  "dash_empty": "Intet endnu",
+  "ec_title": "Eksporttjek",
+  "ec_errors": "Eksporten blev ikke startet. Ret først:",
+  "ec_warn": "Bemærkninger om eksporten. Eksportér alligevel?",
+  "ec_invalid_id": "{id}: ugyldigt spiller-ID",
+  "ec_duplicate": "{id}: valgt flere gange",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: målet findes allerede: {path}",
+  "ec_replace": "{id}: bliver erstattet ({path}); den gamle version bliver ved siden af som .backup-mappe",
+  "ec_inside": "{id}: målet ligger i ansigtets kildemappe",
+  "ec_no_write": "Målet kan ikke skrives til: {path}",
+  "ec_more": "… og {n} flere"
 }

@@ -724,5 +724,16 @@
   "dash_diag": "Diagnostika systému",
   "dash_model": "Model orientačných bodov je k dispozícii",
   "dash_disk": "Voľné miesto vo výstupnom priečinku",
-  "dash_empty": "Zatiaľ nič"
+  "dash_empty": "Zatiaľ nič",
+  "ec_title": "Kontrola exportu",
+  "ec_errors": "Export nebol spustený. Najprv opravte:",
+  "ec_warn": "Poznámky k exportu. Napriek tomu exportovať?",
+  "ec_invalid_id": "{id}: neplatné ID hráča",
+  "ec_duplicate": "{id}: vybrané viackrát",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: cieľ už existuje: {path}",
+  "ec_replace": "{id}: bude nahradené ({path}); stará verzia zostane vedľa ako priečinok .backup",
+  "ec_inside": "{id}: cieľ leží v zdrojovom priečinku tváre",
+  "ec_no_write": "Do cieľa sa nedá zapisovať: {path}",
+  "ec_more": "… a ďalších {n}"
 }

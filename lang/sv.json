@@ -724,5 +724,16 @@
   "dash_diag": "Systemdiagnos",
   "dash_model": "Landmärkesmodell finns",
   "dash_disk": "Ledigt utrymme i utdatamappen",
-  "dash_empty": "Inget ännu"
+  "dash_empty": "Inget ännu",
+  "ec_title": "Exportkontroll",
+  "ec_errors": "Exporten startades inte. Åtgärda först:",
+  "ec_warn": "Anmärkningar om exporten. Exportera ändå?",
+  "ec_invalid_id": "{id}: ogiltigt spelar-ID",
+  "ec_duplicate": "{id}: markerad flera gånger",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: målet finns redan: {path}",
+  "ec_replace": "{id}: ersätts ({path}); den gamla versionen finns kvar bredvid som .backup-mapp",
+  "ec_inside": "{id}: målet ligger i ansiktets källmapp",
+  "ec_no_write": "Målet går inte att skriva till: {path}",
+  "ec_more": "… och {n} till"
 }

@@ -724,5 +724,16 @@
   "dash_diag": "Sistem tanılaması",
   "dash_model": "Referans noktası modeli mevcut",
   "dash_disk": "Çıktı klasöründe boş alan",
-  "dash_empty": "Henüz bir şey yok"
+  "dash_empty": "Henüz bir şey yok",
+  "ec_title": "Dışa aktarma denetimi",
+  "ec_errors": "Dışa aktarma başlatılmadı. Önce şunları düzeltin:",
+  "ec_warn": "Dışa aktarma notları. Yine de dışa aktarılsın mı?",
+  "ec_invalid_id": "{id}: geçersiz oyuncu kimliği",
+  "ec_duplicate": "{id}: birden çok kez seçildi",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: hedef zaten var: {path}",
+  "ec_replace": "{id}: değiştirilecek ({path}); eski sürüm yanında .backup klasörü olarak kalır",
+  "ec_inside": "{id}: hedef yüzün kaynak klasörünün içinde",
+  "ec_no_write": "Hedefe yazılamıyor: {path}",
+  "ec_more": "… ve {n} tane daha"
 }

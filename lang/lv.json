@@ -724,5 +724,16 @@
   "dash_diag": "Sistēmas diagnostika",
   "dash_model": "Orientieru modelis ir pieejams",
   "dash_disk": "Brīvā vieta izvades mapē",
-  "dash_empty": "Pagaidām nekā nav"
+  "dash_empty": "Pagaidām nekā nav",
+  "ec_title": "Eksporta pārbaude",
+  "ec_errors": "Eksports netika sākts. Vispirms izlabojiet:",
+  "ec_warn": "Piezīmes par eksportu. Vai tomēr eksportēt?",
+  "ec_invalid_id": "{id}: nederīgs spēlētāja ID",
+  "ec_duplicate": "{id}: atlasīts vairākas reizes",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: mērķis jau pastāv: {path}",
+  "ec_replace": "{id}: tiks aizstāts ({path}); vecā versija paliek blakus kā .backup mape",
+  "ec_inside": "{id}: mērķis atrodas sejas avota mapē",
+  "ec_no_write": "Mērķī nevar rakstīt: {path}",
+  "ec_more": "… un vēl {n}"
 }

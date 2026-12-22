@@ -724,5 +724,16 @@
   "dash_diag": "Diagnóstico do sistema",
   "dash_model": "Modelo de pontos de referência presente",
   "dash_disk": "Espaço livre na pasta de saída",
-  "dash_empty": "Ainda nada"
+  "dash_empty": "Ainda nada",
+  "ec_title": "Verificação da exportação",
+  "ec_errors": "A exportação não foi iniciada. Corrija primeiro:",
+  "ec_warn": "Notas sobre a exportação. Exportar mesmo assim?",
+  "ec_invalid_id": "{id}: ID de jogador inválido",
+  "ec_duplicate": "{id}: selecionado mais de uma vez",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: o destino já existe: {path}",
+  "ec_replace": "{id}: será substituído ({path}); a versão antiga fica ao lado como pasta .backup",
+  "ec_inside": "{id}: o destino está dentro da pasta de origem do rosto",
+  "ec_no_write": "O destino não é gravável: {path}",
+  "ec_more": "… e mais {n}"
 }

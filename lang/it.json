@@ -724,5 +724,16 @@
   "dash_diag": "Diagnostica di sistema",
   "dash_model": "Modello dei punti di riferimento presente",
   "dash_disk": "Spazio libero nella cartella di output",
-  "dash_empty": "Ancora niente"
+  "dash_empty": "Ancora niente",
+  "ec_title": "Controllo dell'esportazione",
+  "ec_errors": "L'esportazione non è stata avviata. Correggi prima:",
+  "ec_warn": "Note sull'esportazione. Esportare comunque?",
+  "ec_invalid_id": "{id}: ID giocatore non valido",
+  "ec_duplicate": "{id}: selezionato più volte",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: la destinazione esiste già: {path}",
+  "ec_replace": "{id}: verrà sostituito ({path}); la vecchia versione resta accanto come cartella .backup",
+  "ec_inside": "{id}: la destinazione si trova nella cartella di origine del volto",
+  "ec_no_write": "Destinazione non scrivibile: {path}",
+  "ec_more": "… e altri {n}"
 }

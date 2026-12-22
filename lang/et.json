@@ -724,5 +724,16 @@
   "dash_diag": "Süsteemi diagnostika",
   "dash_model": "Orientiirimudel olemas",
   "dash_disk": "Vaba ruum väljundkaustas",
-  "dash_empty": "Siin pole veel midagi"
+  "dash_empty": "Siin pole veel midagi",
+  "ec_title": "Ekspordi kontroll",
+  "ec_errors": "Eksporti ei alustatud. Paranda kõigepealt:",
+  "ec_warn": "Märkused ekspordi kohta. Kas eksportida ikkagi?",
+  "ec_invalid_id": "{id}: kehtetu mängija ID",
+  "ec_duplicate": "{id}: valitud mitu korda",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: sihtkoht on juba olemas: {path}",
+  "ec_replace": "{id}: asendatakse ({path}); vana versioon jääb kõrvale .backup-kaustana",
+  "ec_inside": "{id}: sihtkoht asub näo lähtekaustas",
+  "ec_no_write": "Sihtkohta ei saa kirjutada: {path}",
+  "ec_more": "… ja veel {n}"
 }

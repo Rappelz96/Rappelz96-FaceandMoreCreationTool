@@ -68,6 +68,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/eye_views_ui.py',
     'faceforge/viewport_overlay.py',
     'faceforge/photo_overlay.py',
+    'faceforge/export_check.py',
     'faceforge/skintone.py',
     'faceforge/exports.py',
     'faceforge/face_packs.py',
@@ -331,7 +332,8 @@ def manifest_data(raw, current):
     if latest >= version('0.66.0b1'):
         required = required | {'faceforge/geometry.py', 'faceforge/eye_model.py',
                                'faceforge/eye_views.py', 'faceforge/eye_views_ui.py',
-                               'faceforge/viewport_overlay.py', 'faceforge/photo_overlay.py'}
+                               'faceforge/viewport_overlay.py', 'faceforge/photo_overlay.py',
+                               'faceforge/export_check.py'}
     if latest >= version('0.65.1b6'):
         required = required | {'faceforge/team_folders.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:

@@ -724,5 +724,16 @@
   "dash_diag": "Dijagnostika sustava",
   "dash_model": "Model orijentira postoji",
   "dash_disk": "Slobodan prostor u izlaznoj mapi",
-  "dash_empty": "Još ničega nema"
+  "dash_empty": "Još ničega nema",
+  "ec_title": "Provjera izvoza",
+  "ec_errors": "Izvoz nije pokrenut. Prvo ispravite:",
+  "ec_warn": "Napomene o izvozu. Izvesti ipak?",
+  "ec_invalid_id": "{id}: neispravan ID igrača",
+  "ec_duplicate": "{id}: odabrano više puta",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: odredište već postoji: {path}",
+  "ec_replace": "{id}: bit će zamijenjeno ({path}); stara verzija ostaje pokraj kao mapa .backup",
+  "ec_inside": "{id}: odredište je unutar izvorne mape lica",
+  "ec_no_write": "Odredište nije moguće zapisati: {path}",
+  "ec_more": "… i još {n}"
 }

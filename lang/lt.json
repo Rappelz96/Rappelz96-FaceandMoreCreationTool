@@ -724,5 +724,16 @@
   "dash_diag": "Sistemos diagnostika",
   "dash_model": "Orientyrų modelis yra",
   "dash_disk": "Laisva vieta išvesties aplanke",
-  "dash_empty": "Kol kas nieko"
+  "dash_empty": "Kol kas nieko",
+  "ec_title": "Eksporto patikra",
+  "ec_errors": "Eksportas nepradėtas. Pirmiausia ištaisykite:",
+  "ec_warn": "Pastabos apie eksportą. Eksportuoti vis tiek?",
+  "ec_invalid_id": "{id}: netinkamas žaidėjo ID",
+  "ec_duplicate": "{id}: pasirinkta kelis kartus",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: paskirties vieta jau yra: {path}",
+  "ec_replace": "{id}: bus pakeista ({path}); senoji versija liks šalia kaip .backup aplankas",
+  "ec_inside": "{id}: paskirties vieta yra veido šaltinio aplanke",
+  "ec_no_write": "Į paskirties vietą rašyti negalima: {path}",
+  "ec_more": "… ir dar {n}"
 }

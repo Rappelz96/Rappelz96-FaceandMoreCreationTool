@@ -724,5 +724,16 @@
   "dash_diag": "Järjestelmän diagnostiikka",
   "dash_model": "Maamerkkimalli on olemassa",
   "dash_disk": "Vapaa tila tulostekansiossa",
-  "dash_empty": "Ei vielä mitään"
+  "dash_empty": "Ei vielä mitään",
+  "ec_title": "Viennin tarkistus",
+  "ec_errors": "Vientiä ei aloitettu. Korjaa ensin:",
+  "ec_warn": "Huomautuksia viennistä. Viedäänkö silti?",
+  "ec_invalid_id": "{id}: virheellinen pelaajan tunnus",
+  "ec_duplicate": "{id}: valittu useammin kuin kerran",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: kohde on jo olemassa: {path}",
+  "ec_replace": "{id}: korvataan ({path}); vanha versio jää viereen .backup-kansiona",
+  "ec_inside": "{id}: kohde on kasvojen lähdekansion sisällä",
+  "ec_no_write": "Kohteeseen ei voi kirjoittaa: {path}",
+  "ec_more": "… ja {n} muuta"
 }

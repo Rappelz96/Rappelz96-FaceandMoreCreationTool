@@ -724,5 +724,16 @@
   "dash_diag": "Systeemdiagnose",
   "dash_model": "Landmarkmodel aanwezig",
   "dash_disk": "Vrije ruimte in de uitvoermap",
-  "dash_empty": "Nog niets"
+  "dash_empty": "Nog niets",
+  "ec_title": "Exportcontrole",
+  "ec_errors": "De export is niet gestart. Los eerst op:",
+  "ec_warn": "Opmerkingen over de export. Toch exporteren?",
+  "ec_invalid_id": "{id}: ongeldige speler-ID",
+  "ec_duplicate": "{id}: meerdere keren geselecteerd",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: doel bestaat al: {path}",
+  "ec_replace": "{id}: wordt vervangen ({path}); de oude versie blijft ernaast staan als .backup-map",
+  "ec_inside": "{id}: doel ligt in de bronmap van het gezicht",
+  "ec_no_write": "Doel is niet beschrijfbaar: {path}",
+  "ec_more": "… en nog {n}"
 }

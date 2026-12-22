@@ -1790,6 +1790,8 @@ class App:
         if not as_zip:
             replace = messagebox.askyesno(APP_NAME, self.t('export_replace'), parent=self.root)
         cfg = dict(self.cfg)
+        if not self.confirm_export(rows, target, cfg, replace, as_zip):
+            return
         self.begin_activity('manual_export', 'working')
 
         def finish(error=None):
@@ -1818,6 +1820,35 @@ class App:
             else:
                 self.q.put(('call', finish))
         threading.Thread(target=work, daemon=True).start()
+
+    def confirm_export(self, rows, target, cfg, replace, as_zip):
+        """Check the export before anything is written: errors stop it, warnings ask first."""
+        from faceforge.export_check import check_export, ERROR
+        checked = []
+        for row in rows:
+            checked.append(dict(row, group=self.team_folder(row['id'], cfg)))
+        roots = [r for r in cfg.get('faces', []) if os.path.isdir(r)]
+        self.root.configure(cursor='watch')
+        self.root.update_idletasks()
+        try:
+            findings, targets = check_export(checked, target, cfg.get('layout', 'C'), replace, as_zip, roots)
+        finally:
+            self.root.configure(cursor='')
+
+        def line(level, code, params):
+            text = self.t('ec_' + code, **params)
+            return ('\u2717 ' if level == ERROR else '\u26a0 ') + text
+        errors = [f for f in findings if f[0] == ERROR]
+        shown = errors or findings
+        if not shown:
+            return True
+        lines = [line(*f) for f in shown[:12]]
+        if len(shown) > 12:
+            lines.append(self.t('ec_more', n=len(shown) - 12))
+        if errors:
+            messagebox.showerror(self.t('ec_title'), self.t('ec_errors') + '\n\n' + '\n'.join(lines), parent=self.root)
+            return False
+        return messagebox.askyesno(self.t('ec_title'), self.t('ec_warn') + '\n\n' + '\n'.join(lines), parent=self.root)
 
     def export_blender(self):
         from faceforge.blender_export import export_blender_zip

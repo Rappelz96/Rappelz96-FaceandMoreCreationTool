@@ -724,5 +724,16 @@
   "dash_diag": "Diagnostika sistema",
   "dash_model": "Model orientirjev je na voljo",
   "dash_disk": "Prosti prostor v izhodni mapi",
-  "dash_empty": "Zaenkrat nič"
+  "dash_empty": "Zaenkrat nič",
+  "ec_title": "Preverjanje izvoza",
+  "ec_errors": "Izvoz ni bil zagnan. Najprej popravite:",
+  "ec_warn": "Opombe k izvozu. Kljub temu izvoziti?",
+  "ec_invalid_id": "{id}: neveljaven ID igralca",
+  "ec_duplicate": "{id}: izbrano večkrat",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: cilj že obstaja: {path}",
+  "ec_replace": "{id}: bo zamenjan ({path}); stara različica ostane ob njem kot mapa .backup",
+  "ec_inside": "{id}: cilj je v izvorni mapi obraza",
+  "ec_no_write": "V cilj ni mogoče pisati: {path}",
+  "ec_more": "… in še {n}"
 }

@@ -724,5 +724,16 @@
   "dash_diag": "Diagnóstico del sistema",
   "dash_model": "Modelo de puntos de referencia presente",
   "dash_disk": "Espacio libre en la carpeta de salida",
-  "dash_empty": "Todavía no hay nada"
+  "dash_empty": "Todavía no hay nada",
+  "ec_title": "Comprobación de exportación",
+  "ec_errors": "La exportación no se inició. Corrija primero:",
+  "ec_warn": "Notas sobre la exportación. ¿Exportar de todos modos?",
+  "ec_invalid_id": "{id}: ID de jugador no válido",
+  "ec_duplicate": "{id}: seleccionado más de una vez",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: el destino ya existe: {path}",
+  "ec_replace": "{id}: se reemplazará ({path}); la versión anterior queda al lado como carpeta .backup",
+  "ec_inside": "{id}: el destino está dentro de la carpeta de origen de la cara",
+  "ec_no_write": "El destino no se puede escribir: {path}",
+  "ec_more": "… y {n} más"
 }

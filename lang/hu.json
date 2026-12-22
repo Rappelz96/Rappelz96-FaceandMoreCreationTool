@@ -724,5 +724,16 @@
   "dash_diag": "Rendszerdiagnosztika",
   "dash_model": "Tereppont-modell megvan",
   "dash_disk": "Szabad hely a kimeneti mappában",
-  "dash_empty": "Még nincs semmi"
+  "dash_empty": "Még nincs semmi",
+  "ec_title": "Exportellenőrzés",
+  "ec_errors": "Az export nem indult el. Először javítsa:",
+  "ec_warn": "Megjegyzések az exporthoz. Mégis exportál?",
+  "ec_invalid_id": "{id}: érvénytelen játékosazonosító",
+  "ec_duplicate": "{id}: többször kiválasztva",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: a cél már létezik: {path}",
+  "ec_replace": "{id}: le lesz cserélve ({path}); a régi változat .backup mappaként mellette marad",
+  "ec_inside": "{id}: a cél az arc forrásmappájában van",
+  "ec_no_write": "A cél nem írható: {path}",
+  "ec_more": "… és még {n}"
 }

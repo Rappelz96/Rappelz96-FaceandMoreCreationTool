@@ -724,5 +724,16 @@
   "dash_diag": "Diagnostika systému",
   "dash_model": "Model landmarků je k dispozici",
   "dash_disk": "Volné místo ve výstupní složce",
-  "dash_empty": "Zatím nic"
+  "dash_empty": "Zatím nic",
+  "ec_title": "Kontrola exportu",
+  "ec_errors": "Export nebyl spuštěn. Nejprve opravte:",
+  "ec_warn": "Poznámky k exportu. Přesto exportovat?",
+  "ec_invalid_id": "{id}: neplatné ID hráče",
+  "ec_duplicate": "{id}: vybráno vícekrát",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: cíl již existuje: {path}",
+  "ec_replace": "{id}: bude nahrazeno ({path}); stará verze zůstane vedle jako složka .backup",
+  "ec_inside": "{id}: cíl leží ve zdrojové složce obličeje",
+  "ec_no_write": "Cíl není zapisovatelný: {path}",
+  "ec_more": "… a dalších {n}"
 }

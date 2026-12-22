@@ -724,5 +724,16 @@
   "dash_diag": "Diagnostyka systemu",
   "dash_model": "Model punktów orientacyjnych jest dostępny",
   "dash_disk": "Wolne miejsce w folderze wyjściowym",
-  "dash_empty": "Na razie nic"
+  "dash_empty": "Na razie nic",
+  "ec_title": "Kontrola eksportu",
+  "ec_errors": "Eksport nie został uruchomiony. Najpierw napraw:",
+  "ec_warn": "Uwagi do eksportu. Eksportować mimo to?",
+  "ec_invalid_id": "{id}: nieprawidłowy ID zawodnika",
+  "ec_duplicate": "{id}: wybrano więcej niż raz",
+  "ec_face_issue": "{id}: {detail}",
+  "ec_exists": "{id}: cel już istnieje: {path}",
+  "ec_replace": "{id}: zostanie zastąpiony ({path}); stara wersja zostanie obok jako folder .backup",
+  "ec_inside": "{id}: cel znajduje się w folderze źródłowym twarzy",
+  "ec_no_write": "Cel nie jest zapisywalny: {path}",
+  "ec_more": "… i {n} więcej"
 }
