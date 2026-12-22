@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Pamācība iesācējiem
+
+> Tulkojumu veicis asistents, dzimtās valodas pārstāvji to nav pārbaudījuši. Paraugs: [TUTORIAL_en.md](TUTORIAL_en.md). Aprakstītā versija: **0.66.0b1 (beta)**.
+
+Programma no fotoattēliem veido sejas spēlei PES 2021 / Football Life (Windows).
+
+> **Svarīgi**: nepieciešamas **jūsu pašu PES seju mapes** (sejas un frizūras). Spēles faili, `Player.bin` un fotoattēli nav iekļauti. Programma **nekad neskar spēles mapi**: gatavās sejas kopējat paši. Vispirms izveidojiet rezerves kopiju.
+
+## 1. Instalēšana
+1. Lejupielādējiet pilno Windows pakotni sadaļā **Releases** vietnē GitHub un izpakojiet **visu mapi** vietā, kur drīkstat rakstīt (ne «Program Files»).
+2. Palaidiet `Rappelz96-FaceandMoreCreationTool.exe` vai `Start_FaceForge.bat`. Python instalēt nav jāvajag.
+3. Katrai jaunai beta versijai izmantojiet **jaunu mapi**.
+
+## 2. Pirmā palaišana
+Atveriet **Iestatījumi**; vednis vada soli pa solim: seju mapes, **izvades mape**, `Player.bin` (neobligāti), seju pakotnes (jo vairāk, jo labāki ieteikumi), veiktspēja (CPU/GPU), valoda un motīvs (arī **Cyber Blue**). **Sākumlapa** rāda pēdējās sejas un projektus, pēdējos eksportus un diagnostiku.
+
+## 3. Sejas izveide no fotoattēla
+1. Lapa **Foto**: velciet fotoattēlus uz sarakstu.
+2. Ievadiet **spēlētāja ID** (mapes nosaukums) un vārdu.
+3. Labs foto: no priekšpuses, vienmērīgs apgaismojums, liela seja, aizvērta mute. Palīdz arī profila foto.
+4. **Palīglīnijas** virs foto: ovāls, acu līnija, centrālā ass, trešdaļas; tiek rādīta slīpums.
+5. Palaidiet **Izveidot** vai **Izveidot visu**; redzams progress un atlikušais laiks.
+6. Beigās **piezīmju** saraksts (atvērta mute, nedroša frizūra …) parāda, kas vēl neatbilst foto.
+Sejas atrodas izvades mapē (viena mape uz ID). **Nolasīt izvades mapi …** tās atgriež sarakstā.
+
+## 4. Pēcapstrāde (redaktors)
+Ar peles labo pogu uz sejas → pēcapstrāde. **Krāsas** un **formas** slīdņi; **pirms/pēc**; vērtības **vienmēr ir absolūtas attiecībā pret oriģinālu** (nekas nesummējas; viss uz nulli = oriģināls). Atkārtoti lietojami **profili**; **Lietot profilu atlasītajam …** (labā poga, vairākas sejas) ar progresu, atskaiti un **Atsaukt**. Retušēšanas ota, automātiska plankumu labošana, ādas toņa izlīdzināšana. Pēc formas maiņas pārbaudiet **acis**.
+
+## 5. 3D logs
+Kreisā poga: griezt; labā: pārvietot; ritenis: tālummaiņa. Skati (no priekšas/pa kreisi/pa labi/no augšas) augšā labajā pusē, rīkjosla apakšā. Salīdzināšanas lodziņš rāda saglabāto stāvokli. Daļas atsevišķi (galvas āda, mati, bārda). **Pielāgot matus / bārdu**: nelielas ierobežotas korekcijas (±5 mm, 95–105 %, ±5°). Skulptēšanas ota: **Saglabāt kopiju**; oriģināls netiek pārrakstīts.
+
+## 6. Acis
+**Augstums (X)**: pozitīvs = **uz augšu**; **dziļums (Y)**: pozitīvs = **atpakaļ** – *apstiprināts spēlē*. **Attālums (Z)**: pretēji katrai acij – *secināts no attēliem*. Solis 0,005 jau ir labi redzams; saistīt, spoguļot, vidējais, atsaukt/atkārtot (Ctrl+Z / Ctrl+Y), diagnostika un **3D skata** logs ar pieciem skatiem. Pirms saglabāšanas tiek izveidota `face.fpk` rezerves kopija.
+
+## 7. Tekstūru studija
+Tekstūru saraksts, sīktēlu josla, kanāli RGBA/RGB/R/G/B/A neapstrādāti (bez interpretācijas), pirms/pēc slīdnis, **eksportēt PNG** un **importēt PNG kopijā** (tikai tāds pats izmērs; oriģināls paliek neskarts). *Apstiprināts spēlē: importētā tekstūra parādās.* Pārrakstīšana pievieno vieglu saspiešanas troksni.
+
+## 8. Miniface studija
+Miniface ir spēlētāja mazais attēls (sastāvs, spēlētāja kartīte). Izvēlieties foto, iestatiet tālummaiņu un nobīdi un saglabājiet `player_<ID>.dds` (256×256, DXT5); vecais kļūst par `.backup`. *Formāts, ceļš un caurspīdīgums apstiprināti spēlē.* Modā: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Resursi, projekti, komandas
+**Resursi**: seju un frizūru pārlūkošana (meklēšana, kategorijas, krāsu filtrs, izlase). **Projekti**: saglabāšana ar versijām, arhīvi. **Piešķirt komandu …**: ID un nosaukumu ievadāt paši; eksportējot var rasties mape uz komandu.
+
+## 10. Eksports
+Mape vai ZIP, ar izkārtojumu (A–D). Pirms katra eksporta **pārbaude** meklē bojātas sejas, trūkstošas tekstūras, dublētus vai nederīgus ID un esošus mērķus: **kļūdas** aptur, **piezīmes** jautā; aizstātais mērķis paliek kā `.backup` mape. Pēc tam **jūs** nokopējat mapi spēles modā, piem., `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, un no jauna atverat spēlētāja ekrānu.
+
+## 11. Atjauninājumi
+**Iestatījumi → Atjauninājumi**: meklēt, instalēt no tīmekļa vai no ZIP; rezerves kopija pirms instalēšanas, iespējama atjaunošana. Šī ir beta versija: svarīgās sejas glabājiet atsevišķi.
+
+## 12. Ja kaut kas nedarbojas
+Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: automātiska labošana/ota. Frizūra: cita izvēle Resursos. Acis: mazi soļi + 3D skats. Eksports apstājies: atrisiniet pārbaudes sarakstu. Spēlē nekas nemainās: pareiza moda mape? pareizs ID? Atveriet spēlētāja ekrānu vēlreiz.
+
+## 13. Kas pārbaudīts spēlē (0.66.0b1, viena seja)
+**Apstiprināts**: acu asis X un Y, tekstūru imports, miniface fails. **Pārbaudīts, spēlē neapstiprināts**: pārējais. **Vēl nē**: matu spoguļošana.

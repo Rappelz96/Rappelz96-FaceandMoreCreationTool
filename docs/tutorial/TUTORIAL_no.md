@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Veiledning for nybegynnere
+
+> Oversatt av assistenten, ikke gjennomgått av morsmålsbrukere. Mal: [TUTORIAL_en.md](TUTORIAL_en.md). Beskrevet versjon: **0.66.0b1 (beta)**.
+
+Programmet lager ansikter til PES 2021 / Football Life (Windows) ut fra bilder.
+
+> **Viktig**: du trenger **dine egne PES-ansiktsmapper** (ansikter og frisyrer). Spillfiler, `Player.bin` og bilder følger ikke med. Programmet **rører aldri spillmappen**: ferdige ansikter kopierer du selv. Ta en sikkerhetskopi først.
+
+## 1. Installasjon
+1. Last ned den komplette Windows-pakken under **Releases** på GitHub, og pakk ut **hele mappen** et sted du har skrivetilgang (ikke «Program Files»).
+2. Start `Rappelz96-FaceandMoreCreationTool.exe` eller `Start_FaceForge.bat`. Python trengs ikke.
+3. Bruk en **ny mappe** for hver ny beta.
+
+## 2. Første oppstart
+Åpne **Innstillinger**; veiviseren leder deg: ansiktsmapper, **utdatamappe**, `Player.bin` (valgfritt), ansiktspakker (flere gir bedre forslag), ytelse (CPU/GPU), språk og tema (også **Cyber Blue**). **Startsiden** viser siste ansikter og prosjekter, siste eksporter og en diagnose.
+
+## 3. Lage et ansikt fra et bilde
+1. Siden **Bilder**: dra bilder inn i listen.
+2. Skriv inn **spiller-ID** (mappenavn) og navn.
+3. Godt bilde: forfra, jevnt lys, stort ansikt, lukket munn. Profilbilder hjelper.
+4. **Hjelpelinjer** over bildet: oval, øyelinje, midtakse, tredjedeler; helningen vises.
+5. Start **Opprett** eller **Opprett alle**; fremdrift og gjenstående tid vises.
+6. Til slutt viser listen med **merknader** (åpen munn, usikker frisyre …) hva som ikke stemmer med bildet ennå.
+Ansiktene ligger i utdatamappen (én mappe per ID). **Les inn utdatamappe …** henter dem tilbake.
+
+## 4. Etterarbeid (editor)
+Høyreklikk på et ansikt → etterarbeid. Glidere for **farge** og **form**; **før/etter**; verdiene er **alltid absolutte fra originalen** (ingenting summeres; alt på null = original). Gjenbrukbare **profiler**; **Bruk profil på utvalget …** (høyreklikk, flere ansikter) med fremdrift, rapport og **Angre**. Retusjeringspensel, automatisk flekkretting, jevnere hudtone. Sjekk **øynene** etter formendringer.
+
+## 5. 3D-vinduet
+Venstre museknapp: roter; høyre: flytt; hjul: zoom. Visninger (foran/venstre/høyre/ovenfra) øverst til høyre, verktøylinje nederst. Sammenligningsboksen viser lagret tilstand. Deler hver for seg (hodebunn, hår, skjegg). **Tilpass hår / skjegg**: små, begrensede justeringer (±5 mm, 95–105 %, ±5°). Skulpturpensel: **Lagre kopi**; originalen overskrives ikke.
+
+## 6. Øynene
+**Høyde (X)**: positiv = **opp**; **dybde (Y)**: positiv = **bakover** – *bekreftet i spillet*. **Avstand (Z)**: motsatt for hvert øye – *utledet fra bilder*. Steg på 0,005 synes allerede tydelig; koble, speil, gjennomsnitt, angre/gjør om (Ctrl+Z / Ctrl+Y), diagnose og et **3D-visning**-vindu med fem visninger. Før lagring tas en sikkerhetskopi av `face.fpk`.
+
+## 7. Teksturstudio
+Teksturliste, miniatyrstrimmel, kanalene RGBA/RGB/R/G/B/A rå (uten tolkning), før/etter-glider, **eksporter PNG** og **importer PNG til en kopi** (bare samme størrelse; originalen forblir urørt). *Bekreftet i spillet: en importert tekstur vises.* Omskriving gir lett komprimeringsstøy.
+
+## 8. Minifacestudio
+Miniface er spillerens lille bilde (lagoppstilling, spillerkort). Velg et bilde, still inn zoom og forskyvning og lagre `player_<ID>.dds` (256×256, DXT5); den gamle blir `.backup`. *Format, sti og gjennomsiktighet bekreftet i spillet.* I en mod: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Ressurser, prosjekter, lag
+**Ressurser**: bla gjennom ansikter og frisyrer (søk, kategorier, fargefilter, favoritter). **Prosjekter**: lagring med versjoner, arkiver. **Tildel lag …**: ID og navn skriver du selv; ved eksport kan det lages én mappe per lag.
+
+## 10. Eksport
+Mappe eller ZIP, med en layout (A–D). Før hver eksport kontrollerer **eksportsjekken** ødelagte ansikter, manglende teksturer, doble eller ugyldige ID-er og eksisterende mål: **feil** stopper, **merknader** spør; et erstattet mål beholdes som `.backup`-mappe. Deretter kopierer **du** mappen til spillets mod, f.eks. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, og åpner spillerskjermen på nytt.
+
+## 11. Oppdateringer
+**Innstillinger → Oppdateringer**: søk, installer fra nettet eller ZIP; sikkerhetskopi før installasjon, gjenoppretting mulig. Dette er en beta: lagre viktige ansikter separat.
+
+## 12. Hvis noe går galt
+Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automatisk retting/pensel. Frisyre: annet valg under Ressurser. Øyne: små steg + 3D-visning. Eksport stoppet: ta tak i sjekklisten. Ingenting endres i spillet: riktig modmappe? riktig ID? Åpne spillerskjermen på nytt.
+
+## 13. Hva er verifisert i spillet (0.66.0b1, ett ansikt)
+**Bekreftet**: øyeaksene X og Y, teksturimport, miniface-filen. **Testet, ikke verifisert i spillet**: resten. **Ennå ikke**: speiling av hår.

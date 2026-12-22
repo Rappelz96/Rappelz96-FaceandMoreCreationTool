@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Tutorial pentru începători
+
+> Traducere realizată de asistent, nerevizuită de vorbitori nativi. Model: [TUTORIAL_en.md](TUTORIAL_en.md). Versiunea descrisă: **0.66.0b1 (beta)**.
+
+Programul creează fețe pentru PES 2021 / Football Life (Windows) pornind de la fotografii.
+
+> **Important**: ai nevoie de **propriile foldere cu fețe PES** (fețe și coafuri). Fișierele jocului, `Player.bin` și fotografiile nu sunt incluse. Programul **nu atinge niciodată folderul jocului**: fețele gata le copiezi tu. Fă mai întâi o copie de siguranță.
+
+## 1. Instalare
+1. Descarcă pachetul complet pentru Windows din **Releases** pe GitHub și dezarhivează **tot folderul** într-un loc unde ai drept de scriere (nu în «Program Files»).
+2. Pornește `Rappelz96-FaceandMoreCreationTool.exe` sau `Start_FaceForge.bat`. Nu trebuie instalat Python.
+3. Pentru fiecare beta nouă folosește un **folder nou**.
+
+## 2. Prima pornire
+Deschide **Setări**; asistentul te ghidează: foldere de fețe, **folder de ieșire**, `Player.bin` (opțional), pachete de fețe (cu cât mai multe, cu atât sugestii mai bune), performanță (CPU/GPU), limbă și temă (inclusiv **Cyber Blue**). **Pagina de start** arată ultimele fețe și proiecte, ultimele exporturi și o diagnoză.
+
+## 3. Crearea unei fețe dintr-o fotografie
+1. Pagina **Fotografii**: trage fotografiile în listă.
+2. Introdu **ID-ul jucătorului** (numele folderului) și numele.
+3. Fotografie bună: din față, lumină uniformă, față mare, gura închisă. Ajută și fotografiile de profil.
+4. **Linii de ghidaj** peste fotografie: oval, linia ochilor, axa mediană, treimi; se afișează înclinarea.
+5. Pornește **Creează** sau **Creează tot**; se văd progresul și timpul rămas.
+6. La final, lista de **avertismente** (gură deschisă, coafură nesigură …) arată ce nu se potrivește încă cu fotografia.
+Fețele se află în folderul de ieșire (un folder pe ID). **Citește folderul de ieșire …** le readuce în listă.
+
+## 4. Retușare (editor)
+Clic dreapta pe o față → retușare. Cursoare pentru **culoare** și **formă**; **înainte/după**; valorile sunt **întotdeauna absolute față de original** (nimic nu se adună; totul la zero = original). **Profiluri** reutilizabile; **Aplică profilul la selecție …** (clic dreapta, mai multe fețe) cu progres, raport și **Anulează**. Pensulă de retuș, corectare automată a petelor, uniformizarea tonului pielii. După schimbări de formă verifică **ochii**.
+
+## 5. Fereastra 3D
+Butonul stâng: rotire; drept: mutare; rotița: zoom. Vederi (față/stânga/dreapta/sus) sus în dreapta, bară de instrumente jos. Caseta de comparare arată starea salvată. Părți separate (scalp, păr, barbă). **Ajustează părul / barba**: mici corecții limitate (±5 mm, 95–105 %, ±5°). Pensulă de sculptare: **Salvează o copie**; originalul nu este suprascris.
+
+## 6. Ochii
+**Înălțime (X)**: pozitiv = **sus**; **adâncime (Y)**: pozitiv = **înapoi** – *confirmat în joc*. **Distanță (Z)**: invers pentru fiecare ochi – *dedus din imagini*. Un pas de 0,005 se vede deja bine; leagă, oglindește, medie, anulează/refă (Ctrl+Z / Ctrl+Y), diagnoză și o fereastră **Vedere 3D** cu cinci vederi. Înainte de salvare se face o copie a fișierului `face.fpk`.
+
+## 7. Studio de texturi
+Lista texturilor, bandă de miniaturi, canalele RGBA/RGB/R/G/B/A brute (fără interpretare), cursor înainte/după, **export PNG** și **import PNG într-o copie** (doar aceeași dimensiune; originalul rămâne neatins). *Confirmat în joc: o textură importată apare.* Rescrierea adaugă un ușor zgomot de compresie.
+
+## 8. Studio miniface
+Miniface este imaginea mică a jucătorului (formație, fișa jucătorului). Alege o fotografie, reglează zoomul și deplasarea și salvează `player_<ID>.dds` (256×256, DXT5); cel vechi devine `.backup`. *Formatul, calea și transparența sunt confirmate în joc.* Într-un mod: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Resurse, proiecte, echipe
+**Resurse**: răsfoiește fețe și coafuri (căutare, categorii, filtru de culoare, favorite). **Proiecte**: salvare cu versiuni, arhive. **Atribuie echipă …**: ID-ul și numele le scrii tu; la export poate rezulta un folder pe echipă.
+
+## 10. Export
+Folder sau ZIP, cu un aranjament (A–D). Înainte de fiecare export, **verificarea** caută fețe deteriorate, texturi lipsă, ID-uri duplicate sau nevalide și ținte existente: **erorile** opresc, **avertismentele** întreabă; ținta înlocuită rămâne ca folder `.backup`. Apoi **tu** copiezi folderul în modul jocului, de ex. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, și redeschizi ecranul jucătorului.
+
+## 11. Actualizări
+**Setări → Actualizări**: căutare, instalare de pe web sau din ZIP; copie de siguranță înainte de instalare, restaurare posibilă. Aceasta este o beta: salvează separat fețele importante.
+
+## 12. Dacă ceva nu merge
+Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectează în editor. Pete: corectare automată/pensulă. Coafură: altă alegere în Resurse. Ochi: pași mici + vedere 3D. Export oprit: rezolvă lista de verificare. În joc nu se schimbă nimic: folderul de mod corect? ID corect? Redeschide ecranul jucătorului.
+
+## 13. Ce este verificat în joc (0.66.0b1, o față)
+**Confirmat**: axele ochilor X și Y, importul texturilor, fișierul miniface. **Testat, neverificat în joc**: restul. **Încă nu**: oglindirea părului.

@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Juhend algajatele
+
+> Tõlke tegi assistent, emakeelsed kõnelejad pole seda kontrollinud. Eeskuju: [TUTORIAL_en.md](TUTORIAL_en.md). Kirjeldatud versioon: **0.66.0b1 (beeta)**.
+
+Programm loob fotodest nägusid mängule PES 2021 / Football Life (Windows).
+
+> **Oluline**: vaja on **omaenda PES-i näokaustu** (näod ja soengud). Mängufaile, `Player.bin`-i ega fotosid kaasas ei ole. Programm **ei puuduta kunagi mängu kausta**: valmis näod kopeerid ise. Tee kõigepealt varukoopia.
+
+## 1. Paigaldus
+1. Laadi GitHubi **Releases**-jaotisest alla täielik Windowsi pakett ja paki **kogu kaust** lahti kohta, kuhu tohid kirjutada (mitte «Program Files»).
+2. Käivita `Rappelz96-FaceandMoreCreationTool.exe` või `Start_FaceForge.bat`. Pythonit pole vaja paigaldada.
+3. Iga uue beeta jaoks kasuta **uut kausta**.
+
+## 2. Esmakäivitus
+Ava **Seaded**; viisard juhatab samm-sammult: näokaustad, **väljundkaust**, `Player.bin` (valikuline), näopaketid (mida rohkem, seda paremad soovitused), jõudlus (CPU/GPU), keel ja teema (ka **Cyber Blue**). **Avaleht** näitab viimaseid nägusid ja projekte, viimaseid eksporte ja diagnostikat.
+
+## 3. Näo loomine fotost
+1. Leht **Fotod**: lohista fotod loendisse.
+2. Sisesta **mängija ID** (kausta nimi) ja nimi.
+3. Hea foto: eestvaates, ühtlane valgus, suur nägu, suu kinni. Abiks on ka profiilifotod.
+4. **Abijooned** foto peal: ovaal, silmajoon, keskjoon, kolmandikud; kaldenurk kuvatakse.
+5. Käivita **Loo** või **Loo kõik**; näha on edenemine ja järelejäänud aeg.
+6. Lõpus näitab **märkuste** loend (suu lahti, ebakindel soeng …), mis fotoga veel ei sobi.
+Näod asuvad väljundkaustas (üks kaust ID kohta). **Loe väljundkaust …** toob need loendisse tagasi.
+
+## 4. Järeltöötlus (redaktor)
+Paremklõps näol → järeltöötlus. **Värvi** ja **kuju** liugurid; **enne/pärast**; väärtused on **alati originaali suhtes absoluutsed** (miski ei summeeru; kõik nullis = originaal). Taaskasutatavad **profiilid**; **Rakenda profiil valikule …** (paremklõps, mitu nägu) edenemise, aruande ja **Võta tagasi** abil. Retušipintsel, automaatne laikude parandus, nahatooni ühtlustamine. Pärast kujumuudatusi kontrolli **silmi**.
+
+## 5. 3D-aken
+Vasak nupp: pööra; parem: liiguta; ratas: suumi. Vaated (eest/vasak/parem/ülalt) üleval paremal, tööriistariba all. Võrdlusruut näitab salvestatud seisu. Osad eraldi (peanahk, juuksed, habe). **Kohanda juukseid / habet**: väikesed piiratud korrektuurid (±5 mm, 95–105 %, ±5°). Skulptuuripintsel: **Salvesta koopia**; originaali üle ei kirjutata.
+
+## 6. Silmad
+**Kõrgus (X)**: positiivne = **üles**; **sügavus (Y)**: positiivne = **tahapoole** – *mängus kinnitatud*. **Vahe (Z)**: vastupidi kummagi silma puhul – *piltidelt tuletatud*. 0,005 samm on juba selgelt nähtav; seo, peegelda, keskmine, võta tagasi/tee uuesti (Ctrl+Z / Ctrl+Y), diagnostika ja viie vaatega **3D-vaate** aken. Enne salvestamist tehakse `face.fpk` varukoopia.
+
+## 7. Tekstuuristuudio
+Tekstuuriloend, pisipiltide riba, kanalid RGBA/RGB/R/G/B/A toorelt (tõlgendamata), enne/pärast liugur, **ekspordi PNG** ja **impordi PNG koopiasse** (ainult sama suurus; originaal jääb puutumata). *Mängus kinnitatud: imporditud tekstuur ilmub nähtavale.* Ümberkirjutamine lisab kerge pakkimismüra.
+
+## 8. Minifacestuudio
+Miniface on mängija väike pilt (koosseis, mängijakaart). Vali foto, seadista suum ja nihe ning salvesta `player_<ID>.dds` (256×256, DXT5); vana saab nimeks `.backup`. *Vorming, tee ja läbipaistvus mängus kinnitatud.* Modis: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Varad, projektid, meeskonnad
+**Varad**: nägude ja soengute sirvimine (otsing, kategooriad, värvifilter, lemmikud). **Projektid**: salvestus versioonidega, arhiivid. **Määra meeskond …**: ID ja nime kirjutad ise; eksportimisel võib tekkida kaust meeskonna kohta.
+
+## 10. Eksport
+Kaust või ZIP, paigutusega (A–D). Enne iga eksporti otsib **kontroll** katkisi nägusid, puuduvaid tekstuure, topelt- või kehtetuid ID-sid ja olemasolevaid sihtkohti: **vead** peatavad, **märkused** küsivad; asendatud sihtkoht jääb `.backup`-kaustana alles. Seejärel kopeerid **sina** kausta mängu modi, nt `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, ja avad mängijaekraani uuesti.
+
+## 11. Uuendused
+**Seaded → Uuendused**: otsi, paigalda veebist või ZIP-ist; varukoopia enne paigaldust, taastamine võimalik. See on beeta: salvesta olulised näod eraldi.
+
+## 12. Kui midagi ei tööta
+Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatne parandus/pintsel. Soeng: teine valik Varades. Silmad: väikesed sammud + 3D-vaade. Eksport peatus: lahenda kontrollnimekiri. Mängus ei muutu miski: õige modi kaust? õige ID? Ava mängijaekraan uuesti.
+
+## 13. Mis on mängus kontrollitud (0.66.0b1, üks nägu)
+**Kinnitatud**: silmade teljed X ja Y, tekstuuri import, miniface-fail. **Testitud, mängus kontrollimata**: ülejäänu. **Veel mitte**: juuste peegeldamine.

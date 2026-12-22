@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Návod pre začiatočníkov
+
+> Preklad vytvoril asistent, rodení hovoriaci ho nekontrolovali. Predloha: [TUTORIAL_en.md](TUTORIAL_en.md). Popísaná verzia: **0.66.0b1 (beta)**.
+
+Program vytvára z fotografií tváre pre PES 2021 / Football Life (Windows).
+
+> **Dôležité**: potrebujete **vlastné priečinky s tvárami PES** (tváre a účesy). Herné súbory, `Player.bin` ani fotografie nie sú súčasťou. Program **sa nikdy nedotýka priečinka hry**: hotové tváre si skopírujete sami. Najprv urobte zálohu.
+
+## 1. Inštalácia
+1. Stiahnite úplný balík pre Windows v časti **Releases** na GitHube a rozbaľte **celý priečinok** na miesto, kam smiete zapisovať (nie do «Program Files»).
+2. Spustite `Rappelz96-FaceandMoreCreationTool.exe` alebo `Start_FaceForge.bat`. Python inštalovať netreba.
+3. Pre každú novú betu použite **nový priečinok**.
+
+## 2. Prvé spustenie
+Otvorte **Nastavenia**; sprievodca vás prevedie: priečinky s tvárami, **výstupný priečinok**, `Player.bin` (voliteľne), balíky tvárí (čím viac, tým lepšie návrhy), výkon (CPU/GPU), jazyk a motív (aj **Cyber Blue**). **Úvodná stránka** ukazuje posledné tváre a projekty, posledné exporty a diagnostiku.
+
+## 3. Vytvorenie tváre z fotografie
+1. Stránka **Fotky**: presuňte fotky do zoznamu.
+2. Zadajte **ID hráča** (názov priečinka) a meno.
+3. Dobrá fotka: spredu, rovnomerné svetlo, veľká tvár, zavreté ústa. Pomáhajú aj profilové fotky.
+4. **Pomocné čiary** cez fotku: ovál, línia očí, stredová os, tretiny; zobrazí sa náklon.
+5. Spustite **Vytvoriť** alebo **Vytvoriť všetko**; vidno priebeh a zostávajúci čas.
+6. Na konci zoznam **upozornení** (otvorené ústa, neistý účes …) ukáže, čo ešte nezodpovedá fotke.
+Tváre sú vo výstupnom priečinku (jeden priečinok na ID). **Načítať výstupný priečinok …** ich vráti do zoznamu.
+
+## 4. Úpravy (editor)
+Pravé tlačidlo na tvári → úpravy. Posuvníky **farby** a **tvaru**; **pred/po**; hodnoty sú **vždy absolútne od originálu** (nič sa nesčíta; všetko na nule = originál). Opakovane použiteľné **profily**; **Použiť profil na výber …** (pravé tlačidlo, viac tvárí) s priebehom, hlásením a **Späť**. Retušovací štetec, automatická oprava škvŕn, zjednotenie odtieňa pleti. Po zmene tvaru skontrolujte **oči**.
+
+## 5. 3D okno
+Ľavé tlačidlo: otáčanie; pravé: posun; koliesko: zoom. Pohľady (spredu/vľavo/vpravo/zhora) vpravo hore, panel nástrojov dole. Políčko porovnania ukazuje uložený stav. Časti osobitne (pokožka hlavy, vlasy, fúzy). **Upraviť vlasy / fúzy**: malé obmedzené úpravy (±5 mm, 95–105 %, ±5°). Sochársky štetec: **Uložiť kópiu**; originál sa neprepisuje.
+
+## 6. Oči
+**Výška (X)**: kladná = **hore**; **hĺbka (Y)**: kladná = **dozadu** – *potvrdené v hre*. **Vzdialenosť (Z)**: opačne pre každé oko – *odvodené z obrázkov*. Krok 0,005 je už dobre viditeľný; prepojiť, zrkadliť, priemer, späť/znova (Ctrl+Z / Ctrl+Y), diagnostika a okno **3D pohľad** s piatimi pohľadmi. Pred uložením sa vytvorí záloha `face.fpk`.
+
+## 7. Štúdio textúr
+Zoznam textúr, pás náhľadov, kanály RGBA/RGB/R/G/B/A surovo (bez výkladu), posuvník pred/po, **export PNG** a **import PNG do kópie** (len rovnaká veľkosť; originál zostane nedotknutý). *Potvrdené v hre: importovaná textúra sa objaví.* Prepísanie pridá ľahký šum kompresie.
+
+## 8. Štúdio miniface
+Miniface je malý obrázok hráča (zostava, karta hráča). Vyberte fotku, nastavte zoom a posun a uložte `player_<ID>.dds` (256×256, DXT5); starý súbor sa uloží ako `.backup`. *Formát, cesta a priehľadnosť potvrdené v hre.* V móde: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Zdroje, projekty, tímy
+**Zdroje**: prehliadanie tvárí a účesov (hľadanie, kategórie, farebný filter, obľúbené). **Projekty**: ukladanie s verziami, archívy. **Priradiť tím …**: ID a názov zadávate sami; pri exporte môže vzniknúť priečinok na tím.
+
+## 10. Export
+Priečinok alebo ZIP, s rozložením (A–D). Pred každým exportom **kontrola** hľadá poškodené tváre, chýbajúce textúry, duplicitné alebo neplatné ID a existujúce ciele: **chyby** zastavia, **upozornenia** sa pýtajú; nahradený cieľ zostane ako priečinok `.backup`. Potom **vy** priečinok skopírujete do módu hry, napr. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, a znova otvoríte obrazovku hráča.
+
+## 11. Aktualizácie
+**Nastavenia → Aktualizácie**: hľadať, inštalovať z webu alebo zo ZIP; záloha pred inštaláciou, obnova možná. Je to beta: dôležité tváre ukladajte osobitne.
+
+## 12. Keď niečo nejde
+Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škvrny: automatická oprava/štetec. Účes: iná voľba v Zdrojoch. Oči: malé kroky + 3D pohľad. Export zastavený: vyriešte zoznam kontroly. V hre sa nič nemení: správny priečinok módu? správne ID? Znova otvorte obrazovku hráča.
+
+## 13. Čo je v hre overené (0.66.0b1, jedna tvár)
+**Potvrdené**: osi očí X a Y, import textúr, súbor miniface. **Testované, v hre neoverené**: zvyšok. **Zatiaľ nie**: zrkadlenie vlasov.

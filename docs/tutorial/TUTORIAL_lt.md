@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Vadovas pradedantiesiems
+
+> Vertimą atliko asistentas, gimtakalbiai jo netikrino. Pavyzdys: [TUTORIAL_en.md](TUTORIAL_en.md). Aprašyta versija: **0.66.0b1 (beta)**.
+
+Programa iš nuotraukų kuria veidus PES 2021 / Football Life (Windows).
+
+> **Svarbu**: reikia **savo PES veidų aplankų** (veidai ir šukuosenos). Žaidimo failų, `Player.bin` ir nuotraukų nėra. Programa **niekada neliečia žaidimo aplanko**: paruoštus veidus nukopijuojate patys. Pirmiausia pasidarykite atsarginę kopiją.
+
+## 1. Diegimas
+1. Atsisiųskite pilną „Windows“ paketą skiltyje **Releases** GitHub'e ir išpakuokite **visą aplanką** į vietą, kur galite rašyti (ne į «Program Files»).
+2. Paleiskite `Rappelz96-FaceandMoreCreationTool.exe` arba `Start_FaceForge.bat`. „Python“ diegti nereikia.
+3. Kiekvienai naujai beta versijai naudokite **naują aplanką**.
+
+## 2. Pirmas paleidimas
+Atidarykite **Nustatymai**; vedlys veda žingsnis po žingsnio: veidų aplankai, **išvesties aplankas**, `Player.bin` (neprivaloma), veidų paketai (kuo daugiau, tuo geresni pasiūlymai), našumas (CPU/GPU), kalba ir tema (taip pat **Cyber Blue**). **Pradžios puslapyje** rodomi paskutiniai veidai ir projektai, paskutiniai eksportai ir diagnostika.
+
+## 3. Veido kūrimas iš nuotraukos
+1. Puslapis **Nuotraukos**: nuvilkite nuotraukas į sąrašą.
+2. Įveskite **žaidėjo ID** (aplanko pavadinimas) ir vardą.
+3. Gera nuotrauka: iš priekio, tolygus apšvietimas, didelis veidas, uždara burna. Padeda ir profilio nuotraukos.
+4. **Pagalbinės linijos** ant nuotraukos: ovalas, akių linija, centrinė ašis, trečdaliai; rodomas pasvirimas.
+5. Paleiskite **Sukurti** arba **Sukurti viską**; matoma eiga ir likęs laikas.
+6. Pabaigoje **pastabų** sąrašas (atvira burna, neaiški šukuosena …) parodo, kas dar neatitinka nuotraukos.
+Veidai yra išvesties aplanke (vienas aplankas kiekvienam ID). **Nuskaityti išvesties aplanką …** grąžina juos į sąrašą.
+
+## 4. Apdorojimas (redaktorius)
+Spustelėkite veidą dešiniuoju klavišu → apdorojimas. **Spalvos** ir **formos** šliaužikliai; **prieš/po**; reikšmės **visada absoliučios originalo atžvilgiu** (niekas nesisumuoja; viskas ties nuliu = originalas). Pakartotinai naudojami **profiliai**; **Taikyti profilį pasirinkimui …** (dešinysis klavišas, keli veidai) su eiga, ataskaita ir **Atšaukti**. Retušavimo teptukas, automatinis dėmių taisymas, odos tono suvienodinimas. Pakeitę formą patikrinkite **akis**.
+
+## 5. 3D langas
+Kairysis klavišas: sukti; dešinysis: perkelti; ratukas: keisti mastelį. Vaizdai (iš priekio/kairė/dešinė/iš viršaus) viršuje dešinėje, įrankių juosta apačioje. Palyginimo langelis rodo išsaugotą būseną. Dalys atskirai (galvos oda, plaukai, barzda). **Derinti plaukus / barzdą**: nedidelės ribotos pataisos (±5 mm, 95–105 %, ±5°). Skulptavimo teptukas: **Įrašyti kopiją**; originalas neperrašomas.
+
+## 6. Akys
+**Aukštis (X)**: teigiama = **aukštyn**; **gylis (Y)**: teigiama = **atgal** – *patvirtinta žaidime*. **Atstumas (Z)**: priešingai kiekvienai akiai – *išvesta iš vaizdų*. 0,005 žingsnis jau aiškiai matomas; susieti, atspindėti, vidurkis, atšaukti/kartoti (Ctrl+Z / Ctrl+Y), diagnostika ir **3D vaizdo** langas su penkiais vaizdais. Prieš įrašant padaroma `face.fpk` atsarginė kopija.
+
+## 7. Tekstūrų studija
+Tekstūrų sąrašas, miniatiūrų juosta, kanalai RGBA/RGB/R/G/B/A neapdoroti (be interpretacijos), prieš/po šliaužiklis, **eksportuoti PNG** ir **importuoti PNG į kopiją** (tik to paties dydžio; originalas lieka nepaliestas). *Patvirtinta žaidime: importuota tekstūra atsiranda.* Perrašymas prideda nedidelį glaudinimo triukšmą.
+
+## 8. „Miniface“ studija
+„Miniface“ – mažas žaidėjo paveikslėlis (sudėtis, žaidėjo kortelė). Pasirinkite nuotrauką, nustatykite mastelį ir poslinkį ir įrašykite `player_<ID>.dds` (256×256, DXT5); senasis tampa `.backup`. *Formatas, kelias ir permatomumas patvirtinti žaidime.* Mode: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Ištekliai, projektai, komandos
+**Ištekliai**: veidų ir šukuosenų naršymas (paieška, kategorijos, spalvų filtras, mėgstamiausi). **Projektai**: įrašymas su versijomis, archyvai. **Priskirti komandą …**: ID ir pavadinimą įvedate patys; eksportuojant gali atsirasti aplankas kiekvienai komandai.
+
+## 10. Eksportas
+Aplankas arba ZIP, su išdėstymu (A–D). Prieš kiekvieną eksportą **patikra** ieško sugadintų veidų, trūkstamų tekstūrų, pasikartojančių ar netinkamų ID ir esamų tikslų: **klaidos** sustabdo, **pastabos** paklausia; pakeistas tikslas lieka kaip `.backup` aplankas. Tada **jūs** nukopijuojate aplanką į žaidimo modą, pvz., `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, ir iš naujo atidarote žaidėjo ekraną.
+
+## 11. Atnaujinimai
+**Nustatymai → Atnaujinimai**: ieškoti, įdiegti iš interneto arba ZIP; atsarginė kopija prieš diegimą, galima atkurti. Tai beta versija: svarbius veidus saugokite atskirai.
+
+## 12. Jei kas nors neveikia
+Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite redaktoriuje. Dėmės: automatinis taisymas/teptukas. Šukuosena: kitas pasirinkimas Ištekliuose. Akys: maži žingsniai + 3D vaizdas. Eksportas sustojo: išspręskite patikros sąrašą. Žaidime niekas nesikeičia: tinkamas modo aplankas? tinkamas ID? Iš naujo atidarykite žaidėjo ekraną.
+
+## 13. Kas patikrinta žaidime (0.66.0b1, vienas veidas)
+**Patvirtinta**: akių ašys X ir Y, tekstūrų importas, „miniface“ failas. **Išbandyta, žaidime nepatikrinta**: likusi dalis. **Dar ne**: plaukų atspindėjimas.

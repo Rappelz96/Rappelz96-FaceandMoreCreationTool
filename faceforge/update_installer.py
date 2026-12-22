@@ -372,7 +372,7 @@ def manifest_data(raw, current):
                                'faceforge/texture_studio_ui.py', 'faceforge/miniface_studio.py',
                                'faceforge/miniface_studio_ui.py', 'faceforge/batch_preset.py',
                                'faceforge/batch_preset_ui.py'}
-    if latest >= version('0.66.0b2'):
+    if latest >= version('0.66.0b1'):
         required = required | {'faceforge/tutorial.py', 'faceforge/tutorial_ui.py'}
     if latest >= version('0.65.1b6'):
         required = required | {'faceforge/team_folders.py'}

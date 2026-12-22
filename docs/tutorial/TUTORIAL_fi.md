@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Opas aloittelijoille
+
+> Avustajan tekemä käännös, äidinkielisten tarkistamaton. Pohja: [TUTORIAL_en.md](TUTORIAL_en.md). Kuvattu versio: **0.66.0b1 (beta)**.
+
+Ohjelma luo kasvoja PES 2021 / Football Life -peliin (Windows) valokuvista.
+
+> **Tärkeää**: tarvitset **omat PES-kasvokansiosi** (kasvot ja kampaukset). Pelitiedostoja, `Player.bin`-tiedostoa tai valokuvia ei ole mukana. Ohjelma **ei koskaan koske pelikansioon**: valmiit kasvot kopioit itse. Tee ensin varmuuskopio.
+
+## 1. Asennus
+1. Lataa täysi Windows-paketti GitHubin **Releases**-osiosta ja pura **koko kansio** paikkaan, johon saat kirjoittaa (ei «Program Files»).
+2. Käynnistä `Rappelz96-FaceandMoreCreationTool.exe` tai `Start_FaceForge.bat`. Pythonia ei tarvitse asentaa.
+3. Käytä jokaiselle uudelle betalle **uutta kansiota**.
+
+## 2. Ensimmäinen käynnistys
+Avaa **Asetukset**; ohjattu toiminto opastaa: kasvokansiot, **tulostekansio**, `Player.bin` (valinnainen), kasvopaketit (mitä enemmän, sitä parempia ehdotuksia), suorituskyky (CPU/GPU), kieli ja teema (myös **Cyber Blue**). **Aloitussivu** näyttää viimeisimmät kasvot ja projektit, viimeiset viennit ja diagnoosin.
+
+## 3. Kasvojen luominen valokuvasta
+1. **Kuvat**-sivu: vedä kuvat luetteloon.
+2. Kirjoita **pelaajan ID** (kansion nimi) ja nimi.
+3. Hyvä kuva: edestä, tasainen valo, iso kasvo, suu kiinni. Profiilikuvat auttavat.
+4. **Apuviivat** kuvan päällä: soikio, silmälinja, keskiakseli, kolmannekset; kallistus näytetään.
+5. Käynnistä **Luo** tai **Luo kaikki**; eteneminen ja jäljellä oleva aika näkyvät.
+6. Lopuksi **huomautusten** luettelo (suu auki, epävarma kampaus …) kertoo, mikä ei vielä vastaa kuvaa.
+Kasvot ovat tulostekansiossa (yksi kansio per ID). **Lue tulostekansio …** tuo ne takaisin luetteloon.
+
+## 4. Jälkikäsittely (editori)
+Napsauta kasvoja hiiren oikealla → jälkikäsittely. **Väri**- ja **muoto**-liukusäätimet; **ennen/jälkeen**; arvot ovat **aina absoluuttisia alkuperäiseen nähden** (mikään ei kasaannu; kaikki nollassa = alkuperäinen). Uudelleenkäytettävät **profiilit**; **Käytä profiilia valintaan …** (oikea painike, useita kasvoja) etenemisellä, raportilla ja **Kumoa**-toiminnolla. Retusointisivellin, automaattinen läikkien korjaus, ihonsävyn tasaus. Tarkista **silmät** muotomuutosten jälkeen.
+
+## 5. 3D-ikkuna
+Vasen painike: kierrä; oikea: siirrä; rulla: zoomaus. Näkymät (edestä/vasen/oikea/ylhäältä) oikealla ylhäällä, työkalurivi alhaalla. Vertailuruutu näyttää tallennetun tilan. Osat erikseen (päänahka, hiukset, parta). **Sovita hiukset / parta**: pienet, rajatut säädöt (±5 mm, 95–105 %, ±5°). Veistosivellin: **Tallenna kopio**; alkuperäistä ei ylikirjoiteta.
+
+## 6. Silmät
+**Korkeus (X)**: positiivinen = **ylös**; **syvyys (Y)**: positiivinen = **taaksepäin** – *vahvistettu pelissä*. **Etäisyys (Z)**: vastakkainen kummallekin silmälle – *päätelty kuvista*. 0,005 askel näkyy jo selvästi; linkitä, peilaa, keskiarvo, kumoa/tee uudelleen (Ctrl+Z / Ctrl+Y), diagnoosi ja **3D-näkymä**-ikkuna viidellä näkymällä. Ennen tallennusta tehdään varmuuskopio `face.fpk`-tiedostosta.
+
+## 7. Tekstuuristudio
+Tekstuuriluettelo, pikkukuvakaista, kanavat RGBA/RGB/R/G/B/A raakoina (ilman tulkintaa), ennen/jälkeen-liukusäädin, **vie PNG** ja **tuo PNG kopioon** (vain sama koko; alkuperäinen pysyy koskemattomana). *Vahvistettu pelissä: tuotu tekstuuri näkyy.* Uudelleenkirjoitus lisää hieman pakkauskohinaa.
+
+## 8. Minifacestudio
+Miniface on pelaajan pieni kuva (kokoonpano, pelaajakortti). Valitse kuva, säädä zoomaus ja siirto ja tallenna `player_<ID>.dds` (256×256, DXT5); vanha tallentuu nimellä `.backup`. *Muoto, polku ja läpinäkyvyys vahvistettu pelissä.* Modissa: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Resurssit, projektit, joukkueet
+**Resurssit**: selaa kasvoja ja kampauksia (haku, luokat, värisuodatin, suosikit). **Projektit**: tallennus versioilla, arkistot. **Määritä joukkue …**: ID:n ja nimen kirjoitat itse; viennissä voi syntyä kansio joukkuetta kohti.
+
+## 10. Vienti
+Kansio tai ZIP, asettelulla (A–D). Ennen jokaista vientiä **vientitarkistus** etsii rikkinäisiä kasvoja, puuttuvia tekstuureja, kaksoiskappale- tai virheellisiä ID:itä ja olemassa olevia kohteita: **virheet** pysäyttävät, **huomautukset** kysyvät; korvattu kohde säilyy `.backup`-kansiona. Sitten **sinä** kopioit kansion pelin modiin, esim. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, ja avaat pelaajanäkymän uudelleen.
+
+## 11. Päivitykset
+**Asetukset → Päivitykset**: hae, asenna verkosta tai ZIP-tiedostosta; varmuuskopio ennen asennusta, palautus mahdollinen. Tämä on beta: säilytä tärkeät kasvot erikseen.
+
+## 12. Jos jokin menee pieleen
+Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: automaattinen korjaus/sivellin. Kampaus: toinen valinta Resursseissa. Silmät: pienet askeleet + 3D-näkymä. Vienti pysähtyi: käy tarkistuslista läpi. Pelissä ei muutu mikään: oikea modikansio? oikea ID? Avaa pelaajanäkymä uudelleen.
+
+## 13. Mikä on vahvistettu pelissä (0.66.0b1, yhdet kasvot)
+**Vahvistettu**: silmien akselit X ja Y, tekstuurituonti, miniface-tiedosto. **Testattu, ei vahvistettu pelissä**: loput. **Ei vielä**: hiusten peilaus.

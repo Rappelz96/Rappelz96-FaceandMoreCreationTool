@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Yeni başlayanlar için eğitim
+
+> Çeviri asistan tarafından yapılmıştır, anadili konuşanlarca kontrol edilmemiştir. Kaynak: [TUTORIAL_en.md](TUTORIAL_en.md). Anlatılan sürüm: **0.66.0b1 (beta)**.
+
+Program, fotoğraflardan PES 2021 / Football Life (Windows) için yüzler oluşturur.
+
+> **Önemli**: **kendi PES yüz klasörlerinize** (yüzler ve saç stilleri) ihtiyacınız var. Oyun dosyaları, `Player.bin` ve fotoğraflar pakete dahil değildir. Program **oyun klasörüne asla dokunmaz**: bitmiş yüzleri siz kopyalarsınız. Önce yedek alın.
+
+## 1. Kurulum
+1. GitHub'daki **Releases** bölümünden tam Windows paketini indirin ve **klasörün tamamını** yazma iznin olan bir yere çıkarın («Program Files» içine değil).
+2. `Rappelz96-FaceandMoreCreationTool.exe` veya `Start_FaceForge.bat` dosyasını başlatın. Python kurmanız gerekmez.
+3. Her yeni beta için **yeni bir klasör** kullanın.
+
+## 2. İlk başlatma
+**Ayarlar**'ı açın; sihirbaz adım adım yol gösterir: yüz klasörleri, **çıktı klasörü**, `Player.bin` (isteğe bağlı), yüz paketleri (ne kadar çoksa öneriler o kadar iyi), performans (CPU/GPU), dil ve tema (**Cyber Blue** dahil). **Ana sayfa** son yüzleri ve projeleri, son dışa aktarmaları ve bir tanılama gösterir.
+
+## 3. Fotoğraftan yüz oluşturma
+1. **Fotoğraflar** sayfası: fotoğrafları listeye sürükleyin.
+2. **Oyuncu kimliğini** (klasör adı) ve adı girin.
+3. İyi fotoğraf: karşıdan, eşit ışık, büyük yüz, ağız kapalı. Profil fotoğrafları yardımcı olur.
+4. Fotoğraf üzerinde **kılavuz çizgiler**: oval, göz hattı, orta eksen, üçlü bölmeler; eğim gösterilir.
+5. **Oluştur** veya **Tümünü oluştur**'u başlatın; ilerleme ve kalan süre görünür.
+6. Sonunda **uyarılar** listesi (ağız açık, saç stili belirsiz …) fotoğrafla neyin henüz uyuşmadığını gösterir.
+Yüzler çıktı klasöründedir (kimlik başına bir klasör). **Çıktı klasörünü oku …** onları listeye geri getirir.
+
+## 4. Rötuş (düzenleyici)
+Bir yüze sağ tıklayın → rötuş. **Renk** ve **şekil** kaydırıcıları; **önce/sonra**; değerler **her zaman orijinale göre mutlaktır** (hiçbir şey birikmez; hepsi sıfır = orijinal). Yeniden kullanılabilir **profiller**; **Profili seçime uygula …** (sağ tık, birden çok yüz) ilerleme, rapor ve **Geri al** ile. Rötuş fırçası, otomatik leke düzeltme, ten tonu eşitleme. Şekil değişikliklerinden sonra **gözleri** kontrol edin.
+
+## 5. 3D penceresi
+Sol tuş: döndür; sağ: kaydır; tekerlek: yakınlaştır. Görünümler (önden/sol/sağ/üstten) sağ üstte, araç çubuğu altta. Karşılaştırma kutusu kayıtlı durumu gösterir. Parçalar ayrı (kafa derisi, saç, sakal). **Saç / sakal ayarı**: küçük, sınırlı düzeltmeler (±5 mm, %95–105, ±5°). Heykel fırçası: **Kopya kaydet**; orijinal üzerine yazılmaz.
+
+## 6. Gözler
+**Yükseklik (X)**: pozitif = **yukarı**; **derinlik (Y)**: pozitif = **geriye** – *oyunda doğrulandı*. **Mesafe (Z)**: her göz için zıt yönde – *görüntülerden çıkarıldı*. 0,005 adım zaten net görünür; bağla, yansıt, ortalama, geri al/yinele (Ctrl+Z / Ctrl+Y), tanılama ve beş görünümlü **3D görünüm** penceresi. Kaydetmeden önce `face.fpk` yedeklenir.
+
+## 7. Doku stüdyosu
+Doku listesi, küçük resim şeridi, RGBA/RGB/R/G/B/A kanalları ham (yorumsuz), önce/sonra kaydırıcısı, **PNG dışa aktar** ve **PNG'yi kopyaya içe aktar** (yalnızca aynı boyut; orijinal dokunulmaz kalır). *Oyunda doğrulandı: içe aktarılan doku görünür.* Yeniden yazma hafif sıkıştırma gürültüsü ekler.
+
+## 8. Miniface stüdyosu
+Miniface oyuncunun küçük resmidir (kadro, oyuncu kartı). Bir fotoğraf seçin, yakınlaştırma ve kaydırmayı ayarlayın, `player_<ID>.dds` olarak kaydedin (256×256, DXT5); eskisi `.backup` olur. *Biçim, yol ve saydamlık oyunda doğrulandı.* Bir modda: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Varlıklar, projeler, takımlar
+**Varlıklar**: yüz ve saç stillerine göz atın (arama, kategoriler, renk filtresi, favoriler). **Projeler**: sürümlü kayıt, arşivler. **Takım ata …**: kimliği ve adı siz yazarsınız; dışa aktarmada takım başına bir klasör oluşabilir.
+
+## 10. Dışa aktarma
+Klasör veya ZIP, bir düzenle (A–D). Her dışa aktarmadan önce **denetim** bozuk yüzleri, eksik dokuları, yinelenen veya geçersiz kimlikleri ve mevcut hedefleri arar: **hatalar** durdurur, **notlar** sorar; değiştirilen hedef `.backup` klasörü olarak kalır. Sonra klasörü **siz** oyunun moduna kopyalarsınız, örn. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, ve oyuncu ekranını yeniden açarsınız.
+
+## 11. Güncellemeler
+**Ayarlar → Güncellemeler**: ara, internetten veya ZIP'ten kur; kurulumdan önce yedek, geri yükleme mümkün. Bu bir beta: önemli yüzleri ayrıca saklayın.
+
+## 12. Bir şey ters giderse
+Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düzeltin. Lekeler: otomatik düzeltme/fırça. Saç stili: Varlıklar'da başka seçim. Gözler: küçük adımlar + 3D görünüm. Dışa aktarma durdu: denetim listesini giderin. Oyunda hiçbir şey değişmiyor: doğru mod klasörü? doğru kimlik? Oyuncu ekranını yeniden açın.
+
+## 13. Oyunda neler doğrulandı (0.66.0b1, bir yüz)
+**Doğrulandı**: göz eksenleri X ve Y, doku içe aktarma, miniface dosyası. **Test edildi, oyunda doğrulanmadı**: geri kalanı. **Henüz değil**: saç yansıtma.

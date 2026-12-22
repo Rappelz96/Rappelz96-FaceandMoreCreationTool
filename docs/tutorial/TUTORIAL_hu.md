@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Útmutató kezdőknek
+
+> A fordítást az asszisztens készítette, anyanyelvi beszélők nem ellenőrizték. Minta: [TUTORIAL_en.md](TUTORIAL_en.md). Leírt verzió: **0.66.0b1 (béta)**.
+
+A program fényképekből készít arcokat a PES 2021 / Football Life (Windows) játékhoz.
+
+> **Fontos**: szükséged van a **saját PES arcmappáidra** (arcok és frizurák). Játékfájlokat, `Player.bin`-t és fényképeket nem tartalmaz. A program **soha nem nyúl a játék mappájához**: a kész arcokat te másolod be. Előbb készíts biztonsági mentést.
+
+## 1. Telepítés
+1. Töltsd le a teljes Windows-csomagot a GitHub **Releases** részéről, és csomagold ki **az egész mappát** olyan helyre, ahová írhatsz (ne a «Program Files» alá).
+2. Indítsd az `Rappelz96-FaceandMoreCreationTool.exe` vagy a `Start_FaceForge.bat` fájlt. Pythont nem kell telepíteni.
+3. Minden új bétához használj **új mappát**.
+
+## 2. Első indítás
+Nyisd meg a **Beállításokat**; a varázsló végigvezet: arcmappák, **kimeneti mappa**, `Player.bin` (opcionális), arccsomagok (minél több, annál jobb a javaslat), teljesítmény (CPU/GPU), nyelv és téma (a **Cyber Blue** is). A **kezdőlap** mutatja a legutóbbi arcokat és projekteket, az utolsó exportokat és egy diagnosztikát.
+
+## 3. Arc készítése fényképből
+1. **Fotók** oldal: húzd a képeket a listába.
+2. Add meg a **játékos azonosítóját** (mappanév) és a nevet.
+3. Jó kép: szemből, egyenletes fény, nagy arc, csukott száj. Profilképek is segítenek.
+4. **Segédvonalak** a képen: ovális, szemvonal, középtengely, harmadok; a dőlés is látszik.
+5. Indítsd a **Létrehozás** vagy az **Összes létrehozása** gombot; a haladás és a hátralévő idő látszik.
+6. A végén a **figyelmeztetések** listája (nyitott száj, bizonytalan frizura …) megmutatja, mi nem egyezik még a fényképpel.
+Az arcok a kimeneti mappában vannak (azonosítónként egy mappa). A **Kimeneti mappa beolvasása …** visszahozza őket a listába.
+
+## 4. Utómunka (szerkesztő)
+Jobb kattintás egy arcon → utómunka. **Szín** és **forma** csúszkák; **előtte/utána**; az értékek **mindig az eredetihez viszonyított abszolút értékek** (semmi nem adódik össze; minden nulla = eredeti). Újra felhasználható **profilok**; **Profil alkalmazása a kijelölésre …** (jobb kattintás, több arc) haladással, jelentéssel és **Visszavonással**. Retusáló ecset, automatikus foltjavítás, bőrtónus-kiegyenlítés. Formaváltoztatás után ellenőrizd a **szemeket**.
+
+## 5. 3D ablak
+Bal gomb: forgatás; jobb: mozgatás; kerék: nagyítás. Nézetek (elölről/balról/jobbról/felülről) jobb felül, eszköztár alul. Az összehasonlító négyzet a mentett állapotot mutatja. Részek külön (fejbőr, haj, szakáll). **Haj / szakáll igazítása**: kis, korlátozott módosítások (±5 mm, 95–105 %, ±5°). Szobrász ecset: **Másolat mentése**; az eredeti nem íródik felül.
+
+## 6. A szemek
+**Magasság (X)**: pozitív = **felfelé**; **mélység (Y)**: pozitív = **hátrafelé** – *a játékban megerősítve*. **Távolság (Z)**: szemenként ellentétes – *képekből következtetve*. A 0,005-ös lépés már jól látszik; összekapcsolás, tükrözés, átlag, visszavonás/ismétlés (Ctrl+Z / Ctrl+Y), diagnosztika és öt nézetes **3D nézet** ablak. Mentés előtt biztonsági másolat készül a `face.fpk` fájlról.
+
+## 7. Textúrastúdió
+Textúralista, bélyegkép-sáv, RGBA/RGB/R/G/B/A csatornák nyersen (értelmezés nélkül), előtte/utána csúszka, **PNG exportálása** és **PNG importálása másolatba** (csak azonos méret; az eredeti érintetlen marad). *A játékban megerősítve: az importált textúra megjelenik.* Az újraírás enyhe tömörítési zajt ad.
+
+## 8. Minifacestúdió
+A miniface a játékos kis képe (felállás, játékoskártya). Válassz fényképet, állítsd a nagyítást és az eltolást, és mentsd a `player_<ID>.dds` fájlt (256×256, DXT5); a régi `.backup` lesz. *Formátum, útvonal és átlátszóság a játékban megerősítve.* Modban: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Erőforrások, projektek, csapatok
+**Erőforrások**: arcok és frizurák böngészése (keresés, kategóriák, színszűrő, kedvencek). **Projektek**: mentés verziókkal, archívumok. **Csapat hozzárendelése …**: az azonosítót és a nevet te írod be; exportkor csapatonként egy mappa készülhet.
+
+## 10. Export
+Mappa vagy ZIP, elrendezéssel (A–D). Minden export előtt az **exportellenőrzés** keresi a sérült arcokat, hiányzó textúrákat, ismétlődő vagy érvénytelen azonosítókat és a meglévő célokat: a **hibák** megállítják, a **megjegyzések** rákérdeznek; a lecserélt cél `.backup` mappaként megmarad. Ezután **te** másolod a mappát a játék modjába, pl. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, és újra megnyitod a játékosképernyőt.
+
+## 11. Frissítések
+**Beállítások → Frissítések**: keresés, telepítés a netről vagy ZIP-ből; telepítés előtt biztonsági mentés, visszaállítás lehetséges. Ez béta: a fontos arcokat mentsd külön.
+
+## 12. Ha valami nem működik
+Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben. Foltok: automatikus javítás/ecset. Frizura: más választás az Erőforrásokban. Szemek: kis lépések + 3D nézet. Az export megállt: oldd meg az ellenőrzőlistát. A játékban semmi nem változik: jó modmappa? jó azonosító? Nyisd meg újra a játékosképernyőt.
+
+## 13. Mi van a játékban ellenőrizve (0.66.0b1, egy arc)
+**Megerősítve**: a szemek X és Y tengelye, textúraimport, a miniface fájl. **Tesztelve, a játékban nem ellenőrizve**: a többi. **Még nem**: haj tükrözése.

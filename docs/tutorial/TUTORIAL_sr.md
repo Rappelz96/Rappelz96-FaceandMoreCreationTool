@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Vodič za početnike
+
+> Prevod je napravio asistent, izvorni govornici ga nisu proverili. Predložak: [TUTORIAL_en.md](TUTORIAL_en.md). Opisana verzija: **0.66.0b1 (beta)**.
+
+Program od fotografija pravi lica za PES 2021 / Football Life (Windows).
+
+> **Važno**: potrebne su vam **sopstvene fascikle sa licima PES** (lica i frizure). Datoteke igre, `Player.bin` i fotografije nisu priloženi. Program **nikada ne dira fasciklu igre**: gotova lica kopirate sami. Prvo napravite rezervnu kopiju.
+
+## 1. Instalacija
+1. Preuzmite kompletan paket za Windows u odeljku **Releases** na GitHub-u i raspakujte **celu fasciklu** na mesto na koje smete da pišete (ne u «Program Files»).
+2. Pokrenite `Rappelz96-FaceandMoreCreationTool.exe` ili `Start_FaceForge.bat`. Python nije potrebno instalirati.
+3. Za svaku novu betu koristite **novu fasciklu**.
+
+## 2. Prvo pokretanje
+Otvorite **Podešavanja**; čarobnjak vodi korak po korak: fascikle sa licima, **izlazna fascikla**, `Player.bin` (opciono), paketi lica (što ih je više, predlozi su bolji), performanse (CPU/GPU), jezik i tema (i **Cyber Blue**). **Početna stranica** prikazuje poslednja lica i projekte, poslednje izvoze i dijagnostiku.
+
+## 3. Pravljenje lica od fotografije
+1. Stranica **Fotografije**: prevucite fotografije na spisak.
+2. Unesite **ID igrača** (naziv fascikle) i ime.
+3. Dobra fotografija: pravo spreda, ravnomerno svetlo, veliko lice, zatvorena usta. Profilne fotografije pomažu.
+4. **Pomoćne linije** preko fotografije: oval, linija očiju, središnja osa, trećine; prikazuje se nagib.
+5. Pokrenite **Napravi** ili **Napravi sve**; vide se napredak i preostalo vreme.
+6. Na kraju spisak **napomena** (otvorena usta, nesigurna frizura …) pokazuje šta se još ne poklapa sa fotografijom.
+Lica su u izlaznoj fascikli (jedna fascikla po ID-u). **Učitaj izlaznu fasciklu …** ih vraća na spisak.
+
+## 4. Doterivanje (uređivač)
+Desni klik na lice → doterivanje. Klizači za **boju** i **oblik**; **pre/posle**; vrednosti su **uvek apsolutne u odnosu na original** (ništa se ne sabira; sve na nuli = original). **Profili** za višekratnu upotrebu; **Primeni profil na izabrano …** (desni klik, više lica) sa napretkom, izveštajem i **Poništi**. Četkica za retuš, automatska popravka mrlja, ujednačavanje tona kože. Posle promene oblika proverite **oči**.
+
+## 5. 3D prozor
+Leva dugmad: okretanje; desna: pomeranje; točkić: zumiranje. Prikazi (spreda/levo/desno/odozgo) gore desno, traka sa alatkama dole. Polje poređenja prikazuje sačuvano stanje. Delovi posebno (poglavina, kosa, brada). **Prilagodi kosu / bradu**: male, ograničene korekcije (±5 mm, 95–105 %, ±5°). Četkica za vajanje: **Sačuvaj kopiju**; original se ne prepisuje.
+
+## 6. Oči
+**Visina (X)**: pozitivno = **gore**; **dubina (Y)**: pozitivno = **unazad** – *potvrđeno u igri*. **Razmak (Z)**: suprotno za svako oko – *zaključeno iz slika*. Korak od 0,005 već je dobro vidljiv; poveži, odrazi, prosek, poništi/ponovi (Ctrl+Z / Ctrl+Y), dijagnostika i prozor **3D prikaz** sa pet prikaza. Pre čuvanja pravi se rezervna kopija datoteke `face.fpk`.
+
+## 7. Studio tekstura
+Spisak tekstura, traka sličica, kanali RGBA/RGB/R/G/B/A sirovo (bez tumačenja), klizač pre/posle, **izvoz PNG** i **uvoz PNG u kopiju** (samo ista veličina; original ostaje netaknut). *Potvrđeno u igri: uvezena tekstura se pojavljuje.* Ponovno pisanje dodaje blagi šum kompresije.
+
+## 8. Studio minifejsa
+Miniface je mala slika igrača (postava, kartica igrača). Izaberite fotografiju, podesite zum i pomeraj i sačuvajte `player_<ID>.dds` (256×256, DXT5); stara datoteka postaje `.backup`. *Format, putanja i providnost potvrđeni u igri.* U modu: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Resursi, projekti, timovi
+**Resursi**: pregled lica i frizura (pretraga, kategorije, filter boje, omiljeno). **Projekti**: čuvanje sa verzijama, arhive. **Dodeli tim …**: ID i naziv upisujete sami; pri izvozu može nastati fascikla po timu.
+
+## 10. Izvoz
+Fascikla ili ZIP, sa rasporedom (A–D). Pre svakog izvoza **provera** traži oštećena lica, nedostajuće teksture, udvojene ili nevažeće ID-ove i postojeća odredišta: **greške** zaustavljaju, **napomene** pitaju; zamenjeno odredište ostaje kao fascikla `.backup`. Zatim **vi** kopirate fasciklu u mod igre, npr. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, i ponovo otvorite ekran igrača.
+
+## 11. Ažuriranja
+**Podešavanja → Ažuriranja**: traženje, instalacija sa veba ili iz ZIP-a; rezervna kopija pre instalacije, moguće vraćanje. Ovo je beta: važna lica sačuvajte posebno.
+
+## 12. Kada nešto ne radi
+Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređivaču. Mrlje: automatska popravka/četkica. Frizura: drugi izbor u Resursima. Oči: mali koraci + 3D prikaz. Izvoz zaustavljen: rešite spisak provere. U igri se ništa ne menja: prava fascikla moda? pravi ID? Ponovo otvorite ekran igrača.
+
+## 13. Šta je provereno u igri (0.66.0b1, jedno lice)
+**Potvrđeno**: ose očiju X i Y, uvoz tekstura, datoteka miniface. **Testirano, u igri nije provereno**: ostalo. **Još ne**: odraz kose.
