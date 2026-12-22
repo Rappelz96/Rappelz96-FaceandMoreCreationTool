@@ -950,5 +950,7 @@
   "cmp_v_medium": "srednje",
   "cmp_v_weak": "slabo",
   "cmp_fit": "Ujemanje glave s fotografijo: {f} ({v}); manjše je boljše.",
-  "cmp_other_head": "Prikazana glava: {n}"
+  "cmp_other_head": "Prikazana glava: {n}",
+  "cmp_use_btn": "Uporabi kot osnovno glavo",
+  "cmp_use_done": "Osnovna glava {n} shranjena. Velja za vse nove obraze (stran Fotografije, „Osnovna glava“); „Samodejno“ znova vklopi iskanje po tonu kože."
 }

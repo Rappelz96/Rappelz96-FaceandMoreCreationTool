@@ -950,5 +950,7 @@
   "cmp_v_medium": "kohtalainen",
   "cmp_v_weak": "heikko",
   "cmp_fit": "Pään sopivuus valokuvaan: {f} ({v}); mitä pienempi, sen parempi.",
-  "cmp_other_head": "Näytetty pää: {n}"
+  "cmp_other_head": "Näytetty pää: {n}",
+  "cmp_use_btn": "Käytä peruspäänä",
+  "cmp_use_done": "Peruspää {n} tallennettu. Se koskee kaikkia uusia kasvoja (Kuvat-sivu, „Peruspää“); „Automaattinen“ palauttaa ihonsävyhaun."
 }

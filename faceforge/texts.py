@@ -620,6 +620,8 @@ T = {
     'cmp_v_weak': ('schwach', 'weak'),
     'cmp_fit': ('Passung des Kopfes auf dem Foto: {f} ({v}); je kleiner, desto besser.', 'Fit of the head on the photo: {f} ({v}); the smaller, the better.'),
     'cmp_other_head': ('Angezeigter Kopf: {n}', 'Head shown: {n}'),
+    'cmp_use_btn': ('Als Basis-Kopf übernehmen', 'Use as base head'),
+    'cmp_use_done': ('Basis-Kopf {n} gespeichert. Er gilt für alle neuen Faces (Fotos-Seite, „Basis-Kopf“); „Automatisch“ stellt die Suche nach Hautton wieder ein.', 'Base head {n} saved. It applies to all new faces (Photos page, “Base head”); “Automatic” switches the skin-tone search back on.'),
     'ec_title': ('Export-Prüfung', 'Export check'),
     'ec_errors': ('Der Export wurde nicht gestartet. Bitte zuerst beheben:', 'The export was not started. Please fix these first:'),
     'ec_warn': ('Hinweise zum Export. Trotzdem exportieren?', 'Notes about the export. Export anyway?'),

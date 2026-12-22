@@ -950,5 +950,7 @@
   "cmp_v_medium": "médio",
   "cmp_v_weak": "fraco",
   "cmp_fit": "Ajuste da cabeça na foto: {f} ({v}); quanto menor, melhor.",
-  "cmp_other_head": "Cabeça mostrada: {n}"
+  "cmp_other_head": "Cabeça mostrada: {n}",
+  "cmp_use_btn": "Usar como cabeça base",
+  "cmp_use_done": "Cabeça base {n} guardada. Vale para todos os novos rostos (página Fotos, «Cabeça base»); «Automático» volta a ligar a procura por tom de pele."
 }

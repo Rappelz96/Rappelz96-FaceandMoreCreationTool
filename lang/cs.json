@@ -950,5 +950,7 @@
   "cmp_v_medium": "střední",
   "cmp_v_weak": "slabá",
   "cmp_fit": "Shoda hlavy s fotografií: {f} ({v}); čím menší, tím lepší.",
-  "cmp_other_head": "Zobrazená hlava: {n}"
+  "cmp_other_head": "Zobrazená hlava: {n}",
+  "cmp_use_btn": "Použít jako základní hlavu",
+  "cmp_use_done": "Základní hlava {n} uložena. Platí pro všechny nové obličeje (stránka Fotky, „Základní hlava“); „Automaticky“ znovu zapne hledání podle odstínu pleti."
 }

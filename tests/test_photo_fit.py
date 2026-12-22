@@ -69,3 +69,37 @@ class FitTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class UseHeadTests(unittest.TestCase):
+    def _window(self, head):
+        from faceforge import photo_compare_ui as ui
+        window = object.__new__(ui.PhotoCompareWindow)
+        window.t = lambda key, **kw: key + str(kw)
+        window.result = {'head': head}
+        window.report = mock.Mock()
+        return ui, window
+
+    def test_the_shown_head_is_handed_to_the_main_window(self):
+        ui, window = self._window('C:/faces/203206')
+        calls = []
+        with mock.patch.object(ui, 'use_head', lambda folder: calls.append(folder) or '203206'):
+            window.use_shown_head()
+        self.assertEqual(calls, ['C:/faces/203206'])
+        self.assertIn('203206', window.report.configure.call_args.kwargs['text'])
+
+    def test_nothing_happens_without_a_head_or_without_the_main_window(self):
+        ui, window = self._window(None)
+        with mock.patch.object(ui, 'use_head', mock.Mock()) as hook:
+            window.use_shown_head()
+            self.assertFalse(hook.called)
+        ui, window = self._window('x')
+        with mock.patch.object(ui, 'use_head', None):
+            window.use_shown_head()
+        self.assertFalse(window.report.configure.called)
+
+    def test_an_error_of_the_main_window_is_shown_not_raised(self):
+        ui, window = self._window('x')
+        with mock.patch.object(ui, 'use_head', mock.Mock(side_effect=OSError('disk'))):
+            window.use_shown_head()
+        self.assertIn('disk', window.report.configure.call_args.kwargs['text'])

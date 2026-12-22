@@ -950,5 +950,7 @@
   "cmp_v_medium": "medel",
   "cmp_v_weak": "svag",
   "cmp_fit": "Huvudets passform på fotot: {f} ({v}); ju mindre, desto bättre.",
-  "cmp_other_head": "Visat huvud: {n}"
+  "cmp_other_head": "Visat huvud: {n}",
+  "cmp_use_btn": "Använd som basskalle",
+  "cmp_use_done": "Basskalle {n} sparad. Den gäller alla nya ansikten (sidan Foton, ”Basskalle”); ”Automatiskt” slår på sökningen efter hudton igen."
 }

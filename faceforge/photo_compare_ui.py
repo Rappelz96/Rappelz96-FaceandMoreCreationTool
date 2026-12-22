@@ -12,6 +12,7 @@ from . import photo_compare as pc
 
 VIEW = 400
 SIDE = 340
+use_head = None      # set by the main window: callable(folder) -> text; makes a head the base head for new faces
 PHOTO_TYPES = (('*.png *.jpg *.jpeg *.webp *.bmp', '*.png *.jpg *.jpeg *.webp *.bmp'),)
 
 
@@ -51,6 +52,7 @@ class PhotoCompareWindow:
         self.find_button.pack(anchor='w', padx=8, pady=(4, 0))
         self.head_box = ttk.Combobox(self.win, state='readonly', width=60)
         self.head_box.bind('<<ComboboxSelected>>', lambda _e: self.pick_head())
+        self.use_button = ttk.Button(self.win, text=self.t('cmp_use_btn'), command=self.use_shown_head, state='disabled')
         ttk.Label(self.win, text=self.t('cmp_note'), foreground='#888888', wraplength=520, justify='left').pack(fill='x', padx=8, pady=6)
 
     def choose(self):
@@ -84,6 +86,17 @@ class PhotoCompareWindow:
         except Exception as exc:  # noqa: BLE001
             result, error = None, str(exc)
         self.done.put((result, error))
+
+    def use_shown_head(self):
+        head = (self.result or {}).get('head')
+        if not head or use_head is None:
+            return
+        try:
+            name = use_head(head)
+        except Exception as exc:  # noqa: BLE001 (show the problem, never crash the studio)
+            self.report.configure(text=self.t('cmp_problem', e=str(exc)))
+            return
+        self.report.configure(text=self.t('cmp_use_done', n=name))
 
     def pick_head(self):
         index = self.head_box.current()
@@ -127,6 +140,7 @@ class PhotoCompareWindow:
             self.head_box.configure(values=names)
             if names:
                 self.head_box.pack(anchor='w', padx=8, pady=(2, 0))
+                self.use_button.pack(anchor='w', padx=8, pady=(4, 0))
                 self.report.configure(text=self.t('cmp_find_done', n=len(names)))
             else:
                 self.report.configure(text=self.t('cmp_find_none'))
@@ -134,6 +148,8 @@ class PhotoCompareWindow:
         self.result = result
         if result.get('kind') != 'change':
             self.photo_path = result.get('path')
+            other = result.get('head') and os.path.normcase(result['head']) != os.path.normcase(str(self.face_dir))
+            self.use_button.configure(state='normal' if other and use_head is not None else 'disabled')
             self.find_button.configure(state='normal' if self.photo_path else 'disabled')
         self.mix_label.configure(text=self.t('cmp_mix_change' if result.get('kind') == 'change' else 'cmp_mix'))
         self.report.configure(text=self.summary(result))

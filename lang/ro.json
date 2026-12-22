@@ -950,5 +950,7 @@
   "cmp_v_medium": "medie",
   "cmp_v_weak": "slabă",
   "cmp_fit": "Potrivirea capului pe fotografie: {f} ({v}); cu cât mai mică, cu atât mai bine.",
-  "cmp_other_head": "Cap afișat: {n}"
+  "cmp_other_head": "Cap afișat: {n}",
+  "cmp_use_btn": "Folosește ca cap de bază",
+  "cmp_use_done": "Capul de bază {n} a fost salvat. Este valabil pentru toate chipurile noi (pagina Fotografii, „Cap de bază”); „Automat” reactivează căutarea după tonul pielii."
 }

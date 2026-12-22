@@ -950,5 +950,7 @@
   "cmp_v_medium": "keskmine",
   "cmp_v_weak": "nõrk",
   "cmp_fit": "Pea sobivus fotoga: {f} ({v}); mida väiksem, seda parem.",
-  "cmp_other_head": "Näidatud pea: {n}"
+  "cmp_other_head": "Näidatud pea: {n}",
+  "cmp_use_btn": "Kasuta baaspeana",
+  "cmp_use_done": "Baaspea {n} salvestatud. See kehtib kõigile uutele nägudele (leht Fotod, „Baaspea“); „Automaatne“ lülitab nahatooni otsingu tagasi sisse."
 }

@@ -950,5 +950,7 @@
   "cmp_v_medium": "gemiddeld",
   "cmp_v_weak": "zwak",
   "cmp_fit": "Pasvorm van het hoofd op de foto: {f} ({v}); hoe kleiner, hoe beter.",
-  "cmp_other_head": "Getoond hoofd: {n}"
+  "cmp_other_head": "Getoond hoofd: {n}",
+  "cmp_use_btn": "Gebruiken als basishoofd",
+  "cmp_use_done": "Basishoofd {n} opgeslagen. Het geldt voor alle nieuwe gezichten (pagina Foto’s, „Basishoofd”); „Automatisch” zet het zoeken op huidtint weer aan."
 }

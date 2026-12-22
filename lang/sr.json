@@ -950,5 +950,7 @@
   "cmp_v_medium": "srednje",
   "cmp_v_weak": "slabo",
   "cmp_fit": "Podudaranje glave sa fotografijom: {f} ({v}); što manje, to bolje.",
-  "cmp_other_head": "Prikazana glava: {n}"
+  "cmp_other_head": "Prikazana glava: {n}",
+  "cmp_use_btn": "Koristi kao osnovnu glavu",
+  "cmp_use_done": "Osnovna glava {n} sačuvana. Važi za sva nova lica (stranica Fotografije, „Osnovna glava“); „Automatski“ ponovo uključuje traženje prema tonu kože."
 }

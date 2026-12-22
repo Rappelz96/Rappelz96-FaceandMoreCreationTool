@@ -950,5 +950,7 @@
   "cmp_v_medium": "vidutinis",
   "cmp_v_weak": "silpnas",
   "cmp_fit": "Galvos atitikimas nuotraukai: {f} ({v}); kuo mažiau, tuo geriau.",
-  "cmp_other_head": "Rodoma galva: {n}"
+  "cmp_other_head": "Rodoma galva: {n}",
+  "cmp_use_btn": "Naudoti kaip bazinę galvą",
+  "cmp_use_done": "Bazinė galva {n} išsaugota. Galioja visiems naujiems veidams (puslapis Nuotraukos, „Bazinė galva“); „Automatiškai“ vėl įjungia paiešką pagal odos toną."
 }

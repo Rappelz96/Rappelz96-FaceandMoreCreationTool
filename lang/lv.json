@@ -950,5 +950,7 @@
   "cmp_v_medium": "vidēja",
   "cmp_v_weak": "vāja",
   "cmp_fit": "Galvas atbilstība fotogrāfijai: {f} ({v}); jo mazāk, jo labāk.",
-  "cmp_other_head": "Rādītā galva: {n}"
+  "cmp_other_head": "Rādītā galva: {n}",
+  "cmp_use_btn": "Izmantot kā pamatgalvu",
+  "cmp_use_done": "Pamatgalva {n} saglabāta. Tā attiecas uz visām jaunajām sejām (lapa Fotogrāfijas, „Pamatgalva“); „Automātiski“ atkal ieslēdz meklēšanu pēc ādas toņa."
 }

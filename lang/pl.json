@@ -950,5 +950,7 @@
   "cmp_v_medium": "średnie",
   "cmp_v_weak": "słabe",
   "cmp_fit": "Dopasowanie głowy do zdjęcia: {f} ({v}); im mniej, tym lepiej.",
-  "cmp_other_head": "Pokazana głowa: {n}"
+  "cmp_other_head": "Pokazana głowa: {n}",
+  "cmp_use_btn": "Użyj jako głowy bazowej",
+  "cmp_use_done": "Głowa bazowa {n} zapisana. Dotyczy wszystkich nowych twarzy (strona Zdjęcia, „Głowa bazowa”); „Automatycznie” przywraca wyszukiwanie według odcienia skóry."
 }

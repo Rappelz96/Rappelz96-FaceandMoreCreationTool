@@ -950,5 +950,7 @@
   "cmp_v_medium": "orta",
   "cmp_v_weak": "zayıf",
   "cmp_fit": "Kafanın fotoğrafa uyumu: {f} ({v}); ne kadar küçükse o kadar iyi.",
-  "cmp_other_head": "Gösterilen kafa: {n}"
+  "cmp_other_head": "Gösterilen kafa: {n}",
+  "cmp_use_btn": "Temel kafa olarak kullan",
+  "cmp_use_done": "Temel kafa {n} kaydedildi. Tüm yeni yüzler için geçerlidir (Fotoğraflar sayfası, „Temel kafa“); „Otomatik“ cilt tonuna göre aramayı yeniden açar."
 }

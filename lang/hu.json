@@ -950,5 +950,7 @@
   "cmp_v_medium": "közepes",
   "cmp_v_weak": "gyenge",
   "cmp_fit": "A fej illeszkedése a fotóra: {f} ({v}); minél kisebb, annál jobb.",
-  "cmp_other_head": "Megjelenített fej: {n}"
+  "cmp_other_head": "Megjelenített fej: {n}",
+  "cmp_use_btn": "Használd alapfejként",
+  "cmp_use_done": "A(z) {n} alapfej elmentve. Minden új arcra érvényes (Fotók oldal, „Alapfej”); az „Automatikus” újra bekapcsolja a bőrtónus szerinti keresést."
 }

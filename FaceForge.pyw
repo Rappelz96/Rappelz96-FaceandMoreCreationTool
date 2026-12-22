@@ -158,6 +158,16 @@ class App:
         self.logbox.see('end')
         self.logbox.configure(state='disabled')
 
+    def use_base_head(self, folder):
+        """Base head for the next faces, chosen in the comparison window: the folder's ID when it lies in one of the
+        face folders, else its full path.  Saved at once.  Returns the text now shown in the 'Base head' box."""
+        folder = os.path.abspath(folder)
+        roots = [os.path.normcase(os.path.abspath(r)) for r in self.active_face_roots(self.cfg)]
+        value = os.path.basename(folder) if os.path.normcase(os.path.dirname(folder)) in roots else folder
+        self.base_var.set(value)
+        self.persist_options()
+        return value
+
     def persist_options(self):
         self.read_form()
         temporary = SETTINGS + '.tmp'
@@ -624,6 +634,8 @@ class App:
         self.base_var = tk.StringVar(value=self.t('base_auto') if self.cfg['base'] == 'auto' else self.cfg['base'])
         ttk.Combobox(opt, textvariable=self.base_var, width=11,
                      values=(self.t('base_auto'), '196381')).pack(side='left', padx=(2, 12))
+        from faceforge import photo_compare_ui
+        photo_compare_ui.use_head = self.use_base_head
         opt = rows['hair']
         ttk.Label(opt, text=self.t('hair'), style='Panel.TLabel').pack(side='left')
         self.hair_var = tk.StringVar(value={'auto': self.t('hair_auto'), 'buzz': self.t('hair_buzz'), 'tail': self.t('hair_tail'), 'bald': self.t('hair_bald'), 'undercut': self.t('hair_undercut'), '': self.t('hair_base')}

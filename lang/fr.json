@@ -950,5 +950,7 @@
   "cmp_v_medium": "moyenne",
   "cmp_v_weak": "faible",
   "cmp_fit": "Adéquation de la tête avec la photo : {f} ({v}) ; plus c’est petit, mieux c’est.",
-  "cmp_other_head": "Tête affichée : {n}"
+  "cmp_other_head": "Tête affichée : {n}",
+  "cmp_use_btn": "Utiliser comme tête de base",
+  "cmp_use_done": "Tête de base {n} enregistrée. Elle vaut pour tous les nouveaux visages (page Photos, « Tête de base ») ; « Automatique » réactive la recherche par teint."
 }

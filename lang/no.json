@@ -950,5 +950,7 @@
   "cmp_v_medium": "middels",
   "cmp_v_weak": "svak",
   "cmp_fit": "Hodets passform på bildet: {f} ({v}); jo mindre, desto bedre.",
-  "cmp_other_head": "Vist hode: {n}"
+  "cmp_other_head": "Vist hode: {n}",
+  "cmp_use_btn": "Bruk som basishode",
+  "cmp_use_done": "Basishode {n} lagret. Det gjelder alle nye ansikter (siden Bilder, «Basishode»); «Automatisk» slår søket etter hudtone på igjen."
 }

@@ -950,5 +950,7 @@
   "cmp_v_medium": "media",
   "cmp_v_weak": "debole",
   "cmp_fit": "Corrispondenza della testa con la foto: {f} ({v}); più è piccolo, meglio è.",
-  "cmp_other_head": "Testa mostrata: {n}"
+  "cmp_other_head": "Testa mostrata: {n}",
+  "cmp_use_btn": "Usa come testa base",
+  "cmp_use_done": "Testa base {n} salvata. Vale per tutti i nuovi volti (pagina Foto, «Testa base»); «Automatico» riattiva la ricerca per tono della pelle."
 }
