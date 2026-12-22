@@ -923,5 +923,17 @@
   "hs_preset_save": "Lagre som forhåndsinnstilling",
   "hs_preset_saved": "Forhåndsinnstillingen «{n}» er lagret.",
   "hs_preset_missing": "Donoren {id} for denne forhåndsinnstillingen finnes ikke i biblioteket.",
-  "hs_preset_bad": "Skriv inn et navn på forhåndsinnstillingen."
+  "hs_preset_bad": "Skriv inn et navn på forhåndsinnstillingen.",
+  "sm_btn": "Tilpass huden …",
+  "sm_title": "Tilpass huden",
+  "sm_tone": "Jevn ut hudtonen (flekker)",
+  "sm_shine": "Demp glans på bryn og øyelokk",
+  "sm_hue": "Tilpass fargen på bryn og øyelokk",
+  "sm_preview": "Forhåndsvisning på 3D-hodet",
+  "sm_write": "Skriv til en kopi …",
+  "sm_note": "Bare hudteksturen (face_bsm_alp) endres, alfaen beholdes. Originalen røres ikke, resultatet havner i en kopi av ansiktet. Virker sterkest på ansikter laget fra bilder; et nytt gjennomløp demper glansen ytterligere. Ikke kontrollert i spillet.",
+  "sm_nothing": "Ingenting å endre: huden er allerede jevn.",
+  "sm_problem": "Det gikk ikke: {e}",
+  "sm_info_tone": "Hudtone: flekkethet {a} → {b}",
+  "sm_info_shine": "Glans: dempet med opptil {a} lysstyrketrinn"
 }

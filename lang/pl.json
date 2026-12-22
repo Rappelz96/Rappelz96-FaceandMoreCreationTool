@@ -923,5 +923,17 @@
   "hs_preset_save": "Zapisz jako szablon",
   "hs_preset_saved": "Szablon „{n}” zapisany.",
   "hs_preset_missing": "Dawcy {id} tego szablonu nie ma w bibliotece.",
-  "hs_preset_bad": "Podaj nazwę szablonu."
+  "hs_preset_bad": "Podaj nazwę szablonu.",
+  "sm_btn": "Wyrównaj skórę …",
+  "sm_title": "Wyrównaj skórę",
+  "sm_tone": "Wyrównaj odcień skóry (plamy)",
+  "sm_shine": "Przytłum połysk na brwiach i powiekach",
+  "sm_hue": "Dopasuj kolor na brwiach i powiekach",
+  "sm_preview": "Podgląd na głowie 3D",
+  "sm_write": "Zapisz do kopii …",
+  "sm_note": "Zmienia się tylko tekstura skóry (face_bsm_alp), jej alfa zostaje. Oryginał pozostaje nietknięty, wynik trafia do kopii twarzy. Najmocniej działa na twarzach ze zdjęć; drugi przebieg jeszcze bardziej tłumi połysk. Niesprawdzone w grze.",
+  "sm_nothing": "Nie ma czego zmieniać: skóra jest już równa.",
+  "sm_problem": "Nie udało się: {e}",
+  "sm_info_tone": "Odcień skóry: plamistość {a} → {b}",
+  "sm_info_shine": "Połysk: przytłumiony o maks. {a} stopni jasności"
 }

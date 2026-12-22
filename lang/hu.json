@@ -923,5 +923,17 @@
   "hs_preset_save": "Mentés sablonként",
   "hs_preset_saved": "A(z) „{n}” sablon elmentve.",
   "hs_preset_missing": "A sablon {id} donora nincs a könyvtárban.",
-  "hs_preset_bad": "Adj nevet a sablonnak."
+  "hs_preset_bad": "Adj nevet a sablonnak.",
+  "sm_btn": "Bőr kiegyenlítése …",
+  "sm_title": "Bőr kiegyenlítése",
+  "sm_tone": "Bőrtónus kiegyenlítése (foltok)",
+  "sm_shine": "Fény csillapítása a szemöldökön és szemhéjon",
+  "sm_hue": "Szín illesztése a szemöldökön és szemhéjon",
+  "sm_preview": "Előnézet a 3D fejen",
+  "sm_write": "Írás másolatba …",
+  "sm_note": "Csak a bőrtextúra (face_bsm_alp) változik, az alfa csatornája marad. Az eredetihez nem nyúlunk, az eredmény az arc másolatába kerül. Fotóból készült arcokon hat a legerősebben; a második menet tovább csillapítja a fényt. A játékban nem ellenőrizve.",
+  "sm_nothing": "Nincs mit változtatni: a bőr már egyenletes.",
+  "sm_problem": "Nem sikerült: {e}",
+  "sm_info_tone": "Bőrtónus: foltosság {a} → {b}",
+  "sm_info_shine": "Fény: legfeljebb {a} fényességi fokkal csillapítva"
 }

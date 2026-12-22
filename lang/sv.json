@@ -923,5 +923,17 @@
   "hs_preset_save": "Spara som förinställning",
   "hs_preset_saved": "Förinställningen ”{n}” sparades.",
   "hs_preset_missing": "Donatorn {id} för den här förinställningen finns inte i biblioteket.",
-  "hs_preset_bad": "Ange ett namn på förinställningen."
+  "hs_preset_bad": "Ange ett namn på förinställningen.",
+  "sm_btn": "Jämna ut huden …",
+  "sm_title": "Jämna ut huden",
+  "sm_tone": "Jämna ut hudtonen (fläckar)",
+  "sm_shine": "Dämpa glans på ögonbryn och ögonlock",
+  "sm_hue": "Anpassa färgen på ögonbryn och ögonlock",
+  "sm_preview": "Förhandsvisning på 3D-huvudet",
+  "sm_write": "Skriv till en kopia …",
+  "sm_note": "Bara hudtexturen (face_bsm_alp) ändras, dess alfa finns kvar. Originalet rörs inte, resultatet hamnar i en kopia av ansiktet. Verkar starkast på ansikten gjorda från foton; ett andra varv dämpar glansen ytterligare. Inte kontrollerat i spelet.",
+  "sm_nothing": "Inget att ändra: huden är redan jämn.",
+  "sm_problem": "Det gick inte: {e}",
+  "sm_info_tone": "Hudton: fläckighet {a} → {b}",
+  "sm_info_shine": "Glans: dämpad med upp till {a} ljushetssteg"
 }

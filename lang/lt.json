@@ -923,5 +923,17 @@
   "hs_preset_save": "Išsaugoti kaip šabloną",
   "hs_preset_saved": "Šablonas „{n}“ išsaugotas.",
   "hs_preset_missing": "Šio šablono donoras {id} nėra bibliotekoje.",
-  "hs_preset_bad": "Įveskite šablono pavadinimą."
+  "hs_preset_bad": "Įveskite šablono pavadinimą.",
+  "sm_btn": "Suderinti odą …",
+  "sm_title": "Suderinti odą",
+  "sm_tone": "Išlyginti odos toną (dėmės)",
+  "sm_shine": "Sumažinti blizgesį ant antakių ir vokų",
+  "sm_hue": "Suderinti spalvą ant antakių ir vokų",
+  "sm_preview": "Peržiūra 3D galvoje",
+  "sm_write": "Įrašyti į kopiją …",
+  "sm_note": "Keičiama tik odos tekstūra (face_bsm_alp), jos alfa lieka. Originalas neliečiamas, rezultatas keliauja į veido kopiją. Stipriausiai veikia veidus, sukurtus iš nuotraukų; antras praėjimas dar labiau sumažina blizgesį. Žaidime nepatikrinta.",
+  "sm_nothing": "Nėra ką keisti: oda jau tolygi.",
+  "sm_problem": "Nepavyko: {e}",
+  "sm_info_tone": "Odos tonas: dėmėtumas {a} → {b}",
+  "sm_info_shine": "Blizgesys: sumažintas iki {a} šviesumo laipsnių"
 }

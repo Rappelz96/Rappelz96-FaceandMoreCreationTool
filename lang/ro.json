@@ -923,5 +923,17 @@
   "hs_preset_save": "Salvează ca presetare",
   "hs_preset_saved": "Presetarea „{n}” a fost salvată.",
   "hs_preset_missing": "Donatorul {id} al acestei presetări nu este în bibliotecă.",
-  "hs_preset_bad": "Introdu un nume pentru presetare."
+  "hs_preset_bad": "Introdu un nume pentru presetare.",
+  "sm_btn": "Uniformizează pielea …",
+  "sm_title": "Uniformizează pielea",
+  "sm_tone": "Uniformizează tonul pielii (pete)",
+  "sm_shine": "Atenuează luciul de pe sprâncene și pleoape",
+  "sm_hue": "Potrivește culoarea de pe sprâncene și pleoape",
+  "sm_preview": "Previzualizare pe capul 3D",
+  "sm_write": "Scrie într-o copie …",
+  "sm_note": "Se modifică doar textura pielii (face_bsm_alp), canalul alfa rămâne. Originalul nu este atins, rezultatul merge într-o copie a chipului. Cel mai eficient la chipuri făcute din fotografii; o a doua trecere atenuează și mai mult luciul. Neverificat în joc.",
+  "sm_nothing": "Nimic de schimbat: pielea este deja uniformă.",
+  "sm_problem": "Nu a mers: {e}",
+  "sm_info_tone": "Tonul pielii: pătare {a} → {b}",
+  "sm_info_shine": "Luciu: atenuat cu până la {a} trepte de luminozitate"
 }

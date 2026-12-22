@@ -923,5 +923,17 @@
   "hs_preset_save": "Hazır ayar olarak kaydet",
   "hs_preset_saved": "„{n}“ hazır ayarı kaydedildi.",
   "hs_preset_missing": "Bu hazır ayarın vericisi {id} kitaplıkta yok.",
-  "hs_preset_bad": "Hazır ayar için bir ad gir."
+  "hs_preset_bad": "Hazır ayar için bir ad gir.",
+  "sm_btn": "Cildi eşitle …",
+  "sm_title": "Cildi eşitle",
+  "sm_tone": "Cilt tonunu eşitle (lekeler)",
+  "sm_shine": "Kaş ve göz kapaklarındaki parlaklığı azalt",
+  "sm_hue": "Kaş ve göz kapaklarındaki rengi uydur",
+  "sm_preview": "3D kafada önizleme",
+  "sm_write": "Kopyaya yaz …",
+  "sm_note": "Yalnızca cilt dokusu (face_bsm_alp) değişir, alfası korunur. Orijinale dokunulmaz, sonuç yüzün bir kopyasına yazılır. Fotoğraflardan yapılan yüzlerde en güçlü etkiyi gösterir; ikinci geçiş parlaklığı biraz daha azaltır. Oyunda denenmedi.",
+  "sm_nothing": "Değiştirecek bir şey yok: cilt zaten düzgün.",
+  "sm_problem": "Olmadı: {e}",
+  "sm_info_tone": "Cilt tonu: lekelilik {a} → {b}",
+  "sm_info_shine": "Parlaklık: en çok {a} aydınlık basamağı azaltıldı"
 }

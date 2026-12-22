@@ -923,5 +923,17 @@
   "hs_preset_save": "Guardar como predefinição",
   "hs_preset_saved": "Predefinição «{n}» guardada.",
   "hs_preset_missing": "O doador {id} desta predefinição não está na biblioteca.",
-  "hs_preset_bad": "Introduz um nome para a predefinição."
+  "hs_preset_bad": "Introduz um nome para a predefinição.",
+  "sm_btn": "Igualar a pele …",
+  "sm_title": "Igualar a pele",
+  "sm_tone": "Uniformizar o tom da pele (manchas)",
+  "sm_shine": "Reduzir o brilho em sobrancelhas e pálpebras",
+  "sm_hue": "Ajustar a cor em sobrancelhas e pálpebras",
+  "sm_preview": "Pré-visualização na cabeça 3D",
+  "sm_write": "Escrever numa cópia …",
+  "sm_note": "Só a textura da pele (face_bsm_alp) é alterada, o seu alfa mantém-se. O original não é tocado, o resultado vai para uma cópia do rosto. Funciona mais em rostos feitos a partir de fotos; uma segunda passagem reduz ainda mais o brilho. Não verificado no jogo.",
+  "sm_nothing": "Nada a alterar: a pele já é uniforme.",
+  "sm_problem": "Não correu bem: {e}",
+  "sm_info_tone": "Tom da pele: manchas {a} → {b}",
+  "sm_info_shine": "Brilho: reduzido até {a} níveis de luminosidade"
 }

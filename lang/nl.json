@@ -923,5 +923,17 @@
   "hs_preset_save": "Opslaan als voorinstelling",
   "hs_preset_saved": "Voorinstelling „{n}” opgeslagen.",
   "hs_preset_missing": "De donor {id} van deze voorinstelling staat niet in de bibliotheek.",
-  "hs_preset_bad": "Geef de voorinstelling een naam."
+  "hs_preset_bad": "Geef de voorinstelling een naam.",
+  "sm_btn": "Huid gelijktrekken …",
+  "sm_title": "Huid gelijktrekken",
+  "sm_tone": "Huidtint egaliseren (vlekken)",
+  "sm_shine": "Glans op wenkbrauwen en oogleden dempen",
+  "sm_hue": "Kleur op wenkbrauwen en oogleden afstemmen",
+  "sm_preview": "Voorbeeld op het 3D-hoofd",
+  "sm_write": "Naar een kopie schrijven …",
+  "sm_note": "Alleen de huidtextuur (face_bsm_alp) wordt aangepast, de alfa blijft. Het origineel blijft ongemoeid, het resultaat komt in een kopie van het gezicht. Werkt het sterkst bij gezichten uit foto’s; een tweede ronde dempt de glans verder. Niet in het spel gecontroleerd.",
+  "sm_nothing": "Niets te wijzigen: de huid is al gelijkmatig.",
+  "sm_problem": "Dat is niet gelukt: {e}",
+  "sm_info_tone": "Huidtint: vlekkerigheid {a} → {b}",
+  "sm_info_shine": "Glans: gedempt met maximaal {a} helderheidsstappen"
 }

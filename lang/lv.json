@@ -923,5 +923,17 @@
   "hs_preset_save": "Saglabāt kā sagatavi",
   "hs_preset_saved": "Sagatave „{n}“ saglabāta.",
   "hs_preset_missing": "Šīs sagataves donors {id} nav bibliotēkā.",
-  "hs_preset_bad": "Ievadiet sagataves nosaukumu."
+  "hs_preset_bad": "Ievadiet sagataves nosaukumu.",
+  "sm_btn": "Saskaņot ādu …",
+  "sm_title": "Saskaņot ādu",
+  "sm_tone": "Izlīdzināt ādas toni (plankumi)",
+  "sm_shine": "Samazināt spīdumu uz uzacīm un plakstiņiem",
+  "sm_hue": "Saskaņot krāsu uz uzacīm un plakstiņiem",
+  "sm_preview": "Priekšskatījums uz 3D galvas",
+  "sm_write": "Rakstīt kopijā …",
+  "sm_note": "Mainās tikai ādas tekstūra (face_bsm_alp), tās alfa paliek. Oriģināls netiek aiztikts, rezultāts nonāk sejas kopijā. Visspēcīgāk iedarbojas uz sejām no fotogrāfijām; otrā caurlaide spīdumu vēl vairāk samazina. Spēlē nav pārbaudīts.",
+  "sm_nothing": "Nav ko mainīt: āda jau ir vienmērīga.",
+  "sm_problem": "Neizdevās: {e}",
+  "sm_info_tone": "Ādas tonis: plankumainība {a} → {b}",
+  "sm_info_shine": "Spīdums: samazināts līdz pat {a} gaišuma pakāpēm"
 }

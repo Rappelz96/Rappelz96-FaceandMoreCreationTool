@@ -923,5 +923,17 @@
   "hs_preset_save": "Uložiť ako predvoľbu",
   "hs_preset_saved": "Predvoľba „{n}“ bola uložená.",
   "hs_preset_missing": "Darca {id} tejto predvoľby nie je v knižnici.",
-  "hs_preset_bad": "Zadajte názov predvoľby."
+  "hs_preset_bad": "Zadajte názov predvoľby.",
+  "sm_btn": "Zjednotiť pleť …",
+  "sm_title": "Zjednotiť pleť",
+  "sm_tone": "Vyrovnať odtieň pleti (škvrny)",
+  "sm_shine": "Zmierniť lesk na obočí a viečkach",
+  "sm_hue": "Zladiť farbu na obočí a viečkach",
+  "sm_preview": "Náhľad na 3D hlave",
+  "sm_write": "Zapísať do kópie …",
+  "sm_note": "Mení sa len textúra pleti (face_bsm_alp), jej alfa zostáva. Originál sa nemení, výsledok ide do kópie tváre. Najviac pôsobí pri tvárach z fotografií; druhý prechod lesk ešte zmierni. V hre neoverené.",
+  "sm_nothing": "Nie je čo meniť: pleť je už vyrovnaná.",
+  "sm_problem": "Nepodarilo sa: {e}",
+  "sm_info_tone": "Odtieň pleti: škvrnitosť {a} → {b}",
+  "sm_info_shine": "Lesk: zmierený až o {a} stupňov jasu"
 }

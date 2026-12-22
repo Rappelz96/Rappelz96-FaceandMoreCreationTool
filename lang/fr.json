@@ -923,5 +923,17 @@
   "hs_preset_save": "Enregistrer comme préréglage",
   "hs_preset_saved": "Préréglage « {n} » enregistré.",
   "hs_preset_missing": "Le donneur {id} de ce préréglage n’est pas dans la bibliothèque.",
-  "hs_preset_bad": "Saisis un nom pour le préréglage."
+  "hs_preset_bad": "Saisis un nom pour le préréglage.",
+  "sm_btn": "Harmoniser la peau …",
+  "sm_title": "Harmoniser la peau",
+  "sm_tone": "Uniformiser le teint (taches)",
+  "sm_shine": "Atténuer le brillant des sourcils et paupières",
+  "sm_hue": "Accorder la couleur des sourcils et paupières",
+  "sm_preview": "Aperçu sur la tête 3D",
+  "sm_write": "Écrire dans une copie …",
+  "sm_note": "Seule la texture de peau (face_bsm_alp) est modifiée, son alpha reste. L’original n’est pas touché, le résultat va dans une copie du visage. Plus efficace sur les visages issus de photos ; un second passage atténue encore le brillant. Non vérifié dans le jeu.",
+  "sm_nothing": "Rien à changer : la peau est déjà uniforme.",
+  "sm_problem": "Cela n’a pas marché : {e}",
+  "sm_info_tone": "Teint : irrégularité {a} → {b}",
+  "sm_info_shine": "Brillant : atténué jusqu’à {a} niveaux de luminosité"
 }

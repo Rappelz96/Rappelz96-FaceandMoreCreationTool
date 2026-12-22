@@ -923,5 +923,17 @@
   "hs_preset_save": "Gem som forudindstilling",
   "hs_preset_saved": "Forudindstillingen „{n}“ er gemt.",
   "hs_preset_missing": "Donoren {id} til denne forudindstilling findes ikke i biblioteket.",
-  "hs_preset_bad": "Indtast et navn til forudindstillingen."
+  "hs_preset_bad": "Indtast et navn til forudindstillingen.",
+  "sm_btn": "Afstem huden …",
+  "sm_title": "Afstem huden",
+  "sm_tone": "Udjævn hudtonen (pletter)",
+  "sm_shine": "Dæmp glans på bryn og øjenlåg",
+  "sm_hue": "Afstem farven på bryn og øjenlåg",
+  "sm_preview": "Forhåndsvisning på 3D-hovedet",
+  "sm_write": "Skriv til en kopi …",
+  "sm_note": "Kun hudteksturen (face_bsm_alp) ændres, dens alfa bevares. Originalen røres ikke, resultatet kommer i en kopi af ansigtet. Virker stærkest på ansigter lavet af fotos; endnu en kørsel dæmper glansen yderligere. Ikke kontrolleret i spillet.",
+  "sm_nothing": "Intet at ændre: huden er allerede jævn.",
+  "sm_problem": "Det lykkedes ikke: {e}",
+  "sm_info_tone": "Hudtone: pletvished {a} → {b}",
+  "sm_info_shine": "Glans: dæmpet med op til {a} lysstyrketrin"
 }

@@ -923,5 +923,17 @@
   "hs_preset_save": "Tallenna esiasetukseksi",
   "hs_preset_saved": "Esiasetus ”{n}” tallennettu.",
   "hs_preset_missing": "Tämän esiasetuksen luovuttaja {id} ei ole kirjastossa.",
-  "hs_preset_bad": "Anna esiasetukselle nimi."
+  "hs_preset_bad": "Anna esiasetukselle nimi.",
+  "sm_btn": "Tasaa iho …",
+  "sm_title": "Tasaa iho",
+  "sm_tone": "Tasaa ihon sävy (läiskät)",
+  "sm_shine": "Vaimenna kiilto kulmissa ja silmäluomissa",
+  "sm_hue": "Sovita väri kulmissa ja silmäluomissa",
+  "sm_preview": "Esikatselu 3D-päässä",
+  "sm_write": "Kirjoita kopioon …",
+  "sm_note": "Vain ihotekstuuri (face_bsm_alp) muuttuu, sen alfa säilyy. Alkuperäiseen ei kosketa, tulos tulee kasvojen kopioon. Vaikuttaa eniten valokuvista tehtyihin kasvoihin; toinen kierros vaimentaa kiiltoa lisää. Ei tarkistettu pelissä.",
+  "sm_nothing": "Ei muutettavaa: iho on jo tasainen.",
+  "sm_problem": "Ei onnistunut: {e}",
+  "sm_info_tone": "Ihon sävy: läikikkyys {a} → {b}",
+  "sm_info_shine": "Kiilto: vaimennettu jopa {a} kirkkausporrasta"
 }

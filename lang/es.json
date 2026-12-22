@@ -923,5 +923,17 @@
   "hs_preset_save": "Guardar como ajuste",
   "hs_preset_saved": "Ajuste «{n}» guardado.",
   "hs_preset_missing": "El donante {id} de este ajuste no está en la biblioteca.",
-  "hs_preset_bad": "Introduce un nombre para el ajuste."
+  "hs_preset_bad": "Introduce un nombre para el ajuste.",
+  "sm_btn": "Igualar la piel …",
+  "sm_title": "Igualar la piel",
+  "sm_tone": "Igualar el tono de la piel (manchas)",
+  "sm_shine": "Reducir el brillo en cejas y párpados",
+  "sm_hue": "Ajustar el color en cejas y párpados",
+  "sm_preview": "Vista previa en la cabeza 3D",
+  "sm_write": "Escribir en una copia …",
+  "sm_note": "Solo se cambia la textura de la piel (face_bsm_alp), su alfa se conserva. El original no se toca; el resultado va a una copia de la cara. Funciona más en caras hechas a partir de fotos; una segunda pasada reduce aún más el brillo. No comprobado en el juego.",
+  "sm_nothing": "Nada que cambiar: la piel ya es uniforme.",
+  "sm_problem": "No ha funcionado: {e}",
+  "sm_info_tone": "Tono de piel: manchas {a} → {b}",
+  "sm_info_shine": "Brillo: reducido hasta {a} niveles de luminosidad"
 }

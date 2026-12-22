@@ -923,5 +923,17 @@
   "hs_preset_save": "Salva come preimpostazione",
   "hs_preset_saved": "Preimpostazione «{n}» salvata.",
   "hs_preset_missing": "Il donatore {id} di questa preimpostazione non è nella libreria.",
-  "hs_preset_bad": "Inserisci un nome per la preimpostazione."
+  "hs_preset_bad": "Inserisci un nome per la preimpostazione.",
+  "sm_btn": "Uniforma la pelle …",
+  "sm_title": "Uniforma la pelle",
+  "sm_tone": "Uniforma il tono della pelle (macchie)",
+  "sm_shine": "Attenua la lucentezza su sopracciglia e palpebre",
+  "sm_hue": "Adatta il colore su sopracciglia e palpebre",
+  "sm_preview": "Anteprima sulla testa 3D",
+  "sm_write": "Scrivi in una copia …",
+  "sm_note": "Viene modificata solo la texture della pelle (face_bsm_alp), il suo alfa resta. L’originale non viene toccato, il risultato va in una copia del volto. Più efficace sui volti creati da foto; un secondo passaggio attenua ancora la lucentezza. Non verificato nel gioco.",
+  "sm_nothing": "Niente da cambiare: la pelle è già uniforme.",
+  "sm_problem": "Non è andata: {e}",
+  "sm_info_tone": "Tono della pelle: irregolarità {a} → {b}",
+  "sm_info_shine": "Lucentezza: attenuata fino a {a} livelli di luminosità"
 }

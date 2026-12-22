@@ -141,6 +141,7 @@ class Workspace:
         ttk.Button(right, text=self.t('lay_btn'), command=self.open_layer_studio).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('sc_btn'), command=self.open_skin_color).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('hs_btn'), command=self.open_hair_swap).pack(fill='x', pady=(0, 4))
+        ttk.Button(right, text=self.t('sm_btn'), command=self.open_skin_match).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('cmp_btn'), command=self.open_photo_compare).pack(fill='x', pady=(0, 4))
         ttk.Button(right, text=self.t('mini_btn'), command=self.open_miniface_studio).pack(fill='x', pady=(0, 4))
         self.build_adjust(right)
@@ -858,6 +859,13 @@ class Workspace:
             return
         from .skin_color_ui import SkinColorDialog
         self.skin_color = SkinColorDialog(self.win, self.t, self.folder)
+
+    def open_skin_match(self):
+        if getattr(self, 'skin_match', None) is not None and self.skin_match.win.winfo_exists():
+            self.skin_match.win.lift()
+            return
+        from .skin_match_ui import SkinMatchWindow
+        self.skin_match = SkinMatchWindow(self.win, self.t, self.folder)
 
     def open_hair_swap(self):
         if getattr(self, 'hair_swap', None) is not None and self.hair_swap.win.winfo_exists():

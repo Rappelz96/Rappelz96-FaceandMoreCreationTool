@@ -923,5 +923,17 @@
   "hs_preset_save": "Shrani kot predlogo",
   "hs_preset_saved": "Predloga „{n}“ je shranjena.",
   "hs_preset_missing": "Darovalca {id} te predloge ni v knjižnici.",
-  "hs_preset_bad": "Vnesi ime predloge."
+  "hs_preset_bad": "Vnesi ime predloge.",
+  "sm_btn": "Uskladi kožo …",
+  "sm_title": "Uskladi kožo",
+  "sm_tone": "Izravnaj ton kože (madeži)",
+  "sm_shine": "Zmanjšaj sijaj na obrveh in vekah",
+  "sm_hue": "Uskladi barvo na obrveh in vekah",
+  "sm_preview": "Predogled na 3D glavi",
+  "sm_write": "Zapiši v kopijo …",
+  "sm_note": "Spremeni se le tekstura kože (face_bsm_alp), njen alfa ostane. Izvirnik se ne dotakne, rezultat gre v kopijo obraza. Najmočneje deluje na obrazih iz fotografij; drugi prehod sijaj še zmanjša. V igri ni preverjeno.",
+  "sm_nothing": "Ni kaj spreminjati: koža je že enakomerna.",
+  "sm_problem": "Ni uspelo: {e}",
+  "sm_info_tone": "Ton kože: pegavost {a} → {b}",
+  "sm_info_shine": "Sijaj: zmanjšan do {a} stopenj svetlosti"
 }

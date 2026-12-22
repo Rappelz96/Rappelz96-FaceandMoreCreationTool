@@ -923,5 +923,17 @@
   "hs_preset_save": "Spremi kao predložak",
   "hs_preset_saved": "Predložak „{n}“ je spremljen.",
   "hs_preset_missing": "Donor {id} ovog predloška nije u biblioteci.",
-  "hs_preset_bad": "Unesi naziv predloška."
+  "hs_preset_bad": "Unesi naziv predloška.",
+  "sm_btn": "Uskladi kožu …",
+  "sm_title": "Uskladi kožu",
+  "sm_tone": "Izravnaj ton kože (mrlje)",
+  "sm_shine": "Smanji sjaj na obrvama i kapcima",
+  "sm_hue": "Uskladi boju na obrvama i kapcima",
+  "sm_preview": "Pregled na 3D glavi",
+  "sm_write": "Zapiši u kopiju …",
+  "sm_note": "Mijenja se samo tekstura kože (face_bsm_alp), njezin alfa ostaje. Original se ne dira, rezultat ide u kopiju lica. Najjače djeluje na licima izrađenima iz fotografija; drugi prolaz dodatno smanjuje sjaj. Nije provjereno u igri.",
+  "sm_nothing": "Nema što mijenjati: koža je već ujednačena.",
+  "sm_problem": "Nije uspjelo: {e}",
+  "sm_info_tone": "Ton kože: mrljavost {a} → {b}",
+  "sm_info_shine": "Sjaj: smanjen do {a} stupnjeva svjetline"
 }

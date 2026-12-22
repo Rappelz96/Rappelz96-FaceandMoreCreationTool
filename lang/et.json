@@ -923,5 +923,17 @@
   "hs_preset_save": "Salvesta eelseadena",
   "hs_preset_saved": "Eelseade „{n}“ salvestatud.",
   "hs_preset_missing": "Selle eelseade doonorit {id} pole teegis.",
-  "hs_preset_bad": "Sisesta eelseade nimi."
+  "hs_preset_bad": "Sisesta eelseade nimi.",
+  "sm_btn": "Ühtlusta nahk …",
+  "sm_title": "Ühtlusta nahk",
+  "sm_tone": "Ühtlusta nahatoon (laigud)",
+  "sm_shine": "Vähenda läiget kulmudel ja silmalaugudel",
+  "sm_hue": "Sobita kulmude ja silmalaugude värv",
+  "sm_preview": "Eelvaade 3D-peal",
+  "sm_write": "Kirjuta koopiasse …",
+  "sm_note": "Muudetakse ainult nahatekstuuri (face_bsm_alp), selle alfa jääb. Originaali ei puututa, tulemus läheb näo koopiasse. Kõige tugevam fotodest tehtud nägudel; teine läbimine vähendab läiget veelgi. Mängus kontrollimata.",
+  "sm_nothing": "Pole midagi muuta: nahk on juba ühtlane.",
+  "sm_problem": "See ei õnnestunud: {e}",
+  "sm_info_tone": "Nahatoon: laiguline {a} → {b}",
+  "sm_info_shine": "Läige: vähendatud kuni {a} heleduse astet"
 }
