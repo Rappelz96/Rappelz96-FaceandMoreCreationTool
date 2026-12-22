@@ -952,5 +952,11 @@
   "cmp_fit": "Zhoda hlavy s fotografiou: {f} ({v}); čím menšia, tým lepšia.",
   "cmp_other_head": "Zobrazená hlava: {n}",
   "cmp_use_btn": "Použiť ako základnú hlavu",
-  "cmp_use_done": "Základná hlava {n} uložená. Platí pre všetky nové tváre (stránka Fotky, „Základná hlava“); „Automaticky“ znova zapne hľadanie podľa odtieňa pleti."
+  "cmp_use_done": "Základná hlava {n} uložená. Platí pre všetky nové tváre (stránka Fotky, „Základná hlava“); „Automaticky“ znova zapne hľadanie podľa odtieňa pleti.",
+  "cmp_m_cheek": "Šírka lícnych kostí",
+  "cmp_m_forehead": "Šírka čela",
+  "cmp_m_chin": "Šírka brady",
+  "cmp_m_chin_h": "Výška brady",
+  "cmp_m_forehead_h": "Výška čela",
+  "cmp_structure": "Kostná štruktúra (lícne kosti, čelo, brada): {f} ({v})"
 }

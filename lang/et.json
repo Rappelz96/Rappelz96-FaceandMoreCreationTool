@@ -952,5 +952,11 @@
   "cmp_fit": "Pea sobivus fotoga: {f} ({v}); mida väiksem, seda parem.",
   "cmp_other_head": "Näidatud pea: {n}",
   "cmp_use_btn": "Kasuta baaspeana",
-  "cmp_use_done": "Baaspea {n} salvestatud. See kehtib kõigile uutele nägudele (leht Fotod, „Baaspea“); „Automaatne“ lülitab nahatooni otsingu tagasi sisse."
+  "cmp_use_done": "Baaspea {n} salvestatud. See kehtib kõigile uutele nägudele (leht Fotod, „Baaspea“); „Automaatne“ lülitab nahatooni otsingu tagasi sisse.",
+  "cmp_m_cheek": "Põsesarnade laius",
+  "cmp_m_forehead": "Otsa laius",
+  "cmp_m_chin": "Lõua laius",
+  "cmp_m_chin_h": "Lõua kõrgus",
+  "cmp_m_forehead_h": "Otsa kõrgus",
+  "cmp_structure": "Luustik (põsesarnad, laup, lõug): {f} ({v})"
 }

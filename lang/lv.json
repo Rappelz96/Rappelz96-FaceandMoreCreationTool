@@ -952,5 +952,11 @@
   "cmp_fit": "Galvas atbilstība fotogrāfijai: {f} ({v}); jo mazāk, jo labāk.",
   "cmp_other_head": "Rādītā galva: {n}",
   "cmp_use_btn": "Izmantot kā pamatgalvu",
-  "cmp_use_done": "Pamatgalva {n} saglabāta. Tā attiecas uz visām jaunajām sejām (lapa Fotogrāfijas, „Pamatgalva“); „Automātiski“ atkal ieslēdz meklēšanu pēc ādas toņa."
+  "cmp_use_done": "Pamatgalva {n} saglabāta. Tā attiecas uz visām jaunajām sejām (lapa Fotogrāfijas, „Pamatgalva“); „Automātiski“ atkal ieslēdz meklēšanu pēc ādas toņa.",
+  "cmp_m_cheek": "Vaigu kaulu platums",
+  "cmp_m_forehead": "Pieres platums",
+  "cmp_m_chin": "Zoda platums",
+  "cmp_m_chin_h": "Zoda augstums",
+  "cmp_m_forehead_h": "Pieres augstums",
+  "cmp_structure": "Kaulu struktūra (vaigu kauli, piere, zods): {f} ({v})"
 }

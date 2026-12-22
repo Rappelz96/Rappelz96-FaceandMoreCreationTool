@@ -952,5 +952,11 @@
   "cmp_fit": "Galvos atitikimas nuotraukai: {f} ({v}); kuo mažiau, tuo geriau.",
   "cmp_other_head": "Rodoma galva: {n}",
   "cmp_use_btn": "Naudoti kaip bazinę galvą",
-  "cmp_use_done": "Bazinė galva {n} išsaugota. Galioja visiems naujiems veidams (puslapis Nuotraukos, „Bazinė galva“); „Automatiškai“ vėl įjungia paiešką pagal odos toną."
+  "cmp_use_done": "Bazinė galva {n} išsaugota. Galioja visiems naujiems veidams (puslapis Nuotraukos, „Bazinė galva“); „Automatiškai“ vėl įjungia paiešką pagal odos toną.",
+  "cmp_m_cheek": "Skruostikaulių plotis",
+  "cmp_m_forehead": "Kaktos plotis",
+  "cmp_m_chin": "Smakro plotis",
+  "cmp_m_chin_h": "Smakro aukštis",
+  "cmp_m_forehead_h": "Kaktos aukštis",
+  "cmp_structure": "Kaulų struktūra (skruostikauliai, kakta, smakras): {f} ({v})"
 }

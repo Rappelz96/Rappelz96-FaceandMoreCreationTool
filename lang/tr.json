@@ -952,5 +952,11 @@
   "cmp_fit": "Kafanın fotoğrafa uyumu: {f} ({v}); ne kadar küçükse o kadar iyi.",
   "cmp_other_head": "Gösterilen kafa: {n}",
   "cmp_use_btn": "Temel kafa olarak kullan",
-  "cmp_use_done": "Temel kafa {n} kaydedildi. Tüm yeni yüzler için geçerlidir (Fotoğraflar sayfası, „Temel kafa“); „Otomatik“ cilt tonuna göre aramayı yeniden açar."
+  "cmp_use_done": "Temel kafa {n} kaydedildi. Tüm yeni yüzler için geçerlidir (Fotoğraflar sayfası, „Temel kafa“); „Otomatik“ cilt tonuna göre aramayı yeniden açar.",
+  "cmp_m_cheek": "Elmacık kemiği genişliği",
+  "cmp_m_forehead": "Alın genişliği",
+  "cmp_m_chin": "Çene genişliği",
+  "cmp_m_chin_h": "Çene yüksekliği",
+  "cmp_m_forehead_h": "Alın yüksekliği",
+  "cmp_structure": "Kemik yapısı (elmacık kemikleri, alın, çene): {f} ({v})"
 }

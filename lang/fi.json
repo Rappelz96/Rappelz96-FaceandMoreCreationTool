@@ -952,5 +952,11 @@
   "cmp_fit": "Pään sopivuus valokuvaan: {f} ({v}); mitä pienempi, sen parempi.",
   "cmp_other_head": "Näytetty pää: {n}",
   "cmp_use_btn": "Käytä peruspäänä",
-  "cmp_use_done": "Peruspää {n} tallennettu. Se koskee kaikkia uusia kasvoja (Kuvat-sivu, „Peruspää“); „Automaattinen“ palauttaa ihonsävyhaun."
+  "cmp_use_done": "Peruspää {n} tallennettu. Se koskee kaikkia uusia kasvoja (Kuvat-sivu, „Peruspää“); „Automaattinen“ palauttaa ihonsävyhaun.",
+  "cmp_m_cheek": "Poskipäiden leveys",
+  "cmp_m_forehead": "Otsan leveys",
+  "cmp_m_chin": "Leuan leveys",
+  "cmp_m_chin_h": "Leuan korkeus",
+  "cmp_m_forehead_h": "Otsan korkeus",
+  "cmp_structure": "Luurakenne (poskipäät, otsa, leuka): {f} ({v})"
 }

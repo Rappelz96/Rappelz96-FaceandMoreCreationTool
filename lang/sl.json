@@ -952,5 +952,11 @@
   "cmp_fit": "Ujemanje glave s fotografijo: {f} ({v}); manjše je boljše.",
   "cmp_other_head": "Prikazana glava: {n}",
   "cmp_use_btn": "Uporabi kot osnovno glavo",
-  "cmp_use_done": "Osnovna glava {n} shranjena. Velja za vse nove obraze (stran Fotografije, „Osnovna glava“); „Samodejno“ znova vklopi iskanje po tonu kože."
+  "cmp_use_done": "Osnovna glava {n} shranjena. Velja za vse nove obraze (stran Fotografije, „Osnovna glava“); „Samodejno“ znova vklopi iskanje po tonu kože.",
+  "cmp_m_cheek": "Širina ličnic",
+  "cmp_m_forehead": "Širina čela",
+  "cmp_m_chin": "Širina brade",
+  "cmp_m_chin_h": "Višina brade",
+  "cmp_m_forehead_h": "Višina čela",
+  "cmp_structure": "Kostna struktura (ličnice, čelo, brada): {f} ({v})"
 }

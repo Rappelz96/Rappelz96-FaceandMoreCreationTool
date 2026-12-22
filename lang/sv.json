@@ -952,5 +952,11 @@
   "cmp_fit": "Huvudets passform på fotot: {f} ({v}); ju mindre, desto bättre.",
   "cmp_other_head": "Visat huvud: {n}",
   "cmp_use_btn": "Använd som basskalle",
-  "cmp_use_done": "Basskalle {n} sparad. Den gäller alla nya ansikten (sidan Foton, ”Basskalle”); ”Automatiskt” slår på sökningen efter hudton igen."
+  "cmp_use_done": "Basskalle {n} sparad. Den gäller alla nya ansikten (sidan Foton, ”Basskalle”); ”Automatiskt” slår på sökningen efter hudton igen.",
+  "cmp_m_cheek": "Kindbensbredd",
+  "cmp_m_forehead": "Pannbredd",
+  "cmp_m_chin": "Hakbredd",
+  "cmp_m_chin_h": "Karhöjd",
+  "cmp_m_forehead_h": "Pannhöjd",
+  "cmp_structure": "Benstruktur (kindben, panna, haka): {f} ({v})"
 }

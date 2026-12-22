@@ -952,5 +952,11 @@
   "cmp_fit": "Ajuste da cabeça na foto: {f} ({v}); quanto menor, melhor.",
   "cmp_other_head": "Cabeça mostrada: {n}",
   "cmp_use_btn": "Usar como cabeça base",
-  "cmp_use_done": "Cabeça base {n} guardada. Vale para todos os novos rostos (página Fotos, «Cabeça base»); «Automático» volta a ligar a procura por tom de pele."
+  "cmp_use_done": "Cabeça base {n} guardada. Vale para todos os novos rostos (página Fotos, «Cabeça base»); «Automático» volta a ligar a procura por tom de pele.",
+  "cmp_m_cheek": "Largura das maçãs do rosto",
+  "cmp_m_forehead": "Largura da testa",
+  "cmp_m_chin": "Largura do queixo",
+  "cmp_m_chin_h": "Altura do queixo",
+  "cmp_m_forehead_h": "Altura da testa",
+  "cmp_structure": "Estrutura óssea (maçãs do rosto, testa, queixo): {f} ({v})"
 }

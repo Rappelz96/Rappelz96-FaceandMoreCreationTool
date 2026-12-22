@@ -41,6 +41,8 @@ HAIR_CLASS, FACE_CLASS = 1, 3
 HAIR_BAND = (10, 60)          # hair colour from the darker part: highlights are light, not colour
 NEUTRAL_SKIN = np.array([200.0, 160.0, 135.0])      # reference skin tone for relative hair colour
 RECOLOUR_UNIT = 40.0          # colour matters less when the hair is recoloured to the photo
+TUFT_DARK = 0.78                      # a moustache or chin pixel darker than this share of the cheek's lightness counts as beard
+TUFT_WEIGHT, STACHE_WEIGHT = 0.4, 0.25   # how much a chin tuft and a moustache count towards the beard share
 WEIGHTS = {'colour': 18.0, 'top': 0.07, 'side': 0.08, 'beard': 0.3}   # one unit of difference
 
 
@@ -275,9 +277,22 @@ def photo_features(rgb, debug=None):
             rel = float(np.clip(0.62 - 0.004 * (140.0 - ref), 0.4, 0.62))
             dark |= (y < ref * rel) & low & half_m
         beard = float(max((hair & low).sum(), dark.sum()) / low.sum())
+    # moustache and chin tuft: small beards that the share of the whole lower face hardly shows
+    stache = tuft = 0.0
+    y_all = rgb[..., :3].astype(np.float64) @ [0.299, 0.587, 0.114]
+    ref_y = float(np.median(y_all[cheek])) if cheek.sum() > 30 else float(np.median(y_all[oval]))
+    rel_y = TUFT_DARK
+    across = np.abs(u - mid) < half * 0.45
+    mouth_v, nose_v, chin_v = Lv[LM['mouth']], Lv[LM['nose']], Lv[LM['chin']]
+    for name, box in (('stache', across & (v > mouth_v + 0.05) & (v < nose_v - 0.03)),
+                      ('tuft', across & oval & (v < mouth_v - 0.06) & (v > chin_v + 0.02))):
+        if box.sum() > 30:
+            share = float(((y_all < ref_y * rel_y) | hair)[box].mean())
+            stache, tuft = (share, tuft) if name == 'stache' else (stache, share)
+    beard = max(beard, TUFT_WEIGHT * tuft + STACHE_WEIGHT * stache)
     f = {'colour': None if colour is None else [float(c) for c in colour],
          'skin': None if skin is None else [float(c) for c in skin],
-         'top': top_h, 'side': side, 'beard': beard}
+         'top': top_h, 'side': side, 'beard': beard, 'stache': stache, 'tuft': tuft}
     if debug is not None:
         debug.update(seg=seg, landmarks=L, hair_pixels=int(hair.sum()))
     return f

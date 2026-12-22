@@ -952,5 +952,11 @@
   "cmp_fit": "Podudaranje glave sa fotografijom: {f} ({v}); što manje, to bolje.",
   "cmp_other_head": "Prikazana glava: {n}",
   "cmp_use_btn": "Koristi kao osnovnu glavu",
-  "cmp_use_done": "Osnovna glava {n} sačuvana. Važi za sva nova lica (stranica Fotografije, „Osnovna glava“); „Automatski“ ponovo uključuje traženje prema tonu kože."
+  "cmp_use_done": "Osnovna glava {n} sačuvana. Važi za sva nova lica (stranica Fotografije, „Osnovna glava“); „Automatski“ ponovo uključuje traženje prema tonu kože.",
+  "cmp_m_cheek": "Širina jagodica",
+  "cmp_m_forehead": "Širina čela",
+  "cmp_m_chin": "Širina brade",
+  "cmp_m_chin_h": "Visina brade",
+  "cmp_m_forehead_h": "Visina čela",
+  "cmp_structure": "Koštana struktura (jagodice, čelo, brada): {f} ({v})"
 }

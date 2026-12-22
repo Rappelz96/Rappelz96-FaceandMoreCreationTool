@@ -102,7 +102,7 @@ def texture_stems(model):
     return out
 
 
-BEARD_PHOTO_MAX = 0.25     # photo beard share below which a donor's beard mesh is taken out
+BEARD_PHOTO_MAX = 0.20     # photo beard share below which a donor's beard mesh is taken out
 
 
 def _beard_cards(pos, tri, seeds, upper_y):

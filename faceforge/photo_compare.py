@@ -13,7 +13,10 @@ from . import landmarks
 
 ANCHORS = (33, 263, 133, 362, 1, 152, 61, 291)          # eye corners, nose tip, chin, mouth corners
 # name key -> (first, second) landmark; the size is shown relative to the brow-to-chin height
-METRICS = (('width', (234, 454)), ('eyes', (133, 362)), ('nose', (129, 358)), ('mouth', (61, 291)), ('jaw', (172, 397)))
+METRICS = (('width', (234, 454)), ('eyes', (133, 362)), ('nose', (129, 358)), ('mouth', (61, 291)), ('jaw', (172, 397)),
+           ('cheek', (116, 345)), ('forehead', (54, 284)), ('chin', (176, 400)),
+           ('chin_h', (17, 152)), ('forehead_h', (10, 9)))
+STRUCTURE = ('cheek', 'forehead', 'chin', 'chin_h', 'forehead_h')     # the bone structure: cheekbones, forehead, chin
 HEIGHT = (9, 152)
 MAX_PHOTO = 1024
 BACKGROUND = (128, 128, 128)
@@ -101,7 +104,7 @@ def differences(L_photo, L_render):
     return {name: 100.0 * (r[name] / p[name] - 1.0) for name in p}
 
 
-GOOD, WEAK = 4.0, 7.0     # fit value (percent of the face height): up to GOOD fits well, above WEAK does not fit
+GOOD, WEAK = 5.0, 9.0     # fit value (percent of the face height): up to GOOD fits well, above WEAK does not fit
 SKIN_WEIGHT = 0.25        # a candidate head's skin-tone distance counts this much next to the shape misfit
 
 
@@ -116,6 +119,12 @@ def measure(L_photo, L_render):
     diff = differences(L_photo, fitted)
     values = list(diff.values()) + left
     return diff, float(np.sqrt(np.mean(np.square(values))))
+
+
+def structure_fit(diff):
+    """Root mean square of the bone-structure differences alone (cheekbones, forehead, chin), percent; shown apart
+    from the skin tone so that a head can be right in one and wrong in the other."""
+    return float(np.sqrt(np.mean([diff[name] ** 2 for name in STRUCTURE])))
 
 
 def verdict(fit):
@@ -140,7 +149,8 @@ def compare(face_dir, photo_path, size=512):
     L_cut = L_cut * scale
     warped, mask = warp_render(render, fit_matrix(L_render, L_cut), size)
     diff, fit = measure(L_cut, L_render)
-    return dict(photo=cut, warped=warped, mask=mask, yaw=landmarks.yaw_degrees(L_photo), diff=diff, fit=fit)
+    return dict(photo=cut, warped=warped, mask=mask, yaw=landmarks.yaw_degrees(L_photo), diff=diff, fit=fit,
+                structure=structure_fit(diff))
 
 
 def rank_heads(photo_path, candidates, progress=None):

@@ -952,5 +952,11 @@
   "cmp_fit": "Hodets passform på bildet: {f} ({v}); jo mindre, desto bedre.",
   "cmp_other_head": "Vist hode: {n}",
   "cmp_use_btn": "Bruk som basishode",
-  "cmp_use_done": "Basishode {n} lagret. Det gjelder alle nye ansikter (siden Bilder, «Basishode»); «Automatisk» slår søket etter hudtone på igjen."
+  "cmp_use_done": "Basishode {n} lagret. Det gjelder alle nye ansikter (siden Bilder, «Basishode»); «Automatisk» slår søket etter hudtone på igjen.",
+  "cmp_m_cheek": "Kinnbensbredde",
+  "cmp_m_forehead": "Pannebredde",
+  "cmp_m_chin": "Hakebredde",
+  "cmp_m_chin_h": "Hakehøyde",
+  "cmp_m_forehead_h": "Pannehøyde",
+  "cmp_structure": "Beinstruktur (kinnben, panne, hake): {f} ({v})"
 }

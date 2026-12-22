@@ -952,5 +952,11 @@
   "cmp_fit": "Dopasowanie głowy do zdjęcia: {f} ({v}); im mniej, tym lepiej.",
   "cmp_other_head": "Pokazana głowa: {n}",
   "cmp_use_btn": "Użyj jako głowy bazowej",
-  "cmp_use_done": "Głowa bazowa {n} zapisana. Dotyczy wszystkich nowych twarzy (strona Zdjęcia, „Głowa bazowa”); „Automatycznie” przywraca wyszukiwanie według odcienia skóry."
+  "cmp_use_done": "Głowa bazowa {n} zapisana. Dotyczy wszystkich nowych twarzy (strona Zdjęcia, „Głowa bazowa”); „Automatycznie” przywraca wyszukiwanie według odcienia skóry.",
+  "cmp_m_cheek": "Szerokość kości policzkowych",
+  "cmp_m_forehead": "Szerokość czoła",
+  "cmp_m_chin": "Szerokość podbródka",
+  "cmp_m_chin_h": "Wysokość podbródka",
+  "cmp_m_forehead_h": "Wysokość czoła",
+  "cmp_structure": "Struktura kostna (kości policzkowe, czoło, podbródek): {f} ({v})"
 }

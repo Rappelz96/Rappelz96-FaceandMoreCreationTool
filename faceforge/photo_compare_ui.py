@@ -159,7 +159,8 @@ class PhotoCompareWindow:
         if result.get('kind') == 'change':
             share = 100.0 * result['changed']
             return self.t('cmp_nochange') if share < 0.5 else self.t('cmp_change_share', p=f'{share:.0f}')
-        lines = [self.t('cmp_fit', f=f"{result['fit']:.1f}", v=self.t('cmp_v_' + pc.verdict(result['fit'])))]
+        lines = [self.t('cmp_fit', f=f"{result['fit']:.1f}", v=self.t('cmp_v_' + pc.verdict(result['fit']))),
+                 self.t('cmp_structure', f=f"{result['structure']:.1f}", v=self.t('cmp_v_' + pc.verdict(result['structure'])))]
         if result.get('head') and os.path.normcase(result['head']) != os.path.normcase(str(self.face_dir)):
             lines.append(self.t('cmp_other_head', n=os.path.basename(result['head'])))
         if abs(result['yaw']) > 12:
