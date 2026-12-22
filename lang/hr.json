@@ -909,5 +909,10 @@
   "dp_body": "Alat je besplatan i nastaje u mom slobodnom vremenu. Ako vam pomaže, razveselit će me mala donacija. Dobrovoljna je i ne mijenja nikakve funkcije.",
   "dp_support": "♥ Podrži (PayPal)",
   "dp_later": "Kasnije",
-  "dp_never": "Više ne prikazuj ovu poruku"
+  "dp_never": "Više ne prikazuj ovu poruku",
+  "cmp_before_btn": "Odaberi lice „prije“ …",
+  "cmp_before_title": "Odaberi mapu lica prije promjene",
+  "cmp_mix_change": "Prije ← → Poslije",
+  "cmp_change_share": "{p} % glave sada izgleda vidljivo drukčije.",
+  "cmp_nochange": "Nema vidljive razlike."
 }

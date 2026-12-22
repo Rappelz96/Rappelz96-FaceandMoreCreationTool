@@ -909,5 +909,10 @@
   "dp_body": "Værktøjet er gratis og laves i min fritid. Hvis det hjælper dig, bliver jeg glad for en lille donation. Den er frivillig og ændrer ikke noget ved funktionerne.",
   "dp_support": "♥ Støt (PayPal)",
   "dp_later": "Senere",
-  "dp_never": "Vis ikke denne påmindelse igen"
+  "dp_never": "Vis ikke denne påmindelse igen",
+  "cmp_before_btn": "Vælg ansigt „før“ …",
+  "cmp_before_title": "Vælg mappen med ansigtet før ændringen",
+  "cmp_mix_change": "Før ← → Efter",
+  "cmp_change_share": "{p} % af hovedet ser nu synligt anderledes ud.",
+  "cmp_nochange": "Ingen synlig forskel."
 }

@@ -60,5 +60,41 @@ class CompareMathTests(unittest.TestCase):
             pc.load_photo('does-not-exist.jpg')
 
 
+class ChangeCompareTests(unittest.TestCase):
+    def renders(self, change):
+        from unittest import mock
+        base = np.full((64, 64, 3), 128, np.uint8)
+        base[10:54, 16:48] = (120, 80, 70)                       # a head on the grey background
+        other = base.copy()
+        if change:
+            other[10:32, 16:48] = (200, 150, 130)               # the upper half became much brighter
+        images = {'before': Image.fromarray(base), 'after': Image.fromarray(other)}
+        return mock.patch.object(pc, 'render_front', side_effect=lambda d, size=768: images[d])
+
+    def test_same_face_shows_no_change(self):
+        with self.renders(False):
+            r = pc.compare_change('before', 'before')
+        self.assertEqual(r['changed'], 0.0)
+
+    def test_brightened_half_is_measured(self):
+        with self.renders(True):
+            r = pc.compare_change('before', 'after')
+        self.assertAlmostEqual(r['changed'], 0.5, delta=0.02)
+        self.assertEqual(r['kind'], 'change')
+        self.assertEqual(r['mask'].shape, (64, 64))
+
+    def test_every_language_has_the_new_texts(self):
+        import json
+        from pathlib import Path
+        keys = ('cmp_before_btn', 'cmp_before_title', 'cmp_mix_change', 'cmp_change_share', 'cmp_nochange')
+        files = [f for f in Path('lang').glob('*.json') if f.stem not in ('de', 'en')]   # de/en live in texts.py
+        self.assertEqual(len(files), 25)
+        for f in files:
+            d = json.loads(f.read_text('utf-8'))
+            for k in keys:
+                self.assertIn(k, d, f.name)
+            self.assertIn('{p}', d['cmp_change_share'], f.name)
+
+
 if __name__ == '__main__':
     unittest.main()

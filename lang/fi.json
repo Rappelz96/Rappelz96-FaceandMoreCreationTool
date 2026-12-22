@@ -909,5 +909,10 @@
   "dp_body": "Työkalu on ilmainen ja syntyy vapaa-ajallani. Jos se auttaa sinua, otan ilolla vastaan pienen lahjoituksen. Se on vapaaehtoinen eikä muuta toimintoja.",
   "dp_support": "♥ Tue (PayPal)",
   "dp_later": "Myöhemmin",
-  "dp_never": "Älä näytä tätä muistutusta enää"
+  "dp_never": "Älä näytä tätä muistutusta enää",
+  "cmp_before_btn": "Valitse kasvot „ennen“ …",
+  "cmp_before_title": "Valitse kasvojen kansio ennen muutosta",
+  "cmp_mix_change": "Ennen ← → Jälkeen",
+  "cmp_change_share": "{p} % päästä näyttää nyt selvästi erilaiselta.",
+  "cmp_nochange": "Ei näkyvää eroa."
 }

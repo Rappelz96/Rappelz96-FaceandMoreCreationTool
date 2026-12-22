@@ -909,5 +909,10 @@
   "dp_body": "Araç ücretsizdir ve boş zamanımda hazırlanır. Size yardımcı oluyorsa küçük bir bağıştan memnun olurum. Gönüllüdür ve işlevlerde hiçbir şeyi değiştirmez.",
   "dp_support": "♥ Destek ol (PayPal)",
   "dp_later": "Daha sonra",
-  "dp_never": "Bu hatırlatmayı bir daha gösterme"
+  "dp_never": "Bu hatırlatmayı bir daha gösterme",
+  "cmp_before_btn": "„Önceki“ yüzü seç …",
+  "cmp_before_title": "Değişiklikten önceki yüzün klasörünü seçin",
+  "cmp_mix_change": "Önce ← → Sonra",
+  "cmp_change_share": "Kafanın %{p} kadarı artık gözle görülür biçimde farklı.",
+  "cmp_nochange": "Görünür fark yok."
 }

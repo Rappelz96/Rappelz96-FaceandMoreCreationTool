@@ -909,5 +909,10 @@
   "dp_body": "De tool is gratis en ontstaat in mijn vrije tijd. Als hij je helpt, ben ik blij met een kleine donatie. Die is vrijwillig en verandert niets aan de functies.",
   "dp_support": "♥ Steunen (PayPal)",
   "dp_later": "Later",
-  "dp_never": "Deze herinnering niet meer tonen"
+  "dp_never": "Deze herinnering niet meer tonen",
+  "cmp_before_btn": "Gezicht „voor” kiezen …",
+  "cmp_before_title": "Kies de map van het gezicht voor de wijziging",
+  "cmp_mix_change": "Voor ← → Na",
+  "cmp_change_share": "{p} % van het hoofd ziet er nu zichtbaar anders uit.",
+  "cmp_nochange": "Geen zichtbaar verschil."
 }

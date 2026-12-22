@@ -909,5 +909,10 @@
   "dp_body": "Verktyget är gratis och görs på min fritid. Om det hjälper dig blir jag glad för en liten donation. Den är frivillig och ändrar inget i funktionerna.",
   "dp_support": "♥ Stöd (PayPal)",
   "dp_later": "Senare",
-  "dp_never": "Visa inte den här påminnelsen igen"
+  "dp_never": "Visa inte den här påminnelsen igen",
+  "cmp_before_btn": "Välj ansikte „före“ …",
+  "cmp_before_title": "Välj mappen med ansiktet före ändringen",
+  "cmp_mix_change": "Före ← → Efter",
+  "cmp_change_share": "{p} % av huvudet ser nu synligt annorlunda ut.",
+  "cmp_nochange": "Ingen synlig skillnad."
 }

@@ -909,5 +909,10 @@
   "dp_body": "Lo strumento è gratuito e nasce nel mio tempo libero. Se ti è utile, mi farebbe piacere una piccola donazione. È volontaria e non cambia nulla delle funzioni.",
   "dp_support": "♥ Sostieni (PayPal)",
   "dp_later": "Più tardi",
-  "dp_never": "Non mostrare più questo promemoria"
+  "dp_never": "Non mostrare più questo promemoria",
+  "cmp_before_btn": "Scegli il volto «prima» …",
+  "cmp_before_title": "Scegli la cartella del volto prima della modifica",
+  "cmp_mix_change": "Prima ← → Dopo",
+  "cmp_change_share": "Il {p} % della testa ora appare visibilmente diverso.",
+  "cmp_nochange": "Nessuna differenza visibile."
 }

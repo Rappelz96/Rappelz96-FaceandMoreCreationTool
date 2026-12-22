@@ -909,5 +909,10 @@
   "dp_body": "Nástroj je zadarmo a vzniká vo voľnom čase. Ak vám pomáha, poteší ma malý dar. Je dobrovoľný a nič nemení na funkciách.",
   "dp_support": "♥ Podporiť (PayPal)",
   "dp_later": "Neskôr",
-  "dp_never": "Túto pripomienku už nezobrazovať"
+  "dp_never": "Túto pripomienku už nezobrazovať",
+  "cmp_before_btn": "Vybrať tvár „pred“ …",
+  "cmp_before_title": "Vyberte priečinok tváre pred zmenou",
+  "cmp_mix_change": "Pred ← → Po",
+  "cmp_change_share": "{p} % hlavy teraz vyzerá viditeľne inak.",
+  "cmp_nochange": "Žiadny viditeľný rozdiel."
 }

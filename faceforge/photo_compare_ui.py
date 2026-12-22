@@ -28,13 +28,15 @@ class PhotoCompareWindow:
         bar = ttk.Frame(self.win, padding=8)
         bar.pack(fill='x')
         ttk.Button(bar, text=self.t('cmp_open'), command=self.choose).pack(side='left')
+        ttk.Button(bar, text=self.t('cmp_before_btn'), command=self.choose_before).pack(side='left', padx=(8, 0))
         self.mode = tk.StringVar(value='over')
         ttk.Radiobutton(bar, text=self.t('cmp_over'), value='over', variable=self.mode, command=self.draw).pack(side='left', padx=(12, 0))
         ttk.Radiobutton(bar, text=self.t('cmp_side'), value='side', variable=self.mode, command=self.draw).pack(side='left', padx=(8, 0))
         self.mix = tk.DoubleVar(value=0.5)
         row = ttk.Frame(self.win, padding=(8, 0))
         row.pack(fill='x')
-        ttk.Label(row, text=self.t('cmp_mix')).pack(side='left')
+        self.mix_label = ttk.Label(row, text=self.t('cmp_mix'))
+        self.mix_label.pack(side='left')
         ttk.Scale(row, from_=0, to=1, variable=self.mix, command=lambda _v: self.draw()).pack(side='left', fill='x', expand=True, padx=8)
         self.view = tk.Label(self.win, width=VIEW, height=VIEW, relief='sunken')
         self.view.configure(width=60, height=26)
@@ -50,9 +52,19 @@ class PhotoCompareWindow:
             self.report.configure(text=self.t('cmp_wait'))
             threading.Thread(target=self.work, args=(path,), daemon=True).start()
 
-    def work(self, path):
+    def choose_before(self):
+        folder = filedialog.askdirectory(parent=self.win, title=self.t('cmp_before_title'))
+        if folder and not self.busy:
+            self.busy = True
+            self.report.configure(text=self.t('cmp_wait'))
+            threading.Thread(target=self.work, args=(folder, True), daemon=True).start()
+
+    def work(self, path, change=False):
         try:
-            result, error = pc.compare(self.face_dir, path, size=VIEW), None
+            if change:
+                result, error = pc.compare_change(path, self.face_dir, size=VIEW), None
+            else:
+                result, error = pc.compare(self.face_dir, path, size=VIEW), None
         except pc.CompareError as exc:
             result, error = None, str(exc)
         except Exception as exc:  # noqa: BLE001 (show any failure in the window, never crash the studio)
@@ -75,10 +87,14 @@ class PhotoCompareWindow:
             self.report.configure(text=self.t(key) if key else self.t('cmp_problem', e=error))
             return
         self.result = result
+        self.mix_label.configure(text=self.t('cmp_mix_change' if result.get('kind') == 'change' else 'cmp_mix'))
         self.report.configure(text=self.summary(result))
         self.draw()
 
     def summary(self, result):
+        if result.get('kind') == 'change':
+            share = 100.0 * result['changed']
+            return self.t('cmp_nochange') if share < 0.5 else self.t('cmp_change_share', p=f'{share:.0f}')
         lines = []
         if abs(result['yaw']) > 12:
             lines.append(self.t('cmp_yaw', a=f"{abs(result['yaw']):.0f}"))
@@ -92,7 +108,14 @@ class PhotoCompareWindow:
         if not self.result:
             return
         r = self.result
-        if self.mode.get() == 'side':
+        if r.get('kind') == 'change':
+            if self.mode.get() == 'side':
+                image = Image.new('RGB', (2 * SIDE, SIDE))
+                image.paste(r['before'].resize((SIDE, SIDE)), (0, 0))
+                image.paste(r['after'].resize((SIDE, SIDE)), (SIDE, 0))
+            else:
+                image = pc.blend(r['before'], r['after'], r['mask'], self.mix.get())
+        elif self.mode.get() == 'side':
             image = Image.new('RGB', (2 * SIDE, SIDE))
             image.paste(r['photo'].resize((SIDE, SIDE)), (0, 0))
             image.paste(pc.blend(r['photo'], r['warped'], r['mask'], 1.0).resize((SIDE, SIDE)), (SIDE, 0))

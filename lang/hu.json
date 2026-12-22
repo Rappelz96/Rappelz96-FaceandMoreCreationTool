@@ -909,5 +909,10 @@
   "dp_body": "Az eszköz ingyenes, a szabadidőmben készül. Ha segít, örülök egy kis adománynak. Önkéntes, és semmit sem változtat a funkciókon.",
   "dp_support": "♥ Támogatás (PayPal)",
   "dp_later": "Később",
-  "dp_never": "Ne jelenjen meg többé ez az emlékeztető"
+  "dp_never": "Ne jelenjen meg többé ez az emlékeztető",
+  "cmp_before_btn": "„Előtte” arc kiválasztása …",
+  "cmp_before_title": "Válaszd ki az arc mappáját a módosítás előtt",
+  "cmp_mix_change": "Előtte ← → Utána",
+  "cmp_change_share": "A fej {p} %-a most láthatóan másképp néz ki.",
+  "cmp_nochange": "Nincs látható különbség."
 }

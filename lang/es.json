@@ -909,5 +909,10 @@
   "dp_body": "La herramienta es gratuita y se hace en mi tiempo libre. Si te ayuda, me alegraré de una pequeña donación. Es voluntaria y no cambia nada de las funciones.",
   "dp_support": "♥ Apoyar (PayPal)",
   "dp_later": "Más tarde",
-  "dp_never": "No volver a mostrar este aviso"
+  "dp_never": "No volver a mostrar este aviso",
+  "cmp_before_btn": "Elegir cara «antes» …",
+  "cmp_before_title": "Elige la carpeta de la cara antes del cambio",
+  "cmp_mix_change": "Antes ← → Después",
+  "cmp_change_share": "El {p} % de la cabeza se ve ahora claramente distinto.",
+  "cmp_nochange": "Ninguna diferencia visible."
 }

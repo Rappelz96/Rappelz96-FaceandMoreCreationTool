@@ -909,5 +909,10 @@
   "dp_body": "Įrankis nemokamas ir kuriamas mano laisvalaikiu. Jei jis jums padeda, džiaugsiuosi nedidele auka. Ji savanoriška ir nieko nekeičia funkcijose.",
   "dp_support": "♥ Paremti (PayPal)",
   "dp_later": "Vėliau",
-  "dp_never": "Daugiau nerodyti šio priminimo"
+  "dp_never": "Daugiau nerodyti šio priminimo",
+  "cmp_before_btn": "Pasirinkti veidą „prieš“ …",
+  "cmp_before_title": "Pasirinkite veido aplanką prieš pakeitimą",
+  "cmp_mix_change": "Prieš ← → Po",
+  "cmp_change_share": "{p} % galvos dabar atrodo matomai kitaip.",
+  "cmp_nochange": "Matomo skirtumo nėra."
 }

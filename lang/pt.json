@@ -909,5 +909,10 @@
   "dp_body": "A ferramenta é gratuita e feita no meu tempo livre. Se te ajuda, ficarei contente com um pequeno donativo. É voluntário e não altera nada nas funções.",
   "dp_support": "♥ Apoiar (PayPal)",
   "dp_later": "Mais tarde",
-  "dp_never": "Não mostrar mais este lembrete"
+  "dp_never": "Não mostrar mais este lembrete",
+  "cmp_before_btn": "Escolher rosto «antes» …",
+  "cmp_before_title": "Escolher a pasta do rosto antes da alteração",
+  "cmp_mix_change": "Antes ← → Depois",
+  "cmp_change_share": "{p} % da cabeça parece agora visivelmente diferente.",
+  "cmp_nochange": "Nenhuma diferença visível."
 }

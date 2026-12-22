@@ -909,5 +909,10 @@
   "dp_body": "Instrumentul este gratuit și apare în timpul meu liber. Dacă te ajută, voi fi bucuros de o mică donație. Este voluntară și nu schimbă nimic la funcții.",
   "dp_support": "♥ Susține (PayPal)",
   "dp_later": "Mai târziu",
-  "dp_never": "Nu mai afișa acest memento"
+  "dp_never": "Nu mai afișa acest memento",
+  "cmp_before_btn": "Alege chipul „înainte” …",
+  "cmp_before_title": "Alege folderul chipului dinainte de modificare",
+  "cmp_mix_change": "Înainte ← → După",
+  "cmp_change_share": "{p} % din cap arată acum vizibil diferit.",
+  "cmp_nochange": "Nicio diferență vizibilă."
 }

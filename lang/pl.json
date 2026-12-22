@@ -909,5 +909,10 @@
   "dp_body": "Narzędzie jest bezpłatne i powstaje w moim wolnym czasie. Jeśli Ci pomaga, ucieszę się z małej darowizny. Jest dobrowolna i nic nie zmienia w funkcjach.",
   "dp_support": "♥ Wesprzyj (PayPal)",
   "dp_later": "Później",
-  "dp_never": "Nie pokazuj więcej tego przypomnienia"
+  "dp_never": "Nie pokazuj więcej tego przypomnienia",
+  "cmp_before_btn": "Wybierz twarz „przed” …",
+  "cmp_before_title": "Wybierz folder twarzy sprzed zmiany",
+  "cmp_mix_change": "Przed ← → Po",
+  "cmp_change_share": "{p} % głowy wygląda teraz widocznie inaczej.",
+  "cmp_nochange": "Brak widocznej różnicy."
 }

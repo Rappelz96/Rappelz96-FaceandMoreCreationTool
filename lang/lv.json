@@ -909,5 +909,10 @@
   "dp_body": "Rīks ir bezmaksas un top manā brīvajā laikā. Ja tas jums palīdz, es priecāšos par nelielu ziedojumu. Tas ir brīvprātīgs un neko nemaina funkcijās.",
   "dp_support": "♥ Atbalstīt (PayPal)",
   "dp_later": "Vēlāk",
-  "dp_never": "Vairs nerādīt šo atgādinājumu"
+  "dp_never": "Vairs nerādīt šo atgādinājumu",
+  "cmp_before_btn": "Izvēlēties seju „pirms“ …",
+  "cmp_before_title": "Izvēlieties sejas mapi pirms izmaiņām",
+  "cmp_mix_change": "Pirms ← → Pēc",
+  "cmp_change_share": "{p} % galvas tagad izskatās redzami citādi.",
+  "cmp_nochange": "Redzamas atšķirības nav."
 }

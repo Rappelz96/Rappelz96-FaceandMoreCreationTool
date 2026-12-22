@@ -120,6 +120,24 @@ def compare(face_dir, photo_path, size=512):
                 diff=differences(L_cut, _transform(L_render, fit_matrix(L_render, L_cut))))
 
 
+CHANGE_STEP = 12          # a pixel counts as changed when one colour channel differs by more than this
+
+
+def compare_change(before_dir, after_dir, size=512):
+    """Two faces (the same player before and after a change) rendered from the same front view.
+    -> dict(before=PIL, after=PIL, mask=array of ones, changed=share of the head area that differs visibly, 0..1).
+    No fitting is done: the same camera shows exactly what the change did, shape included."""
+    before = render_front(before_dir, size)
+    after = render_front(after_dir, size)
+    a = np.asarray(before, np.int16)
+    b = np.asarray(after, np.int16)
+    grey = np.array(BACKGROUND, np.int16)
+    solid = (np.abs(a - grey).max(-1) > 2) | (np.abs(b - grey).max(-1) > 2)
+    differs = (np.abs(a - b).max(-1) > CHANGE_STEP) & solid
+    changed = float(differs.sum()) / max(1, int(solid.sum()))
+    return dict(kind='change', before=before, after=after, mask=np.ones(a.shape[:2], np.float32), changed=changed)
+
+
 def _transform(L, matrix):
     out = L.copy()
     out[:, :2] = L[:, :2] @ matrix[:, :2].T + matrix[:, 2]

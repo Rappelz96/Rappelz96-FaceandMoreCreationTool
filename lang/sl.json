@@ -909,5 +909,10 @@
   "dp_body": "Orodje je brezplačno in nastaja v mojem prostem času. Če vam pomaga, me bo razveselila majhna donacija. Je prostovoljna in ne spremeni ničesar pri funkcijah.",
   "dp_support": "♥ Podpri (PayPal)",
   "dp_later": "Pozneje",
-  "dp_never": "Tega opomnika ne prikaži več"
+  "dp_never": "Tega opomnika ne prikaži več",
+  "cmp_before_btn": "Izberi obraz „prej“ …",
+  "cmp_before_title": "Izberi mapo obraza pred spremembo",
+  "cmp_mix_change": "Prej ← → Potem",
+  "cmp_change_share": "{p} % glave zdaj izgleda vidno drugače.",
+  "cmp_nochange": "Ni vidne razlike."
 }
