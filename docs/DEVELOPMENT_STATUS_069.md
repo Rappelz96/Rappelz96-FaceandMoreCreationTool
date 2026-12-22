@@ -62,3 +62,8 @@
 
 ## Phase 36 – Blender starten (IMPLEMENTED / TESTED, mit echtem Blender NICHT getestet)
 - `faceforge/blender_launch.py`: `find_blender` (gespeicherter Pfad, sonst neueste Standard-Installation, Versionen numerisch), `launch` (nur Programmstart, kein Skript, ändert kein Face). Knopf „Blender ▶“ neben Blender-Export/Import (Seite Export), Pfad wird als `blender_path` in den Einstellungen gemerkt. 2 Tests mit Scheinordnern. Auf diesem Rechner ist Blender nicht installiert: Start mit echtem Blender und das PES-Plugin-Zusammenspiel sind IN-GAME/PRACTICE NOT VERIFIED. Export/Import selbst waren schon vorhanden.
+
+## Phase 37 – Scan-Weg S1–S4 (IMPLEMENTED / TESTED an künstlichem Scan; kein echter Scan, IN-GAME NOT VERIFIED)
+- `scan_io.py` (OBJ; PLY u. a. über optionales `trimesh`; Einheiten mm→m, Prüfmeldungen), `scan_register.py` (MeshMonk, optional: `pip install "meshmonk[io]"`, Apache-2.0; Start über Landmarkenpaare oder Frontausschnitt, starr → nichtstarr in mm-Einheiten; Ergebnis zurück in den Kopf-Rahmen), `scan_apply.py` (RBF-Feld über den ganzen Kopf, Grenze 60 mm gegen Fehlausrichtung, schreibt nur in eine neue Kopie, nicht in/auf das Original).
+- Messung (künstlicher Scan: Spenderkopf verformt, 8° gedreht, verschoben; Abstand zur dichten Scan-Oberfläche): Vorlage 2,13 mm → registriert 0,83 → ins Face geschrieben 0,87 mm. Hinweis: Punkt-zu-Punkt-Vergleiche mit dem „Original“ sind irreführend, weil die Registrierung Punkte entlang der Oberfläche verschiebt.
+- Nicht gebaut: S5 Textur aus Scan, S6 Fenster, Ziel-ID/Umbenennung (Kopie behält die ID des Basis-Face). Echte Scans fehlen noch. 6 Tests (`tests/test_scan.py`, Registrierungstests werden ohne meshmonk übersprungen).
