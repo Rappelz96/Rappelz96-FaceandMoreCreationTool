@@ -1941,6 +1941,12 @@ class App:
             return str(export_player(cfg['out'], cfg['export_dir'], r['id'], r.get('name', ''),
                                      cfg.get('layout', 'C'), replace=True, group=self.team_folder(r['id'], cfg)))
 
+    def open_miniface_batch(self):
+        """Create many minifaces from a CSV list into the output folder."""
+        from faceforge.miniface_batch_ui import MinifaceBatch
+        self.read_form()
+        MinifaceBatch(self.root, self.t, self.cfg['out'], C_BG)
+
     def open_game_center(self):
         """Game Integration Center: install the selected faces into a chosen mod folder, with undo."""
         rows = self.selected_outputs()

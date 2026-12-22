@@ -468,7 +468,7 @@ class ExportPage:
         for key, command, style in (
                 ('export_selected', app.export_selected, 'Accent.TButton'),
                 ('export_zip', lambda: app.export_selected(as_zip=True), 'TButton'),
-                ('install', app.install_sider, 'TButton'), ('gc_btn', app.open_game_center, 'TButton'),
+                ('install', app.install_sider, 'TButton'), ('gc_btn', app.open_game_center, 'TButton'), ('mb_btn', app.open_miniface_batch, 'TButton'),
                 ('open_out', app.open_out, 'TButton')):
             ttk.Button(bar, text=self.t(key), style=style, command=command).pack(side='left', padx=(0, 6))
         self.progress = ttk.Progressbar(body, mode='determinate', style='Glow.Horizontal.TProgressbar')

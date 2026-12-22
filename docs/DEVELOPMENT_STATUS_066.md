@@ -142,3 +142,6 @@ Offen vor dem Bauen: wie der Editor die 29 Werte heute auf ein Face schreibt (Fa
 - Nur RGB wird überblendet; der Alphakanal der Textur bleibt unverändert, weil seine Bedeutung je Textur verschieden ist (nichts erfunden). Mischmodi: Normal, Multiplizieren.
 - Grenzen: Platzierung nur in Texturkoordinaten (kein direktes Malen auf dem 3D-Kopf), keine UV-Hilfslinien, keine Gruppen/Masken. Spieltest mit sichtbarem Tattoo steht aus.
 - Spieltest 2026-12-22 (Face 125831 über Game Center installiert, danach rückgängig, Mod wie vorher): Ring+Kreuz auf der Stirn und Naht auf der Wange sind im Spiel sichtbar (Nutzerbestätigung). Ob die Lage exakt der Textur-Vorschau entspricht, wurde nicht ausdrücklich bestätigt.
+
+## Phase 15 – Miniface-Stapel (IMPLEMENTED, TESTED)
+- `faceforge/miniface_batch.py`, `miniface_batch_ui.py`; Knopf `mb_btn` auf der Export-Seite. CSV `id;foto;zoom;dx;dy` (Trennzeichen ; oder ,, Kopfzeile optional, Zoom/Versatz geklammert), Vorlage, Überspringen/Ersetzen (Sicherung durch `miniface_studio.save`), Bericht je Zeile, Abbrechen. 18 Texte `mb_*` × 27 Sprachen, 4 Tests (mit simulierter Gesichtserkennung). Das erzeugte Format ist das im Spiel bestätigte Miniface-Format. Echter Lauf mit mehreren Fotos steht aus.
