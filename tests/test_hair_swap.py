@@ -70,5 +70,40 @@ class RealFaceTests(unittest.TestCase):
             self.assertFalse((Path(folder) / (face.name + '.partial')).exists())
 
 
+
+class RecolourExactTests(unittest.TestCase):
+    def texture(self):
+        rng = np.random.default_rng(3)
+        tex = np.zeros((64, 64, 4), np.float32)
+        base = np.array([150, 110, 80], np.float32)               # a warm brown donor
+        tex[..., :3] = np.clip(base + rng.normal(0, 25, (64, 64, 3)), 0, 255)
+        tex[..., 3] = 255
+        tex[:8, :, 3] = 0                                         # transparent rows are not measured
+        tex[:8, :, :3] = (250, 250, 250)
+        return tex
+
+    def test_typical_colour_reaches_the_target_for_all_names(self):
+        from faceforge import hairmatch
+        tex = self.texture()
+        for name, target in hairmatch.HAIR_COLOURS.items():
+            out = hair_swap.recolour_exact(tex, target)
+            median = np.median(out[..., :3][out[..., 3] > 128], axis=0)
+            self.assertLess(float(np.abs(median - np.asarray(target)).max()), 3.0, name)
+
+    def test_black_has_no_brown_cast_and_alpha_is_kept(self):
+        tex = self.texture()
+        out = hair_swap.recolour_exact(tex, (20, 18, 17))
+        median = np.median(out[..., :3][out[..., 3] > 128], axis=0)
+        self.assertLess(float(median.max() - median.min()), 6.0)
+        self.assertTrue((out[..., 3] == tex[..., 3]).all())
+        self.assertGreater(float(out[..., :3][out[..., 3] > 128].std()), 1.0)   # strands / shading survive
+
+    def test_given_median_overrides_the_measurement(self):
+        tex = self.texture()
+        a = hair_swap.recolour_exact(tex, (80, 58, 40))
+        b = hair_swap.recolour_exact(tex, (80, 58, 40), median=(60, 40, 30))
+        self.assertGreater(float(np.abs(a - b).mean()), 1.0)
+
+
 if __name__ == '__main__':
     unittest.main()
