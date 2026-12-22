@@ -13,6 +13,10 @@
 - **Miniface-Studio** (im 3D-Arbeitsbereich): Ansicht des vorhandenen Minifaces, neu aus Foto mit Zoom und Verschiebung, Speichern (256×256 DXT5) mit Sicherung des alten.
 - Neue Texte in allen 27 Sprachen (Übersetzungen nicht muttersprachlich geprüft).
 
+- **Tutorial-Button** in der Seitenleiste: Anfänger-Tutorial in allen 27 Sprachen (Übersetzungen nicht von Muttersprachlern geprüft), Englisch als Ersatz.
+- **Dein Weg** auf der Startseite: zeigt Schritt für Schritt Foto → Gesicht → 3D → Export, markiert den nächsten logischen Schritt und nennt die Exportmöglichkeiten.
+- Sprachprüfung: 7 nicht übersetzte Texte und ein fehlerhafter Platzhaltertext in 25 Sprachen korrigiert; Test sichert das ab.
+
 ## Bekannte Grenzen
 - Augen: X = oben und Y = nach hinten sind im Spiel bestätigt; Z (seitlich, gespiegelt) ist aus Bildern abgeleitet.
 - Haar-Spiegeln ist **nicht** enthalten (Bart und Haar teilen Vertices und Knochen; Zuordnung nicht belegt).

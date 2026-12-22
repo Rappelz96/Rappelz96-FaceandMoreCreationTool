@@ -9,6 +9,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox
 
+from . import next_step
 from .shell import card
 
 LOG = logging.getLogger(__name__)
@@ -109,7 +110,46 @@ class HomePage:
         self.setup = ttk.Label(status, text='', style='CardHint.TLabel', wraplength=420, justify='left')
         self.setup.grid(row=2, column=0, columnspan=3, padx=14, pady=(10, 0), sticky='w')
         self.version = ''
+        self.build_path(frame)
         self.build_dashboard(frame)
+
+    def build_path(self, frame):
+        """Guided path: the steps from photo to export, what is done and what comes next."""
+        outer, body = card(frame, self.t('nx_title'))
+        outer.pack(fill='x', padx=8, pady=(8, 0))
+        row = ttk.Frame(body, style='Panel.TFrame')
+        row.pack(fill='x')
+        self.path_labels = {}
+        for index, (key, _page) in enumerate(next_step.STEPS):
+            label = ttk.Label(row, text='', style='CardHint.TLabel')
+            label.grid(row=0, column=index, padx=8, sticky='w')
+            self.path_labels[key] = label
+        line = ttk.Frame(body, style='Panel.TFrame')
+        line.pack(fill='x', pady=(8, 0))
+        self.path_hint = ttk.Label(line, text='', style='CardHint.TLabel', wraplength=640, justify='left')
+        self.path_hint.pack(side='left', fill='x', expand=True)
+        self.path_button = ttk.Button(line, text=self.t('nx_go'), style='Accent.TButton', command=self.go_next)
+        self.path_button.pack(side='right')
+        ttk.Label(body, text=self.t('nx_ways'), style='CardHint.TLabel').pack(anchor='w', pady=(6, 0))
+        self.path_target = None
+
+    def refresh_path(self):
+        app = self.app
+        built = len(built_faces(app.cfg['out'], app.rows.values()))
+        exported = any(entry.get('ok') for entry in read_history(app.history_file))
+        steps = next_step.progress(bool(app.missing_setup()), len(app.rows), built, exported)
+        following = next_step.next_step(steps)
+        for key, _page, done in steps:
+            mark = '\u2713' if done else ('\u2192' if following and following[0] == key else '\u25cb')
+            self.path_labels[key].configure(text=f"{mark} {self.t('nx_s_' + key)}",
+                                            style='CardHint.TLabel' if done or not following or following[0] != key else 'CardTitle.TLabel')
+        self.path_target = following[1] if following else None
+        self.path_hint.configure(text=f"{self.t('nx_next')}: " + self.t('nx_h_' + (following[0] if following else 'done')))
+        self.path_button.configure(state='normal' if following else 'disabled')
+
+    def go_next(self):
+        if self.path_target:
+            self.app.sidebar.show(self.path_target)
 
     def build_dashboard(self, frame):
         """Recent faces, recent projects, export history and system facts from the data the app already has."""
@@ -204,6 +244,7 @@ class HomePage:
         self.values['ui_stat_built'].configure(text=str(len(built_faces(app.cfg['out'], app.rows.values()))))
         self.values['ui_stat_projects'].configure(text=str(len(app.projects.rows)))
         self.refresh_dashboard()
+        self.refresh_path()
         missing = app.missing_setup()
         self.setup.configure(text=self.t('ui_missing', items=', '.join(missing)) if missing else self.t('ui_ready'))
 
