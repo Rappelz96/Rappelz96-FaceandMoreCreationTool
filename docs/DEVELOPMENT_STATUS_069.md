@@ -101,3 +101,12 @@ CLIP image re-rank 0.796, CLIP text-profile re-rank 0.791. Three of five photos 
 `skintone.smooth_skin`: pulls mid-scale colour/lightness patches of the face skin towards the local average. Bonga (posterised source photo):
 cheeks/forehead calmer, but the dark-red zones around the eyes stay (outside the skin mask by design) and the measured skin distance to the photo
 gets worse (dE 2 -> 7, likeness 0.76 -> 0.71), because the photo itself is that harsh. Not on by default.
+
+## Skin from photo: share of the photo skin (blend) — IMPLEMENTED / TESTED
+`apply_photo_skin(..., blend=0..1)`, asked in percent by the button (27 languages). Real-window test, same face and photo: skin distance 32.0 -> 9.9 at 60 %, 5.8 at 100 %.
+
+## Beard from a second donor — PLANNED, investigated (no build)
+`tools/beard_donors.py` (read-only) lists which hair donors carry a beard of their own. First 400 donors of the faces root: 127 have beard triangles
+in the hair model, but only 5 have a separate beard texture; the others draw the beard from the same `hair_parts_*` atlas as the hair.
+Consequence: "hair of A + beard of B" needs (1) adding meshes to hair_high.fmdl (the writer keeps the file layout, no add-mesh API) and (2) merging
+two texture atlases. Not done: it needs format work that cannot be verified without the game. Available now: donor beard yes/no, beard colour.
