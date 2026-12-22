@@ -129,9 +129,10 @@ Offen vor dem Bauen: wie der Editor die 29 Werte heute auf ein Face schreibt (Fa
 - Sprachprüfung: `tests/test_language_audit.py` prüft in allen 25 Sprachdateien fehlende Schlüssel, Platzhalter und unübersetzte Texte. Gefunden und behoben: `missing_ids` (alter Text ohne `{n}`) und sechs `hint_*` Texte in allen 25 Sprachen.
 - Update-Kompatibilität: Update-ZIP lokal gegen alle 29 vorhandenen Tags (v0.44-beta … v0.65.1b6) installiert, jeweils rc=0 (Stand vor Phase 12; wird vor dem Hochladen erneut geprüft).
 
-## Phase 13 – Game Integration Center (IMPLEMENTED, getestet; Installation im echten Spiel NICHT verifiziert)
+## Phase 13 – Game Integration Center (IMPLEMENTED, TESTED, IN-GAME VERIFIED für Installation + Rückgängig)
 - `faceforge/game_center.py`, `game_center_ui.py`; Knopf „Ins Spiel installieren …“ auf der Export-Seite.
 - Suche nach `SiderAddons\livecpk\<Mod>` (Laufwerke C–H, Steam, Tiefe ≤3) oder Ordner per Hand; gemerkt in den Einstellungen (`game_mod`).
 - Installation transaktional: beschädigte Gesichter (setupcheck) stoppen alles; vorhandene Gesichter/Miniface werden in `<Mod>\faceforge-installs\<Zeit>\` gesichert, jeder Schritt im Journal; bei Fehler automatisches Zurücksetzen; „Letzte Installation rückgängig“ stellt den Zustand vorher wieder her (zweimal ausführbar).
 - Pfade: Gesicht `<Mod>\Asset\model\character\face\real\<ID>`, Miniface `<Mod>\common\render\symbol\player\<ID>.dds` (beides am echten Spiel bestätigt). Das Programm schreibt nur nach ausdrücklicher Bestätigung in den gewählten Mod-Ordner.
+- Spieltest 2026-12-22: Suche fand den echten Mod-Ordner (Tiefe 3→4 korrigiert), Installation byte-identisch, Rückgängig stellte den Zustand exakt wieder her; im Spiel war das Gesicht blau und das Miniface sichtbar (Nutzerbestätigung). Danach rückgängig gemacht, Mod wie vorher. Der Test lief über den Code (`game_center.install/undo`), nicht über die Oberfläche.
 - Offen: Eintrag in `sider.ini` (besteht weiter über „Sider installieren“), Test am echten Spiel (installieren → Spiel starten → rückgängig).
