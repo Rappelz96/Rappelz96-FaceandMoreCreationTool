@@ -1,0 +1,169 @@
+"""Layer Studio window: PNG layers (tattoos, scars) over a face texture, live preview, applied into a copy."""
+import tkinter as tk
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+
+from PIL import ImageTk
+
+from . import texture_layers as tl
+from . import texture_studio as ts
+
+
+class LayerStudio:
+    SIZE = 512
+
+    def __init__(self, parent, translate, face_dir):
+        from pesfmt.ftex import Ftex
+        self.t, self.face_dir = translate, Path(face_dir)
+        self.win = tk.Toplevel(parent)
+        self.win.title(self.t('lay_title'))
+        self.win.transient(parent)
+        self.textures = [s for s, _p in ts.list_textures(self.face_dir)]
+        self.layers, self.images = [], {}
+        side = ttk.Frame(self.win, padding=8)
+        side.pack(side='left', fill='y')
+        self.texture = ttk.Combobox(side, state='readonly', values=self.textures, width=26)
+        if self.textures:
+            self.texture.current(self.textures.index('face_bsm_alp') if 'face_bsm_alp' in self.textures else 0)
+        self.texture.pack(fill='x')
+        self.texture.bind('<<ComboboxSelected>>', lambda _e: self.load_base())
+        self.listbox = tk.Listbox(side, width=30, height=7, exportselection=False)
+        self.listbox.pack(fill='x', pady=4)
+        self.listbox.bind('<<ListboxSelect>>', lambda _e: self.load_controls())
+        row = ttk.Frame(side)
+        row.pack(fill='x')
+        ttk.Button(row, text=self.t('lay_add'), command=self.add).pack(side='left', fill='x', expand=True)
+        ttk.Button(row, text=self.t('lay_remove'), command=self.remove).pack(side='left', padx=(4, 0))
+        self.vars = {}
+        for key, low, high in (('x', 0, 1), ('y', 0, 1), ('scale', 0.05, 8), ('rotation', -180, 180), ('opacity', 0, 1)):
+            ttk.Label(side, text=self.t('lay_' + key)).pack(anchor='w', pady=(6, 0))
+            var = tk.DoubleVar(value=0)
+            ttk.Scale(side, from_=low, to=high, variable=var, command=lambda _v: self.changed()).pack(fill='x')
+            self.vars[key] = var
+        ttk.Label(side, text=self.t('lay_blend')).pack(anchor='w', pady=(6, 0))
+        self.blend = ttk.Combobox(side, state='readonly', width=14, values=[self.t('lay_' + b) for b in tl.BLENDS])
+        self.blend.current(0)
+        self.blend.pack(anchor='w')
+        self.blend.bind('<<ComboboxSelected>>', lambda _e: self.changed())
+        self.enabled = tk.BooleanVar(value=True)
+        ttk.Checkbutton(side, text=self.t('lay_on'), variable=self.enabled, command=self.changed).pack(anchor='w')
+        row = ttk.Frame(side)
+        row.pack(fill='x', pady=(8, 0))
+        ttk.Button(row, text=self.t('lay_save'), command=self.save).pack(side='left', fill='x', expand=True)
+        ttk.Button(row, text=self.t('lay_load'), command=self.load).pack(side='left', fill='x', expand=True, padx=(4, 0))
+        ttk.Button(side, text=self.t('lay_apply'), style='Accent.TButton', command=self.apply).pack(fill='x', pady=(8, 2))
+        ttk.Label(side, text=self.t('lay_note'), wraplength=230, justify='left', foreground='#888888').pack(fill='x', pady=6)
+        self.view = tk.Canvas(self.win, width=self.SIZE, height=self.SIZE, highlightthickness=0)
+        self.view.pack(side='left', padx=8, pady=8)
+        self.view.bind('<B1-Motion>', self.drag)
+        self.view.bind('<Button-1>', self.drag)
+        self.base = None
+        self.photo = None
+        self.load_base()
+
+    def load_base(self):
+        from pesfmt.ftex import Ftex
+        if not self.textures:
+            return
+        stem = self.texture.get()
+        self.base_full = Ftex.read(ts.texture_dir(self.face_dir) / (stem + '.ftex')).image().convert('RGBA')
+        self.base = self.base_full.copy()
+        self.base.thumbnail((self.SIZE, self.SIZE))
+        self.refresh()
+
+    def selected(self):
+        sel = self.listbox.curselection()
+        return self.layers[sel[0]] if sel else None
+
+    def add(self):
+        path = filedialog.askopenfilename(parent=self.win, filetypes=[('PNG', '*.png')])
+        if not path:
+            return
+        try:
+            self.images[path] = tl.load_png(path)
+        except Exception as error:
+            messagebox.showerror(self.t('lay_title'), str(error), parent=self.win)
+            return
+        self.layers.append(tl.Layer(path))
+        self.listbox.insert('end', Path(path).name)
+        self.listbox.selection_clear(0, 'end')
+        self.listbox.selection_set('end')
+        self.load_controls()
+        self.refresh()
+
+    def remove(self):
+        sel = self.listbox.curselection()
+        if sel:
+            del self.layers[sel[0]]
+            self.listbox.delete(sel[0])
+            self.refresh()
+
+    def load_controls(self):
+        layer = self.selected()
+        if layer:
+            for key in self.vars:
+                self.vars[key].set(getattr(layer, key))
+            self.blend.current(tl.BLENDS.index(layer.blend))
+            self.enabled.set(layer.enabled)
+
+    def changed(self):
+        layer = self.selected()
+        if layer:
+            for key, var in self.vars.items():
+                setattr(layer, key, float(var.get()))
+            layer.blend = tl.BLENDS[max(0, self.blend.current())]
+            layer.enabled = bool(self.enabled.get())
+            self.refresh()
+
+    def drag(self, event):
+        layer = self.selected()
+        if layer and self.base:
+            layer.x = min(max(event.x / self.base.width, 0), 1)
+            layer.y = min(max(event.y / self.base.height, 0), 1)
+            self.vars['x'].set(layer.x)
+            self.vars['y'].set(layer.y)
+            self.refresh()
+
+    def refresh(self):
+        if not self.base:
+            return
+        shown = tl.render(self.base, self.layers, self.images)
+        self.photo = ImageTk.PhotoImage(ts.channel_image(shown, 'rgba'), master=self.win)
+        self.view.configure(width=shown.width, height=shown.height)
+        self.view.delete('all')
+        self.view.create_image(0, 0, anchor='nw', image=self.photo)
+
+    def save(self):
+        target = filedialog.asksaveasfilename(parent=self.win, defaultextension='.json', filetypes=[('JSON', '*.json')])
+        if target:
+            tl.save_layers(self.layers, target)
+
+    def load(self):
+        source = filedialog.askopenfilename(parent=self.win, filetypes=[('JSON', '*.json')])
+        if not source:
+            return
+        try:
+            layers = tl.load_layers(source)
+            images = {l.path: tl.load_png(l.path) for l in layers}
+        except Exception as error:
+            messagebox.showerror(self.t('lay_title'), str(error), parent=self.win)
+            return
+        self.layers, self.images = layers, images
+        self.listbox.delete(0, 'end')
+        for layer in layers:
+            self.listbox.insert('end', Path(layer.path).name)
+        self.refresh()
+
+    def apply(self):
+        if not self.layers:
+            messagebox.showinfo(self.t('lay_title'), self.t('lay_none'), parent=self.win)
+            return
+        folder = filedialog.askdirectory(parent=self.win, title=self.t('tex_import_to'))
+        if not folder:
+            return
+        destination = Path(folder) / self.face_dir.name
+        try:
+            tl.apply_to_copy(self.face_dir, self.texture.get(), self.layers, destination)
+            messagebox.showinfo(self.t('lay_title'), self.t('lay_done', p=str(destination)), parent=self.win)
+        except Exception as error:
+            messagebox.showerror(self.t('lay_title'), str(error), parent=self.win)

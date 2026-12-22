@@ -136,3 +136,8 @@ Offen vor dem Bauen: wie der Editor die 29 Werte heute auf ein Face schreibt (Fa
 - Pfade: Gesicht `<Mod>\Asset\model\character\face\real\<ID>`, Miniface `<Mod>\common\render\symbol\player\<ID>.dds` (beides am echten Spiel bestätigt). Das Programm schreibt nur nach ausdrücklicher Bestätigung in den gewählten Mod-Ordner.
 - Spieltest 2026-12-22: Suche fand den echten Mod-Ordner (Tiefe 3→4 korrigiert), Installation byte-identisch, Rückgängig stellte den Zustand exakt wieder her; im Spiel war das Gesicht blau und das Miniface sichtbar (Nutzerbestätigung). Danach rückgängig gemacht, Mod wie vorher. Der Test lief über den Code (`game_center.install/undo`), nicht über die Oberfläche.
 - Offen: Eintrag in `sider.ini` (besteht weiter über „Sider installieren“), Test am echten Spiel (installieren → Spiel starten → rückgängig).
+
+## Phase 14 – Ebenen-Studio für Texturen (IMPLEMENTED, TESTED; IN-GAME NOT VERIFIED)
+- `faceforge/texture_layers.py` (Logik: Layer, render, save/load JSON, apply_to_copy über `texture_studio.import_png`), `texture_layers_ui.py` (Fenster, Maus-Verschieben, Live-Vorschau), Knopf `lay_btn` auf der 3D-Seite. 19 Texte `lay_*` × 27 Sprachen, 5 Tests (inkl. echte Textur von Face 125831 in eine Kopie).
+- Nur RGB wird überblendet; der Alphakanal der Textur bleibt unverändert, weil seine Bedeutung je Textur verschieden ist (nichts erfunden). Mischmodi: Normal, Multiplizieren.
+- Grenzen: Platzierung nur in Texturkoordinaten (kein direktes Malen auf dem 3D-Kopf), keine UV-Hilfslinien, keine Gruppen/Masken. Spieltest mit sichtbarem Tattoo steht aus.
