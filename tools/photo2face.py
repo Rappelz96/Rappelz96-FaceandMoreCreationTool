@@ -601,8 +601,11 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             raise SystemExit(f'Textur {f} ist fehlerhaft ({ex}) - nicht ins Spiel kopieren!')
     step(8, 'Vorschau' if render_result else 'Abschließen')
     preview = os.path.join(out_root, pid + '_vorschau.png')
+    likeness_value = None
     if render_result:
-        save_preview(base_head, dst, photo, out_root, pid)
+        likeness_value = save_preview(base_head, dst, photo, out_root, pid, photo_landmarks=dbg.get('photo_landmarks'))
+        if likeness_value is not None:
+            print(f'{pid}: Ähnlichkeit zum Foto (DINOv2): {likeness_value:.2f}', flush=True)
     elif os.path.isfile(preview):
         os.remove(preview)
     hair_sheet = os.path.join(out_root, pid + '_haar_vorschlaege.png')
@@ -650,6 +653,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'scalp_painted': dbg.get('scalp_painted', 0.0),
             'hair': os.path.abspath(hair_dir) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
             'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'), 'hair_note': HAIR_NOTES.get(pid),
+            'likeness': likeness_value,
             'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
             'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
             'base_suggestions': [os.path.basename(d) for d in bases], 'base_dirs': bases, 'adjust': {}}
@@ -689,7 +693,7 @@ def shape_percent(shp, dbg, before=False):
     return max(0.0, 100.0 - 100.0 * e / max(fh, 1.0))
 
 
-def save_preview(base_head, dst, photo, out_root, pid, done=None):
+def save_preview(base_head, dst, photo, out_root, pid, done=None, photo_landmarks=None):
     """<id>_vorschau.png: base head, the written folder read back (front, turned), photo."""
     a = base_head.render(512, hair_layers=8)['image']
     done = done if done is not None else Head(dst)
@@ -702,6 +706,22 @@ def save_preview(base_head, dst, photo, out_root, pid, done=None):
         pv.paste(Image.fromarray(im), (512 * i, 0))
     pv.paste(ph, (1536, 0))
     pv.save(os.path.join(out_root, pid + '_vorschau.png'))
+    return likeness_of(load_photo(photo), photo_landmarks, b)
+
+
+def likeness_of(photo_rgb, photo_landmarks, face_rgb):
+    """DINOv2 look-alike number of the photo and the front render (None when the model is not installed)."""
+    try:
+        from faceforge import landmarks, likeness
+        if photo_landmarks is None or not likeness.available():
+            return None
+        marks = landmarks.detect(np.ascontiguousarray(face_rgb))
+        if marks is None:
+            return None
+        return round(likeness.likeness(likeness.vector(np.asarray(photo_rgb), photo_landmarks),
+                                       likeness.vector(face_rgb, marks)), 3)
+    except Exception:
+        return None
 
 
 def _yaw(deg):

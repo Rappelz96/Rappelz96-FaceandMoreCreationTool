@@ -64,3 +64,64 @@ def embed(image):
 def rank(photo_vector, vectors):
     """Cosine similarities (higher = more alike) of vectors (n, d) to the photo's vector."""
     return np.asarray(vectors) @ np.asarray(photo_vector)
+
+
+INDEX = os.path.join(ROOT, 'cache', 'hair_embeddings.npz')
+
+
+def build_index(folders, path=INDEX, progress=lambda *_: None, cancelled=lambda: False, render=None, detect=None):
+    """Embed the hair zone of every donor head (rendered from the front) and save paths + vectors (resumable:
+    heads already in the file are skipped).  render(folder) -> RGB array, detect(rgb) -> landmarks are injectable."""
+    if render is None:
+        from .head import Head
+        from .raster import rasterize_view
+
+        def render(folder):
+            return Head(folder).render(384, hair_layers=4, rasterizer=rasterize_view)['image']
+    if detect is None:
+        from . import landmarks
+        detect = lambda rgb: landmarks.detect(np.ascontiguousarray(rgb))      # noqa: E731
+    known = load_index(path) or {}
+    todo = [f for f in folders if f not in known]
+    for number, folder in enumerate(todo, 1):
+        if cancelled():
+            break
+        try:
+            image = render(folder)
+            marks = detect(image)
+            known[folder] = embed(hair_crop(image, marks)).astype(np.float32) if marks is not None else None
+        except Exception:
+            known[folder] = None
+        progress(number, len(todo))
+        if number % 500 == 0:
+            save_index(known, path)
+    save_index(known, path)
+    return known
+
+
+def save_index(known, path=INDEX):
+    keys = [k for k, v in known.items() if v is not None]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    np.savez_compressed(path, keys=np.array(keys), vectors=np.stack([known[k] for k in keys]) if keys else np.zeros((0, 768), np.float32),
+                        failed=np.array([k for k, v in known.items() if v is None]))
+
+
+def load_index(path=INDEX):
+    if not os.path.isfile(path):
+        return None
+    with np.load(path, allow_pickle=False) as data:
+        known = {str(k): v for k, v in zip(data['keys'], data['vectors'])}
+        known.update({str(k): None for k in data['failed']})
+    return known
+
+
+def rerank(candidates, photo_vector, known, weight=1.0):
+    """candidates: [(distance, folder, features)].  Subtract weight * similarity from each distance (heads without a
+    vector keep their distance), return the list sorted again."""
+    out = []
+    for distance, folder, features in candidates:
+        vector = known.get(folder)
+        similarity = float(np.dot(photo_vector, vector)) if vector is not None else 0.0
+        out.append((distance - weight * similarity, folder, features))
+    out.sort(key=lambda t: t[0])
+    return out
