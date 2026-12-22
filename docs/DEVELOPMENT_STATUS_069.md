@@ -75,3 +75,8 @@ Checked and found already present, not rebuilt: view buttons (front/back/left/ri
 guided path with one "next" button, side photos recognised by file name.
 Tried and discarded: whole-head auto-smooth (fold guard blocks almost all movement, 0.02 mm mean), removed again.
 Skin tone gate for dark skin (`skintone.py`, DARK_*): no visible change on the Bonga photo; tests stay green; the blotches come from the source photo.
+
+## Likeness number (photo vs built face) — IMPLEMENTED / TESTED (unit tests + 2 cases); not in the UI
+`faceforge/likeness.py`: DINOv2-small (Apache-2.0, local ONNX in cache/models, not shipped) on the grey face area of both pictures,
+cosine similarity. Two real cases: own render 0.749/0.755 vs the other person's render 0.645/0.652. Measures overall look, not identity;
+for comparing variants of one person. `faceforge/hair_embed.py` (hair region) is the same idea for hairstyles, still an experiment.
