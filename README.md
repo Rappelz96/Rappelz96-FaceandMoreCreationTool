@@ -1,6 +1,13 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.65.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.68.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.68.0
+
+- Haartausch mit Haarfarbe, Vorher/Nachher und Vorlagen; auch ein Vollbart des Spenders bleibt weg, wenn der Bart aus ist.
+- Haut angleichen im 3D-Editor (Hautton, Glanz, Farbton an Brauen und Lidern) und automatisches Anpassen von Haar / Bart mit einem Klick.
+- Vergleichsansicht Foto / Face und Vorher/Nachher. Foto-Haut ohne orange Bänder über den Augen.
+- Tutorials in allen 27 Sprachen ergänzt (Knopf „❓ Tutorial“ links im Hauptfenster). Details: Release-Notes-v0.68.0.md.
 
 ## Neu in V 0.65.0
 

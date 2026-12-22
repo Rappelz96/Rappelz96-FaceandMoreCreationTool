@@ -1,3 +1,10 @@
+# v0.68.0 (Stable Release)
+
+- Neu: Haartausch mit Haarfarbe, Vorher/Nachher, Vorlagen; Vollbart des Spenders wird bei „Bart aus“ entfernt. Haut angleichen (3D-Editor). Haar / Bart automatisch anpassen (1 Klick). Vergleichsansicht Vorher/Nachher. Foto-Haut: Glanz und Farbton an Brauen und Lidern. Tutorials in 27 Sprachen ergänzt.
+- New: hair swap with colour, before/after, presets; a donor's full beard is removed with "beard off". Match skin (3D editor). Automatic hair/beard fit (1 click). Before/after comparison view. Photo skin: shine and hue on brows and lids. Tutorials extended in 27 languages.
+- Enthält alle Neuerungen der Betas 0.65.1 und 0.66.0 / includes all changes of betas 0.65.1 and 0.66.0.
+
+
 # v0.66.0b1 (Beta)
 
 - Neu: Augen-Kalibrierung auf eigenem Augenmodell (Verknüpfen, Spiegeln, Mitteln, Undo/Redo, Diagnose) mit 3D-Ansichtsfenster; Cyber-Blue-Theme; 3D-Viewport-Overlay; Foto-Hilfslinien; Dashboard; Export-Prüfung; Textur-Studio; Miniface-Studio; alle neuen Texte in 27 Sprachen.
