@@ -21,7 +21,7 @@ def mod_folders(livecpk):
     return sorted(p for p in livecpk.iterdir() if p.is_dir())
 
 
-def find_livecpk(roots, max_depth=3, limit=20):
+def find_livecpk(roots, max_depth=4, limit=20):
     """livecpk folders that sit inside a SiderAddons folder, searched below the given roots."""
     found = []
     for root in roots:
