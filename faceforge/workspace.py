@@ -996,7 +996,8 @@ class Workspace:
 
     def open_skin_from_photo(self):
         from . import skin_from_photo_ui
-        skin_from_photo_ui.run(self.win, self.t, self.folder, self.status)
+        skin_from_photo_ui.run(self.win, self.t, self.folder, self.status,
+                               on_done=lambda folder: Workspace(self.win, self.t, folder))
 
     def open_skin_match(self):
         if getattr(self, 'skin_match', None) is not None and self.skin_match.win.winfo_exists():

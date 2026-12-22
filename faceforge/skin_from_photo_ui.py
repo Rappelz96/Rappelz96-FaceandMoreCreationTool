@@ -9,8 +9,9 @@ from tkinter import filedialog, messagebox
 PHOTO_TYPES = [('Photo', '*.jpg *.jpeg *.png *.webp *.bmp'), ('*', '*.*')]
 
 
-def run(parent, translate, face_dir, status=None):
-    """Ask for photo and destination, work in a thread, report in a message box.  Returns the thread (or None)."""
+def run(parent, translate, face_dir, status=None, on_done=None):
+    """Ask for photo and destination, work in a thread, report in a message box and call on_done(copy folder), e.g. to
+    open the copy.  Returns the thread (or None)."""
     from . import skin_from_photo as sp
     photo = filedialog.askopenfilename(parent=parent, title=translate('sfp_pick_photo'), filetypes=PHOTO_TYPES)
     if not photo:
@@ -43,6 +44,8 @@ def run(parent, translate, face_dir, status=None):
         messagebox.showinfo(translate('sfp_btn'), translate(
             'sfp_done', path=str(Path(destination) / Path(face_dir).name),
             a='?' if a is None else f'{a:.1f}', b='?' if b is None else f'{b:.1f}'), parent=parent)
+        if on_done is not None:
+            on_done(str(Path(destination) / Path(face_dir).name))
 
     if status is not None:
         status.configure(text=translate('sfp_working'))
