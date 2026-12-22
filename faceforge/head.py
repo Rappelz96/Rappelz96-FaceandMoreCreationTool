@@ -7,6 +7,7 @@ import numpy as np
 from pesfmt import FaceFpk
 from pesfmt.ftex import Ftex
 
+from . import gpu_raster
 from .raster import rasterize, interpolate, sample
 
 SKIP_MATERIALS = ('eyelash', 'occlusion', 'head_shell', 'collar_ao')   # collar_ao: shadow on the shirt
@@ -120,7 +121,11 @@ class Head:
                 img[sel] = (170, 150, 140)
                 continue
             th, tw = tex.shape[:2]
-            c = sample(tex, np.stack([pix_uv[sel][:, 0] * tw, pix_uv[sel][:, 1] * th], -1))
+            whole = gpu_raster.texture_lookup(tex, pix_uv)             # the graphics card colours every pixel at once
+            if whole is not None:
+                c = whole[sel]
+            else:
+                c = sample(tex, np.stack([pix_uv[sel][:, 0] * tw, pix_uv[sel][:, 1] * th], -1))
             if p.alpha_test:
                 keep = c[:, 3] > 127
                 idx = np.argwhere(sel)[keep]

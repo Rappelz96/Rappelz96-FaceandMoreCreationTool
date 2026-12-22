@@ -48,6 +48,10 @@ def interpolate(values, faces, tri_id, bary):
     """Per-pixel interpolation of per-vertex values (V, C) -> (H, W, C);
     empty pixels get 0."""
     values = np.asarray(values)
+    from . import gpu_raster
+    drawn = gpu_raster.interpolate(values, faces, tri_id, bary)       # the graphics card, when there is one
+    if drawn is not None:
+        return drawn
     f = faces[np.maximum(tri_id, 0)]                # (H, W, 3)
     out = (values[f] * bary[..., None]).sum(-2)
     out[tri_id < 0] = 0

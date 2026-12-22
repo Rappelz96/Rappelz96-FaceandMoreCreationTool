@@ -85,5 +85,30 @@ class ViewQualityTests(unittest.TestCase):
             os.environ.pop('FACEFORGE_GPU') if old is None else os.environ.__setitem__('FACEFORGE_GPU', old)
 
 
+class GpuTextureTests(unittest.TestCase):
+    def test_interpolation_and_texturing_match_the_cpu(self):
+        import os
+        from faceforge import gpu_raster, raster
+        if gpu_raster.renderer_name() is None:
+            self.skipTest('no graphics card context here')
+        rng = np.random.default_rng(3)
+        tri = np.array([[[10, 10], [100, 10], [10, 100]], [[20, 20], [120, 30], [60, 120]]], float)
+        ids, bary, _ = raster.rasterize(tri, 128, 128, np.array([[1, 1, 1], [.5, .5, .5]], float))
+        faces = np.array([[0, 1, 2], [1, 2, 3]])
+        values = rng.random((4, 3)).astype(np.float32)
+        os.environ['FACEFORGE_GPU'] = '0'
+        try:
+            cpu = raster.interpolate(values, faces, ids, bary)
+        finally:
+            os.environ.pop('FACEFORGE_GPU')
+        gpu = gpu_raster.interpolate(values, faces, ids, bary)
+        self.assertLess(float(np.abs(gpu - cpu).max()), 1e-4)
+        image = (rng.random((64, 64, 4)) * 255).astype(np.float32)
+        uv = np.dstack(np.meshgrid(np.linspace(0.1, 0.9, 128), np.linspace(0.1, 0.9, 128))).astype(np.float32)
+        got = gpu_raster.texture_lookup(image, uv)
+        want = raster.sample(image, uv * [64, 64])
+        self.assertLess(float(np.abs(got - want).max()), 2.0)   # the card filters with 8-bit weights
+
+
 if __name__ == '__main__':
     unittest.main()

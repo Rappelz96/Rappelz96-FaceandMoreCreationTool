@@ -132,3 +132,148 @@ def rasterize(tri, width, height, depth, min_depth=None):
         LOG.info('GPU rasterizer not used', exc_info=True)
         _broken = True
         return None
+
+
+# ------------------------------------------------------------------ interpolation and texturing on the card
+QUAD = """
+#version 330
+in vec2 corner;
+void main() { gl_Position = vec4(corner, 0.0, 1.0); }
+"""
+INTERPOLATE = """
+#version 330
+uniform isampler2D ids;        // (W, H) triangle id, -1 = empty
+uniform sampler2D weights;     // (W, H) barycentric weights
+uniform isampler2D faces;      // vertex numbers of the triangles, 4096 per row
+uniform sampler2D values;      // per-vertex values (4 channels), 4096 per row
+out vec4 result;
+ivec2 at(int i) { return ivec2(i % 4096, i / 4096); }
+void main() {
+    ivec2 p = ivec2(gl_FragCoord.xy);
+    int t = texelFetch(ids, p, 0).r;
+    if (t < 0) { result = vec4(0.0); return; }
+    ivec3 f = texelFetch(faces, at(t), 0).rgb;
+    vec3 w = texelFetch(weights, p, 0).rgb;
+    result = texelFetch(values, at(f.x), 0) * w.x + texelFetch(values, at(f.y), 0) * w.y
+           + texelFetch(values, at(f.z), 0) * w.z;
+}
+"""
+TEXTURE = """
+#version 330
+uniform sampler2D uvs;         // (W, H) texture coordinates, in 0..1
+uniform sampler2D image;       // the texture, bilinear, clamped
+out vec4 result;
+void main() { result = texture(image, texelFetch(uvs, ivec2(gl_FragCoord.xy), 0).rg); }
+"""
+_CACHE_MAX = 24
+
+
+def _quad_program(fragment):
+    """Compile `fragment` with the full-screen quad (once per thread and shader)."""
+    key = 'quad_' + str(hash(fragment))
+    if not hasattr(_local, key):
+        ctx = _context()
+        program = ctx.program(vertex_shader=QUAD, fragment_shader=fragment)
+        vbo = ctx.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], np.float32).tobytes())
+        setattr(_local, key, (program, ctx.vertex_array(program, [(vbo, '2f', 'corner')])))
+    return getattr(_local, key)
+
+
+def _grid(data, channels, dtype):
+    """Lay a (N, channels) array out as a texture 4096 wide (a lookup table the shaders index with i)."""
+    rows = max(1, -(-len(data) // 4096))
+    padded = np.zeros((rows * 4096, channels), dtype)
+    padded[:len(data)] = data
+    return padded, rows
+
+
+def _full_pass(program, vao, size, channels=4):
+    ctx = _context()
+    width, height = size
+    target = ctx.texture((width, height), channels, dtype='f4')
+    fbo = ctx.framebuffer([target])
+    try:
+        fbo.use()
+        ctx.disable(ctx.DEPTH_TEST)
+        vao.render(mode=ctx.TRIANGLE_STRIP)
+        return np.frombuffer(target.read(), np.float32).reshape(height, width, channels).copy()
+    finally:
+        fbo.release()
+        target.release()
+
+
+def interpolate(values, faces, tri_id, bary):
+    """The GPU version of raster.interpolate (values (V, C) with C <= 4); None when it cannot be used."""
+    global _broken
+    values = np.asarray(values)
+    height, width = tri_id.shape
+    if not available() or width * height < MIN_PIXELS or values.ndim != 2 or values.shape[1] > 4 or len(faces) == 0:
+        return None
+    try:
+        ctx = _context()
+        program, vao = _quad_program(INTERPOLATE)
+        channels = values.shape[1]
+        face_data, face_rows = _grid(np.asarray(faces, np.int32), 3, np.int32)
+        four = np.zeros((len(values), 4), np.float32)           # the shader wants four channels
+        four[:, :channels] = values
+        value_data, value_rows = _grid(four, 4, np.float32)
+        made = []
+        def upload(array, size, components, dtype, location):
+            texture = ctx.texture(size, components, np.ascontiguousarray(array).tobytes(), dtype=dtype)
+            texture.filter = (ctx.NEAREST, ctx.NEAREST)
+            texture.use(location=location)
+            made.append(texture)
+            return texture
+        try:
+            upload(tri_id.astype(np.int32), (width, height), 1, 'i4', 0)
+            upload(bary.astype(np.float32), (width, height), 3, 'f4', 1)
+            upload(face_data.reshape(face_rows, 4096, 3), (4096, face_rows), 3, 'i4', 2)
+            upload(value_data.reshape(value_rows, 4096, 4), (4096, value_rows), 4, 'f4', 3)
+            for name, location in (('ids', 0), ('weights', 1), ('faces', 2), ('values', 3)):
+                program[name].value = location
+            out = _full_pass(program, vao, (width, height))
+        finally:
+            for texture in made:
+                texture.release()
+        return out[..., :channels]
+    except Exception:  # noqa: BLE001
+        LOG.info('GPU interpolation not used', exc_info=True)
+        _broken = True
+        return None
+
+
+def texture_lookup(image, uv):
+    """Bilinear colours of `image` (H, W, 4 float, 0..255) at texture coordinates uv (h, w, 2) in 0..1, for the whole
+    picture at once: (h, w, 4) float32.  None when the graphics card cannot be used."""
+    global _broken
+    height, width = uv.shape[:2]
+    if not available() or width * height < MIN_PIXELS or image.ndim != 3 or image.shape[2] != 4:
+        return None
+    try:
+        ctx = _context()
+        program, vao = _quad_program(TEXTURE)
+        cache = _local.__dict__.setdefault('textures', {})
+        entry = cache.get(id(image))
+        if entry is None or entry[0] is not image:
+            if len(cache) >= _CACHE_MAX:
+                for old in cache.values():
+                    old[1].release()
+                cache.clear()
+            texture = ctx.texture((image.shape[1], image.shape[0]), 4, np.ascontiguousarray(image, np.float32).tobytes(), dtype='f4')
+            texture.filter = (ctx.LINEAR, ctx.LINEAR)
+            texture.repeat_x = texture.repeat_y = False
+            entry = cache[id(image)] = (image, texture)
+        coordinates = ctx.texture((width, height), 2, np.ascontiguousarray(uv, np.float32).tobytes(), dtype='f4')
+        coordinates.filter = (ctx.NEAREST, ctx.NEAREST)
+        try:
+            coordinates.use(location=0)
+            entry[1].use(location=1)
+            program['uvs'].value = 0
+            program['image'].value = 1
+            return _full_pass(program, vao, (width, height))
+        finally:
+            coordinates.release()
+    except Exception:  # noqa: BLE001
+        LOG.info('GPU texturing not used', exc_info=True)
+        _broken = True
+        return None
