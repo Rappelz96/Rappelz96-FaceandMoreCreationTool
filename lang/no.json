@@ -904,5 +904,10 @@
   "cmp_wider": "bredere",
   "cmp_narrower": "smalere",
   "cmp_equal": "omtrent lik",
-  "cmp_note": "Dette er bare en visning for kontroll. Ingenting endres."
+  "cmp_note": "Dette er bare en visning for kontroll. Ingenting endres.",
+  "dp_title": "Liker du verktøyet?",
+  "dp_body": "Verktøyet er gratis og lages på fritiden min. Hvis det hjelper deg, blir jeg glad for en liten donasjon. Den er frivillig og endrer ingenting ved funksjonene.",
+  "dp_support": "♥ Støtt (PayPal)",
+  "dp_later": "Senere",
+  "dp_never": "Ikke vis denne påminnelsen igjen"
 }

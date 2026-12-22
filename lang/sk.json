@@ -904,5 +904,10 @@
   "cmp_wider": "širšie",
   "cmp_narrower": "užšie",
   "cmp_equal": "približne rovnaké",
-  "cmp_note": "Ide len o náhľad na kontrolu. Nič sa nemení."
+  "cmp_note": "Ide len o náhľad na kontrolu. Nič sa nemení.",
+  "dp_title": "Páči sa vám nástroj?",
+  "dp_body": "Nástroj je zadarmo a vzniká vo voľnom čase. Ak vám pomáha, poteší ma malý dar. Je dobrovoľný a nič nemení na funkciách.",
+  "dp_support": "♥ Podporiť (PayPal)",
+  "dp_later": "Neskôr",
+  "dp_never": "Túto pripomienku už nezobrazovať"
 }

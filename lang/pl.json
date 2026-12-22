@@ -904,5 +904,10 @@
   "cmp_wider": "szerzej",
   "cmp_narrower": "węziej",
   "cmp_equal": "mniej więcej tak samo",
-  "cmp_note": "To tylko podgląd do sprawdzenia. Nic nie jest zmieniane."
+  "cmp_note": "To tylko podgląd do sprawdzenia. Nic nie jest zmieniane.",
+  "dp_title": "Podoba Ci się narzędzie?",
+  "dp_body": "Narzędzie jest bezpłatne i powstaje w moim wolnym czasie. Jeśli Ci pomaga, ucieszę się z małej darowizny. Jest dobrowolna i nic nie zmienia w funkcjach.",
+  "dp_support": "♥ Wesprzyj (PayPal)",
+  "dp_later": "Później",
+  "dp_never": "Nie pokazuj więcej tego przypomnienia"
 }

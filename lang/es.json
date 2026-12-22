@@ -904,5 +904,10 @@
   "cmp_wider": "más ancha",
   "cmp_narrower": "más estrecha",
   "cmp_equal": "más o menos igual",
-  "cmp_note": "Es solo una vista para comprobar. No se cambia nada."
+  "cmp_note": "Es solo una vista para comprobar. No se cambia nada.",
+  "dp_title": "¿Te gusta la herramienta?",
+  "dp_body": "La herramienta es gratuita y se hace en mi tiempo libre. Si te ayuda, me alegraré de una pequeña donación. Es voluntaria y no cambia nada de las funciones.",
+  "dp_support": "♥ Apoyar (PayPal)",
+  "dp_later": "Más tarde",
+  "dp_never": "No volver a mostrar este aviso"
 }

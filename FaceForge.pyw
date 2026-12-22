@@ -112,6 +112,25 @@ class App:
             root.after(300, self.open_wizard)
         else:
             root.after(1500, self.check_updates)
+            self.start_donate_prompt()
+
+    def start_donate_prompt(self):
+        """Count this start; once in a while (not on the first starts) show the gentle donation reminder."""
+        from faceforge import donate_prompt
+        try:
+            donate_prompt.count_launch(self.cfg)
+            self.persist_options()
+            if donate_prompt.should_show(self.cfg):
+                self.root.after(6000, self.show_donate_prompt)
+        except Exception:  # noqa: BLE001 (a reminder must never stop the program from starting)
+            pass
+
+    def show_donate_prompt(self):
+        from faceforge.donate_prompt_ui import DonatePrompt
+        try:
+            DonatePrompt(self.root, self.t, self.cfg, DONATE_URL, self.persist_options)
+        except Exception:  # noqa: BLE001
+            pass
 
     def open_wizard(self):
         def done(cfg):

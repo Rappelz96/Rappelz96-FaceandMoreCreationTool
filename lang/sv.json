@@ -904,5 +904,10 @@
   "cmp_wider": "bredare",
   "cmp_narrower": "smalare",
   "cmp_equal": "ungefär lika",
-  "cmp_note": "Det här är bara en vy för kontroll. Inget ändras."
+  "cmp_note": "Det här är bara en vy för kontroll. Inget ändras.",
+  "dp_title": "Gillar du verktyget?",
+  "dp_body": "Verktyget är gratis och görs på min fritid. Om det hjälper dig blir jag glad för en liten donation. Den är frivillig och ändrar inget i funktionerna.",
+  "dp_support": "♥ Stöd (PayPal)",
+  "dp_later": "Senare",
+  "dp_never": "Visa inte den här påminnelsen igen"
 }

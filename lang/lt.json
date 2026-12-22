@@ -904,5 +904,10 @@
   "cmp_wider": "platesnis",
   "cmp_narrower": "siauresnis",
   "cmp_equal": "maždaug toks pat",
-  "cmp_note": "Tai tik patikros vaizdas. Niekas nekeičiama."
+  "cmp_note": "Tai tik patikros vaizdas. Niekas nekeičiama.",
+  "dp_title": "Ar patinka įrankis?",
+  "dp_body": "Įrankis nemokamas ir kuriamas mano laisvalaikiu. Jei jis jums padeda, džiaugsiuosi nedidele auka. Ji savanoriška ir nieko nekeičia funkcijose.",
+  "dp_support": "♥ Paremti (PayPal)",
+  "dp_later": "Vėliau",
+  "dp_never": "Daugiau nerodyti šio priminimo"
 }

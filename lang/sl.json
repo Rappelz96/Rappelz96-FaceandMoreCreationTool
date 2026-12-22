@@ -904,5 +904,10 @@
   "cmp_wider": "širše",
   "cmp_narrower": "ožje",
   "cmp_equal": "približno enako",
-  "cmp_note": "To je samo pogled za preverjanje. Nič se ne spremeni."
+  "cmp_note": "To je samo pogled za preverjanje. Nič se ne spremeni.",
+  "dp_title": "Vam je orodje všeč?",
+  "dp_body": "Orodje je brezplačno in nastaja v mojem prostem času. Če vam pomaga, me bo razveselila majhna donacija. Je prostovoljna in ne spremeni ničesar pri funkcijah.",
+  "dp_support": "♥ Podpri (PayPal)",
+  "dp_later": "Pozneje",
+  "dp_never": "Tega opomnika ne prikaži več"
 }

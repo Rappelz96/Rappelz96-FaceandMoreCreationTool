@@ -904,5 +904,10 @@
   "cmp_wider": "daha geniş",
   "cmp_narrower": "daha dar",
   "cmp_equal": "yaklaşık aynı",
-  "cmp_note": "Bu yalnızca kontrol için bir görünümdür. Hiçbir şey değiştirilmez."
+  "cmp_note": "Bu yalnızca kontrol için bir görünümdür. Hiçbir şey değiştirilmez.",
+  "dp_title": "Aracı beğendiniz mi?",
+  "dp_body": "Araç ücretsizdir ve boş zamanımda hazırlanır. Size yardımcı oluyorsa küçük bir bağıştan memnun olurum. Gönüllüdür ve işlevlerde hiçbir şeyi değiştirmez.",
+  "dp_support": "♥ Destek ol (PayPal)",
+  "dp_later": "Daha sonra",
+  "dp_never": "Bu hatırlatmayı bir daha gösterme"
 }

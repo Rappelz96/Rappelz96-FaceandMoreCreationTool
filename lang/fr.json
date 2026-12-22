@@ -904,5 +904,10 @@
   "cmp_wider": "plus large",
   "cmp_narrower": "plus étroit",
   "cmp_equal": "à peu près pareil",
-  "cmp_note": "Ce n’est qu’une vue de contrôle. Rien n’est modifié."
+  "cmp_note": "Ce n’est qu’une vue de contrôle. Rien n’est modifié.",
+  "dp_title": "Cet outil vous plaît ?",
+  "dp_body": "L’outil est gratuit et réalisé pendant mon temps libre. S’il vous aide, un petit don me ferait plaisir. Il est facultatif et ne change rien aux fonctions.",
+  "dp_support": "♥ Soutenir (PayPal)",
+  "dp_later": "Plus tard",
+  "dp_never": "Ne plus afficher ce rappel"
 }

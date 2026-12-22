@@ -904,5 +904,10 @@
   "cmp_wider": "mais larga",
   "cmp_narrower": "mais estreita",
   "cmp_equal": "aproximadamente igual",
-  "cmp_note": "É apenas uma vista para verificação. Nada é alterado."
+  "cmp_note": "É apenas uma vista para verificação. Nada é alterado.",
+  "dp_title": "Gostas da ferramenta?",
+  "dp_body": "A ferramenta é gratuita e feita no meu tempo livre. Se te ajuda, ficarei contente com um pequeno donativo. É voluntário e não altera nada nas funções.",
+  "dp_support": "♥ Apoiar (PayPal)",
+  "dp_later": "Mais tarde",
+  "dp_never": "Não mostrar mais este lembrete"
 }

@@ -904,5 +904,10 @@
   "cmp_wider": "breder",
   "cmp_narrower": "smaller",
   "cmp_equal": "ongeveer gelijk",
-  "cmp_note": "Dit is alleen een weergave om te controleren. Er wordt niets gewijzigd."
+  "cmp_note": "Dit is alleen een weergave om te controleren. Er wordt niets gewijzigd.",
+  "dp_title": "Vind je de tool leuk?",
+  "dp_body": "De tool is gratis en ontstaat in mijn vrije tijd. Als hij je helpt, ben ik blij met een kleine donatie. Die is vrijwillig en verandert niets aan de functies.",
+  "dp_support": "♥ Steunen (PayPal)",
+  "dp_later": "Later",
+  "dp_never": "Deze herinnering niet meer tonen"
 }

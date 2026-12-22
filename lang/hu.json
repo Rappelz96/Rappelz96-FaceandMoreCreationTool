@@ -904,5 +904,10 @@
   "cmp_wider": "szélesebb",
   "cmp_narrower": "keskenyebb",
   "cmp_equal": "nagyjából azonos",
-  "cmp_note": "Ez csak ellenőrző nézet. Semmi sem változik."
+  "cmp_note": "Ez csak ellenőrző nézet. Semmi sem változik.",
+  "dp_title": "Tetszik az eszköz?",
+  "dp_body": "Az eszköz ingyenes, a szabadidőmben készül. Ha segít, örülök egy kis adománynak. Önkéntes, és semmit sem változtat a funkciókon.",
+  "dp_support": "♥ Támogatás (PayPal)",
+  "dp_later": "Később",
+  "dp_never": "Ne jelenjen meg többé ez az emlékeztető"
 }

@@ -904,5 +904,10 @@
   "cmp_wider": "più largo",
   "cmp_narrower": "più stretto",
   "cmp_equal": "più o meno uguale",
-  "cmp_note": "È solo una vista di controllo. Non viene modificato nulla."
+  "cmp_note": "È solo una vista di controllo. Non viene modificato nulla.",
+  "dp_title": "Ti piace lo strumento?",
+  "dp_body": "Lo strumento è gratuito e nasce nel mio tempo libero. Se ti è utile, mi farebbe piacere una piccola donazione. È volontaria e non cambia nulla delle funzioni.",
+  "dp_support": "♥ Sostieni (PayPal)",
+  "dp_later": "Più tardi",
+  "dp_never": "Non mostrare più questo promemoria"
 }

@@ -904,5 +904,10 @@
   "cmp_wider": "platāks",
   "cmp_narrower": "šaurāks",
   "cmp_equal": "aptuveni tāds pats",
-  "cmp_note": "Šis ir tikai pārbaudes skats. Nekas netiek mainīts."
+  "cmp_note": "Šis ir tikai pārbaudes skats. Nekas netiek mainīts.",
+  "dp_title": "Vai jums patīk rīks?",
+  "dp_body": "Rīks ir bezmaksas un top manā brīvajā laikā. Ja tas jums palīdz, es priecāšos par nelielu ziedojumu. Tas ir brīvprātīgs un neko nemaina funkcijās.",
+  "dp_support": "♥ Atbalstīt (PayPal)",
+  "dp_later": "Vēlāk",
+  "dp_never": "Vairs nerādīt šo atgādinājumu"
 }

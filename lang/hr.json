@@ -904,5 +904,10 @@
   "cmp_wider": "šire",
   "cmp_narrower": "uže",
   "cmp_equal": "otprilike jednako",
-  "cmp_note": "Ovo je samo prikaz za provjeru. Ništa se ne mijenja."
+  "cmp_note": "Ovo je samo prikaz za provjeru. Ništa se ne mijenja.",
+  "dp_title": "Sviđa li vam se alat?",
+  "dp_body": "Alat je besplatan i nastaje u mom slobodnom vremenu. Ako vam pomaže, razveselit će me mala donacija. Dobrovoljna je i ne mijenja nikakve funkcije.",
+  "dp_support": "♥ Podrži (PayPal)",
+  "dp_later": "Kasnije",
+  "dp_never": "Više ne prikazuj ovu poruku"
 }

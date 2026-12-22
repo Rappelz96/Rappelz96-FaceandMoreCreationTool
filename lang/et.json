@@ -904,5 +904,10 @@
   "cmp_wider": "laiem",
   "cmp_narrower": "kitsam",
   "cmp_equal": "umbes sama",
-  "cmp_note": "See on ainult kontrollvaade. Midagi ei muudeta."
+  "cmp_note": "See on ainult kontrollvaade. Midagi ei muudeta.",
+  "dp_title": "Kas tööriist meeldib sulle?",
+  "dp_body": "Tööriist on tasuta ja valmib minu vabal ajal. Kui see sind aitab, olen tänulik väikese annetuse eest. See on vabatahtlik ega muuda funktsioone.",
+  "dp_support": "♥ Toeta (PayPal)",
+  "dp_later": "Hiljem",
+  "dp_never": "Ära näita seda meeldetuletust enam"
 }

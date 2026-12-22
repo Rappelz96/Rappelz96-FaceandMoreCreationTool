@@ -46,6 +46,9 @@ DEFAULTS = {
     'sider_dir': '',
     'sound': True,
     'sound_file': '',
+    'donate_prompt': True,
+    'donate_launches': 0,
+    'donate_next': 5,
 }
 
 

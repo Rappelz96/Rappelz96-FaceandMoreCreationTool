@@ -904,5 +904,10 @@
   "cmp_wider": "leveämpi",
   "cmp_narrower": "kapeampi",
   "cmp_equal": "suunnilleen sama",
-  "cmp_note": "Tämä on vain tarkistusnäkymä. Mitään ei muuteta."
+  "cmp_note": "Tämä on vain tarkistusnäkymä. Mitään ei muuteta.",
+  "dp_title": "Pidätkö työkalusta?",
+  "dp_body": "Työkalu on ilmainen ja syntyy vapaa-ajallani. Jos se auttaa sinua, otan ilolla vastaan pienen lahjoituksen. Se on vapaaehtoinen eikä muuta toimintoja.",
+  "dp_support": "♥ Tue (PayPal)",
+  "dp_later": "Myöhemmin",
+  "dp_never": "Älä näytä tätä muistutusta enää"
 }

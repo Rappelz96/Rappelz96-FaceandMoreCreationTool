@@ -904,5 +904,10 @@
   "cmp_wider": "mai lat",
   "cmp_narrower": "mai îngust",
   "cmp_equal": "aproximativ la fel",
-  "cmp_note": "Este doar o vedere de verificare. Nu se modifică nimic."
+  "cmp_note": "Este doar o vedere de verificare. Nu se modifică nimic.",
+  "dp_title": "Îți place instrumentul?",
+  "dp_body": "Instrumentul este gratuit și apare în timpul meu liber. Dacă te ajută, voi fi bucuros de o mică donație. Este voluntară și nu schimbă nimic la funcții.",
+  "dp_support": "♥ Susține (PayPal)",
+  "dp_later": "Mai târziu",
+  "dp_never": "Nu mai afișa acest memento"
 }
