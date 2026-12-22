@@ -72,7 +72,7 @@ class Workspace:
         view_box.bind('<<ComboboxSelected>>', lambda _: self.view(view_box.current()))
         ttk.Button(toolbar, text=self.t('reset'), command=self.reset).pack(side='left', padx=4)
         self.modes = {self.t('3d_' + mode): mode for mode in ('textured', 'solid', 'wireframe', 'material')}
-        box = ttk.Combobox(toolbar, values=list(self.modes), state='readonly', width=22)
+        box = self.mode_box = ttk.Combobox(toolbar, values=list(self.modes), state='readonly', width=22)
         box.current(0)
         box.pack(side='right')
         box.bind('<<ComboboxSelected>>', lambda _: self.change_mode(self.modes[box.get()]))
@@ -154,6 +154,9 @@ class Workspace:
         self.canvas = tk.Canvas(self.win, bg='#262a30', highlightthickness=0)
         self.canvas.pack(fill='both', expand=True)
         self.canvas.bind('<Configure>', lambda _: self.request())
+        from .viewport_overlay import ViewportOverlay
+        self.overlay = ViewportOverlay(self.canvas, self.t, self.view, self.reset, self.zoom_by,
+                                       self.toggle_wireframe, self.save_png)
         self.canvas.bind('<ButtonPress-1>', self.press)
         self.canvas.bind('<B1-Motion>', self.rotate)
         self.canvas.bind('<ButtonPress-3>', self.press)
@@ -426,11 +429,13 @@ class Workspace:
         return True
 
     def view(self, i):
+        self.overlay.set_active(i)
         yaw, pitch = VIEWS[i]
         self.camera = replace(self.camera, yaw=yaw, pitch=pitch)
         self.request()
 
     def reset(self):
+        self.overlay.set_active(0)
         self.camera = Camera()
         self.request()
 
@@ -446,6 +451,15 @@ class Workspace:
     def change_mode(self, mode):
         self.mode = mode
         self.request()
+
+    def zoom_by(self, factor):
+        self.camera = replace(self.camera, zoom=max(.2, min(8, self.camera.zoom * factor)))
+        self.request()
+
+    def toggle_wireframe(self):
+        mode = 'textured' if self.mode == 'wireframe' else 'wireframe'
+        self.mode_box.set(next(label for label, key in self.modes.items() if key == mode))
+        self.change_mode(mode)
 
     def change_light(self, index):
         self.light_dir = ((0.4, 0.6, 1), (-1, 0.3, 0.5), (1, 0.3, 0.5), (0, 1, 0.3))[index]
@@ -665,6 +679,8 @@ class Workspace:
             self.rotate_camera(event)
 
     def rotate_camera(self, event):
+        if self.overlay.active is not None:
+            self.overlay.set_active(None)
         if self.stroke_from is not None:
             return
         x, y = self.last

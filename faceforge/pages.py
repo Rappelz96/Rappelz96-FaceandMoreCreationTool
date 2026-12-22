@@ -3,6 +3,8 @@ import datetime
 import json
 import logging
 import os
+import shutil
+import sys
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -56,6 +58,32 @@ def add_history(path, kind, target, ok=True):
         LOG.exception('Cannot write export history')
 
 
+def recent_faces(out, rows=(), limit=6):
+    """Finished faces, newest face.fpk first: [(row, modified timestamp)]."""
+    found = []
+    for row in built_faces(out, rows):
+        try:
+            found.append((row, os.path.getmtime(os.path.join(row['out'], row['id'], '#Win', 'face.fpk'))))
+        except OSError:
+            continue
+    return sorted(found, key=lambda item: item[1], reverse=True)[:limit]
+
+
+def recent_projects(project_rows, limit=6):
+    """[(path, data)] of the last changed projects; entries with a read error are left out."""
+    items = [(path, data) for path, (_, data) in project_rows.items() if 'error' not in data]
+    return sorted(items, key=lambda item: item[1].get('modified', ''), reverse=True)[:limit]
+
+
+def diagnostics(root, out, model_path):
+    """Plain facts for the dashboard: Python, landmark model present, free space of the output folder (GB or None)."""
+    try:
+        free = round(shutil.disk_usage(out).free / 1e9, 1)
+    except OSError:
+        free = None
+    return {'python': sys.version.split()[0], 'model': os.path.isfile(model_path), 'free_gb': free}
+
+
 class HomePage:
     def __init__(self, app, frame):
         self.app, self.t = app, app.t
@@ -80,14 +108,108 @@ class HomePage:
             self.values[key] = value
         self.setup = ttk.Label(status, text='', style='CardHint.TLabel', wraplength=420, justify='left')
         self.setup.grid(row=2, column=0, columnspan=3, padx=14, pady=(10, 0), sticky='w')
+        self.version = ''
+        self.build_dashboard(frame)
+
+    def build_dashboard(self, frame):
+        """Recent faces, recent projects, export history and system facts from the data the app already has."""
+        app = self.app
+        row = ttk.Frame(frame, padding=(8, 8, 8, 0))
+        row.pack(fill='x')
+        outer, body = card(row, self.t('dash_faces'))
+        outer.pack(side='left', fill='both', expand=True, padx=(0, 8))
+        self.faces = ttk.Treeview(body, columns=('id', 'name', 'date'), show='headings', height=5, selectmode='browse')
+        for column, key, width in (('id', 'col_id', 70), ('name', 'col_name', 150), ('date', 'ui_date', 120)):
+            self.faces.heading(column, text=self.t(key).rstrip(':'))
+            self.faces.column(column, width=width, minwidth=50)
+        self.faces.pack(fill='x')
+        self.faces.bind('<Double-1>', self.open_face)
+        outer, body = card(row, self.t('dash_projects'))
+        outer.pack(side='left', fill='both', expand=True, padx=(0, 8))
+        self.project_items = {}
+        self.projects = ttk.Treeview(body, columns=('name', 'date'), show='headings', height=5, selectmode='browse')
+        for column, key, width in (('name', 'col_name', 170), ('date', 'ui_date', 120)):
+            self.projects.heading(column, text=self.t(key).rstrip(':'))
+            self.projects.column(column, width=width, minwidth=50)
+        self.projects.pack(fill='x')
+        self.projects.bind('<Double-1>', self.open_project)
+        outer, body = card(row, self.t('dash_exports'))
+        outer.pack(side='left', fill='both', expand=True)
+        self.exports = ttk.Treeview(body, columns=('date', 'state', 'target'), show='headings', height=5, selectmode='none')
+        for column, key, width in (('date', 'ui_date', 120), ('state', 'col_status', 50), ('target', 'ui_target', 150)):
+            self.exports.heading(column, text=self.t(key))
+            self.exports.column(column, width=width, minwidth=40)
+        self.exports.pack(fill='x')
+        outer, body = card(frame, self.t('dash_diag'))
+        outer.pack(fill='x', padx=8, pady=(8, 0))
+        self.diag = ttk.Label(body, text='', style='CardHint.TLabel', justify='left')
+        self.diag.pack(anchor='w')
+        bar = ttk.Frame(frame, padding=(8, 8, 8, 0))
+        bar.pack(fill='x')
+        for key, target in (('ui_3d', 'workspace'), ('ab_tab', 'assets'), ('ui_export', 'export')):
+            ttk.Button(bar, text=self.t(key), command=lambda name=target: app.sidebar.show(name)).pack(side='left', padx=(0, 6))
+
+    def open_face(self, _event=None):
+        selected = self.faces.selection()
+        if not selected:
+            return
+        app = self.app
+        app.sidebar.show('workspace')
+        page = app.workspace_page
+        page.refresh()
+        if selected[0] in page.faces.rows:
+            page.faces.tree.selection_set(selected[0])
+            page.open()
+
+    def open_project(self, _event=None):
+        selected = self.projects.selection()
+        path = self.project_items.get(selected[0]) if selected else None
+        if not path:
+            return
+        tree = self.app.projects.tree
+        item = next((i for i, p in self.app.projects.item_paths.items() if p == path), None)
+        if item is not None and tree.exists(item):
+            tree.selection_set(item)
+            tree.see(item)
+            tree.focus(item)
+
+    def refresh_dashboard(self):
+        app = self.app
+        self.faces.delete(*self.faces.get_children())
+        for row, modified in recent_faces(app.cfg['out'], app.rows.values()):
+            self.faces.insert('', 'end', iid=row['id'], values=(row['id'], row.get('name', ''), stamp(modified)))
+        self.projects.delete(*self.projects.get_children())
+        self.project_items = {}
+        for index, (path, data) in enumerate(recent_projects(app.projects.rows)):
+            iid = f'p{index}'
+            self.project_items[iid] = path
+            self.projects.insert('', 'end', iid=iid, values=(data.get('name', ''), data.get('modified', '')[:16].replace('T', ' ')))
+        self.exports.delete(*self.exports.get_children())
+        for entry in reversed(read_history(app.history_file)[-6:]):
+            self.exports.insert('', 'end', values=(str(entry.get('date', ''))[:16].replace('T', ' '),
+                                                   '\u2713' if entry.get('ok') else '\u2717', entry.get('target', '')))
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        facts = diagnostics(here, app.cfg['out'], os.path.join(here, 'models', 'face_landmarker.task'))
+        lines = [f"FaceForge {self.version}  \u00b7  Python {facts['python']}",
+                 f"{self.t('dash_model')}: " + ('\u2713' if facts['model'] else '\u2717'),
+                 f"{self.t('dash_disk')}: " + (f"{facts['free_gb']} GB" if facts['free_gb'] is not None else '\u2013')]
+        self.diag.configure(text='\n'.join(lines))
+        for tree in (self.faces, self.projects, self.exports):
+            if not tree.get_children():
+                tree.insert('', 'end', values=(self.t('dash_empty'),) + ('',) * (len(tree['columns']) - 1))
 
     def refresh(self):
         app = self.app
         self.values['ui_stat_photos'].configure(text=str(len(app.rows)))
         self.values['ui_stat_built'].configure(text=str(len(built_faces(app.cfg['out'], app.rows.values()))))
         self.values['ui_stat_projects'].configure(text=str(len(app.projects.rows)))
+        self.refresh_dashboard()
         missing = app.missing_setup()
         self.setup.configure(text=self.t('ui_missing', items=', '.join(missing)) if missing else self.t('ui_ready'))
+
+
+def stamp(timestamp):
+    return datetime.datetime.fromtimestamp(timestamp).strftime('%Y-%m-%d %H:%M')
 
 
 class FaceList:

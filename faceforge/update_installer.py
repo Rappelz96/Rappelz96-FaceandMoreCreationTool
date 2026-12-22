@@ -62,6 +62,12 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/eye_editor.py',
     'faceforge/editor_preview.py',
     'faceforge/eta.py',
+    'faceforge/geometry.py',
+    'faceforge/eye_model.py',
+    'faceforge/eye_views.py',
+    'faceforge/eye_views_ui.py',
+    'faceforge/viewport_overlay.py',
+    'faceforge/photo_overlay.py',
     'faceforge/skintone.py',
     'faceforge/exports.py',
     'faceforge/face_packs.py',
@@ -322,6 +328,10 @@ def manifest_data(raw, current):
         required = required | {'faceforge/skintone.py', 'tools/fix_faces.py'}
     if latest >= version('0.65.1b5'):
         required = required | {'faceforge/touch_panel_tone.py'}
+    if latest >= version('0.66.0b1'):
+        required = required | {'faceforge/geometry.py', 'faceforge/eye_model.py',
+                               'faceforge/eye_views.py', 'faceforge/eye_views_ui.py',
+                               'faceforge/viewport_overlay.py', 'faceforge/photo_overlay.py'}
     if latest >= version('0.65.1b6'):
         required = required | {'faceforge/team_folders.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:

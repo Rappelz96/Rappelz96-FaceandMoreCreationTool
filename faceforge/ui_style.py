@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import ttk
 
 PALETTES = {
-    'cyber': ('#111923', '#1b2938', '#26384a', '#23c5e5', '#48d5ef', '#f1f6fa', '#a9bac8', '#34495e'),
+    'cyber': ('#101a2b', '#1b2b42', '#253650', '#2388f5', '#55aaff', '#edf4ff', '#9db4d4', '#2f4461'),   # Cyber Blue
     'original': ('#151c25', '#202c39', '#29394a', '#147bc9', '#8cd2ff', '#f1f5f9', '#b4c5d5', '#3b5267'),
     'dark': ('#10131c', '#191f2c', '#252e40', '#7957d5', '#d2c3ff', '#f2f4f8', '#bcc6d8', '#404d64'),
     'studio': ('#f5f5f7', '#ffffff', '#ececf0', '#007aff', '#0066d6', '#1d1d1f', '#6e6e73', '#d2d2d7'),
@@ -22,9 +22,9 @@ def apply(root, theme):
     light = theme in LIGHT_THEMES
     head = '#195b8a' if light else panel
     cyber = theme == 'cyber'
-    hover = '#e0edfa' if light else '#223448' if cyber else '#354456'
+    hover = '#e0edfa' if light else '#2a3f5e' if cyber else '#354456'
     on_accent = '#0b1620' if cyber else 'white'
-    nav = '#d9e6f2' if light else '#223448' if cyber else panel
+    nav = '#d9e6f2' if light else '#17243a' if cyber else panel
     style = ttk.Style(root)
     style.theme_use('clam')
     root.configure(background=background)
@@ -49,7 +49,7 @@ def apply(root, theme):
     style.configure('Hint.TLabel', foreground=dim)
     style.configure('Section.TLabel', font=('Segoe UI Semibold', 13), foreground=glow)
     grade = dict(zip(('good', 'ok', 'bad'), ('#166534', '#774600', '#a52727') if light else
-                     ('#32c878', '#f0b45a', '#ef6b72') if cyber else ('#77e4a0', '#ffd17a', '#ff8585')))
+                     ('#32c995', '#f5a623', '#ef5265') if cyber else ('#77e4a0', '#ffd17a', '#ff8585')))
     style.configure('Note.TLabel', foreground=grade['ok'])
     style.configure('Status.TLabel', foreground=glow, font=('Segoe UI Semibold', 10))
     style.configure('TLabelframe', background=background, bordercolor=line, relief='solid', borderwidth=1)
@@ -93,13 +93,21 @@ def apply(root, theme):
     style.configure('NavFoot.TLabel', background=nav, foreground=dim, font=('Segoe UI', 9))
     style.configure('Nav.TButton', background=nav, foreground=text, anchor='w', padding=(14, 10),
                     borderwidth=0, relief='flat', font=('Segoe UI', 11))
-    style.map('Nav.TButton', background=[('active', hover if not cyber else '#2b4158')])
+    style.map('Nav.TButton', background=[('active', hover if not cyber else '#2d4468')])
     style.configure('NavActive.TButton', background=accent, foreground=on_accent, anchor='w', padding=(14, 10),
                     borderwidth=0, relief='flat', font=('Segoe UI Semibold', 11))
     style.map('NavActive.TButton', background=[('active', glow if cyber else accent)])
     style.configure('CardTitle.TLabel', background=panel, foreground=glow, font=('Segoe UI Semibold', 12))
     style.configure('CardHint.TLabel', background=panel, foreground=dim)
     style.configure('Stat.TLabel', background=panel, foreground=text, font=('Segoe UI Semibold', 22))
+    style.configure('Chip.TButton', background=panel, foreground=dim, padding=(10, 3), borderwidth=0, font=('Segoe UI', 9))
+    style.map('Chip.TButton', background=[('active', hover)], foreground=[('active', text)])
+    style.configure('ChipActive.TButton', background=accent, foreground=on_accent, padding=(10, 3), borderwidth=0,
+                    font=('Segoe UI Semibold', 9))
+    style.map('ChipActive.TButton', background=[('active', accent)])
+    style.configure('Icon.TButton', background=panel, foreground=text, padding=(4, 3), borderwidth=0,
+                    font=('Segoe UI Symbol', 12))
+    style.map('Icon.TButton', background=[('active', hover)], foreground=[('active', glow)])
     style.configure('Tooltip.TLabel', background=field, foreground=text, padding=(8, 4), borderwidth=1,
                     relief='solid')
     if theme in STUDIO_THEMES:
@@ -242,7 +250,7 @@ def configure_row_stripes(tree):
 def configure_status_tags(tree):
     style = ttk.Style(tree)
     light = style.lookup('TFrame', 'background') in {PALETTES[key][0] for key in LIGHT_THEMES}
-    ok, warning, error = ('#166534', '#774600', '#a52727') if light else ('#32c878', '#f0b45a', '#ef6b72')
+    ok, warning, error = ('#166534', '#774600', '#a52727') if light else ('#32c995', '#f5a623', '#ef5265')
     configure_row_stripes(tree)
     for name, colour in (('OK', ok), ('WARNING', warning), ('ERROR', error), ('new', warning),
                          ('updated', warning), ('imported', ok), ('error', error), ('duplicate', warning)):

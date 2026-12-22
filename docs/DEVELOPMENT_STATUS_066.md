@@ -1,0 +1,91 @@
+# FaceForge 0.66 – Entwicklungsstatus (Phase 1: Bestandsaufnahme)
+
+Basis: Quellstand v0.65.1b6 (HEAD fe6dc40, main). Python 3.12, Tkinter, numpy, Pillow, opencv, mediapipe, onnxruntime. ~19.700 Zeilen, 66 Module in `faceforge/`, 8 in `pesfmt/`, 27 Testdateien.
+
+## Architektur (Ist)
+| Bereich | Module |
+| --- | --- |
+| UI-Einstieg | FaceForge.pyw (3.439 Z.), pages.py, ui_style.py, workspace.py, project_ui.py, pack_ui.py, asset_browser.py |
+| Face-Erzeugung | tools/photo2face.py, landmarks.py, flame_prior.py, reshape.py, sliders.py, phototex.py, sidephoto.py, depth.py, skintone.py, skinlight.py |
+| Haar/Bart | hair.py, hairmatch.py, hair_parts.py, hair_transform.py, scalp.py |
+| 3D | model_viewer.py, head.py, raster.py (CPU-Rasterizer, kein GPU), sculpt.py (Sculptor mit Undo/Redo, save_copy) |
+| Augen | eye_editor.py (eigenes Tk-Fenster, schreibt nur face_diff.bin), pesfmt/face_diff.py, eyeshade.py (Textur) |
+| PES-Formate | pesfmt: fpk, fmdl, ftex, face_diff, vertex, obj |
+| Projekte/Spieler/Teams | projects.py, project_faces.py, players.py, teams.py, team_folders.py, exports.py, delivery.py, blender_export.py |
+| Betrieb | update_installer.py (KNOWN_PROGRAM/required), updates.py, performance.py, eta.py, language.py, texts.py + lang/*.json (27 Sprachen) |
+| Undo | editor.py `History` (max. 64), Sculptor-eigene Historie – zwei getrennte Systeme |
+
+## Augen (Ist) – Kernbefund
+- Native PES-Parameter in `face_diff.bin`: Augen-Skalierung X/Y/Z (0x08), Rotation rechts/links (0x14/0x20), Position rechts/links (0x150/0x160). Bereiche im Editor: Skala 0,5–1,5, Rotation ±15°, Position ±0,05.
+- `EyeEditor` ist ein modales Formularfenster ohne 3D-Ansicht, ohne Symmetrie, ohne Diagnose. Backup und Save existieren.
+- Hinweis: Das sind Bone-/Parameterwerte des Spiels, keine Mesh-Vertices des Augapfels. Landmark-basierte Aussagen über Augapfelpositionen sind nur Schätzungen.
+
+## Transformationslogik (Ist)
+- Keine zentrale Koordinaten-/Transformationsschicht. Getrennt vorhanden: `hair_transform` (Adjust, Pivot, Hautabstand), `sculpt` (Kamera/Projektion/Pick), `model_viewer.Camera`, `reshape`/`sliders` (Landmark-Verformung), `face_diff` (Eulerwerte roh).
+- Spiegelachse, Einheiten und Rotationskonvention sind nirgends zentral dokumentiert. **Noch nicht verifiziert** – erfordert Messung an echten Faces.
+
+## Risiken
+1. Ingame-Wirkung von Augenparametern unbestätigt (Haar-Anpassung ebenfalls nur an 1 Face).
+2. FaceForge.pyw ist monolithisch (3,4k Z.); UI-Umbau ohne Regressionen nur schrittweise.
+3. Kein GPU-Backend; CPU-Raster ist Grundlage aller Ansichten.
+4. Zwei Undo-Systeme; 5 Pack-Faces mit Lesefehler (177862, 1684, 46536, 51527, 919) ungeklärt.
+5. Update-Pfad: jede neue Datei in KNOWN_PROGRAM/required; touch_panel.py bleibt byteidentisch zu v0.51.0.
+
+## Funktionsstatus 0.66 (alle neu: PLANNED, nichts IN-GAME VERIFIED)
+| Feature | Status |
+| --- | --- |
+| Zentrales Transformationsmodul (`geometry.py`) | PLANNED |
+| Eye Calibration in 3D-Viewport (Symmetrie, Diagnose, Vorher/Nachher) | PLANNED |
+| Cyber-Blue-Theme + Dashboard | PLANNED |
+| Hair/Beard Studio, Texture Studio, Player-/Miniface Studio | PLANNED |
+| AI Studio, Export Studio, Blender-Ausbau, GPU | PLANNED / BLOCKED (GPU unbewertet) |
+
+## Plan / zuerst zu bearbeitende Dateien
+1. `faceforge/geometry.py` (neu): Achsen/Einheiten/Spiegelachse aus echten Faces messen, Transformationen; Tests `tests/test_geometry.py`.
+2. `pesfmt/face_diff.py`, `faceforge/eye_editor.py`: Eye-Modell (Symmetrie, Diagnose, Undo) auf geometry aufsetzen.
+3. `faceforge/model_viewer.py`, `workspace.py`: Augenansichten Front/Seite/Perspektive, Vorher/Nachher.
+4. `faceforge/ui_style.py`: Cyber-Blue-Palette; danach Dashboard in `pages.py`.
+5. Danach Phasen 7–10 je als eigenes Zwischenrelease (0.66.0b1…).
+
+## Phase 3 – Messung und geometry.py (erledigt)
+Gemessen an 30 nativen Faces (fa1, nur lesend): Einheit Meter; Y oben; X lateral, Spiegelebene x=0 (|x0| ≤ 0,002 bei 30/30); +Z Gesichtsvorderseite.
+Augenparameter (bone-lokal) im Sample: Position (x,y,z)↔(x,y,−z), Rotation (rx,ry,rz)↔(rx,−ry,rz). Offen: rz war überall 0 (unverifiziert); rx gleichbleibend passt nicht zur einfachen Spiegelregel der Achsen – Konvention ungeklärt. Welche Weltachse die Bone-Z entspricht, ist NICHT gemessen (braucht Bone-Daten aus fmdl).
+Neu: `faceforge/geometry.py` (estimate_mirror_x, mirror_points, mirror_eye_*, eye_asymmetry, rotation_matrix, transform_about), `tests/test_geometry.py` (6 Tests grün). Status: TESTED (intern), IN-GAME NOT VERIFIED.
+Nächste Schritte: geometry.py in update_installer KNOWN_PROGRAM eintragen; Augen-Bone-Weltposition aus fmdl lesen; Eye-Modell mit Symmetrie/Diagnose/Undo.
+
+## Phase 5 – Eye-Modell (Teil 1, erledigt)
+Bone-Daten gelesen: Die Weltpositionen der Augen-Bones im fmdl sind bei allen Faces gleich (links x=+0,028, rechts x=−0,028, y≈1,697, z≈0,138). Die Offsets in face_diff.bin sind damit reine Spieloffsets. Welche Weltrichtung ein positives X/Y/Z dieser Offsets hat, lässt sich statisch NICHT bestimmen (BLOCKED, braucht Spieltest mit Einzelachsen-Testfaces).
+Neu: `faceforge/eye_model.py` (EyeState unveränderlich: mirror_from, average, shift_both, spread, rotate_both, out_of_range, diagnose; schreibt nur die unterstützten Felder, Spin-Wert und alle anderen Bytes bleiben), nutzt `editor.History` für Undo/Redo. `tests/test_eye_model.py` (6 Tests). Status: TESTED (intern), UI-Anbindung PLANNED, IN-GAME NOT VERIFIED.
+
+## Phase 5 – Eye-Editor umgestellt (Teil 2, erledigt)
+`faceforge/eye_editor.py` nutzt jetzt `EyeState`/`History`: Kopplung „linkes Auge folgt rechtem“, Spiegeln R→L / L→R, Angleichen, Undo/Redo (Strg+Z/Y), Live-Diagnose mit Hinweis „im Spiel nicht bestätigt“. Speichern/Backup unverändert. 12 neue Texte in allen 27 Sprachen.
+Getestet: Gesamtsuite 177 Tests grün; Editor-Fenster mit Kopie eines echten face.fpk (Kopplung, Undo/Redo, Speichern, Backup, Reset). Status: TESTED (intern), IN-GAME NOT VERIFIED. Offen: 3D-Ansichten, Einzelachsen-Testfaces.
+
+## Spieltest Augenachsen (Face 125831, Screenshots Spielerinfo, +0,01 je Achse)
+- Test-X (beide +0,01): Augäpfel sichtbar nach hinten in den Kopf eingesunken (Pupillen verdeckt) → +X ≈ rückwärts/Tiefe. INGAME beobachtet, 1 Face.
+- Test-Z (rechts +0,01 / links −0,01), Screenshot ohne Beschriftung, Zuordnung aus Bildinhalt: Weiß der Augäpfel an den äußeren Winkeln, Pupillen zur Nase hin → +Z (rechtes Auge) = zur Nase, −Z (linkes) = zur Nase; „spread(+)“ rückt die Augen zusammen. Mittlere Sicherheit.
+- Test-Y: kein Foto, offen.
+- Folge: 0,01 ist bereits deutlich sichtbar; die Reglergrenze ±0,05 ist weit; kleine Schritte (≤0,005) vorsehen.
+
+### Korrektur nach Test-Y (Nutzer bestätigt: Augen sitzen weiter hinten)
+- +Y (beide Augen) = nach HINTEN (vom Nutzer bestätigt, 1 Face, INGAME beobachtet).
+- Damit ist die frühere Deutung „+X = rückwärts“ überholt. Test-X zeigte verdeckte Pupillen unter den Oberlidern → wahrscheinlicher: +X = nach OBEN (abgeleitet aus Bild, vom Nutzer nicht bestätigt).
+- +Z: rechtes Auge +, linkes − → Augen rücken zur Nase (Bildauswertung, mittlere Sicherheit).
+- Arbeitsmodell der Bone-Achsen: X = hoch/runter (gleichsinnig), Y = vor/zurück (gleichsinnig), Z = seitlich (gespiegelt). Das passt zur gemessenen Spiegelregel (nur Z kippt). Vorzeichen von X noch offen.
+
+## Phase 5 – 3D-Augenansichten (erledigt, Stand intern)
+`faceforge/eye_views.py` (Front, Seite, Schräg, rechtes/linkes Auge einzeln; Marker grau = Original, blau = aktuell; nutzt Scene.render, kein zweites Rendering), `faceforge/eye_views_ui.py` (Fenster, Rendering im Worker-Thread, nur neuester Stand wird gerendert), Button „3D-Ansicht …“ im Eye-Editor, aktualisiert live bei jeder Änderung/Undo. `geometry.eye_offset_to_world` hält die beobachtete Achsenzuordnung an einer Stelle. 7 neue Texte × 27 Sprachen.
+Einschränkungen: Ansichten orthografisch (keine echte Perspektive); Marker = Bone-Position + Offset, liegt bei 125831 nicht auf der sichtbaren Augenöffnung des Meshes; Vorzeichen von X unbestätigt. Status: TESTED (intern, 5 Ansichten rendern, Live-Update, Schließen), IN-GAME NOT VERIFIED.
+
+## Phase 4 – Cyber-Blue-Theme (Teil 1)
+Das vorhandene Theme „cyber“ (Standard) wurde in `faceforge/ui_style.py` auf die Cyber-Blue-Palette umgestellt (kein zweites Theme): Hintergrund #101A2B, Panel #1B2B42, Felder #253650, Primärblau #2388F5, Highlight #55AAFF, Text #EDF4FF, Zweittext #9DB4D4, Erfolg #32C995, Warnung #F5A623, Fehler #EF5265; Navigation #17243A. Kontrast berechnet: Text/Hintergrund 15,8:1, Zweittext/Panel 6,7:1, dunkle Schrift auf Primärblau 5,1:1 (weiße Schrift hätte nur 3,6:1, daher beibehalten). Andere Themes unverändert.
+Status: Palette TESTED (Suite grün, Kontrastwerte), visuelle Abnahme in der echten App steht aus; Dashboard, flexible Fensteraufteilung, Icons: PLANNED.
+
+## Phase 4 – Overlays (3D-Vorschau und Foto)
+- `faceforge/viewport_overlay.py`: schwebende Ansichts-Chips (Vorne/Links/Rechts/Oben) oben rechts und Icon-Leiste unten (Reset, Zoom ±, Drahtgitter, PNG) über dem 3D-Canvas des Workspace (place(), übersteht canvas.delete). Aktiver Chip wird hervorgehoben und beim freien Drehen gelöscht. Nur bestehende Texte. Layout-Idee von einem Fremdtool, keine Namen/Grafiken übernommen.
+- `faceforge/photo_overlay.py` + Schalter „Hilfslinien“ in der Foto-Vorschau (FaceForge.pyw, show_preview/with_guides): Gesichtsoval, Augenkonturen, Augenlinie, Mittellinie, Proportionslinien aus MediaPipe-Landmarks; Erkennung einmal pro Bild im Thread, nur Zeichnen, keine Dateiänderung.
+Getestet: Workspace-Smoketest (Chips, Zoom, Wireframe, Reset, Drag), Overlay an gerendertem Face (echte Landmarks, 0,6° Neigung), 4 Unit-Tests. NICHT getestet: Schalter „Hilfslinien“ in der laufenden Hauptoberfläche mit echtem Fotolauf (nur Logik, Landmarks-Modell fehlt im Quellordner models/ und liegt im älteren FaceForge-Ordner).
+
+## Phase 4 – Dashboard (Start-Seite erweitert, kein zweites Dashboard)
+Die vorhandene `HomePage` (pages.py) wurde erweitert: Karten „Zuletzt bearbeitete Faces“ (Doppelklick öffnet das Face im 3D-Bereich), „Zuletzt geänderte Projekte“ (Doppelklick markiert es in der Projektliste darunter), „Letzte Exporte“ (aus der vorhandenen Export-Historie), „Systemdiagnose“ (Version, Python, Landmark-Modell vorhanden, freier Platz im Ausgabeordner), Schnellzugriff-Leiste zu 3D, Assets, Export. Bestehende Schnellaktionen, Statuszahlen und Projektverwaltung bleiben unverändert. 7 neue Texte × 27 Sprachen.
+Status: Face-/Projekt-/Export-/Diagnosedaten TESTED (3 Unit-Tests, App-Start mit Navigation durch alle Bereiche, Karten gefüllt/Platzhalter). OFFEN: „Recent Assets“, „Player Overview“ (PLANNED), Doppelklick-Pfade nicht mit echten Daten durchgeklickt.

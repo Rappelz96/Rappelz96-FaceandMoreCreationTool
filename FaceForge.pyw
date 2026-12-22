@@ -369,6 +369,7 @@ class App:
         self.build_export_options(self.export_page.options)
         self.build_settings(s)
         self.home_page = HomePage(self, pages['home'])
+        self.home_page.version = VERSION
         projects = ttk.Frame(pages['home'])
         projects.pack(fill='both', expand=True)
         self.projects.build(projects)
@@ -559,6 +560,10 @@ class App:
         pbar.pack(fill='x', padx=4, pady=(2, 0))
         self.pv_mode = tk.StringVar(value='cmp')
         self.pv_light = tk.DoubleVar(value=0)
+        self.pv_guides = tk.BooleanVar(value=False)
+        self._guides = {}
+        ttk.Checkbutton(pbar, text=self.t('pv_guides'), variable=self.pv_guides,
+                        command=self.show_preview).pack(side='left')
         self.prev = ttk.Label(right, text=self.t('no_preview'), anchor='center')
         self.prev.pack(fill='both', expand=True)
         self.check_lbl = ttk.Label(right, text='', wraplength=380, justify='left')
@@ -1602,20 +1607,52 @@ class App:
             from PIL import Image, ImageTk
             im = Image.open(src).convert('RGB')
             mode = self.pv_mode.get()
+            photo_box = None
             if src == p and mode == 'photo':     # base | front | side | photo
                 im = im.crop((1536, 0, im.width, 512))
+                photo_box = (0, 0, im.width, im.height)
             elif src == p and mode == 'cmp':     # photo next to the front view
                 ph_, fr = im.crop((1536, 0, im.width, 512)), im.crop((512, 0, 1024, 512))
                 im = Image.new('RGB', (ph_.width + 512, 512), (128, 128, 128))
                 im.paste(ph_, (0, 0)); im.paste(fr, (ph_.width, 0))
+                photo_box = (0, 0, ph_.width, 512)
             elif src == p:
                 im = im.crop((512, 0, 1536, 512))
+            if src != p:
+                photo_box = (0, 0, im.width, im.height)
+            if photo_box and self.pv_guides.get():
+                im = self.with_guides(im, (src, mode, os.path.getmtime(src)), photo_box)
             w = max(200, self.prev.winfo_width() - 10)
             im.thumbnail((w, 600))
             self._img = ImageTk.PhotoImage(im)
             self.prev.configure(image=self._img, text='')
         except Exception:                      # noqa: BLE001 (preview is optional)
             self.prev.configure(image='', text=self.t('no_preview'))
+
+    def with_guides(self, im, key, box):
+        """Guide lines over the photo part of the preview. Landmarks are found in a thread once per picture."""
+        L = self._guides.get(key)
+        if L is None:
+            import numpy as np
+            self._guides[key] = False        # marks the search as running
+            part = np.asarray(im.crop(box))
+
+            def work():
+                from faceforge.landmarks import detect_any
+                try:
+                    found = detect_any(part)
+                except Exception:           # noqa: BLE001 (guides are optional)
+                    found = None
+                self._guides[key] = found if found is not None else 'none'
+                self.q.put(('call', self.show_preview))
+            threading.Thread(target=work, daemon=True).start()
+            return im
+        if L is False or isinstance(L, str):
+            return im
+        from faceforge.photo_overlay import draw_guides
+        out = im.copy()
+        out.paste(draw_guides(im.crop(box), L), box[:2])
+        return out
 
     def light_test(self):
         if not self.cfg.get('render_result'):

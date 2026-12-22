@@ -9,12 +9,15 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 from pesfmt import FaceDiff, FaceDiffError, Fpk
+from .editor import History
+from . import eye_model
+from .eye_model import EyeState
 
 
 class EyeEditor:
-    SCALE_RANGE = (0.50, 1.50)
-    ROTATION_RANGE = (-15.0, 15.0)
-    POSITION_RANGE = (-0.05, 0.05)
+    SCALE_RANGE = eye_model.SCALE_RANGE
+    ROTATION_RANGE = eye_model.ROTATION_RANGE
+    POSITION_RANGE = eye_model.POSITION_RANGE
 
     def __init__(self, parent, translate, fpk_path, on_saved=None):
         self.t = translate
@@ -50,14 +53,44 @@ class EyeEditor:
         self._eye_box(eyes, 1, 'left', self.original.left_eye_rotation,
                       self.original.left_eye_position)
 
+        tools = ttk.Frame(body)
+        tools.pack(fill='x', pady=(8, 0))
+        self.link = tk.BooleanVar(self.win, value=False)
+        ttk.Checkbutton(tools, text=self.t('eye_link'), variable=self.link,
+                        command=self._link_changed).pack(side='left')
+        ttk.Button(tools, text=self.t('eye_view_btn'), command=self.open_views).pack(side='right', padx=(4, 0))
+        ttk.Button(tools, text=self.t('eye_average'),
+                   command=lambda: self._edit(lambda s: s.average())).pack(side='right')
+        ttk.Button(tools, text=self.t('eye_mirror_lr'),
+                   command=lambda: self._edit(lambda s: s.mirror_from('left'))).pack(side='right', padx=4)
+        ttk.Button(tools, text=self.t('eye_mirror_rl'),
+                   command=lambda: self._edit(lambda s: s.mirror_from('right'))).pack(side='right')
+        ttk.Label(body, text=self.t('eye_axis_note'), wraplength=700, justify='left',
+                  foreground='#888888').pack(fill='x', pady=(6, 0))
+        diag = ttk.LabelFrame(body, text=self.t('eye_diag'), padding=6)
+        diag.pack(fill='x', pady=(8, 0))
+        self.diag_text = tk.StringVar(self.win)
+        ttk.Label(diag, textvariable=self.diag_text, justify='left', wraplength=700).pack(fill='x')
+        ttk.Label(diag, text=self.t('eye_diag_note'), wraplength=700, justify='left',
+                  foreground='#888888').pack(fill='x', pady=(4, 0))
+
         buttons = ttk.Frame(body)
         buttons.pack(fill='x', pady=(10, 0))
         ttk.Button(buttons, text=self.t('eye_reset'), command=self.reset).pack(side='left')
+        ttk.Button(buttons, text=self.t('eye_undo'), command=self.undo).pack(side='left', padx=(6, 0))
+        ttk.Button(buttons, text=self.t('eye_redo'), command=self.redo).pack(side='left', padx=6)
         ttk.Button(buttons, text=self.t('eye_close'), command=self.win.destroy).pack(side='right')
         ttk.Button(buttons, text=self.t('save'), command=self.save,
                    style='Accent.TButton').pack(side='right', padx=6)
         self.win.bind('<Escape>', lambda _event: self.win.destroy())
         self.win.bind('<Control-s>', lambda _event: self.save())
+        self.win.bind('<Control-z>', lambda _event: self.undo())
+        self.win.bind('<Control-y>', lambda _event: self.redo())
+        self.history = History(EyeState.from_diff(self.original))
+        self._writing = False
+        for variable in self.variables.values():
+            variable.trace_add('write', lambda *_: self._typed())
+        self._refresh_diag(self.history.current)
 
     def _field(self, parent, column, label, key, value, low, high, increment):
         cell = ttk.Frame(parent)
@@ -85,26 +118,113 @@ class EyeEditor:
         ttk.Separator(box).grid(row=3, column=0, columnspan=2, sticky='ew', pady=7)
         ttk.Label(box, text=self.t('eye_position')).grid(row=4, column=0, columnspan=2, sticky='w')
         for index, axis in enumerate(('x', 'y', 'z'), 5):
-            ttk.Label(box, text=axis.upper()).grid(row=index, column=0, sticky='w', padx=(0, 6), pady=2)
+            ttk.Label(box, text=self.t('eye_axis_' + axis)).grid(row=index, column=0, sticky='w', padx=(0, 6), pady=2)
             variable = tk.StringVar(self.win, value=f'{position[index - 5]:.7f}')
             self.variables[f'{side}_position_{axis}'] = variable
             ttk.Spinbox(box, textvariable=variable, from_=self.POSITION_RANGE[0],
-                        to=self.POSITION_RANGE[1], increment=0.0005, width=11,
+                        to=self.POSITION_RANGE[1], increment=0.005, width=11,
                         justify='right').grid(row=index, column=1, sticky='ew', pady=2)
         box.columnconfigure(1, weight=1)
 
     def reset(self):
-        for axis, value in zip(('x', 'y', 'z'), self.original.eye_scale):
-            self.variables[f'scale_{axis}'].set(f'{value:.6g}')
+        self._edit(lambda _s: EyeState.from_diff(self.original))
+
+    # ---- state <-> fields
+    def _read_state(self):
+        scale = tuple(self._number(f'scale_{a}', self.SCALE_RANGE, f'{self.t("eye_scale")} {a.upper()}')
+                      for a in ('x', 'y', 'z'))
+        parts = {}
         for side in ('right', 'left'):
-            rotation = (self.original.right_eye_rotation if side == 'right'
-                        else self.original.left_eye_rotation)
-            position = (self.original.right_eye_position if side == 'right'
-                        else self.original.left_eye_position)
-            for axis, value in zip(('vertical', 'horizontal'), rotation[:2]):
-                self.variables[f'{side}_rotation_{axis}'].set(f'{value:.6g}')
-            for axis, value in zip(('x', 'y', 'z'), position):
-                self.variables[f'{side}_position_{axis}'].set(f'{value:.7f}')
+            label = self.t('eye_' + side)
+            parts[side + '_rotation'] = (
+                self._number(f'{side}_rotation_vertical', self.ROTATION_RANGE,
+                             f'{label} · {self.t("eye_vertical")}'),
+                self._number(f'{side}_rotation_horizontal', self.ROTATION_RANGE,
+                             f'{label} · {self.t("eye_horizontal")}'))
+            parts[side + '_position'] = tuple(
+                self._number(f'{side}_position_{a}', self.POSITION_RANGE, f'{label} · {a.upper()}')
+                for a in ('x', 'y', 'z'))
+        return EyeState(scale, **parts)
+
+    def _write_state(self, state):
+        self._writing = True
+        try:
+            for axis, value in zip('xyz', state.scale):
+                self.variables[f'scale_{axis}'].set(f'{value:.6g}')
+            for side in ('right', 'left'):
+                rot = getattr(state, side + '_rotation')
+                pos = getattr(state, side + '_position')
+                for axis, value in zip(('vertical', 'horizontal'), rot):
+                    self.variables[f'{side}_rotation_{axis}'].set(f'{value:.6g}')
+                for axis, value in zip('xyz', pos):
+                    self.variables[f'{side}_position_{axis}'].set(f'{value:.7f}')
+        finally:
+            self._writing = False
+        self._refresh_diag(state)
+
+    def _edit(self, change):
+        try:
+            state = change(self._read_state())
+        except ValueError as error:
+            self.diag_text.set(str(error))
+            return
+        self._write_state(state)
+        self.history.record(state)
+
+    def _link_changed(self):
+        if self.link.get():
+            self._edit(lambda s: s.mirror_from('right'))
+
+    def _typed(self):
+        """Typing in a field: keep the mirrored eye in step, then update the diagnosis."""
+        if self._writing:
+            return
+        try:
+            state = self._read_state()
+        except ValueError as error:
+            self.diag_text.set(str(error))
+            return
+        if self.link.get():
+            linked = state.mirror_from('right')
+            if linked != state:
+                state = linked
+                self._write_state(state)
+        self.history.record(state)
+        self._refresh_diag(state)
+
+    def undo(self):
+        self._write_state(self.history.undo())
+
+    def redo(self):
+        self._write_state(self.history.redo())
+
+    def open_views(self):
+        if getattr(self, 'views', None) is not None and self.views.alive:
+            self.views.win.lift()
+            return
+        try:
+            from .eye_views_ui import EyeViewsWindow
+            self.views = EyeViewsWindow(self.win, self.t, self.path,
+                                        EyeState.from_diff(self.original), self.history.current)
+        except Exception as error:
+            self.views = None
+            messagebox.showerror(self.t('eye_editor'), self.t('eye_view_error', error=str(error)),
+                                 parent=self.win)
+
+    def _refresh_diag(self, state):
+        views = getattr(self, 'views', None)
+        if views is not None and views.alive:
+            views.update(state)
+        lines = []
+        for code, d in eye_model.diagnose(state):
+            if code == 'position_asymmetry':
+                lines.append(self.t('eye_diag_pos', axis=d['axis'].upper(), value=f"{d['difference']:+.4f}"))
+            elif code == 'rotation_asymmetry':
+                lines.append(self.t('eye_diag_rot', axis=d['axis'].upper(), value=f"{d['difference']:+.2f}"))
+            else:
+                lines.append(self.t('eye_diag_range', field=d['field'], axis=d['axis'].upper(),
+                                    value=f"{d['value']:.4g}", low=d['limits'][0], high=d['limits'][1]))
+        self.diag_text.set('\n'.join(lines) if lines else self.t('eye_diag_ok'))
 
     def _number(self, key, limits, label):
         try:
@@ -133,27 +253,7 @@ class EyeEditor:
 
     def save(self):
         try:
-            scale = tuple(self._number(f'scale_{axis}', self.SCALE_RANGE,
-                                       f'{self.t("eye_scale")} {axis.upper()}')
-                          for axis in ('x', 'y', 'z'))
-            diff = FaceDiff(self.original.to_bytes())
-            diff.eye_scale = scale
-            for side in ('right', 'left'):
-                side_label = self.t('eye_' + side)
-                vertical_label = self.t('eye_vertical')
-                horizontal_label = self.t('eye_horizontal')
-                vertical = self._number(f'{side}_rotation_vertical', self.ROTATION_RANGE,
-                                        f'{side_label} · {vertical_label}')
-                horizontal = self._number(f'{side}_rotation_horizontal', self.ROTATION_RANGE,
-                                          f'{side_label} · {horizontal_label}')
-                position = tuple(self._number(f'{side}_position_{axis}', self.POSITION_RANGE,
-                                              f'{side_label} · {axis.upper()}')
-                                 for axis in ('x', 'y', 'z'))
-                diff.set_eye_rotation_xy(side, vertical, horizontal)
-                if side == 'right':
-                    diff.right_eye_position = position
-                else:
-                    diff.left_eye_position = position
+            diff = self._read_state().apply_to(FaceDiff(self.original.to_bytes()))
 
             if diff.to_bytes() == self.original.to_bytes():
                 messagebox.showinfo(self.t('eye_editor'), self.t('eye_unchanged'), parent=self.win)
