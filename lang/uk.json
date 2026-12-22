@@ -989,5 +989,6 @@
   "tut_tour_step": "Тур {a}/{b}",
   "tut_tour_prev": "Назад",
   "tut_tour_next": "Далі",
-  "tut_tour_end": "Кінець"
+  "tut_tour_end": "Кінець",
+  "lay_text_ask": "Текст для шару напису (наприклад, ім’я або фраза):"
 }

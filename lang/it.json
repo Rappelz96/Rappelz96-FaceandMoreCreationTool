@@ -989,5 +989,6 @@
   "tut_tour_step": "Giro {a}/{b}",
   "tut_tour_prev": "Indietro",
   "tut_tour_next": "Avanti",
-  "tut_tour_end": "Fine"
+  "tut_tour_end": "Fine",
+  "lay_text_ask": "Testo per il livello di scrittura (ad es. un nome o una frase):"
 }

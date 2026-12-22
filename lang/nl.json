@@ -989,5 +989,6 @@
   "tut_tour_step": "Rondleiding {a}/{b}",
   "tut_tour_prev": "Terug",
   "tut_tour_next": "Verder",
-  "tut_tour_end": "Einde"
+  "tut_tour_end": "Einde",
+  "lay_text_ask": "Tekst voor de schriftlaag (bijv. een naam of zin):"
 }

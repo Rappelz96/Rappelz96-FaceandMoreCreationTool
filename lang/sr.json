@@ -989,5 +989,6 @@
   "tut_tour_step": "Obilazak {a}/{b}",
   "tut_tour_prev": "Nazad",
   "tut_tour_next": "Dalje",
-  "tut_tour_end": "Kraj"
+  "tut_tour_end": "Kraj",
+  "lay_text_ask": "Tekst za sloj pisma (npr. ime ili izreka):"
 }

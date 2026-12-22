@@ -989,5 +989,6 @@
   "tut_tour_step": "Tur {a}/{b}",
   "tut_tour_prev": "Înapoi",
   "tut_tour_next": "Înainte",
-  "tut_tour_end": "Sfârșit"
+  "tut_tour_end": "Sfârșit",
+  "lay_text_ask": "Text pentru stratul de scris (de ex., un nume sau o frază):"
 }

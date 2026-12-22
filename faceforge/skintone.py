@@ -6,6 +6,8 @@ brows and lips, and takes only the *large-scale* colour patches of the face skin
 back towards the skin's median colour.  Small natural differences stay: a dead
 zone leaves every deviation below a few Lab units untouched.
 """
+import os
+
 import numpy as np
 
 WORK = 256            # the colour field is measured at this size
@@ -16,7 +18,11 @@ PASSES = (
     (1.6, (4.0, 3.0, 3.0), (0.50, 0.85, 0.85), (6.0, 14.0, 14.0)),
 )
 SIGMA = PASSES[0][0]
+RED_LIMIT = 30.0       # redder than this above the median: not treated as skin (lips, wounds)
 GATE = (2.2, 4.5)      # patchiness (Lab units): even skin stays untouched, strong patches get the full effect
+DARK_L = (25.0, 50.0)  # median lightness (Lab L) from which dark skin is treated: below the first value fully
+DARK_GATE = 0.45       # at full dark skin the gate thresholds shrink by this share (chroma is small on dark skin)
+DARK_RED = 25.0        # ... and the "too red to be skin" limit grows by this
 REGIONS = (('forehead', 2.0), ('cheek_r', 2.4), ('cheek_l', 2.4), ('nose', 2.2), ('chin', 2.0),
            ('ear_r', 1.6), ('ear_l', 1.6))
 
@@ -88,11 +94,13 @@ def even_skin_tone(texture, ref_uv, strength=1.0):
     redder = np.hypot(np.maximum(lab[..., 1] - med[1], 0.0), np.maximum(lab[..., 2] - med[2], 0.0))
     paler = np.hypot(np.minimum(lab[..., 1] - med[1], 0.0), np.minimum(lab[..., 2] - med[2], 0.0))
     # pale patches are skin too; only very red spots (lips, wounds) and odd hues are left alone
-    skin_like = np.clip(1.0 - (redder - 30.0) / 12.0, 0.0, 1.0) * np.clip(1.0 - (paler - 45.0) / 15.0, 0.0, 1.0)
+    dark = float(np.clip((DARK_L[1] - typical_l) / (DARK_L[1] - DARK_L[0]), 0.0, 1.0))      # 1 = very dark skin
+    skin_like = np.clip(1.0 - (redder - RED_LIMIT - DARK_RED * dark) / 12.0, 0.0, 1.0) * np.clip(1.0 - (paler - 45.0) / 15.0, 0.0, 1.0)
     valid = (inside * skin_like).astype(np.float32)
 
     before = blotchiness(lab, valid)
-    gate = float(np.clip((before - GATE[0]) / (GATE[1] - GATE[0]), 0.0, 1.0))
+    shrink = 1.0 - DARK_GATE * dark
+    gate = float(np.clip((before - GATE[0] * shrink) / ((GATE[1] - GATE[0]) * shrink), 0.0, 1.0))
     if gate <= 0.0:
         return rgba, {'before': round(before, 2), 'after': round(before, 2), 'changed': 0.0, 'gate': 0.0}
     strength = float(strength) * gate
@@ -112,7 +120,8 @@ def even_skin_tone(texture, ref_uv, strength=1.0):
 
     corrected = lab + delta
     after = blotchiness(corrected, valid)
-    info = {'before': round(before, 2), 'after': round(after, 2), 'changed': round(changed, 2), 'gate': round(gate, 2)}
+    info = {'before': round(before, 2), 'after': round(after, 2), 'changed': round(changed, 2), 'gate': round(gate, 2),
+            'dark': round(dark, 2)}
     if changed < 0.75:                         # nothing worth touching
         return rgba, info
 

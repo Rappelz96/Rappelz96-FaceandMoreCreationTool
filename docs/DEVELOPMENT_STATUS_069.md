@@ -67,3 +67,11 @@
 - `scan_io.py` (OBJ; PLY u. a. über optionales `trimesh`; Einheiten mm→m, Prüfmeldungen), `scan_register.py` (MeshMonk, optional: `pip install "meshmonk[io]"`, Apache-2.0; Start über Landmarkenpaare oder Frontausschnitt, starr → nichtstarr in mm-Einheiten; Ergebnis zurück in den Kopf-Rahmen), `scan_apply.py` (RBF-Feld über den ganzen Kopf, Grenze 60 mm gegen Fehlausrichtung, schreibt nur in eine neue Kopie, nicht in/auf das Original).
 - Messung (künstlicher Scan: Spenderkopf verformt, 8° gedreht, verschoben; Abstand zur dichten Scan-Oberfläche): Vorlage 2,13 mm → registriert 0,83 → ins Face geschrieben 0,87 mm. Hinweis: Punkt-zu-Punkt-Vergleiche mit dem „Original“ sind irreführend, weil die Registrierung Punkte entlang der Oberfläche verschiebt.
 - Nicht gebaut: S5 Textur aus Scan, S6 Fenster, Ziel-ID/Umbenennung (Kopie behält die ID des Basis-Face). Echte Scans fehlen noch. 6 Tests (`tests/test_scan.py`, Registrierungstests werden ohne meshmonk übersprungen).
+
+## Script layer (text tattoo) — IMPLEMENTED / TESTED (unit tests); IN-GAME NOT VERIFIED
+`texture_layers.text_png` renders a text as a cached transparent PNG; the layer studio button "Aa" adds it as a normal layer
+(position, size, rotation, opacity as for any PNG layer). Test: `tests/test_text_layer.py`.
+Checked and found already present, not rebuilt: view buttons (front/back/left/right/top/bottom, 3/4) in the 3D window,
+guided path with one "next" button, side photos recognised by file name.
+Tried and discarded: whole-head auto-smooth (fold guard blocks almost all movement, 0.02 mm mean), removed again.
+Skin tone gate for dark skin (`skintone.py`, DARK_*): no visible change on the Bonga photo; tests stay green; the blotches come from the source photo.

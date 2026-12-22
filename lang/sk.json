@@ -989,5 +989,6 @@
   "tut_tour_step": "Prehliadka {a}/{b}",
   "tut_tour_prev": "Späť",
   "tut_tour_next": "Ďalej",
-  "tut_tour_end": "Koniec"
+  "tut_tour_end": "Koniec",
+  "lay_text_ask": "Text pre textovú vrstvu (napr. meno alebo veta):"
 }

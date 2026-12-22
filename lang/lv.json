@@ -989,5 +989,6 @@
   "tut_tour_step": "Ekskursija {a}/{b}",
   "tut_tour_prev": "Atpakaļ",
   "tut_tour_next": "Tālāk",
-  "tut_tour_end": "Beigt"
+  "tut_tour_end": "Beigt",
+  "lay_text_ask": "Teksts rakstu slānim (piem., vārds vai frāze):"
 }

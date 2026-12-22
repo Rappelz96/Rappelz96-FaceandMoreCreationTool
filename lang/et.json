@@ -989,5 +989,6 @@
   "tut_tour_step": "Ringkäik {a}/{b}",
   "tut_tour_prev": "Tagasi",
   "tut_tour_next": "Edasi",
-  "tut_tour_end": "Lõpeta"
+  "tut_tour_end": "Lõpeta",
+  "lay_text_ask": "Kirjakihi tekst (nt nimi või lause):"
 }

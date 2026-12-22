@@ -989,5 +989,6 @@
   "tut_tour_step": "Ξενάγηση {a}/{b}",
   "tut_tour_prev": "Πίσω",
   "tut_tour_next": "Επόμενο",
-  "tut_tour_end": "Τέλος"
+  "tut_tour_end": "Τέλος",
+  "lay_text_ask": "Κείμενο για το στρώμα γραφής (π.χ. όνομα ή φράση):"
 }

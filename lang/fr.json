@@ -989,5 +989,6 @@
   "tut_tour_step": "Visite {a}/{b}",
   "tut_tour_prev": "Retour",
   "tut_tour_next": "Suivant",
-  "tut_tour_end": "Terminer"
+  "tut_tour_end": "Terminer",
+  "lay_text_ask": "Texte pour le calque d’écriture (p. ex. un nom ou une phrase) :"
 }

@@ -490,6 +490,7 @@ T = {
     'lay_btn': ('Ebenen (Tattoos, Narben) …', 'Layers (tattoos, scars) …'),
     'lay_title': ('Ebenen-Studio', 'Layer Studio'),
     'lay_add': ('PNG-Ebene hinzufügen …', 'Add PNG layer …'),
+    'lay_text_ask': ('Text für die Schrift-Ebene (z. B. ein Name oder Spruch):', 'Text for the script layer (e.g. a name or phrase):'),
     'lay_remove': ('Entfernen', 'Remove'),
     'lay_x': ('Position X', 'Position X'),
     'lay_y': ('Position Y', 'Position Y'),

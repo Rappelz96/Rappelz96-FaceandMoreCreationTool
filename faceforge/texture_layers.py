@@ -30,6 +30,37 @@ class Layer:
     flip: bool = False      # mirrored left-right before rotating
 
 
+FONTS = ('georgiab.ttf', 'timesbd.ttf', 'arialbd.ttf', 'DejaVuSerif-Bold.ttf', 'DejaVuSans-Bold.ttf')
+
+
+def text_png(text, folder, colour=(25, 25, 30), height=160):
+    """A script tattoo: the text as a transparent PNG (cached by content) and its path; None for empty text."""
+    import hashlib
+    from PIL import ImageDraw, ImageFont
+    text = ' '.join(str(text).split())[:40]
+    if not text:
+        return None
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / (hashlib.sha256(repr((text, tuple(colour), height)).encode('utf-8')).hexdigest()[:16] + '.png')
+    if target.is_file():
+        return str(target)
+    font = None
+    for name in FONTS:
+        try:
+            font = ImageFont.truetype(name, height)
+            break
+        except OSError:
+            continue
+    if font is None:
+        font = ImageFont.load_default(height)
+    left, top, right, bottom = ImageDraw.Draw(Image.new('L', (1, 1))).textbbox((0, 0), text, font=font)
+    image = Image.new('RGBA', (right - left + 16, bottom - top + 16), (0, 0, 0, 0))
+    ImageDraw.Draw(image).text((8 - left, 8 - top), text, font=font, fill=tuple(colour) + (255,))
+    image.save(target)
+    return str(target)
+
+
 def load_png(path):
     with Image.open(path) as image:
         return image.convert('RGBA')

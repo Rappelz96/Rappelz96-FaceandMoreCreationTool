@@ -989,5 +989,6 @@
   "tut_tour_step": "Recorrido {a}/{b}",
   "tut_tour_prev": "Atrás",
   "tut_tour_next": "Siguiente",
-  "tut_tour_end": "Terminar"
+  "tut_tour_end": "Terminar",
+  "lay_text_ask": "Texto para la capa de escritura (p. ej., un nombre o una frase):"
 }

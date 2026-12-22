@@ -989,5 +989,6 @@
   "tut_tour_step": "Körút {a}/{b}",
   "tut_tour_prev": "Vissza",
   "tut_tour_next": "Tovább",
-  "tut_tour_end": "Vége"
+  "tut_tour_end": "Vége",
+  "lay_text_ask": "Szöveg az íráskészítő réteghez (pl. név vagy mondat):"
 }

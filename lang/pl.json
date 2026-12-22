@@ -989,5 +989,6 @@
   "tut_tour_step": "Wycieczka {a}/{b}",
   "tut_tour_prev": "Wstecz",
   "tut_tour_next": "Dalej",
-  "tut_tour_end": "Koniec"
+  "tut_tour_end": "Koniec",
+  "lay_text_ask": "Tekst dla warstwy pisma (np. imię lub zdanie):"
 }

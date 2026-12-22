@@ -1,7 +1,7 @@
 """Layer Studio window: PNG layers (tattoos, scars) over a face texture, live preview, applied into a copy."""
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from PIL import ImageTk
 
@@ -36,6 +36,7 @@ class LayerStudio:
         row = ttk.Frame(side)
         row.pack(fill='x')
         ttk.Button(row, text=self.t('lay_add'), command=self.add).pack(side='left', fill='x', expand=True)
+        ttk.Button(row, text='Aa', width=4, command=self.add_text).pack(side='left', padx=(4, 0))
         ttk.Button(row, text=self.t('lay_remove'), command=self.remove).pack(side='left', padx=(4, 0))
         steps = ttk.Frame(side)
         steps.pack(fill='x', pady=(2, 0))
@@ -112,8 +113,14 @@ class LayerStudio:
         sel = self.listbox.curselection()
         return self.layers[sel[0]] if sel else None
 
-    def add(self):
-        path = filedialog.askopenfilename(parent=self.win, filetypes=[('PNG', '*.png')])
+    def add_text(self):
+        text = simpledialog.askstring(self.t('lay_title'), self.t('lay_text_ask'), parent=self.win)
+        path = tl.text_png(text or '', Path(__file__).resolve().parent.parent / 'cache' / 'text_layers')
+        if path:
+            self.add(path)
+
+    def add(self, path=None):
+        path = path or filedialog.askopenfilename(parent=self.win, filetypes=[('PNG', '*.png')])
         if not path:
             return
         try:

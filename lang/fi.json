@@ -989,5 +989,6 @@
   "tut_tour_step": "Kierros {a}/{b}",
   "tut_tour_prev": "Takaisin",
   "tut_tour_next": "Seuraava",
-  "tut_tour_end": "Lopeta"
+  "tut_tour_end": "Lopeta",
+  "lay_text_ask": "Tekstikerroksen teksti (esim. nimi tai lause):"
 }

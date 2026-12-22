@@ -989,5 +989,6 @@
   "tut_tour_step": "Ogled {a}/{b}",
   "tut_tour_prev": "Nazaj",
   "tut_tour_next": "Naprej",
-  "tut_tour_end": "Konec"
+  "tut_tour_end": "Konec",
+  "lay_text_ask": "Besedilo za plast pisave (npr. ime ali stavek):"
 }

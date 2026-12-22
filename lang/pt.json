@@ -989,5 +989,6 @@
   "tut_tour_step": "Visita {a}/{b}",
   "tut_tour_prev": "Voltar",
   "tut_tour_next": "Seguinte",
-  "tut_tour_end": "Terminar"
+  "tut_tour_end": "Terminar",
+  "lay_text_ask": "Texto para a camada de escrita (p. ex., um nome ou uma frase):"
 }

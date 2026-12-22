@@ -989,5 +989,6 @@
   "tut_tour_step": "Rundtur {a}/{b}",
   "tut_tour_prev": "Tillbaka",
   "tut_tour_next": "Nästa",
-  "tut_tour_end": "Avsluta"
+  "tut_tour_end": "Avsluta",
+  "lay_text_ask": "Text för skriftlagret (t.ex. ett namn eller en mening):"
 }

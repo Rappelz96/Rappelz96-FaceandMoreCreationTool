@@ -989,5 +989,6 @@
   "tut_tour_step": "Тур {a}/{b}",
   "tut_tour_prev": "Назад",
   "tut_tour_next": "Далее",
-  "tut_tour_end": "Конец"
+  "tut_tour_end": "Конец",
+  "lay_text_ask": "Текст для слоя надписи (например, имя или фраза):"
 }

@@ -989,5 +989,6 @@
   "tut_tour_step": "Prohlídka {a}/{b}",
   "tut_tour_prev": "Zpět",
   "tut_tour_next": "Další",
-  "tut_tour_end": "Konec"
+  "tut_tour_end": "Konec",
+  "lay_text_ask": "Text pro textovou vrstvu (např. jméno nebo věta):"
 }

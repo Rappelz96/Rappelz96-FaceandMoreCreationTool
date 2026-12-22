@@ -165,3 +165,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Prüfung vor dem Schreiben:** „Anwenden“ meldet unsichtbare, komplett transparente oder außerhalb der Textur liegende Ebenen und schreibt nur in eine Kopie; das Original bleibt unverändert.
 - **Sperrmaske im Sculpting (❄):** Mit ❄ schützt ein Klick einen Bereich, Umschalt+Klick gibt ihn frei, ❄✕ löscht alle Sperren. Gesperrte Bereiche (blau gestrichelt) bewegt kein Pinsel; die X-Symmetrie spiegelt die Sperre mit.
 - **Blender starten (Blender ▶):** Neben dem Blender-Export startet der Knopf Blender. Er nimmt den gespeicherten Pfad oder eine Standard-Installation, sonst wählst du einmal die blender.exe. Es wird nur das Programm gestartet; dein Face wird dabei nicht verändert.
+- **Schrift-Ebene (Aa):** Im Ebenen-Studio erzeugt der Knopf „Aa“ aus einem Text (Name, Spruch) eine Tattoo-Ebene. Position, Größe, Drehung und Deckkraft stellst du wie bei jeder PNG-Ebene ein.

@@ -989,5 +989,6 @@
   "tut_tour_step": "Ekskursija {a}/{b}",
   "tut_tour_prev": "Atgal",
   "tut_tour_next": "Toliau",
-  "tut_tour_end": "Baigti"
+  "tut_tour_end": "Baigti",
+  "lay_text_ask": "Rašto sluoksnio tekstas (pvz., vardas ar frazė):"
 }
