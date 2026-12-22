@@ -16,7 +16,7 @@
 - **Tutorial-Button** in der Seitenleiste: Anfänger-Tutorial in allen 27 Sprachen (Übersetzungen nicht von Muttersprachlern geprüft), Englisch als Ersatz.
 - **Dein Weg** auf der Startseite: zeigt Schritt für Schritt Foto → Gesicht → 3D → Export, markiert den nächsten logischen Schritt und nennt die Exportmöglichkeiten.
 - **Spiel-Integration** (Export-Seite, „Ins Spiel installieren …“): sucht Mod-Ordner, installiert Gesichter und Miniface mit Sicherung und Journal, „Letzte Installation rückgängig“. **Im Spiel bestätigt** (Face 125831 mit Miniface installiert → im Spiel sichtbar → rückgängig, Mod danach wie vorher).
-- **Ebenen-Studio** (3D-Seite, „Ebenen (Tattoos, Narben) …“): PNG-Ebenen mit Position, Größe, Drehung, Deckkraft und Mischmodus über einer Gesichtstextur, Live-Vorschau, Ergebnis nur in eine Kopie. Alphakanal der Textur bleibt unverändert. **Im Spiel nicht getestet.**
+- **Ebenen-Studio** (3D-Seite, „Ebenen (Tattoos, Narben) …“): PNG-Ebenen mit Position, Größe, Drehung, Deckkraft und Mischmodus über einer Gesichtstextur, Live-Vorschau, Ergebnis nur in eine Kopie. Alphakanal der Textur bleibt unverändert. **Im Spiel bestätigt** (Ebenen sichtbar).
 - Sprachprüfung: 7 nicht übersetzte Texte und ein fehlerhafter Platzhaltertext in 25 Sprachen korrigiert; Test sichert das ab.
 
 ## Bekannte Grenzen
