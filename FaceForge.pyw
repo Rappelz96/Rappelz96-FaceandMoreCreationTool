@@ -378,7 +378,8 @@ class App:
         self.asset_browser.frame.after(1200, lambda browser=self.asset_browser: browser.detect_packs('startup'))
         self.workspace_page = WorkspacePage(self, pages['workspace'])
         from faceforge.shell import Sidebar
-        self.sidebar = Sidebar(self.sidebar_slot, self.t, nb, pages, footer=VERSION)
+        self.sidebar = Sidebar(self.sidebar_slot, self.t, nb, pages, footer=VERSION,
+                               extras=(('\u2753', 'tut_btn', self.open_tutorial),))
         self.sidebar.pack(fill='y', expand=True)
         for number, key in enumerate(keys, 1):
             self.root.bind(f'<Control-Key-{number}>', lambda e, name=key: self.sidebar.show(name))
@@ -1472,6 +1473,15 @@ class App:
         if not (cfg or self.cfg).get('team_folders'):
             return ''
         return team_folders.folder(self.face_teams().get(str(pid)))
+
+    def open_tutorial(self):
+        """Beginner tutorial in the interface language (English if there is none)."""
+        from faceforge.tutorial_ui import TutorialWindow
+        window = getattr(self, '_tutorial', None)
+        if window is not None and window.win.winfo_exists():
+            window.win.lift()
+            return
+        self._tutorial = TutorialWindow(self.root, self.t, self.cfg.get('lang', 'en'), C_BG, C_TEXT, C_GLOW, C_PANEL)
 
     def apply_profile_to_selected(self):
         """Apply a saved editor profile to the selected faces (faceforge.batch_preset)."""

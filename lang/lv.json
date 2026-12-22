@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: izlaists (nav info faila, tikai ar FaceForge izveidotas sejas)",
   "bp_cancelled": "{id}: atcelts",
   "bp_summary": "Gatavs: {ok} pielietoti ({warn} ar piezīmi), {skipped} izlaisti, {error} kļūdas.",
-  "bp_undone": "Tiek atjaunotas iepriekšējās vērtības …"
+  "bp_undone": "Tiek atjaunotas iepriekšējās vērtības …",
+  "tut_btn": "Pamācība",
+  "tut_title": "Pamācība iesācējiem",
+  "tut_missing": "Šai valodai pamācība nav atrasta."
 }

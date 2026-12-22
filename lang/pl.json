@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: pominięto (brak pliku info, tylko twarze utworzone w FaceForge)",
   "bp_cancelled": "{id}: anulowano",
   "bp_summary": "Gotowe: {ok} zastosowano ({warn} z uwagą), {skipped} pominięto, {error} błędów.",
-  "bp_undone": "Przywracanie poprzednich wartości …"
+  "bp_undone": "Przywracanie poprzednich wartości …",
+  "tut_btn": "Samouczek",
+  "tut_title": "Samouczek dla początkujących",
+  "tut_missing": "Nie znaleziono samouczka dla tego języka."
 }

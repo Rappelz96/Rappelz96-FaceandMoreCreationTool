@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Handleiding voor beginners
+
+> Vertaling door de assistent, niet gecontroleerd door moedertaalsprekers. Referentieversie: [TUTORIAL_en.md](TUTORIAL_en.md). Beschreven stand: **0.66.0b1 (bèta)**.
+
+Het programma maakt gezichten voor PES 2021 / Football Life (Windows) op basis van foto's.
+
+> **Belangrijk**: je hebt **je eigen PES-gezichtsmappen** nodig (gezichten en kapsels). Spelbestanden, `Player.bin` en foto's zitten er niet bij. Het programma **raakt je spelmap nooit aan**: klare gezichten kopieer je zelf. Maak eerst een back-up.
+
+## 1. Installatie
+1. Download het volledige Windows-pakket onder **Releases** op GitHub en pak **de hele map** uit op een plek waar je mag schrijven (niet in «Program Files»).
+2. Start `Rappelz96-FaceandMoreCreationTool.exe` of `Start_FaceForge.bat`. Python hoef je niet te installeren.
+3. Gebruik voor een nieuwe bèta een **nieuwe map**.
+
+## 2. Eerste start
+Open **Instellingen**; de assistent helpt stap voor stap: gezichtsmappen, **uitvoermap**, `Player.bin` (optioneel), gezichtspakketten (hoe meer, hoe beter de suggesties), prestaties (CPU/GPU), taal en thema (ook **Cyber Blue**). De **startpagina** toont recente gezichten en projecten, laatste exports en een diagnose.
+
+## 3. Een gezicht maken van een foto
+1. Pagina **Foto's**: sleep foto's naar de lijst.
+2. Vul de **speler-ID** (mapnaam) en de naam in.
+3. Goede foto: van voren, gelijkmatig licht, gezicht groot, mond dicht. Zijfoto's helpen.
+4. **Hulplijnen** over de foto: ovaal, ooglijn, middenlijn, derden; de scheefstand wordt getoond.
+5. Start **Maken** of **Alles maken**; voortgang en resterende tijd staan onderaan.
+6. Aan het eind toont de lijst met **meldingen** (mond open, kapsel onzeker…) wat nog niet bij de foto past.
+Gezichten staan in de uitvoermap (één map per ID). **Uitvoermap inlezen …** haalt ze terug in de lijst.
+
+## 4. Bijwerken (editor)
+Rechtsklik op een gezicht → bijwerken. Schuifregelaars voor **kleur** en **vorm**; **voor/na**; waarden zijn **altijd absoluut vanaf het origineel** (niets telt op; alles op nul = origineel). Herbruikbare **profielen**; **Profiel toepassen op selectie …** (rechtsklik, meerdere gezichten) met voortgang, rapport en **Ongedaan maken**. Retoucheerpenseel, automatisch vlekken herstellen, huidtint gelijktrekken. Controleer de **ogen** na vormwijzigingen.
+
+## 5. 3D-venster
+Linkermuisknop: draaien; rechts: verschuiven; wiel: zoomen. Aanzichten (voor/links/rechts/boven) rechtsboven, werkbalk onderaan. Het vergelijkvakje toont de opgeslagen stand. Delen apart (hoofdhuid, haar, baard). **Haar / baard aanpassen**: kleine, begrensde correcties (±5 mm, 95–105 %, ±5°). Sculptpenseel: **Kopie opslaan**; het origineel wordt niet overschreven.
+
+## 6. De ogen
+**Hoogte (X)**: positief = **omhoog**; **diepte (Y)**: positief = **naar achteren** – *in het spel bevestigd*. **Afstand (Z)**: tegengesteld voor elk oog – *afgeleid uit beelden*. Stap 0,005 is al duidelijk zichtbaar; koppelen, spiegelen, gemiddelde, ongedaan maken/opnieuw (Ctrl+Z / Ctrl+Y), diagnose en een **3D-aanzicht**-venster met vijf aanzichten. Voor het opslaan wordt een back-up van `face.fpk` gemaakt.
+
+## 7. Texturenstudio
+Lijst met texturen, strook met miniaturen, kanalen RGBA/RGB/R/G/B/A ruw (zonder duiding), voor/na-schuif, **PNG exporteren** en **PNG importeren in een kopie** (alleen dezelfde grootte; het origineel blijft intact). *In het spel bevestigd: een geïmporteerde textuur verschijnt.* Opnieuw schrijven geeft lichte compressieruis.
+
+## 8. Minifacestudio
+De miniface is het kleine spelersbeeld (opstelling, spelerskaart). Kies een foto, stel zoom en verschuiving in en sla `player_<ID>.dds` op (256×256, DXT5); de oude wordt `.backup`. *Formaat, pad en transparantie in het spel bevestigd.* In een mod: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Assets, projecten, teams
+**Assets**: gezichten en kapsels bekijken (zoeken, categorieën, kleurfilter, favorieten). **Projecten**: opslaan met versies, archieven. **Team toewijzen …**: ID en naam typ je zelf; bij export kan er één map per team ontstaan.
+
+## 10. Exporteren
+Map of ZIP, met een indeling (A t/m D). Voor elke export controleert de **exportcontrole** op kapotte gezichten, ontbrekende texturen, dubbele of ongeldige ID's en bestaande doelen: **fouten** stoppen, **opmerkingen** vragen bevestiging; een vervangen doel blijft als `.backup`-map staan. Daarna kopieer **jij** de map naar de mod van het spel, bv. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, en open je het spelersscherm opnieuw.
+
+## 11. Updates
+**Instellingen → Updates**: zoeken, installeren via internet of ZIP; back-up vóór installatie, herstellen mogelijk. Dit is een bèta: bewaar belangrijke gezichten apart.
+
+## 12. Als iets misgaat
+Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekken: automatisch herstel/penseel. Kapsel: andere keuze bij Assets. Ogen: kleine stappen + 3D-aanzicht. Export stopt: werk de lijst van de controle af. Niets verandert in het spel: juiste modmap? juiste ID? Open het spelersscherm opnieuw.
+
+## 13. Wat in het spel is gecontroleerd (0.66.0b1, één gezicht)
+**Bevestigd**: ooghoogte X en diepte Y, textuurimport, miniface-bestand. **Getest, niet in het spel gecontroleerd**: de rest. **Nog niet**: haar spiegelen.

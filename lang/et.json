@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: vahele jäetud (info-faili pole, ainult FaceForge’iga loodud näod)",
   "bp_cancelled": "{id}: katkestatud",
   "bp_summary": "Valmis: {ok} rakendatud ({warn} märkusega), {skipped} vahele jäetud, {error} viga.",
-  "bp_undone": "Eelmisi väärtusi taastatakse …"
+  "bp_undone": "Eelmisi väärtusi taastatakse …",
+  "tut_btn": "Õpetus",
+  "tut_title": "Õpetus algajatele",
+  "tut_missing": "Selle keele jaoks ei leitud õpetust."
 }

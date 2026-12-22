@@ -42,7 +42,7 @@ class Tooltip:
 class Sidebar(ttk.Frame):
     """Drives a notebook whose own tab row is hidden."""
 
-    def __init__(self, parent, translate, notebook, pages, footer=''):
+    def __init__(self, parent, translate, notebook, pages, footer='', extras=()):
         super().__init__(parent, style='Nav.TFrame', padding=(8, 14))
         self.notebook, self.pages, self.buttons = notebook, pages, {}
         ttk.Label(self, text='FaceForge', style='NavBrand.TLabel').pack(anchor='w', padx=8, pady=(0, 14))
@@ -52,6 +52,10 @@ class Sidebar(ttk.Frame):
             button.pack(fill='x', pady=2)
             Tooltip(button, f'{translate(label)}  (Ctrl+{number})')
             self.buttons[key] = button
+        for glyph, label, command in extras:       # actions that are not pages, e.g. the tutorial
+            extra = ttk.Button(self, text=f'{glyph}   {translate(label)}', style='Nav.TButton', command=command)
+            extra.pack(fill='x', pady=(10, 2))
+            Tooltip(extra, translate(label))
         ttk.Label(self, text=footer, style='NavFoot.TLabel').pack(side='bottom', anchor='w', padx=8)
         notebook.bind('<<NotebookTabChanged>>', self.sync, add='+')
         self.sync()

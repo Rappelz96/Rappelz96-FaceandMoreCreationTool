@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: overgeslagen (geen info-bestand, alleen gezichten gemaakt met FaceForge)",
   "bp_cancelled": "{id}: afgebroken",
   "bp_summary": "Klaar: {ok} toegepast ({warn} met opmerking), {skipped} overgeslagen, {error} fouten.",
-  "bp_undone": "Vorige waarden worden hersteld …"
+  "bp_undone": "Vorige waarden worden hersteld …",
+  "tut_btn": "Handleiding",
+  "tut_title": "Handleiding voor beginners",
+  "tut_missing": "Voor deze taal is geen handleiding gevonden."
 }

@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: hoppades över (ingen info-fil, bara ansikten skapade med FaceForge)",
   "bp_cancelled": "{id}: avbruten",
   "bp_summary": "Klart: {ok} tillämpade ({warn} med anmärkning), {skipped} överhoppade, {error} fel.",
-  "bp_undone": "Tidigare värden återställs …"
+  "bp_undone": "Tidigare värden återställs …",
+  "tut_btn": "Handledning",
+  "tut_title": "Handledning för nybörjare",
+  "tut_missing": "Ingen handledning hittades för detta språk."
 }

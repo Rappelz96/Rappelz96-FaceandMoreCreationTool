@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: ignorado (sem ficheiro info, só rostos criados com o FaceForge)",
   "bp_cancelled": "{id}: cancelado",
   "bp_summary": "Concluído: {ok} aplicados ({warn} com aviso), {skipped} ignorados, {error} erros.",
-  "bp_undone": "A repor os valores anteriores …"
+  "bp_undone": "A repor os valores anteriores …",
+  "tut_btn": "Tutorial",
+  "tut_title": "Tutorial para iniciantes",
+  "tut_missing": "Não foi encontrado nenhum tutorial para este idioma."
 }

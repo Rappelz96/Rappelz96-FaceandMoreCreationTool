@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Tutoriel pour débutants
+
+> Traduction réalisée par l'assistant, non relue par un locuteur natif. Version de référence : [TUTORIAL_en.md](TUTORIAL_en.md). État décrit : **0.66.0b1 (bêta)**.
+
+Le programme crée à partir de photos des visages pour PES 2021 / Football Life (Windows).
+
+> **Important** : il faut **vos propres dossiers de visages PES** (visages et coiffures). Les fichiers du jeu, `Player.bin` et les photos ne sont pas fournis. Le programme **ne touche jamais au dossier du jeu** : vous y copiez vous-même les visages terminés. Faites d'abord une sauvegarde.
+
+## 1. Installation
+1. Téléchargez le paquet Windows complet sous **Releases** sur GitHub et extrayez **tout le dossier** dans un emplacement accessible en écriture (pas « Program Files »).
+2. Lancez `Rappelz96-FaceandMoreCreationTool.exe` ou `Start_FaceForge.bat`. Python n'est pas nécessaire.
+3. Pour une nouvelle bêta, utilisez un **nouveau dossier**.
+
+## 2. Premier démarrage
+Ouvrez **Paramètres** ; l'assistant guide pas à pas : dossiers de visages, **dossier de sortie**, `Player.bin` (facultatif), packs de visages (plus il y en a, meilleures sont les suggestions), performance (CPU/GPU), langue et thème (dont **Cyber Blue**). La **page d'accueil** montre les derniers visages, projets et exports ainsi qu'un diagnostic.
+
+## 3. Créer un visage à partir d'une photo
+1. Page **Photos** : glissez vos photos dans la liste.
+2. Saisissez l'**ID du joueur** (nom du dossier) et le nom.
+3. Bonne photo : de face, éclairage uniforme, visage grand, bouche fermée. Des photos de profil aident.
+4. **Guides** sur la photo : ovale, ligne des yeux, axe central, tiers ; l'inclinaison est affichée.
+5. Lancez **Créer** ou **Tout créer** ; progression et temps restant sont affichés.
+6. À la fin, la liste d'**avertissements** (bouche ouverte, coiffure incertaine…) indique ce qui ne correspond pas encore à la photo.
+Les visages sont dans le dossier de sortie (un dossier par ID). **Relire le dossier de sortie …** les remet dans la liste.
+
+## 4. Retouche (éditeur)
+Clic droit sur un visage → retouche. Curseurs de **couleur** et de **forme** ; **avant/après** ; les valeurs sont **toujours absolues depuis l'original** (rien ne s'additionne, tout à zéro = retour à l'original). **Profils** réutilisables ; **Appliquer le profil à la sélection …** (clic droit, plusieurs visages) avec progression, rapport et **Annuler**. Pinceau de retouche, correction automatique des taches, uniformisation du teint. Vérifiez les **yeux** après un changement de forme.
+
+## 5. Fenêtre 3D
+Bouton gauche : tourner ; droit : déplacer ; molette : zoom. Vues (face/gauche/droite/dessus) en haut à droite, barre d'outils en bas. Case de comparaison = état enregistré. Parties séparées (cuir chevelu, cheveux, barbe). **Ajuster cheveux / barbe** : petites corrections limitées (±5 mm, 95–105 %, ±5°). Pinceau de sculpture : **Enregistrer une copie** ; l'original n'est pas écrasé.
+
+## 6. Les yeux
+**Hauteur (X)** : positif = **haut** ; **profondeur (Y)** : positif = **vers l'arrière** – *confirmés dans le jeu*. **Écart (Z)** : en sens inverse pour chaque œil – *déduit d'images*. Pas de 0,005 déjà bien visible ; lier, miroir, moyenne, annuler/rétablir (Ctrl+Z / Ctrl+Y), diagnostic, fenêtre **vue 3D** à cinq vues. Une sauvegarde de `face.fpk` est faite avant l'enregistrement.
+
+## 7. Studio de textures
+Liste des textures, bandeau de miniatures, canaux RGBA/RGB/R/G/B/A bruts (sans interprétation), curseur avant/après, **export PNG** et **import PNG dans une copie** (même taille seulement ; l'original reste intact). *Confirmé dans le jeu : une texture importée apparaît.* Le réencodage ajoute un léger bruit de compression.
+
+## 8. Studio de miniface
+Le miniface est la petite image du joueur (composition, fiche joueur). Choisissez une photo, réglez zoom et décalage, enregistrez `player_<ID>.dds` (256×256, DXT5) ; l'ancien est sauvegardé en `.backup`. *Format, chemin et transparence confirmés dans le jeu.* Dans un mod : `common\render\symbol\player\<ID>.dds`.
+
+## 9. Assets, projets, équipes
+**Assets** : parcourir visages et coiffures (recherche, catégories, filtre de couleur, favoris). **Projets** : sauvegarde avec versions, archives. **Attribuer une équipe …** : ID et nom saisis par vous ; à l'export, un dossier par équipe possible.
+
+## 10. Export
+Dossier ou ZIP, avec une disposition (A à D). Avant chaque export, la **vérification** contrôle visages cassés, textures manquantes, ID en double ou invalides et cibles existantes : les **erreurs** bloquent, les **remarques** demandent confirmation ; une cible remplacée est conservée en dossier `.backup`. Ensuite, **vous** copiez le dossier dans le mod du jeu, p. ex. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, puis quittez et rouvrez l'écran du joueur.
+
+## 11. Mises à jour
+**Paramètres → Mises à jour** : rechercher, installer depuis le web ou un ZIP ; sauvegarde avant installation, restauration possible. C'est une bêta : sauvegardez vos visages importants.
+
+## 12. En cas de problème
+Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'éditeur. Taches : correction automatique/pinceau. Coiffure : autre choix dans Assets. Yeux : petits pas + vue 3D. Export bloqué : traitez la liste de vérification. Rien ne change dans le jeu : bon dossier de mod ? bon ID ? rouvrir l'écran du joueur.
+
+## 13. Ce qui est vérifié dans le jeu (0.66.0b1, un visage)
+**Confirmé** : axes des yeux X et Y, import de texture, fichier miniface. **Testé, non vérifié dans le jeu** : le reste. **Pas encore** : miroir des cheveux.

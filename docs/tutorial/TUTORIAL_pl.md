@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Samouczek dla początkujących
+
+> Tłumaczenie wykonane przez asystenta, niesprawdzone przez native speakerów. Wersja wzorcowa: [TUTORIAL_en.md](TUTORIAL_en.md). Opisany stan: **0.66.0b1 (beta)**.
+
+Program tworzy twarze do PES 2021 / Football Life (Windows) na podstawie zdjęć.
+
+> **Ważne**: potrzebujesz **własnych folderów z twarzami PES** (twarze i fryzury). Plików gry, `Player.bin` ani zdjęć nie ma w pakiecie. Program **nigdy nie dotyka folderu gry**: gotowe twarze kopiujesz sam. Najpierw zrób kopię zapasową.
+
+## 1. Instalacja
+1. Pobierz pełny pakiet dla Windows z zakładki **Releases** na GitHubie i rozpakuj **cały folder** w miejscu z prawem zapisu (nie w „Program Files”).
+2. Uruchom `Rappelz96-FaceandMoreCreationTool.exe` lub `Start_FaceForge.bat`. Pythona nie trzeba instalować.
+3. Dla nowej bety użyj **nowego folderu**.
+
+## 2. Pierwsze uruchomienie
+Otwórz **Ustawienia**; kreator prowadzi krok po kroku: foldery twarzy, **folder wyjściowy**, `Player.bin` (opcjonalnie), paczki twarzy (im więcej, tym lepsze propozycje), wydajność (CPU/GPU), język i motyw (w tym **Cyber Blue**). **Strona główna** pokazuje ostatnie twarze i projekty, ostatnie eksporty i diagnostykę.
+
+## 3. Tworzenie twarzy ze zdjęcia
+1. Strona **Zdjęcia**: przeciągnij zdjęcia na listę.
+2. Wpisz **ID zawodnika** (nazwa folderu) i nazwisko.
+3. Dobre zdjęcie: z przodu, równe światło, duża twarz, zamknięte usta. Zdjęcia z profilu pomagają.
+4. **Linie pomocnicze** na zdjęciu: owal, linia oczu, oś środkowa, trzecie części; pokazywane jest przechylenie.
+5. Uruchom **Utwórz** lub **Utwórz wszystko**; postęp i szacowany czas widać na dole.
+6. Na końcu lista **uwag** (usta otwarte, fryzura niepewna…) pokazuje, co jeszcze nie pasuje do zdjęcia.
+Twarze trafiają do folderu wyjściowego (jeden folder na ID). **Wczytaj folder wyjściowy …** przywraca je na listę.
+
+## 4. Poprawki (edytor)
+Prawy przycisk na twarzy → poprawki. Suwaki **koloru** i **kształtu**; **przed/po**; wartości są **zawsze bezwzględne względem oryginału** (nic się nie sumuje; wszystko na zero = oryginał). Wielokrotnie używane **profile**; **Zastosuj profil do zaznaczenia …** (prawy przycisk, kilka twarzy) z postępem, raportem i **Cofnij**. Pędzel retuszu, automatyczne usuwanie plam, wyrównanie odcienia skóry. Po zmianach kształtu sprawdź **oczy**.
+
+## 5. Okno 3D
+Lewy przycisk: obrót; prawy: przesuwanie; kółko: zoom. Widoki (przód/lewo/prawo/góra) w prawym górnym rogu, pasek narzędzi na dole. Pole porównania pokazuje zapisany stan. Części osobno (skóra głowy, włosy, broda). **Dopasuj włosy / brodę**: małe, ograniczone korekty (±5 mm, 95–105 %, ±5°). Pędzel rzeźbiarski: **Zapisz kopię**; oryginał nie jest nadpisywany.
+
+## 6. Oczy
+**Wysokość (X)**: dodatnia = **w górę**; **głębokość (Y)**: dodatnia = **do tyłu** – *potwierdzone w grze*. **Odstęp (Z)**: przeciwnie dla każdego oka – *wywnioskowane z obrazów*. Krok 0,005 jest już wyraźnie widoczny; połącz, odbij, uśrednij, cofnij/ponów (Ctrl+Z / Ctrl+Y), diagnostyka i okno **widoku 3D** z pięcioma widokami. Przed zapisem powstaje kopia `face.fpk`.
+
+## 7. Studio tekstur
+Lista tekstur, pasek miniatur, kanały RGBA/RGB/R/G/B/A surowe (bez interpretacji), suwak przed/po, **eksport PNG** i **import PNG do kopii** (tylko ten sam rozmiar; oryginał pozostaje nietknięty). *Potwierdzone w grze: zaimportowana tekstura się pojawia.* Ponowny zapis dodaje lekki szum kompresji.
+
+## 8. Studio miniface
+Miniface to mały obrazek zawodnika (skład, karta). Wybierz zdjęcie, ustaw zoom i przesunięcie, zapisz `player_<ID>.dds` (256×256, DXT5); stary plik zostaje jako `.backup`. *Format, ścieżka i przezroczystość potwierdzone w grze.* W modzie: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Zasoby, projekty, drużyny
+**Zasoby**: przeglądanie twarzy i fryzur (wyszukiwanie, kategorie, filtr koloru, ulubione). **Projekty**: zapis z wersjami, archiwa. **Przypisz drużynę …**: ID i nazwę wpisujesz sam; przy eksporcie może powstać jeden folder na drużynę.
+
+## 10. Eksport
+Folder lub ZIP, z układem (A do D). Przed każdym eksportem **kontrola** sprawdza uszkodzone twarze, brakujące tekstury, zdublowane lub błędne ID i istniejące cele: **błędy** zatrzymują, **uwagi** pytają; zastąpiony cel zostaje jako folder `.backup`. Potem **ty** kopiujesz folder do moda gry, np. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, i ponownie otwierasz ekran zawodnika.
+
+## 11. Aktualizacje
+**Ustawienia → Aktualizacje**: wyszukiwanie, instalacja z sieci lub z ZIP; kopia przed instalacją, możliwe przywrócenie. To beta: ważne twarze zabezpiecz osobno.
+
+## 12. Gdy coś nie działa
+Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy: korekta automatyczna/pędzel. Fryzura: inny wybór w Zasobach. Oczy: małe kroki + widok 3D. Eksport zatrzymany: przejdź listę kontroli. W grze nic się nie zmienia: dobry folder moda? dobre ID? Otwórz ekran zawodnika ponownie.
+
+## 13. Co jest sprawdzone w grze (0.66.0b1, jedna twarz)
+**Potwierdzone**: osie oczu X i Y, import tekstur, plik miniface. **Przetestowane, niesprawdzone w grze**: reszta. **Jeszcze nie**: odbicie włosów.

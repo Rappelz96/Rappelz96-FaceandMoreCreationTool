@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: praleista (nėra info failo, tik su FaceForge sukurti veidai)",
   "bp_cancelled": "{id}: nutraukta",
   "bp_summary": "Baigta: {ok} pritaikyta ({warn} su pastaba), {skipped} praleista, {error} klaidų.",
-  "bp_undone": "Atkuriamos ankstesnės reikšmės …"
+  "bp_undone": "Atkuriamos ankstesnės reikšmės …",
+  "tut_btn": "Mokymas",
+  "tut_title": "Mokymas pradedantiesiems",
+  "tut_missing": "Šiai kalbai mokymo nerasta."
 }

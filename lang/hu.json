@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: kihagyva (nincs info fájl, csak FaceForge-gal készített arcok)",
   "bp_cancelled": "{id}: megszakítva",
   "bp_summary": "Kész: {ok} alkalmazva ({warn} megjegyzéssel), {skipped} kihagyva, {error} hiba.",
-  "bp_undone": "Előző értékek visszaállítása …"
+  "bp_undone": "Előző értékek visszaállítása …",
+  "tut_btn": "Útmutató",
+  "tut_title": "Útmutató kezdőknek",
+  "tut_missing": "Ehhez a nyelvhez nem található útmutató."
 }

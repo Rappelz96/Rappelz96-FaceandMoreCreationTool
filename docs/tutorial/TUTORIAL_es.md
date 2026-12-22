@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Tutorial para principiantes
+
+> Traducción hecha por el asistente, sin revisión de hablantes nativos. Versión de referencia: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.66.0b1 (beta)**.
+
+El programa crea caras para PES 2021 / Football Life (Windows) a partir de fotos.
+
+> **Importante**: necesitas **tus propias carpetas de caras de PES** (caras y peinados). Los archivos del juego, `Player.bin` y las fotos no se incluyen. El programa **nunca toca la carpeta del juego**: las caras terminadas las copias tú. Haz antes una copia de seguridad.
+
+## 1. Instalación
+1. Descarga el paquete completo de Windows en **Releases** de GitHub y extrae **toda la carpeta** en un sitio con permiso de escritura (no en «Archivos de programa»).
+2. Inicia `Rappelz96-FaceandMoreCreationTool.exe` o `Start_FaceForge.bat`. No hace falta instalar Python.
+3. Para una beta nueva usa una **carpeta nueva**.
+
+## 2. Primer inicio
+Abre **Ajustes**; el asistente te guía: carpetas de caras, **carpeta de salida**, `Player.bin` (opcional), paquetes de caras (cuantas más, mejores sugerencias), rendimiento (CPU/GPU), idioma y tema (incl. **Cyber Blue**). La **página de inicio** muestra caras y proyectos recientes, últimas exportaciones y un diagnóstico.
+
+## 3. Crear una cara desde una foto
+1. Página **Fotos**: arrastra las fotos a la lista.
+2. Escribe el **ID del jugador** (nombre de la carpeta) y el nombre.
+3. Buena foto: de frente, luz uniforme, cara grande, boca cerrada. Fotos de perfil ayudan.
+4. **Guías** sobre la foto: óvalo, línea de los ojos, eje central, tercios; se muestra la inclinación.
+5. Pulsa **Crear** o **Crear todo**; se ven el progreso y el tiempo restante.
+6. Al final, la lista de **avisos** (boca abierta, peinado incierto…) indica qué aún no coincide con la foto.
+Las caras quedan en la carpeta de salida (una carpeta por ID). **Cargar carpeta de salida …** las devuelve a la lista.
+
+## 4. Retoque (editor)
+Clic derecho en una cara → retoque. Controles de **color** y **forma**; **antes/después**; los valores son **siempre absolutos desde el original** (nada se acumula; todo a cero = original). **Perfiles** reutilizables; **Aplicar perfil a la selección …** (clic derecho, varias caras) con progreso, informe y **Deshacer**. Pincel de retoque, corrección automática de manchas, igualar el tono de piel. Revisa los **ojos** tras cambios de forma.
+
+## 5. Ventana 3D
+Botón izquierdo: girar; derecho: mover; rueda: zoom. Vistas (frente/izquierda/derecha/arriba) arriba a la derecha, barra de herramientas abajo. La casilla de comparación muestra el estado guardado. Partes separadas (cuero cabelludo, pelo, barba). **Ajustar pelo / barba**: correcciones pequeñas y limitadas (±5 mm, 95–105 %, ±5°). Pincel de escultura: **Guardar copia**; el original no se sobrescribe.
+
+## 6. Los ojos
+**Altura (X)**: positivo = **arriba**; **profundidad (Y)**: positivo = **hacia atrás** – *confirmados en el juego*. **Distancia (Z)**: en sentido contrario en cada ojo – *deducido de imágenes*. Un paso de 0,005 ya se nota; enlazar, espejo, promedio, deshacer/rehacer (Ctrl+Z / Ctrl+Y), diagnóstico y ventana de **vista 3D** con cinco vistas. Antes de guardar se hace copia de seguridad de `face.fpk`.
+
+## 7. Estudio de texturas
+Lista de texturas, tira de miniaturas, canales RGBA/RGB/R/G/B/A en bruto (sin interpretar), control antes/después, **exportar PNG** e **importar PNG en una copia** (solo del mismo tamaño; el original queda intacto). *Confirmado en el juego: una textura importada aparece.* Reescribir añade un ligero ruido de compresión.
+
+## 8. Estudio de miniface
+El miniface es la imagen pequeña del jugador (alineación, ficha). Elige una foto, ajusta zoom y desplazamiento y guarda `player_<ID>.dds` (256×256, DXT5); el anterior se guarda como `.backup`. *Formato, ruta y transparencia confirmados en el juego.* En un mod: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Assets, proyectos, equipos
+**Assets**: explora caras y peinados (búsqueda, categorías, filtro de color, favoritos). **Proyectos**: guardado con versiones, archivos. **Asignar equipo …**: ID y nombre los escribes tú; al exportar puede crearse una carpeta por equipo.
+
+## 10. Exportar
+Carpeta o ZIP, con una disposición (A a D). Antes de cada exportación, la **comprobación** revisa caras dañadas, texturas ausentes, IDs duplicados o inválidos y destinos existentes: los **errores** detienen, los **avisos** preguntan; un destino sustituido se conserva como carpeta `.backup`. Después **tú** copias la carpeta al mod del juego, p. ej. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, y sales y vuelves a abrir la pantalla del jugador.
+
+## 11. Actualizaciones
+**Ajustes → Actualizaciones**: buscar, instalar desde la web o desde un ZIP; copia de seguridad antes de instalar y restauración posible. Es una beta: guarda copias de tus caras importantes.
+
+## 12. Si algo falla
+Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: corrección automática/pincel. Peinado: elige otro en Assets. Ojos: pasos pequeños + vista 3D. Exportación detenida: resuelve la lista de la comprobación. Nada cambia en el juego: ¿carpeta de mod correcta? ¿ID correcto? Reabre la pantalla del jugador.
+
+## 13. Qué está verificado en el juego (0.66.0b1, una cara)
+**Confirmado**: ejes de ojos X e Y, importación de texturas, archivo de miniface. **Probado, no verificado en el juego**: el resto. **Aún no**: espejo de pelo.

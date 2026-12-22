@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: přeskočeno (žádný soubor info, pouze obličeje vytvořené ve FaceForge)",
   "bp_cancelled": "{id}: zrušeno",
   "bp_summary": "Hotovo: {ok} použito ({warn} s poznámkou), {skipped} přeskočeno, {error} chyb.",
-  "bp_undone": "Obnovují se předchozí hodnoty …"
+  "bp_undone": "Obnovují se předchozí hodnoty …",
+  "tut_btn": "Návod",
+  "tut_title": "Návod pro začátečníky",
+  "tut_missing": "Pro tento jazyk nebyl nalezen žádný návod."
 }

@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: omis (fără fișier info, doar fețe create cu FaceForge)",
   "bp_cancelled": "{id}: anulat",
   "bp_summary": "Gata: {ok} aplicate ({warn} cu observație), {skipped} omise, {error} erori.",
-  "bp_undone": "Se restabilesc valorile anterioare …"
+  "bp_undone": "Se restabilesc valorile anterioare …",
+  "tut_btn": "Tutorial",
+  "tut_title": "Tutorial pentru începători",
+  "tut_missing": "Nu a fost găsit niciun tutorial pentru această limbă."
 }

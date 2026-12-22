@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: saltato (nessun file info, solo volti creati con FaceForge)",
   "bp_cancelled": "{id}: annullato",
   "bp_summary": "Fatto: {ok} applicati ({warn} con avviso), {skipped} saltati, {error} errori.",
-  "bp_undone": "Ripristino dei valori precedenti …"
+  "bp_undone": "Ripristino dei valori precedenti …",
+  "tut_btn": "Tutorial",
+  "tut_title": "Tutorial per principianti",
+  "tut_missing": "Nessun tutorial trovato per questa lingua."
 }

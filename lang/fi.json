@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: ohitettu (ei info-tiedostoa, vain FaceForgella luodut kasvot)",
   "bp_cancelled": "{id}: peruttu",
   "bp_summary": "Valmis: {ok} käytetty ({warn} huomautuksella), {skipped} ohitettu, {error} virhettä.",
-  "bp_undone": "Palautetaan aiemmat arvot …"
+  "bp_undone": "Palautetaan aiemmat arvot …",
+  "tut_btn": "Opas",
+  "tut_title": "Opas aloittelijoille",
+  "tut_missing": "Tälle kielelle ei löytynyt opasta."
 }

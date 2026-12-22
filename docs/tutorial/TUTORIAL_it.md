@@ -1,0 +1,54 @@
+# Rappelz96 FaceandMore CreationTool – Tutorial per principianti
+
+> Traduzione dell'assistente, non verificata da madrelingua. Versione di riferimento: [TUTORIAL_en.md](TUTORIAL_en.md). Stato descritto: **0.66.0b1 (beta)**.
+
+Il programma crea volti per PES 2021 / Football Life (Windows) a partire da foto.
+
+> **Importante**: servono le **tue cartelle di volti PES** (volti e acconciature). File di gioco, `Player.bin` e foto non sono inclusi. Il programma **non tocca mai la cartella del gioco**: i volti finiti li copi tu. Fai prima un backup.
+
+## 1. Installazione
+1. Scarica il pacchetto Windows completo da **Releases** su GitHub ed estrai **l'intera cartella** in un percorso scrivibile (non in «Programmi»).
+2. Avvia `Rappelz96-FaceandMoreCreationTool.exe` o `Start_FaceForge.bat`. Python non serve.
+3. Per una nuova beta usa una **cartella nuova**.
+
+## 2. Primo avvio
+Apri **Impostazioni**; la procedura guidata imposta tutto: cartelle dei volti, **cartella di output**, `Player.bin` (facoltativo), pacchetti di volti (più ce ne sono, migliori i suggerimenti), prestazioni (CPU/GPU), lingua e tema (anche **Cyber Blue**). La **home** mostra volti e progetti recenti, ultime esportazioni e una diagnosi.
+
+## 3. Creare un volto da una foto
+1. Pagina **Foto**: trascina le foto nell'elenco.
+2. Inserisci l'**ID giocatore** (nome della cartella) e il nome.
+3. Foto buona: frontale, luce uniforme, volto grande, bocca chiusa. Aiutano anche foto di profilo.
+4. **Guide** sulla foto: ovale, linea degli occhi, asse centrale, terzi; viene mostrata l'inclinazione.
+5. Avvia **Crea** o **Crea tutto**; si vedono avanzamento e tempo residuo.
+6. Alla fine l'elenco degli **avvisi** (bocca aperta, acconciatura incerta…) mostra cosa non corrisponde ancora alla foto.
+I volti sono nella cartella di output (una cartella per ID). **Carica cartella di output …** li riporta nell'elenco.
+
+## 4. Ritocco (editor)
+Clic destro su un volto → ritocco. Cursori di **colore** e **forma**; **prima/dopo**; i valori sono **sempre assoluti rispetto all'originale** (nulla si somma; tutto a zero = originale). **Profili** riutilizzabili; **Applica profilo alla selezione …** (clic destro, più volti) con avanzamento, rapporto e **Annulla**. Pennello di ritocco, correzione automatica delle macchie, uniformità del tono della pelle. Controlla gli **occhi** dopo modifiche di forma.
+
+## 5. Finestra 3D
+Tasto sinistro: ruota; destro: sposta; rotella: zoom. Viste (fronte/sinistra/destra/alto) in alto a destra, barra degli strumenti in basso. La casella di confronto mostra lo stato salvato. Parti separate (cuoio capelluto, capelli, barba). **Regola capelli / barba**: piccole correzioni limitate (±5 mm, 95–105 %, ±5°). Pennello di scultura: **Salva copia**; l'originale non viene sovrascritto.
+
+## 6. Gli occhi
+**Altezza (X)**: positivo = **su**; **profondità (Y)**: positivo = **indietro** – *confermati nel gioco*. **Distanza (Z)**: opposta per ciascun occhio – *dedotta da immagini*. Un passo di 0,005 è già ben visibile; collega, specchio, media, annulla/ripeti (Ctrl+Z / Ctrl+Y), diagnosi e finestra **vista 3D** con cinque viste. Prima di salvare viene creato un backup di `face.fpk`.
+
+## 7. Studio texture
+Elenco delle texture, striscia di miniature, canali RGBA/RGB/R/G/B/A grezzi (senza interpretazione), cursore prima/dopo, **esporta PNG** e **importa PNG in una copia** (solo stessa dimensione; l'originale resta intatto). *Confermato nel gioco: una texture importata compare.* La riscrittura aggiunge un lieve rumore di compressione.
+
+## 8. Studio miniface
+Il miniface è la piccola immagine del giocatore (formazione, scheda). Scegli una foto, regola zoom e spostamento e salva `player_<ID>.dds` (256×256, DXT5); il precedente diventa `.backup`. *Formato, percorso e trasparenza confermati nel gioco.* In una mod: `common\render\symbol\player\<ID>.dds`.
+
+## 9. Asset, progetti, squadre
+**Asset**: sfoglia volti e acconciature (ricerca, categorie, filtro colore, preferiti). **Progetti**: salvataggio con versioni, archivi. **Assegna squadra …**: ID e nome li inserisci tu; all'esportazione può nascere una cartella per squadra.
+
+## 10. Esportazione
+Cartella o ZIP, con un layout (da A a D). Prima di ogni esportazione il **controllo** verifica volti danneggiati, texture mancanti, ID doppi o non validi e destinazioni esistenti: gli **errori** bloccano, gli **avvisi** chiedono conferma; una destinazione sostituita resta come cartella `.backup`. Poi **tu** copi la cartella nella mod del gioco, ad es. `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`, ed esci e riapri la schermata del giocatore.
+
+## 11. Aggiornamenti
+**Impostazioni → Aggiornamenti**: cerca, installa dal web o da ZIP; backup prima dell'installazione, ripristino possibile. È una beta: salva i volti importanti.
+
+## 12. Se qualcosa non va
+Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: correzione automatica/pennello. Acconciatura: altra scelta in Asset. Occhi: passi piccoli + vista 3D. Esportazione bloccata: risolvi l'elenco del controllo. Nel gioco non cambia nulla: cartella mod giusta? ID giusto? Riapri la schermata del giocatore.
+
+## 13. Cosa è verificato nel gioco (0.66.0b1, un volto)
+**Confermato**: assi degli occhi X e Y, importazione texture, file miniface. **Testato, non verificato nel gioco**: il resto. **Non ancora**: specchio dei capelli.

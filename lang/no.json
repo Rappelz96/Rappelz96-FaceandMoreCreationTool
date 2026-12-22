@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: hoppet over (ingen info-fil, bare ansikter laget med FaceForge)",
   "bp_cancelled": "{id}: avbrutt",
   "bp_summary": "Ferdig: {ok} brukt ({warn} med merknad), {skipped} hoppet over, {error} feil.",
-  "bp_undone": "Forrige verdier gjenopprettes …"
+  "bp_undone": "Forrige verdier gjenopprettes …",
+  "tut_btn": "Veiledning",
+  "tut_title": "Veiledning for nybegynnere",
+  "tut_missing": "Fant ingen veiledning for dette språket."
 }

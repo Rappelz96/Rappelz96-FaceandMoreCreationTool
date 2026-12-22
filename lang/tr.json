@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: atlandı (info dosyası yok, yalnızca FaceForge ile oluşturulan yüzler)",
   "bp_cancelled": "{id}: iptal edildi",
   "bp_summary": "Bitti: {ok} uygulandı ({warn} notlu), {skipped} atlandı, {error} hata.",
-  "bp_undone": "Önceki değerler geri yükleniyor …"
+  "bp_undone": "Önceki değerler geri yükleniyor …",
+  "tut_btn": "Eğitim",
+  "tut_title": "Yeni başlayanlar için eğitim",
+  "tut_missing": "Bu dil için eğitim bulunamadı."
 }

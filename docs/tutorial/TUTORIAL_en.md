@@ -1,7 +1,7 @@
-# FaceForge – Beginner's tutorial
+# Rappelz96 FaceandMore CreationTool – Beginner's tutorial
 
 **Rappelz96 FaceandMore CreationTool** builds faces for PES 2021 / Football Life (Windows) from photos. This tutorial takes you from installation to a finished face in the game. It describes version **0.66.0b1 (beta)**.
-German: [TUTORIAL.md](TUTORIAL.md)
+German: [TUTORIAL_de.md](TUTORIAL_de.md)
 
 > **Please note**
 > - The program needs **your own PES face folders** (faces and hairstyles). Game files, `Player.bin` and player photos are not included.

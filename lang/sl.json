@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: preskočeno (ni datoteke info, samo obrazi, ustvarjeni s FaceForge)",
   "bp_cancelled": "{id}: preklicano",
   "bp_summary": "Končano: {ok} uporabljenih ({warn} z opombo), {skipped} preskočenih, {error} napak.",
-  "bp_undone": "Obnavljajo se prejšnje vrednosti …"
+  "bp_undone": "Obnavljajo se prejšnje vrednosti …",
+  "tut_btn": "Navodila",
+  "tut_title": "Navodila za začetnike",
+  "tut_missing": "Za ta jezik ni bilo najdenih navodil."
 }

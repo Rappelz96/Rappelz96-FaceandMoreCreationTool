@@ -775,5 +775,8 @@
   "bp_no_info": "{id}: preskočeno (nema info datoteke, samo lica izrađena s FaceForgeom)",
   "bp_cancelled": "{id}: prekinuto",
   "bp_summary": "Gotovo: {ok} primijenjeno ({warn} s napomenom), {skipped} preskočeno, {error} pogrešaka.",
-  "bp_undone": "Vraćaju se prethodne vrijednosti …"
+  "bp_undone": "Vraćaju se prethodne vrijednosti …",
+  "tut_btn": "Vodič",
+  "tut_title": "Vodič za početnike",
+  "tut_missing": "Za ovaj jezik nije pronađen vodič."
 }
