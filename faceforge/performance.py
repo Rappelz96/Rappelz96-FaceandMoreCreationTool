@@ -5,7 +5,8 @@ import time
 
 
 DEFAULTS = dict(mode='auto', cpu_threads=0, cache_mb=256, gpu_memory_mb=0,
-                energy_saving=False, background=True, animations=True, monitor=False)
+                energy_saving=False, background=True, animations=True, monitor=False, view_quality='best')
+VIEW_QUALITIES = ('fast', 'balanced', 'best')   # 3D view: quick pictures / a sharper one after the pause / the sharpest, in steps
 _auto_choices = {}
 _last_backend = '—'
 GPU_PROVIDERS = ('CUDAExecutionProvider', 'DmlExecutionProvider', 'ROCMExecutionProvider')
@@ -15,12 +16,19 @@ def options(values=None):
     cfg = dict(DEFAULTS, **(values or {}))
     if cfg['mode'] not in ('auto', 'cpu', 'gpu'):
         cfg['mode'] = 'auto'
+    if cfg['view_quality'] not in VIEW_QUALITIES:
+        cfg['view_quality'] = DEFAULTS['view_quality']
     for key, minimum, maximum in (('cpu_threads', 0, 64), ('cache_mb', 32, 4096), ('gpu_memory_mb', 0, 65536)):
         try:
             cfg[key] = max(minimum, min(maximum, int(cfg[key])))
         except (TypeError, ValueError):
             cfg[key] = DEFAULTS[key]
     return cfg
+
+
+def apply(cfg):
+    """Make the performance settings the ones of this process too (the 3D views read them from the environment)."""
+    os.environ.update(environment(cfg))
 
 
 def environment(cfg):

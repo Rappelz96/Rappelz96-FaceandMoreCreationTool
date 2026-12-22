@@ -5,4 +5,5 @@ Pillow==12.3.0
 opencv-contrib-python==5.1.0.95
 onnxruntime==1.32.0
 
+moderngl==5.13.0   # optional: graphics-card rasterizer of the 3D views (the CPU is used without it)
 packaging>=24.0,<27

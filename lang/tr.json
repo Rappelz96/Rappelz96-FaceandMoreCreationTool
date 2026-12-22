@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Yüzün orta üçte biri",
   "cmp_m_third_low": "Yüzün alt üçte biri",
   "cmp_m_half_r": "Yüzün sağ yarısı",
-  "cmp_m_half_l": "Yüzün sol yarısı"
+  "cmp_m_half_l": "Yüzün sol yarısı",
+  "tp_cmd_warmer": "cilt daha sıcak",
+  "tp_cmd_cooler": "cilt daha soğuk",
+  "tp_cmd_ears_bigger": "kulaklar daha büyük",
+  "tp_cmd_mouth_wider": "ağız daha geniş",
+  "tp_cmd_mouth_narrower": "ağız daha dar",
+  "tp_cmd_eyes_closer": "gözler daha yakın",
+  "tp_cmd_eyes_apart": "gözler daha uzak",
+  "tp_cmd_match_skin": "cildi eşitle",
+  "tp_cmd_auto_fit": "saçı uyarla|sakalı uyarla",
+  "tp_cmd_compare": "fotoğrafı karşılaştır",
+  "tp_cmd_hair_swap": "saçı değiştir",
+  "sm_photo": "Fotoğraftaki ten rengi örnek olsun",
+  "perf_view_quality": "3B görünüm",
+  "perf_view_fast": "Hızlı (akıcı, daha az keskin)",
+  "perf_view_balanced": "Dengeli (döndürdükten sonra daha keskin)",
+  "perf_view_best": "En yüksek kalite (aşamalı)"
 }

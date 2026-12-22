@@ -14,8 +14,14 @@ LOG = logging.getLogger(__name__)
 ADJUST_DEFAULTS = dict(dx=0.0, dy=0.0, dz=0.0, scale=100.0, turn_x=0.0, turn_y=0.0)
 
 
-SHARP_STAGES, SHARP_MAX = (1.25, 2.0), 1600   # a resting view is drawn again in the background, this many times larger than shown
-                                              # (scaled down to the screen), one stage after the other, at most SHARP_MAX px
+# 3D view quality (Settings > Performance): drawing size while turning, the sizes (times the screen size) a resting view is
+# drawn again in the background, one after the other and scaled down, and the largest size in pixels
+VIEW_PROFILES = {'fast': (256, (), 1024), 'balanced': (384, (1.25,), 1280), 'best': (384, (1.25, 2.0), 1600)}
+
+
+def view_profile():
+    from . import performance
+    return VIEW_PROFILES[performance.current_options()['view_quality']]
 
 
 class Workspace:
@@ -893,7 +899,7 @@ class Workspace:
                     self.capture_button.configure(state='disabled')
                     self.status.configure(text=f"{self.t('ed_preview_error')} {error}")
             self.future = None
-            if not self.dirty and not self.dragging and self.sharp_stage < len(SHARP_STAGES) and self.scene is not None \
+            if not self.dirty and not self.dragging and self.sharp_stage < len(view_profile()[1]) and self.scene is not None \
                     and not self.turntable.get():
                 self.dirty = self.sharp_next = True         # nothing changed: draw the view again, sharper
             if self.turntable.get() and self.scene is not None:
@@ -902,9 +908,10 @@ class Workspace:
         if self.dirty and self.future is None:
             self.dirty = False
             shown = max(128, min(self.canvas.winfo_width(), self.canvas.winfo_height()))
-            size = max(128, min(384 if self.dragging else 512, shown))
+            drag_size, stages, size_cap = view_profile()
+            size = max(128, min(drag_size if self.dragging else 512, shown))
             if self.sharp_next:                  # larger than the screen, scaled down: smooth edges and fine texture
-                size = min(int(shown * SHARP_STAGES[self.sharp_stage]), SHARP_MAX)
+                size = min(int(shown * stages[min(self.sharp_stage, len(stages) - 1)]), size_cap)
                 self.sharp_stage += 1
                 self.sharp_next = False
             self.status.configure(text=self.t('working'))

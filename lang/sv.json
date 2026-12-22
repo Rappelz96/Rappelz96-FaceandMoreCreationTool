@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Ansiktets mellersta tredjedel",
   "cmp_m_third_low": "Ansiktets nedre tredjedel",
   "cmp_m_half_r": "Ansiktets högra halva",
-  "cmp_m_half_l": "Ansiktets vänstra halva"
+  "cmp_m_half_l": "Ansiktets vänstra halva",
+  "tp_cmd_warmer": "hud varmare",
+  "tp_cmd_cooler": "hud svalare",
+  "tp_cmd_ears_bigger": "öron större",
+  "tp_cmd_mouth_wider": "mun bredare",
+  "tp_cmd_mouth_narrower": "mun smalare",
+  "tp_cmd_eyes_closer": "ögon närmare",
+  "tp_cmd_eyes_apart": "ögon längre isär",
+  "tp_cmd_match_skin": "anpassa huden",
+  "tp_cmd_auto_fit": "anpassa hår|anpassa skägg",
+  "tp_cmd_compare": "jämför foto",
+  "tp_cmd_hair_swap": "byt hår",
+  "sm_photo": "Fotots hudton som förebild",
+  "perf_view_quality": "3D-vy",
+  "perf_view_fast": "Snabb (flytande, mindre skarp)",
+  "perf_view_balanced": "Balanserad (skarpare efter vridning)",
+  "perf_view_best": "Högsta kvalitet (i steg)"
 }

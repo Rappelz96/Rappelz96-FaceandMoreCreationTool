@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Näo keskmine kolmandik",
   "cmp_m_third_low": "Näo alumine kolmandik",
   "cmp_m_half_r": "Näo parem pool",
-  "cmp_m_half_l": "Näo vasak pool"
+  "cmp_m_half_l": "Näo vasak pool",
+  "tp_cmd_warmer": "nahk soojem",
+  "tp_cmd_cooler": "nahk jahedam",
+  "tp_cmd_ears_bigger": "kõrvad suuremad",
+  "tp_cmd_mouth_wider": "suu laiem",
+  "tp_cmd_mouth_narrower": "suu kitsam",
+  "tp_cmd_eyes_closer": "silmad lähemale",
+  "tp_cmd_eyes_apart": "silmad kaugemale",
+  "tp_cmd_match_skin": "ühtlusta nahk",
+  "tp_cmd_auto_fit": "sobita juuksed|sobita habe",
+  "tp_cmd_compare": "võrdle fotot",
+  "tp_cmd_hair_swap": "vaheta juuksed",
+  "sm_photo": "Foto nahatoon eeskujuks",
+  "perf_view_quality": "3D-vaade",
+  "perf_view_fast": "Kiire (sujuv, vähem terav)",
+  "perf_view_balanced": "Tasakaalustatud (pärast pööramist teravam)",
+  "perf_view_best": "Parim kvaliteet (etappidena)"
 }

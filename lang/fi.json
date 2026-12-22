@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Kasvojen keskikolmannes",
   "cmp_m_third_low": "Kasvojen alakolmannes",
   "cmp_m_half_r": "Kasvojen oikea puoli",
-  "cmp_m_half_l": "Kasvojen vasen puoli"
+  "cmp_m_half_l": "Kasvojen vasen puoli",
+  "tp_cmd_warmer": "iho lämpimämpi",
+  "tp_cmd_cooler": "iho viileämpi",
+  "tp_cmd_ears_bigger": "korvat isommat",
+  "tp_cmd_mouth_wider": "suu leveämpi",
+  "tp_cmd_mouth_narrower": "suu kapeampi",
+  "tp_cmd_eyes_closer": "silmät lähemmäs",
+  "tp_cmd_eyes_apart": "silmät kauemmas",
+  "tp_cmd_match_skin": "sovita iho",
+  "tp_cmd_auto_fit": "sovita hiukset|sovita parta",
+  "tp_cmd_compare": "vertaa kuvaa",
+  "tp_cmd_hair_swap": "vaihda hiukset",
+  "sm_photo": "Kuvan ihonsävy esikuvaksi",
+  "perf_view_quality": "3D-näkymä",
+  "perf_view_fast": "Nopea (sujuva, vähemmän terävä)",
+  "perf_view_balanced": "Tasapainoinen (kääntämisen jälkeen terävämpi)",
+  "perf_view_best": "Paras laatu (vaiheittain)"
 }

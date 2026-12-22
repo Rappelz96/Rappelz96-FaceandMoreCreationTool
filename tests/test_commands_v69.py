@@ -55,5 +55,35 @@ class PhotoToneTests(unittest.TestCase):
         self.assertIn('photo', info)
 
 
+class ViewQualityTests(unittest.TestCase):
+    def test_options_and_profiles(self):
+        from faceforge import performance, workspace
+        self.assertEqual(performance.options({'view_quality': 'nonsense'})['view_quality'], 'best')
+        self.assertEqual(set(workspace.VIEW_PROFILES), set(performance.VIEW_QUALITIES))
+        fast, best = workspace.VIEW_PROFILES['fast'], workspace.VIEW_PROFILES['best']
+        self.assertEqual(fast[1], ())
+        self.assertGreater(len(best[1]), 1)
+        self.assertGreater(best[2], fast[2])
+
+    def test_gpu_rasterizer_gives_the_same_picture_or_steps_aside(self):
+        import os
+        from faceforge import gpu_raster, raster
+        tri = np.array([[[10, 10], [100, 10], [10, 100]], [[20, 20], [120, 30], [60, 120]]], float)
+        depth = np.array([[1, 1, 1], [0.5, 0.5, 0.5]], float)
+        cpu = raster.rasterize(tri, 128, 128, depth)
+        got = gpu_raster.rasterize(tri, 128, 128, depth)
+        if got is None:
+            self.skipTest('no graphics card context here')
+        ids, bary, z = got
+        self.assertGreater(float((ids == cpu[0]).mean()), 0.99)
+        self.assertLess(float(np.abs(bary - cpu[1]).mean()), 0.01)
+        old = os.environ.get('FACEFORGE_GPU')
+        os.environ['FACEFORGE_GPU'] = '0'
+        try:
+            self.assertIsNone(gpu_raster.rasterize(tri, 128, 128, depth))
+        finally:
+            os.environ.pop('FACEFORGE_GPU') if old is None else os.environ.__setitem__('FACEFORGE_GPU', old)
+
+
 if __name__ == '__main__':
     unittest.main()

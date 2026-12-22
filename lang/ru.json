@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Средняя треть лица",
   "cmp_m_third_low": "Нижняя треть лица",
   "cmp_m_half_r": "Правая половина лица",
-  "cmp_m_half_l": "Левая половина лица"
+  "cmp_m_half_l": "Левая половина лица",
+  "tp_cmd_warmer": "кожа теплее",
+  "tp_cmd_cooler": "кожа холоднее",
+  "tp_cmd_ears_bigger": "уши больше",
+  "tp_cmd_mouth_wider": "рот шире",
+  "tp_cmd_mouth_narrower": "рот уже",
+  "tp_cmd_eyes_closer": "глаза ближе",
+  "tp_cmd_eyes_apart": "глаза дальше",
+  "tp_cmd_match_skin": "выровнять кожу",
+  "tp_cmd_auto_fit": "подогнать волосы|подогнать бороду",
+  "tp_cmd_compare": "сравнить фото",
+  "tp_cmd_hair_swap": "поменять волосы",
+  "sm_photo": "Тон кожи с фото как образец",
+  "perf_view_quality": "3D-вид",
+  "perf_view_fast": "Быстро (плавно, менее чётко)",
+  "perf_view_balanced": "Сбалансированно (чётче после вращения)",
+  "perf_view_best": "Высшее качество (поэтапно)"
 }

@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Ansiktets midtre tredjedel",
   "cmp_m_third_low": "Ansiktets nederste tredjedel",
   "cmp_m_half_r": "Ansiktets høyre halvdel",
-  "cmp_m_half_l": "Ansiktets venstre halvdel"
+  "cmp_m_half_l": "Ansiktets venstre halvdel",
+  "tp_cmd_warmer": "hud varmere",
+  "tp_cmd_cooler": "hud kjøligere",
+  "tp_cmd_ears_bigger": "ører større",
+  "tp_cmd_mouth_wider": "munn bredere",
+  "tp_cmd_mouth_narrower": "munn smalere",
+  "tp_cmd_eyes_closer": "øyne nærmere",
+  "tp_cmd_eyes_apart": "øyne lenger fra hverandre",
+  "tp_cmd_match_skin": "tilpass hud",
+  "tp_cmd_auto_fit": "tilpass hår|tilpass skjegg",
+  "tp_cmd_compare": "sammenlign bilde",
+  "tp_cmd_hair_swap": "bytt hår",
+  "sm_photo": "Bildets hudtone som forbilde",
+  "perf_view_quality": "3D-visning",
+  "perf_view_fast": "Rask (flytende, mindre skarp)",
+  "perf_view_balanced": "Balansert (skarpere etter dreiing)",
+  "perf_view_best": "Høyeste kvalitet (i trinn)"
 }

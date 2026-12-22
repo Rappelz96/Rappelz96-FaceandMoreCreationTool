@@ -74,6 +74,8 @@ class App:
     def __init__(self, root):
         self.root = root
         self.cfg = load_settings()
+        from faceforge import performance
+        performance.apply(self.cfg.get('performance'))          # the 3D views read the quality and GPU settings from here
         self.players = {}
         self.rows = {}          # tree item -> {'photo','id','name','status'}
         self.q = queue.Queue()
@@ -1071,6 +1073,8 @@ class App:
         self.cfg['face_packs']['active_limit'] = bounded_integer(self.pack_limit_var.get(), 0, 0, 9999)
         self.cfg['face_packs']['scan_minutes'] = bounded_integer(self.pack_interval_var.get(), 5, 1, 60)
         self.cfg['performance'] = self.performance_panel.values()
+        from faceforge import performance
+        performance.apply(self.cfg['performance'])
         from faceforge.ui_style import normalize_window_size
         for key, variable in self.window_vars.items():
             self.cfg[key] = normalize_window_size(self.window_labels.get(variable.get(), variable.get()))

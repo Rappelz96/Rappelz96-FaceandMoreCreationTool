@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Az arc középső harmada",
   "cmp_m_third_low": "Az arc alsó harmada",
   "cmp_m_half_r": "Az arc jobb fele",
-  "cmp_m_half_l": "Az arc bal fele"
+  "cmp_m_half_l": "Az arc bal fele",
+  "tp_cmd_warmer": "bőr melegebb",
+  "tp_cmd_cooler": "bőr hidegebb",
+  "tp_cmd_ears_bigger": "fülek nagyobbak",
+  "tp_cmd_mouth_wider": "száj szélesebb",
+  "tp_cmd_mouth_narrower": "száj keskenyebb",
+  "tp_cmd_eyes_closer": "szemek közelebb",
+  "tp_cmd_eyes_apart": "szemek távolabb",
+  "tp_cmd_match_skin": "bőr igazítása",
+  "tp_cmd_auto_fit": "haj igazítása|szakáll igazítása",
+  "tp_cmd_compare": "fotó összehasonlítása",
+  "tp_cmd_hair_swap": "haj cseréje",
+  "sm_photo": "A fotó bőrtónusa mintaként",
+  "perf_view_quality": "3D nézet",
+  "perf_view_fast": "Gyors (folyamatos, kevésbé éles)",
+  "perf_view_balanced": "Kiegyensúlyozott (forgatás után élesebb)",
+  "perf_view_best": "Legjobb minőség (lépésenként)"
 }

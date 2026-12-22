@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Sejas vidējā trešdaļa",
   "cmp_m_third_low": "Sejas apakšējā trešdaļa",
   "cmp_m_half_r": "Sejas labā puse",
-  "cmp_m_half_l": "Sejas kreisā puse"
+  "cmp_m_half_l": "Sejas kreisā puse",
+  "tp_cmd_warmer": "āda siltāka",
+  "tp_cmd_cooler": "āda vēsāka",
+  "tp_cmd_ears_bigger": "ausis lielākas",
+  "tp_cmd_mouth_wider": "mute platāka",
+  "tp_cmd_mouth_narrower": "mute šaurāka",
+  "tp_cmd_eyes_closer": "acis tuvāk",
+  "tp_cmd_eyes_apart": "acis tālāk",
+  "tp_cmd_match_skin": "saskaņot ādu",
+  "tp_cmd_auto_fit": "pielāgot matus|pielāgot bārdu",
+  "tp_cmd_compare": "salīdzināt foto",
+  "tp_cmd_hair_swap": "nomainīt matus",
+  "sm_photo": "Foto ādas tonis kā paraugs",
+  "perf_view_quality": "3D skats",
+  "perf_view_fast": "Ātrs (plūstošs, mazāk skaidrs)",
+  "perf_view_balanced": "Sabalansēts (pēc pagriešanas skaidrāks)",
+  "perf_view_best": "Augstākā kvalitāte (pa posmiem)"
 }

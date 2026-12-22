@@ -27,6 +27,11 @@ class SettingsPanel(ttk.LabelFrame):
             variable = tk.BooleanVar(value=self.cfg[key])
             self.variables[key] = variable
             ttk.Checkbutton(self, text=self.t('perf_' + key), variable=variable).grid(row=4 + index // 2, column=index % 2, sticky='w')
+        self.qualities = {self.t('perf_view_' + name): name for name in performance.VIEW_QUALITIES}
+        self.quality = tk.StringVar(value=self.t('perf_view_' + self.cfg['view_quality']))
+        ttk.Label(self, text=self.t('perf_view_quality')).grid(row=8, column=0, sticky='w', pady=(6, 0))
+        ttk.Combobox(self, values=list(self.qualities), textvariable=self.quality, state='readonly',
+                     width=40).grid(row=8, column=1, columnspan=2, sticky='w', padx=8, pady=(6, 0))
         self.hardware_text = ttk.Label(self, text=self.t('perf_detecting'), wraplength=680, justify='left', style='Hint.TLabel')
         self.hardware_text.grid(row=6, column=0, columnspan=3, sticky='w', pady=6)
         self.monitor_text = ttk.Label(self, font=('Segoe UI Semibold', 10))
@@ -45,6 +50,7 @@ class SettingsPanel(ttk.LabelFrame):
     def values(self):
         values = {key: variable.get() for key, variable in self.variables.items()}
         values['mode'] = self.modes.get(self.mode.get(), 'auto')
+        values['view_quality'] = self.qualities.get(self.quality.get(), 'best')
         return performance.options(values)
 
     def poll(self):

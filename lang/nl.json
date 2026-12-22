@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Middelste derde van het gezicht",
   "cmp_m_third_low": "Onderste derde van het gezicht",
   "cmp_m_half_r": "Rechterhelft van het gezicht",
-  "cmp_m_half_l": "Linkerhelft van het gezicht"
+  "cmp_m_half_l": "Linkerhelft van het gezicht",
+  "tp_cmd_warmer": "huid warmer",
+  "tp_cmd_cooler": "huid koeler",
+  "tp_cmd_ears_bigger": "oren groter",
+  "tp_cmd_mouth_wider": "mond breder",
+  "tp_cmd_mouth_narrower": "mond smaller",
+  "tp_cmd_eyes_closer": "ogen dichter",
+  "tp_cmd_eyes_apart": "ogen verder uit elkaar",
+  "tp_cmd_match_skin": "huid afstemmen",
+  "tp_cmd_auto_fit": "haar aanpassen|baard aanpassen",
+  "tp_cmd_compare": "foto vergelijken",
+  "tp_cmd_hair_swap": "haar wisselen",
+  "sm_photo": "Huidtint van de foto als voorbeeld",
+  "perf_view_quality": "3D-weergave",
+  "perf_view_fast": "Snel (vloeiend, minder scherp)",
+  "perf_view_balanced": "Gebalanceerd (scherper na het draaien)",
+  "perf_view_best": "Hoogste kwaliteit (in stappen)"
 }

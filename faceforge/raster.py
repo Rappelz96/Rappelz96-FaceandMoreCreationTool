@@ -74,6 +74,10 @@ def rasterize_view(tri, width, height, depth=None, min_depth=None):
     """
     if depth is None:
         return rasterize(tri, width, height, depth, min_depth)
+    from . import gpu_raster
+    drawn = gpu_raster.rasterize(tri, width, height, depth, min_depth)     # the graphics card, when there is one
+    if drawn is not None:
+        return drawn
     tri = np.asarray(tri, np.float64)
     depth = np.asarray(depth, np.float64)
     lo = np.clip(np.floor(tri.min(1)).astype(int), 0, (width, height))

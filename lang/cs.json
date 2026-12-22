@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Střední třetina obličeje",
   "cmp_m_third_low": "Dolní třetina obličeje",
   "cmp_m_half_r": "Pravá polovina obličeje",
-  "cmp_m_half_l": "Levá polovina obličeje"
+  "cmp_m_half_l": "Levá polovina obličeje",
+  "tp_cmd_warmer": "pleť teplejší",
+  "tp_cmd_cooler": "pleť chladnější",
+  "tp_cmd_ears_bigger": "uši větší",
+  "tp_cmd_mouth_wider": "ústa širší",
+  "tp_cmd_mouth_narrower": "ústa užší",
+  "tp_cmd_eyes_closer": "oči blíž",
+  "tp_cmd_eyes_apart": "oči dál od sebe",
+  "tp_cmd_match_skin": "sladit pleť",
+  "tp_cmd_auto_fit": "přizpůsobit vlasy|přizpůsobit vousy",
+  "tp_cmd_compare": "porovnat foto",
+  "tp_cmd_hair_swap": "vyměnit vlasy",
+  "sm_photo": "Odstín pleti z fotografie jako vzor",
+  "perf_view_quality": "3D zobrazení",
+  "perf_view_fast": "Rychlé (plynulé, méně ostré)",
+  "perf_view_balanced": "Vyvážené (po otočení ostřejší)",
+  "perf_view_best": "Nejvyšší kvalita (po krocích)"
 }

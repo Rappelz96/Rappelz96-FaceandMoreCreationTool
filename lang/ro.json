@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Treimea mijlocie a feței",
   "cmp_m_third_low": "Treimea inferioară a feței",
   "cmp_m_half_r": "Jumătatea dreaptă a feței",
-  "cmp_m_half_l": "Jumătatea stângă a feței"
+  "cmp_m_half_l": "Jumătatea stângă a feței",
+  "tp_cmd_warmer": "piele mai caldă",
+  "tp_cmd_cooler": "piele mai rece",
+  "tp_cmd_ears_bigger": "urechi mai mari",
+  "tp_cmd_mouth_wider": "gură mai lată",
+  "tp_cmd_mouth_narrower": "gură mai îngustă",
+  "tp_cmd_eyes_closer": "ochi mai aproape",
+  "tp_cmd_eyes_apart": "ochi mai departe",
+  "tp_cmd_match_skin": "potrivește pielea",
+  "tp_cmd_auto_fit": "potrivește părul|potrivește barba",
+  "tp_cmd_compare": "compară fotografia",
+  "tp_cmd_hair_swap": "schimbă părul",
+  "sm_photo": "Tonul pielii din fotografie ca model",
+  "perf_view_quality": "Vizualizare 3D",
+  "perf_view_fast": "Rapid (fluid, mai puțin clar)",
+  "perf_view_balanced": "Echilibrat (mai clar după rotire)",
+  "perf_view_best": "Calitate maximă (pe etape)"
 }

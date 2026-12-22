@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Środkowa trzecia część twarzy",
   "cmp_m_third_low": "Dolna trzecia część twarzy",
   "cmp_m_half_r": "Prawa połowa twarzy",
-  "cmp_m_half_l": "Lewa połowa twarzy"
+  "cmp_m_half_l": "Lewa połowa twarzy",
+  "tp_cmd_warmer": "skóra cieplejsza",
+  "tp_cmd_cooler": "skóra chłodniejsza",
+  "tp_cmd_ears_bigger": "uszy większe",
+  "tp_cmd_mouth_wider": "usta szersze",
+  "tp_cmd_mouth_narrower": "usta węższe",
+  "tp_cmd_eyes_closer": "oczy bliżej",
+  "tp_cmd_eyes_apart": "oczy dalej",
+  "tp_cmd_match_skin": "dopasuj skórę",
+  "tp_cmd_auto_fit": "dopasuj włosy|dopasuj brodę",
+  "tp_cmd_compare": "porównaj zdjęcie",
+  "tp_cmd_hair_swap": "zamień włosy",
+  "sm_photo": "Odcień skóry ze zdjęcia jako wzór",
+  "perf_view_quality": "Widok 3D",
+  "perf_view_fast": "Szybki (płynny, mniej ostry)",
+  "perf_view_balanced": "Zrównoważony (ostrzejszy po obrocie)",
+  "perf_view_best": "Najwyższa jakość (etapami)"
 }

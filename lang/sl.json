@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Srednja tretjina obraza",
   "cmp_m_third_low": "Spodnja tretjina obraza",
   "cmp_m_half_r": "Desna polovica obraza",
-  "cmp_m_half_l": "Leva polovica obraza"
+  "cmp_m_half_l": "Leva polovica obraza",
+  "tp_cmd_warmer": "koža toplejša",
+  "tp_cmd_cooler": "koža hladnejša",
+  "tp_cmd_ears_bigger": "ušesa večja",
+  "tp_cmd_mouth_wider": "usta širša",
+  "tp_cmd_mouth_narrower": "usta ožja",
+  "tp_cmd_eyes_closer": "oči bližje",
+  "tp_cmd_eyes_apart": "oči dlje",
+  "tp_cmd_match_skin": "uskladi kožo",
+  "tp_cmd_auto_fit": "prilagodi lase|prilagodi brado",
+  "tp_cmd_compare": "primerjaj fotografijo",
+  "tp_cmd_hair_swap": "zamenjaj lase",
+  "sm_photo": "Ton kože s fotografije kot vzor",
+  "perf_view_quality": "3D pogled",
+  "perf_view_fast": "Hitro (tekoče, manj ostro)",
+  "perf_view_balanced": "Uravnoteženo (ostreje po vrtenju)",
+  "perf_view_best": "Najvišja kakovost (po korakih)"
 }

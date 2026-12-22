@@ -963,5 +963,21 @@
   "cmp_m_third_mid": "Veido vidurinis trečdalis",
   "cmp_m_third_low": "Veido apatinis trečdalis",
   "cmp_m_half_r": "Dešinė veido pusė",
-  "cmp_m_half_l": "Kairė veido pusė"
+  "cmp_m_half_l": "Kairė veido pusė",
+  "tp_cmd_warmer": "oda šiltesnė",
+  "tp_cmd_cooler": "oda šaltesnė",
+  "tp_cmd_ears_bigger": "ausys didesnės",
+  "tp_cmd_mouth_wider": "burna platesnė",
+  "tp_cmd_mouth_narrower": "burna siauresnė",
+  "tp_cmd_eyes_closer": "akys arčiau",
+  "tp_cmd_eyes_apart": "akys toliau",
+  "tp_cmd_match_skin": "suderinti odą",
+  "tp_cmd_auto_fit": "pritaikyti plaukus|pritaikyti barzdą",
+  "tp_cmd_compare": "palyginti nuotrauką",
+  "tp_cmd_hair_swap": "pakeisti plaukus",
+  "sm_photo": "Nuotraukos odos tonas kaip pavyzdys",
+  "perf_view_quality": "3D vaizdas",
+  "perf_view_fast": "Greitas (sklandus, mažiau ryškus)",
+  "perf_view_balanced": "Subalansuotas (po sukimo ryškesnis)",
+  "perf_view_best": "Aukščiausia kokybė (etapais)"
 }
