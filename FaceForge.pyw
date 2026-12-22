@@ -385,7 +385,7 @@ class App:
         p, s, assets = pages['editor'], pages['settings'], pages['assets']
         self.project_notebook, self.project_photo_tab = nb, p
         if self.cfg.get('performance', {}).get('monitor'):
-            self.resource_graph.pack(before=nb, fill='x', padx=12, pady=(8, 0))
+            self.resource_graph.pack(before=nb, fill='x', padx=12, pady=(2, 0))
         for key in keys:
             nb.add(pages[key])
         for key in keys:
@@ -553,7 +553,7 @@ class App:
         mid.pack(fill='both', expand=True)
         left = ttk.Frame(mid)
         cols = ('photo', 'id', 'name', 'team', 'check', 'status')
-        self.tree = ttk.Treeview(left, columns=cols, show='headings', selectmode='extended', height=8)
+        self.tree = ttk.Treeview(left, columns=cols, show='headings', selectmode='extended', height=5)
         for c, wdt in zip(cols, (230, 75, 170, 120, 95, 95)):
             self.tree.heading(c, text=self.t('col_' + c))
             self.tree.column(c, width=wdt, anchor='w')
@@ -715,7 +715,7 @@ class App:
         ttk.Label(f, text=self.t('beta_note') + '  ' + self.t('install_hint'), style='Note.TLabel',
                   wraplength=1050).pack(fill='x', pady=(2, 0))
 
-        self.logbox = tk.Text(f, height=4, state='disabled', font=('Consolas', 9), bg=C_FIELD, fg=C_TEXT,
+        self.logbox = tk.Text(f, height=3, state='disabled', font=('Consolas', 9), bg=C_FIELD, fg=C_TEXT,
                               insertbackground=C_TEXT, relief='flat', highlightthickness=1,
                               highlightbackground=C_LINE)
         self.logbox.pack(fill='x', pady=(4, 0))

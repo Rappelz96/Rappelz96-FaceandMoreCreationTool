@@ -73,7 +73,7 @@ class SettingsPanel(ttk.LabelFrame):
             system_cpu, system_ram, used, total = self.system_monitor.sample()
             graph = self.app.resource_graph
             if not graph.winfo_manager():
-                graph.pack(before=self.app.project_notebook, fill='x', padx=12, pady=(8, 0))
+                graph.pack(before=self.app.project_notebook, fill='x', padx=12, pady=(2, 0))
             graph.add(system_cpu, self.gpu_data[0] if self.gpu_data else None, system_ram, used, total)
             self.monitor_ticks += 1
             if self.monitor_ticks % 4 == 1:

@@ -116,7 +116,7 @@ class HomePage:
     def build_path(self, frame):
         """Guided path: the steps from photo to export, what is done and what comes next."""
         outer, body = card(frame, self.t('nx_title'))
-        outer.pack(fill='x', padx=8, pady=(8, 0))
+        outer.pack(fill='x', padx=8, pady=(4, 0))
         row = ttk.Frame(body, style='Panel.TFrame')
         row.pack(fill='x')
         self.path_labels = {}
@@ -158,7 +158,7 @@ class HomePage:
         row.pack(fill='x')
         outer, body = card(row, self.t('dash_faces'))
         outer.pack(side='left', fill='both', expand=True, padx=(0, 8))
-        self.faces = ttk.Treeview(body, columns=('id', 'name', 'date'), show='headings', height=3, selectmode='browse')
+        self.faces = ttk.Treeview(body, columns=('id', 'name', 'date'), show='headings', height=1, selectmode='browse')
         for column, key, width in (('id', 'col_id', 70), ('name', 'col_name', 150), ('date', 'ui_date', 120)):
             self.faces.heading(column, text=self.t(key).rstrip(':'))
             self.faces.column(column, width=width, minwidth=50)
@@ -167,7 +167,7 @@ class HomePage:
         outer, body = card(row, self.t('dash_projects'))
         outer.pack(side='left', fill='both', expand=True, padx=(0, 8))
         self.project_items = {}
-        self.projects = ttk.Treeview(body, columns=('name', 'date'), show='headings', height=3, selectmode='browse')
+        self.projects = ttk.Treeview(body, columns=('name', 'date'), show='headings', height=1, selectmode='browse')
         for column, key, width in (('name', 'col_name', 170), ('date', 'ui_date', 120)):
             self.projects.heading(column, text=self.t(key).rstrip(':'))
             self.projects.column(column, width=width, minwidth=50)
@@ -175,13 +175,13 @@ class HomePage:
         self.projects.bind('<Double-1>', self.open_project)
         outer, body = card(row, self.t('dash_exports'))
         outer.pack(side='left', fill='both', expand=True)
-        self.exports = ttk.Treeview(body, columns=('date', 'state', 'target'), show='headings', height=3, selectmode='none')
+        self.exports = ttk.Treeview(body, columns=('date', 'state', 'target'), show='headings', height=1, selectmode='none')
         for column, key, width in (('date', 'ui_date', 120), ('state', 'col_status', 50), ('target', 'ui_target', 150)):
             self.exports.heading(column, text=self.t(key))
             self.exports.column(column, width=width, minwidth=40)
         self.exports.pack(fill='x')
         outer, body = card(frame, self.t('dash_diag'))
-        outer.pack(fill='x', padx=8, pady=(8, 0))
+        outer.pack(fill='x', padx=8, pady=(4, 0))
         self.diag = ttk.Label(body, text='', style='CardHint.TLabel', justify='left')
         self.diag.pack(anchor='w')
         bar = ttk.Frame(frame, padding=(8, 8, 8, 0))
@@ -273,7 +273,7 @@ class FaceList:
         self.body = ttk.Frame(frame, style='Panel.TFrame')
         self.body.pack(fill='both', expand=True)
         self.table = ttk.Frame(self.body, style='Panel.TFrame')
-        self.tree = ttk.Treeview(self.table, columns=('id', 'name', 'team', 'folder'), show='headings', height=5,
+        self.tree = ttk.Treeview(self.table, columns=('id', 'name', 'team', 'folder'), show='headings', height=3,
                                  selectmode=selectmode)
         for column, key, width in (('id', 'col_id', 90), ('name', 'col_name', 200), ('team', 'col_team', 140),
                                    ('folder', 'out', 360)):
@@ -285,7 +285,7 @@ class FaceList:
         self.tree.pack(side='left', fill='both', expand=True)
         self.tree.bind('<<TreeviewSelect>>', lambda _: self.draw(), add='+')
         self.grid = ttk.Frame(self.body, style='Panel.TFrame')
-        self.canvas = tk.Canvas(self.grid, highlightthickness=0, borderwidth=0, height=210)
+        self.canvas = tk.Canvas(self.grid, highlightthickness=0, borderwidth=0, height=110)
         self.scroll = ttk.Scrollbar(self.grid, orient='vertical', command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=self.scroll.set)
         self.scroll.pack(side='right', fill='y')
@@ -478,7 +478,7 @@ class ExportPage:
         self.options.pack(fill='x')
         outer, body = card(frame, self.t('ui_history'))
         outer.pack(fill='x', padx=8, pady=8)
-        self.history = ttk.Treeview(body, columns=('date', 'kind', 'state', 'target'), show='headings', height=5,
+        self.history = ttk.Treeview(body, columns=('date', 'kind', 'state', 'target'), show='headings', height=3,
                                     selectmode='browse')
         for column, key, width in (('date', 'ui_date', 140), ('kind', 'ui_kind', 180),
                                    ('state', 'col_status', 90), ('target', 'ui_target', 440)):

@@ -71,7 +71,7 @@ class ProjectManager:
         table = ttk.Frame(panes)
         panes.add(table, weight=3)
         self.tree = ttk.Treeview(table, columns=('name', 'modified', 'state'), show='headings',
-                                 height=6, selectmode='extended')
+                                 height=2, selectmode='extended')
         for column, key, width in (('name', 'pm_title', 170), ('modified', 'pm_recent', 135),
                                    ('state', 'col_status', 85)):
             self.tree.heading(column, text=self.t(key))
