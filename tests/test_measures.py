@@ -64,3 +64,25 @@ class SmoothSkinTests(unittest.TestCase):
         out = skintone.smooth_skin(tex, ref, 1.0)
         self.assertEqual(out.shape, tex.shape)
         self.assertTrue((out[..., 3] == 255).all())
+
+
+class EyeRingTests(unittest.TestCase):
+    def test_dark_red_patch_in_ring_is_calmed(self):
+        import json
+        from pathlib import Path
+        from faceforge import skintone
+        index = Path(__file__).resolve().parent.parent / 'cache' / 'hair_index.json'
+        if not index.is_file():
+            self.skipTest('no hair index')
+        ref = json.load(open(index, encoding='utf-8'))['ref_uv']
+        tex = np.full((512, 512, 4), (140, 100, 85, 255), np.uint8)
+        u, v = ref['brow_r']
+        cx, cy = int(u * 512), int((v + 0.05) * 512)
+        tex[cy - 18:cy + 18, cx - 18:cx + 18, :3] = (95, 45, 40)            # a dark red blotch round the eye
+        np.testing.assert_array_equal(skintone.calm_eye_rings(tex, ref, 0.0)[0], tex)
+        out, info = skintone.calm_eye_rings(tex, ref, 1.0)
+        before = np.abs(tex[cy, cx, :3].astype(int) - (140, 100, 85)).sum()
+        after = np.abs(out[cy, cx, :3].astype(int) - (140, 100, 85)).sum()
+        self.assertLess(after, before)                                        # closer to the skin around it
+        self.assertTrue((out[..., 3] == 255).all())
+        self.assertGreater(info['changed'], 1.0)

@@ -358,3 +358,51 @@ def smooth_skin(texture, ref_uv, strength=0.6, sigma=7.0, light=0.35):
     out = np.clip(_unlab(_lab(rgb) + field) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     rgba[..., :3] = out
     return rgba
+
+
+EYE_DETAIL_KEEP = 0.35    # share of the ring's own fine lightness detail that stays (lid creases)
+EYE_REACH = 1.15          # ring radius as a multiple of RING_RADIUS
+
+
+def calm_eye_rings(texture, ref_uv, strength=1.0):
+    """Dark red rings / streaks round the eyes (harsh or posterised photos): inside the brow/lid ring the skin colour
+    is replaced by the colour of the skin just outside it (normalised blur), soft edge; the fine lightness detail
+    partly stays and very dark pixels (lashes, brow hair) are protected.  Returns ``(rgba uint8 array, info)``."""
+    import cv2
+    from .skinlight import _blob
+    rgba = np.array(texture, np.uint8)
+    strength = float(np.clip(strength, 0.0, 1.0))
+    h, w = rgba.shape[:2]
+    if strength <= 0.0:
+        return rgba, {'changed': 0.0}
+    rgb = rgba[..., :3].astype(np.float32) / 255.0
+    lab = _lab(rgb)
+    skin = cv2.resize(face_weights(WORK, ref_uv), (w, h), interpolation=cv2.INTER_LINEAR)
+    if (skin > 0.5).sum() < 400:
+        return rgba, {'changed': 0.0}
+    typical = float(np.median(lab[..., 0][skin > 0.5]))
+    ring = np.zeros((h, w), np.float32)
+    for key in ('brow_r', 'brow_l'):
+        u, v = ref_uv[key]
+        ring = np.maximum(ring, _blob((h, w), (u, v + 0.05), RING_RADIUS * EYE_REACH))
+    ring = np.clip(ring * 1.5, 0.0, 1.0)
+    # the colour of the skin around the ring, carried into it (inpainting at working size, then smoothed)
+    small8 = (cv2.resize(rgb, (WORK, WORK), interpolation=cv2.INTER_AREA) * 255.0 + 0.5).astype(np.uint8)
+    small_l = _lab(small8.astype(np.float32) / 255.0)[..., 0]
+    skin_small = cv2.resize(skin, (WORK, WORK), interpolation=cv2.INTER_AREA)
+    # sources must be plain lit skin: not the ring itself, not outside the face, not hairline / brow shadow
+    hole = ((cv2.resize(ring, (WORK, WORK), interpolation=cv2.INTER_AREA) > 0.2) | (skin_small < 0.5)
+            | (small_l < 0.8 * typical)).astype(np.uint8) * 255
+    hole = cv2.dilate(hole, np.ones((3, 3), np.uint8))
+    filled = cv2.inpaint(small8, hole, 7, cv2.INPAINT_TELEA).astype(np.float32) / 255.0
+    filled = cv2.GaussianBlur(filled, (0, 0), 3.0)
+    fill = _lab(cv2.resize(filled, (w, h), interpolation=cv2.INTER_CUBIC))
+    detail = lab[..., 0] - _blur(lab[..., 0], 3.0 * w / 1024.0)
+    target = fill.copy()
+    target[..., 0] = fill[..., 0] + EYE_DETAIL_KEEP * detail
+    dark = np.clip((0.45 * typical - lab[..., 0]) / (0.20 * typical + 1e-3), 0.0, 1.0)      # lashes, brow hair
+    weight = (ring * strength * (1.0 - 0.8 * dark))[..., None]
+    out = lab * (1 - weight) + target * weight
+    changed = float(np.abs(out - lab)[..., 0].max())
+    rgba[..., :3] = np.clip(_unlab(out) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    return rgba, {'changed': round(changed, 2)}
