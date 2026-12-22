@@ -53,22 +53,30 @@ class FitTests(unittest.TestCase):
             rows = pc.rank_heads('photo.png', [(20.0, 'far'), (1.0, 'near')])
         self.assertEqual([r[1] for r in rows], ['near', 'far'])
 
-    def test_candidates_fall_back_to_the_faces_next_to_the_folder(self):
+    def test_candidates_fall_back_to_the_faces_next_to_the_folder_nearest_in_skin_tone_first(self):
+        tone = {'111': 22.0, '333': 3.0, '444': 9.0}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for name in ('111', '222', '333'):
+            for name in ('111', '222', '333', '444', '555'):
                 (root / name / '#Win').mkdir(parents=True)
                 (root / name / '#Win' / 'face.fpk').write_bytes(b'x')
             (root / 'notes').mkdir()
-            with mock.patch('faceforge.hairmatch.INDEX', str(root / 'missing.json')):
-                found = pc.candidate_heads('p.png', 5, exclude=[root / '222'], folder=root)
-                self.assertEqual([Path(d).name for _s, d in found], ['111', '333'])
+
+            def distance(skin, folder):
+                return tone[Path(folder).name]          # '555' has no readable skin: it raises KeyError and is left out
+            with mock.patch('faceforge.hairmatch.INDEX', str(root / 'missing.json')), \
+                    mock.patch.object(pc, 'load_photo', return_value=np.zeros((4, 4, 3), np.uint8)), \
+                    mock.patch('faceforge.hairmatch.photo_features', return_value={'skin': [100, 70, 60]}), \
+                    mock.patch.object(pc, 'skin_distance', side_effect=distance):
+                found = pc.candidate_heads('p.png', 2, exclude=[root / '222'], folder=root)
+                self.assertEqual([(d, Path(f).name) for d, f in found], [(3.0, '333'), (9.0, '444')])
                 with self.assertRaises(pc.CompareError):
                     pc.candidate_heads('p.png', 5)
-
-
-if __name__ == '__main__':
-    unittest.main()
+            with mock.patch('faceforge.hairmatch.INDEX', str(root / 'missing.json')), \
+                    mock.patch.object(pc, 'load_photo', return_value=np.zeros((4, 4, 3), np.uint8)), \
+                    mock.patch('faceforge.hairmatch.photo_features', return_value=None):
+                found = pc.candidate_heads('p.png', 5, exclude=[root / '222'], folder=root)    # no skin colour in the photo
+                self.assertEqual([Path(f).name for _d, f in found], ['111', '333', '444', '555'])
 
 
 class UseHeadTests(unittest.TestCase):

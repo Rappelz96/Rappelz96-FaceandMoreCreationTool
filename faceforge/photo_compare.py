@@ -166,9 +166,21 @@ def rank_heads(photo_path, candidates, progress=None):
     return sorted(out, key=lambda row: row[0])
 
 
+def skin_distance(photo_skin, folder):
+    """Skin-tone distance of a face folder's skin texture to the photo's skin colour, in the unit of
+    hairmatch.suggest_base (hue and saturation count more than brightness)."""
+    from pesfmt.ftex import Ftex
+    from . import hairmatch
+    tex = np.asarray(Ftex.read(os.path.join(folder, 'sourceimages', '#windx11', 'face_bsm_alp.ftex')).image().convert('RGBA'))
+    colour = hairmatch.texture_skin_colour(tex, hairmatch.reference_uvs(str(folder)))
+    diff = hairmatch.lab(np.asarray(colour, np.float64)) - hairmatch.lab(np.asarray(photo_skin, np.float64))
+    return float(np.sqrt((0.5 * diff[0]) ** 2 + diff[1] ** 2 + diff[2] ** 2))
+
+
 def candidate_heads(photo_path, n=12, exclude=(), folder=None):
     """Base heads for the photo by skin tone, from the hair index: [(skin distance, folder)].
-    Without a usable index the face folders next to `folder` are taken instead (skin distance 0, at most 3 * n)."""
+    Without a usable index the face folders next to `folder` are measured by the skin texture itself and the n
+    closest in tone are taken (a head of another skin tone would show grey patches once recoloured)."""
     import json
     from pathlib import Path
     from . import hairmatch
@@ -178,15 +190,26 @@ def candidate_heads(photo_path, n=12, exclude=(), folder=None):
             index = json.load(handle)
     except (OSError, ValueError):
         pass
-    found = []
-    if index.get('heads'):
+    found, features = [], None
+    if index.get('heads') or folder is not None:
         features = hairmatch.photo_features(np.asarray(load_photo(photo_path)))
+    if index.get('heads'):
         found = hairmatch.suggest_base(features, index, n=n, exclude=exclude) if features else []
     if not found and folder is not None:
         skip = {os.path.normcase(os.path.abspath(e)) for e in exclude}
         siblings = [d for d in sorted(Path(folder).iterdir())
                     if (d / '#Win' / 'face.fpk').is_file() and os.path.normcase(os.path.abspath(d)) not in skip]
-        found = [(0.0, str(d)) for d in siblings[:3 * n]]
+        skin = features.get('skin') if features else None
+        if skin is None:
+            found = [(0.0, str(d)) for d in siblings[:n]]
+        else:
+            measured = []
+            for d in siblings:
+                try:
+                    measured.append((skin_distance(skin, d), str(d)))
+                except Exception:  # noqa: BLE001 (a folder without a readable skin texture is no base head)
+                    continue
+            found = sorted(measured)[:n]
     if not found:
         raise CompareError('index')
     return found
