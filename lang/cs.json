@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Vyberte fotku osoby",
   "sfp_pick_dest": "Vyberte složku pro kopii (novou nebo prázdnou)",
   "sfp_working": "Pleť se vytváří z fotky …",
-  "sfp_done": "Hotovo: kopie v {path}. Rozdíl pleti od fotky (Delta E, menší je lepší): předtím {a}, potom {b}."
+  "sfp_done": "Hotovo: kopie v {path}. Rozdíl pleti od fotky (Delta E, menší je lepší): předtím {a}, potom {b}.",
+  "skin_smooth": "Vyhladit pleť",
+  "eye_rings": "Vyrovnat kruhy kolem očí"
 }

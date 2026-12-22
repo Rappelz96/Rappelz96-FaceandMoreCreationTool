@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Válassza ki a személy fotóját",
   "sfp_pick_dest": "Válassza ki a másolat mappáját (új vagy üres)",
   "sfp_working": "A bőr építése a fotóból …",
-  "sfp_done": "Kész: másolat itt: {path}. A bőr eltérése a fotótól (Delta E, kisebb a jobb): előtte {a}, utána {b}."
+  "sfp_done": "Kész: másolat itt: {path}. A bőr eltérése a fotótól (Delta E, kisebb a jobb): előtte {a}, utána {b}.",
+  "skin_smooth": "Bőr simítása",
+  "eye_rings": "Szemkörnyék kiegyenlítése"
 }

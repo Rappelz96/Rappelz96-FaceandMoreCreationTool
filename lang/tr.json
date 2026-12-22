@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Kişinin fotoğrafını seçin",
   "sfp_pick_dest": "Kopya için klasörü seçin (yeni veya boş)",
   "sfp_working": "Cilt fotoğraftan oluşturuluyor …",
-  "sfp_done": "Tamam: kopya {path} içinde. Cildin fotoğrafa uzaklığı (Delta E, küçük olan iyidir): önce {a}, sonra {b}."
+  "sfp_done": "Tamam: kopya {path} içinde. Cildin fotoğrafa uzaklığı (Delta E, küçük olan iyidir): önce {a}, sonra {b}.",
+  "skin_smooth": "Cildi yumuşat",
+  "eye_rings": "Göz çevresini dengele"
 }

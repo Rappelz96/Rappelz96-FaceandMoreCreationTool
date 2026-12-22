@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Velg bildet av personen",
   "sfp_pick_dest": "Velg mappen for kopien (ny eller tom)",
   "sfp_working": "Huden bygges fra bildet …",
-  "sfp_done": "Ferdig: kopi i {path}. Hudavstand til bildet (Delta E, lavere er bedre): før {a}, etter {b}."
+  "sfp_done": "Ferdig: kopi i {path}. Hudavstand til bildet (Delta E, lavere er bedre): før {a}, etter {b}.",
+  "skin_smooth": "Jevn ut huden",
+  "eye_rings": "Jevn ut ringer rundt øynene"
 }

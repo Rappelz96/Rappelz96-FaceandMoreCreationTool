@@ -889,6 +889,8 @@ T = {
     'flame_fit': ('FLAME-Kopfform (experimentell)', 'FLAME head shape (experimental)'),
     'geometry_light': ('3D-Lichtkorrektur', '3D lighting correction'),
     'skin_even': ('Hautton ausgleichen', 'Even out skin tone'),
+    'skin_smooth': ('Haut glätten', 'Smooth skin patches'),
+    'eye_rings': ('Augenringe ausgleichen', 'Even out eye rings'),
     'render_result': ('Ergebnis rendern', 'Render result'),
     'render_hair': ('Frisuren rendern', 'Render hairstyles'),
     'step8': ('Abschließen', 'Finishing'),

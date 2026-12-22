@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Vali inimese foto",
   "sfp_pick_dest": "Vali koopia kaust (uus või tühi)",
   "sfp_working": "Nahka ehitatakse fotost …",
-  "sfp_done": "Valmis: koopia kaustas {path}. Naha kaugus fotost (Delta E, väiksem on parem): enne {a}, pärast {b}."
+  "sfp_done": "Valmis: koopia kaustas {path}. Naha kaugus fotost (Delta E, väiksem on parem): enne {a}, pärast {b}.",
+  "skin_smooth": "Siluda nahk",
+  "eye_rings": "Tasanda silmaalused"
 }

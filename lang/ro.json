@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Alegeți fotografia persoanei",
   "sfp_pick_dest": "Alegeți dosarul pentru copie (nou sau gol)",
   "sfp_working": "Pielea se construiește din fotografie …",
-  "sfp_done": "Gata: copie în {path}. Distanța pielii față de fotografie (Delta E, mai mic e mai bine): înainte {a}, după {b}."
+  "sfp_done": "Gata: copie în {path}. Distanța pielii față de fotografie (Delta E, mai mic e mai bine): înainte {a}, după {b}.",
+  "skin_smooth": "Netezește pielea",
+  "eye_rings": "Atenuează cearcănele"
 }

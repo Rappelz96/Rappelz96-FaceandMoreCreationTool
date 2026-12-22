@@ -691,6 +691,12 @@ class App:
         self.skin_even_var = tk.BooleanVar(value=self.cfg.get('skin_even', True))
         ttk.Checkbutton(opt, text=self.t('skin_even'), variable=self.skin_even_var,
                         command=self.persist_options).pack(side='left', padx=4)
+        self.skin_smooth_var = tk.BooleanVar(value=self.cfg.get('skin_smooth', False))
+        ttk.Checkbutton(opt, text=self.t('skin_smooth'), variable=self.skin_smooth_var,
+                        command=self.persist_options).pack(side='left', padx=4)
+        self.eye_rings_var = tk.BooleanVar(value=self.cfg.get('eye_rings', False))
+        ttk.Checkbutton(opt, text=self.t('eye_rings'), variable=self.eye_rings_var,
+                        command=self.persist_options).pack(side='left', padx=4)
         opt = rows['output']
         self.render_result_var = tk.BooleanVar(value=self.cfg.get('render_result', False))
         self.render_hair_var = tk.BooleanVar(value=self.cfg.get('render_hair', False))
@@ -1068,6 +1074,8 @@ class App:
         self.cfg['use_flame'] = bool(self.flame_var.get()) and os.path.isfile(FLAME_MODEL)
         self.cfg['geometry_light'] = bool(self.geometry_light_var.get())
         self.cfg['skin_even'] = bool(self.skin_even_var.get())
+        self.cfg['skin_smooth'] = bool(self.skin_smooth_var.get())
+        self.cfg['eye_rings'] = bool(self.eye_rings_var.get())
         self.cfg['render_result'] = bool(self.render_result_var.get())
         self.cfg['render_hair'] = bool(self.render_hair_var.get())
         self.cfg['miniface'] = bool(self.mini_var.get())
@@ -2282,6 +2290,10 @@ class App:
             cmd.append('--geometry-light')
         if not cfg.get('skin_even', True):
             cmd.append('--no-skin-even')
+        if cfg.get('skin_smooth'):
+            cmd += ['--skin-smooth', '0.7']
+        if cfg.get('eye_rings'):
+            cmd += ['--eye-rings', '1.0']
         if cfg.get('render_result'):
             cmd.append('--render-result')
         if cfg.get('render_hair'):

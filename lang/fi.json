@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Valitse henkilön valokuva",
   "sfp_pick_dest": "Valitse kopion kansio (uusi tai tyhjä)",
   "sfp_working": "Ihoa rakennetaan valokuvasta …",
-  "sfp_done": "Valmis: kopio kansiossa {path}. Ihon etäisyys valokuvasta (Delta E, pienempi on parempi): ennen {a}, jälkeen {b}."
+  "sfp_done": "Valmis: kopio kansiossa {path}. Ihon etäisyys valokuvasta (Delta E, pienempi on parempi): ennen {a}, jälkeen {b}.",
+  "skin_smooth": "Tasoita ihoa",
+  "eye_rings": "Tasoita silmänympäryksiä"
 }

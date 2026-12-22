@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Scegli la foto della persona",
   "sfp_pick_dest": "Scegli la cartella per la copia (nuova o vuota)",
   "sfp_working": "Creazione della pelle dalla foto …",
-  "sfp_done": "Fatto: copia in {path}. Distanza della pelle dalla foto (Delta E, più basso è meglio): prima {a}, dopo {b}."
+  "sfp_done": "Fatto: copia in {path}. Distanza della pelle dalla foto (Delta E, più basso è meglio): prima {a}, dopo {b}.",
+  "skin_smooth": "Leviga la pelle",
+  "eye_rings": "Attenua le occhiaie"
 }

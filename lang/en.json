@@ -526,5 +526,7 @@
   "3d_light": "Material lighting",
   "ok": "OK",
   "theme_studio": "Studio · Light",
-  "theme_studiodark": "Studio · Dark"
+  "theme_studiodark": "Studio · Dark",
+  "skin_smooth": "Smooth skin patches",
+  "eye_rings": "Even out eye rings"
 }

@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Pasirinkite asmens nuotrauką",
   "sfp_pick_dest": "Pasirinkite kopijos aplanką (naują arba tuščią)",
   "sfp_working": "Oda kuriama iš nuotraukos …",
-  "sfp_done": "Baigta: kopija aplanke {path}. Odos skirtumas nuo nuotraukos (Delta E, mažiau yra geriau): prieš {a}, po {b}."
+  "sfp_done": "Baigta: kopija aplanke {path}. Odos skirtumas nuo nuotraukos (Delta E, mažiau yra geriau): prieš {a}, po {b}.",
+  "skin_smooth": "Sulyginti odą",
+  "eye_rings": "Sulyginti paakius"
 }

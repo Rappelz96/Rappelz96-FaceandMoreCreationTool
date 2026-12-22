@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Izberite fotografijo osebe",
   "sfp_pick_dest": "Izberite mapo za kopijo (novo ali prazno)",
   "sfp_working": "Koža se gradi iz fotografije …",
-  "sfp_done": "Končano: kopija v {path}. Odstopanje kože od fotografije (Delta E, manj je bolje): prej {a}, potem {b}."
+  "sfp_done": "Končano: kopija v {path}. Odstopanje kože od fotografije (Delta E, manj je bolje): prej {a}, potem {b}.",
+  "skin_smooth": "Zgladi kožo",
+  "eye_rings": "Ublaži kolobarje okoli oči"
 }

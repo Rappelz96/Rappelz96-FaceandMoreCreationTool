@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Wybierz zdjęcie osoby",
   "sfp_pick_dest": "Wybierz folder na kopię (nowy lub pusty)",
   "sfp_working": "Skóra jest tworzona ze zdjęcia …",
-  "sfp_done": "Gotowe: kopia w {path}. Odległość skóry od zdjęcia (Delta E, mniej znaczy lepiej): przed {a}, po {b}."
+  "sfp_done": "Gotowe: kopia w {path}. Odległość skóry od zdjęcia (Delta E, mniej znaczy lepiej): przed {a}, po {b}.",
+  "skin_smooth": "Wygładź skórę",
+  "eye_rings": "Wyrównaj cienie wokół oczu"
 }

@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Choisissez la photo de la personne",
   "sfp_pick_dest": "Choisissez le dossier de la copie (nouveau ou vide)",
   "sfp_working": "Création de la peau à partir de la photo …",
-  "sfp_done": "Terminé : copie dans {path}. Écart de la peau avec la photo (Delta E, plus petit = mieux) : avant {a}, après {b}."
+  "sfp_done": "Terminé : copie dans {path}. Écart de la peau avec la photo (Delta E, plus petit = mieux) : avant {a}, après {b}.",
+  "skin_smooth": "Lisser la peau",
+  "eye_rings": "Atténuer les cernes"
 }

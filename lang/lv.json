@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Izvēlieties personas fotoattēlu",
   "sfp_pick_dest": "Izvēlieties mapi kopijai (jaunu vai tukšu)",
   "sfp_working": "Āda tiek veidota no fotoattēla …",
-  "sfp_done": "Gatavs: kopija mapē {path}. Ādas atšķirība no fotoattēla (Delta E, mazāks ir labāk): pirms {a}, pēc {b}."
+  "sfp_done": "Gatavs: kopija mapē {path}. Ādas atšķirība no fotoattēla (Delta E, mazāks ir labāk): pirms {a}, pēc {b}.",
+  "skin_smooth": "Izlīdzināt ādu",
+  "eye_rings": "Izlīdzināt acu apvidu"
 }

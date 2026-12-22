@@ -995,5 +995,7 @@
   "sfp_pick_photo": "Kies de foto van de persoon",
   "sfp_pick_dest": "Kies de map voor de kopie (nieuw of leeg)",
   "sfp_working": "Huid wordt opgebouwd uit de foto …",
-  "sfp_done": "Klaar: kopie in {path}. Huidafstand tot de foto (Delta E, kleiner is beter): voor {a}, na {b}."
+  "sfp_done": "Klaar: kopie in {path}. Huidafstand tot de foto (Delta E, kleiner is beter): voor {a}, na {b}.",
+  "skin_smooth": "Huid gladstrijken",
+  "eye_rings": "Kringen om de ogen verzachten"
 }
