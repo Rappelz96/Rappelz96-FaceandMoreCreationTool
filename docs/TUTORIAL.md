@@ -1,0 +1,133 @@
+# FaceForge – Tutorial für Einsteiger
+
+**Rappelz96 FaceandMoreCreationTool** erstellt aus Fotos Gesichter für PES 2021 / Football Life (Windows). Dieses Tutorial führt dich von der Installation bis zum fertigen Face im Spiel. Es beschreibt den Stand **0.66.0b1 (Beta)**.
+Englisch: [TUTORIAL_EN.md](TUTORIAL_EN.md)
+
+> **Wichtig vorab**
+> - Das Programm braucht **deine eigenen PES-Face-Ordner** (Gesichter und Frisuren). Spieldateien, `Player.bin` und Spielerfotos gehören nicht zum Paket.
+> - FaceForge **fasst deinen Spielordner nicht an**. Du kopierst fertige Faces selbst hinein. Mach vorher eine Sicherung.
+> - Die Menünamen können in deiner Sprache oder Version leicht abweichen. Es gibt 27 Sprachen (Einstellungen → Allgemein).
+
+---
+
+## 1. Installation
+
+1. Lade das komplette Windows-Paket unter **Releases** auf GitHub herunter und entpacke den **ganzen Ordner** an einen Ort, in den du schreiben darfst (nicht in „Programme“).
+2. Starte `Rappelz96-FaceandMoreCreationTool.exe` oder `Start_FaceForge.bat`. Python musst du nicht installieren.
+3. Für eine neue Beta nimmst du einen **neuen Ordner**, damit deine alte Version bleibt.
+
+## 2. Erster Start: Einstellungen
+
+Öffne **Einstellungen**. Der Assistent richtet alles Schritt für Schritt ein. Wichtig sind:
+
+- **Pfade:** Face-Ordner (die PES-Gesichter, aus denen FaceForge Köpfe und Frisuren nimmt), der **Ausgabeordner** für fertige Faces und optional `Player.bin`. „Prüfen“ findet unvollständige Face-Ordner.
+- **Face-Packs:** Je mehr Gesichter eingelesen sind, desto besser die Vorschläge für Kopf und Frisur.
+- **Leistung:** CPU oder GPU, Speicher- und Cache-Grenzen.
+- **Allgemein:** Sprache und Design (u. a. **Cyber Blue**).
+
+Auf der **Startseite (Dashboard)** siehst du danach zuletzt bearbeitete Faces und Projekte, letzte Exporte und eine Systemdiagnose. Rote Haken dort zeigen fehlende Teile, zum Beispiel ein Modell.
+
+## 3. Ein Face aus einem Foto erstellen
+
+1. Öffne die **Fotos-Seite** und ziehe Fotos in die Liste (Drag-and-drop) oder füge sie hinzu.
+2. Trage je Foto die **Spieler-ID** und den Namen ein. Die ID bestimmt den Ordnernamen des Faces.
+3. Wähle ein **gutes Foto**: frontal, gleichmäßig beleuchtet, Gesicht groß im Bild, Mund geschlossen. Seitenfotos helfen zusätzlich.
+4. Mit **„Hilfslinien“** über dem Foto siehst du, ob das Gesicht gerade sitzt (Oval, Augenlinie, Mittellinie, Drittel-Linien). Neigt sich das Foto, sagt dir das die angezeigte Neigung.
+5. Starte **Erstellen** für die markierten Faces oder **Alle erstellen**. Fortschritt und geschätzte Restzeit stehen unten.
+6. Am Ende zeigt ein Fenster **Hinweise**: zum Beispiel „Mund im Foto offen“ oder „Frisur unsicher“. Nimm sie ernst. Sie sagen, wo das Face noch nicht zum Foto passt.
+
+Fertige Faces liegen im **Ausgabeordner**, je ein Ordner pro ID. Mit **„Output-Ordner einlesen …“** holst du sie später wieder in die Liste.
+
+## 4. Nachbearbeiten (Editor)
+
+Rechtsklick auf ein Face → **Nachbearbeiten**.
+
+- Regler für **Farbe** (Helligkeit, Kontrast, Wärme, Sättigung, Farbton, Schärfe, Haar) und **Form** (Kopfrundung, Kinn, Nase, Augenabstand …).
+- **Vorher/Nachher** zeigt Seite an Seite oder geteilt, was du geändert hast.
+- Alle Werte gelten **immer absolut vom Originalstand** aus. Nichts addiert sich auf, und alles auf Null bringt das Face zurück.
+- **Profile:** Gute Einstellungen speicherst du als Profil und lädst sie bei anderen Faces.
+- **Profil auf mehrere Faces:** Markiere in der Fotoliste mehrere Faces → Rechtsklick → **„Profil auf Auswahl anwenden …“** → Profil wählen. Du siehst Fortschritt und einen Bericht, und **Rückgängig** stellt die alten Werte wieder her.
+- **Retusche-Pinsel**, **Hautflecken automatisch beheben** und **Hautton angleichen** gibt es für die Haut.
+- Nach Formänderungen die **Augen** prüfen (siehe 6).
+
+## 5. Das 3D-Fenster
+
+Öffne ein Face im **3D-Arbeitsbereich**.
+
+- **Bedienung:** linke Maustaste dreht, rechte verschiebt, Mausrad zoomt. Oben rechts stehen Ansichts-Chips (Vorn/Links/Rechts/Oben), unten eine kleine Leiste mit Zurücksetzen, Zoom, Drahtgitter und PNG-Bild.
+- **Original** (Haken „Vergleich“) zeigt den gespeicherten Stand.
+- **Teile:** Kopfhaut, Haar und Bart sind getrennt sichtbar.
+- **Haar / Bart anpassen:** kleine Verschiebungen, Skalierung und Drehung mit Schutz vor Lücken zur Haut. Das ist bewusst begrenzt (±5 mm, 95–105 %, ±5°).
+- **Sculpting-Pinsel:** Haken setzen, Pinsel wählen, mit links ziehen, mit **„Kopie speichern“** sichern. Dein Original wird nicht überschrieben.
+
+## 6. Die Augen
+
+Im 3D-Arbeitsbereich öffnest du den **Augen-Editor**. Die Werte sind **Spiel-Offsets** der Augenknochen.
+
+- **Höhe (X):** positiv = **nach oben**, negativ = nach unten. *Im Spiel bestätigt.*
+- **Tiefe (Y):** positiv = **nach hinten**. *Im Spiel bestätigt.*
+- **Abstand (Z):** gegenläufig für rechtes und linkes Auge. *Aus Bildern abgeleitet, nicht im Spiel gemessen.*
+- Schritt 0,005 ist schon deutlich sichtbar. **Verknüpfen** lässt das linke Auge das rechte gespiegelt nachvollziehen. Außerdem gibt es Spiegeln, Mitteln, Rückgängig/Wiederholen (Strg+Z / Strg+Y) und eine Diagnose.
+- **„3D-Ansicht …“** zeigt fünf Ansichten (vorn, Seite, schräg, rechtes, linkes Auge). Graue Punkte sind der Ausgangsstand, blaue der aktuelle. Die Punkte markieren die Augenknochen, nicht die sichtbare Lidöffnung. Beide können etwa einen Zentimeter auseinanderliegen.
+- Vor dem Speichern wird eine **Sicherung** der `face.fpk` angelegt (Ordner `FaceForge-backups`).
+
+## 7. Textur-Studio
+
+Im 3D-Arbeitsbereich: **„Textur-Studio …“**.
+
+- Links die Liste aller Texturen des Faces, unten eine Leiste mit kleinen Vorschaubildern (Klick wählt aus).
+- **Kanal** RGBA / RGB / R / G / B / A zeigt die Rohdaten. Was die Kanäle der Normal-, Spiegel- und Rauheits-Texturen bedeuten, deutet das Programm nicht.
+- **Vorher/Nachher-Schieber** (wenn eine Originaltextur vorhanden ist).
+- **Als PNG exportieren** und **PNG in Kopie importieren**: Du bearbeitest das PNG in einem Bildprogramm. Der Import erzeugt eine **Kopie des Faces** und tauscht dort die Textur aus, nur bei **gleicher Größe**. Das Original bleibt unberührt.
+- *Im Spiel bestätigt:* Eine importierte Textur (blau getönte Haut) erscheint im Spiel. Das erneute Schreiben verändert Pixel nur minimal (Kompressionsrauschen).
+
+## 8. Miniface-Studio
+
+Das Miniface ist das kleine Spielerbild in Aufstellung und Spielerkarte. Im 3D-Arbeitsbereich: **„Miniface …“**.
+
+1. Links siehst du das aktuelle Miniface, rechts das neue.
+2. **Foto wählen …** Das Programm erkennt das Gesicht und schneidet die Person frei.
+3. Mit **Zoom** und **Verschieben** stellst du den Ausschnitt ein.
+4. **Speichern** schreibt `player_<ID>.dds` (256×256, DXT5). Ein vorhandenes Miniface wird vorher als `.backup-<Zeit>` gesichert.
+- *Im Spiel bestätigt:* Format, Pfad und Transparenz funktionieren. Im Mod liegt die Datei unter `common\render\symbol\player\<ID>.dds`.
+
+## 9. Assets, Projekte, Teams
+
+- **Assets:** Durchsuche vorhandene Gesichter und Frisuren mit Vorschau, Suche, Kategorien, Farbfilter und Favoriten. Ein Klick übernimmt eine Frisur.
+- **Projekte:** Hier speicherst du Faces samt Quellen und Editorzustand, mit automatischem Speichern und Versionen. Projekte lassen sich als Archiv weitergeben.
+- **Team zuweisen …** (Rechtsklick): Team-ID und Teamname trägst du selbst ein, FaceForge liest Teams nicht aus dem Spiel. Beim Export kann daraus **ein Ordner pro Team** werden.
+
+## 10. Export
+
+Öffne die **Export-Seite**, markiere die Faces und wähle:
+
+- **In einen Ordner** oder als **ZIP**. Das **Layout** bestimmt die Ordnerstruktur (A bis D, zum Beispiel nach ID). Ist ein Miniface dabei, wird es mitkopiert.
+- Vor jedem Export läuft die **Export-Prüfung**: kaputte oder unvollständige Faces, fehlende Texturen, doppelte oder ungültige IDs und bestehende Ziele. **Fehler** stoppen den Export, **Hinweise** fragen nach. Ein bestehendes Ziel wird nur nach Bestätigung ersetzt, die alte Fassung bleibt als `.backup`-Ordner daneben.
+- Danach kopierst **du** den Face-Ordner in den Mod-Ordner deines Spiels, zum Beispiel `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`. Spiel neu laden, im Zweifel den Spielerbildschirm verlassen und wieder öffnen.
+
+## 11. Updates und Sicherungen
+
+- **Einstellungen → FaceForge-Updates:** Updates suchen, aus dem Netz oder aus einer ZIP installieren. Vor der Installation wird gesichert, und eine Sicherung lässt sich wiederherstellen.
+- **Dies ist eine Beta.** Sichere wichtige Faces vorher selbst.
+
+## 12. Wenn etwas nicht klappt
+
+| Problem | Das hilft |
+|---|---|
+| Face wirkt nicht wie das Foto | Hinweisliste lesen, besseres Foto (frontal, gleichmäßiges Licht), im Editor korrigieren. |
+| Haut hat Flecken oder türkise Stellen | „Fehler automatisch beheben“, Hautton angleichen, Retusche-Pinsel. |
+| Frisur passt nicht | Im Assets-Browser eine andere Frisur wählen, oder „Haar / Bart anpassen“ (kleine Korrekturen). |
+| Augen wirken falsch | Augen-Editor, kleine Schritte, mit der 3D-Ansicht prüfen. |
+| Export bricht ab | Die Liste der Prüfung abarbeiten (fehlende Textur, doppelte ID, Ziel schon vorhanden). |
+| Im Spiel ändert sich nichts | Datei im richtigen Mod-Ordner? Richtige ID? Spielerbildschirm verlassen und neu öffnen. |
+| Modelle fehlen (Dashboard zeigt ✗) | Im Paket unter `models` die Modelldateien ergänzen, beschrieben in der Hilfe. |
+
+## 13. Was im Spiel geprüft ist
+
+Stand 0.66.0b1, geprüft an einem Face:
+
+- **Bestätigt:** Augenachse X (oben) und Y (nach hinten), Textur-Import des Textur-Studios, Miniface-Datei.
+- **Getestet, aber nicht im Spiel geprüft:** alle weiteren Funktionen, darunter Haar / Bart anpassen, Profile für mehrere Faces, Export-Prüfung.
+- **Noch nicht enthalten:** Haar spiegeln (Haar und Bart teilen Vertices und Knochen, die Zuordnung ist nicht belegt).
+
+Rückmeldungen und Fehler bitte als Issue auf GitHub melden.

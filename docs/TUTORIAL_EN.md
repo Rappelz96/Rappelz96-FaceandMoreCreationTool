@@ -1,0 +1,133 @@
+# FaceForge – Beginner's tutorial
+
+**Rappelz96 FaceandMoreCreationTool** builds faces for PES 2021 / Football Life (Windows) from photos. This tutorial takes you from installation to a finished face in the game. It describes version **0.66.0b1 (beta)**.
+German: [TUTORIAL.md](TUTORIAL.md)
+
+> **Please note**
+> - The program needs **your own PES face folders** (faces and hairstyles). Game files, `Player.bin` and player photos are not included.
+> - FaceForge **never touches your game folder**. You copy finished faces into it yourself. Make a backup first.
+> - Menu names can differ slightly in your language or version. There are 27 languages (Settings → General).
+
+---
+
+## 1. Installation
+
+1. Download the complete Windows package from **Releases** on GitHub and extract the **whole folder** to a place you can write to (not "Program Files").
+2. Start `Rappelz96-FaceandMoreCreationTool.exe` or `Start_FaceForge.bat`. You do not need to install Python.
+3. For a new beta use a **new folder** so your old version stays intact.
+
+## 2. First start: settings
+
+Open **Settings**. The wizard sets everything up step by step. These matter most:
+
+- **Paths:** face folders (the PES faces FaceForge takes heads and hairstyles from), the **output folder** for finished faces, and optionally `Player.bin`. "Check" finds incomplete face folders.
+- **Face packs:** the more faces are read in, the better the suggestions for head and hairstyle.
+- **Performance:** CPU or GPU, memory and cache limits.
+- **General:** language and design (including **Cyber Blue**).
+
+The **home page (dashboard)** then shows recently edited faces and projects, latest exports and a system diagnosis. Red marks there show missing parts, for example a model.
+
+## 3. Building a face from a photo
+
+1. Open the **Photos page** and drag photos into the list (or add them).
+2. Enter the **player ID** and name for each photo. The ID becomes the face's folder name.
+3. Pick a **good photo**: frontal, evenly lit, face large in the picture, mouth closed. Side photos help additionally.
+4. **"Guides"** over the photo show whether the face sits straight (oval, eye line, centre line, thirds lines). If the photo is tilted, the tilt is shown.
+5. Start **Build** for the selected faces or **Build all**. Progress and estimated time left are shown at the bottom.
+6. At the end a window lists **hints**, for example "mouth open in the photo" or "hairstyle unsure". Take them seriously: they tell you where the face does not match the photo yet.
+
+Finished faces are in the **output folder**, one folder per ID. **"Load output folder …"** brings them back into the list later.
+
+## 4. Touch-up (editor)
+
+Right-click a face → **Touch up**.
+
+- Sliders for **colour** (brightness, contrast, warmth, saturation, hue, sharpness, hair) and **shape** (head roundness, chin, nose, eye spacing …).
+- **Before/after** shows your changes side by side or split.
+- All values are **always absolute from the original state**. Nothing adds up, and setting everything to zero brings the face back.
+- **Profiles:** save good settings as a profile and load them on other faces.
+- **Profile on several faces:** select several faces in the photo list → right-click → **"Apply profile to selection …"** → choose a profile. You get progress and a report, and **Undo** restores the old values.
+- **Retouch brush**, **fix skin blotches automatically** and **even out skin tone** are available for the skin.
+- After shape changes, check the **eyes** (see 6).
+
+## 5. The 3D window
+
+Open a face in the **3D workspace**.
+
+- **Controls:** left mouse button rotates, right moves, mouse wheel zooms. View chips (front/left/right/top) are at the top right, a small bar with reset, zoom, wireframe and PNG at the bottom.
+- **Compare** (check box) shows the saved state.
+- **Parts:** scalp, hair and beard can be shown separately.
+- **Adjust hair / beard:** small moves, scaling and rotation with protection against gaps to the skin. Deliberately limited (±5 mm, 95–105 %, ±5°).
+- **Sculpting brush:** tick the box, choose a brush, drag with the left button, save with **"Save copy"**. Your original is not overwritten.
+
+## 6. The eyes
+
+In the 3D workspace open the **eye editor**. The values are **game offsets** of the eye bones.
+
+- **Height (X):** positive = **up**, negative = down. *Verified in game.*
+- **Depth (Y):** positive = **backward**. *Verified in game.*
+- **Distance (Z):** opposite for right and left eye. *Inferred from pictures, not measured in game.*
+- A step of 0.005 is already clearly visible. **Link** makes the left eye follow the right one mirrored. There are also mirror, average, undo/redo (Ctrl+Z / Ctrl+Y) and a diagnosis.
+- **"3D view …"** shows five views (front, side, angled, right eye, left eye). Grey dots are the starting state, blue ones the current state. The dots mark the eye bones, not the visible eyelid opening; the two can be about a centimetre apart.
+- A **backup** of `face.fpk` is written before saving (folder `FaceForge-backups`).
+
+## 7. Texture Studio
+
+In the 3D workspace: **"Texture Studio …"**.
+
+- On the left the list of all of the face's textures, at the bottom a strip of small thumbnails (a click selects).
+- **Channel** RGBA / RGB / R / G / B / A shows the raw data. What the channels of the normal, specular and roughness textures mean is not interpreted by the program.
+- **Before/after slider** (if an original texture exists).
+- **Export as PNG** and **Import PNG into a copy**: edit the PNG in an image editor. The import creates a **copy of the face** and replaces the texture there, only at the **same size**. The original stays untouched.
+- *Verified in game:* an imported texture (blue-tinted skin) shows up in the game. Rewriting changes pixels only slightly (compression noise).
+
+## 8. Miniface Studio
+
+The miniface is the small player picture in the line-up and the player card. In the 3D workspace: **"Miniface …"**.
+
+1. On the left you see the current miniface, on the right the new one.
+2. **Choose photo …** The program finds the face and cuts the person out.
+3. Use **Zoom** and **Shift** to set the framing.
+4. **Save** writes `player_<ID>.dds` (256×256, DXT5). An existing miniface is first backed up as `.backup-<time>`.
+- *Verified in game:* format, path and transparency work. In a mod the file lives at `common\render\symbol\player\<ID>.dds`.
+
+## 9. Assets, projects, teams
+
+- **Assets:** browse existing faces and hairstyles with previews, search, categories, colour filter and favourites. One click takes over a hairstyle.
+- **Projects:** store faces with their sources and editor state, with autosave and versions. Projects can be passed on as an archive.
+- **Assign team …** (right-click): you type team ID and team name yourself, FaceForge does not read teams from the game. On export this can become **one folder per team**.
+
+## 10. Export
+
+Open the **Export page**, select the faces and choose:
+
+- **To a folder** or as a **ZIP**. The **layout** sets the folder structure (A to D, for example by ID). If a miniface exists it is copied along.
+- Before every export the **export check** runs: broken or incomplete faces, missing textures, duplicate or invalid IDs and existing targets. **Errors** stop the export, **notes** ask first. An existing target is replaced only after confirmation, the old version stays next to it as a `.backup` folder.
+- Then **you** copy the face folder into your game's mod folder, for example `…\livecpk\<Mod>\Asset\model\character\face\real\<ID>`. Reload in the game; if in doubt, leave the player screen and open it again.
+
+## 11. Updates and backups
+
+- **Settings → FaceForge updates:** look for updates, install from the web or from a ZIP. A backup is made before installing, and a backup can be restored.
+- **This is a beta.** Back up important faces yourself first.
+
+## 12. When something goes wrong
+
+| Problem | What helps |
+|---|---|
+| Face does not look like the photo | Read the hint list, use a better photo (frontal, even light), correct it in the editor. |
+| Skin has blotches or turquoise spots | "Fix faults automatically", even out skin tone, retouch brush. |
+| Hairstyle does not fit | Pick another one in the Assets browser, or "Adjust hair / beard" for small corrections. |
+| Eyes look wrong | Eye editor, small steps, check with the 3D view. |
+| Export stops | Work through the check's list (missing texture, duplicate ID, target exists). |
+| Nothing changes in the game | File in the right mod folder? Right ID? Leave the player screen and open it again. |
+| Models missing (dashboard shows ✗) | Add the model files to the package's `models` folder as described in the help. |
+
+## 13. What is verified in the game
+
+Status 0.66.0b1, checked on one face:
+
+- **Verified:** eye axis X (up) and Y (backward), the Texture Studio's texture import, the miniface file.
+- **Tested but not verified in game:** all other features, including adjust hair / beard, profiles for several faces, export check.
+- **Not included yet:** hair mirroring (hair and beard share vertices and bones, the assignment is not verified).
+
+Please report feedback and bugs as an issue on GitHub.
