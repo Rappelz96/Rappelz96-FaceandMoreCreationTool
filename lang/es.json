@@ -958,5 +958,10 @@
   "cmp_m_chin": "Ancho de la barbilla",
   "cmp_m_chin_h": "Alto de la barbilla",
   "cmp_m_forehead_h": "Alto de la frente",
-  "cmp_structure": "Estructura ósea (pómulos, frente, barbilla): {f} ({v})"
+  "cmp_structure": "Estructura ósea (pómulos, frente, barbilla): {f} ({v})",
+  "cmp_m_bridge": "Ancho del puente nasal",
+  "cmp_m_third_mid": "Tercio medio de la cara",
+  "cmp_m_third_low": "Tercio inferior de la cara",
+  "cmp_m_half_r": "Mitad derecha de la cara",
+  "cmp_m_half_l": "Mitad izquierda de la cara"
 }

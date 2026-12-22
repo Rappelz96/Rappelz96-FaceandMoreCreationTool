@@ -958,5 +958,10 @@
   "cmp_m_chin": "Largura do queixo",
   "cmp_m_chin_h": "Altura do queixo",
   "cmp_m_forehead_h": "Altura da testa",
-  "cmp_structure": "Estrutura óssea (maçãs do rosto, testa, queixo): {f} ({v})"
+  "cmp_structure": "Estrutura óssea (maçãs do rosto, testa, queixo): {f} ({v})",
+  "cmp_m_bridge": "Largura do dorso do nariz",
+  "cmp_m_third_mid": "Terço médio do rosto",
+  "cmp_m_third_low": "Terço inferior do rosto",
+  "cmp_m_half_r": "Metade direita do rosto",
+  "cmp_m_half_l": "Metade esquerda do rosto"
 }

@@ -958,5 +958,10 @@
   "cmp_m_chin": "Širina brade",
   "cmp_m_chin_h": "Visina brade",
   "cmp_m_forehead_h": "Visina čela",
-  "cmp_structure": "Koštana struktura (jagodice, čelo, brada): {f} ({v})"
+  "cmp_structure": "Koštana struktura (jagodice, čelo, brada): {f} ({v})",
+  "cmp_m_bridge": "Širina korijena nosa",
+  "cmp_m_third_mid": "Srednja trećina lica",
+  "cmp_m_third_low": "Donja trećina lica",
+  "cmp_m_half_r": "Desna polovica lica",
+  "cmp_m_half_l": "Lijeva polovica lica"
 }

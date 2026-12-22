@@ -958,5 +958,10 @@
   "cmp_m_chin": "Çene genişliği",
   "cmp_m_chin_h": "Çene yüksekliği",
   "cmp_m_forehead_h": "Alın yüksekliği",
-  "cmp_structure": "Kemik yapısı (elmacık kemikleri, alın, çene): {f} ({v})"
+  "cmp_structure": "Kemik yapısı (elmacık kemikleri, alın, çene): {f} ({v})",
+  "cmp_m_bridge": "Burun sırtı genişliği",
+  "cmp_m_third_mid": "Yüzün orta üçte biri",
+  "cmp_m_third_low": "Yüzün alt üçte biri",
+  "cmp_m_half_r": "Yüzün sağ yarısı",
+  "cmp_m_half_l": "Yüzün sol yarısı"
 }

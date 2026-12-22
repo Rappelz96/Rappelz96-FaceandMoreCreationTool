@@ -958,5 +958,10 @@
   "cmp_m_chin": "Lõua laius",
   "cmp_m_chin_h": "Lõua kõrgus",
   "cmp_m_forehead_h": "Otsa kõrgus",
-  "cmp_structure": "Luustik (põsesarnad, laup, lõug): {f} ({v})"
+  "cmp_structure": "Luustik (põsesarnad, laup, lõug): {f} ({v})",
+  "cmp_m_bridge": "Ninasilla laius",
+  "cmp_m_third_mid": "Näo keskmine kolmandik",
+  "cmp_m_third_low": "Näo alumine kolmandik",
+  "cmp_m_half_r": "Näo parem pool",
+  "cmp_m_half_l": "Näo vasak pool"
 }

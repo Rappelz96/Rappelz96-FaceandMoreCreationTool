@@ -958,5 +958,10 @@
   "cmp_m_chin": "Áll szélessége",
   "cmp_m_chin_h": "Áll magassága",
   "cmp_m_forehead_h": "Homlok magassága",
-  "cmp_structure": "Csontszerkezet (arccsont, homlok, áll): {f} ({v})"
+  "cmp_structure": "Csontszerkezet (arccsont, homlok, áll): {f} ({v})",
+  "cmp_m_bridge": "Orrnyereg szélessége",
+  "cmp_m_third_mid": "Az arc középső harmada",
+  "cmp_m_third_low": "Az arc alsó harmada",
+  "cmp_m_half_r": "Az arc jobb fele",
+  "cmp_m_half_l": "Az arc bal fele"
 }

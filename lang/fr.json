@@ -958,5 +958,10 @@
   "cmp_m_chin": "Largeur du menton",
   "cmp_m_chin_h": "Hauteur du menton",
   "cmp_m_forehead_h": "Hauteur du front",
-  "cmp_structure": "Structure osseuse (pommettes, front, menton) : {f} ({v})"
+  "cmp_structure": "Structure osseuse (pommettes, front, menton) : {f} ({v})",
+  "cmp_m_bridge": "Largeur de l'arête du nez",
+  "cmp_m_third_mid": "Tiers moyen du visage",
+  "cmp_m_third_low": "Tiers inférieur du visage",
+  "cmp_m_half_r": "Moitié droite du visage",
+  "cmp_m_half_l": "Moitié gauche du visage"
 }

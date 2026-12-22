@@ -958,5 +958,10 @@
   "cmp_m_chin": "Leuan leveys",
   "cmp_m_chin_h": "Leuan korkeus",
   "cmp_m_forehead_h": "Otsan korkeus",
-  "cmp_structure": "Luurakenne (poskipäät, otsa, leuka): {f} ({v})"
+  "cmp_structure": "Luurakenne (poskipäät, otsa, leuka): {f} ({v})",
+  "cmp_m_bridge": "Nenänvarren leveys",
+  "cmp_m_third_mid": "Kasvojen keskikolmannes",
+  "cmp_m_third_low": "Kasvojen alakolmannes",
+  "cmp_m_half_r": "Kasvojen oikea puoli",
+  "cmp_m_half_l": "Kasvojen vasen puoli"
 }

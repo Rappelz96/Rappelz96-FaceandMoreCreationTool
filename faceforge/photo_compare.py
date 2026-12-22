@@ -15,8 +15,10 @@ ANCHORS = (33, 263, 133, 362, 1, 152, 61, 291)          # eye corners, nose tip,
 # name key -> (first, second) landmark; the size is shown relative to the brow-to-chin height
 METRICS = (('width', (234, 454)), ('eyes', (133, 362)), ('nose', (129, 358)), ('mouth', (61, 291)), ('jaw', (172, 397)),
            ('cheek', (116, 345)), ('forehead', (54, 284)), ('chin', (176, 400)),
-           ('chin_h', (17, 152)), ('forehead_h', (10, 9)))
-STRUCTURE = ('cheek', 'forehead', 'chin', 'chin_h', 'forehead_h')     # the bone structure: cheekbones, forehead, chin
+           ('chin_h', (17, 152)), ('forehead_h', (10, 9)),
+           ('bridge', (122, 351)), ('third_mid', (168, 2)), ('third_low', (2, 152)),   # nose bone, face thirds
+           ('half_r', (1, 234)), ('half_l', (1, 454)))                                  # symmetry: nose to each cheek edge
+STRUCTURE = ('cheek', 'forehead', 'chin', 'chin_h', 'forehead_h', 'bridge')     # the bone structure: cheekbones, forehead, chin
 HEIGHT = (9, 152)
 MAX_PHOTO = 1024
 BACKGROUND = (128, 128, 128)

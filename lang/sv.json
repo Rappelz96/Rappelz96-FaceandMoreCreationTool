@@ -958,5 +958,10 @@
   "cmp_m_chin": "Hakbredd",
   "cmp_m_chin_h": "Karhöjd",
   "cmp_m_forehead_h": "Pannhöjd",
-  "cmp_structure": "Benstruktur (kindben, panna, haka): {f} ({v})"
+  "cmp_structure": "Benstruktur (kindben, panna, haka): {f} ({v})",
+  "cmp_m_bridge": "Näsryggens bredd",
+  "cmp_m_third_mid": "Ansiktets mellersta tredjedel",
+  "cmp_m_third_low": "Ansiktets nedre tredjedel",
+  "cmp_m_half_r": "Ansiktets högra halva",
+  "cmp_m_half_l": "Ansiktets vänstra halva"
 }

@@ -27,7 +27,7 @@ class FitTests(unittest.TestCase):
         self.assertEqual(pc.verdict(bad), 'weak')
 
     def test_bone_structure_is_measured_apart_from_the_rest(self):
-        self.assertEqual(set(pc.STRUCTURE), {'cheek', 'forehead', 'chin', 'chin_h', 'forehead_h'})
+        self.assertEqual(set(pc.STRUCTURE), {'cheek', 'forehead', 'chin', 'chin_h', 'forehead_h', 'bridge'})
         self.assertTrue(set(pc.STRUCTURE) <= {name for name, _pair in pc.METRICS})
         diff, _fit = pc.measure(_landmarks(), _landmarks())
         self.assertAlmostEqual(pc.structure_fit(diff), 0.0, places=3)
@@ -35,7 +35,7 @@ class FitTests(unittest.TestCase):
         diff['width'] = 30.0                                    # not part of the bone structure
         self.assertEqual(pc.structure_fit(diff), 0.0)
         diff['cheek'] = 10.0
-        self.assertAlmostEqual(pc.structure_fit(diff), 10.0 / np.sqrt(5), places=6)
+        self.assertAlmostEqual(pc.structure_fit(diff), 10.0 / np.sqrt(6), places=6)
 
     def test_verdict_limits(self):
         self.assertEqual([pc.verdict(v) for v in (0, pc.GOOD, pc.GOOD + 0.1, pc.WEAK, pc.WEAK + 0.1)],

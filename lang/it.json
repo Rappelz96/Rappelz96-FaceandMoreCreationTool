@@ -958,5 +958,10 @@
   "cmp_m_chin": "Larghezza del mento",
   "cmp_m_chin_h": "Altezza del mento",
   "cmp_m_forehead_h": "Altezza della fronte",
-  "cmp_structure": "Struttura ossea (zigomi, fronte, mento): {f} ({v})"
+  "cmp_structure": "Struttura ossea (zigomi, fronte, mento): {f} ({v})",
+  "cmp_m_bridge": "Larghezza del dorso del naso",
+  "cmp_m_third_mid": "Terzo medio del viso",
+  "cmp_m_third_low": "Terzo inferiore del viso",
+  "cmp_m_half_r": "Metà destra del viso",
+  "cmp_m_half_l": "Metà sinistra del viso"
 }

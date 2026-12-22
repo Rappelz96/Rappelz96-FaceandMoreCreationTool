@@ -958,5 +958,10 @@
   "cmp_m_chin": "Šířka brady",
   "cmp_m_chin_h": "Výška brady",
   "cmp_m_forehead_h": "Výška čela",
-  "cmp_structure": "Kostní struktura (lícní kosti, čelo, brada): {f} ({v})"
+  "cmp_structure": "Kostní struktura (lícní kosti, čelo, brada): {f} ({v})",
+  "cmp_m_bridge": "Šířka kořene nosu",
+  "cmp_m_third_mid": "Střední třetina obličeje",
+  "cmp_m_third_low": "Dolní třetina obličeje",
+  "cmp_m_half_r": "Pravá polovina obličeje",
+  "cmp_m_half_l": "Levá polovina obličeje"
 }

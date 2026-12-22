@@ -958,5 +958,10 @@
   "cmp_m_chin": "Smakro plotis",
   "cmp_m_chin_h": "Smakro aukštis",
   "cmp_m_forehead_h": "Kaktos aukštis",
-  "cmp_structure": "Kaulų struktūra (skruostikauliai, kakta, smakras): {f} ({v})"
+  "cmp_structure": "Kaulų struktūra (skruostikauliai, kakta, smakras): {f} ({v})",
+  "cmp_m_bridge": "Nosies nugarėlės plotis",
+  "cmp_m_third_mid": "Veido vidurinis trečdalis",
+  "cmp_m_third_low": "Veido apatinis trečdalis",
+  "cmp_m_half_r": "Dešinė veido pusė",
+  "cmp_m_half_l": "Kairė veido pusė"
 }
