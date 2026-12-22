@@ -279,6 +279,7 @@ def photo_features(rgb, debug=None):
         beard = float(max((hair & low).sum(), dark.sum()) / low.sum())
     # moustache and chin tuft: small beards that the share of the whole lower face hardly shows
     stache = tuft = 0.0
+    beard_px = np.zeros_like(low)
     y_all = rgb[..., :3].astype(np.float64) @ [0.299, 0.587, 0.114]
     ref_y = float(np.median(y_all[cheek])) if cheek.sum() > 30 else float(np.median(y_all[oval]))
     rel_y = TUFT_DARK
@@ -288,11 +289,14 @@ def photo_features(rgb, debug=None):
                       ('tuft', across & oval & (v < mouth_v - 0.06) & (v > chin_v + 0.02))):
         if box.sum() > 30:
             share = float(((y_all < ref_y * rel_y) | hair)[box].mean())
+            beard_px |= box & ((y_all < ref_y * rel_y) | hair)
             stache, tuft = (share, tuft) if name == 'stache' else (stache, share)
     beard = max(beard, TUFT_WEIGHT * tuft + STACHE_WEIGHT * stache)
+    beard_rgb = _robust_mean(rgb[beard_px], band=HAIR_BAND) if beard_px.sum() > 60 else None
     f = {'colour': None if colour is None else [float(c) for c in colour],
          'skin': None if skin is None else [float(c) for c in skin],
-         'top': top_h, 'side': side, 'beard': beard, 'stache': stache, 'tuft': tuft}
+         'top': top_h, 'side': side, 'beard': beard, 'stache': stache, 'tuft': tuft,
+         'beard_rgb': None if beard_rgb is None else [float(c) for c in beard_rgb]}
     if debug is not None:
         debug.update(seg=seg, landmarks=L, hair_pixels=int(hair.sum()))
     return f

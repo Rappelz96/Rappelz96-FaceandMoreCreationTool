@@ -226,3 +226,36 @@ def add_skin_grain(texture, ref_uv, seed=7):
     lab[..., 0] = np.clip(lab[..., 0] + grain * need * weight, 0.0, 100.0)
     rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     return rgba, need
+
+
+BROW_GAIN = 1.8         # how much darker than the skin around the brows become (1 = as they are)
+BROW_FLOOR = 10.0       # darkest lightness (Lab L) a brow reaches
+BROW_RADIUS = 0.05      # texture units around each brow
+
+
+def deepen_brows(texture, ref_uv, gain=BROW_GAIN):
+    """The brows on the smoothed texture come out pale and patchy next to a photo's.  Inside the brow zone, every pixel
+    that is darker than the skin around it is pushed further from the skin by `gain` (and its colour made a little
+    greyer); skin-coloured pixels are not touched.  Returns (RGBA uint8 array, mean extra darkness in Lab L)."""
+    from .skinlight import _blob
+    rgba = np.array(texture, np.uint8)
+    h, w = rgba.shape[:2]
+    lab = _lab(rgba[..., :3].astype(np.float32) / 255.0)
+    zone = np.zeros((h, w), np.float32)
+    for key in ('brow_r', 'brow_l'):
+        u, v = ref_uv[key]
+        zone = np.maximum(zone, _blob((h, w), (u, v + 0.02), BROW_RADIUS))
+    zone = np.clip(zone * 1.5, 0.0, 1.0)
+    inside = zone > 0.5
+    ring = (_blur(zone, 12.0) > 0.05) & ~inside
+    if inside.sum() < 100 or ring.sum() < 100:
+        return rgba, 0.0
+    skin_l = float(np.median(lab[..., 0][ring]))
+    dark = np.clip((skin_l - 3.0 - lab[..., 0]) / 6.0, 0.0, 1.0)         # 0 for skin, 1 for clearly darker pixels
+    new_l = np.maximum(skin_l - (skin_l - lab[..., 0]) * gain, BROW_FLOOR)
+    weight = zone * dark
+    before = lab[..., 0].copy()
+    lab[..., 0] = lab[..., 0] * (1 - weight) + np.minimum(new_l, lab[..., 0]) * weight
+    lab[..., 1:] *= (1 - 0.25 * weight)[..., None]
+    rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    return rgba, float((before - lab[..., 0])[inside].mean())

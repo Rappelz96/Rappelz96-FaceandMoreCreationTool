@@ -250,3 +250,5 @@ Das Fenster „Haare wechseln“ (`hair_swap_ui.py`) wird zum Hair/Beard Studio 
 - Photo beard detection also counts a moustache and a chin tuft (`TUFT_*`); `BEARD_PHOTO_MAX` 0.20. Checked on 33 photos; the Bonga photo now keeps the goatee on the finished face.
 - `skintone.add_skin_grain`: the smoothed skin gets fine pore grain (lightness only, up to 1.5 Lab L, reproducible, skin with more detail stays). Seen on the Bonga face; in game not verified.
 - Tests: 294. Texts: `cmp_m_*`, `cmp_structure` in 27 languages (25 not native-checked).
+- Beard colour from the photo: `photo_features` measures `beard_rgb` (moustache/chin zone); `photo2face` recolours the donor's own beard textures with it when the photo shows a beard. Checked on 28 donors: none has beard-only textures (the beard shares the hair texture), so there the beard follows the hair colour; independent colour works for donors with own beard textures only. IMPLEMENTED, no donor to test with.
+- Brows: `skintone.deepen_brows` darkens pale, patchy brows on the finished skin (gain 1.8, floor L 10); seen on the Bonga face. Tests 295.

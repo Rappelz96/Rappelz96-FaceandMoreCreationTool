@@ -32,5 +32,22 @@ class SkinGrainTests(unittest.TestCase):
         self.assertTrue((out == rough).all())
 
 
+class BrowTests(unittest.TestCase):
+    def test_pale_brows_get_darker_skin_stays(self):
+        ref = _ref_uv()
+        tex = np.full((256, 256, 4), (150, 105, 90, 255), np.uint8)
+        u, v = ref['brow_r']
+        y, x = int((v + 0.02) * 256), int(u * 256)
+        tex[y - 2:y + 3, x - 12:x + 13, :3] = (120, 80, 68)             # a pale brow stripe
+        out, extra = skintone.deepen_brows(tex, ref)
+        self.assertGreater(extra, 0.1)
+        self.assertLess(int(out[y, x, :3].sum()), int(tex[y, x, :3].sum()))
+        self.assertTrue((out[10, 10] == tex[10, 10]).all())
+        flat = np.full((256, 256, 4), (150, 105, 90, 255), np.uint8)
+        same, none = skintone.deepen_brows(flat, ref)
+        self.assertEqual(none, 0.0)
+        self.assertTrue((same == flat).all())
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -486,10 +486,18 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     hair_tex, colours = {}, None
     if hair_dir and recolour:
         hair_tex, colours = hair_colour(img, hair_dir, np.asarray(tex, np.float32), idx, colour)
-    if beard_colour and hair_dir and donor_beard != 'no':
+    if hair_dir and donor_beard != 'no' and (beard_colour or recolour):
         from faceforge import hairmatch
         features = hairmatch.donor_features(hair_dir, idx['ref_uv'])
-        hair_tex.update(hairmatch.recoloured_beard_textures(hair_dir, features, hairmatch.HAIR_COLOURS[beard_colour]))
+        target = hairmatch.HAIR_COLOURS[beard_colour] if beard_colour else None
+        if target is None:
+            # no colour given: the beard of the photo, when it shows one and the donor's beard has textures of its own
+            pf = hairmatch.photo_features(img)
+            if pf['beard'] >= BEARD_PHOTO_MAX and pf.get('beard_rgb') and features and features.get('beard_only_textures'):
+                target = tuple(pf['beard_rgb'])
+                print(f"{pid}: Bartfarbe aus dem Foto RGB {tuple(int(c) for c in target)}", flush=True)
+        if target is not None:
+            hair_tex.update(hairmatch.recoloured_beard_textures(hair_dir, features, target))
     step(6, 'Kopfhaut-Haartextur bereinigen' if mode == 'bald' else 'Haar- und Hauttexturen abstimmen')
     # hair colour on the scalp of the skin texture, down to the photo's hairline
     from faceforge import hairmatch
@@ -527,6 +535,11 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     from faceforge.skintone import match_eye_hue
     tex = Image.fromarray(match_eye_hue(np.asarray(tex), ref_uv), 'RGBA')
     print(f"{pid}: Farbton an Brauen und Lidern zur Haut angeglichen", flush=True)
+    from faceforge.skintone import deepen_brows
+    deeper, extra = deepen_brows(np.asarray(tex), ref_uv)
+    if extra > 0.3:
+        tex = Image.fromarray(deeper, 'RGBA')
+        print(f"{pid}: Brauen kräftiger (im Mittel {extra:.1f} Helligkeitsstufen dunkler)", flush=True)
     from faceforge.skintone import add_skin_grain
     grained, grain = add_skin_grain(np.asarray(tex), ref_uv)
     if grain:
