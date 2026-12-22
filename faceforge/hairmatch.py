@@ -473,8 +473,11 @@ def recoloured_hair_textures(donor_dir, donor_feats, target, exact=True):
     return out
 
 
-def recoloured_beard_textures(donor_dir, features, target):
-    """Use independently referenced beard textures only; shared textures remain intact."""
+def recoloured_beard_textures(donor_dir, features, target, exact=True):
+    """Use independently referenced beard textures only; shared textures remain intact.
+
+    exact=True (default) measures the typical colour in the texture itself and reaches the target, as the hair does;
+    exact=False is the older estimate-based `recolour`."""
     if not features or not features.get('beard_colour') or not features.get('beard_only_textures'):
         raise HairMatchError('This donor does not have independently recolourable beard textures.')
     result = {}
@@ -482,7 +485,8 @@ def recoloured_beard_textures(donor_dir, features, target):
         path = os.path.join(donor_dir, 'sourceimages', '#windx11', stem + '.ftex')
         if not os.path.isfile(path):
             raise HairMatchError('Missing beard texture: ' + stem)
-        result[stem] = recolour(np.asarray(Ftex.read(path).image(), np.float32), features['beard_colour'], target)
+        tex = np.asarray(Ftex.read(path).image(), np.float32)
+        result[stem] = recolour_exact(tex, target) if exact else recolour(tex, features['beard_colour'], target)
     return result
 
 

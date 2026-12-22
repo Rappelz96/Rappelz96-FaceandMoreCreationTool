@@ -120,6 +120,22 @@ class RecolourExactTests(unittest.TestCase):
         self.assertLess(float(np.abs(median(exact) - (20, 18, 17)).max()), 3.0)
         self.assertGreater(float(np.abs(median(old) - (20, 18, 17)).max()), 3.0)       # the old estimate misses it
 
+    def test_beard_textures_use_the_exact_recolour_by_default(self):
+        import tempfile
+        from unittest import mock
+        from faceforge import hairmatch
+        tex = self.texture()
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch('os.path.isfile', return_value=True), \
+                mock.patch.object(hairmatch.Ftex, 'read', return_value=mock.Mock(image=lambda: tex)):
+            feats = {'beard_colour': (120, 90, 70), 'beard_only_textures': ['beard_x']}
+            exact = hairmatch.recoloured_beard_textures(folder, feats, (20, 18, 17))['beard_x']
+            old = hairmatch.recoloured_beard_textures(folder, feats, (20, 18, 17), exact=False)['beard_x']
+        median = lambda a: np.median(a[..., :3][a[..., 3] > 128], axis=0)
+        self.assertLess(float(np.abs(median(exact) - (20, 18, 17)).max()), 3.0)
+        self.assertGreater(float(np.abs(median(old) - (20, 18, 17)).max()), 3.0)
+        self.assertTrue((exact[..., 3] == tex[..., 3]).all())
+
 
 class HairBelowSkinTests(unittest.TestCase):
     def test_stubble_on_dark_skin_is_darkened_to_the_ratio(self):
