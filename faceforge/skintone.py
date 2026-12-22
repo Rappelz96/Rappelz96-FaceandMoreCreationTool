@@ -285,3 +285,32 @@ def level_gloss(srm, ref_uv):
     out = a.copy()
     out[..., :3] = flat
     return out, True
+
+
+TONE_MAX = (9.0, 10.0)      # the most the skin colour is moved towards the photo's: lightness, colour (Lab units)
+
+
+def pull_to_tone(texture, ref_uv, target_rgb, strength=0.7):
+    """Move the face skin's typical colour towards `target_rgb` (the skin colour measured in the photo), by `strength`
+    of the difference but at most TONE_MAX, as one even shift (pores, shading and brows stay).  Returns
+    (RGBA uint8 array, (dL, dChroma) that was applied)."""
+    import cv2
+    rgba = np.array(texture, np.uint8)
+    h, w = rgba.shape[:2]
+    weight = cv2.resize(face_weights(WORK, ref_uv), (w, h), interpolation=cv2.INTER_LINEAR)
+    mask = weight > 0.5
+    if mask.sum() < 400 or target_rgb is None:
+        return rgba, (0.0, 0.0)
+    lab = _lab(rgba[..., :3].astype(np.float32) / 255.0)
+    have = np.array([np.median(lab[..., c][mask]) for c in range(3)], np.float32)
+    want = _lab(np.array([[np.asarray(target_rgb, np.float32) / 255.0]], np.float32))[0, 0]
+    delta = (want - have) * strength
+    d_l = float(np.clip(delta[0], -TONE_MAX[0], TONE_MAX[0]))
+    ab = delta[1:]
+    norm = float(np.hypot(*ab))
+    if norm > TONE_MAX[1]:
+        ab = ab * TONE_MAX[1] / norm
+    lab[..., 0] = np.clip(lab[..., 0] + d_l * weight, 0.0, 100.0)
+    lab[..., 1:] += ab * weight[..., None]
+    rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    return rgba, (d_l, float(np.hypot(*ab)))

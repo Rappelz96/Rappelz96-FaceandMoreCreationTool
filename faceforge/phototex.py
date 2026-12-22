@@ -266,6 +266,9 @@ def close_mouth(photo, L):
     return np.clip(out, 0, 255).astype(np.uint8), True
 
 
+DETAIL_MIX, DETAIL_CAP, DETAIL_SIGMA = 0.8, 14.0, 1.6    # how much of the photo's own fine detail goes onto the skin
+
+
 def denoise(photo, L):
     """Edge-preserving smoothing of JPEG blocks and noise (bilateral filter),
     scaled to the face size so a big photo keeps its pores."""
@@ -304,6 +307,7 @@ def photo_texture(head, photo, base=None, lam=0.02, debug=None, geometry_light=F
     L = detect(photo)
     if L is None:
         raise PhotoTextureError('no face found in the photo')
+    untouched = photo                       # the photo as it is: its fine detail (pores, freckles, stubble) comes back below
     photo = denoise(photo, L)
     photo, mouth_filled = close_mouth(photo, L)
     use = ~np.isnan(P3[:, 0])
@@ -386,6 +390,12 @@ def photo_texture(head, photo, base=None, lam=0.02, debug=None, geometry_light=F
     w = np.asarray(Image.fromarray((w * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
 
     col = sample(photo.astype(np.float32), t_xy)
+    # fine detail of the photo itself: lightness only (JPEG colour noise stays out), limited so noise cannot get loud
+    import cv2
+    seen = sample(untouched.astype(np.float32), t_xy)
+    detail = seen - cv2.GaussianBlur(seen, (0, 0), DETAIL_SIGMA)
+    detail = np.clip(detail.mean(-1, keepdims=True), -DETAIL_CAP, DETAIL_CAP)
+    col = np.clip(col + detail * DETAIL_MIX, 0, 255)
 
     # ---- tone: the head's texture follows the photo's skin.  A gain per channel
     # (in linear light), not an offset: dark stubble and hair on the scalp stay dark

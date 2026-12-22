@@ -64,6 +64,9 @@ def split(head, ref_uv=None):
             ears = ear_points(face.model(FACE_MODEL), hair_model, ref_uv)
         except (ValueError, KeyError, IndexError):
             ears = None
+    # without ear reference points the face model's own vertices serve as the skin (so the one-click fit still works)
+    skin_parts = [p.pos for p in head.parts if p.model == FACE_MODEL and p.material == SKIN and len(p.pos)]
+    fallback_skin = np.concatenate(skin_parts).astype(float) if skin_parts else None
     groups = {kind: [] for kind in KINDS}
     for part in head.parts:
         if part.model != HAIR_MODEL:
@@ -85,7 +88,7 @@ def split(head, ref_uv=None):
                 group = Part(part.model, -1, kind, part.material, part.texture, part.pos, part.nrm,
                              part.uv, part.faces[mask], part.alpha_test)
                 group.source = part.mesh          # mesh of the hair model this group is cut from
-                group.skin = ears[2] if ears is not None else None   # skin points, for the distance to the skin
+                group.skin = ears[2] if ears is not None else fallback_skin    # skin points, for the distance to the skin
                 group.mask = mask                 # its triangles within that mesh (same order as mesh.triangles)
                 result.append(group)
     return result

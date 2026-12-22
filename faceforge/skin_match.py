@@ -17,14 +17,14 @@ from . import skintone
 from . import texture_studio as ts
 
 SKIN_TEXTURE = 'face_bsm_alp'
-STEPS = ('tone', 'shine', 'hue')
+STEPS = ('tone', 'shine', 'hue', 'photo')   # 'photo' runs only when the skin colour of the photo is given
 
 
 class SkinMatchError(RuntimeError):
     pass
 
 
-def match_skin(texture, ref_uv, steps=STEPS):
+def match_skin(texture, ref_uv, steps=STEPS, photo_rgb=None):
     """texture: RGBA image/array.  Returns ``(rgba uint8 array, info)``; info has one entry per step that ran
     (``tone``: before/after/changed, ``shine``: changed, ``hue``: True) and ``changed`` = whether any pixel differs."""
     unknown = set(steps) - set(STEPS)
@@ -40,11 +40,14 @@ def match_skin(texture, ref_uv, steps=STEPS):
     if 'hue' in steps:
         rgba = skintone.match_eye_hue(rgba, ref_uv)
         info['hue'] = True
+    if 'photo' in steps and photo_rgb is not None:
+        rgba, shift = skintone.pull_to_tone(rgba, ref_uv, photo_rgb)
+        info['photo'] = {'lightness': shift[0], 'colour': shift[1]}
     info['changed'] = bool((rgba != original).any())
     return rgba, info
 
 
-def write_copy(face_dir, destination, steps=STEPS, ref_uv=None):
+def write_copy(face_dir, destination, steps=STEPS, ref_uv=None, photo_rgb=None):
     """Write a copy of `face_dir` at `destination` whose skin texture is matched.  Returns ``(destination, info)``.
     Raises SkinMatchError when the face has no skin texture or the result would be identical."""
     face_dir = Path(face_dir)
@@ -54,7 +57,7 @@ def write_copy(face_dir, destination, steps=STEPS, ref_uv=None):
     if ref_uv is None:
         from .hairmatch import reference_uvs
         ref_uv = reference_uvs(str(face_dir))
-    rgba, info = match_skin(Ftex.read(source).image(), ref_uv, steps)
+    rgba, info = match_skin(Ftex.read(source).image(), ref_uv, steps, photo_rgb)
     if not info['changed']:
         raise SkinMatchError('nothing')
     with tempfile.TemporaryDirectory(prefix='faceforge-skinmatch-') as scratch:

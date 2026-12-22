@@ -100,6 +100,29 @@ def proportions(L):
     return {name: float(np.hypot(*(L[a, :2] - L[b, :2]))) / height for name, (a, b) in METRICS}
 
 
+def photo_of(face_dir):
+    """The photo a face was made from (the 'photo' entry of <id>_info.json next to the face folder), or None."""
+    import json
+    from pathlib import Path
+    face_dir = Path(face_dir)
+    try:
+        info = json.loads((face_dir.parent / (face_dir.name + '_info.json')).read_text(encoding='utf-8'))
+        path = Path(str(info.get('photo') or ''))
+    except (OSError, ValueError):
+        return None
+    return path if path.is_file() else None
+
+
+def photo_skin(photo_path):
+    """Skin colour (RGB) measured in a photo, or None."""
+    from . import hairmatch
+    try:
+        skin = hairmatch.photo_features(np.asarray(load_photo(photo_path)))['skin']
+    except Exception:  # noqa: BLE001 (no face, unreadable photo, missing model)
+        return None
+    return None if skin is None else tuple(float(c) for c in skin)
+
+
 def differences(L_photo, L_render):
     """{metric: percent the 3D head is wider (+) or narrower (-) than the photo, relative to the face height}."""
     p, r = proportions(L_photo), proportions(L_render)

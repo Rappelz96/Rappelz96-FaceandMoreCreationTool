@@ -551,7 +551,7 @@ class App:
         mid.pack(fill='both', expand=True)
         left = ttk.Frame(mid)
         cols = ('photo', 'id', 'name', 'team', 'check', 'status')
-        self.tree = ttk.Treeview(left, columns=cols, show='headings', selectmode='extended')
+        self.tree = ttk.Treeview(left, columns=cols, show='headings', selectmode='extended', height=8)
         for c, wdt in zip(cols, (230, 75, 170, 120, 95, 95)):
             self.tree.heading(c, text=self.t('col_' + c))
             self.tree.column(c, width=wdt, anchor='w')
@@ -713,7 +713,7 @@ class App:
         ttk.Label(f, text=self.t('beta_note') + '  ' + self.t('install_hint'), style='Note.TLabel',
                   wraplength=1050).pack(fill='x', pady=(2, 0))
 
-        self.logbox = tk.Text(f, height=7, state='disabled', font=('Consolas', 9), bg=C_FIELD, fg=C_TEXT,
+        self.logbox = tk.Text(f, height=4, state='disabled', font=('Consolas', 9), bg=C_FIELD, fg=C_TEXT,
                               insertbackground=C_TEXT, relief='flat', highlightthickness=1,
                               highlightbackground=C_LINE)
         self.logbox.pack(fill='x', pady=(4, 0))
@@ -783,7 +783,7 @@ class App:
         ttk.Button(g, text=self.t('browse'), command=self.pick_face_folder).grid(row=4, column=3, sticky='e', padx=2)
         faces_frame = ttk.Frame(g)
         faces_frame.grid(row=5, column=0, columnspan=4, sticky='ew')
-        self.faces_box = tk.Text(faces_frame, height=4, bg=C_FIELD, fg=C_TEXT, insertbackground=C_TEXT, relief='flat',
+        self.faces_box = tk.Text(faces_frame, height=3, bg=C_FIELD, fg=C_TEXT, insertbackground=C_TEXT, relief='flat',
                                  highlightthickness=1, highlightbackground=C_LINE)
         faces_scroll = ttk.Scrollbar(faces_frame, command=self.faces_box.yview)
         def faces_scrolled(first, last):

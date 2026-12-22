@@ -43,3 +43,11 @@ class TouchPanel(BasePanel):
         if patches >= TONE_LIMIT:
             parts.append(self.t('tp_auto_tone'))
         self.note.configure(text=' '.join(parts) if parts else self.t('tp_auto_none'))
+
+    def apply_command(self, name):
+        """Commands that open a window or run a one-click function of the 3D workspace come first; the sliders and
+        the rest are handled by the frozen base panel."""
+        from . import commands
+        if name in commands.ACTIONS:
+            return getattr(self.ws, commands.ACTIONS[name])()
+        return super().apply_command(name)

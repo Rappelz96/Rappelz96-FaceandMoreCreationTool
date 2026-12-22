@@ -14,6 +14,10 @@ LOG = logging.getLogger(__name__)
 ADJUST_DEFAULTS = dict(dx=0.0, dy=0.0, dz=0.0, scale=100.0, turn_x=0.0, turn_y=0.0)
 
 
+SHARP_STAGES, SHARP_MAX = (1.25, 2.0), 1600   # a resting view is drawn again in the background, this many times larger than shown
+                                              # (scaled down to the screen), one stage after the other, at most SHARP_MAX px
+
+
 class Workspace:
     def __init__(self, parent, translate, folder, roots=(), embed=False):
         """embed: build into the frame `parent` (the main window's 3D page) instead of a window of its own."""
@@ -34,6 +38,8 @@ class Workspace:
         self.scene_factory = None
         self.scene_revision = 0
         self.dragging = False
+        self.sharp_stage = 0           # how many of the sharper pictures of the current view have been drawn
+        self.sharp_next = False
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='FaceForge 3D')
         self.future = None
         self.capture = None
@@ -87,6 +93,9 @@ class Workspace:
                         command=self.request).pack(side='left')
         ttk.Checkbutton(actions, text=self.t('3d_compare'), variable=self.compare,
                         command=self.toggle_compare).pack(side='left', padx=8)
+        # always visible, whichever tab is open: the list of typed commands and the mouse help
+        ttk.Button(actions, text='❓ ' + self.t('tp_help_button'), style='Accent.TButton',
+                   command=lambda: self.panel.show_help()).pack(side='right', padx=4)
         brush = ttk.Frame(self.win, padding=(6, 0, 6, 4))
         brush.pack(fill='x')
         explain = ttk.Label(self.win, text=self.t('ui_sub_brush'), style='Hint.TLabel', padding=(10, 0, 10, 4),
@@ -235,7 +244,11 @@ class Workspace:
 
     def adjust_kind(self):
         """'hair' or 'beard' when such a group is selected in the mesh list, else None."""
-        if self.scene is None or self.mesh_index is None or self.compare.get():
+        if self.scene is None or self.compare.get():
+            return None
+        if getattr(self, 'forced_kind', None):
+            return self.forced_kind
+        if self.mesh_index is None:
             return None
         parts = len(self.scene.head.parts)
         if self.mesh_index < parts:
@@ -247,8 +260,10 @@ class Workspace:
         state = 'normal' if self.adjust_kind() else 'disabled'
         for slider in getattr(self, 'adjust_sliders', ()):
             slider.configure(state=state)
-        if getattr(self, 'auto_button', None) is not None:
-            self.auto_button.configure(state=state)
+        if getattr(self, 'auto_button', None) is not None:      # the one click needs no selection: it takes every hair/beard group
+            has = self.scene is not None and not self.compare.get() and any(
+                g.name in ('hair', 'beard') for g in getattr(self.scene, 'groups', ()))
+            self.auto_button.configure(state='normal' if has or state == 'normal' else 'disabled')
 
     def adjust_targets(self):
         """[(mesh, vertex index, weights, skin points, distances to the skin)] of every group of the selected
@@ -274,7 +289,27 @@ class Workspace:
         return targets, (None if low is None else (low + high) / 2)
 
     def auto_fit(self):
-        """One click: find the adjustment that brings the selected hair/beard closest to the head, put it on the
+        """One click, always: with a hair or beard group selected that one is fitted, otherwise every hair and beard
+        group of the face, one after the other."""
+        kind = self.adjust_kind()
+        kinds = [kind] if kind else [k for k in ('beard', 'hair') if any(
+            g.name == k for g in getattr(self.scene, 'groups', ()))] if self.scene is not None else []
+        if not kinds:
+            self.gap_label.configure(text=self.t('hair_auto_none'))
+            return
+        texts = []
+        for k in kinds:
+            self.forced_kind = k
+            try:
+                self.auto_fit_one()
+            finally:
+                self.forced_kind = None
+            texts.append(self.gap_label.cget('text'))
+        if len(kinds) > 1:
+            self.gap_label.configure(text=' / '.join(t for t in texts if t))
+
+    def auto_fit_one(self):
+        """Find the adjustment that brings the selected hair/beard closest to the head, put it on the
         sliders and commit it as one undo step (the usual limits and the gap budget still apply)."""
         if self.adjust is not None:
             self.adjust_commit()
@@ -746,6 +781,7 @@ class Workspace:
 
     def request(self):
         self.dirty = True
+        self.sharp_stage = 0
 
     @staticmethod
     def render(folder, scene, camera, size, mode, factory, part_index=None, light_dir=None,
@@ -840,7 +876,8 @@ class Workspace:
                         self.info.insert('end', scene.report())
                         self.info.configure(state='disabled')
                     display_size = max(1, min(self.canvas.winfo_width(), self.canvas.winfo_height()))
-                    image = image.resize((display_size, display_size), Image.Resampling.BILINEAR)
+                    image = image.resize((display_size, display_size), Image.Resampling.LANCZOS if image.size[0] > display_size
+                                         else Image.Resampling.BICUBIC)
                     self.picture = ImageTk.PhotoImage(image, master=self.canvas)
                     self.canvas.delete('all')
                     self.canvas.create_image(self.canvas.winfo_width()/2, self.canvas.winfo_height()/2, image=self.picture)
@@ -856,12 +893,20 @@ class Workspace:
                     self.capture_button.configure(state='disabled')
                     self.status.configure(text=f"{self.t('ed_preview_error')} {error}")
             self.future = None
+            if not self.dirty and not self.dragging and self.sharp_stage < len(SHARP_STAGES) and self.scene is not None \
+                    and not self.turntable.get():
+                self.dirty = self.sharp_next = True         # nothing changed: draw the view again, sharper
             if self.turntable.get() and self.scene is not None:
                 self.camera = replace(self.camera, yaw=(self.camera.yaw + 8) % 360)
                 self.request()
         if self.dirty and self.future is None:
             self.dirty = False
-            size = max(128, min(256 if self.dragging else 512, self.canvas.winfo_width(), self.canvas.winfo_height()))
+            shown = max(128, min(self.canvas.winfo_width(), self.canvas.winfo_height()))
+            size = max(128, min(384 if self.dragging else 512, shown))
+            if self.sharp_next:                  # larger than the screen, scaled down: smooth edges and fine texture
+                size = min(int(shown * SHARP_STAGES[self.sharp_stage]), SHARP_MAX)
+                self.sharp_stage += 1
+                self.sharp_next = False
             self.status.configure(text=self.t('working'))
             self.requested_folder = self.folder
             self.requested_revision = self.scene_revision

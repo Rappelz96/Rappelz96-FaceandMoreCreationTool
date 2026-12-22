@@ -25,10 +25,18 @@ class SkinMatchWindow:
         side = ttk.Frame(self.win, padding=8)
         side.pack(side='left', fill='y')
         self.vars = {}
+        from . import photo_compare
+        self.photo_rgb = None
+        photo = photo_compare.photo_of(self.face_dir)
+        if photo is not None:
+            self.photo_rgb = photo_compare.photo_skin(photo)
         for step in skin_match.STEPS:
-            self.vars[step] = tk.BooleanVar(value=True)
-            ttk.Checkbutton(side, text=self.t('sm_' + step), variable=self.vars[step],
-                            command=self.steps_changed).pack(anchor='w', pady=2)
+            self.vars[step] = tk.BooleanVar(value=step != 'photo' or self.photo_rgb is not None)
+            check = ttk.Checkbutton(side, text=self.t('sm_' + step), variable=self.vars[step],
+                                    command=self.steps_changed)
+            check.pack(anchor='w', pady=2)
+            if step == 'photo' and self.photo_rgb is None:
+                check.configure(state='disabled')
         ttk.Button(side, text=self.t('sm_preview'), command=self.preview).pack(fill='x', pady=(10, 2))
         self.toggle = ttk.Button(side, text=self.t('hs_toggle'), command=self.toggle_view, state='disabled')
         self.toggle.pack(fill='x', pady=2)
@@ -69,7 +77,7 @@ class SkinMatchWindow:
         scratch = Path(tempfile.mkdtemp(prefix='faceforge-skinmatch-ui-'))
         try:
             try:
-                folder, info = skin_match.write_copy(self.face_dir, scratch / self.face_dir.name, steps, self.ref())
+                folder, info = skin_match.write_copy(self.face_dir, scratch / self.face_dir.name, steps, self.ref(), self.photo_rgb)
             except skin_match.SkinMatchError as error:
                 self.info.configure(text=self.t('sm_nothing') if str(error) == 'nothing'
                                     else self.t('sm_problem', e=str(error)))
@@ -108,7 +116,7 @@ class SkinMatchWindow:
         self.win.configure(cursor='watch')
         self.win.update_idletasks()
         try:
-            skin_match.write_copy(self.face_dir, destination, steps, self.ref())
+            skin_match.write_copy(self.face_dir, destination, steps, self.ref(), self.photo_rgb)
             messagebox.showinfo(self.t('sm_title'), self.t('hs_done', p=str(destination)), parent=self.win)
         except skin_match.SkinMatchError as error:
             messagebox.showinfo(self.t('sm_title'), self.t('sm_nothing') if str(error) == 'nothing'
