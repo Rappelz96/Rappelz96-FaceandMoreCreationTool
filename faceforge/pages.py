@@ -468,7 +468,8 @@ class ExportPage:
         for key, command, style in (
                 ('export_selected', app.export_selected, 'Accent.TButton'),
                 ('export_zip', lambda: app.export_selected(as_zip=True), 'TButton'),
-                ('install', app.install_sider, 'TButton'), ('open_out', app.open_out, 'TButton')):
+                ('install', app.install_sider, 'TButton'), ('gc_btn', app.open_game_center, 'TButton'),
+                ('open_out', app.open_out, 'TButton')):
             ttk.Button(bar, text=self.t(key), style=style, command=command).pack(side='left', padx=(0, 6))
         self.progress = ttk.Progressbar(body, mode='determinate', style='Glow.Horizontal.TProgressbar')
         self.progress.pack(fill='x', pady=(8, 0))
@@ -494,7 +495,8 @@ class ExportPage:
         self.history.delete(*self.history.get_children())
         for entry in reversed(read_history(self.app.history_file)):
             key = str(entry.get('kind', ''))
-            kind = self.t(key) if key in ('export_selected', 'export_zip', 'blender_export', 'install') else key
+            kind = self.t(key) if key in ('export_selected', 'export_zip', 'blender_export', 'install') else (
+                self.t({'gc_install': 'gc_hist_install', 'gc_undo': 'gc_hist_undo'}[key]) if key in ('gc_install', 'gc_undo') else key)
             self.history.insert('', 'end', values=(str(entry.get('date', '')).replace('T', ' '), kind,
                                                    '\u2713' if entry.get('ok') else '\u2717',
                                                    entry.get('target', '')))

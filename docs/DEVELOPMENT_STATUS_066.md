@@ -128,3 +128,10 @@ Offen vor dem Bauen: wie der Editor die 29 Werte heute auf ein Face schreibt (Fa
 - `faceforge/next_step.py` + Karte „Dein Weg“ auf der Startseite (`pages.HomePage.build_path/refresh_path`): Schritte Pfade → Fotos → Erstellen → 3D prüfen → Export, nächster Schritt mit Knopf, Exportmöglichkeiten als Zeile. 15 Texte `nx_*` × 27 Sprachen. Im echten Programm geprüft (Karte und Tutorial-Fenster öffnen).
 - Sprachprüfung: `tests/test_language_audit.py` prüft in allen 25 Sprachdateien fehlende Schlüssel, Platzhalter und unübersetzte Texte. Gefunden und behoben: `missing_ids` (alter Text ohne `{n}`) und sechs `hint_*` Texte in allen 25 Sprachen.
 - Update-Kompatibilität: Update-ZIP lokal gegen alle 29 vorhandenen Tags (v0.44-beta … v0.65.1b6) installiert, jeweils rc=0 (Stand vor Phase 12; wird vor dem Hochladen erneut geprüft).
+
+## Phase 13 – Game Integration Center (IMPLEMENTED, getestet; Installation im echten Spiel NICHT verifiziert)
+- `faceforge/game_center.py`, `game_center_ui.py`; Knopf „Ins Spiel installieren …“ auf der Export-Seite.
+- Suche nach `SiderAddons\livecpk\<Mod>` (Laufwerke C–H, Steam, Tiefe ≤3) oder Ordner per Hand; gemerkt in den Einstellungen (`game_mod`).
+- Installation transaktional: beschädigte Gesichter (setupcheck) stoppen alles; vorhandene Gesichter/Miniface werden in `<Mod>\faceforge-installs\<Zeit>\` gesichert, jeder Schritt im Journal; bei Fehler automatisches Zurücksetzen; „Letzte Installation rückgängig“ stellt den Zustand vorher wieder her (zweimal ausführbar).
+- Pfade: Gesicht `<Mod>\Asset\model\character\face\real\<ID>`, Miniface `<Mod>\common\render\symbol\player\<ID>.dds` (beides am echten Spiel bestätigt). Das Programm schreibt nur nach ausdrücklicher Bestätigung in den gewählten Mod-Ordner.
+- Offen: Eintrag in `sider.ini` (besteht weiter über „Sider installieren“), Test am echten Spiel (installieren → Spiel starten → rückgängig).

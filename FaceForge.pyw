@@ -1941,6 +1941,19 @@ class App:
             return str(export_player(cfg['out'], cfg['export_dir'], r['id'], r.get('name', ''),
                                      cfg.get('layout', 'C'), replace=True, group=self.team_folder(r['id'], cfg)))
 
+    def open_game_center(self):
+        """Game Integration Center: install the selected faces into a chosen mod folder, with undo."""
+        rows = self.selected_outputs()
+        if not rows:
+            messagebox.showinfo(APP_NAME, self.t('edit_hint'))
+            return
+        from faceforge.game_center_ui import GameCenter
+
+        def remember(path):
+            self.cfg['game_mod'] = path
+            self.persist_options()
+        GameCenter(self.root, self.t, rows, self.cfg.get('game_mod', ''), remember, self.record_history, C_BG)
+
     def install_sider(self):
         """Only on this click: copy the selected finished faces into
         <sider>\\livecpk\\FaceForge\\Asset\\model\\character\\face\\real\\<ID>, backing up

@@ -77,6 +77,8 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/batch_preset_ui.py',
     'faceforge/tutorial.py',
     'faceforge/next_step.py',
+    'faceforge/game_center.py',
+    'faceforge/game_center_ui.py',
     'faceforge/tutorial_ui.py',
     'docs/tutorial/TUTORIAL_bg.md',
     'docs/tutorial/TUTORIAL_cs.md',
@@ -374,7 +376,8 @@ def manifest_data(raw, current):
                                'faceforge/miniface_studio_ui.py', 'faceforge/batch_preset.py',
                                'faceforge/batch_preset_ui.py'}
     if latest >= version('0.66.0b1'):
-        required = required | {'faceforge/tutorial.py', 'faceforge/tutorial_ui.py', 'faceforge/next_step.py'}
+        required = required | {'faceforge/tutorial.py', 'faceforge/tutorial_ui.py', 'faceforge/next_step.py',
+                                    'faceforge/game_center.py', 'faceforge/game_center_ui.py'}
     if latest >= version('0.65.1b6'):
         required = required | {'faceforge/team_folders.py'}
     if not required <= canonical or 'FaceForge.pyw' not in files:
