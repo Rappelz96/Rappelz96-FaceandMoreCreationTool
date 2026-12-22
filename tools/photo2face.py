@@ -601,11 +601,13 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             raise SystemExit(f'Textur {f} ist fehlerhaft ({ex}) - nicht ins Spiel kopieren!')
     step(8, 'Vorschau' if render_result else 'Abschließen')
     preview = os.path.join(out_root, pid + '_vorschau.png')
-    likeness_value = None
+    likeness_value, measures_value = None, None
     if render_result:
-        likeness_value = save_preview(base_head, dst, photo, out_root, pid, photo_landmarks=dbg.get('photo_landmarks'))
-        if likeness_value is not None:
-            print(f'{pid}: Ähnlichkeit zum Foto (DINOv2): {likeness_value:.2f}', flush=True)
+        likeness_value, measures_value = save_preview(base_head, dst, photo, out_root, pid,
+                                                      photo_landmarks=dbg.get('photo_landmarks'))
+        if likeness_value is not None or measures_value:
+            from faceforge import measures
+            print(f'{pid}: Vergleich mit dem Foto: ' + measures.summary(measures_value or {}, likeness_value), flush=True)
     elif os.path.isfile(preview):
         os.remove(preview)
     hair_sheet = os.path.join(out_root, pid + '_haar_vorschlaege.png')
@@ -653,7 +655,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'scalp_painted': dbg.get('scalp_painted', 0.0),
             'hair': os.path.abspath(hair_dir) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
             'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'), 'hair_note': HAIR_NOTES.get(pid),
-            'likeness': likeness_value,
+            'likeness': likeness_value, 'measures': measures_value,
             'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
             'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
             'base_suggestions': [os.path.basename(d) for d in bases], 'base_dirs': bases, 'adjust': {}}
@@ -710,23 +712,57 @@ def save_preview(base_head, dst, photo, out_root, pid, done=None, photo_landmark
 
 
 def likeness_of(photo_rgb, photo_landmarks, face_rgb):
-    """DINOv2 look-alike number of the photo and the front render (None when the model is not installed)."""
+    """(DINOv2 look-alike number, {skin, hair, iris} Delta E) of the photo and the front render; each None when
+    it cannot be measured (DINOv2 model missing, no face found)."""
     try:
-        from faceforge import landmarks, likeness
-        if photo_landmarks is None or not likeness.available():
-            return None
+        from faceforge import landmarks, likeness, measures
+        if photo_landmarks is None:
+            return None, None
         marks = landmarks.detect(np.ascontiguousarray(face_rgb))
         if marks is None:
-            return None
-        return round(likeness.likeness(likeness.vector(np.asarray(photo_rgb), photo_landmarks),
-                                       likeness.vector(face_rgb, marks)), 3)
+            return None, None
+        photo_rgb = np.asarray(photo_rgb)
+        value = None
+        if likeness.available():
+            value = round(likeness.likeness(likeness.vector(photo_rgb, photo_landmarks),
+                                            likeness.vector(face_rgb, marks)), 3)
+        return value, measures.compare(photo_rgb, photo_landmarks, face_rgb, marks)
     except Exception:
-        return None
+        return None, None
 
 
 def _yaw(deg):
     a = np.radians(deg)
     return np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+
+
+def keep_best(a, run):
+    """--best-of: build the other top hair suggestions into a scratch folder each; the one with the highest likeness
+    to the photo replaces the result in a.out (nothing is replaced when the number cannot be computed)."""
+    import shutil
+    import tempfile
+    info_p = os.path.join(a.out, a.id + '_info.json')
+    info = json.load(open(info_p, encoding='utf-8'))
+    best, best_dir = info.get('likeness'), info.get('hair', '')
+    if best is None:
+        print('Beste Frisur: keine Ähnlichkeitszahl (DINOv2-Modell fehlt), Ergebnis bleibt', flush=True)
+        return
+    others = [d for d in info.get('suggestion_dirs', []) if os.path.normcase(os.path.abspath(d)) != os.path.normcase(best_dir)]
+    print(f'Beste Frisur: erste Wahl {os.path.basename(best_dir)} {best:.3f}', flush=True)
+    for donor in others[:max(0, a.best_of - 1)]:
+        with tempfile.TemporaryDirectory(prefix='faceforge-best-') as tmp:
+            try:
+                run(tmp, donor, True)
+                value = json.load(open(os.path.join(tmp, a.id + '_info.json'), encoding='utf-8')).get('likeness')
+            except (Exception, SystemExit) as error:
+                print(f'Beste Frisur: {os.path.basename(donor)} übersprungen ({error})', flush=True)
+                continue
+            print(f'Beste Frisur: {os.path.basename(donor)} {value}', flush=True)
+            if value is not None and value > best:
+                best, best_dir = value, donor
+                shutil.rmtree(os.path.join(a.out, a.id), ignore_errors=True)
+                shutil.copytree(tmp, a.out, dirs_exist_ok=True)
+    print(f'Beste Frisur: gewählt {os.path.basename(best_dir)} ({best:.3f})', flush=True)
 
 
 def main():
@@ -763,16 +799,25 @@ def main():
     ap.add_argument('--donor-beard', choices=('auto', 'no', 'yes'), default='auto',
                     help='Bart des Haar-Spenders: auto (nur wenn das Foto Vollbart zeigt), no, yes')
     ap.add_argument('--no-check', action='store_true', help='Fertiges Face nicht automatisch nachprüfen')
+    ap.add_argument('--best-of', type=int, default=1, metavar='N',
+                    help='Mit --hair auto: die N besten Frisuren bauen und die mit der höchsten DINOv2-Ähnlichkeit zum Foto behalten')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     hair = a.hair if a.hair in (None, 'auto', 'buzz', 'tail', 'bald', 'undercut') else find_base(a.hair)
     base = auto_base(a.photo, a.id) if a.base == 'auto' else find_base(a.base)
-    build(a.photo, base, a.id, a.out, reshape=not a.no_reshape, hair_dir=hair,
-          recolour=not a.keep_hair_colour, colour=a.hair_colour or None, donor_beard=a.donor_beard,
-          sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
-          scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
-          render_result=a.render_result, render_hair=a.render_hair, beard_colour=a.beard_colour,
-          skin_even=not a.no_skin_even)
+    best_of = a.best_of if hair == 'auto' else 1
+
+    def run(out_root, hair_dir, render_result):
+        build(a.photo, base, a.id, out_root, reshape=not a.no_reshape, hair_dir=hair_dir,
+              recolour=not a.keep_hair_colour, colour=a.hair_colour or None, donor_beard=a.donor_beard,
+              sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
+              scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
+              render_result=render_result, render_hair=a.render_hair or best_of > 1, beard_colour=a.beard_colour,
+              skin_even=not a.no_skin_even)
+
+    run(a.out, hair, a.render_result or best_of > 1)
+    if best_of > 1:
+        keep_best(a, run)
     if not a.no_check:
         from tools.fix_faces import post_check
         res = post_check(a.out, a.id, render=a.render_result)

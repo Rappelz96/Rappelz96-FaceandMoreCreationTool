@@ -80,3 +80,9 @@ Skin tone gate for dark skin (`skintone.py`, DARK_*): no visible change on the B
 `faceforge/likeness.py`: DINOv2-small (Apache-2.0, local ONNX in cache/models, not shipped) on the grey face area of both pictures,
 cosine similarity. Two real cases: own render 0.749/0.755 vs the other person's render 0.645/0.652. Measures overall look, not identity;
 for comparing variants of one person. `faceforge/hair_embed.py` (hair region) is the same idea for hairstyles, still an experiment.
+
+## Comparison measures and best-of hair — IMPLEMENTED / TESTED (unit tests + real builds); not in the UI, IN-GAME NOT VERIFIED
+`faceforge/measures.py`: skin (both cheeks + forehead), hair (segmentation) and iris colour as Lab distance photo vs front render, one summary line
+("Gesamteindruck 0.75 · Haut mittel (dE 10) · Haar weit (dE 21) · Iris weit (dE 25)"); stored as `measures` and `likeness` in `<id>_info.json`.
+`photo2face.py --hair auto --best-of N`: builds the N best hair suggestions and keeps the one with the highest likeness (marek test: 0.844 -> 0.876 with N=2).
+Grades (good/fair thresholds in dE) are first guesses, not calibrated.
