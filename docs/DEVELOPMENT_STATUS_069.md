@@ -59,3 +59,6 @@
 ## Phase 35 – Sculpting: Sperrmaske (IMPLEMENTED / TESTED, IN-GAME NOT VERIFIED)
 - Bestand geprüft: Sculpt-Pinsel hatten schon Verschieben/Glätten/Aufblasen/Abflachen, Abfall (weiches Mitziehen), X-Symmetrie, Rückgängig/Wiederholen (50), Wireframe-Ansicht. Neu: Sperrmaske (`Sculptor.freeze/unfreeze`, Kugeln, innen 70 % unberührt, weicher Rand; Symmetrie spiegelt), Knöpfe ❄ / ❄✕ (Symbole, keine neuen Übersetzungstexte), blau gestrichelte Ringe. Echtes Fenster mit echtem Face: im gesperrten Bereich 0,0 mm Bewegung. 2 Tests. Tutorial Kapitel 17 ergänzt (de/en).
 - Nicht gebaut: Maske als Pinselfläche (nur Kugeln), Vertex-Gruppen.
+
+## Phase 36 – Blender starten (IMPLEMENTED / TESTED, mit echtem Blender NICHT getestet)
+- `faceforge/blender_launch.py`: `find_blender` (gespeicherter Pfad, sonst neueste Standard-Installation, Versionen numerisch), `launch` (nur Programmstart, kein Skript, ändert kein Face). Knopf „Blender ▶“ neben Blender-Export/Import (Seite Export), Pfad wird als `blender_path` in den Einstellungen gemerkt. 2 Tests mit Scheinordnern. Auf diesem Rechner ist Blender nicht installiert: Start mit echtem Blender und das PES-Plugin-Zusammenspiel sind IN-GAME/PRACTICE NOT VERIFIED. Export/Import selbst waren schon vorhanden.

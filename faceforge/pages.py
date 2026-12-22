@@ -423,6 +423,7 @@ class WorkspacePage:
         ttk.Button(bar, text=self.t('ui_open_3d'), style='Accent.TButton', command=self.open).pack(side='left')
         ttk.Button(bar, text=self.t('blender_export'), command=app.export_blender).pack(side='left', padx=6)
         ttk.Button(bar, text='Blender \u2192 PES', command=app.import_blender).pack(side='left')
+        ttk.Button(bar, text='Blender \u25b6', command=app.open_blender).pack(side='left', padx=6)
 
     def refresh(self):
         self.faces.refresh()

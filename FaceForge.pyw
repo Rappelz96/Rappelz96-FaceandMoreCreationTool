@@ -2018,6 +2018,24 @@ class App:
                 self.q.put(('call', finish))
         threading.Thread(target=work, daemon=True).start()
 
+    def open_blender(self):
+        """Start Blender (saved path, else a standard install, else the user picks blender.exe once)."""
+        from faceforge import blender_launch
+        exe = blender_launch.find_blender(self.cfg.get('blender_path', ''))
+        if not exe:
+            exe = filedialog.askopenfilename(parent=self.root, title='blender.exe',
+                                             filetypes=[('Blender', 'blender.exe'), ('*', '*.*')])
+            if not exe:
+                return
+        try:
+            blender_launch.launch(exe)
+        except OSError as error:
+            messagebox.showerror(APP_NAME, str(error), parent=self.root)
+            return
+        if self.cfg.get('blender_path') != exe:
+            self.cfg['blender_path'] = exe
+            self.persist_options()
+
     def import_blender(self):
         from faceforge.blender_export import import_blender_copy
         player = filedialog.askdirectory(parent=self.root, title='Blender · FPK')
