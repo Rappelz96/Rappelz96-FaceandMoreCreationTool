@@ -998,5 +998,7 @@
   "sfp_done": "Gotowe: kopia w {path}. Odległość skóry od zdjęcia (Delta E, mniej znaczy lepiej): przed {a}, po {b}.",
   "skin_smooth": "Wygładź skórę",
   "eye_rings": "Wyrównaj cienie wokół oczu",
-  "sfp_blend": "Udział skóry ze zdjęcia w procentach (100 = pełna wymiana, mniej = mieszanie z obecną skórą):"
+  "sfp_blend": "Udział skóry ze zdjęcia w procentach (100 = pełna wymiana, mniej = mieszanie z obecną skórą):",
+  "skin_fit": "Dopasuj odcień skóry do zdjęcia",
+  "brow_soften": "Złagodź brwi"
 }

@@ -998,5 +998,7 @@
   "sfp_done": "Gotovo: kopija u {path}. Odstupanje kože od fotografije (Delta E, manje je bolje): pre {a}, posle {b}.",
   "skin_smooth": "Zagladi kožu",
   "eye_rings": "Ublaži kolutove oko očiju",
-  "sfp_blend": "Udeo kože sa fotografije u procentima (100 = potpuna zamena, manje = mešanje sa postojećom kožom):"
+  "sfp_blend": "Udeo kože sa fotografije u procentima (100 = potpuna zamena, manje = mešanje sa postojećom kožom):",
+  "skin_fit": "Prilagodi ton kože fotografiji",
+  "brow_soften": "Ublaži obrve"
 }

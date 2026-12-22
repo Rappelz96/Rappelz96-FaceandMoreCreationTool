@@ -529,5 +529,7 @@
   "theme_studiodark": "Studio · Dark",
   "skin_smooth": "Smooth skin patches",
   "eye_rings": "Even out eye rings",
-  "sfp_blend": "Share of the photo skin in percent (100 = replace fully, less = mixed with the current skin):"
+  "sfp_blend": "Share of the photo skin in percent (100 = replace fully, less = mixed with the current skin):",
+  "skin_fit": "Fit skin tone to the photo",
+  "brow_soften": "Soften brows"
 }

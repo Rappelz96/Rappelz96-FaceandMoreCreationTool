@@ -998,5 +998,7 @@
   "sfp_done": "Gata: copie în {path}. Distanța pielii față de fotografie (Delta E, mai mic e mai bine): înainte {a}, după {b}.",
   "skin_smooth": "Netezește pielea",
   "eye_rings": "Atenuează cearcănele",
-  "sfp_blend": "Procentul de piele din fotografie (100 = înlocuire completă, mai puțin = amestec cu pielea actuală):"
+  "sfp_blend": "Procentul de piele din fotografie (100 = înlocuire completă, mai puțin = amestec cu pielea actuală):",
+  "skin_fit": "Potrivește tonul pielii cu fotografia",
+  "brow_soften": "Atenuează sprâncenele"
 }

@@ -998,5 +998,7 @@
   "sfp_done": "Klart: kopia i {path}. Hudavstånd till fotot (Delta E, lägre är bättre): före {a}, efter {b}.",
   "skin_smooth": "Jämna ut huden",
   "eye_rings": "Jämna ut ringar runt ögonen",
-  "sfp_blend": "Andel hud från fotot i procent (100 = ersätt helt, mindre = blanda med nuvarande hud):"
+  "sfp_blend": "Andel hud från fotot i procent (100 = ersätt helt, mindre = blanda med nuvarande hud):",
+  "skin_fit": "Anpassa hudtonen till fotot",
+  "brow_soften": "Dämpa ögonbryn"
 }

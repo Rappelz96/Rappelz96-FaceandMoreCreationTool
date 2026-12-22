@@ -998,5 +998,7 @@
   "sfp_done": "Tamam: kopya {path} içinde. Cildin fotoğrafa uzaklığı (Delta E, küçük olan iyidir): önce {a}, sonra {b}.",
   "skin_smooth": "Cildi yumuşat",
   "eye_rings": "Göz çevresini dengele",
-  "sfp_blend": "Fotoğraftaki cildin yüzde payı (100 = tamamen değiştir, daha az = mevcut cilt ile karıştır):"
+  "sfp_blend": "Fotoğraftaki cildin yüzde payı (100 = tamamen değiştir, daha az = mevcut cilt ile karıştır):",
+  "skin_fit": "Cilt tonunu fotoğrafa uydur",
+  "brow_soften": "Kaşları yumuşat"
 }

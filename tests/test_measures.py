@@ -86,3 +86,33 @@ class EyeRingTests(unittest.TestCase):
         self.assertLess(after, before)                                        # closer to the skin around it
         self.assertTrue((out[..., 3] == 255).all())
         self.assertGreater(info['changed'], 1.0)
+
+
+class FitAndBrowTests(unittest.TestCase):
+    def _ref(self):
+        import json
+        from pathlib import Path
+        index = Path(__file__).resolve().parent.parent / 'cache' / 'hair_index.json'
+        if not index.is_file():
+            self.skipTest('no hair index')
+        return json.load(open(index, encoding='utf-8'))['ref_uv']
+
+    def test_shift_skin_moves_lightness_and_keeps_alpha(self):
+        from faceforge import skin_fit
+        ref = self._ref()
+        tex = np.full((128, 128, 4), (150, 110, 95, 200), np.uint8)
+        out = skin_fit.shift_skin(tex, (8.0, 0.0, 0.0), ref)
+        self.assertGreater(float(out[..., :3].mean()), float(tex[..., :3].mean()))
+        self.assertTrue((out[..., 3] == 200).all())
+
+    def test_soften_brows_lifts_dark_brow_pixels_only(self):
+        from faceforge import skintone
+        ref = self._ref()
+        tex = np.full((512, 512, 4), (190, 150, 130, 255), np.uint8)
+        u, v = ref['brow_r']
+        cx, cy = int(u * 512), int((v + skintone.BROW_BOX[2]) * 512)
+        tex[cy - 4:cy + 4, cx - 12:cx + 12, :3] = (40, 25, 20)
+        np.testing.assert_array_equal(skintone.soften_brows(tex, ref, 0.0), tex)
+        out = skintone.soften_brows(tex, ref, 0.8)
+        self.assertGreater(int(out[cy, cx, :3].sum()), int(tex[cy, cx, :3].sum()) + 60)
+        self.assertEqual(tuple(out[5, 5]), tuple(tex[5, 5]))

@@ -998,5 +998,7 @@
   "sfp_done": "Klaar: kopie in {path}. Huidafstand tot de foto (Delta E, kleiner is beter): voor {a}, na {b}.",
   "skin_smooth": "Huid gladstrijken",
   "eye_rings": "Kringen om de ogen verzachten",
-  "sfp_blend": "Aandeel van de huid uit de foto in procenten (100 = volledig vervangen, minder = mengen met de huidige huid):"
+  "sfp_blend": "Aandeel van de huid uit de foto in procenten (100 = volledig vervangen, minder = mengen met de huidige huid):",
+  "skin_fit": "Huidtint aan de foto aanpassen",
+  "brow_soften": "Wenkbrauwen verzachten"
 }

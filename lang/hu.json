@@ -998,5 +998,7 @@
   "sfp_done": "Kész: másolat itt: {path}. A bőr eltérése a fotótól (Delta E, kisebb a jobb): előtte {a}, utána {b}.",
   "skin_smooth": "Bőr simítása",
   "eye_rings": "Szemkörnyék kiegyenlítése",
-  "sfp_blend": "A fotóról származó bőr aránya százalékban (100 = teljes csere, kevesebb = keverés a jelenlegi bőrrel):"
+  "sfp_blend": "A fotóról származó bőr aránya százalékban (100 = teljes csere, kevesebb = keverés a jelenlegi bőrrel):",
+  "skin_fit": "Bőrtónus igazítása a fotóhoz",
+  "brow_soften": "Szemöldök enyhítése"
 }

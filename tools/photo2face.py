@@ -352,7 +352,7 @@ def load_head_fit(path, key, head):
 def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=True, quiet=False,
           colour=None, donor_beard='auto', sides=(), name='', extras=False, hair_previews=24, scalp_mode='auto',
           use_flame=False, geometry_light=False, render_result=False, render_hair=False, beard_colour=None,
-          skin_even=True, skin_smooth=0.0, eye_rings=0.0):
+          skin_even=True, skin_smooth=0.0, eye_rings=0.0, skin_fit=False, brow_soften=0.0):
     if reshape and use_flame:
         from faceforge.flame_prior import load_prior
         load_prior()
@@ -457,6 +457,10 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         from faceforge.skintone import smooth_skin
         tex = Image.fromarray(smooth_skin(np.asarray(tex), ref_uv, skin_smooth, sigma=14.0, light=0.9), 'RGBA')
         print(f'{pid}: Haut geglättet (Stärke {skin_smooth:g})', flush=True)
+    if brow_soften > 0:                 # brows that are too dark / heavy (photo projection, base brows)
+        from faceforge.skintone import soften_brows
+        tex = Image.fromarray(soften_brows(np.asarray(tex), ref_uv, brow_soften), 'RGBA')
+        print(f'{pid}: Brauen abgeschwächt (Stärke {brow_soften:g})', flush=True)
     # bright patches on the brow ridge and lids (orange glow in the game)
     from faceforge.skintone import calm_eye_surround
     calmed, calm = calm_eye_surround(np.asarray(tex), ref_uv)
@@ -601,6 +605,14 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             shutil.copy2(src, os.path.join(tdir, stem + '.ftex'))
     sdir = os.path.join(base_dir, 'sourceimages', '#windx11')
     Ftex.read(os.path.join(sdir, SKIN_TEXTURE + '.ftex')).write_with(tex, os.path.join(tdir, SKIN_TEXTURE + '.ftex'))
+    if skin_fit:                        # skin tone of the finished face fitted to the photo (render -> measure -> shift)
+        from faceforge import skin_fit as fitter
+        template = Ftex.read(os.path.join(sdir, SKIN_TEXTURE + '.ftex'))
+        tex, fit_info = fitter.fit(dst, tex, lambda t: template.write_with(t, os.path.join(tdir, SKIN_TEXTURE + '.ftex')),
+                                   np.asarray(load_photo(photo).convert('RGB')), dbg.get('photo_landmarks'), ref_uv)
+        dbg['skin_fit'] = fit_info
+        if fit_info.get('fitted'):
+            print(f"{pid}: Hautton ans Foto angepasst (Abstand dE {fit_info['before']} -> {fit_info['after']})", flush=True)
     missing = [s for s in needed if not os.path.exists(os.path.join(tdir, s + '.ftex'))]
     # every texture must read back completely (each mip level as its table says)
     for f in os.listdir(tdir):
@@ -757,21 +769,41 @@ def keep_best(a, run):
         print('Beste Frisur: keine Ähnlichkeitszahl (DINOv2-Modell fehlt), Ergebnis bleibt', flush=True)
         return
     others = [d for d in info.get('suggestion_dirs', []) if os.path.normcase(os.path.abspath(d)) != os.path.normcase(best_dir)]
-    print(f'Beste Frisur: erste Wahl {os.path.basename(best_dir)} {best:.3f}', flush=True)
-    for donor in others[:max(0, a.best_of - 1)]:
+    if getattr(a, 'beard_search', False):
+        # hair and beard together: only donors that carry a beard of their own, built with it
+        from beard_donors import scan
+        from faceforge.hairmatch import reference_uvs
+        ref_uv = reference_uvs(best_dir) if best_dir else None
+        keep = []
+        for donor in info.get('suggestion_dirs', []):
+            try:
+                found = scan(donor, ref_uv)
+            except Exception:                                                  # noqa: BLE001 (donor unreadable: skip)
+                found = None
+            if found and found['beard_triangles'] >= 40:
+                keep.append(donor)
+        print(f'Bart-Suche: {len(keep)} von {len(info.get("suggestion_dirs", []))} Vorschlägen haben einen eigenen Bart', flush=True)
+        if not keep:
+            return
+        others = keep
+        best, best_dir = None, ''
+    if best is not None:
+        print(f'Beste Frisur: erste Wahl {os.path.basename(best_dir)} {best:.3f}', flush=True)
+    for donor in others[:max(0, a.best_of - (0 if getattr(a, 'beard_search', False) else 1))]:
         with tempfile.TemporaryDirectory(prefix='faceforge-best-') as tmp:
             try:
-                run(tmp, donor, True)
+                run(tmp, donor, True, 'yes' if getattr(a, 'beard_search', False) else None)
                 value = json.load(open(os.path.join(tmp, a.id + '_info.json'), encoding='utf-8')).get('likeness')
             except (Exception, SystemExit) as error:
                 print(f'Beste Frisur: {os.path.basename(donor)} übersprungen ({error})', flush=True)
                 continue
             print(f'Beste Frisur: {os.path.basename(donor)} {value}', flush=True)
-            if value is not None and value > best:
+            if value is not None and (best is None or value > best):
                 best, best_dir = value, donor
                 shutil.rmtree(os.path.join(a.out, a.id), ignore_errors=True)
                 shutil.copytree(tmp, a.out, dirs_exist_ok=True)
-    print(f'Beste Frisur: gewählt {os.path.basename(best_dir)} ({best:.3f})', flush=True)
+    if best is not None:
+        print(f'Beste Frisur: gewählt {os.path.basename(best_dir)} ({best:.3f})', flush=True)
 
 
 def main():
@@ -798,6 +830,9 @@ def main():
                     help='Hautflecken eines kontrastreichen Fotos glätten (0 = aus, 1 = stark)')
     ap.add_argument('--eye-rings', type=float, default=0.0, metavar='0..1',
                     help='dunkelrote Ringe um die Augen eines kontrastreichen Fotos ausgleichen (0 = aus)')
+    ap.add_argument('--no-skin-fit', action='store_true', help='Hautton nicht an das Foto anpassen (Standard: anpassen)')
+    ap.add_argument('--brow-soften', type=float, default=0.7, metavar='0..1',
+                    help='zu dunkle Brauen abschwächen (Standard 0.7, 0 = aus)')
     ap.add_argument('--no-skin-even', action='store_true', help='Hautton nicht ausgleichen (grosse helle/rote Flecken bleiben)')
     ap.add_argument('--hair', help='Kopfordner oder ID des Haar-Spenders (Schritt 4), "auto" für den '
                                    'passendsten aus dem Spielordner, "buzz" für den passendsten '
@@ -812,6 +847,8 @@ def main():
     ap.add_argument('--donor-beard', choices=('auto', 'no', 'yes'), default='auto',
                     help='Bart des Haar-Spenders: auto (nur wenn das Foto Vollbart zeigt), no, yes')
     ap.add_argument('--no-check', action='store_true', help='Fertiges Face nicht automatisch nachprüfen')
+    ap.add_argument('--beard-search', action='store_true',
+                    help='Mit --hair auto --best-of N: nur Spender mit eigenem Bart (Frisur und Bart zusammen) bewerten')
     ap.add_argument('--best-of', type=int, default=1, metavar='N',
                     help='Mit --hair auto: die N besten Frisuren bauen und die mit der höchsten DINOv2-Ähnlichkeit zum Foto behalten')
     a = ap.parse_args()
@@ -820,13 +857,13 @@ def main():
     base = auto_base(a.photo, a.id) if a.base == 'auto' else find_base(a.base)
     best_of = a.best_of if hair == 'auto' else 1
 
-    def run(out_root, hair_dir, render_result):
+    def run(out_root, hair_dir, render_result, beard=None):
         build(a.photo, base, a.id, out_root, reshape=not a.no_reshape, hair_dir=hair_dir,
-              recolour=not a.keep_hair_colour, colour=a.hair_colour or None, donor_beard=a.donor_beard,
+              recolour=not a.keep_hair_colour, colour=a.hair_colour or None, donor_beard=beard or a.donor_beard,
               sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
               scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
               render_result=render_result, render_hair=a.render_hair or best_of > 1, beard_colour=a.beard_colour,
-              skin_even=not a.no_skin_even, skin_smooth=a.skin_smooth, eye_rings=a.eye_rings)
+              skin_even=not a.no_skin_even, skin_smooth=a.skin_smooth, eye_rings=a.eye_rings, skin_fit=not a.no_skin_fit, brow_soften=a.brow_soften)
 
     run(a.out, hair, a.render_result or best_of > 1)
     if best_of > 1:

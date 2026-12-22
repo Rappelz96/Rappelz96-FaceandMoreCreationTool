@@ -998,5 +998,7 @@
   "sfp_done": "Concluído: cópia em {path}. Distância da pele à foto (Delta E, menor é melhor): antes {a}, depois {b}.",
   "skin_smooth": "Suavizar a pele",
   "eye_rings": "Atenuar olheiras",
-  "sfp_blend": "Percentagem de pele da foto (100 = substituir totalmente, menos = misturar com a pele atual):"
+  "sfp_blend": "Percentagem de pele da foto (100 = substituir totalmente, menos = misturar com a pele atual):",
+  "skin_fit": "Ajustar o tom de pele à foto",
+  "brow_soften": "Suavizar as sobrancelhas"
 }

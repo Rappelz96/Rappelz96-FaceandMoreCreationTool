@@ -998,5 +998,7 @@
   "sfp_done": "Listo: copia en {path}. Distancia de la piel a la foto (Delta E, menor es mejor): antes {a}, después {b}.",
   "skin_smooth": "Suavizar la piel",
   "eye_rings": "Igualar ojeras",
-  "sfp_blend": "Porcentaje de piel de la foto (100 = sustituir del todo, menos = mezclar con la piel actual):"
+  "sfp_blend": "Porcentaje de piel de la foto (100 = sustituir del todo, menos = mezclar con la piel actual):",
+  "skin_fit": "Ajustar el tono de piel a la foto",
+  "brow_soften": "Suavizar las cejas"
 }

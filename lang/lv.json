@@ -998,5 +998,7 @@
   "sfp_done": "Gatavs: kopija mapē {path}. Ādas atšķirība no fotoattēla (Delta E, mazāks ir labāk): pirms {a}, pēc {b}.",
   "skin_smooth": "Izlīdzināt ādu",
   "eye_rings": "Izlīdzināt acu apvidu",
-  "sfp_blend": "Fotogrāfijas ādas daļa procentos (100 = aizstāt pilnībā, mazāk = sajaukt ar esošo ādu):"
+  "sfp_blend": "Fotogrāfijas ādas daļa procentos (100 = aizstāt pilnībā, mazāk = sajaukt ar esošo ādu):",
+  "skin_fit": "Pielāgot ādas toni fotogrāfijai",
+  "brow_soften": "Mīkstināt uzacis"
 }

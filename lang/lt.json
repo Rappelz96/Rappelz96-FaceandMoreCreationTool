@@ -998,5 +998,7 @@
   "sfp_done": "Baigta: kopija aplanke {path}. Odos skirtumas nuo nuotraukos (Delta E, mažiau yra geriau): prieš {a}, po {b}.",
   "skin_smooth": "Sulyginti odą",
   "eye_rings": "Sulyginti paakius",
-  "sfp_blend": "Nuotraukos odos dalis procentais (100 = pakeisti visiškai, mažiau = maišyti su esama oda):"
+  "sfp_blend": "Nuotraukos odos dalis procentais (100 = pakeisti visiškai, mažiau = maišyti su esama oda):",
+  "skin_fit": "Pritaikyti odos toną nuotraukai",
+  "brow_soften": "Sušvelninti antakius"
 }

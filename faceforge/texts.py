@@ -892,6 +892,8 @@ T = {
     'skin_even': ('Hautton ausgleichen', 'Even out skin tone'),
     'skin_smooth': ('Haut glätten', 'Smooth skin patches'),
     'eye_rings': ('Augenringe ausgleichen', 'Even out eye rings'),
+    'skin_fit': ('Hautton ans Foto anpassen', 'Fit skin tone to the photo'),
+    'brow_soften': ('Brauen abschwächen', 'Soften brows'),
     'render_result': ('Ergebnis rendern', 'Render result'),
     'render_hair': ('Frisuren rendern', 'Render hairstyles'),
     'step8': ('Abschließen', 'Finishing'),

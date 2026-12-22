@@ -414,3 +414,37 @@ def calm_eye_rings(texture, ref_uv, strength=1.0):
     changed = float(np.abs(out - lab)[..., 0].max())
     rgba[..., :3] = np.clip(_unlab(out) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     return rgba, {'changed': round(changed, 2)}
+
+
+BROW_BOX = (0.09, 0.042, 0.033)   # half width, half height, drop below the brow point (texture units)
+
+
+def soften_brows(texture, ref_uv, strength=0.5):
+    """Brows projected from a photo (or drawn by the base head) are often too dark and heavy: inside a box round each
+    brow the dark pixels are lifted towards the skin lightness and colour by `strength` (0 = off, 1 = brows nearly
+    gone).  Lashes below the lid line and the eye are outside the box.  Returns an RGBA uint8 array."""
+    import cv2
+    rgba = np.array(texture, np.uint8)
+    strength = float(np.clip(strength, 0.0, 1.0))
+    if strength <= 0.0:
+        return rgba
+    h, w = rgba.shape[:2]
+    weights = cv2.resize(face_weights(WORK, ref_uv), (w, h))
+    lab = _lab(rgba[..., :3].astype(np.float32) / 255.0)
+    skin = weights > 0.5
+    if skin.sum() < 400:
+        return rgba
+    typical = float(np.median(lab[..., 0][skin]))
+    med = np.array([np.median(lab[..., c][skin]) for c in (1, 2)], np.float32)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    box = np.zeros((h, w), np.float32)
+    for key in ('brow_r', 'brow_l'):
+        u, v = ref_uv[key]
+        d = np.hypot((xx / w - u) / BROW_BOX[0], (yy / h - (v + BROW_BOX[2])) / BROW_BOX[1])
+        box = np.maximum(box, np.clip((1.15 - d) / 0.25, 0.0, 1.0))
+    dark = np.clip((typical - lab[..., 0]) / (0.55 * typical + 1e-3), 0.0, 1.0)
+    weight = (box * dark * strength * 0.85)[..., None]
+    target = np.concatenate([np.full_like(lab[..., :1], typical * 0.92), np.broadcast_to(med, lab[..., 1:].shape)], -1)
+    out = lab * (1 - weight) + target * weight
+    rgba[..., :3] = np.clip(_unlab(out) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    return rgba

@@ -697,6 +697,12 @@ class App:
         self.eye_rings_var = tk.BooleanVar(value=self.cfg.get('eye_rings', False))
         ttk.Checkbutton(opt, text=self.t('eye_rings'), variable=self.eye_rings_var,
                         command=self.persist_options).pack(side='left', padx=4)
+        self.skin_fit_var = tk.BooleanVar(value=self.cfg.get('skin_fit', True))
+        ttk.Checkbutton(opt, text=self.t('skin_fit'), variable=self.skin_fit_var,
+                        command=self.persist_options).pack(side='left', padx=4)
+        self.brow_soften_var = tk.BooleanVar(value=self.cfg.get('brow_soften', True))
+        ttk.Checkbutton(opt, text=self.t('brow_soften'), variable=self.brow_soften_var,
+                        command=self.persist_options).pack(side='left', padx=4)
         opt = rows['output']
         self.render_result_var = tk.BooleanVar(value=self.cfg.get('render_result', False))
         self.render_hair_var = tk.BooleanVar(value=self.cfg.get('render_hair', False))
@@ -1076,6 +1082,8 @@ class App:
         self.cfg['skin_even'] = bool(self.skin_even_var.get())
         self.cfg['skin_smooth'] = bool(self.skin_smooth_var.get())
         self.cfg['eye_rings'] = bool(self.eye_rings_var.get())
+        self.cfg['skin_fit'] = bool(self.skin_fit_var.get())
+        self.cfg['brow_soften'] = bool(self.brow_soften_var.get())
         self.cfg['render_result'] = bool(self.render_result_var.get())
         self.cfg['render_hair'] = bool(self.render_hair_var.get())
         self.cfg['miniface'] = bool(self.mini_var.get())
@@ -2294,6 +2302,10 @@ class App:
             cmd += ['--skin-smooth', '0.7']
         if cfg.get('eye_rings'):
             cmd += ['--eye-rings', '1.0']
+        if not cfg.get('skin_fit', True):
+            cmd.append('--no-skin-fit')
+        if not cfg.get('brow_soften', True):
+            cmd += ['--brow-soften', '0']
         if cfg.get('render_result'):
             cmd.append('--render-result')
         if cfg.get('render_hair'):

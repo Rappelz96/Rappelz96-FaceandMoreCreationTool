@@ -31,6 +31,8 @@ DEFAULTS = {
     'skin_even': True,
     'skin_smooth': False,
     'eye_rings': False,
+    'skin_fit': True,
+    'brow_soften': True,
     'render_result': True,
     'render_hair': True,
     'update_repository': 'Rappelz96/Rappelz96-FaceandMoreCreationTool',

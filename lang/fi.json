@@ -998,5 +998,7 @@
   "sfp_done": "Valmis: kopio kansiossa {path}. Ihon etäisyys valokuvasta (Delta E, pienempi on parempi): ennen {a}, jälkeen {b}.",
   "skin_smooth": "Tasoita ihoa",
   "eye_rings": "Tasoita silmänympäryksiä",
-  "sfp_blend": "Valokuvan ihon osuus prosentteina (100 = korvaa kokonaan, vähemmän = sekoita nykyiseen ihoon):"
+  "sfp_blend": "Valokuvan ihon osuus prosentteina (100 = korvaa kokonaan, vähemmän = sekoita nykyiseen ihoon):",
+  "skin_fit": "Sovita ihonsävy valokuvaan",
+  "brow_soften": "Pehmennä kulmakarvoja"
 }
