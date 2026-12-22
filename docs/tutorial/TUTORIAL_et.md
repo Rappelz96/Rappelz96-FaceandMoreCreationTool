@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Juhend algajatele
 
-> Tõlke tegi assistent, emakeelsed kõnelejad pole seda kontrollinud. Eeskuju: [TUTORIAL_en.md](TUTORIAL_en.md). Kirjeldatud versioon: **0.68.0 (beeta)**.
+> Tõlke tegi assistent, emakeelsed kõnelejad pole seda kontrollinud. Eeskuju: [TUTORIAL_en.md](TUTORIAL_en.md). Kirjeldatud versioon: **0.69.0 (beeta)**.
 
 Programm loob fotodest nägusid mängule PES 2021 / Football Life (Windows).
 
@@ -50,7 +50,7 @@ Kaust või ZIP, paigutusega (A–D). Enne iga eksporti otsib **kontroll** katkis
 ## 12. Kui midagi ei tööta
 Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatne parandus/pintsel. Soeng: teine valik Varades. Silmad: väikesed sammud + 3D-vaade. Eksport peatus: lahenda kontrollnimekiri. Mängus ei muutu miski: õige modi kaust? õige ID? Ava mängijaekraan uuesti.
 
-## 13. Mis on mängus kontrollitud (0.68.0, üks nägu)
+## 13. Mis on mängus kontrollitud (0.69.0, üks nägu)
 **Kinnitatud**: silmade teljed X ja Y, tekstuuri import, miniface-fail. **Testitud, mängus kontrollimata**: ülejäänu. **Veel mitte**: juuste peegeldamine.
 
 ## 14. Uut versioonis 0.68
@@ -61,3 +61,10 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Võrdlusvaade:** Foto ja näo saab asetada üksteise peale või kõrvuti. Samuti näitab see „enne / pärast“, mida muudatus näole tegi.
 - **Nahk fotodest:** Läige ja oranžid toonid kulmudel ja silmalaugudel vaigistatakse loomisel ning värv sobitatakse ülejäänud nahaga.
 - **Kontrolli seis:** Mängus kinnitatud: naha läige ja värv kulmudel ja silmalaugudel, juuste vahetus täishabemega ja ilma. Ainult testitud, mängus nägemata: Ühtlusta nahk, automaatne kohandamine, võrdlusvaade, juuste vahetuse eelseaded.
+
+## 15. Uut versioonis 0.69
+
+- **Sobivus võrdlusvaates:** üks väärtus näitab, kui hästi pea fotole sobib; eraldi luustik (põsesarnad, laup, lõug, ninasild), näo kolmandikud ja sümmeetria.
+- **Paremini sobiva pea otsimine:** kõigepealt lähim nahatoon, siis kuju. „Kasuta baaspeana“ määrab selle uute nägude aluseks.
+- **Foto näoks:** tuvastatakse vurrud ja lõuasakk, nahk saab peened poorid, kahvatud kulmud muutuvad tugevamaks. Foto habemevärv kehtib ainult doonoritel, kellel on oma habemetekstuur.
+- **Kontrolli seis:** mängus nähtud: pea otsing sobiva nahatooniga. Ainult testitud: poorid, kulmud, habemevärv, uued mõõtepunktid.

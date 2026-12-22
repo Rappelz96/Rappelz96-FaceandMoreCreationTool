@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial para principiantes
 
-> Traducción hecha por el asistente, sin revisión de hablantes nativos. Versión de referencia: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.68.0 (beta)**.
+> Traducción hecha por el asistente, sin revisión de hablantes nativos. Versión de referencia: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.69.0 (beta)**.
 
 El programa crea caras para PES 2021 / Football Life (Windows) a partir de fotos.
 
@@ -50,7 +50,7 @@ Carpeta o ZIP, con una disposición (A a D). Antes de cada exportación, la **co
 ## 12. Si algo falla
 Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: corrección automática/pincel. Peinado: elige otro en Assets. Ojos: pasos pequeños + vista 3D. Exportación detenida: resuelve la lista de la comprobación. Nada cambia en el juego: ¿carpeta de mod correcta? ¿ID correcto? Reabre la pantalla del jugador.
 
-## 13. Qué está verificado en el juego (0.68.0, una cara)
+## 13. Qué está verificado en el juego (0.69.0, una cara)
 **Confirmado**: ejes de ojos X e Y, importación de texturas, archivo de miniface. **Probado, no verificado en el juego**: el resto. **Aún no**: espejo de pelo.
 
 ## 14. Novedades de la versión 0.68
@@ -61,3 +61,10 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Vista de comparación:** La foto y la cara se pueden superponer o poner lado a lado. También muestra, como antes / después, lo que ha cambiado una modificación en la cara.
 - **Piel a partir de fotos:** El brillo y los tonos naranjas en cejas y párpados se atenúan al crear la cara y el color se ajusta al resto de la piel.
 - **Estado de las pruebas:** Confirmado en el juego: brillo y color de la piel en cejas y párpados, cambio de pelo con y sin barba completa. Solo probado, no visto en el juego: Igualar la piel, ajuste automático, vista de comparación, preajustes del cambio de pelo.
+
+## 15. Novedades de la versión 0.69
+
+- **Ajuste en la vista de comparación:** un valor indica cuánto encaja la cabeza con la foto; aparte, la estructura ósea (pómulos, frente, barbilla, puente nasal), los tercios de la cara y la simetría.
+- **Buscar una cabeza que encaje mejor:** primero el tono de piel más cercano, luego la forma. «Usar como cabeza base» la fija como base para caras nuevas.
+- **Foto a cara:** se reconocen bigote y perilla, la piel recibe poros finos y las cejas pálidas se refuerzan. El color de barba de la foto solo vale para donantes con textura de barba propia.
+- **Estado de la verificación:** visto en el juego: búsqueda de cabeza con tono de piel adecuado. Solo probado: poros, cejas, color de barba, nuevos puntos de medida.

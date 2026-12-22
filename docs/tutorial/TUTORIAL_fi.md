@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Opas aloittelijoille
 
-> Avustajan tekemä käännös, äidinkielisten tarkistamaton. Pohja: [TUTORIAL_en.md](TUTORIAL_en.md). Kuvattu versio: **0.68.0 (beta)**.
+> Avustajan tekemä käännös, äidinkielisten tarkistamaton. Pohja: [TUTORIAL_en.md](TUTORIAL_en.md). Kuvattu versio: **0.69.0 (beta)**.
 
 Ohjelma luo kasvoja PES 2021 / Football Life -peliin (Windows) valokuvista.
 
@@ -50,7 +50,7 @@ Kansio tai ZIP, asettelulla (A–D). Ennen jokaista vientiä **vientitarkistus**
 ## 12. Jos jokin menee pieleen
 Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: automaattinen korjaus/sivellin. Kampaus: toinen valinta Resursseissa. Silmät: pienet askeleet + 3D-näkymä. Vienti pysähtyi: käy tarkistuslista läpi. Pelissä ei muutu mikään: oikea modikansio? oikea ID? Avaa pelaajanäkymä uudelleen.
 
-## 13. Mikä on vahvistettu pelissä (0.68.0, yhdet kasvot)
+## 13. Mikä on vahvistettu pelissä (0.69.0, yhdet kasvot)
 **Vahvistettu**: silmien akselit X ja Y, tekstuurituonti, miniface-tiedosto. **Testattu, ei vahvistettu pelissä**: loput. **Ei vielä**: hiusten peilaus.
 
 ## 14. Uutta versiossa 0.68
@@ -61,3 +61,10 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Vertailunäkymä:** Valokuvan ja kasvot voi asettaa päällekkäin tai vierekkäin. Se näyttää myös ennen / jälkeen -tavalla, mitä muutos teki kasvoille.
 - **Iho valokuvista:** Kiilto ja oranssit sävyt kulmissa ja silmäluomissa vaimennetaan luotaessa, ja väri sovitetaan muuhun ihoon.
 - **Tarkistuksen tila:** Pelissä vahvistettu: ihon kiilto ja väri kulmissa ja silmäluomissa, hiusten vaihto täysipartaisena ja ilman. Vain testattu, ei nähty pelissä: Tasaa iho, automaattinen sovitus, vertailunäkymä, hiusten vaihdon esiasetukset.
+
+## 15. Uutta versiossa 0.69
+
+- **Sopivuus vertailunäkymässä:** yksi arvo näyttää, kuinka hyvin pää sopii kuvaan; erikseen luurakenne (poskipäät, otsa, leuka, nenänvarsi), kasvojen kolmannekset ja symmetria.
+- **Paremmin sopivan pään haku:** ensin lähin ihonsävy, sitten muoto. ”Käytä peruspäänä” asettaa sen uusien kasvojen pohjaksi.
+- **Kuva kasvoiksi:** viikset ja leukaparta tunnistetaan, iho saa hienot huokoset ja vaaleat kulmakarvat vahvistuvat. Kuvan partaväri koskee vain luovuttajia, joilla on oma partatekstuuri.
+- **Tarkistuksen tila:** pelissä nähty: pään haku sopivalla ihonsävyllä. Vain testattu: huokoset, kulmakarvat, partaväri, uudet mittapisteet.

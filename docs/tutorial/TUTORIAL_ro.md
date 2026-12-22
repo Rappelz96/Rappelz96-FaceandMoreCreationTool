@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial pentru începători
 
-> Traducere realizată de asistent, nerevizuită de vorbitori nativi. Model: [TUTORIAL_en.md](TUTORIAL_en.md). Versiunea descrisă: **0.68.0 (beta)**.
+> Traducere realizată de asistent, nerevizuită de vorbitori nativi. Model: [TUTORIAL_en.md](TUTORIAL_en.md). Versiunea descrisă: **0.69.0 (beta)**.
 
 Programul creează fețe pentru PES 2021 / Football Life (Windows) pornind de la fotografii.
 
@@ -50,7 +50,7 @@ Folder sau ZIP, cu un aranjament (A–D). Înainte de fiecare export, **verifica
 ## 12. Dacă ceva nu merge
 Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectează în editor. Pete: corectare automată/pensulă. Coafură: altă alegere în Resurse. Ochi: pași mici + vedere 3D. Export oprit: rezolvă lista de verificare. În joc nu se schimbă nimic: folderul de mod corect? ID corect? Redeschide ecranul jucătorului.
 
-## 13. Ce este verificat în joc (0.68.0, o față)
+## 13. Ce este verificat în joc (0.69.0, o față)
 **Confirmat**: axele ochilor X și Y, importul texturilor, fișierul miniface. **Testat, neverificat în joc**: restul. **Încă nu**: oglindirea părului.
 
 ## 14. Noutăți în versiunea 0.68
@@ -61,3 +61,10 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Vizualizare de comparare:** Fotografia și chipul pot fi suprapuse sau puse alături. Arată și, ca înainte / după, ce a schimbat o modificare la chip.
 - **Piele din fotografii:** Luciul și tonurile portocalii de pe sprâncene și pleoape sunt atenuate la creare, iar culoarea este potrivită cu restul pielii.
 - **Starea verificării:** Confirmat în joc: luciul și culoarea pielii pe sprâncene și pleoape, schimbarea părului cu și fără barbă completă. Doar testat, nevăzut în joc: Uniformizează pielea, ajustarea automată, vizualizarea de comparare, presetările schimbării părului.
+
+## 15. Noutăți în versiunea 0.69
+
+- **Potrivire în vizualizarea de comparație:** o valoare arată cât de bine se potrivește capul cu fotografia; separat structura osoasă (pomeți, frunte, bărbie, rădăcina nasului), treimile feței și simetria.
+- **Căutarea unui cap mai potrivit:** întâi cel mai apropiat ton al pielii, apoi forma. „Folosește ca cap de bază” îl setează ca bază pentru fețe noi.
+- **Fotografie în față:** mustața și barbișonul sunt recunoscute, pielea primește pori fini, sprâncenele palide devin mai puternice. Culoarea bărbii din fotografie se aplică doar donatorilor cu textură proprie de barbă.
+- **Starea verificării:** văzut în joc: căutarea unui cap cu ton de piele potrivit. Doar testat: pori, sprâncene, culoarea bărbii, puncte noi de măsurare.

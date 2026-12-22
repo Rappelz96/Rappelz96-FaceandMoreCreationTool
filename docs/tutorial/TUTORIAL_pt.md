@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial para iniciantes
 
-> Tradução feita pelo assistente, não revista por falantes nativos. Versão de referência: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.68.0 (beta)**.
+> Tradução feita pelo assistente, não revista por falantes nativos. Versão de referência: [TUTORIAL_en.md](TUTORIAL_en.md). Estado descrito: **0.69.0 (beta)**.
 
 O programa cria rostos para PES 2021 / Football Life (Windows) a partir de fotografias.
 
@@ -50,7 +50,7 @@ Pasta ou ZIP, com uma disposição (A a D). Antes de cada exportação, a **veri
 ## 12. Se algo correr mal
 Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correção automática/pincel. Penteado: outra escolha em Assets. Olhos: passos pequenos + vista 3D. Exportação parada: resolva a lista da verificação. Nada muda no jogo: pasta de mod certa? ID certo? Reabra o ecrã do jogador.
 
-## 13. O que está verificado no jogo (0.68.0, um rosto)
+## 13. O que está verificado no jogo (0.69.0, um rosto)
 **Confirmado**: eixos dos olhos X e Y, importação de texturas, ficheiro de miniface. **Testado, não verificado no jogo**: o resto. **Ainda não**: espelhar cabelo.
 
 ## 14. Novidades da versão 0.68
@@ -61,3 +61,10 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Vista de comparação:** A foto e o rosto podem ser sobrepostos ou postos lado a lado. Mostra também, como antes / depois, o que uma alteração fez ao rosto.
 - **Pele a partir de fotos:** O brilho e os tons alaranjados em sobrancelhas e pálpebras são atenuados na criação e a cor é ajustada ao resto da pele.
 - **Estado das verificações:** Confirmado no jogo: brilho e cor da pele em sobrancelhas e pálpebras, troca de cabelo com e sem barba cheia. Só testado, não visto no jogo: Igualar a pele, ajuste automático, vista de comparação, predefinições da troca de cabelo.
+
+## 15. Novidades da versão 0.69
+
+- **Ajuste na vista de comparação:** um valor mostra o quanto a cabeça se ajusta à foto; à parte, a estrutura óssea (maçãs do rosto, testa, queixo, dorso do nariz), os terços do rosto e a simetria.
+- **Procurar uma cabeça mais adequada:** primeiro o tom de pele mais próximo, depois a forma. «Usar como cabeça base» define-a como base para novos rostos.
+- **Foto para rosto:** bigode e cavanhaque são reconhecidos, a pele recebe poros finos e as sobrancelhas pálidas ficam mais fortes. A cor da barba da foto só vale para doadores com textura de barba própria.
+- **Estado da verificação:** visto no jogo: procura de cabeça com tom de pele adequado. Apenas testado: poros, sobrancelhas, cor da barba, novos pontos de medição.

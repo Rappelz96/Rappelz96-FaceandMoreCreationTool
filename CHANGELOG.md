@@ -1,3 +1,8 @@
+# v0.69.0 (Stable Release)
+
+- Neu: Vergleichsansicht mit Passungswert, Knochenstruktur, Gesichtsdritteln und Symmetrie, Kopfsuche und „Als Basis-Kopf übernehmen“. Foto zu Face: Oberlippen-/Kinnbart erkannt, Bartfarbe aus dem Foto (bei eigener Bart-Textur), Hautporen, kräftigere Brauen.
+- New: comparison view with fit value, bone structure, face thirds and symmetry, head search and "Use as base head". Photo to face: moustache/chin tuft detected, beard colour from the photo (with own beard texture), skin pores, stronger brows.
+
 # v0.68.0 (Stable Release)
 
 - Neu: Haartausch mit Haarfarbe, Vorher/Nachher, Vorlagen; Vollbart des Spenders wird bei „Bart aus“ entfernt. Haut angleichen (3D-Editor). Haar / Bart automatisch anpassen (1 Klick). Vergleichsansicht Vorher/Nachher. Foto-Haut: Glanz und Farbton an Brauen und Lidern. Tutorials in 27 Sprachen ergänzt.

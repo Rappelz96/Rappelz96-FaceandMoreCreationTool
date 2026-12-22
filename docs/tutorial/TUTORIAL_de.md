@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial für Einsteiger
 
-**Rappelz96 FaceandMore CreationTool** erstellt aus Fotos Gesichter für PES 2021 / Football Life (Windows). Dieses Tutorial führt dich von der Installation bis zum fertigen Face im Spiel. Es beschreibt den Stand **0.68.0**.
+**Rappelz96 FaceandMore CreationTool** erstellt aus Fotos Gesichter für PES 2021 / Football Life (Windows). Dieses Tutorial führt dich von der Installation bis zum fertigen Face im Spiel. Es beschreibt den Stand **0.69.0**.
 Englisch: [TUTORIAL_en.md](TUTORIAL_en.md)
 
 > **Wichtig vorab**
@@ -124,7 +124,7 @@ Das Miniface ist das kleine Spielerbild in Aufstellung und Spielerkarte. Im 3D-A
 
 ## 13. Was im Spiel geprüft ist
 
-Stand 0.68.0, geprüft an einem Face:
+Stand 0.69.0, geprüft an einem Face:
 
 - **Bestätigt:** Augenachse X (oben) und Y (nach hinten), Textur-Import des Textur-Studios, Miniface-Datei.
 - **Getestet, aber nicht im Spiel geprüft:** alle weiteren Funktionen, darunter Haar / Bart anpassen, Profile für mehrere Faces, Export-Prüfung.
@@ -140,3 +140,10 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Vergleichsansicht:** Foto und Face lassen sich übereinander oder nebeneinander legen. Außerdem zeigt sie als Vorher / Nachher, was eine Änderung am Face bewirkt hat.
 - **Haut aus Fotos:** Glanzflecken und orange Töne an Brauen und Lidern werden beim Erstellen gedämpft, der Farbton wird an die übrige Haut angeglichen.
 - **Stand der Prüfung:** Im Spiel bestätigt: Hautglanz und Farbton an Brauen und Lidern, Haartausch mit und ohne Vollbart. Nur getestet, nicht im Spiel gesehen: Haut angleichen, automatische Reglerfunktion, Vergleichsansicht, Vorlagen des Haartauschs.
+
+## 15. Neu in Version 0.69
+
+- **Passung in der Vergleichsansicht:** Ein Wert zeigt, wie gut der Kopf zum Foto passt, dazu getrennt die Knochenstruktur (Wangenknochen, Stirn, Kinn, Nasenrücken), die Gesichtsdrittel und die Symmetrie.
+- **Besser passenden Kopf suchen:** Die Suche nimmt zuerst den ähnlichsten Hautton, dann die Form. „Als Basis-Kopf übernehmen“ setzt den gefundenen Kopf als Basis für neue Faces.
+- **Foto zu Face:** Oberlippen- und Kinnbart werden erkannt, die Haut bekommt feine Poren, blasse Brauen werden kräftiger. Die Bartfarbe aus dem Foto gilt nur bei Spendern mit eigener Bart-Textur.
+- **Stand der Prüfung:** Im Spiel gesehen: Kopfsuche mit passendem Hautton. Nur getestet: Poren, Brauen, Bartfarbe, neue Messpunkte.

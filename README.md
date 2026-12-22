@@ -1,6 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.68.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.69.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.69.0
+
+- Vergleichsansicht: Passung von Foto und Kopf mit Knochenstruktur (Wangenknochen, Stirn, Kinn, Nasenrücken), Gesichtsdritteln und Symmetrie; Suche nach einem besser passenden Kopf (Hautton zuerst) und „Als Basis-Kopf übernehmen“.
+- Foto zu Face: Oberlippen- und Kinnbart werden erkannt, realistischere Haut (feine Poren), kräftigere Brauen.
+- Details: Release-Notes-v0.69.0.md.
 
 ## Neu in V 0.68.0
 

@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Vejledning for begyndere
 
-> Oversat af assistenten, ikke gennemgået af modersmålstalere. Forlæg: [TUTORIAL_en.md](TUTORIAL_en.md). Beskrevet version: **0.68.0 (beta)**.
+> Oversat af assistenten, ikke gennemgået af modersmålstalere. Forlæg: [TUTORIAL_en.md](TUTORIAL_en.md). Beskrevet version: **0.69.0 (beta)**.
 
 Programmet laver ansigter til PES 2021 / Football Life (Windows) ud fra fotos.
 
@@ -50,7 +50,7 @@ Mappe eller ZIP, med et layout (A–D). Før hver eksport kontrollerer **eksport
 ## 12. Hvis noget går galt
 Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: automatisk rettelse/pensel. Frisure: andet valg under Ressourcer. Øjne: små trin + 3D-visning. Eksport stoppet: ret punkterne på tjeklisten. Intet ændrer sig i spillet: rigtig modmappe? rigtigt ID? Åbn spillerskærmen igen.
 
-## 13. Hvad er verificeret i spillet (0.68.0, ét ansigt)
+## 13. Hvad er verificeret i spillet (0.69.0, ét ansigt)
 **Bekræftet**: øjenakser X og Y, teksturimport, miniface-filen. **Testet, ikke verificeret i spillet**: resten. **Endnu ikke**: spejling af hår.
 
 ## 14. Nyt i version 0.68
@@ -61,3 +61,10 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Sammenligningsvisning:** Foto og ansigt kan lægges oven på hinanden eller side om side. Den viser også som før / efter, hvad en ændring har gjort ved ansigtet.
 - **Hud fra fotos:** Glans og orange toner på bryn og øjenlåg dæmpes, når et ansigt laves, og farven afstemmes efter resten af huden.
 - **Status for kontrollen:** Bekræftet i spillet: hudglans og farve på bryn og øjenlåg, hårskifte med og uden fuldskæg. Kun testet, ikke set i spillet: Afstem huden, automatisk tilpasning, sammenligningsvisning, forudindstillinger til hårskifte.
+
+## 15. Nyt i version 0.69
+
+- **Pasform i sammenligningsvisningen:** en værdi viser, hvor godt hovedet passer til fotoet, adskilt knoglestrukturen (kindben, pande, hage, næseryg), ansigtets tredjedele og symmetrien.
+- **Søg et bedre passende hoved:** først den nærmeste hudtone, så formen. „Brug som basishoved“ sætter det som basis for nye ansigter.
+- **Foto til ansigt:** overskæg og hagetot genkendes, huden får fine porer, blege bryn bliver kraftigere. Skægfarven fra fotoet gælder kun for donorer med egen skægtekstur.
+- **Teststatus:** set i spillet: hovedsøgning med passende hudtone. Kun testet: porer, bryn, skægfarve, nye målepunkter.

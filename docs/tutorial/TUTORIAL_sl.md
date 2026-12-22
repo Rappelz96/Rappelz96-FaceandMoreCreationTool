@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Navodila za začetnike
 
-> Prevod je naredil asistent, izvorni govorci ga niso preverili. Predloga: [TUTORIAL_en.md](TUTORIAL_en.md). Opisana različica: **0.68.0 (beta)**.
+> Prevod je naredil asistent, izvorni govorci ga niso preverili. Predloga: [TUTORIAL_en.md](TUTORIAL_en.md). Opisana različica: **0.69.0 (beta)**.
 
 Program iz fotografij ustvarja obraze za PES 2021 / Football Life (Windows).
 
@@ -50,7 +50,7 @@ Mapa ali ZIP, z razporeditvijo (A–D). Pred vsakim izvozom **preverjanje** iš�
 ## 12. Ko kaj ne deluje
 Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urejevalniku. Madeži: samodejni popravek/čopič. Pričeska: druga izbira v Virih. Oči: majhni koraki + 3D pogled. Izvoz ustavljen: rešite seznam preverjanja. V igri se nič ne spremeni: prava mapa moda? pravi ID? Znova odprite zaslon igralca.
 
-## 13. Kaj je preverjeno v igri (0.68.0, en obraz)
+## 13. Kaj je preverjeno v igri (0.69.0, en obraz)
 **Potrjeno**: osi oči X in Y, uvoz tekstur, datoteka miniface. **Preizkušeno, v igri nepreverjeno**: ostalo. **Še ne**: zrcaljenje las.
 
 ## 14. Novosti v različici 0.68
@@ -61,3 +61,10 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Pogled primerjave:** Fotografijo in obraz lahko položiš enega čez drugega ali drugega ob drugem. Kot „prej / potem“ pokaže tudi, kaj je sprememba naredila obrazu.
 - **Koža iz fotografij:** Sijaj in oranžni toni na obrveh in vekah se ob izdelavi omilijo, barva pa se uskladi s preostalo kožo.
 - **Stanje preverjanja:** V igri potrjeno: sijaj in barva kože na obrveh in vekah, menjava las s polno brado in brez nje. Samo preizkušeno, v igri nevideno: Uskladi kožo, samodejno prilagajanje, pogled primerjave, prednastavitve menjave las.
+
+## 15. Novo v različici 0.69
+
+- **Ujemanje v primerjalnem pogledu:** ena vrednost kaže, kako dobro glava ustreza fotografiji; ločeno kostna struktura (ličnice, čelo, brada, nosni hrbet), tretjine obraza in simetrija.
+- **Iskanje bolj ustrezne glave:** najprej najbližji ton kože, nato oblika. „Uporabi kot osnovno glavo“ jo nastavi kot osnovo za nove obraze.
+- **Fotografija v obraz:** prepoznajo se brki in kozja bradica, koža dobi drobne pore, bledi obrvi postanejo močnejši. Barva brade s fotografije velja le za donorje z lastno teksturo brade.
+- **Stanje preverjanja:** v igri videno: iskanje glave z ustreznim tonom kože. Samo testirano: pore, obrvi, barva brade, nove merilne točke.

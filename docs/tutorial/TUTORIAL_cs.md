@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Návod pro začátečníky
 
-> Překlad vytvořil asistent, rodilými mluvčími nebyl zkontrolován. Předloha: [TUTORIAL_en.md](TUTORIAL_en.md). Popsaná verze: **0.68.0 (beta)**.
+> Překlad vytvořil asistent, rodilými mluvčími nebyl zkontrolován. Předloha: [TUTORIAL_en.md](TUTORIAL_en.md). Popsaná verze: **0.69.0 (beta)**.
 
 Program vytváří z fotografií obličeje pro PES 2021 / Football Life (Windows).
 
@@ -50,7 +50,7 @@ Složka nebo ZIP, s rozvržením (A–D). Před každým exportem **kontrola** h
 ## 12. Když něco nejde
 Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. Skvrny: automatická oprava/štětec. Účes: jiná volba ve Zdrojích. Oči: malé kroky + 3D pohled. Export zastaven: vyřešte seznam kontroly. Ve hře se nic nemění: správná složka modu? správné ID? Znovu otevřete obrazovku hráče.
 
-## 13. Co je ve hře ověřeno (0.68.0, jeden obličej)
+## 13. Co je ve hře ověřeno (0.69.0, jeden obličej)
 **Potvrzeno**: osy očí X a Y, import textur, soubor miniface. **Testováno, ve hře neověřeno**: zbytek. **Zatím ne**: zrcadlení vlasů.
 
 ## 14. Novinky ve verzi 0.68
@@ -61,3 +61,10 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Porovnání:** Fotografii a obličej lze položit přes sebe nebo vedle sebe. Jako „před / po“ ukáže také, co změna na obličeji způsobila.
 - **Pleť z fotografií:** Lesk a oranžové tóny na obočí a víčkách se při tvorbě zmírní a barva se sladí se zbytkem pleti.
 - **Stav ověření:** Ve hře potvrzeno: lesk a barva pleti na obočí a víčkách, výměna vlasů s plnovousem i bez něj. Jen otestováno, ve hře neviděno: Sjednotit pleť, automatické přizpůsobení, porovnání, předvolby výměny vlasů.
+
+## 15. Novinky ve verzi 0.69
+
+- **Shoda v porovnávacím zobrazení:** jedna hodnota ukazuje, jak hlava sedí na fotografii, zvlášť kostní struktura (lícní kosti, čelo, brada, hřbet nosu), třetiny obličeje a symetrie.
+- **Hledání lépe sedící hlavy:** nejdřív nejbližší odstín pleti, potom tvar. „Použít jako základní hlavu“ ji nastaví pro nové obličeje.
+- **Foto na obličej:** rozpozná se knír a bradka, kůže dostane jemné póry, bledé obočí zesílí. Barva vousů z fotografie platí jen u dárců s vlastní texturou vousů.
+- **Stav ověření:** ve hře viděno: hledání hlavy se vhodným odstínem pleti. Jen testováno: póry, obočí, barva vousů, nové měřicí body.

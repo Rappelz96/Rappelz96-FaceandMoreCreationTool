@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Vadovas pradedantiesiems
 
-> Vertimą atliko asistentas, gimtakalbiai jo netikrino. Pavyzdys: [TUTORIAL_en.md](TUTORIAL_en.md). Aprašyta versija: **0.68.0 (beta)**.
+> Vertimą atliko asistentas, gimtakalbiai jo netikrino. Pavyzdys: [TUTORIAL_en.md](TUTORIAL_en.md). Aprašyta versija: **0.69.0 (beta)**.
 
 Programa iš nuotraukų kuria veidus PES 2021 / Football Life (Windows).
 
@@ -50,7 +50,7 @@ Aplankas arba ZIP, su išdėstymu (A–D). Prieš kiekvieną eksportą **patikra
 ## 12. Jei kas nors neveikia
 Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite redaktoriuje. Dėmės: automatinis taisymas/teptukas. Šukuosena: kitas pasirinkimas Ištekliuose. Akys: maži žingsniai + 3D vaizdas. Eksportas sustojo: išspręskite patikros sąrašą. Žaidime niekas nesikeičia: tinkamas modo aplankas? tinkamas ID? Iš naujo atidarykite žaidėjo ekraną.
 
-## 13. Kas patikrinta žaidime (0.68.0, vienas veidas)
+## 13. Kas patikrinta žaidime (0.69.0, vienas veidas)
 **Patvirtinta**: akių ašys X ir Y, tekstūrų importas, „miniface“ failas. **Išbandyta, žaidime nepatikrinta**: likusi dalis. **Dar ne**: plaukų atspindėjimas.
 
 ## 14. Naujienos versijoje 0.68
@@ -61,3 +61,10 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Palyginimo vaizdas:** Nuotrauką ir veidą galima uždėti vieną ant kito arba šalia. Taip pat rodo kaip „prieš / po“, ką pakeitimas padarė veidui.
 - **Oda iš nuotraukų:** Blizgesys ir oranžiniai atspalviai ant antakių ir vokų kuriant sušvelninami, o spalva suderinama su likusia oda.
 - **Patikros būklė:** Žaidime patvirtinta: odos blizgesys ir spalva ant antakių ir vokų, plaukų keitimas su pilna barzda ir be jos. Tik išbandyta, žaidime nematyta: Suderinti odą, automatinis pritaikymas, palyginimo vaizdas, plaukų keitimo šablonai.
+
+## 15. Naujienos versijoje 0.69
+
+- **Atitikimas palyginimo rodinyje:** viena reikšmė rodo, kaip galva tinka nuotraukai; atskirai kaulų struktūra (skruostikauliai, kakta, smakras, nosies nugarėlė), veido trečdaliai ir simetrija.
+- **Geriau tinkančios galvos paieška:** pirmiausia artimiausias odos tonas, tada forma. „Naudoti kaip bazinę galvą“ nustato ją naujų veidų pagrindu.
+- **Nuotrauka į veidą:** atpažįstami ūsai ir barzdelė, oda gauna smulkių porų, blyškios antakiai sustiprėja. Barzdos spalva iš nuotraukos galioja tik donorams su sava barzdos tekstūra.
+- **Patikros būsena:** žaidime matyta: galvos paieška su tinkamu odos tonu. Tik išbandyta: porai, antakiai, barzdos spalva, nauji matavimo taškai.

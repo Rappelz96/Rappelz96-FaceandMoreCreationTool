@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Handledning för nybörjare
 
-> Översatt av assistenten, inte granskad av modersmålstalare. Förlaga: [TUTORIAL_en.md](TUTORIAL_en.md). Beskriven version: **0.68.0 (beta)**.
+> Översatt av assistenten, inte granskad av modersmålstalare. Förlaga: [TUTORIAL_en.md](TUTORIAL_en.md). Beskriven version: **0.69.0 (beta)**.
 
 Programmet skapar ansikten till PES 2021 / Football Life (Windows) utifrån foton.
 
@@ -50,7 +50,7 @@ Mapp eller ZIP, med en layout (A–D). Före varje export kontrollerar **exportk
 ## 12. Om något går fel
 Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Fläckar: automatisk rättning/pensel. Frisyr: annat val i Tillgångar. Ögon: små steg + 3D-vy. Export stoppad: åtgärda kontrollistan. Inget ändras i spelet: rätt modmapp? rätt ID? Öppna spelarskärmen igen.
 
-## 13. Vad som är verifierat i spelet (0.68.0, ett ansikte)
+## 13. Vad som är verifierat i spelet (0.69.0, ett ansikte)
 **Bekräftat**: ögonaxlar X och Y, texturimport, miniface-filen. **Testat, ej verifierat i spelet**: resten. **Ännu inte**: spegling av hår.
 
 ## 14. Nytt i version 0.68
@@ -61,3 +61,10 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Jämförelsevy:** Foto och ansikte kan läggas över varandra eller sida vid sida. Den visar också som före / efter vad en ändring gjorde med ansiktet.
 - **Hud från foton:** Glans och orange toner på ögonbryn och ögonlock dämpas när ett ansikte skapas, och färgen anpassas till resten av huden.
 - **Kontrollens status:** Bekräftat i spelet: hudglans och färg på ögonbryn och ögonlock, hårbyte med och utan fullskägg. Bara testat, inte sett i spelet: Jämna ut huden, automatisk anpassning, jämförelsevy, förinställningar för hårbyte.
+
+## 15. Nytt i version 0.69
+
+- **Passning i jämförelsevyn:** ett värde visar hur väl huvudet passar fotot; separat benstrukturen (kindben, panna, haka, näsrygg), ansiktets tredjedelar och symmetrin.
+- **Sök ett bättre passande huvud:** först närmaste hudton, sedan formen. ”Använd som basshuvud” sätter det som bas för nya ansikten.
+- **Foto till ansikte:** mustasch och hakbit känns igen, huden får fina porer, bleka ögonbryn blir kraftigare. Skäggfärgen från fotot gäller bara donatorer med egen skäggtextur.
+- **Teststatus:** sett i spelet: huvudsökning med passande hudton. Bara testat: porer, ögonbryn, skäggfärg, nya mätpunkter.

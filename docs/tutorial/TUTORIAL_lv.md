@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Pamācība iesācējiem
 
-> Tulkojumu veicis asistents, dzimtās valodas pārstāvji to nav pārbaudījuši. Paraugs: [TUTORIAL_en.md](TUTORIAL_en.md). Aprakstītā versija: **0.68.0 (beta)**.
+> Tulkojumu veicis asistents, dzimtās valodas pārstāvji to nav pārbaudījuši. Paraugs: [TUTORIAL_en.md](TUTORIAL_en.md). Aprakstītā versija: **0.69.0 (beta)**.
 
 Programma no fotoattēliem veido sejas spēlei PES 2021 / Football Life (Windows).
 
@@ -50,7 +50,7 @@ Mape vai ZIP, ar izkārtojumu (A–D). Pirms katra eksporta **pārbaude** meklē
 ## 12. Ja kaut kas nedarbojas
 Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: automātiska labošana/ota. Frizūra: cita izvēle Resursos. Acis: mazi soļi + 3D skats. Eksports apstājies: atrisiniet pārbaudes sarakstu. Spēlē nekas nemainās: pareiza moda mape? pareizs ID? Atveriet spēlētāja ekrānu vēlreiz.
 
-## 13. Kas pārbaudīts spēlē (0.68.0, viena seja)
+## 13. Kas pārbaudīts spēlē (0.69.0, viena seja)
 **Apstiprināts**: acu asis X un Y, tekstūru imports, miniface fails. **Pārbaudīts, spēlē neapstiprināts**: pārējais. **Vēl nē**: matu spoguļošana.
 
 ## 14. Jaunumi versijā 0.68
@@ -61,3 +61,10 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Salīdzināšanas skats:** Fotogrāfiju un seju var novietot vienu virs otras vai blakus. Tas arī parāda kā „pirms / pēc“, ko izmaiņa ir izdarījusi sejai.
 - **Āda no fotogrāfijām:** Spīdums un oranži toņi uz uzacīm un plakstiņiem veidošanas laikā tiek mīkstināti, un krāsa tiek saskaņota ar pārējo ādu.
 - **Pārbaudes stāvoklis:** Spēlē apstiprināts: ādas spīdums un krāsa uz uzacīm un plakstiņiem, matu maiņa ar pilnu bārdu un bez tās. Tikai pārbaudīts, spēlē neredzēts: Saskaņot ādu, automātiskā pielāgošana, salīdzināšanas skats, matu maiņas sagataves.
+
+## 15. Jaunumi versijā 0.69
+
+- **Atbilstība salīdzināšanas skatā:** viena vērtība rāda, cik labi galva der fotogrāfijai; atsevišķi kaulu struktūra (vaigu kauli, piere, zods, deguna mugura), sejas trešdaļas un simetrija.
+- **Labāk piemērotas galvas meklēšana:** vispirms tuvākais ādas tonis, tad forma. „Izmantot kā bāzes galvu“ iestata to jaunu seju pamatam.
+- **Foto uz seju:** tiek atpazīti ūsas un zoda bārdiņa, āda iegūst smalkas poras, bālie uzacis kļūst stiprākas. Bārdas krāsa no foto attiecas tikai uz donoriem ar savu bārdas tekstūru.
+- **Pārbaudes stāvoklis:** spēlē redzēts: galvas meklēšana ar piemērotu ādas toni. Tikai pārbaudīts: poras, uzacis, bārdas krāsa, jauni mērpunkti.

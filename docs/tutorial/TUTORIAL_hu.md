@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Útmutató kezdőknek
 
-> A fordítást az asszisztens készítette, anyanyelvi beszélők nem ellenőrizték. Minta: [TUTORIAL_en.md](TUTORIAL_en.md). Leírt verzió: **0.68.0 (béta)**.
+> A fordítást az asszisztens készítette, anyanyelvi beszélők nem ellenőrizték. Minta: [TUTORIAL_en.md](TUTORIAL_en.md). Leírt verzió: **0.69.0 (béta)**.
 
 A program fényképekből készít arcokat a PES 2021 / Football Life (Windows) játékhoz.
 
@@ -50,7 +50,7 @@ Mappa vagy ZIP, elrendezéssel (A–D). Minden export előtt az **exportellenőr
 ## 12. Ha valami nem működik
 Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben. Foltok: automatikus javítás/ecset. Frizura: más választás az Erőforrásokban. Szemek: kis lépések + 3D nézet. Az export megállt: oldd meg az ellenőrzőlistát. A játékban semmi nem változik: jó modmappa? jó azonosító? Nyisd meg újra a játékosképernyőt.
 
-## 13. Mi van a játékban ellenőrizve (0.68.0, egy arc)
+## 13. Mi van a játékban ellenőrizve (0.69.0, egy arc)
 **Megerősítve**: a szemek X és Y tengelye, textúraimport, a miniface fájl. **Tesztelve, a játékban nem ellenőrizve**: a többi. **Még nem**: haj tükrözése.
 
 ## 14. Újdonságok a 0.68-as verzióban
@@ -61,3 +61,10 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Összehasonlító nézet:** A fotó és az arc egymásra vagy egymás mellé tehető. „Előtte / utána” módban azt is mutatja, mit változtatott egy módosítás az arcon.
 - **Bőr fotókból:** A szemöldökön és a szemhéjon a fény és a narancsos tónusok létrehozáskor csillapodnak, a szín pedig illeszkedik a többi bőrhöz.
 - **Az ellenőrzés állása:** A játékban megerősítve: bőrfény és szín a szemöldökön és szemhéjon, hajcsere teljes szakállal és anélkül. Csak tesztelve, a játékban nem látva: Bőr kiegyenlítése, automatikus igazítás, összehasonlító nézet, a hajcsere előbeállításai.
+
+## 15. Újdonságok a 0.69-es verzióban
+
+- **Illeszkedés az összehasonlító nézetben:** egy érték mutatja, mennyire illik a fej a fotóhoz; külön a csontszerkezet (arccsont, homlok, áll, orrnyereg), az arc harmadai és a szimmetria.
+- **Jobban illő fej keresése:** először a legközelebbi bőrtónus, aztán az alak. A „Alapfejként használ” új arcok alapjává teszi.
+- **Fotóból arc:** a bajusz és az állszakáll felismerése, a bőr finom pórusokat kap, a halvány szemöldök erősebb lesz. A fotó szakállszíne csak saját szakálltextúrával rendelkező donoroknál érvényes.
+- **Ellenőrzés állapota:** játékban látott: fejkeresés megfelelő bőrtónussal. Csak tesztelt: pórusok, szemöldök, szakállszín, új mérési pontok.

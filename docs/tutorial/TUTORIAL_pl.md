@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Samouczek dla początkujących
 
-> Tłumaczenie wykonane przez asystenta, niesprawdzone przez native speakerów. Wersja wzorcowa: [TUTORIAL_en.md](TUTORIAL_en.md). Opisany stan: **0.68.0 (beta)**.
+> Tłumaczenie wykonane przez asystenta, niesprawdzone przez native speakerów. Wersja wzorcowa: [TUTORIAL_en.md](TUTORIAL_en.md). Opisany stan: **0.69.0 (beta)**.
 
 Program tworzy twarze do PES 2021 / Football Life (Windows) na podstawie zdjęć.
 
@@ -50,7 +50,7 @@ Folder lub ZIP, z układem (A do D). Przed każdym eksportem **kontrola** sprawd
 ## 12. Gdy coś nie działa
 Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy: korekta automatyczna/pędzel. Fryzura: inny wybór w Zasobach. Oczy: małe kroki + widok 3D. Eksport zatrzymany: przejdź listę kontroli. W grze nic się nie zmienia: dobry folder moda? dobre ID? Otwórz ekran zawodnika ponownie.
 
-## 13. Co jest sprawdzone w grze (0.68.0, jedna twarz)
+## 13. Co jest sprawdzone w grze (0.69.0, jedna twarz)
 **Potwierdzone**: osie oczu X i Y, import tekstur, plik miniface. **Przetestowane, niesprawdzone w grze**: reszta. **Jeszcze nie**: odbicie włosów.
 
 ## 14. Nowości w wersji 0.68
@@ -61,3 +61,10 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Widok porównania:** Zdjęcie i twarz można nałożyć na siebie albo ustawić obok siebie. Pokazuje też jako przed / po, co zmiana zrobiła z twarzą.
 - **Skóra ze zdjęć:** Połysk i pomarańczowe tony na brwiach i powiekach są przy tworzeniu przytłumiane, a kolor dopasowany do reszty skóry.
 - **Stan sprawdzenia:** Potwierdzone w grze: połysk i kolor skóry na brwiach i powiekach, wymiana włosów z pełną brodą i bez niej. Tylko przetestowane, niewidziane w grze: Wyrównaj skórę, automatyczne dopasowanie, widok porównania, wzorce wymiany włosów.
+
+## 15. Nowości w wersji 0.69
+
+- **Dopasowanie w widoku porównania:** jedna wartość pokazuje, jak głowa pasuje do zdjęcia; osobno struktura kostna (kości policzkowe, czoło, podbródek, grzbiet nosa), trzy części twarzy i symetria.
+- **Szukanie lepiej pasującej głowy:** najpierw najbliższy odcień skóry, potem kształt. „Użyj jako głowy bazowej” ustawia ją jako bazę dla nowych twarzy.
+- **Zdjęcie na twarz:** rozpoznawane są wąsy i kozia bródka, skóra dostaje drobne pory, blade brwi stają się mocniejsze. Kolor brody ze zdjęcia dotyczy tylko dawców z własną teksturą brody.
+- **Stan sprawdzenia:** widziane w grze: szukanie głowy z pasującym odcieniem skóry. Tylko przetestowane: pory, brwi, kolor brody, nowe punkty pomiarowe.

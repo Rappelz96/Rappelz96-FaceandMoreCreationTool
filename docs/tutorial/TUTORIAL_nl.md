@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Handleiding voor beginners
 
-> Vertaling door de assistent, niet gecontroleerd door moedertaalsprekers. Referentieversie: [TUTORIAL_en.md](TUTORIAL_en.md). Beschreven stand: **0.68.0 (bèta)**.
+> Vertaling door de assistent, niet gecontroleerd door moedertaalsprekers. Referentieversie: [TUTORIAL_en.md](TUTORIAL_en.md). Beschreven stand: **0.69.0 (bèta)**.
 
 Het programma maakt gezichten voor PES 2021 / Football Life (Windows) op basis van foto's.
 
@@ -50,7 +50,7 @@ Map of ZIP, met een indeling (A t/m D). Voor elke export controleert de **export
 ## 12. Als iets misgaat
 Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekken: automatisch herstel/penseel. Kapsel: andere keuze bij Assets. Ogen: kleine stappen + 3D-aanzicht. Export stopt: werk de lijst van de controle af. Niets verandert in het spel: juiste modmap? juiste ID? Open het spelersscherm opnieuw.
 
-## 13. Wat in het spel is gecontroleerd (0.68.0, één gezicht)
+## 13. Wat in het spel is gecontroleerd (0.69.0, één gezicht)
 **Bevestigd**: ooghoogte X en diepte Y, textuurimport, miniface-bestand. **Getest, niet in het spel gecontroleerd**: de rest. **Nog niet**: haar spiegelen.
 
 ## 14. Nieuw in versie 0.68
@@ -61,3 +61,10 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Vergelijkingsweergave:** Foto en gezicht kunnen over elkaar of naast elkaar worden gelegd. Ze toont ook als voor / na wat een wijziging met het gezicht deed.
 - **Huid uit foto’s:** Glans en oranje tinten op wenkbrauwen en oogleden worden bij het maken gedempt en de kleur wordt afgestemd op de rest van de huid.
 - **Stand van de controle:** In het spel bevestigd: huidglans en kleur op wenkbrauwen en oogleden, haar wisselen met en zonder volle baard. Alleen getest, niet in het spel gezien: Huid gelijktrekken, automatisch aanpassen, vergelijkingsweergave, voorinstellingen van het haar wisselen.
+
+## 15. Nieuw in versie 0.69
+
+- **Pasvorm in de vergelijkingsweergave:** één waarde toont hoe goed het hoofd bij de foto past; apart de botstructuur (jukbeenderen, voorhoofd, kin, neusrug), de gezichtsderden en de symmetrie.
+- **Beter passend hoofd zoeken:** eerst de dichtstbijzijnde huidtint, dan de vorm. „Als basishoofd gebruiken” stelt het in als basis voor nieuwe gezichten.
+- **Foto naar gezicht:** snor en sikje worden herkend, de huid krijgt fijne poriën, bleke wenkbrauwen worden sterker. De baardkleur uit de foto geldt alleen voor donoren met een eigen baardtextuur.
+- **Teststand:** in het spel gezien: hoofdzoektocht met passende huidtint. Alleen getest: poriën, wenkbrauwen, baardkleur, nieuwe meetpunten.

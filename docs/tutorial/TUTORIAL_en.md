@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Beginner's tutorial
 
-**Rappelz96 FaceandMore CreationTool** builds faces for PES 2021 / Football Life (Windows) from photos. This tutorial takes you from installation to a finished face in the game. It describes version **0.68.0 (beta)**.
+**Rappelz96 FaceandMore CreationTool** builds faces for PES 2021 / Football Life (Windows) from photos. This tutorial takes you from installation to a finished face in the game. It describes version **0.69.0 (beta)**.
 German: [TUTORIAL_de.md](TUTORIAL_de.md)
 
 > **Please note**
@@ -124,7 +124,7 @@ Open the **Export page**, select the faces and choose:
 
 ## 13. What is verified in the game
 
-Status 0.68.0, checked on one face:
+Status 0.69.0, checked on one face:
 
 - **Verified:** eye axis X (up) and Y (backward), the Texture Studio's texture import, the miniface file.
 - **Tested but not verified in game:** all other features, including adjust hair / beard, profiles for several faces, export check.
@@ -140,3 +140,10 @@ Please report feedback and bugs as an issue on GitHub.
 - **Comparison view:** Photo and face can be laid over each other or side by side. It also shows, as before / after, what a change did to the face.
 - **Skin from photos:** Shine and orange tones on brows and lids are toned down when a face is made, and the colour is matched to the rest of the skin.
 - **State of testing:** Confirmed in game: skin shine and colour on brows and lids, hair swap with and without a full beard. Only tested, not seen in game: Match skin, the automatic slider fit, the comparison view, hair swap presets.
+
+## 15. New in version 0.69
+
+- **Fit in the comparison view:** one value shows how well the head fits the photo, with the bone structure (cheekbones, forehead, chin, nose bridge), face thirds and symmetry apart.
+- **Search for a better head:** skin tone first, then shape. "Use as base head" sets the found head as the base for new faces.
+- **Photo to face:** moustache and chin tuft are detected, the skin gets fine pores, pale brows become stronger. The beard colour from the photo only applies to donors with their own beard texture.
+- **Status:** seen in game: head search with matching skin tone. Only tested: pores, brows, beard colour, new measuring points.

@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutorial per principianti
 
-> Traduzione dell'assistente, non verificata da madrelingua. Versione di riferimento: [TUTORIAL_en.md](TUTORIAL_en.md). Stato descritto: **0.68.0 (beta)**.
+> Traduzione dell'assistente, non verificata da madrelingua. Versione di riferimento: [TUTORIAL_en.md](TUTORIAL_en.md). Stato descritto: **0.69.0 (beta)**.
 
 Il programma crea volti per PES 2021 / Football Life (Windows) a partire da foto.
 
@@ -50,7 +50,7 @@ Cartella o ZIP, con un layout (da A a D). Prima di ogni esportazione il **contro
 ## 12. Se qualcosa non va
 Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: correzione automatica/pennello. Acconciatura: altra scelta in Asset. Occhi: passi piccoli + vista 3D. Esportazione bloccata: risolvi l'elenco del controllo. Nel gioco non cambia nulla: cartella mod giusta? ID giusto? Riapri la schermata del giocatore.
 
-## 13. Cosa è verificato nel gioco (0.68.0, un volto)
+## 13. Cosa è verificato nel gioco (0.69.0, un volto)
 **Confermato**: assi degli occhi X e Y, importazione texture, file miniface. **Testato, non verificato nel gioco**: il resto. **Non ancora**: specchio dei capelli.
 
 ## 14. Novità della versione 0.68
@@ -61,3 +61,10 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Vista di confronto:** Foto e volto si possono sovrapporre o affiancare. Mostra anche, come prima / dopo, cosa ha cambiato una modifica sul volto.
 - **Pelle da foto:** Lucentezza e toni arancioni su sopracciglia e palpebre vengono attenuati alla creazione e il colore viene accordato al resto della pelle.
 - **Stato delle verifiche:** Confermato nel gioco: lucentezza e colore della pelle su sopracciglia e palpebre, cambio capelli con e senza barba piena. Solo testato, non visto nel gioco: Uniforma la pelle, adattamento automatico, vista di confronto, preset del cambio capelli.
+
+## 15. Novità della versione 0.69
+
+- **Adattamento nella vista di confronto:** un valore mostra quanto la testa si adatta alla foto; a parte struttura ossea (zigomi, fronte, mento, dorso del naso), terzi del viso e simmetria.
+- **Cercare una testa più adatta:** prima il tono di pelle più vicino, poi la forma. «Usa come testa base» la imposta come base per nuovi volti.
+- **Foto in volto:** baffi e pizzetto vengono riconosciuti, la pelle riceve pori sottili, le sopracciglia chiare diventano più forti. Il colore della barba dalla foto vale solo per donatori con una texture di barba propria.
+- **Stato delle verifiche:** visto nel gioco: ricerca della testa con tono di pelle adatto. Solo testato: pori, sopracciglia, colore della barba, nuovi punti di misura.

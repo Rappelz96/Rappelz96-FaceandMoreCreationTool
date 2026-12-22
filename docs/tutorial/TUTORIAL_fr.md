@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMore CreationTool – Tutoriel pour débutants
 
-> Traduction réalisée par l'assistant, non relue par un locuteur natif. Version de référence : [TUTORIAL_en.md](TUTORIAL_en.md). État décrit : **0.68.0 (bêta)**.
+> Traduction réalisée par l'assistant, non relue par un locuteur natif. Version de référence : [TUTORIAL_en.md](TUTORIAL_en.md). État décrit : **0.69.0 (bêta)**.
 
 Le programme crée à partir de photos des visages pour PES 2021 / Football Life (Windows).
 
@@ -50,7 +50,7 @@ Dossier ou ZIP, avec une disposition (A à D). Avant chaque export, la **vérifi
 ## 12. En cas de problème
 Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'éditeur. Taches : correction automatique/pinceau. Coiffure : autre choix dans Assets. Yeux : petits pas + vue 3D. Export bloqué : traitez la liste de vérification. Rien ne change dans le jeu : bon dossier de mod ? bon ID ? rouvrir l'écran du joueur.
 
-## 13. Ce qui est vérifié dans le jeu (0.68.0, un visage)
+## 13. Ce qui est vérifié dans le jeu (0.69.0, un visage)
 **Confirmé** : axes des yeux X et Y, import de texture, fichier miniface. **Testé, non vérifié dans le jeu** : le reste. **Pas encore** : miroir des cheveux.
 
 ## 14. Nouveautés de la version 0.68
@@ -61,3 +61,10 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Vue de comparaison:** La photo et le visage peuvent être superposés ou placés côte à côte. Elle montre aussi, en avant / après, ce qu’une modification a changé sur le visage.
 - **Peau issue de photos:** Le brillant et les tons orangés sur les sourcils et paupières sont atténués à la création, et la couleur est accordée au reste de la peau.
 - **État des vérifications:** Confirmé dans le jeu : brillant et couleur de la peau aux sourcils et paupières, échange de cheveux avec et sans barbe complète. Seulement testé, pas vu dans le jeu : Harmoniser la peau, ajustement automatique, vue de comparaison, préréglages de l’échange de cheveux.
+
+## 15. Nouveautés de la version 0.69
+
+- **Ajustement dans la vue de comparaison :** une valeur indique à quel point la tête correspond à la photo ; à part, la structure osseuse (pommettes, front, menton, arête du nez), les tiers du visage et la symétrie.
+- **Chercher une tête mieux adaptée :** d’abord le ton de peau le plus proche, puis la forme. « Utiliser comme tête de base » la définit comme base pour de nouveaux visages.
+- **Photo vers visage :** moustache et barbiche sont reconnues, la peau reçoit de fins pores, les sourcils pâles sont renforcés. La couleur de barbe de la photo ne s’applique qu’aux donneurs ayant leur propre texture de barbe.
+- **État des vérifications :** vu dans le jeu : recherche de tête avec un ton de peau adapté. Seulement testé : pores, sourcils, couleur de barbe, nouveaux points de mesure.
