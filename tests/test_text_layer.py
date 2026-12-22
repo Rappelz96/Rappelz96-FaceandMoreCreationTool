@@ -27,3 +27,18 @@ class TextLayerTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AlphaFollowsTests(unittest.TestCase):
+    def test_alpha_option(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            path = tl.text_png('AB', folder)
+            base = Image.new('RGBA', (512, 512), (90, 60, 50, 0))
+            layer = [tl.Layer(path, 0.5, 0.5, 1.0)]
+            images = {path: tl.load_png(path)}
+            same = tl.render(base, layer, images)
+            self.assertEqual(same.getchannel('A').getextrema(), (0, 0))               # default: alpha untouched
+            raised = tl.render(base, layer, images, alpha_follows=True)
+            self.assertGreater(raised.getchannel('A').getextrema()[1], 200)           # tattoo area becomes opaque
+            self.assertEqual(raised.getchannel('A').getpixel((2, 2)), 0)              # elsewhere unchanged

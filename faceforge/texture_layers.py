@@ -122,8 +122,10 @@ def mirrored(layer):
     return replace(layer, flip=not layer.flip, x=1.0 - layer.x, rotation=(-layer.rotation) % 360 if layer.rotation % 360 else 0.0)
 
 
-def render(base, layers, images):
-    """Composite the enabled layers onto `base` (RGBA PIL image). `images` maps layer path -> RGBA PIL image."""
+def render(base, layers, images, alpha_follows=False):
+    """Composite the enabled layers onto `base` (RGBA PIL image). `images` maps layer path -> RGBA PIL image.
+    alpha_follows: the texture's own transparency is raised where a layer is drawn (for textures whose alpha is
+    zero under the skin); off by default, so the alpha channel stays as it was."""
     if any(l.blend not in BLENDS for l in layers):
         raise ValueError('unknown blend mode')
     result = np.asarray(base.convert('RGBA'), dtype=np.float32).copy()
@@ -145,6 +147,8 @@ def render(base, layers, images):
         if layer.blend == 'multiply':
             source = target * source / 255.0
         rgb[y0:y1, x0:x1] = target * (1 - weight) + source * weight
+        if alpha_follows:
+            alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1], weight[..., 0] * 255.0)
     out = np.dstack([np.clip(rgb, 0, 255), alpha]).astype(np.uint8)
     return Image.fromarray(out, 'RGBA')
 
@@ -158,7 +162,7 @@ def load_layers(path):
     return [Layer(**{k: v for k, v in item.items() if k in Layer.__dataclass_fields__}) for item in data]
 
 
-def apply_to_copy(face_dir, stem, layers, destination):
+def apply_to_copy(face_dir, stem, layers, destination, alpha_follows=False):
     """Composite the layers onto texture `stem` and write the result into a copy of the face at `destination`."""
     from pesfmt.ftex import Ftex
     source = texture_studio.texture_dir(face_dir) / (stem + '.ftex')
@@ -167,7 +171,7 @@ def apply_to_copy(face_dir, stem, layers, destination):
     problems = validate(layers, base.size, images)
     if problems:
         raise ValueError('; '.join(problems))
-    result = render(base, layers, images)
+    result = render(base, layers, images, alpha_follows)
     with tempfile.TemporaryDirectory(prefix='faceforge-layers-') as scratch:
         png = Path(scratch) / 'composite.png'
         result.save(png)
