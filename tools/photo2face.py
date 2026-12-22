@@ -527,6 +527,11 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     from faceforge.skintone import match_eye_hue
     tex = Image.fromarray(match_eye_hue(np.asarray(tex), ref_uv), 'RGBA')
     print(f"{pid}: Farbton an Brauen und Lidern zur Haut angeglichen", flush=True)
+    from faceforge.skintone import add_skin_grain
+    grained, grain = add_skin_grain(np.asarray(tex), ref_uv)
+    if grain:
+        tex = Image.fromarray(grained, 'RGBA')
+        print(f"{pid}: feine Hautporen ergänzt (Körnung {grain:.1f} Helligkeitsstufen)", flush=True)
     from faceforge.skinstage import texture_stage
     dbg['skin_stage'], _ = texture_stage(tex, ref_uv)
     if dbg['skin_stage']:

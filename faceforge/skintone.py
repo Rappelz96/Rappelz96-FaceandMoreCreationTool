@@ -195,3 +195,34 @@ def match_eye_hue(texture, ref_uv):
     lab[..., 1:] = lab[..., 1:] * (1 - pull) + (med + (lab[..., 1:] - med) * RING_HUE_KEEP) * pull
     rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     return rgba
+
+
+GRAIN_TARGET = 1.5      # fine lightness spread (Lab L, std) a real skin shows; smoother skin gets grain up to it
+GRAIN_SIGMAS = ((0.7, 0.65), (1.8, 0.35))   # (sigma in texture px, share of the grain): pores and finer creases
+
+
+def add_skin_grain(texture, ref_uv, seed=7):
+    """The smoothed game texture looks waxy.  Give the face skin the fine lightness grain of real skin (pores) up to
+    GRAIN_TARGET; skin that has more fine detail than that stays as it is.  Lightness only (colour is not touched), the
+    same grain for the same seed.  Returns (RGBA uint8 array, grain std that was added)."""
+    import cv2
+    rgba = np.array(texture, np.uint8)
+    h, w = rgba.shape[:2]
+    weight = cv2.resize(face_weights(WORK, ref_uv), (w, h), interpolation=cv2.INTER_LINEAR)
+    if (weight > 0.5).sum() < 400:
+        return rgba, 0.0
+    lab = _lab(rgba[..., :3].astype(np.float32) / 255.0)
+    fine = lab[..., 0] - _blur(lab[..., 0], 2.5)
+    have = float(fine[weight > 0.5].std())
+    need = float(np.sqrt(max(GRAIN_TARGET ** 2 - have ** 2, 0.0)))
+    if need < 0.05:
+        return rgba, 0.0
+    rng = np.random.default_rng(seed)
+    grain = np.zeros((h, w), np.float32)
+    for sigma, share in GRAIN_SIGMAS:
+        g = _blur(rng.standard_normal((h, w)).astype(np.float32), sigma)
+        grain += share * g / max(float(g.std()), 1e-6)
+    grain /= max(float(grain.std()), 1e-6)
+    lab[..., 0] = np.clip(lab[..., 0] + grain * need * weight, 0.0, 100.0)
+    rgba[..., :3] = np.clip(_unlab(lab) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    return rgba, need
