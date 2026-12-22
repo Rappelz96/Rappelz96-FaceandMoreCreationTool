@@ -997,5 +997,6 @@
   "sfp_working": "Création de la peau à partir de la photo …",
   "sfp_done": "Terminé : copie dans {path}. Écart de la peau avec la photo (Delta E, plus petit = mieux) : avant {a}, après {b}.",
   "skin_smooth": "Lisser la peau",
-  "eye_rings": "Atténuer les cernes"
+  "eye_rings": "Atténuer les cernes",
+  "sfp_blend": "Part de la peau issue de la photo en pourcentage (100 = remplacer entièrement, moins = mélanger à la peau actuelle) :"
 }

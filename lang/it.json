@@ -997,5 +997,6 @@
   "sfp_working": "Creazione della pelle dalla foto …",
   "sfp_done": "Fatto: copia in {path}. Distanza della pelle dalla foto (Delta E, più basso è meglio): prima {a}, dopo {b}.",
   "skin_smooth": "Leviga la pelle",
-  "eye_rings": "Attenua le occhiaie"
+  "eye_rings": "Attenua le occhiaie",
+  "sfp_blend": "Quota di pelle dalla foto in percentuale (100 = sostituisci del tutto, meno = mescola con la pelle attuale):"
 }

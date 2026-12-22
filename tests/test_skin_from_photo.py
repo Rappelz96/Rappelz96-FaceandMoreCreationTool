@@ -45,3 +45,15 @@ class SkinFromPhotoTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BlendSkinTests(unittest.TestCase):
+    def test_blend_mixes_colours_and_keeps_alpha(self):
+        from PIL import Image
+        from faceforge.skin_from_photo import blend_skin
+        old = Image.new('RGBA', (8, 8), (100, 100, 100, 40))
+        new = Image.new('RGBA', (8, 8), (200, 0, 100, 255))
+        for share, expect in ((0.0, (100, 100, 100)), (0.5, (150, 50, 100)), (1.0, (200, 0, 100))):
+            out = blend_skin(old, new, share).getpixel((3, 3))
+            self.assertEqual(out[:3], expect)
+            self.assertEqual(out[3], 40)

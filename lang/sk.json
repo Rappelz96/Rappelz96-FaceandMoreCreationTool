@@ -997,5 +997,6 @@
   "sfp_working": "Pleť sa vytvára z fotografie …",
   "sfp_done": "Hotovo: kópia v {path}. Rozdiel pleti od fotografie (Delta E, menej je lepšie): predtým {a}, potom {b}.",
   "skin_smooth": "Vyhladiť pleť",
-  "eye_rings": "Vyrovnať kruhy okolo očí"
+  "eye_rings": "Vyrovnať kruhy okolo očí",
+  "sfp_blend": "Podiel pleti z fotky v percentách (100 = úplná náhrada, menej = zmiešať so súčasnou pleťou):"
 }

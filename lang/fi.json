@@ -997,5 +997,6 @@
   "sfp_working": "Ihoa rakennetaan valokuvasta …",
   "sfp_done": "Valmis: kopio kansiossa {path}. Ihon etäisyys valokuvasta (Delta E, pienempi on parempi): ennen {a}, jälkeen {b}.",
   "skin_smooth": "Tasoita ihoa",
-  "eye_rings": "Tasoita silmänympäryksiä"
+  "eye_rings": "Tasoita silmänympäryksiä",
+  "sfp_blend": "Valokuvan ihon osuus prosentteina (100 = korvaa kokonaan, vähemmän = sekoita nykyiseen ihoon):"
 }

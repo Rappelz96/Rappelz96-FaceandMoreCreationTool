@@ -605,6 +605,7 @@ T = {
     'hs_preset_missing': ('Der Spender {id} dieser Vorlage ist nicht in der Bibliothek.', 'The donor {id} of this preset is not in the library.'),
     'hs_preset_bad': ('Bitte einen Namen für die Vorlage eingeben.', 'Please enter a name for the preset.'),
     'sm_btn': ('Haut angleichen …', 'Match skin …'),
+    'sfp_blend': ('Anteil der Foto-Haut in Prozent (100 = ganz ersetzen, weniger = mit der bisherigen Haut mischen):', 'Share of the photo skin in percent (100 = replace fully, less = mixed with the current skin):'),
     'sfp_btn': ('Haut aus Foto …', 'Skin from photo …'),
     'sfp_pick_photo': ('Foto der Person wählen', 'Choose the photo of the person'),
     'sfp_pick_dest': ('Ordner für die Kopie wählen (neu oder leer)', 'Choose the folder for the copy (new or empty)'),

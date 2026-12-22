@@ -997,5 +997,6 @@
   "sfp_working": "Koža se gradi iz fotografije …",
   "sfp_done": "Gotovo: kopija u {path}. Odstupanje kože od fotografije (Delta E, manje je bolje): prije {a}, poslije {b}.",
   "skin_smooth": "Zagladi kožu",
-  "eye_rings": "Ublaži kolutove oko očiju"
+  "eye_rings": "Ublaži kolutove oko očiju",
+  "sfp_blend": "Udio kože s fotografije u postocima (100 = potpuna zamjena, manje = miješanje s postojećom kožom):"
 }

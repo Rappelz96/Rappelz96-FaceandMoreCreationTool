@@ -27,6 +27,17 @@ def reference_uvs(face_dir=None, index_path=INDEX):
         return json.load(handle)['ref_uv']
 
 
+def blend_skin(original, new, blend):
+    """Mix the colours of `new` into `original` (PIL RGBA, same size): blend 1 = all new, 0 = all original; alpha stays the
+    original's.  Returns a PIL RGBA image."""
+    blend = float(np.clip(blend, 0.0, 1.0))
+    old = np.asarray(original.convert('RGBA'), np.float32)
+    fresh = np.asarray(new.convert('RGBA').resize(original.size), np.float32)
+    out = old.copy()
+    out[..., :3] = old[..., :3] * (1.0 - blend) + fresh[..., :3] * blend
+    return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), 'RGBA')
+
+
 def make_skin(face_dir, photo, ref_uv, info=None):
     """The new skin texture (PIL RGBA, the size of the face's own) for `photo` (PIL or array).  info receives numbers."""
     from .phototex import photo_texture
@@ -55,12 +66,17 @@ def make_skin(face_dir, photo, ref_uv, info=None):
     return soften_eye_sockets(tex, head.texture(STEM), ref_uv)
 
 
-def apply_photo_skin(face_dir, photo, destination, ref_uv=None):
+def apply_photo_skin(face_dir, photo, destination, ref_uv=None, blend=1.0):
     """Write a copy of the face at `destination` (new or empty) whose skin comes from `photo`.  Returns the new .ftex.
+    blend (0..1): share of the photo skin in the result (1 = replace, less = mixed with the face's own skin).
     The original is never touched; texture_studio.import_png refuses a destination inside it or in use."""
     ref_uv = ref_uv or reference_uvs(face_dir)
     image = photo if isinstance(photo, Image.Image) else Image.open(photo)
     skin = make_skin(face_dir, image.convert('RGB'), ref_uv)
+    if blend < 1.0:
+        own = Head(str(face_dir)).texture(STEM)
+        own = own if isinstance(own, Image.Image) else Image.fromarray(np.asarray(own, np.uint8))
+        skin = blend_skin(own, skin, blend)
     with tempfile.TemporaryDirectory(prefix='faceforge-skin-') as scratch:
         png = Path(scratch) / 'skin.png'
         skin.save(png)

@@ -4,7 +4,7 @@ import queue
 import threading
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, simpledialog
 
 PHOTO_TYPES = [('Photo', '*.jpg *.jpeg *.png *.webp *.bmp'), ('*', '*.*')]
 
@@ -19,11 +19,16 @@ def run(parent, translate, face_dir, status=None, on_done=None):
     destination = filedialog.askdirectory(parent=parent, title=translate('sfp_pick_dest'), mustexist=False)
     if not destination:
         return None
+    percent = simpledialog.askinteger(translate('sfp_btn'), translate('sfp_blend'), parent=parent, initialvalue=100,
+                                      minvalue=0, maxvalue=100)
+    if percent is None:
+        return None
     results = queue.Queue()
 
     def work():
         try:
-            written = sp.apply_photo_skin(face_dir, photo, Path(destination) / Path(face_dir).name)
+            written = sp.apply_photo_skin(face_dir, photo, Path(destination) / Path(face_dir).name,
+                                         blend=percent / 100.0)
             results.put(('ok', sp.compare(face_dir, Path(destination) / Path(face_dir).name, photo), written))
         except Exception as error:                                   # noqa: BLE001 (shown to the user)
             results.put(('error', str(error), None))

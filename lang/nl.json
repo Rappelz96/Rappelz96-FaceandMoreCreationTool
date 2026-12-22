@@ -997,5 +997,6 @@
   "sfp_working": "Huid wordt opgebouwd uit de foto …",
   "sfp_done": "Klaar: kopie in {path}. Huidafstand tot de foto (Delta E, kleiner is beter): voor {a}, na {b}.",
   "skin_smooth": "Huid gladstrijken",
-  "eye_rings": "Kringen om de ogen verzachten"
+  "eye_rings": "Kringen om de ogen verzachten",
+  "sfp_blend": "Aandeel van de huid uit de foto in procenten (100 = volledig vervangen, minder = mengen met de huidige huid):"
 }

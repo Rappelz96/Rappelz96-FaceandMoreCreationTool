@@ -997,5 +997,6 @@
   "sfp_working": "Skóra jest tworzona ze zdjęcia …",
   "sfp_done": "Gotowe: kopia w {path}. Odległość skóry od zdjęcia (Delta E, mniej znaczy lepiej): przed {a}, po {b}.",
   "skin_smooth": "Wygładź skórę",
-  "eye_rings": "Wyrównaj cienie wokół oczu"
+  "eye_rings": "Wyrównaj cienie wokół oczu",
+  "sfp_blend": "Udział skóry ze zdjęcia w procentach (100 = pełna wymiana, mniej = mieszanie z obecną skórą):"
 }

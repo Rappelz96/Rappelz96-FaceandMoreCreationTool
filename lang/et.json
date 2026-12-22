@@ -997,5 +997,6 @@
   "sfp_working": "Nahka ehitatakse fotost …",
   "sfp_done": "Valmis: koopia kaustas {path}. Naha kaugus fotost (Delta E, väiksem on parem): enne {a}, pärast {b}.",
   "skin_smooth": "Siluda nahk",
-  "eye_rings": "Tasanda silmaalused"
+  "eye_rings": "Tasanda silmaalused",
+  "sfp_blend": "Foto naha osakaal protsentides (100 = asenda täielikult, vähem = sega praeguse nahaga):"
 }

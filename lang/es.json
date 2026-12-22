@@ -997,5 +997,6 @@
   "sfp_working": "Creando la piel a partir de la foto …",
   "sfp_done": "Listo: copia en {path}. Distancia de la piel a la foto (Delta E, menor es mejor): antes {a}, después {b}.",
   "skin_smooth": "Suavizar la piel",
-  "eye_rings": "Igualar ojeras"
+  "eye_rings": "Igualar ojeras",
+  "sfp_blend": "Porcentaje de piel de la foto (100 = sustituir del todo, menos = mezclar con la piel actual):"
 }
