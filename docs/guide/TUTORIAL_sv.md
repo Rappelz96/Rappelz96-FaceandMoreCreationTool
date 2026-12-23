@@ -93,3 +93,9 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Skägg, hår, ljus:** ansiktet får frisyrdonatorns helskägg bara om fotot självt visar ett; mustasch och hakskägg kommer från fotot. Långt ljust hår görs inte längre mörkt. Utjämningen av huden behåller fotots ljus och skugga.
 - **Välj den bästa av 8 frisyrer (tar längre tid):** Med automatisk frisyr bygger verktyget 8 varianter (cirka 4 minuter per ansikte) och behåller den bästa.
 - **Jämför varianter** – i ansiktsredigeraren: visar alla varianter med vad som avviker från fotot. ”Använd denna” bygger om ansiktet med den frisyren.
+
+## 18. Nytt i version 0.71
+
+- Automatiskt: hårslingor målade på bashuvudets panna tas bort. Ljust blont mäts i den ljusa delen av håret.
+- **Kontrollera kvaliteten** (Face Editor): visar om filerna är kompletta, vad som avviker från fotot och vad du kan göra. Det bekräftar inte utseendet i spelet.
+- Variantfönstret visar först ditt foto som jämförelse.

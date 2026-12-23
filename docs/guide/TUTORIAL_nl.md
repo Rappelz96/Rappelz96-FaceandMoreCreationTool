@@ -93,3 +93,9 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Baard, haar, licht:** het gezicht krijgt de volle baard van de kapseldonor alleen als de foto er zelf een toont; snor en kinbaard komen uit de foto. Lang licht haar wordt niet meer donker gemaakt. Het egaliseren van de huid behoudt het licht en de schaduw van de foto.
 - **Kies het beste van 8 kapsels (duurt langer):** Met automatisch kapsel bouwt de tool 8 varianten (ongeveer 4 minuten per gezicht) en houdt de beste.
 - **Varianten vergelijken** – in de gezichtseditor: toont alle varianten met wat afwijkt van de foto. “Deze gebruiken” bouwt het gezicht opnieuw met dat kapsel.
+
+## 18. Nieuw in versie 0.71
+
+- Automatisch: haarslierten die op het voorhoofd van het basishoofd zijn geschilderd, worden verwijderd. Lichtblond wordt gemeten in het lichte deel van het haar.
+- **Kwaliteit controleren** (Face Editor): toont of de bestanden compleet zijn, wat afwijkt van de foto en wat je kunt doen. Het bevestigt niet het uiterlijk in het spel.
+- Het variantenvenster toont eerst je foto ter vergelijking.

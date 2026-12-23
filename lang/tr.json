@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Saç rengi farklı",
   "issue_hair_shape": "Saç şekli farklı",
   "issue_light": "Işık ve gölge farklı",
+  "quality_check": "Kaliteyi denetle",
+  "quality_files_ok": "Yüz dosyaları: eksiksiz ve okunabilir",
+  "quality_files_bad": "Yüz dosyaları: hatalar",
+  "quality_unmeasured": "Her şey ölçülemedi. Denetim başarılı sayılmaz.",
+  "quality_advice_hair": "Öneri: \"Varyantları karşılaştır\"ı kullanın veya saç modelini ve rengini elle seçin.",
+  "quality_advice_skin": "Öneri: eşit aydınlatılmış önden bir fotoğraf kullanın veya cilt tonunu kaydırıcılarla eşleştirin.",
+  "quality_scope": "Son oluşturma denetlendi. Bu, yüzün oyunda nasıl göründüğünü doğrulamaz.",
   "issue_none": "Belirgin bir fark ölçülmedi"
 }

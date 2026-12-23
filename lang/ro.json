@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Culoarea părului diferă",
   "issue_hair_shape": "Forma coafurii diferă",
   "issue_light": "Lumina și umbrele diferă",
+  "quality_check": "Verifică calitatea",
+  "quality_files_ok": "Fișierele feței: complete și lizibile",
+  "quality_files_bad": "Fișierele feței: erori",
+  "quality_unmeasured": "Nu s-a putut măsura totul. Verificarea nu este considerată trecută.",
+  "quality_advice_hair": "Sugestie: folosiți „Compară variante” sau alegeți manual coafura și culoarea părului.",
+  "quality_advice_skin": "Sugestie: folosiți o fotografie frontală luminată uniform sau potriviți tonul pielii cu glisoarele.",
+  "quality_scope": "A fost verificată ultima construire. Nu confirmă cum arată fața în joc.",
   "issue_none": "Nicio diferență clară măsurată"
 }

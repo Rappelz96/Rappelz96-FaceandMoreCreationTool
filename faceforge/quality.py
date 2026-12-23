@@ -105,6 +105,26 @@ def analyze_face(folder, roots=(), record=None):
     return result, len(files)
 
 
+def face_check(folder, measures, roots=(), inspect=inspect_face_folder):
+    """Quality check of one built face for the editor: [(text key, detail)].  folder: the player's face folder,
+    measures: the photo comparison of the last build (None or partly None: said so, never counted as passed)."""
+    from .measures import issues
+    broken = inspect(str(folder), tuple(roots))['issues']
+    rows = [('quality_files_bad', '; '.join(broken[:5]))] if broken else [('quality_files_ok', '')]
+    found = issues(measures)
+    rows += [(key, '') for key in found]
+    if any(key.startswith('issue_hair') for key in found):
+        rows.append(('quality_advice_hair', ''))
+    if 'issue_skin' in found or 'issue_light' in found:
+        rows.append(('quality_advice_skin', ''))
+    if any((measures or {}).get(key) is None for key in ('skin', 'hair', 'hair_overlap', 'shading')):
+        rows.append(('quality_unmeasured', ''))
+    elif not found:
+        rows.append(('issue_none', ''))
+    rows.append(('quality_scope', ''))
+    return rows
+
+
 def analyze_render(folder):
     """Measure projected proportions and visual quality on a native textured head."""
     from .head import Head

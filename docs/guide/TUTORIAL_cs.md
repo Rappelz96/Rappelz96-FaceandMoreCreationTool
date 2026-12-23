@@ -93,3 +93,9 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Vousy, vlasy, světlo:** plnovous dárce účesu dostane obličej jen tehdy, když ho ukazuje sama fotka; knír a bradka pocházejí z fotky. Dlouhé světlé vlasy se už neztmavují. Vyrovnání pleti zachovává světlo a stíny z fotky.
 - **Vybrat nejlepší z 8 účesů (trvá déle):** Při automatickém účesu nástroj sestaví 8 variant (asi 4 minuty na obličej) a ponechá nejlepší.
 - **Porovnat varianty** – v editoru obličeje: ukáže všechny varianty s poznámkami, co se liší od fotky. „Použít tuto“ sestaví obličej znovu s tímto účesem.
+
+## 18. Novinky ve verzi 0.71
+
+- Automaticky: prameny vlasů namalované na čele základní hlavy se odstraní. Světlá blond se měří ze světlé části vlasů.
+- **Zkontrolovat kvalitu** (Face Editor): ukáže, zda jsou soubory úplné, co se liší od fotky a co můžete udělat. Nepotvrzuje vzhled ve hře.
+- Okno variant zobrazuje jako první vaši fotku pro porovnání.

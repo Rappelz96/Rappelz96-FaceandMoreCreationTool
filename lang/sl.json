@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Barva las odstopa",
   "issue_hair_shape": "Oblika pričeske odstopa",
   "issue_light": "Svetloba in sence odstopajo",
+  "quality_check": "Preveri kakovost",
+  "quality_files_ok": "Datoteke obraza: popolne in berljive",
+  "quality_files_bad": "Datoteke obraza: napake",
+  "quality_unmeasured": "Vsega ni bilo mogoče izmeriti. Preverjanje ne šteje kot uspešno.",
+  "quality_advice_hair": "Predlog: uporabite »Primerjaj različice« ali ročno izberite pričesko in barvo las.",
+  "quality_advice_skin": "Predlog: uporabite enakomerno osvetljeno fotografijo od spredaj ali uskladite odtenek kože z drsniki.",
+  "quality_scope": "Preverjena je zadnja izdelava. To ne potrjuje videza obraza v igri.",
   "issue_none": "Ni izmerjene jasne razlike"
 }

@@ -93,3 +93,9 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Barba, pelo, luz:** la cara solo recibe la barba completa del donante si la foto muestra una; el bigote y la perilla vienen de la foto. El pelo claro y largo ya no se oscurece. Al igualar la piel se conservan la luz y las sombras de la foto.
 - **Elegir el mejor de 8 peinados (tarda más):** Con peinado automático la herramienta crea 8 variantes (unos 4 minutos por cara) y se queda con la mejor.
 - **Comparar variantes** – en el editor de caras: muestra todas las variantes con notas sobre lo que difiere de la foto. «Usar esta» vuelve a crear la cara con ese peinado.
+
+## 18. Novedades de la versión 0.71
+
+- Automático: se eliminan los mechones pintados en la frente de la cabeza base. El rubio claro se mide en la parte clara del pelo.
+- **Comprobar calidad** (Face Editor): muestra si los archivos están completos, qué difiere de la foto y qué puedes hacer. No confirma el aspecto en el juego.
+- La ventana de variantes muestra primero tu foto para comparar.

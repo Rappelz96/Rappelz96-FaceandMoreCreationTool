@@ -93,3 +93,9 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Parta, hiukset, valo:** kasvot saavat kampauksen luovuttajan täysparran vain, jos kuvassa itsessään on sellainen; viikset ja leukaparta tulevat kuvasta. Pitkiä vaaleita hiuksia ei enää tummenneta. Ihon tasoitus säilyttää kuvan valon ja varjot.
 - **Valitse paras 8 kampauksesta (kestää kauemmin):** Automaattisella kampauksella työkalu rakentaa 8 vaihtoehtoa (noin 4 minuuttia kasvoja kohti) ja pitää parhaan.
 - **Vertaa vaihtoehtoja** – kasvoeditorissa: näyttää kaikki vaihtoehdot ja huomautukset siitä, mikä poikkeaa kuvasta. ”Käytä tätä” rakentaa kasvot uudelleen sillä kampauksella.
+
+## 18. Uutta versiossa 0.71
+
+- Automaattisesti: peruspään otsaan maalatut hiussuortuvat poistetaan. Vaalea blondi mitataan hiusten vaaleasta osasta.
+- **Tarkista laatu** (Face Editor): näyttää, ovatko tiedostot täydelliset, mikä poikkeaa kuvasta ja mitä voit tehdä. Se ei vahvista ulkonäköä pelissä.
+- Versioikkuna näyttää ensin kuvasi vertailua varten.

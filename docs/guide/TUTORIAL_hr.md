@@ -93,3 +93,9 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Brada, kosa, svjetlo:** lice dobiva punu bradu donora frizure samo ako je pokazuje sama fotografija; brkovi i bradica dolaze s fotografije. Duga svijetla kosa više se ne zatamnjuje. Ujednačavanje kože zadržava svjetlo i sjene s fotografije.
 - **Odaberi najbolju od 8 frizura (traje dulje):** Uz automatsku frizuru alat izrađuje 8 varijanti (oko 4 minute po licu) i zadržava najbolju.
 - **Usporedi varijante** – u uređivaču lica: prikazuje sve varijante s napomenama što odstupa od fotografije. „Uzmi ovu“ ponovno izrađuje lice s tom frizurom.
+
+## 18. Novo u verziji 0.71
+
+- Automatski: pramenovi naslikani na čelu osnovne glave uklanjaju se. Svijetloplava boja mjeri se na svijetlom dijelu kose.
+- **Provjeri kvalitetu** (Face Editor): pokazuje jesu li datoteke potpune, što odstupa od fotografije i što možete učiniti. Ne potvrđuje izgled u igri.
+- Prozor varijanti najprije prikazuje vašu fotografiju za usporedbu.

@@ -452,3 +452,37 @@ def soften_brows(texture, ref_uv, strength=0.5):
     out = lab * (1 - weight) + target * weight
     rgba[..., :3] = np.clip(_unlab(out) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     return rgba
+
+# forehead of the common PES skin layout (u0, u1, v0, v1): above the brows, between the temples
+FOREHEAD_UV = (0.34, 0.68, 0.170, 0.288)
+STRAND_LIMIT = 0.015        # share of clearly dark thin lines above which a forehead has painted hair on it
+
+
+def clean_forehead_strands(tex):
+    """Remove hair strands painted on the forehead of a skin texture (float (H, W, 4)).  A base head with a fringe
+    keeps it as dark thin lines under every new face.  Untouched unless the lines are clearly there.
+    Returns (texture, share of the forehead that was strand)."""
+    import cv2
+    h, w = tex.shape[:2]
+    u0, u1, v0, v1 = FOREHEAD_UV
+    x0, x1, y0, y1 = int(u0 * w), int(u1 * w), int(v0 * h), int(v1 * h)
+    box = np.clip(tex[y0:y1, x0:x1, :3], 0, 255).astype(np.uint8)
+    size = 2 * (w // 150) + 1
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
+    lines = cv2.morphologyEx(cv2.cvtColor(box, cv2.COLOR_RGB2GRAY), cv2.MORPH_BLACKHAT, kernel)
+    share = float((lines > 18).mean())
+    if share <= STRAND_LIMIT:
+        return tex, share
+    mask = cv2.dilate((lines > 12).astype(np.uint8) * 255, kernel, iterations=1)
+    across = cv2.getStructuringElement(cv2.MORPH_RECT, (2 * (w // 80) + 1, 1))   # the strands run downwards:
+    filled = cv2.morphologyEx(box, cv2.MORPH_CLOSE, across)                      # fill from left and right
+    filled = cv2.GaussianBlur(filled, (5, 5), 0)
+    soft = cv2.GaussianBlur(mask.astype(np.float32) / 255.0, (size, size), 0)
+    edge = max(2, w // 128)                                       # fade out at the border of the box
+    bh, bw = soft.shape
+    ramp_y = np.minimum(np.arange(bh), np.arange(bh)[::-1]).astype(np.float32)
+    ramp_x = np.minimum(np.arange(bw), np.arange(bw)[::-1]).astype(np.float32)
+    soft = (soft * np.clip(np.minimum(ramp_y[:, None], ramp_x[None, :]) / edge, 0, 1))[..., None]
+    out = tex.copy()
+    out[y0:y1, x0:x1, :3] = tex[y0:y1, x0:x1, :3] * (1 - soft) + filled.astype(np.float32) * soft
+    return out, share

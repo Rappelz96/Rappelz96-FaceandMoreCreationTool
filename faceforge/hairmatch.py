@@ -39,6 +39,8 @@ SKIN = 'fox_skin_mat'
 HAIR_CLASS, FACE_CLASS = 1, 3
 
 HAIR_BAND = (10, 60)          # hair colour from the darker part: highlights are light, not colour
+LIGHT_BAND = (40, 85)         # ... but in blond hair the darker part is the roots and the shadow between strands
+LIGHT_HAIR = (80, 125)        # light hair: luminance of the HAIR_BAND colour and of the LIGHT_BAND colour above these
 NEUTRAL_SKIN = np.array([200.0, 160.0, 135.0])      # reference skin tone for relative hair colour
 RECOLOUR_UNIT = 40.0          # colour matters less when the hair is recoloured to the photo
 TUFT_DARK = 0.78                      # a moustache or chin pixel darker than this share of the cheek's lightness counts as beard
@@ -173,6 +175,16 @@ def texture_target(photo_feats, skin_rgb):
     return t
 
 
+def hair_tone(pixels):
+    """Colour of the hair pixels: from the darker part, for clearly light hair from the brighter part."""
+    dark = _robust_mean(pixels, band=HAIR_BAND)
+    light = _robust_mean(pixels, band=LIGHT_BAND)
+    lum = lambda c: float(np.asarray(c, np.float64) @ [0.299, 0.587, 0.114])
+    if dark is None or light is None or lum(dark) <= LIGHT_HAIR[0] or lum(light) <= LIGHT_HAIR[1]:
+        return dark
+    return light
+
+
 def _robust_mean(rgb, weights=None, band=(20, 85)):
     """Mean colour of the middle of the brightness range (no highlights, no deep shadow)."""
     rgb = np.asarray(rgb, np.float64).reshape(-1, 3)
@@ -276,7 +288,7 @@ def photo_features(rgb, debug=None):
     # colour: hair above the brows
     brow_v = min(Lv[LM['brow_r']], Lv[LM['brow_l']])
     up = hair & (v > brow_v + 0.03)
-    colour = _robust_mean(rgb[up], band=HAIR_BAND) if up.sum() > 40 else None
+    colour = hair_tone(rgb[up]) if up.sum() > 40 else None
     # beard: lower face (below the nose, inside the jaw line) covered by hair or dark
     from .phototex import polygon_mask
     oval = polygon_mask((h, w), L[FACE_OVAL, :2]) > 0.5

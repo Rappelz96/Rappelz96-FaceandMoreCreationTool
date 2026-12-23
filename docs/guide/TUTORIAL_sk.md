@@ -93,3 +93,9 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Brada, vlasy, svetlo:** tvár dostane plnú bradu darcu účesu len vtedy, keď ju ukazuje samotná fotka; fúzy a briadka pochádzajú z fotky. Dlhé svetlé vlasy sa už nestmavujú. Vyrovnanie pleti zachováva svetlo a tiene z fotky.
 - **Vybrať najlepší z 8 účesov (trvá dlhšie):** Pri automatickom účese nástroj zostaví 8 variantov (asi 4 minúty na tvár) a ponechá najlepší.
 - **Porovnať varianty** – v editore tváre: ukáže všetky varianty s tým, čo sa líši od fotky. „Použiť túto“ zostaví tvár znova s týmto účesom.
+
+## 18. Novinky vo verzii 0.71
+
+- Automaticky: pramene vlasov namaľované na čele základnej hlavy sa odstránia. Svetlá blond sa meria zo svetlej časti vlasov.
+- **Skontrolovať kvalitu** (Face Editor): ukáže, či sú súbory úplné, čo sa líši od fotky a čo môžete urobiť. Nepotvrdzuje vzhľad v hre.
+- Okno variantov zobrazuje ako prvú vašu fotku na porovnanie.

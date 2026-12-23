@@ -93,3 +93,9 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Habe, juuksed, valgus:** nägu saab soengu doonori täishabeme ainult siis, kui foto ise seda näitab; vuntsid ja lõuahabe tulevad fotolt. Pikki heledaid juukseid enam ei tumendata. Nahatooni ühtlustamine säilitab foto valguse ja varjud.
 - **Vali 8 soengu seast parim (võtab kauem):** Automaatse soengu korral ehitab tööriist 8 varianti (umbes 4 minutit näo kohta) ja jätab alles parima.
 - **Võrdle variante** – näoredaktoris: näitab kõiki variante koos märkustega, mis fotost erineb. „Kasuta seda“ ehitab näo selle soenguga uuesti.
+
+## 18. Uut versioonis 0.71
+
+- Automaatne: baaspea otsmikule maalitud juuksesalgud eemaldatakse. Heledat blondi mõõdetakse juuste heledast osast.
+- **Kontrolli kvaliteeti** (Face Editor): näitab, kas failid on täielikud, mis erineb fotost ja mida saad teha. See ei kinnita välimust mängus.
+- Variantide aken näitab võrdluseks esimesena sinu fotot.

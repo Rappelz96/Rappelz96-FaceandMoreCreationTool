@@ -93,3 +93,9 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Barba, cabelo, luz:** o rosto só recebe a barba completa do doador se a própria foto mostrar uma; bigode e cavanhaque vêm da foto. O cabelo claro e comprido já não é escurecido. A uniformização da pele mantém a luz e as sombras da foto.
 - **Escolher o melhor de 8 penteados (demora mais):** Com penteado automático a ferramenta cria 8 variantes (cerca de 4 minutos por rosto) e fica com a melhor.
 - **Comparar variantes** – no editor de rosto: mostra todas as variantes com o que difere da foto. «Usar esta» volta a criar o rosto com esse penteado.
+
+## 18. Novidades da versão 0.71
+
+- Automático: as madeixas pintadas na testa da cabeça base são removidas. O louro claro é medido na parte clara do cabelo.
+- **Verificar qualidade** (Face Editor): mostra se os ficheiros estão completos, o que difere da foto e o que pode fazer. Não confirma o aspeto no jogo.
+- A janela de variantes mostra primeiro a sua foto para comparação.

@@ -93,3 +93,9 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Broda, włosy, światło:** twarz dostaje pełną brodę dawcy fryzury tylko wtedy, gdy widać ją na samym zdjęciu; wąsy i bródka pochodzą ze zdjęcia. Długie jasne włosy nie są już przyciemniane. Wyrównywanie skóry zachowuje światło i cienie ze zdjęcia.
 - **Wybierz najlepszą z 8 fryzur (trwa dłużej):** Przy automatycznej fryzurze narzędzie buduje 8 wariantów (około 4 minuty na twarz) i zostawia najlepszy.
 - **Porównaj warianty** – w edytorze twarzy: pokazuje wszystkie warianty z informacją, co różni się od zdjęcia. „Użyj tej” buduje twarz ponownie z tą fryzurą.
+
+## 18. Nowości w wersji 0.71
+
+- Automatycznie: kosmyki namalowane na czole głowy bazowej są usuwane. Jasny blond jest mierzony na jasnej części włosów.
+- **Sprawdź jakość** (Face Editor): pokazuje, czy pliki są kompletne, co różni się od zdjęcia i co można zrobić. Nie potwierdza wyglądu w grze.
+- Okno wariantów pokazuje najpierw twoje zdjęcie do porównania.

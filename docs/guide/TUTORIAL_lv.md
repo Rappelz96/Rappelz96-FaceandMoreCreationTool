@@ -93,3 +93,9 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Bārda, mati, gaisma:** seja saņem donora pilno bārdu tikai tad, ja tā redzama pašā foto; ūsas un zoda bārdiņa nāk no foto. Gari gaiši mati vairs netiek aptumšoti. Izlīdzinot ādu, saglabājas foto gaisma un ēnas.
 - **Izvēlēties labāko no 8 frizūrām (aizņem ilgāk):** Ar automātisku frizūru rīks izveido 8 variantus (apmēram 4 minūtes vienai sejai) un patur labāko.
 - **Salīdzināt variantus** – sejas redaktorā: parāda visus variantus ar piezīmēm, kas atšķiras no foto. “Izmantot šo” izveido seju no jauna ar šo frizūru.
+
+## 18. Jaunumi versijā 0.71
+
+- Automātiski: uz pamata galvas pieres uzzīmētās matu šķipsnas tiek noņemtas. Gaišu blondu krāsu mēra matu gaišajā daļā.
+- **Pārbaudīt kvalitāti** (Face Editor): parāda, vai faili ir pilnīgi, kas atšķiras no foto un ko varat darīt. Tas neapstiprina izskatu spēlē.
+- Variantu logā vispirms redzams jūsu foto salīdzināšanai.

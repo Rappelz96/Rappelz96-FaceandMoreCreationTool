@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Juuksevärv erineb",
   "issue_hair_shape": "Soengu kuju erineb",
   "issue_light": "Valgus ja varjud erinevad",
+  "quality_check": "Kontrolli kvaliteeti",
+  "quality_files_ok": "Näo failid: täielikud ja loetavad",
+  "quality_files_bad": "Näo failid: vead",
+  "quality_unmeasured": "Kõike ei õnnestunud mõõta. Kontrolli ei loeta läbituks.",
+  "quality_advice_hair": "Soovitus: kasuta „Võrdle variante“ või vali soeng ja juuksevärv käsitsi.",
+  "quality_advice_skin": "Soovitus: kasuta ühtlaselt valgustatud eestvaates fotot või sobita nahatoon liuguritega.",
+  "quality_scope": "Kontrolliti viimast ehitust. See ei kinnita, kuidas nägu mängus välja näeb.",
   "issue_none": "Selget erinevust ei mõõdetud"
 }

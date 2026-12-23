@@ -300,6 +300,10 @@ def photo_texture(head, photo, base=None, lam=0.02, debug=None, geometry_light=F
     base = head.texture(SKIN_TEXTURE) if base is None else base
     if base is None:
         raise PhotoTextureError('head has no %s texture' % SKIN_TEXTURE)
+    from .skintone import clean_forehead_strands
+    base, strands = clean_forehead_strands(base)      # a fringe painted on a head would stay under the new face
+    if debug is not None:
+        debug['base_strands'] = round(strands, 4)
     th, tw = base.shape[:2]
 
     # ---- landmarks on head and photo

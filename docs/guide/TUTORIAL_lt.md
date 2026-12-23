@@ -93,3 +93,9 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Barzda, plaukai, šviesa:** veidas gauna donoro pilną barzdą tik tada, kai ją rodo pati nuotrauka; ūsai ir smakro barzdelė paimami iš nuotraukos. Ilgi šviesūs plaukai nebetamsinami. Lyginant odą išlieka nuotraukos šviesa ir šešėliai.
 - **Rinktis geriausią iš 8 šukuosenų (trunka ilgiau):** Su automatine šukuosena įrankis sukuria 8 variantus (apie 4 minutes veidui) ir palieka geriausią.
 - **Palyginti variantus** – veido redaktoriuje: rodo visus variantus su pastabomis, kas skiriasi nuo nuotraukos. „Naudoti šį“ sukuria veidą iš naujo su ta šukuosena.
+
+## 18. Naujienos 0.71 versijoje
+
+- Automatiškai: ant bazinės galvos kaktos nupieštos plaukų sruogos pašalinamos. Šviesi blondinė spalva matuojama šviesiojoje plaukų dalyje.
+- **Tikrinti kokybę** (Face Editor): parodo, ar failai pilni, kas skiriasi nuo nuotraukos ir ką galite padaryti. Išvaizdos žaidime nepatvirtina.
+- Variantų lange pirmiausia rodoma jūsų nuotrauka palyginimui.

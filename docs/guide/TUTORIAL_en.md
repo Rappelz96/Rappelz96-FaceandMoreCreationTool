@@ -172,3 +172,9 @@ Please report feedback and bugs as an issue on GitHub.
 - **Beard, hair, light:** your face gets the hair donor’s full beard only when the photo itself shows one; moustache and chin beard come from the photo. Long light hair is no longer darkened. Evening the skin tone now keeps the photo’s light and shadow.
 - **Pick the best of 8 hairstyles (takes longer):** With automatic hair the tool builds 8 variants (about 4 minutes per face) and keeps the best match.
 - **Compare variants** – in the Face Editor: shows all variants with notes on what differs from the photo. “Use this one” rebuilds the face with that hairstyle.
+
+## 18. New in version 0.71
+
+- Automatic: hair strands painted on the base head's forehead are removed. Light blond is measured from the light part of the hair.
+- **Check quality** (Face Editor): shows whether the files are complete, what differs from the photo and what you can do. It does not confirm the look in the game.
+- The variants window shows your photo first for comparison.

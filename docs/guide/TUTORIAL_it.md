@@ -93,3 +93,9 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Barba, capelli, luce:** il volto riceve la barba piena del donatore solo se la foto ne mostra una; baffi e pizzetto vengono dalla foto. I capelli lunghi e chiari non vengono più scuriti. L’uniformazione della pelle conserva luci e ombre della foto.
 - **Scegli la migliore di 8 acconciature (più lento):** Con l’acconciatura automatica lo strumento crea 8 varianti (circa 4 minuti a volto) e tiene la migliore.
 - **Confronta le varianti** – nell’editor del volto: mostra tutte le varianti con ciò che differisce dalla foto. «Usa questa» ricrea il volto con quell’acconciatura.
+
+## 18. Novità della versione 0.71
+
+- Automatico: le ciocche dipinte sulla fronte della testa base vengono rimosse. Il biondo chiaro è misurato sulla parte chiara dei capelli.
+- **Controlla qualità** (Face Editor): mostra se i file sono completi, cosa differisce dalla foto e cosa puoi fare. Non conferma l'aspetto nel gioco.
+- La finestra delle varianti mostra per prima la tua foto per il confronto.

@@ -120,3 +120,11 @@ two texture atlases. Not done: it needs format work that cannot be verified with
 - Frisurwahl (best-of) bewertet auch Haarfläche und Haarfarbe: Haar-dE 11,9 → 9,7. Offen: Strähnen/Haarreste bei manchen Spendern erkennt kein Messwert.
 - Oberfläche: Schalter „Beste aus 8 Frisuren“, Fenster „Varianten vergleichen“ mit Hinweisen je Qualität.
 - Nicht gebaut: feinere Haaranalyse (Scheitel, Ansatz, Locken), Bart-Typen/-Länge, vollständige Qualitätsbewertung (Geometrie, Hautstruktur, Bart).
+
+## 0.71.0 (Arbeitsstand, Zweig feature/0.71-realism, nicht veröffentlicht)
+
+- TESTED: gemalte Stirnsträhnen des Basiskopfes entfernen (`skintone.clean_forehead_strands`); greift in den 7 Testfotos nur bei foto1.
+- TESTED: helles Blond aus dem hellen Haarteil messen (`hairmatch.hair_tone`); greift nur bei `blond`.
+- TESTED: „Qualität prüfen“ (`quality.face_check`), Foto als Vergleich im Varianten-Fenster.
+- PLANNED: Haarreste aus der Spender-Geometrie erkennen (foto3, hängende Zöpfe); Naht zwischen Stirn und Kopfhaut; Augenpartie.
+- IN-GAME NOT VERIFIED.

@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Matu krāsa atšķiras",
   "issue_hair_shape": "Frizūras forma atšķiras",
   "issue_light": "Gaisma un ēnas atšķiras",
+  "quality_check": "Pārbaudīt kvalitāti",
+  "quality_files_ok": "Sejas faili: pilnīgi un nolasāmi",
+  "quality_files_bad": "Sejas faili: kļūdas",
+  "quality_unmeasured": "Ne visu izdevās izmērīt. Pārbaude netiek uzskatīta par izietu.",
+  "quality_advice_hair": "Ieteikums: izmantojiet „Salīdzināt variantus” vai izvēlieties frizūru un matu krāsu ar roku.",
+  "quality_advice_skin": "Ieteikums: izmantojiet vienmērīgi apgaismotu foto no priekšpuses vai pielāgojiet ādas toni ar slīdņiem.",
+  "quality_scope": "Pārbaudīta pēdējā izveide. Tas neapstiprina, kā seja izskatās spēlē.",
   "issue_none": "Skaidra atšķirība nav izmērīta"
 }

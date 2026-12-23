@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.70.0'
+VERSION = '0.71.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -3110,6 +3110,19 @@ class App:
                 variants = []
             self.show_variants(dlg, variants, take_variant)
         ttk.Button(side, text=self.t('variants'), command=show_variants).pack(anchor='w', pady=(4, 0))
+
+        def check_quality():
+            from faceforge.quality import face_check
+            try:
+                with open(info_p, encoding='utf-8') as stream:
+                    saved = json.load(stream)
+            except (OSError, ValueError):
+                saved = {}
+            roots = [os.path.dirname(saved[k]) for k in ('base', 'hair') if saved.get(k)]
+            rows = face_check(os.path.join(player_out, r['id']), saved.get('measures'), [player_out, *roots])
+            text = '\n\n'.join(self.t(key) + (': ' + detail if detail else '') for key, detail in rows)
+            messagebox.showinfo(APP_NAME, text, parent=dlg)
+        ttk.Button(side, text=self.t('quality_check'), command=check_quality).pack(anchor='w', pady=(4, 0))
         dlg_bar.pack(anchor='w', pady=(14, 2))
         status.pack(anchor='w', pady=2)
         self.dlg_eta = ttk.Label(side, text='', style='Hint.TLabel')
@@ -3127,9 +3140,17 @@ class App:
         win = tk.Toplevel(parent)
         win.title(APP_NAME + ' – ' + self.t('variants'))
         win.configure(bg=C_BG)
-        columns = min(4, len(variants))
+        columns = min(5, len(variants) + 1)
         win.images = []
-        for n, v in enumerate(variants):
+        cell = ttk.Frame(win, padding=6)                       # the photo first, to compare against
+        cell.grid(row=0, column=0, sticky='n')
+        with Image.open(variants[0]['preview']) as strip:
+            photo = strip.convert('RGB').crop((1536, 0, strip.width, 512))
+        photo.thumbnail((220, 220), Image.Resampling.LANCZOS)
+        win.images.append(ImageTk.PhotoImage(photo))
+        ttk.Label(cell, image=win.images[-1]).pack()
+        ttk.Label(cell, text=self.t('photo_enhance_before')).pack()
+        for n, v in enumerate(variants, 1):
             cell = ttk.Frame(win, padding=6)
             cell.grid(row=n // columns, column=n % columns, sticky='n')
             with Image.open(v['preview']) as strip:           # base, built face, turned, photo

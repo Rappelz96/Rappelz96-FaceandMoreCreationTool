@@ -172,3 +172,9 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Bart, Haar, Licht:** Den Vollbart des Frisurenspenders bekommt dein Face nur, wenn das Foto selbst einen zeigt; Oberlippen- und Kinnbart kommen aus dem Foto. Langes helles Haar wird nicht mehr dunkel gefärbt. Licht und Schatten des Fotos bleiben beim Hautausgleich erhalten.
 - **Beste aus 8 Frisuren wählen (dauert länger):** Bei automatischer Frisur baut das Tool 8 Varianten (etwa 4 Minuten je Face) und behält die passendste.
 - **Varianten vergleichen** – im Face-Editor: zeigt alle Varianten mit Hinweisen, was vom Foto abweicht. „Diese nehmen“ baut das Face mit dieser Frisur neu.
+
+## 18. Neu in Version 0.71
+
+- Automatisch: Haarsträhnen, die auf der Stirn des Basiskopfes gemalt sind, werden entfernt. Helles Blond wird aus dem hellen Haarteil gemessen.
+- **Qualität prüfen** (Face Editor): zeigt, ob die Dateien vollständig sind, was vom Foto abweicht und was du tun kannst. Es bestätigt nicht das Aussehen im Spiel.
+- Das Varianten-Fenster zeigt zuerst dein Foto zum Vergleich.

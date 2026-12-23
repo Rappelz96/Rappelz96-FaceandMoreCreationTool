@@ -541,5 +541,12 @@
   "issue_hair_colour": "Hair colour differs",
   "issue_hair_shape": "Hair shape differs",
   "issue_light": "Light and shadow differ",
+  "quality_check": "Check quality",
+  "quality_files_ok": "Face files: complete and readable",
+  "quality_files_bad": "Face files: errors",
+  "quality_unmeasured": "Not everything could be measured. This check does not count as passed.",
+  "quality_advice_hair": "Suggestion: use \"Compare variants\" or choose hairstyle and hair colour by hand.",
+  "quality_advice_skin": "Suggestion: use an evenly lit front photo or match the skin tone with the sliders.",
+  "quality_scope": "This checks the last build. It does not confirm how the face looks in the game.",
   "issue_none": "No clear difference measured"
 }

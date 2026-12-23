@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Haarkleur wijkt af",
   "issue_hair_shape": "Vorm van het kapsel wijkt af",
   "issue_light": "Licht en schaduw wijken af",
+  "quality_check": "Kwaliteit controleren",
+  "quality_files_ok": "Bestanden van het gezicht: compleet en leesbaar",
+  "quality_files_bad": "Bestanden van het gezicht: fouten",
+  "quality_unmeasured": "Niet alles kon worden gemeten. De controle geldt niet als geslaagd.",
+  "quality_advice_hair": "Suggestie: gebruik \"Varianten vergelijken\" of kies kapsel en haarkleur met de hand.",
+  "quality_advice_skin": "Suggestie: gebruik een gelijkmatig belichte foto van voren of pas de huidtint aan met de schuifregelaars.",
+  "quality_scope": "De laatste opbouw is gecontroleerd. Dit bevestigt niet hoe het gezicht er in het spel uitziet.",
   "issue_none": "Geen duidelijke afwijking gemeten"
 }

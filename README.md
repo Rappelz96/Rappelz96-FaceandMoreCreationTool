@@ -1,8 +1,14 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.70.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.71.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.70.0
+## Neu in V 0.71.0
+
+- Gemalte Strähnen auf der Stirn werden entfernt, helles Blond wird richtiger gemessen.
+- Knopf „Qualität prüfen“ im Face-Editor, Foto als Vergleich im Varianten-Fenster.
+- Details: Release-Notes-v0.71.0.md.
+
+## V 0.70.0
 
 - Bart nur passend zum Foto, natürlichere Haut und Haare, „Beste aus 8 Frisuren“ mit Varianten-Fenster, Haut aus Foto, neue Ebenen- und Sculpting-Werkzeuge. Noch nicht im Spiel geprüft.
 - Details: Release-Notes-v0.70.0.md.

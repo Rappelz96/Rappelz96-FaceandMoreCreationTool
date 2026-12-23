@@ -93,3 +93,9 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Barbe, cheveux, lumière :** le visage ne reçoit la barbe complète du donneur que si la photo en montre une ; moustache et bouc viennent de la photo. Les longs cheveux clairs ne sont plus assombris. L’harmonisation du teint conserve la lumière et les ombres de la photo.
 - **Choisir la meilleure de 8 coiffures (plus long):** Avec la coiffure automatique, l’outil crée 8 variantes (environ 4 minutes par visage) et garde la meilleure.
 - **Comparer les variantes** – dans l’éditeur de visage : montre toutes les variantes avec ce qui diffère de la photo. « Prendre celle-ci » recrée le visage avec cette coiffure.
+
+## 18. Nouveautés de la version 0.71
+
+- Automatique : les mèches peintes sur le front de la tête de base sont supprimées. Le blond clair est mesuré sur la partie claire des cheveux.
+- **Vérifier la qualité** (Face Editor): indique si les fichiers sont complets, ce qui diffère de la photo et ce que vous pouvez faire. Il ne confirme pas l'apparence en jeu.
+- La fenêtre des variantes affiche d'abord votre photo pour comparer.

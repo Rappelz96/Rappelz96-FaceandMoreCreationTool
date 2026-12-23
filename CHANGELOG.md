@@ -1,3 +1,8 @@
+# v0.71.0
+
+- Neu: Gemalte Haarsträhnen auf der Stirn des Basiskopfes werden entfernt, helles Blond wird aus dem hellen Haarteil gemessen, Knopf „Qualität prüfen“ im Face-Editor, Foto als Vergleich im Varianten-Fenster, Tutorial-Kapitel 18 (27 Sprachen). Nicht im Spiel geprüft.
+- New: painted hair strands on the base head's forehead are removed, light blond is measured from the light part of the hair, "Check quality" button in the Face Editor, the photo as reference in the variants window, tutorial chapter 18 (27 languages). Not verified in game.
+
 # v0.70.0 (Stable Release)
 
 - Neu: Bart nur passend zum Foto, langes helles Haar bleibt hell, Licht und Schatten bleiben beim Hautausgleich, Beste aus 8 Frisuren mit Varianten-Fenster, Haut aus Foto, vier Haut-Schalter, Ebenen-Studio-Werkzeuge mit Schrift-Ebene, Sperrmaske, Blender-Knopf, Scan-Übertragung, Tutorial-Kapitel 17 (27 Sprachen). Nicht im Spiel geprüft.

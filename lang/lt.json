@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Skiriasi plaukų spalva",
   "issue_hair_shape": "Skiriasi šukuosenos forma",
   "issue_light": "Skiriasi šviesa ir šešėliai",
+  "quality_check": "Tikrinti kokybę",
+  "quality_files_ok": "Veido failai: visi ir nuskaitomi",
+  "quality_files_bad": "Veido failai: klaidos",
+  "quality_unmeasured": "Ne viską pavyko išmatuoti. Patikra nelaikoma sėkminga.",
+  "quality_advice_hair": "Pasiūlymas: naudokite „Palyginti variantus“ arba šukuoseną ir plaukų spalvą pasirinkite rankiniu būdu.",
+  "quality_advice_skin": "Pasiūlymas: naudokite tolygiai apšviestą nuotrauką iš priekio arba odos atspalvį suderinkite slankikliais.",
+  "quality_scope": "Patikrinta paskutinė sukurta versija. Tai nepatvirtina, kaip veidas atrodo žaidime.",
   "issue_none": "Aiškaus skirtumo neišmatuota"
 }

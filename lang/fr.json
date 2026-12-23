@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "La couleur des cheveux diffère",
   "issue_hair_shape": "La forme de la coiffure diffère",
   "issue_light": "La lumière et les ombres diffèrent",
+  "quality_check": "Vérifier la qualité",
+  "quality_files_ok": "Fichiers du visage : complets et lisibles",
+  "quality_files_bad": "Fichiers du visage : erreurs",
+  "quality_unmeasured": "Tout n'a pas pu être mesuré. La vérification n'est pas considérée comme réussie.",
+  "quality_advice_hair": "Conseil : utilisez « Comparer les variantes » ou choisissez la coiffure et la couleur des cheveux à la main.",
+  "quality_advice_skin": "Conseil : utilisez une photo de face éclairée uniformément ou ajustez le teint avec les curseurs.",
+  "quality_scope": "La vérification porte sur la dernière construction. Elle ne confirme pas l'apparence dans le jeu.",
   "issue_none": "Aucun écart net mesuré"
 }

@@ -93,3 +93,9 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Skjegg, hår, lys:** ansiktet får bare frisyredonorens helskjegg når bildet selv viser et; bart og hakeskjegg kommer fra bildet. Langt lyst hår blir ikke lenger gjort mørkt. Utjevning av huden beholder lys og skygge fra bildet.
 - **Velg den beste av 8 frisyrer (tar lengre tid):** Med automatisk frisyre bygger verktøyet 8 varianter (ca. 4 minutter per ansikt) og beholder den beste.
 - **Sammenlign varianter** – i ansiktsredigereren: viser alle varianter med hva som avviker fra bildet. «Bruk denne» bygger ansiktet på nytt med den frisyren.
+
+## 18. Nytt i versjon 0.71
+
+- Automatisk: hårstrå malt på pannen til basishodet fjernes. Lys blond måles fra den lyse delen av håret.
+- **Sjekk kvaliteten** (Face Editor): viser om filene er komplette, hva som avviker fra bildet og hva du kan gjøre. Det bekrefter ikke utseendet i spillet.
+- Variantvinduet viser bildet ditt først til sammenligning.

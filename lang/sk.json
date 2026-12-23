@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Farba vlasov sa líši",
   "issue_hair_shape": "Tvar účesu sa líši",
   "issue_light": "Svetlo a tiene sa líšia",
+  "quality_check": "Skontrolovať kvalitu",
+  "quality_files_ok": "Súbory tváre: úplné a čitateľné",
+  "quality_files_bad": "Súbory tváre: chyby",
+  "quality_unmeasured": "Nie všetko sa podarilo zmerať. Kontrola sa nepovažuje za úspešnú.",
+  "quality_advice_hair": "Návrh: použite „Porovnať varianty“ alebo zvoľte účes a farbu vlasov ručne.",
+  "quality_advice_skin": "Návrh: použite rovnomerne osvetlenú fotku spredu alebo upravte tón pleti posuvníkmi.",
+  "quality_scope": "Skontrolované bolo posledné zostavenie. Vzhľad v hre tým nie je potvrdený.",
   "issue_none": "Nenameral sa zreteľný rozdiel"
 }

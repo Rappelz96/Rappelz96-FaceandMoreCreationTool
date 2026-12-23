@@ -93,3 +93,9 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Sakal, saç, ışık:** yüz, saç vericisinin tam sakalını yalnızca fotoğrafın kendisinde sakal varsa alır; bıyık ve çene sakalı fotoğraftan gelir. Uzun açık renk saç artık koyulaştırılmaz. Cilt tonu eşitlenirken fotoğrafın ışığı ve gölgesi korunur.
 - **8 saç modelinden en iyisini seç (daha uzun sürer):** Otomatik saçta araç 8 seçenek oluşturur (yüz başına yaklaşık 4 dakika) ve en uygununu tutar.
 - **Seçenekleri karşılaştır** – yüz düzenleyicide: tüm seçenekleri fotoğraftan farklı olan yönleriyle gösterir. “Bunu kullan” yüzü o saçla yeniden oluşturur.
+
+## 18. 0.71 sürümündeki yenilikler
+
+- Otomatik: temel kafanın alnına boyanmış saç telleri kaldırılır. Açık sarı, saçın açık kısmından ölçülür.
+- **Kaliteyi denetle** (Face Editor): dosyaların eksiksiz olup olmadığını, fotoğraftan neyin farklı olduğunu ve ne yapabileceğinizi gösterir. Oyundaki görünümü doğrulamaz.
+- Varyant penceresi karşılaştırma için önce fotoğrafınızı gösterir.

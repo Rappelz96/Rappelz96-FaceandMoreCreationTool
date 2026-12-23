@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Il colore dei capelli differisce",
   "issue_hair_shape": "La forma dell’acconciatura differisce",
   "issue_light": "Luce e ombre differiscono",
+  "quality_check": "Controlla qualità",
+  "quality_files_ok": "File del volto: completi e leggibili",
+  "quality_files_bad": "File del volto: errori",
+  "quality_unmeasured": "Non è stato possibile misurare tutto. Il controllo non è considerato superato.",
+  "quality_advice_hair": "Suggerimento: usa «Confronta varianti» oppure scegli a mano acconciatura e colore dei capelli.",
+  "quality_advice_skin": "Suggerimento: usa una foto frontale con luce uniforme o regola la tonalità della pelle con i cursori.",
+  "quality_scope": "È stata controllata l'ultima creazione. Non conferma come appare il volto nel gioco.",
   "issue_none": "Nessuna differenza netta misurata"
 }

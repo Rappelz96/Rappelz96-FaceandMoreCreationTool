@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Hiusten väri poikkeaa",
   "issue_hair_shape": "Kampauksen muoto poikkeaa",
   "issue_light": "Valo ja varjot poikkeavat",
+  "quality_check": "Tarkista laatu",
+  "quality_files_ok": "Kasvojen tiedostot: täydelliset ja luettavat",
+  "quality_files_bad": "Kasvojen tiedostot: virheitä",
+  "quality_unmeasured": "Kaikkea ei voitu mitata. Tarkistusta ei katsota läpäistyksi.",
+  "quality_advice_hair": "Ehdotus: käytä ”Vertaa versioita” tai valitse kampaus ja hiusväri käsin.",
+  "quality_advice_skin": "Ehdotus: käytä tasaisesti valaistua etukuvaa tai sovita ihon sävy liukusäätimillä.",
+  "quality_scope": "Tarkistus koskee viimeisintä koontia. Se ei vahvista, miltä kasvot näyttävät pelissä.",
   "issue_none": "Selvää poikkeamaa ei mitattu"
 }

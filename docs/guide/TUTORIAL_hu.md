@@ -93,3 +93,9 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Szakáll, haj, fény:** az arc csak akkor kapja meg a donor teljes szakállát, ha maga a fénykép is mutat ilyet; a bajusz és az állszakáll a fényképről jön. A hosszú világos haj már nem sötétül el. A bőrtónus kiegyenlítése megtartja a fénykép fényeit és árnyékait.
 - **A legjobb kiválasztása 8 frizurából (tovább tart):** Automatikus frizuránál az eszköz 8 változatot készít (arconként kb. 4 perc), és a legjobbat tartja meg.
 - **Változatok összehasonlítása** – az arcszerkesztőben: megmutatja az összes változatot azzal, mi tér el a fényképtől. A „Ezt használom” ezzel a frizurával építi újra az arcot.
+
+## 18. Újdonságok a 0.71-es verzióban
+
+- Automatikus: az alapfej homlokára festett hajtincsek eltűnnek. A világos szőkét a haj világos részéből méri.
+- **Minőség ellenőrzése** (Face Editor): megmutatja, teljesek-e a fájlok, mi tér el a fotótól, és mit tehet. A játékbeli megjelenést nem igazolja.
+- A változatok ablaka elsőként a fotóját mutatja összehasonlításhoz.

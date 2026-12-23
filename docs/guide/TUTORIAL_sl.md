@@ -93,3 +93,9 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Brada, lasje, svetloba:** obraz dobi polno brado darovalca pričeske le, če jo kaže sama fotografija; brki in bradica pridejo s fotografije. Dolgih svetlih las ne temni več. Izenačevanje kože ohrani svetlobo in sence s fotografije.
 - **Izberi najboljšo od 8 pričesk (traja dlje):** Pri samodejni pričeski orodje izdela 8 različic (približno 4 minute na obraz) in obdrži najboljšo.
 - **Primerjaj različice** – v urejevalniku obraza: prikaže vse različice z opombami, kaj odstopa od fotografije. »Uporabi to« znova izdela obraz s to pričesko.
+
+## 18. Novo v različici 0.71
+
+- Samodejno: prameni, naslikani na čelu osnovne glave, se odstranijo. Svetlo blond se meri na svetlem delu las.
+- **Preveri kakovost** (Face Editor): pokaže, ali so datoteke popolne, kaj odstopa od fotografije in kaj lahko storite. Videza v igri ne potrjuje.
+- Okno različic najprej prikaže vašo fotografijo za primerjavo.

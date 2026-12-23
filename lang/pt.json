@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "A cor do cabelo difere",
   "issue_hair_shape": "A forma do penteado difere",
   "issue_light": "A luz e as sombras diferem",
+  "quality_check": "Verificar qualidade",
+  "quality_files_ok": "Ficheiros do rosto: completos e legíveis",
+  "quality_files_bad": "Ficheiros do rosto: erros",
+  "quality_unmeasured": "Não foi possível medir tudo. A verificação não conta como aprovada.",
+  "quality_advice_hair": "Sugestão: use «Comparar variantes» ou escolha o penteado e a cor do cabelo à mão.",
+  "quality_advice_skin": "Sugestão: use uma foto frontal com luz uniforme ou ajuste o tom de pele com os controlos deslizantes.",
+  "quality_scope": "Foi verificada a última construção. Não confirma o aspeto do rosto no jogo.",
   "issue_none": "Nenhuma diferença clara medida"
 }

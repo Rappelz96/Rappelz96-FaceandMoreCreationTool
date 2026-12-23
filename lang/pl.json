@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Kolor włosów się różni",
   "issue_hair_shape": "Kształt fryzury się różni",
   "issue_light": "Światło i cienie się różnią",
+  "quality_check": "Sprawdź jakość",
+  "quality_files_ok": "Pliki twarzy: kompletne i czytelne",
+  "quality_files_bad": "Pliki twarzy: błędy",
+  "quality_unmeasured": "Nie wszystko udało się zmierzyć. Kontrola nie jest uznana za zaliczoną.",
+  "quality_advice_hair": "Propozycja: użyj „Porównaj warianty” albo wybierz ręcznie fryzurę i kolor włosów.",
+  "quality_advice_skin": "Propozycja: użyj równomiernie oświetlonego zdjęcia z przodu lub dopasuj odcień skóry suwakami.",
+  "quality_scope": "Sprawdzono ostatnie zbudowanie. Nie potwierdza to wyglądu twarzy w grze.",
   "issue_none": "Nie zmierzono wyraźnej różnicy"
 }

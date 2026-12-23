@@ -93,3 +93,9 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Skæg, hår, lys:** ansigtet får kun frisurdonorens fuldskæg, når fotoet selv viser et; overskæg og hageskæg kommer fra fotoet. Langt lyst hår bliver ikke længere gjort mørkt. Udjævning af huden bevarer fotoets lys og skygge.
 - **Vælg den bedste af 8 frisurer (tager længere tid):** Med automatisk frisure bygger værktøjet 8 varianter (ca. 4 minutter pr. ansigt) og beholder den bedste.
 - **Sammenlign varianter** – i ansigtseditoren: viser alle varianter med noter om, hvad der afviger fra fotoet. “Brug denne” bygger ansigtet igen med den frisure.
+
+## 18. Nyt i version 0.71
+
+- Automatisk: hårtotter malet på basishovedets pande fjernes. Lys blond måles fra den lyse del af håret.
+- **Tjek kvaliteten** (Face Editor): viser, om filerne er komplette, hvad der afviger fra fotoet, og hvad du kan gøre. Det bekræfter ikke udseendet i spillet.
+- Variantvinduet viser først dit foto til sammenligning.

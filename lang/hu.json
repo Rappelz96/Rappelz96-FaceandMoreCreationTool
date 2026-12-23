@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "A hajszín eltér",
   "issue_hair_shape": "A frizura formája eltér",
   "issue_light": "A fény és az árnyék eltér",
+  "quality_check": "Minőség ellenőrzése",
+  "quality_files_ok": "Az arc fájljai: teljesek és olvashatók",
+  "quality_files_bad": "Az arc fájljai: hibák",
+  "quality_unmeasured": "Nem lehetett mindent megmérni. Az ellenőrzés nem számít sikeresnek.",
+  "quality_advice_hair": "Javaslat: használja a „Változatok összehasonlítása” gombot, vagy válasszon kézzel frizurát és hajszínt.",
+  "quality_advice_skin": "Javaslat: használjon egyenletesen megvilágított, szemből készült fotót, vagy igazítsa a bőrtónust a csúszkákkal.",
+  "quality_scope": "A legutóbbi összeállítást ellenőrizte. Ez nem igazolja, hogyan néz ki az arc a játékban.",
   "issue_none": "Nem mérhető egyértelmű eltérés"
 }

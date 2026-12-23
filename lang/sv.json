@@ -1010,5 +1010,12 @@
   "issue_hair_colour": "Hårfärgen avviker",
   "issue_hair_shape": "Frisyrens form avviker",
   "issue_light": "Ljus och skugga avviker",
+  "quality_check": "Kontrollera kvaliteten",
+  "quality_files_ok": "Ansiktets filer: kompletta och läsbara",
+  "quality_files_bad": "Ansiktets filer: fel",
+  "quality_unmeasured": "Allt kunde inte mätas. Kontrollen räknas inte som godkänd.",
+  "quality_advice_hair": "Förslag: använd ”Jämför varianter” eller välj frisyr och hårfärg för hand.",
+  "quality_advice_skin": "Förslag: använd ett jämnt belyst foto framifrån eller anpassa hudtonen med reglagen.",
+  "quality_scope": "Det senaste bygget har kontrollerats. Det bekräftar inte hur ansiktet ser ut i spelet.",
   "issue_none": "Ingen tydlig avvikelse uppmätt"
 }
