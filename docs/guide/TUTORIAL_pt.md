@@ -155,3 +155,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 31. Novidades na versão 0.84
 
 - Os jogadores são melhor reconhecidos pelo nome do ficheiro. A coluna de estado mostra resultados incertos ou ambíguos; faça duplo clique para escolher o jogador e o programa memoriza. Com «Penteado próprio do facepack» usa-se o penteado do rosto desse jogador, se for utilizável. Pode ser mais antigo do que a sua foto.
+
+## 32. Novidades na versão 0.85
+
+- Modo em lote: as subpastas são equipas. Uma pré-visualização mostra o que será criado; pode definir equipas, excluir fotos e escolher jogadores. Os rostos vão para saída/equipa/ID; os existentes são ignorados. 3D: o separador «Câmara» tem controlos e a lista de teclas.

@@ -234,3 +234,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 31. New in version 0.84
 
 - Players are recognised better from the file name (spellings, word order, initials). The status column shows uncertain or ambiguous hits; double-click to choose the player and FaceForge remembers it. With “Own hairstyle from the facepack” (hair “automatic”) the hair of that player's face is used when it is usable. It may be older than your photo.
+
+## 32. New in version 0.85
+
+- Batch mode: sub-folders are teams. A preview shows what will be built; you can set teams, exclude photos and choose players. Faces go to output/team/ID; existing ones are skipped. 3D workspace: the “Camera” tab has sliders and lists all keys.

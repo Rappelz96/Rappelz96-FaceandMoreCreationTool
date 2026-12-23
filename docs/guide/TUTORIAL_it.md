@@ -155,3 +155,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 31. Novità della versione 0.84
 
 - I giocatori vengono riconosciuti meglio dal nome del file. La colonna di stato segnala risultati incerti o ambigui; con un doppio clic scegli il giocatore e il programma lo ricorda. Con «Acconciatura del giocatore dal facepack» si usa l'acconciatura del suo volto, se utilizzabile. Può essere più vecchia della tua foto.
+
+## 32. Novità della versione 0.85
+
+- Modalità batch: le sottocartelle sono squadre. Un'anteprima mostra cosa verrà creato; puoi assegnare squadre, escludere foto e scegliere giocatori. I volti vanno in output/squadra/ID; quelli esistenti vengono saltati. 3D: la scheda «Telecamera» ha cursori e l'elenco dei tasti.

@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.84.0'
+VERSION = '0.85.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -227,7 +227,7 @@ class App:
                 r = self.rows.get(item)
                 if not r or r.get('project'):
                     continue
-                rows.append({k: r[k] for k in ('source_photo', 'photo', 'id', 'name', 'out', 'status_key', 'sides', 'imported', 'match')
+                rows.append({k: r[k] for k in ('source_photo', 'photo', 'id', 'name', 'out', 'status_key', 'sides', 'imported', 'match', 'team')
                              if k in r and r[k] not in (None, '')})
             os.makedirs(os.path.dirname(self.SESSION_FILE), exist_ok=True)
             tmp = self.SESSION_FILE + '.tmp'
@@ -253,7 +253,7 @@ class App:
             before = set(self.rows)
             self.add_row(photo, str(r.get('id', '')), r.get('name', ''))
             for item in set(self.rows) - before:
-                extra = {k: r[k] for k in ('out', 'status_key', 'imported', 'match') if k in r}
+                extra = {k: r[k] for k in ('out', 'status_key', 'imported', 'match', 'team') if k in r}
                 self.rows[item].update(extra)
                 if r.get('match'):
                     self.set_row(item, status=self.match_status(r.get('id'), r['match']))
@@ -704,7 +704,7 @@ class App:
             self.rows.pop(item)
             self.add_row(r['photo'], r['id'], r['name'], r['status'], r.get('check'))
             new_item = next(it for it, row in self.rows.items() if row['photo'] == r['photo'])
-            self.rows[new_item].update({k: r[k] for k in ('out', 'status_key', 'source_photo', 'project', 'match') if k in r})
+            self.rows[new_item].update({k: r[k] for k in ('out', 'status_key', 'source_photo', 'project', 'match', 'team') if k in r})
             if r.get('project'):
                 self.projects.item = new_item
             if r.get('status_key'):
@@ -1430,10 +1430,15 @@ class App:
         from faceforge import player_match
         if getattr(self, '_player_index', None) is None or self._player_index.players is not self.players:
             self._player_index = player_match.PlayerIndex(self.players)
-        found = self._player_index.match(photo, player_match.load_memory(self.PLAYER_MATCHES))
+            self._player_memory = player_match.load_memory(self.PLAYER_MATCHES)
+            self.root.after(500, self.release_player_index)      # however the photos came in
+        found = self._player_index.match(photo, self._player_memory)
         if found['status'] != 'manual' and found['id'] and any(r.get('id') == found['id'] for r in self.rows.values()):
             found['taken'] = True
         return found
+
+    def release_player_index(self):
+        self._player_index = None                   # the lookup tables (~60 MB) are only needed while adding
 
     def match_note(self, match):
         """Short text for the status column; '' when nothing needs to be said."""
@@ -1453,7 +1458,6 @@ class App:
 
     def report_matches(self, before):
         """Log the recognition of the photos added since `before`: one line per doubtful one and a total."""
-        self._player_index = None                   # the lookup tables (~60 MB) are only needed while adding
         rows = [r for item, r in self.rows.items() if item not in before and r.get('match')]
         if not rows or not self.players:
             return
@@ -1623,21 +1627,51 @@ class App:
         self.report_matches(before)
 
     def batch(self):
-        """Pick a folder, add supported photos and build them with detected or generated IDs."""
-        before = set(self.rows)
-        d = self.add_folder()
+        """Pick a folder (sub-folders = teams), add the photos and show what would be built."""
+        if self.projects.busy or (self.worker and self.worker.is_alive()):
+            messagebox.showinfo(APP_NAME, self.t('busy'))
+            return
+        d = filedialog.askdirectory()
         if not d:
             return
-        new = [i for i in self.tree.get_children() if i not in before]
-        if not new:
+        from faceforge import team_batch
+        try:
+            found = team_batch.scan(d, PHOTO_TYPES)
+        except OSError as error:
+            messagebox.showerror(APP_NAME, str(error))
+            return
+        before = set(self.rows)
+        for path, _team in sorted(found, key=lambda f: any(w in self.SIDE_WORDS for w in self._name_words(f[0]))):
+            self.add_row(path)
+        self.report_matches(before)
+        # photos that were in the list already belong to the batch too: an interrupted batch goes on
+        teams = dict(found)
+        items = [i for i in self.tree.get_children() if self.rows[i].get('source_photo') in teams
+                 and not self.rows[i].get('imported')]
+        if not items:
             messagebox.showinfo(APP_NAME, self.t('batch_none'))
             return
-        self.log(self.t('batch_log', n=len(new), d=d))
-        club = simpledialog.askstring(APP_NAME, 'Club / Verein name for folder and squad overview:', parent=self.root)
-        if not club or not club.strip():
+        self.log(self.t('batch_log', n=len(items), d=d))
+        for item in items:
+            row = self.rows[item]
+            stored = self.face_teams().get(str(row.get('id')), {}).get('name', '')
+            row['team'] = teams[row['source_photo']] or stored
+        self.preview_team_batch(items)
+
+    def preview_team_batch(self, items):
+        if any('photo_check:' + item in self.timed_tasks for item in items):
+            self.root.after(150, lambda: self.preview_team_batch(items))
             return
-        self.tree.selection_set(new)
-        self.build_when_checked(new, club_name=club.strip())
+        from faceforge.team_batch_ui import TeamBatchPreview
+        self.persist_options()
+        TeamBatchPreview(self, items, self.cfg['out'], self.start_team_batch, C_BG)
+
+    def start_team_batch(self, plan):
+        chosen = [line for line in plan if line[3] and line[0] in self.rows]
+        if not chosen:
+            return
+        self.tree.selection_set([line[0] for line in chosen])
+        self.start(True, team_plan=plan)
 
     def build_when_checked(self, items, **options):
         """Build the rows `items` as soon as their photo check has finished; photos without a face are left out."""
@@ -1980,6 +2014,7 @@ class App:
         ttk.Button(dlg, text=self.t('take'), command=take).pack(pady=(0, 8))
         refresh()
         e.focus_set()
+        return dlg
 
     # ------------------------------------------------------------ preview
     def show_preview(self):
@@ -2345,9 +2380,8 @@ class App:
         used = {str(pid) for pid in self.players}
         used.update(str(r.get('id', '')) for r in self.rows.values())
         out = self.cfg.get('out', '')
-        if os.path.isdir(out):
-            used.update(n for n in os.listdir(out)
-                        if n.isdigit() and os.path.isdir(os.path.join(out, n)))
+        from faceforge.team_batch import used_ids
+        used.update(used_ids(out))
         # Keep IDs from inactive libraries reserved as well.
         from faceforge.face_packs import available_roots
         from faceforge.asset_catalog import read_dict
@@ -2365,7 +2399,7 @@ class App:
                 return str(number)
         raise RuntimeError('No free custom face IDs remain in 900000–999999.')
 
-    def start(self, only_selected, club_name=None, overrides=None):
+    def start(self, only_selected, team_plan=None, overrides=None):
         if self.projects.busy or (self.worker and self.worker.is_alive()):
             messagebox.showinfo(APP_NAME, self.t('busy'))
             return
@@ -2409,19 +2443,40 @@ class App:
         self._progress_spinning = False
         self.stop_flag.clear()
         cfg = {**self.cfg, **(overrides or {})}
-        done_cb = None
-        if club_name:
-            safe = ''.join(c for c in club_name if c.isalnum() or c in ' _-.').strip().strip('.')
-            if not safe:
-                messagebox.showerror(APP_NAME, 'Please enter a valid club name.')
-                return
-            cfg['out'] = os.path.join(cfg['out'], safe)
-            if cfg['render_result']:
-                done_cb = lambda: self.make_squad_overview(cfg['out'], todo)
-        jobs = [(i, self.build_cmd(self.rows[i], self.projects.options_for(self.rows[i], cfg))) for i in todo]
+        done_cb, folders = None, {}
+        if team_plan:
+            folders, done_cb = self.prepare_team_batch(team_plan, todo, cfg)
+        jobs = [(i, self.build_cmd(self.rows[i], self.projects.options_for(
+            self.rows[i], dict(cfg, out=folders.get(i, cfg['out']))))) for i in todo]
         self.run_started = time.monotonic()
         self.worker = threading.Thread(target=self.run_jobs, args=(jobs, cfg), kwargs={'done_cb': done_cb}, daemon=True)
         self.worker.start()
+
+    def prepare_team_batch(self, plan, todo, cfg):
+        """Remember the teams and give each face its team folder; returns ({item: folder}, after-build)."""
+        from faceforge import team_batch, team_folders
+        groups, folders = {}, {}
+        for item, row, _state, build, _folder in plan:
+            if item in self.rows and (build or _state == team_batch.BUILT) and str(row.get('id', '')).isdigit():
+                groups.setdefault(row.get('team', ''), []).append(item)
+        for team, items in groups.items():
+            entry = team_batch.entry_for(team, self.face_teams())
+            if entry:
+                try:
+                    self._face_teams = team_folders.assign(self.TEAMS_FILE, [self.rows[i]['id'] for i in items],
+                                                           entry['id'], entry['name'])
+                except (OSError, ValueError) as error:
+                    self.log(str(error))
+            folder = team_batch.out_folder(cfg['out'], team, self.face_teams())
+            folders.update((i, folder) for i in items)
+            for item in items:
+                self.set_row(item)
+
+        def overviews():
+            for items in groups.values():
+                if folders[items[0]] != cfg['out'] and os.path.isdir(folders[items[0]]):
+                    self.make_squad_overview(folders[items[0]], items)
+        return folders, overviews if cfg['render_result'] else None
 
     def make_squad_overview(self, out_dir, items):
         """Create a labelled contact sheet from successful player previews."""

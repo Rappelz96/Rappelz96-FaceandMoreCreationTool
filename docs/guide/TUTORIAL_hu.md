@@ -155,3 +155,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 31. A 0.84-es verzió újdonságai
 
 - A program jobban felismeri a játékosokat a fájlnévből. Az állapot oszlop jelzi a bizonytalan és többértelmű találatokat; dupla kattintással kiválaszthatod a játékost, és a program megjegyzi. A „Saját frizura a facepackből“ beállítással a játékos arcának frizurája kerül be, ha használható. Régebbi lehet, mint a fotód.
+
+## 32. A 0.85-ös verzió újdonságai
+
+- Kötegelt mód: az almappák csapatok. Előnézet mutatja, mi készül; csapatot állíthatsz, fotókat zárhatsz ki és játékost választhatsz. Az arcok a kimenet/csapat/ID helyre kerülnek; a meglévők kimaradnak. 3D: a „Kamera” fülön csúszkák és a billentyűk listája van.

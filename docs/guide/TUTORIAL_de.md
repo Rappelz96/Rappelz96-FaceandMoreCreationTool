@@ -234,3 +234,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 31. Neu in Version 0.84
 
 - Spieler werden aus dem Dateinamen besser erkannt (Schreibweisen, Reihenfolge, Abkürzungen). Die Statusspalte zeigt unsichere oder mehrdeutige Treffer; per Doppelklick wählst du den Spieler, und FaceForge merkt sich das. Mit „Eigene Frisur aus dem Facepack“ (Haare „automatisch“) wird die Frisur aus dem Gesicht dieses Spielers genommen, wenn sie nutzbar ist. Sie kann älter sein als dein Foto.
+
+## 32. Neu in Version 0.85
+
+- Batch-Modus: Unterordner sind Teams. Eine Vorschau zeigt, was gebaut wird; du kannst Teams setzen, Fotos ausschließen und Spieler wählen. Die Gesichter landen in Ausgabe/Team/ID; vorhandene werden übersprungen. 3D Workspace: der Reiter „Kamera“ hat Regler und zeigt alle Tasten.

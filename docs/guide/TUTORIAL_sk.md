@@ -155,3 +155,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 31. Novinky vo verzii 0.84
 
 - Hráči sa z názvu súboru rozpoznávajú lepšie. Stĺpec stavu ukazuje neisté a nejednoznačné zhody; dvojklikom hráča vyberiete a program si to zapamätá. S voľbou „Vlastný účes z facepacku“ sa použije účes z tváre tohto hráča, ak je použiteľný. Môže byť starší ako vaša fotka.
+
+## 32. Novinky vo verzii 0.85
+
+- Dávkový režim: podpriečinky sú tímy. Náhľad ukáže, čo sa vytvorí; môžete nastaviť tímy, vyradiť fotky a vybrať hráčov. Tváre sa uložia do výstup/tím/ID; existujúce sa preskočia. 3D: karta „Kamera“ má posuvníky a zoznam klávesov.

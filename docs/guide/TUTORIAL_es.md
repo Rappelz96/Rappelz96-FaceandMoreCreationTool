@@ -155,3 +155,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 31. Novedades de la versión 0.84
 
 - Los jugadores se reconocen mejor por el nombre del archivo. La columna de estado muestra los dudosos o ambiguos; con doble clic eliges el jugador y el programa lo recuerda. Con «Peinado propio del facepack» se usa el peinado de la cara de ese jugador si es utilizable. Puede ser más antiguo que tu foto.
+
+## 32. Novedades de la versión 0.85
+
+- Modo por lotes: las subcarpetas son equipos. Una vista previa muestra lo que se creará; puedes asignar equipos, excluir fotos y elegir jugadores. Las caras van a salida/equipo/ID; las existentes se omiten. 3D: la pestaña «Cámara» tiene controles y la lista de teclas.

@@ -155,3 +155,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 31. Nieuw in versie 0.84
 
 - Spelers worden beter herkend aan de bestandsnaam. De statuskolom toont onzekere en dubbelzinnige treffers; dubbelklik om de speler te kiezen en het programma onthoudt dat. Met „Eigen kapsel uit het facepack“ wordt het kapsel van het gezicht van die speler gebruikt, als het bruikbaar is. Het kan ouder zijn dan je foto.
+
+## 32. Nieuw in versie 0.85
+
+- Batchmodus: submappen zijn teams. Een voorbeeld toont wat gebouwd wordt; je kunt teams instellen, foto's uitsluiten en spelers kiezen. Gezichten komen in uitvoer/team/ID; bestaande worden overgeslagen. 3D: het tabblad „Camera” heeft schuifregelaars en alle toetsen.

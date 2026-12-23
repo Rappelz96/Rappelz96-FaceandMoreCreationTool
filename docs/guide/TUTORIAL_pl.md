@@ -155,3 +155,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 31. Nowości w wersji 0.84
 
 - Zawodnicy są lepiej rozpoznawani po nazwie pliku. Kolumna stanu pokazuje niepewne i niejednoznaczne trafienia; dwukrotnym kliknięciem wybierzesz zawodnika, a program to zapamięta. Z opcją „Własna fryzura z facepacka“ używana jest fryzura z twarzy tego zawodnika, jeśli się nadaje. Może być starsza niż twoje zdjęcie.
+
+## 32. Nowości w wersji 0.85
+
+- Tryb wsadowy: podfoldery to drużyny. Podgląd pokazuje, co powstanie; możesz ustawiać drużyny, wykluczać zdjęcia i wybierać zawodników. Twarze trafiają do wyjście/drużyna/ID; istniejące są pomijane. 3D: karta „Kamera” ma suwaki i listę klawiszy.

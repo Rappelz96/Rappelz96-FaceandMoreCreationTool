@@ -155,3 +155,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 31. Nouveautés de la version 0.84
 
 - Les joueurs sont mieux reconnus d'après le nom du fichier. La colonne d'état signale les résultats incertains ou ambigus ; double-cliquez pour choisir le joueur, le programme s'en souvient. Avec « Coiffure du joueur depuis le facepack », la coiffure de son visage est reprise si elle est utilisable. Elle peut être plus ancienne que votre photo.
+
+## 32. Nouveautés de la version 0.85
+
+- Mode par lot : les sous-dossiers sont des équipes. Un aperçu montre ce qui sera créé ; vous pouvez affecter des équipes, exclure des photos et choisir des joueurs. Les visages vont dans sortie/équipe/ID ; ceux qui existent sont ignorés. 3D : l'onglet « Caméra » propose des curseurs et la liste des touches.

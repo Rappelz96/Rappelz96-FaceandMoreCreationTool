@@ -155,3 +155,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 31. Uutta versiossa 0.84
 
 - Pelaajat tunnistetaan tiedostonimestä paremmin. Tilasarake näyttää epävarmat ja moniselitteiset osumat; kaksoisnapsauta valitaksesi pelaajan, ja ohjelma muistaa sen. Valinnalla „Oma kampaus facepackista“ käytetään pelaajan kasvojen kampausta, jos se kelpaa. Se voi olla vanhempi kuin kuvasi.
+
+## 32. Uutta versiossa 0.85
+
+- Eräajo: alikansiot ovat joukkueita. Esikatselu näyttää, mitä luodaan; voit asettaa joukkueet, jättää kuvia pois ja valita pelaajat. Kasvot menevät kansioon tuloste/joukkue/ID; olemassa olevat ohitetaan. 3D: ”Kamera”-välilehdellä on liukusäätimet ja näppäinluettelo.

@@ -155,3 +155,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 31. Novinky ve verzi 0.84
 
 - Hráči se z názvu souboru rozpoznávají lépe. Sloupec stavu ukazuje nejisté a nejednoznačné shody; dvojklikem hráče vyberete a program si to zapamatuje. S volbou „Vlastní účes z facepacku“ se použije účes z obličeje tohoto hráče, pokud je použitelný. Může být starší než vaše fotka.
+
+## 32. Novinky ve verzi 0.85
+
+- Dávkový režim: podsložky jsou týmy. Náhled ukáže, co se vytvoří; můžete nastavit týmy, vyřadit fotky a vybrat hráče. Obličeje se uloží do výstup/tým/ID; existující se přeskočí. 3D: karta „Kamera“ má posuvníky a seznam kláves.

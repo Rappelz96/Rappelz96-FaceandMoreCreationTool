@@ -204,6 +204,9 @@ class Workspace:
         self.studio = None
         self.studio_tab = ttk.Frame(tabs)
         tabs.add(self.studio_tab, text=self.t('hst_title'))
+        self.camera_panel = None
+        self.camera_tab = ttk.Frame(tabs)
+        tabs.add(self.camera_tab, text=self.t('cam_tab'))
         tabs.bind('<<NotebookTabChanged>>', self.open_studio, add='+')
         self.canvas = tk.Canvas(self.win, bg='#262a30', highlightthickness=0)
         self.canvas.pack(fill='both', expand=True)
@@ -222,6 +225,8 @@ class Workspace:
         self.canvas.bind('<ButtonRelease-2>', self.release)
         self.canvas.bind('<Motion>', self.hover)
         self.canvas.bind('<Leave>', self.leave)
+        from .camera_panel import bind_keys
+        bind_keys(self)
         keys = self.win.winfo_toplevel() if embed else self.win
         for key, action in (('z', self.undo), ('y', self.redo)):
             for name in (key, key.upper()):
@@ -236,7 +241,13 @@ class Workspace:
         self.tick = self.win.after(30, self.poll)
 
     def open_studio(self, _event=None):
-        """The Hair Studio is built when its tab is opened for the first time (no library is read before)."""
+        """The Hair Studio and the camera tab are built when first opened (no library is read before)."""
+        if self.tabs.select() == str(self.camera_tab):
+            if self.camera_panel is None:
+                from .camera_panel import CameraPanel
+                self.camera_panel = CameraPanel(self.camera_tab, self)
+                self.camera_panel.pack(fill='both', expand=True)
+            self.camera_panel.sync()
         if self.studio is None and self.tabs.select() == str(self.studio_tab):
             from .hair_studio_ui import HairStudioPanel
             self.studio = HairStudioPanel(self.studio_tab, self)
@@ -862,6 +873,9 @@ class Workspace:
     def request(self):
         self.dirty = True
         self.sharp_stage = 0
+        panel = getattr(self, 'camera_panel', None)
+        if panel is not None and panel.winfo_ismapped():
+            panel.sync()
 
     @staticmethod
     def render(folder, scene, camera, size, mode, factory, part_index=None, light_dir=None,

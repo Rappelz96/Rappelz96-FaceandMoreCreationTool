@@ -155,3 +155,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 31. Naujovės 0.84 versijoje
 
 - Žaidėjai geriau atpažįstami pagal failo pavadinimą. Būsenos stulpelis rodo neaiškius ir dviprasmiškus atitikmenis; dukart spustelėję pasirinkite žaidėją, programa tai įsimins. Su „Sava šukuosena iš facepack“ naudojama to žaidėjo veido šukuosena, jei ji tinkama. Ji gali būti senesnė už jūsų nuotrauką.
+
+## 32. Naujovės 0.85 versijoje
+
+- Paketinis režimas: poaplankiai yra komandos. Peržiūra parodo, kas bus sukurta; galite priskirti komandas, neįtraukti nuotraukų ir pasirinkti žaidėjus. Veidai keliauja į išvestis/komanda/ID; esami praleidžiami. 3D: skirtuke „Kamera“ yra slankikliai ir klavišų sąrašas.

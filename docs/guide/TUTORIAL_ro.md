@@ -155,3 +155,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 31. Noutăți în versiunea 0.84
 
 - Jucătorii sunt recunoscuți mai bine după numele fișierului. Coloana de stare arată rezultatele nesigure sau ambigue; dublu clic pentru a alege jucătorul, iar programul reține. Cu „Coafura proprie din facepack” se folosește coafura feței acelui jucător, dacă este utilizabilă. Poate fi mai veche decât fotografia ta.
+
+## 32. Noutăți în versiunea 0.85
+
+- Mod în lot: subdosarele sunt echipe. O previzualizare arată ce se creează; poți seta echipe, exclude fotografii și alege jucători. Fețele ajung în ieșire/echipă/ID; cele existente sunt omise. 3D: fila „Cameră” are glisoare și lista tastelor.

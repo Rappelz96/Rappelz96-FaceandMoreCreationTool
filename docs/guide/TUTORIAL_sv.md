@@ -155,3 +155,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 31. Nytt i version 0.84
 
 - Spelare känns igen bättre utifrån filnamnet. Statuskolumnen visar osäkra och tvetydiga träffar; dubbelklicka för att välja spelaren så kommer programmet ihåg det. Med „Egen frisyr från facepacket“ används frisyren från spelarens ansikte om den går att använda. Den kan vara äldre än ditt foto.
+
+## 32. Nytt i version 0.85
+
+- Batchläge: undermappar är lag. En förhandsvisning visar vad som byggs; du kan ange lag, utesluta foton och välja spelare. Ansiktena hamnar i utdata/lag/ID; befintliga hoppas över. 3D: fliken ”Kamera” har reglage och visar alla tangenter.

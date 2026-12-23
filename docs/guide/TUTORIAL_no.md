@@ -155,3 +155,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 31. Nytt i versjon 0.84
 
 - Spillere gjenkjennes bedre ut fra filnavnet. Statuskolonnen viser usikre og flertydige treff; dobbeltklikk for å velge spilleren, og programmet husker det. Med „Egen frisyre fra facepacken“ brukes frisyren fra spillerens ansikt hvis den kan brukes. Den kan være eldre enn bildet ditt.
+
+## 32. Nytt i versjon 0.85
+
+- Batchmodus: undermapper er lag. En forhåndsvisning viser hva som bygges; du kan sette lag, utelate bilder og velge spillere. Ansikter lagres i utdata/lag/ID; eksisterende hoppes over. 3D: fanen „Kamera“ har glidere og viser alle taster.

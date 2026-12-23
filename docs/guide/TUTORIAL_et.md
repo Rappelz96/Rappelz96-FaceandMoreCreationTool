@@ -155,3 +155,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 31. Uut versioonis 0.84
 
 - Mängijad tuvastatakse failinimest paremini. Olekuveerg näitab ebakindlaid ja mitmetähenduslikke vasteid; topeltklõpsuga valid mängija ja programm jätab selle meelde. Valikuga „Oma soeng facepack'ist“ kasutatakse selle mängija näo soengut, kui see on kasutatav. See võib olla sinu fotost vanem.
+
+## 32. Uut versioonis 0.85
+
+- Partiirežiim: alamkaustad on meeskonnad. Eelvaade näitab, mida luuakse; saad määrata meeskondi, fotosid välja jätta ja mängijaid valida. Näod lähevad väljund/meeskond/ID; olemasolevad jäetakse vahele. 3D: vahekaardil „Kaamera“ on liugurid ja klahvid.

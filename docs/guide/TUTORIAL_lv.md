@@ -155,3 +155,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 31. Jaunumi 0.84 versijā
 
 - Spēlētāji tiek labāk atpazīti pēc faila nosaukuma. Statusa kolonna rāda nedrošas un neviennozīmīgas atbilstības; ar dubultklikšķi izvēlieties spēlētāju, programma to atcerēsies. Ar „Paša frizūra no facepack“ tiek izmantota šī spēlētāja sejas frizūra, ja tā ir derīga. Tā var būt vecāka par jūsu foto.
+
+## 32. Jaunumi 0.85 versijā
+
+- Pakešu režīms: apakšmapes ir komandas. Priekšskatījums rāda, kas tiks veidots; varat iestatīt komandas, izslēgt foto un izvēlēties spēlētājus. Sejas nonāk izvade/komanda/ID; esošās tiek izlaistas. 3D: cilnē „Kamera“ ir slīdņi un taustiņu saraksts.

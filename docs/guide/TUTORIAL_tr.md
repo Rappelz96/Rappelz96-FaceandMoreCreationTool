@@ -155,3 +155,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 31. 0.84 sürümündeki yenilikler
 
 - Oyuncular dosya adından daha iyi tanınır. Durum sütunu belirsiz ve birden çok sonucu gösterir; oyuncuyu seçmek için çift tıklayın, program bunu hatırlar. „Facepack'teki kendi saç stili“ ile o oyuncunun yüzündeki saç stili, kullanılabiliyorsa alınır. Fotoğrafınızdan daha eski olabilir.
+
+## 32. 0.85 sürümündeki yenilikler
+
+- Toplu işlem: alt klasörler takımdır. Önizleme neyin oluşturulacağını gösterir; takım atayabilir, fotoğraf hariç tutabilir ve oyuncu seçebilirsiniz. Yüzler çıktı/takım/ID konumuna gider; mevcut olanlar atlanır. 3D: „Kamera“ sekmesinde kaydırıcılar ve tuş listesi var.

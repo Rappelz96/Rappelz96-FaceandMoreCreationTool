@@ -155,3 +155,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 31. Novosti v različici 0.84
 
 - Igralci se po imenu datoteke prepoznajo bolje. Stolpec stanja pokaže negotove in dvoumne zadetke; z dvoklikom izberete igralca in program si to zapomni. Z možnostjo „Lastna pričeska iz facepacka“ se uporabi pričeska z obraza tega igralca, če je uporabna. Lahko je starejša od vaše fotografije.
+
+## 32. Novosti v različici 0.85
+
+- Paketni način: podmape so ekipe. Predogled pokaže, kaj bo izdelano; nastavite lahko ekipe, izločite fotografije in izberete igralce. Obrazi gredo v izhod/ekipa/ID; obstoječi se preskočijo. 3D: zavihek „Kamera“ ima drsnike in seznam tipk.

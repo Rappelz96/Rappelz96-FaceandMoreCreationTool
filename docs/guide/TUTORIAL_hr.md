@@ -155,3 +155,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 31. Novo u verziji 0.84
 
 - Igrači se bolje prepoznaju iz naziva datoteke. Stupac statusa pokazuje nesigurne i dvosmislene pogotke; dvoklikom odaberite igrača i program to pamti. Uz „Vlastita frizura iz facepacka“ koristi se frizura s lica tog igrača ako je upotrebljiva. Može biti starija od vaše fotografije.
+
+## 32. Novo u verziji 0.85
+
+- Skupni način: podmape su momčadi. Pregled pokazuje što će se izraditi; možete postaviti momčadi, izuzeti fotografije i odabrati igrače. Lica idu u izlaz/momčad/ID; postojeća se preskaču. 3D: kartica „Kamera“ ima klizače i popis tipki.
