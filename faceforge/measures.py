@@ -67,23 +67,42 @@ OVAL = (10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379
         136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109)
 
 
+def _common_frame(landmarks, size, left, right, height):
+    """Affine map (PIL, output -> input) that puts the eyes level at fixed places, and the landmarks there."""
+    L = np.asarray(landmarks)[:, :2].astype(np.float64)
+    a, b = (L[33] + L[133]) / 2, (L[362] + L[263]) / 2
+    ta, tb = np.array([left, height]) * size, np.array([right, height]) * size
+    z = complex(*(b - a)) / complex(*(tb - ta))                 # in = z * (out - ta) + a
+    shift = complex(*a) - z * complex(*ta)
+    pts = (np.array([complex(*p) for p in L]) - shift) / z
+    return (z.real, -z.imag, shift.real, z.imag, z.real, shift.imag), np.stack([pts.real, pts.imag], 1), abs(z)
+
+
+def hair_overlap(photo_hair, photo_landmarks, face_hair, face_landmarks, size=128):
+    """How well the hair of the face covers the photo's hair (masks, aligned by the eyes): intersection over union
+    above the chin.  None when neither shows hair."""
+    from PIL import Image
+    masks = []
+    for hair, marks in ((photo_hair, photo_landmarks), (face_hair, face_landmarks)):
+        matrix, pts, _ = _common_frame(marks, size, 0.39, 0.61, 0.55)
+        out = Image.fromarray(np.asarray(hair, np.uint8) * 255).transform((size, size), Image.AFFINE, matrix,
+                                                                          resample=Image.BILINEAR)
+        mask = np.asarray(out) > 127
+        mask &= np.arange(size)[:, None] < pts[2, 1]            # below the nose it is beard or long hair on a shirt
+        masks.append(mask)
+    union = (masks[0] | masks[1]).sum()
+    return None if union < 50 else float((masks[0] & masks[1]).sum() / union)
+
+
 def _light_map(rgb, landmarks, size=128):
     """(broad lightness, mask) of the face in a common frame: eyes level and at fixed places."""
     from PIL import Image, ImageFilter
     from .phototex import polygon_mask
-    L = np.asarray(landmarks)[:, :2].astype(np.float64)
-    a, b = (L[33] + L[133]) / 2, (L[362] + L[263]) / 2
-    ta, tb = np.array([0.32, 0.38]) * size, np.array([0.68, 0.38]) * size
-    z = complex(*(b - a)) / complex(*(tb - ta))                 # output -> input: in = z * (out - ta) + a
-    shift = complex(*a) - z * complex(*ta)
-    matrix = (z.real, -z.imag, shift.real, z.imag, z.real, shift.imag)
+    matrix, pts, scale = _common_frame(landmarks, size, 0.32, 0.68, 0.38)
     grey = Image.fromarray(np.asarray(rgb, np.uint8)[..., :3]).convert('L')
-    if abs(z) > 1.5:                                            # large photos: average before sampling
-        grey = grey.filter(ImageFilter.BoxBlur(abs(z) / 2))
+    if scale > 1.5:                                             # large photos: average before sampling
+        grey = grey.filter(ImageFilter.BoxBlur(scale / 2))
     out = grey.transform((size, size), Image.AFFINE, matrix, resample=Image.BILINEAR)
-    pts = np.array([complex(*p) for p in L])
-    pts = (pts - shift) / z
-    pts = np.stack([pts.real, pts.imag], 1)
     mask = polygon_mask((size, size), pts[list(OVAL)], grow=-0.08) > 0.5
     for region in (*EYES_AND_BROWS, LIPS):
         mask &= ~(polygon_mask((size, size), pts[list(region)], grow=0.25) > 0.5)
@@ -115,13 +134,18 @@ def compare(photo_rgb, photo_landmarks, face_rgb, face_landmarks):
     photo_rgb, face_rgb = np.asarray(photo_rgb), np.asarray(face_rgb)
     out = {'skin': delta_e(skin_lab(photo_rgb, photo_landmarks), skin_lab(face_rgb, face_landmarks)),
            'iris': delta_e(iris_lab(photo_rgb, photo_landmarks), iris_lab(face_rgb, face_landmarks))}
+    overlap = None
     try:
-        out['hair'] = delta_e(hair_lab(photo_rgb), hair_lab(face_rgb))
+        seg_photo, seg_face = hairmatch._segment(photo_rgb), hairmatch._segment(face_rgb)
+        out['hair'] = delta_e(hair_lab(photo_rgb, seg_photo), hair_lab(face_rgb, seg_face))
+        overlap = hair_overlap(seg_photo == hairmatch.HAIR_CLASS, photo_landmarks,
+                               seg_face == hairmatch.HAIR_CLASS, face_landmarks)
     except Exception:
         out['hair'] = None
     out = {k: (None if v is None else round(v, 1)) for k, v in out.items()}
     light = shading(photo_rgb, photo_landmarks, face_rgb, face_landmarks)
     out['shading'], out['contrast'] = (None, None) if light is None else (round(light[0], 3), round(light[1], 2))
+    out['hair_overlap'] = None if overlap is None else round(overlap, 3)
     return out
 
 

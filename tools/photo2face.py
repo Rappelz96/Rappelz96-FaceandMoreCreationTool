@@ -37,6 +37,8 @@ GAME_FACES = [p for p in os.environ.get('FACEFORGE_FACES', '').split(os.pathsep)
 SMOOTHED_MAPS = ('face_nrm', 'face_srm')
 DEFAULT_OUT = os.path.join(os.path.expanduser('~'), 'Desktop', 'FaceForge-Ausgabe')
 HAIR_PREVIEW_COUNTS = (6, 24, 100)
+HAIR_SHAPE_WEIGHT = 0.3     # choice among builds: overlap of the hair with the photo's (0..1)
+HAIR_COLOUR_WEIGHT = 0.003  # ... and the hair colour distance (Delta E)
 SKIN_REACH = 6.0          # shape matching: heads this much further in skin tone (Lab) than the closest one
 SKIN_PER_SHAPE = 8.0      # this many Lab units weigh like one standard deviation of shape
 BUSY_WEIGHT = 20.0        # tattoos, scars, painted stubble of the base skin
@@ -803,6 +805,18 @@ def _yaw(deg):
     return np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
 
 
+def choice_score(info):
+    """Which of several builds to keep: the look of the face (DINOv2, brows to chin) and of the hair, which that
+    number does not see.  None without the DINOv2 number."""
+    value = info.get('likeness')
+    if value is None:
+        return None
+    m = info.get('measures') or {}
+    overlap, colour = m.get('hair_overlap'), m.get('hair')
+    return (value + HAIR_SHAPE_WEIGHT * (overlap if overlap is not None else 0.0)
+            - HAIR_COLOUR_WEIGHT * min(colour if colour is not None else 40.0, 40.0))
+
+
 def keep_best(a, run):
     """--best-of: build the other top hair suggestions into a scratch folder each; the one with the highest likeness
     to the photo replaces the result in a.out (nothing is replaced when the number cannot be computed)."""
@@ -810,7 +824,7 @@ def keep_best(a, run):
     import tempfile
     info_p = os.path.join(a.out, a.id + '_info.json')
     info = json.load(open(info_p, encoding='utf-8'))
-    best, best_dir = info.get('likeness'), info.get('hair', '')
+    best, best_dir = choice_score(info), info.get('hair', '')
     if best is None:
         print('Beste Frisur: keine Ähnlichkeitszahl (DINOv2-Modell fehlt), Ergebnis bleibt', flush=True)
         return
@@ -834,12 +848,13 @@ def keep_best(a, run):
         others = keep
         best, best_dir = None, ''
     if best is not None:
-        print(f'Beste Frisur: erste Wahl {os.path.basename(best_dir)} {best:.3f}', flush=True)
+        print(f'Beste Frisur: erste Wahl {os.path.basename(best_dir)}, Bewertung {best:.3f}', flush=True)
     for donor in others[:max(0, a.best_of - (0 if getattr(a, 'beard_search', False) else 1))]:
         with tempfile.TemporaryDirectory(prefix='faceforge-best-') as tmp:
             try:
                 run(tmp, donor, True, 'yes' if getattr(a, 'beard_search', False) else None)
-                value = json.load(open(os.path.join(tmp, a.id + '_info.json'), encoding='utf-8')).get('likeness')
+                built = json.load(open(os.path.join(tmp, a.id + '_info.json'), encoding='utf-8'))
+                value = choice_score(built)
             except (Exception, SystemExit) as error:
                 print(f'Beste Frisur: {os.path.basename(donor)} übersprungen ({error})', flush=True)
                 continue

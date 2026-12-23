@@ -28,7 +28,9 @@ METRICS = (('likeness', 'Gesamteindruck (DINOv2)', True, None, None),
            ('skin', 'Haut dE', False, 6, 12),
            ('hair', 'Haar dE', False, 8, 16),
            ('iris', 'Iris dE (nur Vorschau)', False, 10, 20),
-           ('shape', 'Kopfform-Abweichung %', False, 2.0, 3.0))
+           ('shape', 'Kopfform-Abweichung %', False, 2.0, 3.0),
+           ('shading', 'Licht und Schatten (1 = wie Foto)', True, None, None),
+           ('hair_overlap', 'Haarfläche wie im Foto (1 = gleich)', True, None, None))
 
 
 def find_photos(sources):
