@@ -159,3 +159,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 32. 0.85 sürümündeki yenilikler
 
 - Toplu işlem: alt klasörler takımdır. Önizleme neyin oluşturulacağını gösterir; takım atayabilir, fotoğraf hariç tutabilir ve oyuncu seçebilirsiniz. Yüzler çıktı/takım/ID konumuna gider; mevcut olanlar atlanır. 3D: „Kamera“ sekmesinde kaydırıcılar ve tuş listesi var.
+- „Kamera“ sekmesinde: ışığı serbestçe çevirin (malzeme önizlemesi), fotoğrafı köşede gösterin veya „Ön“ görünümde yarı saydam olarak kafanın üzerine bindirin.

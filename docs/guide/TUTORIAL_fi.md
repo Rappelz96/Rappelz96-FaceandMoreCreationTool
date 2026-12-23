@@ -159,3 +159,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 32. Uutta versiossa 0.85
 
 - Eräajo: alikansiot ovat joukkueita. Esikatselu näyttää, mitä luodaan; voit asettaa joukkueet, jättää kuvia pois ja valita pelaajat. Kasvot menevät kansioon tuloste/joukkue/ID; olemassa olevat ohitetaan. 3D: ”Kamera”-välilehdellä on liukusäätimet ja näppäinluettelo.
+- ”Kamera”-välilehdellä: käännä valoa vapaasti (materiaalinäkymä), näytä kuva kulmassa tai aseta se puoliläpinäkyvänä pään päälle näkymässä ”Edestä”.

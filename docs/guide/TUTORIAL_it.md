@@ -159,3 +159,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 32. Novità della versione 0.85
 
 - Modalità batch: le sottocartelle sono squadre. Un'anteprima mostra cosa verrà creato; puoi assegnare squadre, escludere foto e scegliere giocatori. I volti vanno in output/squadra/ID; quelli esistenti vengono saltati. 3D: la scheda «Telecamera» ha cursori e l'elenco dei tasti.
+- Nella scheda «Telecamera»: ruota liberamente la luce (anteprima materiale), mostra la foto nell'angolo o sovrapponila semitrasparente alla testa nella vista «Fronte».

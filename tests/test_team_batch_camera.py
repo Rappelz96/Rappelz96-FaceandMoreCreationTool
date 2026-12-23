@@ -3,8 +3,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
+
 from faceforge import camera_panel as cp
 from faceforge import team_batch as tb
+from faceforge import viewport_photo as vp
+from faceforge.camera_panel import light_angles, light_vector
 from faceforge.model_viewer import Camera
 
 
@@ -68,6 +73,37 @@ class CameraTest(unittest.TestCase):
     def test_every_key_is_listed_once(self):
         symbols = [s for _l, _t, group, _a in cp.KEYS for s in group]
         self.assertEqual(len(symbols), len(set(symbols)))
+
+
+class ViewportPhotoTests(unittest.TestCase):
+    def test_alignment_survives_zoom_and_shift(self):
+        camera = Camera(zoom=1.6, pan_x=0.1, pan_y=-0.05)
+        points = np.array([100 + 120j, 180 + 118j, 140 + 230j])
+        head = vp.to_head(points, 400, camera)
+        np.testing.assert_allclose(vp.to_screen(head, 400, camera), points)
+        photo = points * 2 + (30 - 10j)
+        a, b = vp.similarity(photo, points)
+        np.testing.assert_allclose(a * photo + b, points)
+
+    def test_front_view_only(self):
+        self.assertTrue(vp.front(Camera()))
+        self.assertTrue(vp.front(Camera(yaw=360)))
+        self.assertFalse(vp.front(Camera(yaw=40)))
+
+    def test_switched_off_leaves_the_picture(self):
+        image = Image.new('RGB', (64, 64))
+        self.assertIs(vp.ViewportPhoto().compose(image, 'nowhere', Camera()), image)
+
+    def test_transparent_parts_of_a_photo_stay_invisible(self):
+        photo = Image.new('RGB', (64, 64), (200, 100, 50))
+        points = np.array([20 + 24j, 44 + 24j, 32 + 50j])
+        head = vp.to_head(points, 64, Camera())
+        result = vp.overlay(Image.new('RGB', (64, 64)), photo, points, head, Camera(), 0.5, Image.new('L', (64, 64)))
+        self.assertEqual(result.getpixel((32, 32)), (0, 0, 0))
+
+    def test_light_direction_round_trip(self):
+        for side, height in ((0, 0), (80, 29), (-120, -45)):
+            self.assertEqual(light_angles(light_vector(side, height)), {'side': side, 'height': height})
 
 
 if __name__ == '__main__':

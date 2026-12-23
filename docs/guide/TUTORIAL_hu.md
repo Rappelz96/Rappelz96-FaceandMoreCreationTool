@@ -159,3 +159,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 32. A 0.85-ös verzió újdonságai
 
 - Kötegelt mód: az almappák csapatok. Előnézet mutatja, mi készül; csapatot állíthatsz, fotókat zárhatsz ki és játékost választhatsz. Az arcok a kimenet/csapat/ID helyre kerülnek; a meglévők kimaradnak. 3D: a „Kamera” fülön csúszkák és a billentyűk listája van.
+- A „Kamera” fülön: forgasd szabadon a fényt (anyagnézet), mutasd a fotót a sarokban, vagy vetítsd félig átlátszóan a fejre az „Elölről” nézetben.

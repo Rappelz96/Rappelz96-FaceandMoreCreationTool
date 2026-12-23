@@ -4,6 +4,7 @@
 - Batch by team: sub-folders of the chosen folder are teams. A preview shows every photo with team and state; set or rename teams, move or exclude photos, choose players. Faces are built to <output>/<team>/<ID>, with a squad overview per team.
 - 3D workspace, new "Camera" tab: sliders and number fields for rotation, tilt, zoom and shift, and a list of all keys and mouse actions.
 - Keyboard control of the 3D view (arrows, Shift+arrows, + -, 1-8, 0, W, T) once the view has been clicked.
+- "Camera" tab: free light direction, the face's photo in the corner or half-transparent over the head (front view, aligned on eyes and chin).
 
 ## Improvements
 - A repeated batch skips faces that are already built (can be switched off), so an interrupted batch can be continued.

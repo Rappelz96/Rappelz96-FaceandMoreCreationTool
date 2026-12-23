@@ -159,3 +159,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 32. Uut versioonis 0.85
 
 - Partiirežiim: alamkaustad on meeskonnad. Eelvaade näitab, mida luuakse; saad määrata meeskondi, fotosid välja jätta ja mängijaid valida. Näod lähevad väljund/meeskond/ID; olemasolevad jäetakse vahele. 3D: vahekaardil „Kaamera“ on liugurid ja klahvid.
+- Vahekaardil „Kaamera“: pööra valgust vabalt (materjali eelvaade), näita fotot nurgas või aseta see eestvaates poolläbipaistvalt pea peale.

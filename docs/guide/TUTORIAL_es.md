@@ -159,3 +159,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 32. Novedades de la versión 0.85
 
 - Modo por lotes: las subcarpetas son equipos. Una vista previa muestra lo que se creará; puedes asignar equipos, excluir fotos y elegir jugadores. Las caras van a salida/equipo/ID; las existentes se omiten. 3D: la pestaña «Cámara» tiene controles y la lista de teclas.
+- En la pestaña «Cámara»: gira la luz libremente (vista de material), muestra la foto en la esquina o superponla semitransparente sobre la cabeza en la vista «Frente».

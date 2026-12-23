@@ -159,3 +159,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 32. Novinky vo verzii 0.85
 
 - Dávkový režim: podpriečinky sú tímy. Náhľad ukáže, čo sa vytvorí; môžete nastaviť tímy, vyradiť fotky a vybrať hráčov. Tváre sa uložia do výstup/tím/ID; existujúce sa preskočia. 3D: karta „Kamera“ má posuvníky a zoznam klávesov.
+- Na karte „Kamera“: voľne otáčajte svetlom (náhľad materiálu), zobrazte fotku v rohu alebo ju v pohľade „Spredu“ polopriehľadne priložte cez hlavu.

@@ -159,3 +159,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 32. Naujovės 0.85 versijoje
 
 - Paketinis režimas: poaplankiai yra komandos. Peržiūra parodo, kas bus sukurta; galite priskirti komandas, neįtraukti nuotraukų ir pasirinkti žaidėjus. Veidai keliauja į išvestis/komanda/ID; esami praleidžiami. 3D: skirtuke „Kamera“ yra slankikliai ir klavišų sąrašas.
+- Skirtuke „Kamera“: laisvai sukite šviesą (medžiagos peržiūra), rodykite nuotrauką kampe arba rodinyje „Priekis“ uždėkite ją pusiau permatomai ant galvos.

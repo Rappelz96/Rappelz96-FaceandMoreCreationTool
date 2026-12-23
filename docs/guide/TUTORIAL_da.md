@@ -159,3 +159,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 32. Nyt i version 0.85
 
 - Batchtilstand: undermapper er hold. En forhåndsvisning viser, hvad der bygges; du kan sætte hold, udelade fotos og vælge spillere. Ansigter gemmes i output/hold/ID; eksisterende springes over. 3D: fanen „Kamera“ har skydere og viser alle taster.
+- På fanen „Kamera“: drej lyset frit (materialevisning), vis fotoet i hjørnet, eller læg det halvgennemsigtigt over hovedet i visningen „Forfra“.

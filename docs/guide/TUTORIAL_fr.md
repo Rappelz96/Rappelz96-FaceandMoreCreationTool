@@ -159,3 +159,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 32. Nouveautés de la version 0.85
 
 - Mode par lot : les sous-dossiers sont des équipes. Un aperçu montre ce qui sera créé ; vous pouvez affecter des équipes, exclure des photos et choisir des joueurs. Les visages vont dans sortie/équipe/ID ; ceux qui existent sont ignorés. 3D : l'onglet « Caméra » propose des curseurs et la liste des touches.
+- Dans l'onglet « Caméra » : orientez librement la lumière (aperçu matériau), affichez la photo dans le coin ou superposez-la en transparence sur la tête en vue « Face ».

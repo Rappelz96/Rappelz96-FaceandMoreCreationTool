@@ -2,11 +2,13 @@
 
 KEYS is the only table of camera keys: the bindings and the list shown to the user both come from it.
 The keys work only while the 3D picture has the keyboard focus, so typing in other fields is never affected."""
+import math
 import tkinter as tk
 from dataclasses import replace
-from tkinter import ttk
+from tkinter import filedialog, ttk
 
 from .model_viewer import Camera
+from .viewport_photo import front
 
 TURN, SHIFT, ZOOM = 5.0, 0.03, 1.15      # degrees, share of the picture, factor per key press
 VIEW_NAMES = ('3d_front', '3d_back', '3d_left', '3d_right', '3d_top', '3d_bottom')      # keys 1-6; 7, 8 are ¾ views
@@ -28,6 +30,20 @@ MOUSE = (('cam_left', 'cam_rotate'), ('cam_right', 'cam_pan'), ('cam_middle', 'c
 # (camera field, text key, lowest, highest, shown value per unit)
 SLIDERS = (('yaw', 'cam_yaw', -180, 180, 1), ('pitch', 'cam_pitch', -90, 90, 1), ('zoom', 'cam_zoom', 20, 800, 100),
            ('pan_x', 'cam_pan_x', -100, 100, 100), ('pan_y', 'cam_pan_y', -100, 100, 100))
+
+
+FRONT_LIGHT = (0.4, 0.6, 1)                     # what the material view uses when nothing is chosen
+LIGHT = (('side', 'cam_light_side', -180, 180), ('height', 'cam_light_height', -90, 90))
+
+
+def light_angles(direction):
+    x, y, z = direction or FRONT_LIGHT
+    return dict(side=round(math.degrees(math.atan2(x, z))), height=round(math.degrees(math.atan2(y, math.hypot(x, z)))))
+
+
+def light_vector(side, height):
+    a, e = math.radians(side), math.radians(height)
+    return math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e)
 
 
 def shown(camera, field, factor):
@@ -98,20 +114,26 @@ class CameraPanel(ttk.Frame):
         t = workspace.t
         self.values = {}
         self.scales = {}
+        grid = ttk.Frame(self)
+        grid.pack(fill='x')
+        grid.columnconfigure(1, weight=1)
         for field, key, low, high, _factor in SLIDERS:
-            ttk.Label(self, text=t(key)).pack(anchor='w')
-            row = ttk.Frame(self)
-            row.pack(fill='x', pady=(0, 2))
-            value = self.values[field] = tk.IntVar(self, 0)
-            box = ttk.Spinbox(row, from_=low, to=high, width=5, textvariable=value,
-                              command=lambda f=field: self.apply(f, self.values[f]))
-            box.pack(side='right')
-            for name in ('<Return>', '<FocusOut>'):
-                box.bind(name, lambda _e, f=field: self.apply(f, self.values[f]))
-            scale = self.scales[field] = ttk.Scale(row, from_=low, to=high,
-                                                   command=lambda v, f=field: self.apply(f, v))
-            scale.pack(side='left', fill='x', expand=True, padx=(0, 6))
-        ttk.Button(self, text=t('reset'), command=workspace.reset).pack(fill='x', pady=(4, 8))
+            self.row(grid, field, t(key), low, high, lambda source, f=field: self.apply(f, source))
+        for field, key, low, high in LIGHT:
+            self.row(grid, field, t(key), low, high, lambda source, f=field: self.apply_light(f, source))
+        ttk.Button(self, text=t('reset'), command=workspace.reset).pack(fill='x', pady=4)
+        photo = ttk.Frame(self)
+        photo.pack(fill='x')
+        photo.columnconfigure(1, weight=1)
+        self.corner = tk.BooleanVar(self, workspace.photo.corner)
+        ttk.Checkbutton(photo, text=t('cam_photo'), variable=self.corner, command=self.apply_photo).grid(
+            row=0, column=0, columnspan=2, sticky='w')
+        ttk.Button(photo, text=t('cam_photo_pick'), command=self.pick_photo).grid(row=0, column=2, sticky='e')
+        self.row(photo, 'opacity', t('cam_overlay'), 0, 90, self.apply_opacity, number=1)
+        self.scales['opacity'].configure(value=workspace.photo.opacity)
+        self.values['opacity'].set(workspace.photo.opacity)
+        self.problem = ttk.Label(self, style='Hint.TLabel', justify='left', wraplength=300)
+        self.problem.pack(anchor='w', pady=(0, 4))
         ttk.Label(self, text=t('cam_keys'), style='Panel.TLabel').pack(anchor='w')
         area = ttk.Frame(self)                      # takes the height that is left and scrolls
         area.pack(fill='both', expand=True)
@@ -135,15 +157,72 @@ class CameraPanel(ttk.Frame):
                        foreground=style.lookup('TLabel', 'foreground') or 'black')
         self.sync()
 
+    def row(self, parent, field, text, low, high, changed, number=None):
+        """Label, slider and number field in one line; `changed` gets the new value or the field's variable."""
+        n = parent.grid_size()[1] if number is None else number
+        ttk.Label(parent, text=text, wraplength=120).grid(row=n, column=0, sticky='w', padx=(0, 6))
+        value = self.values[field] = tk.IntVar(self, 0)
+        box = ttk.Spinbox(parent, from_=low, to=high, width=4, textvariable=value, command=lambda: changed(value))
+        box.grid(row=n, column=2, sticky='e', pady=1)
+        for name in ('<Return>', '<FocusOut>'):
+            box.bind(name, lambda _e: changed(value))
+        scale = self.scales[field] = ttk.Scale(parent, from_=low, to=high, command=changed)
+        scale.grid(row=n, column=1, sticky='ew', padx=(0, 6))
+
+    def number(self, source):
+        """The number of a slider position or number field; None for a half-typed entry."""
+        try:
+            return float(source.get() if isinstance(source, tk.Variable) else source)
+        except (ValueError, tk.TclError):
+            return None
+
+    def apply_light(self, field, source):
+        value = self.number(source)
+        angles = light_angles(self.ws.light_dir)
+        if value is None:
+            return self.sync()
+        if round(value) != angles[field]:
+            angles[field] = max(-180, min(180, round(value)))
+            self.ws.set_light(light_vector(**angles))
+
+    def apply_opacity(self, source):
+        value = self.number(source)
+        if value is None:
+            value = self.ws.photo.opacity
+        value = max(0, min(90, round(value)))
+        self.values['opacity'].set(value)
+        self.scales['opacity'].configure(value=value)
+        if value != self.ws.photo.opacity:
+            self.ws.photo.opacity = value
+            if value and not front(self.ws.camera):       # the overlay only fits the front view
+                self.ws.view(0)
+            self.ws.present()
+
+    def apply_photo(self):
+        self.ws.photo.corner = self.corner.get()
+        self.ws.present()
+
+    def pick_photo(self):
+        path = filedialog.askopenfilename(parent=self.ws.win, filetypes=[
+            ('Fotos / photos', '*.jpg *.jpeg *.png *.webp *.bmp'), ('*', '*')])
+        if path:
+            self.ws.photo.chosen[str(self.ws.folder)] = path
+            if not self.ws.photo.active:
+                self.corner.set(True)
+                self.ws.photo.corner = True
+            self.ws.present()
+
+    def photo_problem(self, key):
+        self.problem.configure(text=self.ws.t(key) if key else '')
+
     def meaning(self, key):
         if key == 'cam_views':
             return ', '.join([self.ws.t(name) for name in VIEW_NAMES] + ['¾ ←', '¾ →'])
         return self.ws.t(key)
 
     def apply(self, field, source):
-        try:
-            value = float(source.get() if isinstance(source, tk.Variable) else source)
-        except (ValueError, tk.TclError):                 # half-typed number: show the real one again
+        value = self.number(source)
+        if value is None:                                 # half-typed number: show the real one again
             return self.sync()
         if round(value) == shown(self.ws.camera, field, dict((s[0], s[4]) for s in SLIDERS)[field]):
             return
@@ -165,3 +244,6 @@ class CameraPanel(ttk.Frame):
                 self.values[field].set(value)
             if round(float(self.scales[field].cget('value'))) != value:
                 self.scales[field].configure(value=value)
+        for field, value in light_angles(getattr(self.ws, 'light_dir', None)).items():
+            self.values[field].set(value)
+            self.scales[field].configure(value=value)

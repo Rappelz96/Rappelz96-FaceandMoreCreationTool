@@ -159,3 +159,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 32. Noutăți în versiunea 0.85
 
 - Mod în lot: subdosarele sunt echipe. O previzualizare arată ce se creează; poți seta echipe, exclude fotografii și alege jucători. Fețele ajung în ieșire/echipă/ID; cele existente sunt omise. 3D: fila „Cameră” are glisoare și lista tastelor.
+- În fila „Cameră”: rotește liber lumina (previzualizare material), arată fotografia în colț sau suprapune-o semitransparent peste cap în vederea „Față”.

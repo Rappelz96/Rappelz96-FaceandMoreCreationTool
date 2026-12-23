@@ -159,3 +159,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 32. Nytt i versjon 0.85
 
 - Batchmodus: undermapper er lag. En forhåndsvisning viser hva som bygges; du kan sette lag, utelate bilder og velge spillere. Ansikter lagres i utdata/lag/ID; eksisterende hoppes over. 3D: fanen „Kamera“ har glidere og viser alle taster.
+- I fanen „Kamera“: drei lyset fritt (materialvisning), vis bildet i hjørnet eller legg det halvgjennomsiktig over hodet i visningen „Forfra“.

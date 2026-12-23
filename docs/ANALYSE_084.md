@@ -53,6 +53,6 @@ aus derselben Tabelle. Tasten wirken nur, wenn die 3D-Ansicht angeklickt ist (ke
   die Zuordnung über Namen plus Nachfrage deckt den Zweck ab.
 - Vereine/Nationalteams aus Spieldateien: Format nicht untersucht; keine Formate erfinden.
 - Fade, Locken, Scheitel, Alter der Frisur: aus den Daten nicht verlässlich erkennbar.
-- Licht-/Schatten-/Materialregler: der Renderer hat diese Größen nicht.
+- Schatten-/Materialregler: der Renderer hat diese Größen nicht. Nachtrag: die Lichtrichtung ist frei setzbar und wurde in 0.85.0 eingebaut.
 - Eigene Tastenbelegung und Kamera-Presets: wenige Tasten, acht feste Ansichten reichen; später möglich.
 - Oberfläche neu gestalten, Plugins, Fehlerberichte per Netz: kein nachgewiesener Bedarf.

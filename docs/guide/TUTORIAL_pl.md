@@ -159,3 +159,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 32. Nowości w wersji 0.85
 
 - Tryb wsadowy: podfoldery to drużyny. Podgląd pokazuje, co powstanie; możesz ustawiać drużyny, wykluczać zdjęcia i wybierać zawodników. Twarze trafiają do wyjście/drużyna/ID; istniejące są pomijane. 3D: karta „Kamera” ma suwaki i listę klawiszy.
+- Na karcie „Kamera”: swobodnie obracaj światło (podgląd materiału), pokaż zdjęcie w rogu lub nałóż je półprzezroczyście na głowę w widoku „Przód”.

@@ -159,3 +159,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 32. Novidades na versão 0.85
 
 - Modo em lote: as subpastas são equipas. Uma pré-visualização mostra o que será criado; pode definir equipas, excluir fotos e escolher jogadores. Os rostos vão para saída/equipa/ID; os existentes são ignorados. 3D: o separador «Câmara» tem controlos e a lista de teclas.
+- No separador «Câmara»: rode a luz livremente (pré-visualização de material), mostre a foto no canto ou sobreponha-a semitransparente à cabeça na vista «Frente».

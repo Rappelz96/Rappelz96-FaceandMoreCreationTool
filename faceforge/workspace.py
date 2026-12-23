@@ -12,6 +12,7 @@ from . import gpu_raster, local_cache
 from .ui_style import shown, wrap_tail
 from .model_viewer import Camera, Scene, VIEWS
 from .view_schedule import ViewSchedule, TURN_SPEED, TURN_INTERVAL, WHEEL_HOLD
+from .viewport_photo import ViewportPhoto
 from . import sculpt, hair_transform
 
 LOG = logging.getLogger(__name__)
@@ -77,6 +78,8 @@ class Workspace:
         self.panel = None
         self.pointer = None
         self.picture_box = None
+        self.rendered = None           # (picture, camera) last shown
+        self.photo = ViewportPhoto()
         self.sculpt_on = tk.BooleanVar(self.win, False)
         self.brush_size = tk.DoubleVar(self.win, 8)
         self.brush_strength = tk.DoubleVar(self.win, 50)
@@ -497,6 +500,7 @@ class Workspace:
         self.scene_factory = None
         self.scene_revision += 1
         self.panel.load()
+        self.rendered = None
         self.canvas.delete('all')
         self.parts.delete(0, 'end')
         self.meshes.delete(0, 'end')
@@ -977,12 +981,8 @@ class Workspace:
                     display_size = max(1, min(self.canvas.winfo_width(), self.canvas.winfo_height()))
                     image = image.resize((display_size, display_size), Image.Resampling.LANCZOS if image.size[0] > display_size
                                          else Image.Resampling.BICUBIC)
-                    self.picture = ImageTk.PhotoImage(image, master=self.canvas)
-                    self.canvas.delete('all')
-                    self.canvas.create_image(self.canvas.winfo_width()/2, self.canvas.winfo_height()/2, image=self.picture)
-                    self.picture_box = (self.canvas.winfo_width()/2 - display_size/2,
-                                        self.canvas.winfo_height()/2 - display_size/2, display_size)
-                    self.draw_cursor()
+                    self.rendered = (image, self.camera)
+                    self.present()
                     self.status.configure(text=self.t('3d_compare_on') if self.compare.get() else
                                           self.t('sculpt_hint') if self.sculpt_on.get() else str(folder))
             except Exception as error:
@@ -1038,6 +1038,32 @@ class Workspace:
                                     self.compare.get(), self.original, draft)
         wait = 5 if self.future is not None or interacting else 15 if turning else 30 if visible else 200
         self.tick = self.win.after(wait, self.poll)
+
+    def present(self):
+        """Put the last finished picture (and the photo, when switched on) on the canvas; nothing is rendered."""
+        if self.rendered is None:
+            return
+        image, camera = self.rendered
+        display_size = image.size[0]
+        image = self.photo.compose(image, self.folder, camera, settled=not self.dragging)
+        self.picture = ImageTk.PhotoImage(image, master=self.canvas)
+        self.canvas.delete('all')
+        self.canvas.create_image(self.canvas.winfo_width()/2, self.canvas.winfo_height()/2, image=self.picture)
+        self.picture_box = (self.canvas.winfo_width()/2 - display_size/2,
+                            self.canvas.winfo_height()/2 - display_size/2, display_size)
+        self.photo.draw_corner(self.canvas, self.folder, display_size)
+        self.draw_cursor()
+        if self.camera_panel is not None:
+            self.camera_panel.photo_problem(self.photo.problem)
+
+    def set_light(self, direction):
+        """Light from any direction; it shows in the material view, so that view is switched on."""
+        self.light_dir = direction
+        if self.mode != 'material':
+            self.mode_box.set(next(label for label, key in self.modes.items() if key == 'material'))
+            self.change_mode('material')
+        else:
+            self.request()
 
     def open_texture_studio(self):
         if getattr(self, 'studio', None) is not None and self.studio.win.winfo_exists():

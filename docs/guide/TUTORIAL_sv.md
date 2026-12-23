@@ -159,3 +159,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 32. Nytt i version 0.85
 
 - Batchläge: undermappar är lag. En förhandsvisning visar vad som byggs; du kan ange lag, utesluta foton och välja spelare. Ansiktena hamnar i utdata/lag/ID; befintliga hoppas över. 3D: fliken ”Kamera” har reglage och visar alla tangenter.
+- På fliken ”Kamera”: vrid ljuset fritt (materialvy), visa fotot i hörnet eller lägg det halvgenomskinligt över huvudet i vyn ”Framifrån”.
