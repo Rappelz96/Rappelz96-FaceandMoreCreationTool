@@ -172,3 +172,13 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 35. Novità della versione 0.87.1
 
 - I motivi del controllo foto compaiono nella tua lingua. L'elenco luci mostra «Luce personale», la foto scelta con «Altra foto» viene ricordata con il volto e l'elenco tasti distingue rotazione e inclinazione.
+
+## 36. Novità della versione 0.88
+
+- **Tema:** Grafite (scuro premium).
+- **3D Workspace:** Vista grande (F), Sul volto (G).
+- **Strumenti foto:** Specchia, Raddrizza, Ritaglia (trascina un riquadro), Luminosità, Contrasto, Nitidezza; Correggi occhi e bocca. Viene salvata una copia; l’originale resta invariato.
+- **Pausa:** In pausa. «Riprendi» crea il volto successivo.
+- **Controlla miniface:** Senza miniface; Stessa immagine per più giocatori.
+- **Confronta volti:** Seleziona da due a quattro volti.
+- **Risorse:** Clic destro: preferito. Trascina un riquadro sull’anteprima o su «Face Editor» per usarlo.

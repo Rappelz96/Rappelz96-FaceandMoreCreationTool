@@ -172,3 +172,13 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 35. Nieuw in versie 0.87.1
 
 - De redenen van de fotocontrole verschijnen in jouw taal. De lichtlijst toont „Eigen licht”, een via „Andere foto” gekozen beeld wordt bij het gezicht onthouden en de toetsenlijst onderscheidt draaien en kantelen.
+
+## 36. Nieuw in versie 0.88
+
+- **Thema:** Grafiet (premium donker).
+- **3D Workspace:** Grote weergave (F), Op het gezicht (G).
+- **Fotogereedschap:** Spiegelen, Rechtzetten, Bijsnijden (sleep een kader), Helderheid, Contrast, Scherpte; Ogen en mond corrigeren. Er wordt een kopie opgeslagen; het origineel blijft ongewijzigd.
+- **Pauze:** Gepauzeerd. „Hervatten” bouwt het volgende gezicht.
+- **Minifaces controleren:** Zonder miniface; Dezelfde afbeelding bij meerdere spelers.
+- **Gezichten vergelijken:** Selecteer twee tot vier gezichten.
+- **Assets:** Rechtsklik: favoriet. Sleep een tegel op het voorbeeld of op „Face Editor” om hem te gebruiken.

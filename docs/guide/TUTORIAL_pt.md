@@ -172,3 +172,13 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 35. Novidades na versão 0.87.1
 
 - Os motivos da verificação de fotos aparecem no seu idioma. A lista de luz mostra «Luz própria», a foto escolhida em «Outra foto» fica guardada com o rosto e a lista de teclas distingue rotação e inclinação.
+
+## 36. Novidades na versão 0.88
+
+- **Tema:** Grafite (escuro premium).
+- **3D Workspace:** Vista grande (F), No rosto (G).
+- **Ferramentas de foto:** Espelhar, Endireitar, Recortar (arraste uma moldura), Brilho, Contraste, Nitidez; Corrigir olhos e boca. É guardada uma cópia; o original fica igual.
+- **Pausa:** Em pausa. «Retomar» cria o rosto seguinte.
+- **Verificar minifaces:** Sem miniface; A mesma imagem em vários jogadores.
+- **Comparar rostos:** Selecione dois a quatro rostos.
+- **Recursos:** Clique direito: favorito. Arraste um mosaico para a pré-visualização ou «Face Editor» para o usar.

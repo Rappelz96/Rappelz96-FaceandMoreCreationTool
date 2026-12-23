@@ -172,3 +172,13 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 35. Nytt i versjon 0.87.1
 
 - Begrunnelsene fra fotosjekken vises på ditt språk. Lyslisten viser „Eget lys“, bildet valgt med „Annet bilde“ huskes ved ansiktet, og tastelisten skiller mellom dreining og helling.
+
+## 36. Nytt i versjon 0.88
+
+- **Tema:** Grafitt (premium mørk).
+- **3D Workspace:** Stor visning (F), Zoom til ansiktet (G).
+- **Fotoverktøy:** Speilvend, Rett opp, Beskjær (dra en ramme), Lysstyrke, Kontrast, Skarphet; Rett øyne og munn. En kopi lagres; originalen endres ikke.
+- **Pause:** Satt på pause. «Fortsett» bygger neste ansikt.
+- **Sjekk minifaces:** Uten miniface; Samme bilde for flere spillere.
+- **Sammenlign ansikter:** Velg to til fire ansikter.
+- **Ressurser:** Høyreklikk: favoritt. Dra en flis til forhåndsvisningen eller «Face Editor» for å bruke den.

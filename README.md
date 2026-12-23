@@ -2,6 +2,11 @@
 
 Version **0.83.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
+## Neu in V 0.88.0
+
+- Neues Design „Graphit“, große 3D-Ansicht (F), Zoom aufs Gesicht (G), sanfte Kamerafahrten.
+- Foto-Werkzeuge mit Augen-/Mund-Korrektur, Batch-Pause, Minifaces prüfen, Gesichter vergleichen, Favoriten und Ziehen im Asset-Browser.
+
 ## Neu in V 0.87.1
 
 - Foto-Check in allen Sprachen und kleine Verbesserungen im 3D Workspace.

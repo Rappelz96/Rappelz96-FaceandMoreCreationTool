@@ -172,3 +172,13 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 35. Novinky vo verzii 0.87.1
 
 - Dôvody kontroly fotky sú vo vašom jazyku. Zoznam svetiel ukazuje „Vlastné svetlo“, fotka vybraná cez „Iná fotka“ sa pri tvári pamätá a zoznam klávesov rozlišuje otočenie a náklon.
+
+## 36. Novinky vo verzii 0.88
+
+- **Téma:** Grafit (prémiový tmavý).
+- **3D Workspace:** Veľké zobrazenie (F), Na tvár (G).
+- **Nástroje fotky:** Zrkadliť, Vyrovnať, Orezať (potiahnite rámček), Jas, Kontrast, Ostrosť; Opraviť oči a ústa. Uloží sa kópia; originál ostane bez zmeny.
+- **Pozastaviť:** Pozastavené. „Pokračovať“ zostaví ďalšiu tvár.
+- **Skontrolovať minifaces:** Bez minifacu; Rovnaký obrázok u viacerých hráčov.
+- **Porovnať tváre:** Vyberte dve až štyri tváre.
+- **Zdroje:** Pravé tlačidlo: obľúbené. Potiahnutím dlaždice na náhľad alebo na „Face Editor“ ju použijete.

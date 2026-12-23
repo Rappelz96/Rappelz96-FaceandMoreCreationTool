@@ -172,3 +172,13 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 35. Uut versioonis 0.87.1
 
 - Foto kontrolli põhjused kuvatakse sinu keeles. Valguse loend näitab „Oma valgus“, nupuga „Muu foto“ valitud pilt jääb näo juurde meelde ja klahvide loend eristab pööramist ja kallutamist.
+
+## 36. Uut versioonis 0.88
+
+- **Kujundus:** Grafiit (tume esmaklass).
+- **3D Workspace:** Suur vaade (F), Näole (G).
+- **Fototööriistad:** Peegelda, Sirgesta, Kärbi (lohista raam), Heledus, Kontrast, Teravus; Paranda silmad ja suu. Salvestatakse koopia; originaal jääb muutmata.
+- **Paus:** Peatatud. „Jätka“ ehitab järgmise näo.
+- **Kontrolli minifaces'e:** Ilma minifaceta; Sama pilt mitmel mängijal.
+- **Võrdle nägusid:** Vali kaks kuni neli nägu.
+- **Ressursid:** Paremklõps: lemmik. Kasutamiseks lohista paan eelvaatele või „Face Editorile“.

@@ -172,3 +172,13 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 35. Nyt i version 0.87.1
 
 - Fotokontrollens begrundelser vises på dit sprog. Lyslisten viser „Eget lys“, et billede valgt med „Andet foto“ huskes ved ansigtet, og tastlisten skelner mellem drejning og hældning.
+
+## 36. Nyt i version 0.88
+
+- **Tema:** Grafit (premium mørk).
+- **3D Workspace:** Stor visning (F), Zoom på ansigtet (G).
+- **Fotoværktøjer:** Spejlvend, Ret op, Beskær (træk en ramme), Lysstyrke, Kontrast, Skarphed; Ret øjne og mund. Der gemmes en kopi; originalen ændres ikke.
+- **Pause:** Sat på pause. „Fortsæt“ bygger det næste ansigt.
+- **Tjek minifaces:** Uden miniface; Samme billede for flere spillere.
+- **Sammenlign ansigter:** Vælg to til fire ansigter.
+- **Ressourcer:** Højreklik: favorit. Træk en flise til forhåndsvisningen eller „Face Editor“ for at bruge den.

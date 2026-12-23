@@ -172,3 +172,13 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 35. A 0.87.1-es verzió újdonságai
 
 - A fotóellenőrzés indokai a saját nyelveden jelennek meg. A fénylista „Egyéni fény” feliratot mutat, a „Másik fotó” képét az arc megjegyzi, a billentyűlista pedig külön jelzi a forgatást és a döntést.
+
+## 36. A 0.88-es verzió újdonságai
+
+- **Téma:** Grafit (prémium sötét).
+- **3D Workspace:** Nagy nézet (F), Az arcra (G).
+- **Fotóeszközök:** Tükrözés, Kiegyenesítés, Vágás (húzzon keretet), Fényerő, Kontraszt, Élesség; Szemek és száj javítása. Másolat mentődik; az eredeti változatlan marad.
+- **Szünet:** Szüneteltetve. A „Folytatás” a következő arcot építi.
+- **Minifaces ellenőrzése:** Miniface nélkül; Azonos kép több játékosnál.
+- **Arcok összehasonlítása:** Válasszon ki kettő–négy arcot.
+- **Eszközök:** Jobb kattintás: kedvenc. Használathoz húzza a csempét az előnézetre vagy a „Face Editor” elemre.

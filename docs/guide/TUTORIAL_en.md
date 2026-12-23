@@ -251,3 +251,13 @@ Please report feedback and bugs as an issue on GitHub.
 ## 35. New in version 0.87.1
 
 - The reasons of the photo check appear in your language. The light list shows “Custom light”, a picture chosen with “Other photo” is remembered with the face, and the key list tells rotation and tilt apart.
+
+## 36. New in version 0.88
+
+- **Theme:** Graphite (premium dark).
+- **3D Workspace:** Large view (F), Zoom to face (G).
+- **Photo tools:** Mirror, Straighten, Crop (drag a frame), Brightness, Contrast, Sharpness; Correct eyes and mouth. A copy is saved; the original stays as it is.
+- **Pause:** Paused. "Resume" builds the next face.
+- **Check minifaces:** Without miniface; Same picture for several players.
+- **Compare faces:** Select two to four faces.
+- **Assets:** Right click: favourite. Drag a tile onto the preview or onto "Face Editor" to use it.

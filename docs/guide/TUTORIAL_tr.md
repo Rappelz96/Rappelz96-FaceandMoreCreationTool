@@ -172,3 +172,13 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 35. 0.87.1 sürümündeki yenilikler
 
 - Fotoğraf kontrolünün nedenleri kendi dilinizde görünür. Işık listesi „Özel ışık“ gösterir, „Başka fotoğraf“ ile seçilen resim yüzle birlikte hatırlanır ve tuş listesi döndürme ile eğmeyi ayırır.
+
+## 36. 0.88 sürümündeki yenilikler
+
+- **Tema:** Grafit (premium koyu).
+- **3D Workspace:** Büyük görünüm (F), Yüze yaklaş (G).
+- **Fotoğraf araçları:** Aynala, Düzelt, Kırp (çerçeve sürükleyin), Parlaklık, Kontrast, Keskinlik; Gözleri ve ağzı düzelt. Bir kopya kaydedilir; asıl dosya değişmez.
+- **Duraklat:** Duraklatıldı. “Sürdür” sıradaki yüzü oluşturur.
+- **Minifaces denetle:** Miniface olmayanlar; Birden çok oyuncuda aynı resim.
+- **Yüzleri karşılaştır:** İki ile dört arasında yüz seçin.
+- **Varlıklar:** Sağ tık: favori. Kullanmak için kutucuğu önizlemeye veya “Face Editor” üzerine sürükleyin.

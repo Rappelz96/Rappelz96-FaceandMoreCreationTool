@@ -172,3 +172,13 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 35. Jaunumi 0.87.1 versijā
 
 - Foto pārbaudes iemesli redzami jūsu valodā. Gaismas sarakstā ir „Sava gaisma“, ar „Cits foto“ izvēlētais attēls tiek atcerēts pie sejas, un taustiņu saraksts atšķir pagriešanu un sasvēršanu.
+
+## 36. Jaunumi 0.88 versijā
+
+- **Dizains:** Grafīts (tumša premium).
+- **3D Workspace:** Lielais skats (F), Uz seju (G).
+- **Foto rīki:** Spoguļot, Iztaisnot, Apgriezt (velciet rāmi), Spilgtums, Kontrasts, Asums; Labot acis un muti. Tiek saglabāta kopija; oriģināls netiek mainīts.
+- **Pauze:** Apturēts. “Turpināt” veido nākamo seju.
+- **Pārbaudīt minifaces:** Bez miniface; Viens attēls vairākiem spēlētājiem.
+- **Salīdzināt sejas:** Atlasiet divas līdz četras sejas.
+- **Resursi:** Labais klikšķis: izlase. Velciet flīzi uz priekšskatījumu vai “Face Editor”, lai to izmantotu.

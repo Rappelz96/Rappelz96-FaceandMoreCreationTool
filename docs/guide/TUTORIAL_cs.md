@@ -172,3 +172,13 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 35. Novinky ve verzi 0.87.1
 
 - Důvody kontroly fotky jsou ve vašem jazyce. Seznam světel ukazuje „Vlastní světlo“, fotka vybraná přes „Jiná fotka“ se u obličeje pamatuje a seznam kláves rozlišuje otočení a náklon.
+
+## 36. Novinky ve verzi 0.88
+
+- **Vzhled:** Grafit (prémiový tmavý).
+- **3D Workspace:** Velké zobrazení (F), Na obličej (G).
+- **Nástroje fotky:** Zrcadlit, Srovnat, Oříznout (táhněte rámeček), Jas, Kontrast, Ostrost; Opravit oči a ústa. Uloží se kopie; originál zůstane beze změny.
+- **Pozastavit:** Pozastaveno. „Pokračovat“ sestaví další obličej.
+- **Zkontrolovat minifaces:** Bez minifacu; Stejný obrázek u více hráčů.
+- **Porovnat obličeje:** Vyberte dva až čtyři obličeje.
+- **Zdroje:** Pravé tlačítko: oblíbené. Přetažením dlaždice na náhled nebo na „Face Editor“ ji použijete.

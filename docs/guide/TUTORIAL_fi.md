@@ -172,3 +172,13 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 35. Uutta versiossa 0.87.1
 
 - Kuvantarkistuksen syyt näkyvät omalla kielelläsi. Valolista näyttää ”Oma valo”, ”Toinen kuva” -valinta muistetaan kasvojen yhteydessä ja näppäinluettelo erottaa kierron ja kallistuksen.
+
+## 36. Uutta versiossa 0.88
+
+- **Teema:** Grafiitti (tumma premium).
+- **3D Workspace:** Suuri näkymä (F), Kasvoihin (G).
+- **Kuvatyökalut:** Peilaa, Suorista, Rajaa (vedä kehys), Kirkkaus, Kontrasti, Terävyys; Korjaa silmät ja suu. Tallennetaan kopio; alkuperäinen ei muutu.
+- **Tauko:** Tauolla. ”Jatka” rakentaa seuraavat kasvot.
+- **Tarkista minifacet:** Ilman minifacea; Sama kuva usealla pelaajalla.
+- **Vertaa kasvoja:** Valitse kahdet–neljät kasvot.
+- **Resurssit:** Hiiren oikea: suosikki. Käytä vetämällä ruutu esikatseluun tai ”Face Editoriin”.

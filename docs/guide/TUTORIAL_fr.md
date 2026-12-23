@@ -172,3 +172,13 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 35. Nouveautés de la version 0.87.1
 
 - Les raisons du contrôle photo s'affichent dans votre langue. La liste d'éclairage indique « Lumière personnalisée », la photo choisie via « Autre photo » est mémorisée avec le visage et la liste des touches distingue rotation et inclinaison.
+
+## 36. Nouveautés de la version 0.88
+
+- **Thème:** Graphite (sombre premium).
+- **3D Workspace:** Grande vue (F), Sur le visage (G).
+- **Outils photo:** Miroir, Redresser, Recadrer (tracez un cadre), Luminosité, Contraste, Netteté; Corriger les yeux et la bouche. Une copie est enregistrée ; l’original reste intact.
+- **Pause:** En pause. « Reprendre » crée le visage suivant.
+- **Vérifier les minifaces:** Sans miniface; Même image pour plusieurs joueurs.
+- **Comparer les visages:** Sélectionnez deux à quatre visages.
+- **Ressources:** Clic droit : favori. Faites glisser une vignette sur l’aperçu ou sur « Face Editor » pour l’utiliser.

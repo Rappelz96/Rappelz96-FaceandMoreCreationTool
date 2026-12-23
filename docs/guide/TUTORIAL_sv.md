@@ -172,3 +172,13 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 35. Nytt i version 0.87.1
 
 - Fotokontrollens orsaker visas på ditt språk. Ljuslistan visar ”Eget ljus”, bilden som valts med ”Annat foto” sparas med ansiktet och tangentlistan skiljer på vridning och lutning.
+
+## 36. Nytt i version 0.88
+
+- **Tema:** Grafit (mörk premium).
+- **3D Workspace:** Stor vy (F), Zooma på ansiktet (G).
+- **Fotoverktyg:** Spegla, Räta upp, Beskär (dra en ram), Ljusstyrka, Kontrast, Skärpa; Korrigera ögon och mun. En kopia sparas; originalet ändras inte.
+- **Pausa:** Pausad. ”Fortsätt” bygger nästa ansikte.
+- **Kontrollera minifaces:** Utan miniface; Samma bild för flera spelare.
+- **Jämför ansikten:** Välj två till fyra ansikten.
+- **Resurser:** Högerklick: favorit. Dra en ruta till förhandsvisningen eller ”Face Editor” för att använda den.

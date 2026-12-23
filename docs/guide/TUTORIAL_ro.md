@@ -172,3 +172,13 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 35. Noutăți în versiunea 0.87.1
 
 - Motivele verificării fotografiei apar în limba ta. Lista de lumini arată „Lumină proprie”, imaginea aleasă cu „Altă fotografie” este reținută la față, iar lista tastelor deosebește rotirea de înclinare.
+
+## 36. Noutăți în versiunea 0.88
+
+- **Temă:** Grafit (întunecat premium).
+- **3D Workspace:** Vedere mare (F), Pe față (G).
+- **Unelte foto:** Oglindește, Îndreaptă, Decupează (trageți un cadru), Luminozitate, Contrast, Claritate; Corectează ochii și gura. Se salvează o copie; originalul rămâne neschimbat.
+- **Pauză:** În pauză. „Continuă” construiește fața următoare.
+- **Verifică minifaces:** Fără miniface; Aceeași imagine la mai mulți jucători.
+- **Compară fețele:** Selectați între două și patru fețe.
+- **Resurse:** Clic dreapta: favorit. Trageți o miniatură pe previzualizare sau pe „Face Editor” pentru a o folosi.

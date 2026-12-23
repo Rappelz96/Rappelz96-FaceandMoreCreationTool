@@ -172,3 +172,13 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 35. Nowości w wersji 0.87.1
 
 - Powody kontroli zdjęcia są w twoim języku. Lista świateł pokazuje „Własne światło”, zdjęcie wybrane przez „Inne zdjęcie” jest zapamiętywane przy twarzy, a lista klawiszy rozróżnia obrót i pochylenie.
+
+## 36. Nowości w wersji 0.88
+
+- **Motyw:** Grafit (ciemny premium).
+- **3D Workspace:** Duży widok (F), Na twarz (G).
+- **Narzędzia zdjęcia:** Odbij, Wyprostuj, Przytnij (przeciągnij ramkę), Jasność, Kontrast, Ostrość; Popraw oczy i usta. Zapisywana jest kopia; oryginał pozostaje bez zmian.
+- **Pauza:** Wstrzymano. „Wznów” buduje następną twarz.
+- **Sprawdź minifaces:** Bez miniface; Ten sam obraz u kilku graczy.
+- **Porównaj twarze:** Wybierz od dwóch do czterech twarzy.
+- **Zasoby:** Prawy przycisk: ulubione. Przeciągnij kafelek na podgląd lub „Face Editor”, aby go użyć.

@@ -172,3 +172,13 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 35. Novosti v različici 0.87.1
 
 - Razlogi preverjanja fotografije se prikažejo v vašem jeziku. Seznam luči pokaže „Lastna svetloba“, slika, izbrana z „Druga fotografija“, se zapomni pri obrazu, seznam tipk pa loči vrtenje in nagib.
+
+## 36. Novosti v različici 0.88
+
+- **Tema:** Grafit (premium temna).
+- **3D Workspace:** Velik pogled (F), Na obraz (G).
+- **Orodja za fotografijo:** Zrcali, Poravnaj, Obreži (povlecite okvir), Svetlost, Kontrast, Ostrina; Popravi oči in usta. Shrani se kopija; izvirnik ostane nespremenjen.
+- **Premor:** Zaustavljeno. »Nadaljuj« zgradi naslednji obraz.
+- **Preveri minifaces:** Brez minifacea; Ista slika pri več igralcih.
+- **Primerjaj obraze:** Izberite dva do štiri obraze.
+- **Viri:** Desni klik: priljubljeno. Za uporabo povlecite ploščico na predogled ali na »Face Editor«.

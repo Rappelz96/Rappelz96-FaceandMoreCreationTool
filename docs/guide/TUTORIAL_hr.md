@@ -172,3 +172,13 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 35. Novo u verziji 0.87.1
 
 - Razlozi provjere fotografije prikazuju se na vašem jeziku. Popis svjetla pokazuje „Vlastito svjetlo“, slika odabrana s „Druga fotografija“ pamti se uz lice, a popis tipki razlikuje okretanje i nagib.
+
+## 36. Novo u verziji 0.88
+
+- **Tema:** Grafit (premium tamna).
+- **3D Workspace:** Veliki prikaz (F), Na lice (G).
+- **Alati za fotografiju:** Zrcali, Izravnaj, Obreži (povucite okvir), Svjetlina, Kontrast, Oštrina; Ispravi oči i usta. Sprema se kopija; original ostaje nepromijenjen.
+- **Pauza:** Zaustavljeno. „Nastavi“ gradi sljedeće lice.
+- **Provjeri minifaces:** Bez minifacea; Ista slika kod više igrača.
+- **Usporedi lica:** Odaberite dva do četiri lica.
+- **Resursi:** Desni klik: favorit. Povucite pločicu na pregled ili na „Face Editor“ za upotrebu.

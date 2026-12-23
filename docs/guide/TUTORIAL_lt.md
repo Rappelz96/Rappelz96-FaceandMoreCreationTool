@@ -172,3 +172,13 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 35. Naujovės 0.87.1 versijoje
 
 - Nuotraukos patikros priežastys rodomos jūsų kalba. Šviesos sąraše matyti „Sava šviesa“, per „Kita nuotrauka“ pasirinktas vaizdas įsimenamas prie veido, o klavišų sąraše atskirti pasukimas ir pakreipimas.
+
+## 36. Naujovės 0.88 versijoje
+
+- **Tema:** Grafitas (tamsi premium).
+- **3D Workspace:** Didelis vaizdas (F), Į veidą (G).
+- **Nuotraukos įrankiai:** Veidrodis, Ištiesinti, Apkirpti (nubrėžkite rėmelį), Šviesumas, Kontrastas, Ryškumas; Pataisyti akis ir burną. Išsaugoma kopija; originalas nekeičiamas.
+- **Pauzė:** Pristabdyta. „Tęsti“ kuria kitą veidą.
+- **Tikrinti minifaces:** Be miniface; Tas pats paveikslas keliems žaidėjams.
+- **Palyginti veidus:** Pasirinkite nuo dviejų iki keturių veidų.
+- **Ištekliai:** Dešinysis spustelėjimas: mėgstamas. Nutempkite plytelę ant peržiūros ar „Face Editor“, kad panaudotumėte.

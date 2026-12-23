@@ -172,3 +172,13 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 35. Novedades de la versión 0.87.1
 
 - Los motivos de la comprobación de fotos aparecen en tu idioma. La lista de luces muestra «Luz propia», la foto elegida con «Otra foto» se recuerda con la cara y la lista de teclas distingue giro e inclinación.
+
+## 36. Novedades de la versión 0.88
+
+- **Tema:** Grafito (oscuro premium).
+- **3D Workspace:** Vista grande (F), Acercar a la cara (G).
+- **Herramientas de foto:** Reflejar, Enderezar, Recortar (arrastra un marco), Brillo, Contraste, Nitidez; Corregir ojos y boca. Se guarda una copia; el original no cambia.
+- **Pausa:** En pausa. «Continuar» crea la cara siguiente.
+- **Revisar minifaces:** Sin miniface; La misma imagen en varios jugadores.
+- **Comparar caras:** Selecciona de dos a cuatro caras.
+- **Recursos:** Clic derecho: favorito. Arrastra una miniatura a la vista previa o a «Face Editor» para usarla.

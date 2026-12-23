@@ -251,3 +251,13 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 35. Neu in Version 0.87.1
 
 - Die Gründe des Foto-Checks erscheinen in deiner Sprache. Die Lichtliste zeigt „Eigenes Licht“, ein über „Anderes Foto“ gewähltes Bild wird beim Gesicht gemerkt, und die Tastenliste unterscheidet Drehung und Neigung.
+
+## 36. Neu in Version 0.88
+
+- **Design:** Graphit (Premium Dunkel).
+- **3D Workspace:** Große Ansicht (F), Aufs Gesicht (G).
+- **Foto-Werkzeuge:** Spiegeln, Gerade drehen, Zuschneiden (Rahmen ziehen), Helligkeit, Kontrast, Schärfe; Augen und Mund korrigieren. Gespeichert wird eine Kopie; das Original bleibt unverändert.
+- **Pause:** Angehalten. „Fortsetzen“ baut das nächste Gesicht.
+- **Minifaces prüfen:** Ohne Miniface; Gleiches Bild bei mehreren Spielern.
+- **Gesichter vergleichen:** Wähle zwei bis vier Gesichter aus.
+- **Assets:** Rechtsklick: Favorit. Kachel auf die Vorschau oder auf „Face Editor“ ziehen: verwenden.
