@@ -11,6 +11,7 @@
 - **Ebenen-Studio:** Rückgängig/Wiederherstellen, Reihenfolge, UV-Ansicht, 3D live, Schrift-Ebene (Aa).
 - **Sculpting:** Sperrmaske. **Blender:** Startknopf. **Scan:** 3D-Scan auf eine Face-Kopie übertragen.
 - Tutorial Kapitel 17 in 27 Sprachen.
+- **Update-Fehler behoben:** Installationen aus dem Quellcode-ZIP von 0.68 bis 0.69.2 konnten nicht aktualisiert werden („Unknown existing file“).
 
 ## Bekannte Grenzen
 - Nicht im Spiel geprüft (IN-GAME NOT VERIFIED). Bitte Faces vor dem Überschreiben sichern.
