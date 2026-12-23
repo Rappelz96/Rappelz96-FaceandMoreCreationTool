@@ -118,3 +118,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Se han quitado los botones repetidos: usa la barra lateral, la cabecera y F1.
 - Las actualizaciones se buscan como máximo cada 12 horas; una versión nueva aparece como botón abajo a la derecha.
 - En ventanas bajas el diseño es más compacto para tener que desplazarse menos.
+
+## 23. Novedades de la versión 0.76
+
+- La ventana de paquetes de caras muestra al instante la lista guardada y busca cambios mucho más rápido. «Buscar paquetes nuevos ahora» vuelve a comprobar cuando quieras.

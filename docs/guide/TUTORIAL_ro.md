@@ -118,3 +118,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Butoanele duble au dispărut: folosiți bara laterală, antetul și F1.
 - Actualizările se caută cel mult o dată la 12 ore; o versiune nouă apare ca buton în dreapta jos.
 - În ferestrele joase aranjarea este mai strânsă, ca să derulați mai puțin.
+
+## 23. Noutăți în versiunea 0.76
+
+- Fereastra pachetelor de fețe afișează imediat lista salvată și caută modificările mult mai repede. „Caută pachete noi acum” verifică din nou la cerere.

@@ -118,3 +118,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Kahteen kertaan olleet painikkeet on poistettu: käytä sivupalkkia, yläpalkkia ja F1-näppäintä.
 - Päivityksiä haetaan enintään 12 tunnin välein; uusi versio näkyy painikkeena oikeassa alakulmassa.
 - Matalissa ikkunoissa asettelu on tiiviimpi, jotta vieritystä tarvitaan vähemmän.
+
+## 23. Uutta versiossa 0.76
+
+- Kasvopakettien ikkuna näyttää heti tallennetun luettelon ja tarkistaa muutokset paljon nopeammin. ”Hae uudet paketit nyt” tarkistaa uudelleen pyydettäessä.

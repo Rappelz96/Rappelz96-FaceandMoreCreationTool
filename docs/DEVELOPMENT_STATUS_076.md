@@ -37,3 +37,11 @@ IM SPIEL GESEHEN (kein nahes Frontbild): kein Blau erkennbar. Fehler in der Test
 ## Ergebnis Variante 8 (5 Screenshots, 2026-12-23) – Entscheidung
 
 IM SPIEL GESEHEN (nahes Frontbild): nur ein sehr schmaler, blass blauer Saum am Irisrand, ohne Vergrößerung praktisch nicht erkennbar. Natürliche Farben über `eye_sclera_bsm` bringen damit keinen sichtbaren Nutzen. Vorgabe "nur aktivieren, wenn messbar und sichtbar": die Augenfarbe wird NICHT ins Face eingebaut. Nicht geprüft: ob die Augenfarbe aus den Spielerdaten die dunkle Irismitte steuert.
+
+## 0.76.0: Facepack-Scan (Punkt 1 der Zusatzanforderungen)
+
+IMPLEMENTED / TESTED (385+ Tests, Signaturvergleich 29.197 Faces identisch, 32 s → 9 s). IN-GAME NOT VERIFIED.
+
+Ist-Zustand zuvor: Bibliotheksindex war schon persistent; die Pack-Verwaltung prüfte bei jedem Öffnen alle Ordner.
+
+Offen (PLANNED), in dieser Reihenfolge: 2 Hardware-Presets (performance.py vorhanden), 3 Vollbild/3D-Workspace, 4 einheitlicher Fortschritt (eta.py, Fortschrittsbalken vorhanden), 5 Fenstergrößen/Dialoge (ui_style.apply_window_size vorhanden). Kleinere Reste bei 1: save_inventory liest den Cache (bei 29.000 Faces 57 MB) noch im UI-Thread.

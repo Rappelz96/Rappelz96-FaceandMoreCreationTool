@@ -118,3 +118,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - Os botões repetidos foram removidos: use a barra lateral, o cabeçalho e F1.
 - As atualizações são procuradas no máximo de 12 em 12 horas; uma versão nova aparece como botão em baixo à direita.
 - Em janelas baixas a disposição é mais compacta, para rolar menos.
+
+## 23. Novidades da versão 0.76
+
+- A janela dos pacotes de rostos mostra logo a lista guardada e procura alterações muito mais depressa. «Procurar novos pacotes agora» volta a verificar quando quiser.

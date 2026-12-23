@@ -118,3 +118,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Dvojitá tlačítka byla odstraněna: použijte postranní panel, horní lištu a F1.
 - Aktualizace se hledají nejvýše jednou za 12 hodin; nová verze se ukáže jako tlačítko vpravo dole.
 - V nízkých oknech je rozložení úspornější, aby se méně posouvalo.
+
+## 23. Novinky ve verzi 0.76
+
+- Okno balíčků tváří hned zobrazí uložený seznam a změny hledá mnohem rychleji. „Vyhledat nové balíčky“ zkontroluje vše znovu na požádání.

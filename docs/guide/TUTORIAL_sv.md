@@ -118,3 +118,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Dubbla knappar är borttagna: använd sidofältet, sidhuvudet och F1.
 - Uppdateringar söks högst var 12:e timme; en ny version visas som en knapp längst ned till höger.
 - I låga fönster är layouten tätare så att du behöver rulla mindre.
+
+## 23. Nytt i version 0.76
+
+- Fönstret för ansiktspaket visar den sparade listan direkt och söker mycket snabbare efter ändringar. ”Sök nya paket nu” söker igen när du vill.

@@ -35,6 +35,8 @@ class AssetBrowser:
         self.loaded, self.scanning = bool(self.records), False
         self.detecting = False
         self.last_roots = self.roots()
+        self.detected_roots = None
+        self.checked = None   # (roots, duplicates, time) of the pack dialog's last complete check
         self.stop = Event()
         self.events = SimpleQueue()
         self.work = ThreadPoolExecutor(max_workers=1, thread_name_prefix='FaceForge asset browser')
@@ -68,7 +70,7 @@ class AssetBrowser:
         if self.stop.is_set() or self.notebook.select() != str(self.frame):
             return
         roots = self.roots()
-        if not self.scanning and (not self.loaded or self.last_roots != roots):
+        if not self.scanning and self.detected_roots != roots:
             self.detect_packs()
 
     def schedule_detection(self):
@@ -98,10 +100,11 @@ class AssetBrowser:
         if not roots:
             return
         self.detecting = True
-        self.last_roots = roots
+        self.last_roots = self.detected_roots = roots
         def run():
             try:
-                rows = inventory(roots, self.preferences.with_name('face-packs.json'), False,
+                rows = inventory(roots, self.preferences.with_name('face-packs.json'),
+                                 None if settings['duplicates'] else False,
                                  cancelled=self.stop.is_set, indexed=self.records)
                 self.events.put(('discovered', (rows, settings)))
             except Exception as error:
@@ -273,6 +276,8 @@ class AssetBrowser:
                                 if self.notified_packs.get(key) != signature:
                                     new = True
                                     self.notified_packs[key] = signature
+                            if new:
+                                self.checked = None
                             if new and (settings['notify'] or settings['auto_import']):
                                 self.open_packs()
                     continue

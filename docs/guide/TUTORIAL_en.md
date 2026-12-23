@@ -197,3 +197,7 @@ Please report feedback and bugs as an issue on GitHub.
 - Buttons that existed twice are gone: use the sidebar, the header and F1.
 - Updates are looked for at most every 12 hours; a new version shows as a button at the bottom right.
 - In low windows the layout is tighter, so that less scrolling is needed.
+
+## 23. New in version 0.76
+
+- The face pack window shows the stored list at once and checks for changes much faster. "Scan for new packs now" checks again on request.

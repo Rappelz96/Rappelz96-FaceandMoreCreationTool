@@ -118,3 +118,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Podvojeni gumbi so odstranjeni: uporabite stransko vrstico, glavo in F1.
 - Posodobitve se iščejo največ vsakih 12 ur; nova različica se pokaže kot gumb spodaj desno.
 - V nizkih oknih je postavitev gostejša, da je manj drsenja.
+
+## 23. Novo v različici 0.76
+
+- Okno s paketi obrazov takoj prikaže shranjeni seznam in veliko hitreje išče spremembe. „Poišči nove pakete zdaj“ na zahtevo preveri znova.

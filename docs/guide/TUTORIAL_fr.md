@@ -118,3 +118,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Les boutons en double ont disparu : utilisez la barre latérale, l’en-tête et F1.
 - Les mises à jour sont recherchées au plus toutes les 12 heures ; une nouvelle version apparaît sous forme de bouton en bas à droite.
 - Dans les fenêtres peu hautes, la mise en page est plus dense pour moins faire défiler.
+
+## 23. Nouveautés de la version 0.76
+
+- La fenêtre des packs de visages affiche aussitôt la liste enregistrée et recherche les changements bien plus vite. « Chercher de nouveaux packs » relance la vérification à la demande.

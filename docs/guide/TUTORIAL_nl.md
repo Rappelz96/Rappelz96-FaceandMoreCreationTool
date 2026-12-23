@@ -118,3 +118,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Dubbele knoppen zijn verdwenen: gebruik de zijbalk, de kopregel en F1.
 - Er wordt hooguit om de 12 uur naar updates gezocht; een nieuwe versie verschijnt als knop rechtsonder.
 - In lage vensters is de indeling compacter, zodat je minder hoeft te scrollen.
+
+## 23. Nieuw in versie 0.76
+
+- Het venster met gezichtspakketten toont meteen de opgeslagen lijst en zoekt veel sneller naar wijzigingen. "Nu naar nieuwe packs zoeken" controleert opnieuw wanneer je wilt.

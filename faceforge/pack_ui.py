@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import Counter
 from queue import Empty, SimpleQueue
 from threading import Event
+import time
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
@@ -82,6 +83,9 @@ class PackDialog:
             button = ttk.Button(active_bar, text=self.t(label), command=lambda mode=action: self.activate_packs(mode))
             button.pack(side='left', padx=3)
             self.buttons.append(button)
+        button = ttk.Button(active_bar, text=self.t('pack_scan_now'), command=self.check)
+        button.pack(side='right', padx=3)
+        self.buttons.append(button)
         for label, mode in (('pack_all', 'all'), ('pack_new', 'new'), ('pack_selected', 'manual')):
             button = ttk.Button(buttons, text=self.t(label), command=lambda m=mode: self.import_mode(m),
                                 style='Accent.TButton' if mode == 'new' else 'TButton')
@@ -91,10 +95,26 @@ class PackDialog:
         self.ok_button = ttk.Button(buttons, text=self.t('ok'), command=self.accept)
         self.ok_button.pack(side='right', padx=(6, 0))
         self.buttons.append(self.ok_button)
-        roots = browser.roots()
-        self.submit('inventory', lambda: face_packs.inventory(roots, self.path, self.options['duplicates'],
-                                                            self.progress, self.stop.is_set, browser.records))
+        # show what is stored at once; look at the disk only when that may be out of date
+        self.rows = {key: row for key, row in browser.pack_state.items() if row.get('available', True) and 'pack' in row}
+        if self.rows:
+            self.display()
+        if not self.rows or not self.fresh():
+            self.check()
         self.poll_id = self.win.after(70, self.poll)
+
+    def fresh(self):
+        """True while the last complete check of the same folders is younger than the scan interval."""
+        minutes = face_packs.bounded_integer(self.options.get('scan_minutes'), 5, 1, 60)
+        last = self.browser.checked
+        return bool(last and last[:2] == (self.browser.roots(), self.options['duplicates'])
+                    and time.monotonic() - last[2] < minutes * 60)
+
+    def check(self):
+        roots, duplicates = self.browser.roots(), self.options['duplicates']
+        self.checking = (roots, duplicates)
+        self.submit('inventory', lambda: face_packs.inventory(roots, self.path, duplicates, self.progress,
+                                                              self.stop.is_set, self.browser.records))
 
     def progress(self, i, count):
         self.queue.put(('progress', (i, count)))
@@ -140,6 +160,7 @@ class PackDialog:
                         continue
                     self.browser.pack_state = asset_catalog.read_dict(self.path)
                     self.browser.filter_changed()
+                    self.browser.checked = (*self.checking, time.monotonic())
                     self.display()
                     if self.options['auto_import'] and not self.options['confirm']:
                         self.import_mode(self.options['mode'] if self.options['mode'] != 'manual' else 'new', confirm=False)

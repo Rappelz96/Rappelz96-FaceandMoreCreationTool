@@ -118,3 +118,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Dvostruki gumbi su uklonjeni: koristite bočnu traku, zaglavlje i F1.
 - Ažuriranja se traže najviše svakih 12 sati; nova verzija prikazuje se kao gumb dolje desno.
 - U niskim prozorima raspored je zbijeniji kako bi se manje pomicalo.
+
+## 23. Novo u verziji 0.76
+
+- Prozor s paketima lica odmah prikazuje spremljeni popis i mnogo brže traži promjene. „Potraži nove pakete” ponovno provjerava na zahtjev.

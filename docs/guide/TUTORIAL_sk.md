@@ -118,3 +118,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Dvojité tlačidlá boli odstránené: použite bočný panel, hlavičku a F1.
 - Aktualizácie sa hľadajú najviac raz za 12 hodín; nová verzia sa zobrazí ako tlačidlo vpravo dole.
 - V nízkych oknách je rozloženie úspornejšie, aby sa menej posúvalo.
+
+## 23. Novinky vo verzii 0.76
+
+- Okno balíkov tvárí hneď zobrazí uložený zoznam a zmeny hľadá oveľa rýchlejšie. „Vyhľadať nové balíky“ skontroluje všetko znova na požiadanie.

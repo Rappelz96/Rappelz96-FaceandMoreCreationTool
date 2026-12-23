@@ -1,8 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.75.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.76.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.75.0
+## Neu in V 0.76.0
+
+- Die Face-Pack-Verwaltung öffnet sofort mit dem gespeicherten Stand; die Suche nach Änderungen ist deutlich schneller. Details: Release-Notes-v0.76.0.md.
+
+## V 0.75.0
 
 - Aufgeräumt: doppelte Knöpfe entfernt, nur noch ein Weg ins Spiel („Ins Spiel installieren“, mit Rückgängig).
 - Update-Suche höchstens alle 12 Stunden; deutlich weniger Arbeitsspeicher nach dem Start. Details: Release-Notes-v0.75.0.md.

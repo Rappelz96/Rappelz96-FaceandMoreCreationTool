@@ -197,3 +197,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - Doppelte Knöpfe sind entfallen: Nutze die Seitenleiste, die Kopfzeile und F1.
 - Nach Updates wird höchstens alle 12 Stunden gesucht; eine neue Version erscheint als Knopf unten rechts.
 - In niedrigen Fenstern ist die Oberfläche dichter, damit weniger gescrollt werden muss.
+
+## 23. Neu in Version 0.76
+
+- Die Face-Pack-Verwaltung zeigt sofort den gespeicherten Stand und sucht viel schneller nach Änderungen. „Jetzt nach neuen Packs suchen“ prüft auf Wunsch neu.

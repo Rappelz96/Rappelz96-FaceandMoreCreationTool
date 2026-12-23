@@ -118,3 +118,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Pasikartojantys mygtukai pašalinti: naudokite šoninę juostą, antraštę ir F1.
 - Atnaujinimų ieškoma ne dažniau kaip kas 12 valandų; nauja versija rodoma mygtuku apačioje dešinėje.
 - Žemuose languose išdėstymas glaustesnis, kad reikėtų mažiau slinkti.
+
+## 23. Naujienos 0.76 versijoje
+
+- Veidų paketų langas iškart parodo išsaugotą sąrašą ir daug greičiau ieško pakeitimų. „Ieškoti naujų paketų dabar“ patikrina iš naujo, kai paprašote.

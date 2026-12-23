@@ -118,3 +118,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Doble knapper er fjernet: bruk sidefeltet, topplinjen og F1.
 - Det søkes etter oppdateringer høyst hver 12. time; en ny versjon vises som en knapp nede til høyre.
 - I lave vinduer er oppsettet tettere, slik at du må rulle mindre.
+
+## 23. Nytt i versjon 0.76
+
+- Vinduet med ansiktspakker viser den lagrede listen med en gang og søker mye raskere etter endringer. «Søk etter nye pakker nå» søker på nytt når du vil.

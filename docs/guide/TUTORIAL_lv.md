@@ -118,3 +118,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Dubultās pogas ir noņemtas: izmantojiet sānjoslu, galveni un F1.
 - Atjauninājumi tiek meklēti ne biežāk kā reizi 12 stundās; jauna versija parādās kā poga apakšā pa labi.
 - Zemos logos izkārtojums ir blīvāks, lai mazāk būtu jāritina.
+
+## 23. Jaunumi versijā 0.76
+
+- Seju paku logs uzreiz parāda saglabāto sarakstu un daudz ātrāk meklē izmaiņas. „Meklēt jaunas pakas tagad“ pēc pieprasījuma pārbauda vēlreiz.

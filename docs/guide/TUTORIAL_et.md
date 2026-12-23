@@ -118,3 +118,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Topeltnupud on eemaldatud: kasuta külgriba, päist ja klahvi F1.
 - Uuendusi otsitakse kõige rohkem iga 12 tunni järel; uus versioon kuvatakse nupuna all paremal.
 - Madalates akendes on paigutus tihedam, et vähem kerida.
+
+## 23. Uut versioonis 0.76
+
+- Näopakkide aken näitab kohe salvestatud loendit ja otsib muudatusi palju kiiremini. „Otsi uusi pakke kohe“ kontrollib soovi korral uuesti.

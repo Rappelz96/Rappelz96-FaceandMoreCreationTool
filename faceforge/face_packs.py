@@ -79,7 +79,7 @@ def discover(roots, cancelled=lambda: False):
             folder = Path(parent)
             if (folder.name.isdecimal() and (folder.parent == root or folder.parent.name.casefold() == 'real')
                     or '#win' in [name.casefold() for name in directories]):
-                if (folder / '#Win/face.fpk').is_file() or folder.name.isdecimal():
+                if folder.name.isdecimal() or (folder / '#Win/face.fpk').is_file():
                     found.setdefault(catalog.asset_key(folder), folder)
                 directories[:] = []
             else:
@@ -119,7 +119,8 @@ def inventory(roots, cache, duplicates=True, progress=lambda *_: None, cancelled
                 previous = dict(previous, imported=indexed[key].get('files'))
             digest = previous.get('digest') if files == previous.get('files') else None
             status = 'new' if previous.get('imported') is None else ('imported' if files == previous.get('imported') else 'updated')
-            if not (folder / '#Win/face.fpk').is_file():
+            face = os.path.normcase('#Win/face.fpk')
+            if not any(os.path.normcase(name) == face for name, _, _ in files):
                 status = 'error'
             rows[key] = dict(previous, path=str(folder), pack=str(folder.parent), files=files,
                              status=status, digest=digest, imported=previous.get('imported'), available=True)
@@ -146,7 +147,8 @@ def inventory(roots, cache, duplicates=True, progress=lambda *_: None, cancelled
             progress(i, len(candidates))
     counts = Counter(row.get('digest') for row in rows.values() if row.get('digest') and row['status'] != 'error')
     for row in rows.values():
-        row['duplicate'] = bool(duplicates and row.get('digest') and counts[row['digest']] > 1)
+        # None: no hashing now, but keep what earlier checks found out
+        row['duplicate'] = bool(duplicates is not False and row.get('digest') and counts[row['digest']] > 1)
     return rows
 
 

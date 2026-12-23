@@ -118,3 +118,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Zdublowane przyciski usunięto: korzystaj z paska bocznego, nagłówka i F1.
 - Aktualizacje są sprawdzane najwyżej co 12 godzin; nowa wersja pojawia się jako przycisk w prawym dolnym rogu.
 - W niskich oknach układ jest ciaśniejszy, aby mniej przewijać.
+
+## 23. Nowości w wersji 0.76
+
+- Okno paczek twarzy od razu pokazuje zapisaną listę i znacznie szybciej wyszukuje zmiany. „Szukaj nowych paczek teraz” sprawdza ponownie na żądanie.

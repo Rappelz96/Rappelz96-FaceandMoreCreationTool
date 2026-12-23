@@ -118,3 +118,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - İki kez bulunan düğmeler kaldırıldı: kenar çubuğunu, üst başlığı ve F1 tuşunu kullanın.
 - Güncellemeler en fazla 12 saatte bir aranır; yeni sürüm sağ altta bir düğme olarak görünür.
 - Alçak pencerelerde düzen daha sıkıdır; böylece daha az kaydırılır.
+
+## 23. 0.76 sürümündeki yenilikler
+
+- Yüz paketi penceresi kayıtlı listeyi hemen gösterir ve değişiklikleri çok daha hızlı denetler. “Yeni paketleri şimdi tara” istendiğinde yeniden denetler.

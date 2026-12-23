@@ -33,14 +33,18 @@ def asset_key(path):
 
 
 def signature(folder):
+    """Name, size and time of a face's files, read with one directory listing per folder
+    (on Windows the listing already holds size and time, so no file is opened)."""
     files = []
-    directories = (folder / '#Win', folder / 'sourceimages/#windx11')
-    for directory in directories:
-        if directory.is_dir():
-            for path in sorted(directory.iterdir()):
-                if path.is_file():
-                    stat = path.stat()
-                    files.append([str(path.relative_to(folder)), stat.st_size, stat.st_mtime_ns])
+    for relative in ('#Win', os.path.join('sourceimages', '#windx11')):
+        try:
+            with os.scandir(os.path.join(folder, relative)) as entries:
+                found = sorted((e for e in entries if e.is_file()), key=lambda e: os.path.normcase(e.name))
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        for entry in found:
+            stat = entry.stat()
+            files.append([os.path.join(relative, entry.name), stat.st_size, stat.st_mtime_ns])
     return files
 
 

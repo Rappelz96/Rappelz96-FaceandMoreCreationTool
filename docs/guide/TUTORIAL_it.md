@@ -118,3 +118,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - I pulsanti doppi sono stati rimossi: usa la barra laterale, l’intestazione e F1.
 - Gli aggiornamenti vengono cercati al massimo ogni 12 ore; una nuova versione appare come pulsante in basso a destra.
 - Nelle finestre basse il layout è più compatto, così si scorre meno.
+
+## 23. Novità della versione 0.76
+
+- La finestra dei pacchetti di volti mostra subito l’elenco salvato e cerca le modifiche molto più velocemente. «Cerca nuovi pacchetti ora» ricontrolla su richiesta.

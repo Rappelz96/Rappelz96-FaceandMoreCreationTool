@@ -118,3 +118,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - Дупла дугмад су уклоњена: користите бочну траку, заглавље и F1.
 - Ажурирања се траже највише на сваких 12 сати; нова верзија се приказује као дугме доле десно.
 - У ниским прозорима распоред је збијенији да би се мање померало.
+
+## 23. Ново у верзији 0.76
+
+- Prozor sa paketima lica odmah prikazuje sačuvani spisak i mnogo brže traži izmene. „Potraži nove pakete” ponovo proverava na zahtev.

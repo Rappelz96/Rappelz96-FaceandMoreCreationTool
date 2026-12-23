@@ -118,3 +118,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - A kétszer szereplő gombok megszűntek: használd az oldalsávot, a fejlécet és az F1 billentyűt.
 - A program legfeljebb 12 óránként keres frissítést; az új verzió gombként jelenik meg jobbra lent.
 - Alacsony ablakban az elrendezés tömörebb, hogy kevesebbet kelljen görgetni.
+
+## 23. Újdonságok a 0.76-ös verzióban
+
+- Az arccsomagok ablaka azonnal megjeleníti az elmentett listát, és sokkal gyorsabban keresi a változásokat. A(z) „Új csomagok keresése most” kérésre újra ellenőriz.
