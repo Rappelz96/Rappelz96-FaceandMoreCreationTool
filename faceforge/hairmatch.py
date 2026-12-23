@@ -826,14 +826,17 @@ def rank_by_silhouette(candidates, photo_debug, ref_uv, size=96):
     return scored + [c for c in candidates if c[1] not in overlaps], overlaps
 
 
+BEARD_MARGIN = 0.05         # the face outline, grown by this much, is beard and not loose hair
+CHIN_WIDTH = 0.36           # ... and so is everything under the chin: this share of the face width each side
 HANGING_LIMIT = 0.002       # hair below the nose that the photo does not show, as a share of the face area
 
 
 def hanging_hair(photo_seg, photo_landmarks, face_alpha, face_landmarks, size=256):
     """Hair of the built face hanging beside and below the nose where the photo shows none (braids or strands of
     the hair donor), as a share of the face area.  face_alpha: hair coverage 0..1 in the pixels of the face
-    render.  The face skin of the photo does not count: there a beard is not loose hair."""
+    render.  Hair on the face itself does not count (a beard along the jaw is not loose hair), only hair beside it."""
     from PIL import Image
+    from .phototex import polygon_mask
     from .measures import OVAL, _common_frame         # here: measures imports this module
     maps = []
     for layer, marks, method in ((photo_seg, photo_landmarks, Image.NEAREST),
@@ -842,13 +845,16 @@ def hanging_hair(photo_seg, photo_landmarks, face_alpha, face_landmarks, size=25
         out = Image.fromarray(np.asarray(layer, np.uint8)).transform((size, size), Image.AFFINE, matrix,
                                                                       resample=method, fillcolor=0)
         maps.append((np.asarray(out), pts))
-    (seg, pts), (alpha, _) = maps
+    (seg, pts), (alpha, own) = maps
     near = seg == HAIR_CLASS
     for _ in range(4):                                  # tolerance: outlines never match exactly
         grown = near.copy()
         grown[1:] |= near[:-1]; grown[:-1] |= near[1:]; grown[:, 1:] |= near[:, :-1]; grown[:, :-1] |= near[:, 1:]
         near = grown
-    loose = (alpha > 40) & ~near & (seg != FACE_CLASS) & (np.arange(size)[:, None] > pts[2, 1])
+    face_area = polygon_mask((size, size), own[list(OVAL)], grow=BEARD_MARGIN) > 0.5      # where a beard sits
+    loose = (alpha > 40) & ~near & (seg != FACE_CLASS) & ~face_area & (np.arange(size)[:, None] > pts[2, 1])
     face = pts[list(OVAL)]
+    centre = (face[:, 0].max() + face[:, 0].min()) / 2
+    loose &= np.abs(np.arange(size)[None, :] - centre) > CHIN_WIDTH * np.ptp(face[:, 0])
     area = max(np.ptp(face[:, 0]) * np.ptp(face[:, 1]), 1.0)
     return float(loose.sum() / area)
