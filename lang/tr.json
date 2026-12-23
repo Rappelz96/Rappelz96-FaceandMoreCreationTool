@@ -1000,5 +1000,15 @@
   "eye_rings": "Göz çevresini dengele",
   "sfp_blend": "Fotoğraftaki cildin yüzde payı (100 = tamamen değiştir, daha az = mevcut cilt ile karıştır):",
   "skin_fit": "Cilt tonunu fotoğrafa uydur",
-  "brow_soften": "Kaşları yumuşat"
+  "brow_soften": "Kaşları yumuşat",
+  "best_of": "8 saç modelinden en iyisini seç (daha uzun sürer)",
+  "variants": "Seçenekleri karşılaştır",
+  "variants_none": "Henüz seçenek yok. “8 saç modelinden en iyisini seç” ayarını açın, saçı otomatik yapın ve yüzü yeniden oluşturun.",
+  "variants_take": "Bunu kullan",
+  "variants_likeness": "Genel izlenim {v}",
+  "issue_skin": "Ten rengi farklı",
+  "issue_hair_colour": "Saç rengi farklı",
+  "issue_hair_shape": "Saç şekli farklı",
+  "issue_light": "Işık ve gölge farklı",
+  "issue_none": "Belirgin bir fark ölçülmedi"
 }

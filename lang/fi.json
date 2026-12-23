@@ -1000,5 +1000,15 @@
   "eye_rings": "Tasoita silmänympäryksiä",
   "sfp_blend": "Valokuvan ihon osuus prosentteina (100 = korvaa kokonaan, vähemmän = sekoita nykyiseen ihoon):",
   "skin_fit": "Sovita ihonsävy valokuvaan",
-  "brow_soften": "Pehmennä kulmakarvoja"
+  "brow_soften": "Pehmennä kulmakarvoja",
+  "best_of": "Valitse paras 8 kampauksesta (kestää kauemmin)",
+  "variants": "Vertaa vaihtoehtoja",
+  "variants_none": "Vaihtoehtoja ei vielä ole. Ota käyttöön ”Valitse paras 8 kampauksesta”, aseta kampaus automaattiseksi ja rakenna kasvot uudelleen.",
+  "variants_take": "Käytä tätä",
+  "variants_likeness": "Kokonaisvaikutelma {v}",
+  "issue_skin": "Ihon sävy poikkeaa",
+  "issue_hair_colour": "Hiusten väri poikkeaa",
+  "issue_hair_shape": "Kampauksen muoto poikkeaa",
+  "issue_light": "Valo ja varjot poikkeavat",
+  "issue_none": "Selvää poikkeamaa ei mitattu"
 }

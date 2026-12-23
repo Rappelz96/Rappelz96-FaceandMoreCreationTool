@@ -78,7 +78,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Meeskond näoredaktoris:** kaardil „Alus“ sisesta meeskonna ID ja nimi ning klõpsa „Võta“ – kehtib märgitud nägudele. „Otsi mängijat“ aknas on meeskond mängija ID kõrval; topeltklõps veerul „Meeskond“ avab „Määra meeskond“.
 - **Käsud ja abi 3D-aknas:** nupp „Abi ja käsud“ on alati nähtav. Kirjuta nt „soojem nahk“, „suuremad kõrvad“, „laiem suu“, „silmad lähemale“, „sobita nahk“ või „vaheta juuksed“. „Kohanda automaatselt“ töötab ühe klõpsuga ka ilma valikuta.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Sobita nahatoon fotoga** / **Pehmenda kulmud** (vaikimisi sees): pärast ehitamist mõõdetakse nahatooni foto järgi ja kohandatakse, liiga tumedaid kulme pehmendatakse.
+- **Siluda nahk** / **Tasanda silmaalused** (vaikimisi väljas): kontrastsetele fotodele; silub nahalaike ja tasandab tumedad silmaalused.
+- **Habe, juuksed, valgus:** nägu saab soengu doonori täishabeme ainult siis, kui foto ise seda näitab; vuntsid ja lõuahabe tulevad fotolt. Pikki heledaid juukseid enam ei tumendata. Nahatooni ühtlustamine säilitab foto valguse ja varjud.
+- **Vali 8 soengu seast parim (võtab kauem):** Automaatse soengu korral ehitab tööriist 8 varianti (umbes 4 minutit näo kohta) ja jätab alles parima.
+- **Võrdle variante** – näoredaktoris: näitab kõiki variante koos märkustega, mis fotost erineb. „Kasuta seda“ ehitab näo selle soenguga uuesti.

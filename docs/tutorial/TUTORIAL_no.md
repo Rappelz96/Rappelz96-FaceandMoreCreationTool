@@ -78,7 +78,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Lag i ansiktsredigereren:** i kortet «Grunnlag» skriver du lag-ID og lagnavn og klikker «Ta med» – gjelder de markerte ansiktene. I «Finn spiller» står laget ved siden av spiller-ID-en; dobbeltklikk på kolonnen «Lag» åpner «Tildel lag».
 - **Kommandoer og hjelp i 3D-vinduet:** knappen «Hjelp og kommandoer» er alltid synlig. Skriv f.eks. «varmere hud», «større ører», «bredere munn», «øyne nærmere», «tilpass hud» eller «bytt hår». «Tilpass automatisk» virker med ett klikk, også uten markering.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Tilpass hudtone til fotoet** / **Demp øyenbryn** (på som standard): etter bygging måles hudtonen mot bildet og justeres, og for mørke øyenbryn dempes.
+- **Jevn ut huden** / **Jevn ut ringer rundt øynene** (av som standard): for kontrastrike bilder; jevner ut hudflekker og mørke ringer under øynene.
+- **Skjegg, hår, lys:** ansiktet får bare frisyredonorens helskjegg når bildet selv viser et; bart og hakeskjegg kommer fra bildet. Langt lyst hår blir ikke lenger gjort mørkt. Utjevning av huden beholder lys og skygge fra bildet.
+- **Velg den beste av 8 frisyrer (tar lengre tid):** Med automatisk frisyre bygger verktøyet 8 varianter (ca. 4 minutter per ansikt) og beholder den beste.
+- **Sammenlign varianter** – i ansiktsredigereren: viser alle varianter med hva som avviker fra bildet. «Bruk denne» bygger ansiktet på nytt med den frisyren.

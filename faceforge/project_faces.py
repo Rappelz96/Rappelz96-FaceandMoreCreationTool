@@ -8,7 +8,7 @@ import shutil
 from .editor import write_json
 from .projects import IMAGE_EXTENSIONS, files_under, include_work_file, local_path
 
-BUILD_OPTIONS = ('base', 'hair', 'recolour', 'reshape', 'use_flame', 'geometry_light', 'skin_even', 'skin_smooth', 'eye_rings', 'skin_fit', 'brow_soften',
+BUILD_OPTIONS = ('base', 'hair', 'recolour', 'reshape', 'use_flame', 'geometry_light', 'skin_even', 'skin_smooth', 'eye_rings', 'skin_fit', 'brow_soften', 'best_of',
                  'scalp_mode', 'hair_colour', 'beard_colour', 'donor_beard', 'render_result', 'render_hair',
                  'hair_previews', 'miniface')
 

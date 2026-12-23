@@ -78,7 +78,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Tím v editore tvárí:** v karte „Základ“ napíš ID a názov tímu a klikni na „Prevziať“ – platí pre označené tváre. V „Hľadať hráča“ je tím vedľa ID hráča; dvojklik na stĺpec „Tím“ otvorí „Priradiť tím“.
 - **Príkazy a pomoc v 3D okne:** tlačidlo „Pomoc a príkazy“ je vždy viditeľné. Napíš napr. „teplejšia pleť“, „väčšie uši“, „širšie ústa“, „oči bližšie“, „zladiť pleť“ alebo „vymeniť vlasy“. „Prispôsobiť automaticky“ funguje jedným kliknutím aj bez výberu.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Prispôsobiť odtieň pleti fotke** / **Zjemniť obočie** (predvolene zapnuté): po zostavení sa odtieň pleti zmeria podľa fotky a upraví, príliš tmavé obočie sa zjemní.
+- **Vyhladiť pleť** / **Vyrovnať kruhy okolo očí** (predvolene vypnuté): pre kontrastné fotky; vyhladí škvrny na pleti a tmavé kruhy pod očami.
+- **Brada, vlasy, svetlo:** tvár dostane plnú bradu darcu účesu len vtedy, keď ju ukazuje samotná fotka; fúzy a briadka pochádzajú z fotky. Dlhé svetlé vlasy sa už nestmavujú. Vyrovnanie pleti zachováva svetlo a tiene z fotky.
+- **Vybrať najlepší z 8 účesov (trvá dlhšie):** Pri automatickom účese nástroj zostaví 8 variantov (asi 4 minúty na tvár) a ponechá najlepší.
+- **Porovnať varianty** – v editore tváre: ukáže všetky varianty s tým, čo sa líši od fotky. „Použiť túto“ zostaví tvár znova s týmto účesom.

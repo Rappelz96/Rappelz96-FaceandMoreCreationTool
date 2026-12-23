@@ -1000,5 +1000,15 @@
   "eye_rings": "Vyrovnať kruhy okolo očí",
   "sfp_blend": "Podiel pleti z fotky v percentách (100 = úplná náhrada, menej = zmiešať so súčasnou pleťou):",
   "skin_fit": "Prispôsobiť odtieň pleti fotke",
-  "brow_soften": "Zjemniť obočie"
+  "brow_soften": "Zjemniť obočie",
+  "best_of": "Vybrať najlepší z 8 účesov (trvá dlhšie)",
+  "variants": "Porovnať varianty",
+  "variants_none": "Zatiaľ žiadne varianty. Zapnite „Vybrať najlepší z 8 účesov“, nastavte účes na automaticky a zostavte tvár znova.",
+  "variants_take": "Použiť túto",
+  "variants_likeness": "Celkový dojem {v}",
+  "issue_skin": "Odtieň pleti sa líši",
+  "issue_hair_colour": "Farba vlasov sa líši",
+  "issue_hair_shape": "Tvar účesu sa líši",
+  "issue_light": "Svetlo a tiene sa líšia",
+  "issue_none": "Nenameral sa zreteľný rozdiel"
 }

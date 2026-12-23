@@ -78,7 +78,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Yüz düzenleyicide takım:** „Temel“ kartına takım kimliğini ve adını yaz, „Al“ düğmesine tıkla – işaretli yüzler için geçerlidir. „Oyuncu ara“ penceresinde takım oyuncu kimliğinin yanındadır; „Takım“ sütununa çift tıklamak „Takım ata“ penceresini açar.
 - **3B penceresinde komutlar ve yardım:** „Yardım ve komutlar“ düğmesi her zaman görünür. Örneğin „daha sıcak cilt“, „daha büyük kulaklar“, „daha geniş ağız“, „gözler yakın“, „cildi eşle“ veya „saçı değiştir“ yaz. „Otomatik uyarla“ tek tıkla, seçim olmadan da çalışır.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Cilt tonunu fotoğrafa uydur** / **Kaşları yumuşat** (varsayılan açık): oluşturmadan sonra ten rengi fotoğrafa göre ölçülüp ayarlanır, fazla koyu kaşlar yumuşatılır.
+- **Cildi yumuşat** / **Göz çevresini dengele** (varsayılan kapalı): yüksek kontrastlı fotoğraflar için; cilt lekelerini ve göz altı halkalarını yumuşatır.
+- **Sakal, saç, ışık:** yüz, saç vericisinin tam sakalını yalnızca fotoğrafın kendisinde sakal varsa alır; bıyık ve çene sakalı fotoğraftan gelir. Uzun açık renk saç artık koyulaştırılmaz. Cilt tonu eşitlenirken fotoğrafın ışığı ve gölgesi korunur.
+- **8 saç modelinden en iyisini seç (daha uzun sürer):** Otomatik saçta araç 8 seçenek oluşturur (yüz başına yaklaşık 4 dakika) ve en uygununu tutar.
+- **Seçenekleri karşılaştır** – yüz düzenleyicide: tüm seçenekleri fotoğraftan farklı olan yönleriyle gösterir. “Bunu kullan” yüzü o saçla yeniden oluşturur.

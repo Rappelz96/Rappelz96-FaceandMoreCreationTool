@@ -78,7 +78,7 @@ Miniface е малката снимка на играча (състав, кар�
 - **Отбор в редактора на лица:** в картата „Основа“ въведи ID и име на отбора и натисни „Приемане“ – важи за маркираните лица. В „Търсене на играч“ отборът е до ID на играча; двоен клик върху колоната „Отбор“ отваря „Задаване на отбор“.
 - **Команди и помощ в 3D прозореца:** бутонът „Помощ и команди“ е винаги видим. Напиши например „по-топла кожа“, „по-големи уши“, „по-широка уста“, „очи по-близо“, „изравни кожата“ или „смени косата“. „Автоматично напасване“ работи с един клик и без избор.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Miniface е малката снимка на играча (състав, кар�
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Тон на кожата по снимката** / **Смекчаване на веждите** (включени по подразбиране): след изграждането тонът на кожата се измерва спрямо снимката и се нагласява, а твърде тъмните вежди се омекотяват.
+- **Изглаждане на кожата** / **Изравняване на сенките около очите** (изключени по подразбиране): за контрастни снимки; изглажда петната по кожата и изравнява тъмните кръгове под очите.
+- **Брада, коса, светлина:** лицето получава пълната брада на донора само ако самата снимка показва такава; мустаците и брадичката идват от снимката. Дългата светла коса вече не се потъмнява. Изравняването на тена запазва светлината и сенките от снимката.
+- **Избор на най-добрата от 8 прически (по-бавно):** При автоматична прическа инструментът изгражда 8 варианта (около 4 минути на лице) и запазва най-подходящия.
+- **Сравнение на вариантите** – в редактора на лица: показва всички варианти с бележки какво се различава от снимката. „Използвай тази“ изгражда лицето наново с тази прическа.

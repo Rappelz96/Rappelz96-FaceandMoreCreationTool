@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.69.2'
+VERSION = '0.70.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -704,6 +704,9 @@ class App:
         ttk.Checkbutton(opt, text=self.t('brow_soften'), variable=self.brow_soften_var,
                         command=self.persist_options).pack(side='left', padx=4)
         opt = rows['output']
+        self.best_of_var = tk.BooleanVar(value=self.cfg.get('best_of', False))
+        ttk.Checkbutton(opt, text=self.t('best_of'), variable=self.best_of_var,
+                        command=self.persist_options).pack(side='left', padx=4)
         self.render_result_var = tk.BooleanVar(value=self.cfg.get('render_result', False))
         self.render_hair_var = tk.BooleanVar(value=self.cfg.get('render_hair', False))
         for key, variable in (('render_result', self.render_result_var), ('render_hair', self.render_hair_var)):
@@ -1084,6 +1087,7 @@ class App:
         self.cfg['eye_rings'] = bool(self.eye_rings_var.get())
         self.cfg['skin_fit'] = bool(self.skin_fit_var.get())
         self.cfg['brow_soften'] = bool(self.brow_soften_var.get())
+        self.cfg['best_of'] = bool(self.best_of_var.get())
         self.cfg['render_result'] = bool(self.render_result_var.get())
         self.cfg['render_hair'] = bool(self.render_hair_var.get())
         self.cfg['miniface'] = bool(self.mini_var.get())
@@ -2306,6 +2310,8 @@ class App:
             cmd.append('--no-skin-fit')
         if not cfg.get('brow_soften', True):
             cmd += ['--brow-soften', '0']
+        if cfg.get('best_of') and cfg['hair'] == 'auto':
+            cmd += ['--best-of', '8']
         if cfg.get('render_result'):
             cmd.append('--render-result')
         if cfg.get('render_hair'):
@@ -3091,11 +3097,54 @@ class App:
                 filter_donors()
             run(cmd, self.t('show_hair'), after=refresh_gallery)
         ttk.Button(side, text=self.t('show_hair'), command=show_hair).pack(anchor='w', pady=(10, 0))
+
+        def take_variant(folder):
+            hair_v.set(folder)
+            rebuild()
+
+        def show_variants():
+            try:
+                with open(info_p, encoding='utf-8') as stream:
+                    variants = json.load(stream).get('variants') or []
+            except (OSError, ValueError):
+                variants = []
+            self.show_variants(dlg, variants, take_variant)
+        ttk.Button(side, text=self.t('variants'), command=show_variants).pack(anchor='w', pady=(4, 0))
         dlg_bar.pack(anchor='w', pady=(14, 2))
         status.pack(anchor='w', pady=2)
         self.dlg_eta = ttk.Label(side, text='', style='Hint.TLabel')
         self.dlg_eta.pack(anchor='w')
         refresh_live()
+
+    def show_variants(self, parent, variants, take):
+        """The built hair variants side by side, each with what does not match the photo."""
+        from faceforge.measures import issues
+        from PIL import Image, ImageTk
+        variants = [v for v in variants if os.path.isfile(v.get('preview', ''))]
+        if not variants:
+            messagebox.showinfo(APP_NAME, self.t('variants_none'), parent=parent)
+            return None
+        win = tk.Toplevel(parent)
+        win.title(APP_NAME + ' – ' + self.t('variants'))
+        win.configure(bg=C_BG)
+        columns = min(4, len(variants))
+        win.images = []
+        for n, v in enumerate(variants):
+            cell = ttk.Frame(win, padding=6)
+            cell.grid(row=n // columns, column=n % columns, sticky='n')
+            with Image.open(v['preview']) as strip:           # base, built face, turned, photo
+                face = strip.convert('RGB').crop((622, 10, 914, 302)).resize((220, 220), Image.Resampling.LANCZOS)
+            win.images.append(ImageTk.PhotoImage(face))
+            ttk.Label(cell, image=win.images[-1]).pack()
+            text = os.path.basename(v.get('hair', ''))
+            if v.get('likeness') is not None:
+                text += '  ·  ' + self.t('variants_likeness').replace('{v}', f"{v['likeness']:.2f}")
+            ttk.Label(cell, text=text).pack()
+            found = issues(v.get('measures')) or ['issue_none']
+            ttk.Label(cell, text='\n'.join(self.t(k) for k in found), wraplength=220, style='Hint.TLabel').pack()
+            ttk.Button(cell, text=self.t('variants_take'),
+                       command=lambda folder=v['hair']: (win.destroy(), take(folder))).pack(pady=(2, 0))
+        return win
 
     # ------------------------------------------------------------ retouch brushes
     def open_retouch(self, r, parent, apply, strokes, values):

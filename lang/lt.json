@@ -1000,5 +1000,15 @@
   "eye_rings": "Sulyginti paakius",
   "sfp_blend": "Nuotraukos odos dalis procentais (100 = pakeisti visiškai, mažiau = maišyti su esama oda):",
   "skin_fit": "Pritaikyti odos toną nuotraukai",
-  "brow_soften": "Sušvelninti antakius"
+  "brow_soften": "Sušvelninti antakius",
+  "best_of": "Rinktis geriausią iš 8 šukuosenų (trunka ilgiau)",
+  "variants": "Palyginti variantus",
+  "variants_none": "Variantų dar nėra. Įjunkite „Rinktis geriausią iš 8 šukuosenų“, nustatykite automatinę šukuoseną ir sukurkite veidą iš naujo.",
+  "variants_take": "Naudoti šį",
+  "variants_likeness": "Bendras įspūdis {v}",
+  "issue_skin": "Skiriasi odos atspalvis",
+  "issue_hair_colour": "Skiriasi plaukų spalva",
+  "issue_hair_shape": "Skiriasi šukuosenos forma",
+  "issue_light": "Skiriasi šviesa ir šešėliai",
+  "issue_none": "Aiškaus skirtumo neišmatuota"
 }

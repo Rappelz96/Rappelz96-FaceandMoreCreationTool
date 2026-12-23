@@ -78,7 +78,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Drużyna w edytorze twarzy:** w karcie „Podstawa” wpisz ID i nazwę drużyny i kliknij „Zastosuj” – dotyczy zaznaczonych twarzy. W „Szukaj gracza” drużyna stoi obok ID gracza; dwukrotne kliknięcie kolumny „Drużyna” otwiera „Przypisz drużynę”.
 - **Polecenia i pomoc w oknie 3D:** przycisk „Pomoc i polecenia” jest zawsze widoczny. Wpisz np. „cieplejsza skóra”, „większe uszy”, „szersze usta”, „oczy bliżej”, „dopasuj skórę” lub „zamień włosy”. „Dopasuj automatycznie” działa jednym kliknięciem, także bez zaznaczenia.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Dopasuj odcień skóry do zdjęcia** / **Złagodź brwi** (domyślnie włączone): po zbudowaniu odcień skóry jest mierzony względem zdjęcia i dopasowywany, a zbyt ciemne brwi łagodzone.
+- **Wygładź skórę** / **Wyrównaj cienie wokół oczu** (domyślnie wyłączone): dla kontrastowych zdjęć; wygładza plamy na skórze i ciemne cienie pod oczami.
+- **Broda, włosy, światło:** twarz dostaje pełną brodę dawcy fryzury tylko wtedy, gdy widać ją na samym zdjęciu; wąsy i bródka pochodzą ze zdjęcia. Długie jasne włosy nie są już przyciemniane. Wyrównywanie skóry zachowuje światło i cienie ze zdjęcia.
+- **Wybierz najlepszą z 8 fryzur (trwa dłużej):** Przy automatycznej fryzurze narzędzie buduje 8 wariantów (około 4 minuty na twarz) i zostawia najlepszy.
+- **Porównaj warianty** – w edytorze twarzy: pokazuje wszystkie warianty z informacją, co różni się od zdjęcia. „Użyj tej” buduje twarz ponownie z tą fryzurą.

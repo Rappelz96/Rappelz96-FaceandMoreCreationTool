@@ -78,7 +78,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Echipă în editorul de fețe:** în cardul „Bază” scrie ID-ul și numele echipei și apasă „Preia” – se aplică fețelor marcate. În „Caută jucător” echipa este lângă ID; dublu clic pe coloana „Echipă” deschide „Atribuie echipă”.
 - **Comenzi și ajutor în fereastra 3D:** butonul „Ajutor și comenzi” este mereu vizibil. Scrie de ex. „piele mai caldă”, „urechi mai mari”, „gură mai lată”, „ochi mai aproape”, „potrivește pielea” sau „schimbă părul”. „Potrivire automată” funcționează cu un clic, și fără selecție.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Potrivește tonul pielii cu fotografia** / **Atenuează sprâncenele** (activate implicit): după creare tonul pielii este măsurat după fotografie și ajustat, iar sprâncenele prea închise sunt atenuate.
+- **Netezește pielea** / **Atenuează cearcănele** (dezactivate implicit): pentru fotografii contrastante; netezește petele pielii și cearcănele închise.
+- **Barbă, păr, lumină:** fața primește barba completă a donatorului doar dacă fotografia arată una; mustața și bărbuța vin din fotografie. Părul lung și deschis nu mai este închis la culoare. Uniformizarea pielii păstrează lumina și umbrele din fotografie.
+- **Alege cea mai bună din 8 coafuri (durează mai mult):** Cu coafura automată unealta creează 8 variante (aproximativ 4 minute pe față) și o păstrează pe cea mai bună.
+- **Compară variantele** – în editorul de față: arată toate variantele cu ce diferă de fotografie. „Folosește-o” creează din nou fața cu acea coafură.

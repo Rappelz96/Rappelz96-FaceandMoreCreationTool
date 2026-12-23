@@ -1000,5 +1000,15 @@
   "eye_rings": "Tasanda silmaalused",
   "sfp_blend": "Foto naha osakaal protsentides (100 = asenda täielikult, vähem = sega praeguse nahaga):",
   "skin_fit": "Sobita nahatoon fotoga",
-  "brow_soften": "Pehmenda kulmud"
+  "brow_soften": "Pehmenda kulmud",
+  "best_of": "Vali 8 soengu seast parim (võtab kauem)",
+  "variants": "Võrdle variante",
+  "variants_none": "Variante veel pole. Lülita sisse „Vali 8 soengu seast parim“, sea soeng automaatseks ja ehita nägu uuesti.",
+  "variants_take": "Kasuta seda",
+  "variants_likeness": "Üldmulje {v}",
+  "issue_skin": "Nahatoon erineb",
+  "issue_hair_colour": "Juuksevärv erineb",
+  "issue_hair_shape": "Soengu kuju erineb",
+  "issue_light": "Valgus ja varjud erinevad",
+  "issue_none": "Selget erinevust ei mõõdetud"
 }

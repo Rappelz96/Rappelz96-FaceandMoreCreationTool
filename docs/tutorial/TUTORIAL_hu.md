@@ -78,7 +78,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Csapat az arcszerkesztőben:** az „Alap” kártyán írd be a csapat azonosítóját és nevét, majd kattints az „Átvétel” gombra – a kijelölt arcokra érvényes. A „Játékos keresése” ablakban a csapat a játékosazonosító mellett áll; a „Csapat” oszlopra duplán kattintva megnyílik a „Csapat hozzárendelése”.
 - **Parancsok és súgó a 3D ablakban:** a „Súgó és parancsok” gomb mindig látszik. Írd be pl. „melegebb bőr”, „nagyobb fülek”, „szélesebb száj”, „szemek közelebb”, „bőr illesztése” vagy „haj cseréje”. Az „Automatikus igazítás” egy kattintással, kijelölés nélkül is működik.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Bőrtónus igazítása a fotóhoz** / **Szemöldök enyhítése** (alapból bekapcsolva): az elkészítés után a bőrtónust a fényképhez mérve igazítja, a túl sötét szemöldököt tompítja.
+- **Bőr simítása** / **Szemkörnyék kiegyenlítése** (alapból kikapcsolva): kontrasztos fényképekhez; simítja a bőrfoltokat és a sötét karikákat.
+- **Szakáll, haj, fény:** az arc csak akkor kapja meg a donor teljes szakállát, ha maga a fénykép is mutat ilyet; a bajusz és az állszakáll a fényképről jön. A hosszú világos haj már nem sötétül el. A bőrtónus kiegyenlítése megtartja a fénykép fényeit és árnyékait.
+- **A legjobb kiválasztása 8 frizurából (tovább tart):** Automatikus frizuránál az eszköz 8 változatot készít (arconként kb. 4 perc), és a legjobbat tartja meg.
+- **Változatok összehasonlítása** – az arcszerkesztőben: megmutatja az összes változatot azzal, mi tér el a fényképtől. A „Ezt használom” ezzel a frizurával építi újra az arcot.

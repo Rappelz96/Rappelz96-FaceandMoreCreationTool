@@ -1000,5 +1000,15 @@
   "eye_rings": "Kringen om de ogen verzachten",
   "sfp_blend": "Aandeel van de huid uit de foto in procenten (100 = volledig vervangen, minder = mengen met de huidige huid):",
   "skin_fit": "Huidtint aan de foto aanpassen",
-  "brow_soften": "Wenkbrauwen verzachten"
+  "brow_soften": "Wenkbrauwen verzachten",
+  "best_of": "Kies het beste van 8 kapsels (duurt langer)",
+  "variants": "Varianten vergelijken",
+  "variants_none": "Nog geen varianten. Zet \"Kies het beste van 8 kapsels\" aan, stel het kapsel in op automatisch en bouw het gezicht opnieuw.",
+  "variants_take": "Deze gebruiken",
+  "variants_likeness": "Totaalindruk {v}",
+  "issue_skin": "Huidtint wijkt af",
+  "issue_hair_colour": "Haarkleur wijkt af",
+  "issue_hair_shape": "Vorm van het kapsel wijkt af",
+  "issue_light": "Licht en schaduw wijken af",
+  "issue_none": "Geen duidelijke afwijking gemeten"
 }

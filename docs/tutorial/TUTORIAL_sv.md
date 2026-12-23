@@ -78,7 +78,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Lag i ansiktsredigeraren:** i kortet ”Grund” skriver du lag-ID och lagnamn och klickar ”Ta över” – gäller de markerade ansiktena. I ”Sök spelare” står laget bredvid spelar-ID:t; dubbelklick på kolumnen ”Lag” öppnar ”Tilldela lag”.
 - **Kommandon och hjälp i 3D-fönstret:** knappen ”Hjälp och kommandon” är alltid synlig. Skriv t.ex. ”varmare hud”, ”större öron”, ”bredare mun”, ”ögon närmare”, ”matcha hud” eller ”byt hår”. ”Anpassa automatiskt” fungerar med ett klick, även utan markering.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Anpassa hudtonen till fotot** / **Dämpa ögonbryn** (på som standard): efter bygget mäts hudtonen mot fotot och justeras, och för mörka ögonbryn dämpas.
+- **Jämna ut huden** / **Jämna ut ringar runt ögonen** (av som standard): för kontrastrika foton; jämnar ut hudfläckar och mörka ringar under ögonen.
+- **Skägg, hår, ljus:** ansiktet får frisyrdonatorns helskägg bara om fotot självt visar ett; mustasch och hakskägg kommer från fotot. Långt ljust hår görs inte längre mörkt. Utjämningen av huden behåller fotots ljus och skugga.
+- **Välj den bästa av 8 frisyrer (tar längre tid):** Med automatisk frisyr bygger verktyget 8 varianter (cirka 4 minuter per ansikte) och behåller den bästa.
+- **Jämför varianter** – i ansiktsredigeraren: visar alla varianter med vad som avviker från fotot. ”Använd denna” bygger om ansiktet med den frisyren.

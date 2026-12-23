@@ -1000,5 +1000,15 @@
   "eye_rings": "Atenuează cearcănele",
   "sfp_blend": "Procentul de piele din fotografie (100 = înlocuire completă, mai puțin = amestec cu pielea actuală):",
   "skin_fit": "Potrivește tonul pielii cu fotografia",
-  "brow_soften": "Atenuează sprâncenele"
+  "brow_soften": "Atenuează sprâncenele",
+  "best_of": "Alege cea mai bună din 8 coafuri (durează mai mult)",
+  "variants": "Compară variantele",
+  "variants_none": "Încă nu există variante. Activează „Alege cea mai bună din 8 coafuri”, pune coafura pe automat și creează din nou fața.",
+  "variants_take": "Folosește-o",
+  "variants_likeness": "Impresie generală {v}",
+  "issue_skin": "Tonul pielii diferă",
+  "issue_hair_colour": "Culoarea părului diferă",
+  "issue_hair_shape": "Forma coafurii diferă",
+  "issue_light": "Lumina și umbrele diferă",
+  "issue_none": "Nicio diferență clară măsurată"
 }

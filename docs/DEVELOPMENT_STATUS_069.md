@@ -12,11 +12,11 @@
 
 ## Phase 30 – Bone structure, beard detection, skin grain (IMPLEMENTED / TESTED, IN-GAME NOT VERIFIED)
 - Comparison view measures five more points (cheekbone width, forehead width, chin width, chin height, forehead height) and reports the bone structure apart from the overall fit. Thresholds re-measured on 28 photo/face pairs: 5/9 (own face good 86 %, foreign heads good 29 %; own head first in 18/28).
-- Photo beard detection also counts a moustache and a chin tuft (`TUFT_*`); `BEARD_PHOTO_MAX` 0.20. Checked on 33 photos; the Bonga photo now keeps the goatee on the finished face.
-- `skintone.add_skin_grain`: the smoothed skin gets fine pore grain (lightness only, up to 1.5 Lab L, reproducible, skin with more detail stays). Seen on the Bonga face; in game not verified.
+- Photo beard detection also counts a moustache and a chin tuft (`TUFT_*`); `BEARD_PHOTO_MAX` 0.20. Checked on 33 photos; a test photo now keeps the goatee on the finished face.
+- `skintone.add_skin_grain`: the smoothed skin gets fine pore grain (lightness only, up to 1.5 Lab L, reproducible, skin with more detail stays). Seen on the test photo face; in game not verified.
 - Tests: 294. Texts: `cmp_m_*`, `cmp_structure` in 27 languages (25 not native-checked).
 - Beard colour from the photo: `photo_features` measures `beard_rgb` (moustache/chin zone); `photo2face` recolours the donor's own beard textures with it when the photo shows a beard. Checked on 28 donors: none has beard-only textures (the beard shares the hair texture), so there the beard follows the hair colour; independent colour works for donors with own beard textures only. IMPLEMENTED, no donor to test with.
-- Brows: `skintone.deepen_brows` darkens pale, patchy brows on the finished skin (gain 1.8, floor L 10); seen on the Bonga face. Tests 295.
+- Brows: `skintone.deepen_brows` darkens pale, patchy brows on the finished skin (gain 1.8, floor L 10); seen on the test photo face. Tests 295.
 - Measuring points added: nose bridge width (counts as bone structure), middle and lower face third, right/left half (symmetry). Re-measured on 28 pairs: thresholds 5/9 stay (own good 86 %, foreign good 24 %); own head first in 16/28, top 3 in 20/28 (slightly less sharp than with 10 points: 18/28 and 21/28).
 
 ## Phase 31 – Glanzkarte gegen den hellen Schläfenstreifen (IMPLEMENTED / TESTED, IN-GAME PARTLY)
@@ -32,7 +32,7 @@
 - Hauptfenster ohne Scrollen: Tabellen, Karten und Abstände verkleinert. Gemessen bei 1920×1080 (sichtbar 939 px): alle sechs Seiten passen ohne Scrollen (Start 927, Fotos 840, Face-Editor 926 px). Auf kleineren Bildschirmen scrollt es weiter.
 - Grafikkarte: `faceforge/gpu_raster.py` rasterisiert (Dreiecks-ID, Schwerpunktgewichte, Tiefe, auch Tiefenschälen für Haarschichten) über OpenGL (`moderngl`, in `requirements.txt`, optional) und ersetzt in `raster.rasterize_view` das numpy-Verfahren; ohne Paket/Treiber/Kontext fällt es lautlos auf die CPU zurück. Gemessen auf der RTX 4070 Laptop: Bild gleich (0,0 % der Pixel weichen um mehr als 24 Stufen ab), 1024 px 1,89 → 1,55 s, 1600 px 4,15 → 3,79 s. Texturierung/Schattierung (Interpolation, Textur-Abtastung) laufen weiter auf der CPU; sie machen den größeren Teil der Zeit aus. Wichtig: das Windows-Paket enthält `moderngl` nur, wenn es mit dem Paket gebaut wird; Updates per Update-ZIP bringen keine Pakete mit, dort bleibt es bei der CPU.
 - Einstellungen → Leistung: Auswahl „3D-Darstellung“ mit Schnell / Ausgewogen / Höchste Qualität (Standard); steuert Größe beim Drehen (256/384/384), Nachrender-Stufen (0/1/2) und die größte Renderbreite (1024/1280/1600). Modus „CPU“ oder „Energiesparen“ schaltet auch die Grafikkarte ab.
-- Versuch „stärkere Formübernahme“ (Stärke 1,0, Kappung 3,5 cm, Gesamtbewegung 6,5 cm) am Bonga-Foto: mittlere Abweichung der 15 Maße 5,82 → 6,58 %, also schlechter (Augenabstand 5,5 → 9,4 %); verworfen, Werte bleiben. Kinnhöhe (17,8 %) bleibt die größte Abweichung und ist durch den Spenderkopf begrenzt. Erkennbarkeit im Spiel: IN-GAME NOT VERIFIED.
+- Versuch „stärkere Formübernahme“ (Stärke 1,0, Kappung 3,5 cm, Gesamtbewegung 6,5 cm) am test photo-Foto: mittlere Abweichung der 15 Maße 5,82 → 6,58 %, also schlechter (Augenabstand 5,5 → 9,4 %); verworfen, Werte bleiben. Kinnhöhe (17,8 %) bleibt die größte Abweichung und ist durch den Spenderkopf begrenzt. Erkennbarkeit im Spiel: IN-GAME NOT VERIFIED.
 - Grafikkarte, zweite Stufe: `gpu_raster.interpolate` (Schwerpunkt-Interpolation der UV-/Normalenwerte) und `gpu_raster.texture_lookup` (bilineare Textur-Abtastung des ganzen Bildes) laufen als Shader auf der RTX 4070; `raster.interpolate` und `Head.render` nehmen sie automatisch, sonst CPU. Gemessen (3D-Ansicht, Bild identisch, mittlerer Unterschied 0,005 Stufen): 1024 px 1,86 → 0,8 s, 1600 px 4,2 → 1,84 s. Die Haarschicht-Mischung (`_blend_hair`) und die Lichtberechnung laufen noch auf der CPU (zusammen etwa 0,4 s bei 1024 px).
 
 ## Phase 33 – Frisuren-Vorschau mit Kategorien, Ladefortschritt, OK (IMPLEMENTED / TESTED, IN-GAME NOT VERIFIED)
@@ -74,7 +74,7 @@
 Checked and found already present, not rebuilt: view buttons (front/back/left/right/top/bottom, 3/4) in the 3D window,
 guided path with one "next" button, side photos recognised by file name.
 Tried and discarded: whole-head auto-smooth (fold guard blocks almost all movement, 0.02 mm mean), removed again.
-Skin tone gate for dark skin (`skintone.py`, DARK_*): no visible change on the Bonga photo; tests stay green; the blotches come from the source photo.
+Skin tone gate for dark skin (`skintone.py`, DARK_*): no visible change on a test photo; tests stay green; the blotches come from the source photo.
 
 ## Likeness number (photo vs built face) — IMPLEMENTED / TESTED (unit tests + 2 cases); not in the UI
 `faceforge/likeness.py`: DINOv2-small (Apache-2.0, local ONNX in cache/models, not shipped) on the grey face area of both pictures,
@@ -97,8 +97,8 @@ A projection onto a head that was not fitted to the person can distort; the head
 CLIP image re-rank 0.796, CLIP text-profile re-rank 0.791. Three of five photos pick the same donor in all variants. No clear gain: stays off.
 `--best-of N` (build several, keep the most alike) is the direct alternative (marek: 0.844 -> 0.876).
 
-## Skin smoothing option (`--skin-smooth 0..1`) — IMPLEMENTED / TESTED (unit + Bonga case); default OFF
-`skintone.smooth_skin`: pulls mid-scale colour/lightness patches of the face skin towards the local average. Bonga (posterised source photo):
+## Skin smoothing option (`--skin-smooth 0..1`) — IMPLEMENTED / TESTED (unit + one posterised photo); default OFF
+`skintone.smooth_skin`: pulls mid-scale colour/lightness patches of the face skin towards the local average. A posterised source photo:
 cheeks/forehead calmer, but the dark-red zones around the eyes stay (outside the skin mask by design) and the measured skin distance to the photo
 gets worse (dE 2 -> 7, likeness 0.76 -> 0.71), because the photo itself is that harsh. Not on by default.
 
@@ -110,3 +110,13 @@ gets worse (dE 2 -> 7, likeness 0.76 -> 0.71), because the photo itself is that 
 in the hair model, but only 5 have a separate beard texture; the others draw the beard from the same `hair_parts_*` atlas as the hair.
 Consequence: "hair of A + beard of B" needs (1) adding meshes to hair_high.fmdl (the writer keeps the file layout, no add-mesh API) and (2) merging
 two texture atlases. Not done: it needs format work that cannot be verified without the game. Available now: donor beard yes/no, beard colour.
+
+## Qualitätsrunde mit Foto-Benchmark (7 Fotos) — IMPLEMENTED / TESTED, IN-GAME NOT VERIFIED
+`tools/benchmark_photos.py` baut jedes Testfoto und schreibt `bericht.html`; die Messwerte bleiben getrennt.
+- Kopfwahl nach Gesichtsform (`--base-match shape`, `faceforge/head_match.py`): kein Gewinn (Gesamteindruck 0,820 → 0,816), **aus**.
+- Vollbart des Spenders nur bei Vollbart im Foto (Wangen dunkel und gekörnt; Schwellen an 7 Fotos eingestellt).
+- Langes helles Haar wird nicht mehr nachgedunkelt.
+- Hautausgleich wirkt nur noch auf die Farbe: Licht/Schatten 0,76 → 0,80, Kontrast 0,70 → 0,77, Haut-dE 1,34 → 1,20.
+- Frisurwahl (best-of) bewertet auch Haarfläche und Haarfarbe: Haar-dE 11,9 → 9,7. Offen: Strähnen/Haarreste bei manchen Spendern erkennt kein Messwert.
+- Oberfläche: Schalter „Beste aus 8 Frisuren“, Fenster „Varianten vergleichen“ mit Hinweisen je Qualität.
+- Nicht gebaut: feinere Haaranalyse (Scheitel, Ansatz, Locken), Bart-Typen/-Länge, vollständige Qualitätsbewertung (Geometrie, Hautstruktur, Bart).

@@ -1000,5 +1000,15 @@
   "eye_rings": "Ublaži kolobarje okoli oči",
   "sfp_blend": "Delež kože s fotografije v odstotkih (100 = popolna zamenjava, manj = mešanje z obstoječo kožo):",
   "skin_fit": "Prilagodi odtenek kože fotografiji",
-  "brow_soften": "Ublaži obrvi"
+  "brow_soften": "Ublaži obrvi",
+  "best_of": "Izberi najboljšo od 8 pričesk (traja dlje)",
+  "variants": "Primerjaj različice",
+  "variants_none": "Različic še ni. Vklopite »Izberi najboljšo od 8 pričesk«, nastavite pričesko na samodejno in znova izdelajte obraz.",
+  "variants_take": "Uporabi to",
+  "variants_likeness": "Splošni vtis {v}",
+  "issue_skin": "Ton kože odstopa",
+  "issue_hair_colour": "Barva las odstopa",
+  "issue_hair_shape": "Oblika pričeske odstopa",
+  "issue_light": "Svetloba in sence odstopajo",
+  "issue_none": "Ni izmerjene jasne razlike"
 }

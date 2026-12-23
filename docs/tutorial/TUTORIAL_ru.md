@@ -78,7 +78,7 @@
 - **Команда в редакторе лиц:** в карточке «Основа» введите ID и название команды и нажмите «Принять» – это относится к отмеченным лицам. В «Поиске игрока» команда стоит рядом с ID; двойной щелчок по столбцу «Команда» открывает «Назначить команду».
 - **Команды и справка в окне 3D:** кнопка «Справка и команды» всегда видна. Введите, например, «кожа теплее», «уши больше», «рот шире», «глаза ближе», «подогнать кожу» или «заменить волосы». «Подогнать автоматически» работает одним щелчком, даже без выбора.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Подогнать тон кожи под фото** / **Смягчить брови** (по умолчанию включены): после сборки тон кожи сверяется с фото и подгоняется, слишком тёмные брови смягчаются.
+- **Сгладить кожу** / **Выровнять тени вокруг глаз** (по умолчанию выключены): для контрастных фото; сглаживают пятна на коже и тёмные круги под глазами.
+- **Борода, волосы, свет:** лицо получает полную бороду донора причёски, только если она есть на самом фото; усы и бородка берутся из фото. Длинные светлые волосы больше не затемняются. Выравнивание кожи сохраняет свет и тени фото.
+- **Выбрать лучшую из 8 причёсок (дольше):** При автоматической причёске программа собирает 8 вариантов (около 4 минут на лицо) и оставляет лучший.
+- **Сравнить варианты** – в редакторе лица: показывает все варианты и что в них отличается от фото. «Взять эту» собирает лицо заново с этой причёской.

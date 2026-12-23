@@ -78,7 +78,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Team in de gezichtseditor:** typ in de kaart „Basis” de team-ID en teamnaam en klik op „Overnemen” – dit geldt voor de gemarkeerde gezichten. In „Speler zoeken” staat het team naast de speler-ID; dubbelklik op de kolom „Team” opent „Team toewijzen”.
 - **Commando’s en hulp in het 3D-venster:** de knop „Hulp en commando’s” is altijd zichtbaar. Typ bijv. „warmere huid”, „grotere oren”, „bredere mond”, „ogen dichterbij”, „huid afstemmen” of „haar wisselen”. „Automatisch aanpassen” werkt met één klik, ook zonder selectie.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Huidtint aan de foto aanpassen** / **Wenkbrauwen verzachten** (standaard aan): na het bouwen wordt de huidtint aan de foto gemeten en aangepast, te donkere wenkbrauwen worden verzacht.
+- **Huid gladstrijken** / **Kringen om de ogen verzachten** (standaard uit): voor contrastrijke foto’s; maakt huidvlekken en donkere kringen rustiger.
+- **Baard, haar, licht:** het gezicht krijgt de volle baard van de kapseldonor alleen als de foto er zelf een toont; snor en kinbaard komen uit de foto. Lang licht haar wordt niet meer donker gemaakt. Het egaliseren van de huid behoudt het licht en de schaduw van de foto.
+- **Kies het beste van 8 kapsels (duurt langer):** Met automatisch kapsel bouwt de tool 8 varianten (ongeveer 4 minuten per gezicht) en houdt de beste.
+- **Varianten vergelijken** – in de gezichtseditor: toont alle varianten met wat afwijkt van de foto. “Deze gebruiken” bouwt het gezicht opnieuw met dat kapsel.

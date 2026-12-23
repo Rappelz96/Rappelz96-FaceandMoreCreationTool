@@ -78,7 +78,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Equipo en el editor de caras:** en la tarjeta «Base» escribe el ID y el nombre del equipo y pulsa «Aceptar»: vale para las caras marcadas. En «Buscar jugador» el equipo está junto al ID; doble clic en la columna «Equipo» abre «Asignar equipo».
 - **Comandos y ayuda en la ventana 3D:** el botón «Ayuda y comandos» está siempre visible. Escribe p. ej. «piel más cálida», «orejas más grandes», «boca más ancha», «ojos más juntos», «igualar piel» o «cambiar pelo». «Ajustar automáticamente» funciona con un clic, también sin selección.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Ajustar el tono de piel a la foto** / **Suavizar las cejas** (activado por defecto): tras la creación, el tono de piel se mide con la foto y se ajusta, y las cejas demasiado oscuras se suavizan.
+- **Suavizar la piel** / **Igualar ojeras** (desactivado por defecto): para fotos muy contrastadas; suaviza las manchas de la piel y las ojeras oscuras.
+- **Barba, pelo, luz:** la cara solo recibe la barba completa del donante si la foto muestra una; el bigote y la perilla vienen de la foto. El pelo claro y largo ya no se oscurece. Al igualar la piel se conservan la luz y las sombras de la foto.
+- **Elegir el mejor de 8 peinados (tarda más):** Con peinado automático la herramienta crea 8 variantes (unos 4 minutos por cara) y se queda con la mejor.
+- **Comparar variantes** – en el editor de caras: muestra todas las variantes con notas sobre lo que difiere de la foto. «Usar esta» vuelve a crear la cara con ese peinado.

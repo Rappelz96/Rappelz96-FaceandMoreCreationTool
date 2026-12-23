@@ -78,7 +78,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Équipe dans l’éditeur de visages :** dans la carte « Base », saisissez l’ID et le nom de l’équipe puis cliquez sur « Prendre » – cela s’applique aux visages sélectionnés. Dans « Chercher un joueur », l’équipe est à côté de l’ID ; un double-clic sur la colonne « Équipe » ouvre « Attribuer une équipe ».
 - **Commandes et aide dans la fenêtre 3D :** le bouton « Aide et commandes » est toujours visible. Tapez par ex. « peau plus chaude », « oreilles plus grandes », « bouche plus large », « yeux plus proches », « accorder la peau » ou « changer les cheveux ». « Ajuster automatiquement » fonctionne en un clic, même sans sélection.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Ajuster le teint à la photo** / **Atténuer les sourcils** (activé par défaut) : après la création, le teint est mesuré par rapport à la photo et ajusté, les sourcils trop foncés sont adoucis.
+- **Lisser la peau** / **Atténuer les cernes** (désactivé par défaut) : pour les photos très contrastées ; lisse les taches de la peau et les cernes foncés.
+- **Barbe, cheveux, lumière :** le visage ne reçoit la barbe complète du donneur que si la photo en montre une ; moustache et bouc viennent de la photo. Les longs cheveux clairs ne sont plus assombris. L’harmonisation du teint conserve la lumière et les ombres de la photo.
+- **Choisir la meilleure de 8 coiffures (plus long):** Avec la coiffure automatique, l’outil crée 8 variantes (environ 4 minutes par visage) et garde la meilleure.
+- **Comparer les variantes** – dans l’éditeur de visage : montre toutes les variantes avec ce qui diffère de la photo. « Prendre celle-ci » recrée le visage avec cette coiffure.

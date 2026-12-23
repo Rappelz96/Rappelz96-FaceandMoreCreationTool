@@ -1000,5 +1000,15 @@
   "eye_rings": "Attenua le occhiaie",
   "sfp_blend": "Quota di pelle dalla foto in percentuale (100 = sostituisci del tutto, meno = mescola con la pelle attuale):",
   "skin_fit": "Adatta il tono della pelle alla foto",
-  "brow_soften": "Attenua le sopracciglia"
+  "brow_soften": "Attenua le sopracciglia",
+  "best_of": "Scegli la migliore di 8 acconciature (più lento)",
+  "variants": "Confronta le varianti",
+  "variants_none": "Ancora nessuna variante. Attiva «Scegli la migliore di 8 acconciature», imposta l’acconciatura su automatico e ricrea il volto.",
+  "variants_take": "Usa questa",
+  "variants_likeness": "Impressione generale {v}",
+  "issue_skin": "Il tono della pelle differisce",
+  "issue_hair_colour": "Il colore dei capelli differisce",
+  "issue_hair_shape": "La forma dell’acconciatura differisce",
+  "issue_light": "Luce e ombre differiscono",
+  "issue_none": "Nessuna differenza netta misurata"
 }

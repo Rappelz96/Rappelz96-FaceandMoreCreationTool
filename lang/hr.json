@@ -1000,5 +1000,15 @@
   "eye_rings": "Ublaži kolutove oko očiju",
   "sfp_blend": "Udio kože s fotografije u postocima (100 = potpuna zamjena, manje = miješanje s postojećom kožom):",
   "skin_fit": "Prilagodi ton kože fotografiji",
-  "brow_soften": "Ublaži obrve"
+  "brow_soften": "Ublaži obrve",
+  "best_of": "Odaberi najbolju od 8 frizura (traje dulje)",
+  "variants": "Usporedi varijante",
+  "variants_none": "Još nema varijanti. Uključite „Odaberi najbolju od 8 frizura“, postavite frizuru na automatski i ponovno izradite lice.",
+  "variants_take": "Uzmi ovu",
+  "variants_likeness": "Ukupni dojam {v}",
+  "issue_skin": "Ton kože odstupa",
+  "issue_hair_colour": "Boja kose odstupa",
+  "issue_hair_shape": "Oblik frizure odstupa",
+  "issue_light": "Svjetlo i sjene odstupaju",
+  "issue_none": "Nije izmjereno jasno odstupanje"
 }

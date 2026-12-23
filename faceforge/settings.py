@@ -31,6 +31,7 @@ DEFAULTS = {
     'skin_even': True,
     'skin_smooth': False,
     'eye_rings': False,
+    'best_of': False,
     'skin_fit': True,
     'brow_soften': True,
     'render_result': True,

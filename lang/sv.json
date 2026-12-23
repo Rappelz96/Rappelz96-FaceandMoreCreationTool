@@ -1000,5 +1000,15 @@
   "eye_rings": "Jämna ut ringar runt ögonen",
   "sfp_blend": "Andel hud från fotot i procent (100 = ersätt helt, mindre = blanda med nuvarande hud):",
   "skin_fit": "Anpassa hudtonen till fotot",
-  "brow_soften": "Dämpa ögonbryn"
+  "brow_soften": "Dämpa ögonbryn",
+  "best_of": "Välj den bästa av 8 frisyrer (tar längre tid)",
+  "variants": "Jämför varianter",
+  "variants_none": "Inga varianter än. Slå på ”Välj den bästa av 8 frisyrer”, ställ frisyren på automatisk och bygg ansiktet igen.",
+  "variants_take": "Använd denna",
+  "variants_likeness": "Helhetsintryck {v}",
+  "issue_skin": "Hudtonen avviker",
+  "issue_hair_colour": "Hårfärgen avviker",
+  "issue_hair_shape": "Frisyrens form avviker",
+  "issue_light": "Ljus och skugga avviker",
+  "issue_none": "Ingen tydlig avvikelse uppmätt"
 }

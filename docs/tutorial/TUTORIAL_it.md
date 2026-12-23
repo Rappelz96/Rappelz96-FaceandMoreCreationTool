@@ -78,7 +78,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Squadra nell’editor dei volti:** nella scheda «Base» scrivi ID e nome della squadra e fai clic su «Applica» – vale per i volti selezionati. In «Cerca giocatore» la squadra è accanto all’ID; doppio clic sulla colonna «Squadra» apre «Assegna squadra».
 - **Comandi e aiuto nella finestra 3D:** il pulsante «Aiuto e comandi» è sempre visibile. Scrivi ad es. «pelle più calda», «orecchie più grandi», «bocca più larga», «occhi più vicini», «abbina pelle» o «cambia capelli». «Adatta automaticamente» funziona con un clic, anche senza selezione.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Adatta il tono della pelle alla foto** / **Attenua le sopracciglia** (attivo per impostazione): dopo la creazione il tono della pelle viene misurato sulla foto e corretto, le sopracciglia troppo scure vengono attenuate.
+- **Leviga la pelle** / **Attenua le occhiaie** (disattivato per impostazione): per foto molto contrastate; leviga le macchie della pelle e le occhiaie scure.
+- **Barba, capelli, luce:** il volto riceve la barba piena del donatore solo se la foto ne mostra una; baffi e pizzetto vengono dalla foto. I capelli lunghi e chiari non vengono più scuriti. L’uniformazione della pelle conserva luci e ombre della foto.
+- **Scegli la migliore di 8 acconciature (più lento):** Con l’acconciatura automatica lo strumento crea 8 varianti (circa 4 minuti a volto) e tiene la migliore.
+- **Confronta le varianti** – nell’editor del volto: mostra tutte le varianti con ciò che differisce dalla foto. «Usa questa» ricrea il volto con quell’acconciatura.

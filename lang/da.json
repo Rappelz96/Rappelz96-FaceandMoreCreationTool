@@ -1000,5 +1000,15 @@
   "eye_rings": "Udjævn ringe om øjnene",
   "sfp_blend": "Andel af hud fra fotoet i procent (100 = erstat helt, mindre = bland med den nuværende hud):",
   "skin_fit": "Tilpas hudtone til fotoet",
-  "brow_soften": "Dæmp øjenbryn"
+  "brow_soften": "Dæmp øjenbryn",
+  "best_of": "Vælg den bedste af 8 frisurer (tager længere tid)",
+  "variants": "Sammenlign varianter",
+  "variants_none": "Ingen varianter endnu. Slå \"Vælg den bedste af 8 frisurer\" til, sæt håret til automatisk og byg ansigtet igen.",
+  "variants_take": "Brug denne",
+  "variants_likeness": "Helhedsindtryk {v}",
+  "issue_skin": "Hudtonen afviger",
+  "issue_hair_colour": "Hårfarven afviger",
+  "issue_hair_shape": "Frisurens form afviger",
+  "issue_light": "Lys og skygge afviger",
+  "issue_none": "Ingen tydelig afvigelse målt"
 }

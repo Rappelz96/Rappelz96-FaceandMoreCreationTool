@@ -78,7 +78,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Joukkue kasvoeditorissa:** „Perusta“-kortissa kirjoita joukkueen tunnus ja nimi ja napsauta „Ota käyttöön“ – koskee valittuja kasvoja. „Etsi pelaaja“ -ikkunassa joukkue on pelaajan tunnuksen vieressä; kaksoisnapsautus „Joukkue“-sarakkeessa avaa „Anna joukkue“.
 - **Komennot ja ohje 3D-ikkunassa:** „Ohje ja komennot“ -painike näkyy aina. Kirjoita esim. „lämpimämpi iho“, „isommat korvat“, „leveämpi suu“, „silmät lähemmäs“, „sovita iho“ tai „vaihda hiukset“. „Sovita automaattisesti“ toimii yhdellä napsautuksella ilman valintaakin.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Sovita ihonsävy valokuvaan** / **Pehmennä kulmakarvoja** (oletuksena päällä): rakentamisen jälkeen ihon sävy mitataan kuvaa vasten ja säädetään, ja liian tummia kulmia pehmennetään.
+- **Tasoita ihoa** / **Tasoita silmänympäryksiä** (oletuksena pois): kontrastikkaille kuville; tasoittaa ihon läiskiä ja tummia silmänalusia.
+- **Parta, hiukset, valo:** kasvot saavat kampauksen luovuttajan täysparran vain, jos kuvassa itsessään on sellainen; viikset ja leukaparta tulevat kuvasta. Pitkiä vaaleita hiuksia ei enää tummenneta. Ihon tasoitus säilyttää kuvan valon ja varjot.
+- **Valitse paras 8 kampauksesta (kestää kauemmin):** Automaattisella kampauksella työkalu rakentaa 8 vaihtoehtoa (noin 4 minuuttia kasvoja kohti) ja pitää parhaan.
+- **Vertaa vaihtoehtoja** – kasvoeditorissa: näyttää kaikki vaihtoehdot ja huomautukset siitä, mikä poikkeaa kuvasta. ”Käytä tätä” rakentaa kasvot uudelleen sillä kampauksella.

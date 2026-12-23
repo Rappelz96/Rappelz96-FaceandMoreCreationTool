@@ -1000,5 +1000,15 @@
   "eye_rings": "Atténuer les cernes",
   "sfp_blend": "Part de la peau issue de la photo en pourcentage (100 = remplacer entièrement, moins = mélanger à la peau actuelle) :",
   "skin_fit": "Ajuster le teint à la photo",
-  "brow_soften": "Atténuer les sourcils"
+  "brow_soften": "Atténuer les sourcils",
+  "best_of": "Choisir la meilleure de 8 coiffures (plus long)",
+  "variants": "Comparer les variantes",
+  "variants_none": "Pas encore de variantes. Activez « Choisir la meilleure de 8 coiffures », mettez la coiffure sur automatique et recréez le visage.",
+  "variants_take": "Prendre celle-ci",
+  "variants_likeness": "Impression générale {v}",
+  "issue_skin": "Le teint diffère",
+  "issue_hair_colour": "La couleur des cheveux diffère",
+  "issue_hair_shape": "La forme de la coiffure diffère",
+  "issue_light": "La lumière et les ombres diffèrent",
+  "issue_none": "Aucun écart net mesuré"
 }

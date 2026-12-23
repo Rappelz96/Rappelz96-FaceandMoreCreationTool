@@ -728,6 +728,13 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
             'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
             'base_suggestions': [os.path.basename(d) for d in bases], 'base_dirs': bases, 'adjust': {}}
+    if os.path.exists(info_p):                      # a rebuild keeps the variants of the same photo
+        try:
+            old = json.load(open(info_p, encoding='utf-8'))
+            if old.get('photo') == info['photo'] and old.get('variants'):
+                info['variants'] = old['variants']
+        except (OSError, ValueError):
+            pass
     json.dump(info, open(info_p, 'w', encoding='utf-8'), indent=1)
     if extras:
         from faceforge.exports import write_miniface
@@ -807,14 +814,28 @@ def _yaw(deg):
 
 def choice_score(info):
     """Which of several builds to keep: the look of the face (DINOv2, brows to chin) and of the hair, which that
-    number does not see.  None without the DINOv2 number."""
-    value = info.get('likeness')
+    number does not see.  The DINOv2 model is not part of the download: without it the hair alone decides.
+    None when nothing could be measured."""
+    value, m = info.get('likeness'), info.get('measures') or {}
     if value is None:
-        return None
-    m = info.get('measures') or {}
+        if m.get('hair_overlap') is None and m.get('hair') is None:
+            return None
+        value = 0.0
     overlap, colour = m.get('hair_overlap'), m.get('hair')
     return (value + HAIR_SHAPE_WEIGHT * (overlap if overlap is not None else 0.0)
             - HAIR_COLOUR_WEIGHT * min(colour if colour is not None else 40.0, 40.0))
+
+
+def variant(info, out_root, pid, variants_dir):
+    """One built variant for the comparison window: its numbers and a copy of its preview."""
+    donor = info.get('hair', '')
+    picture = os.path.join(variants_dir, os.path.basename(donor) + '.png')
+    preview = os.path.join(out_root, pid + '_vorschau.png')
+    if not os.path.isfile(preview):
+        return None
+    shutil.copy2(preview, picture)
+    return {'hair': donor, 'preview': os.path.abspath(picture), 'score': choice_score(info),
+            'likeness': info.get('likeness'), 'measures': info.get('measures')}
 
 
 def keep_best(a, run):
@@ -826,7 +847,7 @@ def keep_best(a, run):
     info = json.load(open(info_p, encoding='utf-8'))
     best, best_dir = choice_score(info), info.get('hair', '')
     if best is None:
-        print('Beste Frisur: keine Ähnlichkeitszahl (DINOv2-Modell fehlt), Ergebnis bleibt', flush=True)
+        print('Beste Frisur: nichts messbar, Ergebnis bleibt', flush=True)
         return
     others = [d for d in info.get('suggestion_dirs', []) if os.path.normcase(os.path.abspath(d)) != os.path.normcase(best_dir)]
     if getattr(a, 'beard_search', False):
@@ -847,6 +868,10 @@ def keep_best(a, run):
             return
         others = keep
         best, best_dir = None, ''
+    variants_dir = os.path.join(a.out, '_varianten', a.id)
+    shutil.rmtree(variants_dir, ignore_errors=True)
+    os.makedirs(variants_dir)
+    variants = [variant(info, a.out, a.id, variants_dir)]
     if best is not None:
         print(f'Beste Frisur: erste Wahl {os.path.basename(best_dir)}, Bewertung {best:.3f}', flush=True)
     for donor in others[:max(0, a.best_of - (0 if getattr(a, 'beard_search', False) else 1))]:
@@ -855,6 +880,7 @@ def keep_best(a, run):
                 run(tmp, donor, True, 'yes' if getattr(a, 'beard_search', False) else None)
                 built = json.load(open(os.path.join(tmp, a.id + '_info.json'), encoding='utf-8'))
                 value = choice_score(built)
+                variants.append(variant(built, tmp, a.id, variants_dir))
             except (Exception, SystemExit) as error:
                 print(f'Beste Frisur: {os.path.basename(donor)} übersprungen ({error})', flush=True)
                 continue
@@ -863,6 +889,9 @@ def keep_best(a, run):
                 best, best_dir = value, donor
                 shutil.rmtree(os.path.join(a.out, a.id), ignore_errors=True)
                 shutil.copytree(tmp, a.out, dirs_exist_ok=True)
+    info = json.load(open(info_p, encoding='utf-8'))
+    info['variants'] = sorted((v for v in variants if v), key=lambda v: -(v['score'] or 0))
+    json.dump(info, open(info_p, 'w', encoding='utf-8'), indent=1)
     if best is not None:
         print(f'Beste Frisur: gewählt {os.path.basename(best_dir)} ({best:.3f})', flush=True)
 

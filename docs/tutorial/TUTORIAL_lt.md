@@ -78,7 +78,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Komanda veidų redaktoriuje:** kortelėje „Pagrindas“ įrašyk komandos ID ir pavadinimą ir spustelėk „Priimti“ – galioja pažymėtiems veidams. Lange „Ieškoti žaidėjo“ komanda yra šalia žaidėjo ID; dukart spustelėjus stulpelį „Komanda“ atsidaro „Priskirti komandą“.
 - **Komandos ir pagalba 3D lange:** mygtukas „Pagalba ir komandos“ visada matomas. Įrašyk pvz. „šiltesnė oda“, „didesnės ausys“, „platesnė burna“, „akys arčiau“, „suderinti odą“ arba „keisti plaukus“. „Pritaikyti automatiškai“ veikia vienu spustelėjimu ir be pasirinkimo.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Pritaikyti odos toną nuotraukai** / **Sušvelninti antakius** (numatytai įjungta): sukūrus odos atspalvis pamatuojamas pagal nuotrauką ir pritaikomas, per tamsūs antakiai sušvelninami.
+- **Sulyginti odą** / **Sulyginti paakius** (numatytai išjungta): kontrastingoms nuotraukoms; išlygina odos dėmes ir tamsius ratilus po akimis.
+- **Barzda, plaukai, šviesa:** veidas gauna donoro pilną barzdą tik tada, kai ją rodo pati nuotrauka; ūsai ir smakro barzdelė paimami iš nuotraukos. Ilgi šviesūs plaukai nebetamsinami. Lyginant odą išlieka nuotraukos šviesa ir šešėliai.
+- **Rinktis geriausią iš 8 šukuosenų (trunka ilgiau):** Su automatine šukuosena įrankis sukuria 8 variantus (apie 4 minutes veidui) ir palieka geriausią.
+- **Palyginti variantus** – veido redaktoriuje: rodo visus variantus su pastabomis, kas skiriasi nuo nuotraukos. „Naudoti šį“ sukuria veidą iš naujo su ta šukuosena.

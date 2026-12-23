@@ -531,5 +531,15 @@
   "eye_rings": "Even out eye rings",
   "sfp_blend": "Share of the photo skin in percent (100 = replace fully, less = mixed with the current skin):",
   "skin_fit": "Fit skin tone to the photo",
-  "brow_soften": "Soften brows"
+  "brow_soften": "Soften brows",
+  "best_of": "Pick the best of 8 hairstyles (takes longer)",
+  "variants": "Compare variants",
+  "variants_none": "No variants yet. Switch on \"Pick the best of 8 hairstyles\", set the hair to automatic and build the face again.",
+  "variants_take": "Use this one",
+  "variants_likeness": "Overall look {v}",
+  "issue_skin": "Skin tone differs",
+  "issue_hair_colour": "Hair colour differs",
+  "issue_hair_shape": "Hair shape differs",
+  "issue_light": "Light and shadow differ",
+  "issue_none": "No clear difference measured"
 }

@@ -78,7 +78,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Komanda seju redaktorā:** kartītē „Pamats“ ieraksti komandas ID un nosaukumu un noklikšķini „Pārņemt“ – attiecas uz atzīmētajām sejām. Logā „Meklēt spēlētāju“ komanda ir blakus spēlētāja ID; dubultklikšķis uz kolonnas „Komanda“ atver „Piešķirt komandu“.
 - **Komandas un palīdzība 3D logā:** poga „Palīdzība un komandas“ vienmēr ir redzama. Ieraksti, piemēram, „siltāka āda“, „lielākas ausis“, „platāka mute“, „acis tuvāk“, „saskaņot ādu“ vai „mainīt matus“. „Pielāgot automātiski“ darbojas ar vienu klikšķi arī bez atlases.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Pielāgot ādas toni fotogrāfijai** / **Mīkstināt uzacis** (pēc noklusējuma ieslēgts): pēc izveides ādas tonis tiek izmērīts pēc foto un pielāgots, pārāk tumšas uzacis tiek mīkstinātas.
+- **Izlīdzināt ādu** / **Izlīdzināt acu apvidu** (pēc noklusējuma izslēgts): kontrastainiem foto; nogludina ādas plankumus un tumšos lokus zem acīm.
+- **Bārda, mati, gaisma:** seja saņem donora pilno bārdu tikai tad, ja tā redzama pašā foto; ūsas un zoda bārdiņa nāk no foto. Gari gaiši mati vairs netiek aptumšoti. Izlīdzinot ādu, saglabājas foto gaisma un ēnas.
+- **Izvēlēties labāko no 8 frizūrām (aizņem ilgāk):** Ar automātisku frizūru rīks izveido 8 variantus (apmēram 4 minūtes vienai sejai) un patur labāko.
+- **Salīdzināt variantus** – sejas redaktorā: parāda visus variantus ar piezīmēm, kas atšķiras no foto. “Izmantot šo” izveido seju no jauna ar šo frizūru.

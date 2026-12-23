@@ -149,6 +149,19 @@ def compare(photo_rgb, photo_landmarks, face_rgb, face_landmarks):
     return out
 
 
+def issues(measures):
+    """What clearly does not match the photo, as keys issue_<name> (empty: nothing found).  Each quality is
+    judged on its own, so a good number cannot hide a bad one."""
+    m = measures or {}
+    found = []
+    for key, name, limit, too_high in (('skin', 'skin', 6, True), ('hair', 'hair_colour', 16, True),
+                                       ('hair_overlap', 'hair_shape', 0.35, False), ('shading', 'light', 0.6, False)):
+        value = m.get(key)
+        if value is not None and (value > limit if too_high else value < limit):
+            found.append('issue_' + name)
+    return found
+
+
 def grade(value, good, fair):
     return '?' if value is None else ('gut' if value <= good else 'mittel' if value <= fair else 'weit')
 

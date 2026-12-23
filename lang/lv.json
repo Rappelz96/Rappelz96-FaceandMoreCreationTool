@@ -1000,5 +1000,15 @@
   "eye_rings": "Izlīdzināt acu apvidu",
   "sfp_blend": "Fotogrāfijas ādas daļa procentos (100 = aizstāt pilnībā, mazāk = sajaukt ar esošo ādu):",
   "skin_fit": "Pielāgot ādas toni fotogrāfijai",
-  "brow_soften": "Mīkstināt uzacis"
+  "brow_soften": "Mīkstināt uzacis",
+  "best_of": "Izvēlēties labāko no 8 frizūrām (aizņem ilgāk)",
+  "variants": "Salīdzināt variantus",
+  "variants_none": "Variantu vēl nav. Ieslēdziet „Izvēlēties labāko no 8 frizūrām“, iestatiet frizūru uz automātisku un izveidojiet seju vēlreiz.",
+  "variants_take": "Izmantot šo",
+  "variants_likeness": "Kopējais iespaids {v}",
+  "issue_skin": "Ādas tonis atšķiras",
+  "issue_hair_colour": "Matu krāsa atšķiras",
+  "issue_hair_shape": "Frizūras forma atšķiras",
+  "issue_light": "Gaisma un ēnas atšķiras",
+  "issue_none": "Skaidra atšķirība nav izmērīta"
 }

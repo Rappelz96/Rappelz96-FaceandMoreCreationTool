@@ -78,7 +78,7 @@
 - **Ομάδα στον επεξεργαστή προσώπων:** στην κάρτα «Βάση» γράψε το ID και το όνομα ομάδας και πάτησε «Εντάξει» – ισχύει για τα επιλεγμένα πρόσωπα. Στην «Αναζήτηση παίκτη» η ομάδα είναι δίπλα στο ID· διπλό κλικ στη στήλη «Ομάδα» ανοίγει το «Ανάθεση ομάδας».
 - **Εντολές και βοήθεια στο παράθυρο 3D:** το κουμπί «Βοήθεια και εντολές» φαίνεται πάντα. Γράψε π.χ. «πιο ζεστό δέρμα», «μεγαλύτερα αυτιά», «πιο πλατύ στόμα», «μάτια πιο κοντά», «ταίριαξε δέρμα» ή «αλλαγή μαλλιών». Η «Αυτόματη προσαρμογή» δουλεύει με ένα κλικ.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Προσαρμογή τόνου δέρματος στη φωτογραφία** / **Μείωση έντασης φρυδιών** (ενεργά από προεπιλογή): μετά τη δημιουργία ο τόνος του δέρματος μετριέται με βάση τη φωτογραφία και προσαρμόζεται, ενώ τα πολύ σκούρα φρύδια μαλακώνουν.
+- **Εξομάλυνση δέρματος** / **Εξισορρόπηση κύκλων ματιών** (ανενεργά από προεπιλογή): για φωτογραφίες με έντονη αντίθεση· εξομαλύνει κηλίδες στο δέρμα και μαύρους κύκλους.
+- **Γένια, μαλλιά, φως:** το πρόσωπο παίρνει τα πλήρη γένια του δότη μόνο όταν τα δείχνει η ίδια η φωτογραφία· μουστάκι και μούσι προέρχονται από τη φωτογραφία. Τα μακριά ανοιχτόχρωμα μαλλιά δεν σκουραίνουν πια. Η εξομάλυνση του δέρματος διατηρεί το φως και τις σκιές της φωτογραφίας.
+- **Επιλογή του καλύτερου από 8 χτενίσματα (πιο αργό):** Με αυτόματο χτένισμα το εργαλείο δημιουργεί 8 παραλλαγές (περίπου 4 λεπτά ανά πρόσωπο) και κρατά την καλύτερη.
+- **Σύγκριση παραλλαγών** – στον επεξεργαστή προσώπου: δείχνει όλες τις παραλλαγές με σημειώσεις για ό,τι διαφέρει από τη φωτογραφία. Το «Χρήση αυτού» ξαναδημιουργεί το πρόσωπο με αυτό το χτένισμα.

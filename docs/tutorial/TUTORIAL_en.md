@@ -157,7 +157,7 @@ Please report feedback and bugs as an issue on GitHub.
 - **Team in the Face Editor:** in the "Base" card type the team ID and team name and click "Take" – it applies to the marked faces. In "Find player" the team sits next to the player ID; double-clicking the "Team" column opens "Assign team".
 - **Commands and help in the 3D window:** the "Help and commands" button is always visible. Type e.g. "warmer skin", "bigger ears", "wider mouth", "eyes closer", "match skin" or "swap hair". "Fit automatically" works with one click, also without a selection.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -167,3 +167,8 @@ Please report feedback and bugs as an issue on GitHub.
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Fit skin tone to the photo** / **Soften brows** (on by default): after the build the skin tone is measured against the photo and adjusted, brows that are too dark are softened.
+- **Smooth skin patches** / **Even out eye rings** (off by default): for high-contrast photos; smooths skin patches and evens out dark eye rings.
+- **Beard, hair, light:** your face gets the hair donor’s full beard only when the photo itself shows one; moustache and chin beard come from the photo. Long light hair is no longer darkened. Evening the skin tone now keeps the photo’s light and shadow.
+- **Pick the best of 8 hairstyles (takes longer):** With automatic hair the tool builds 8 variants (about 4 minutes per face) and keeps the best match.
+- **Compare variants** – in the Face Editor: shows all variants with notes on what differs from the photo. “Use this one” rebuilds the face with that hairstyle.

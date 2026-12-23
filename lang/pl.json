@@ -1000,5 +1000,15 @@
   "eye_rings": "Wyrównaj cienie wokół oczu",
   "sfp_blend": "Udział skóry ze zdjęcia w procentach (100 = pełna wymiana, mniej = mieszanie z obecną skórą):",
   "skin_fit": "Dopasuj odcień skóry do zdjęcia",
-  "brow_soften": "Złagodź brwi"
+  "brow_soften": "Złagodź brwi",
+  "best_of": "Wybierz najlepszą z 8 fryzur (trwa dłużej)",
+  "variants": "Porównaj warianty",
+  "variants_none": "Nie ma jeszcze wariantów. Włącz „Wybierz najlepszą z 8 fryzur”, ustaw fryzurę na automatyczną i zbuduj twarz ponownie.",
+  "variants_take": "Użyj tej",
+  "variants_likeness": "Ogólne wrażenie {v}",
+  "issue_skin": "Odcień skóry się różni",
+  "issue_hair_colour": "Kolor włosów się różni",
+  "issue_hair_shape": "Kształt fryzury się różni",
+  "issue_light": "Światło i cienie się różnią",
+  "issue_none": "Nie zmierzono wyraźnej różnicy"
 }

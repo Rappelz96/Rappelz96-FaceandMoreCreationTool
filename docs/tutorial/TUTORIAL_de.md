@@ -157,7 +157,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Team im Face-Editor:** In der Karte „Grundlage“ tippst du Team-ID und Team-Name und klickst „Übernehmen“ – das gilt für die markierten Faces. Im Fenster „Spieler suchen“ steht das Team neben der Spieler-ID; Doppelklick auf die Spalte „Team“ öffnet „Team zuweisen“.
 - **Befehle und Hilfe im 3D-Fenster:** Der Knopf „Hilfe und Befehle“ ist immer sichtbar. Du kannst z. B. „Haut wärmer“, „Ohren größer“, „Mund breiter“, „Augen näher“, „Haut angleichen“ oder „Haar tauschen“ eintippen. „Automatisch anpassen“ funktioniert mit einem Klick, auch ohne Auswahl.
 
-## 17. Neu in Version 0.70 (in Arbeit)
+## 17. Neu in Version 0.70
 
 - **Ebenen-Studio:** Mit den Knöpfen ↶ und ↷ (oder Strg+Z / Strg+Y) machst du Änderungen rückgängig und stellst sie wieder her; ▲ und ▼ ändern die Reihenfolge der Ebenen.
 - **UV-Ansicht:** Das Häkchen „UV“ legt die Dreiecke des Kopfmodells über die Textur, so siehst du, wo ein Tattoo oder eine Narbe auf dem Kopf landet. Unter der Liste stehen Größe, Format und Mip-Stufen der Textur.
@@ -167,3 +167,8 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Blender starten (Blender ▶):** Neben dem Blender-Export startet der Knopf Blender. Er nimmt den gespeicherten Pfad oder eine Standard-Installation, sonst wählst du einmal die blender.exe. Es wird nur das Programm gestartet; dein Face wird dabei nicht verändert.
 - **Schrift-Ebene (Aa):** Im Ebenen-Studio erzeugt der Knopf „Aa“ aus einem Text (Name, Spruch) eine Tattoo-Ebene. Position, Größe, Drehung und Deckkraft stellst du wie bei jeder PNG-Ebene ein.
 - **Haut aus Foto (Face-Editor):** Der Knopf „Haut aus Foto …“ baut die Haut des geöffneten Faces aus einem Foto neu und schreibt sie in eine Kopie (neuer oder leerer Ordner). Kopfform, Frisur und Augen bleiben, das Original wird nicht verändert. Danach siehst du den Hautabstand zum Foto vorher und nachher.
+- **Hautton ans Foto anpassen** / **Brauen abschwächen** (Standard an): Der Hautton wird nach dem Bau am Foto gemessen und angepasst, zu dunkle Brauen werden abgeschwächt.
+- **Haut glätten** / **Augenringe ausgleichen** (Standard aus): für kontrastreiche Fotos; glättet Hautflecken und gleicht dunkle Augenringe aus.
+- **Bart, Haar, Licht:** Den Vollbart des Frisurenspenders bekommt dein Face nur, wenn das Foto selbst einen zeigt; Oberlippen- und Kinnbart kommen aus dem Foto. Langes helles Haar wird nicht mehr dunkel gefärbt. Licht und Schatten des Fotos bleiben beim Hautausgleich erhalten.
+- **Beste aus 8 Frisuren wählen (dauert länger):** Bei automatischer Frisur baut das Tool 8 Varianten (etwa 4 Minuten je Face) und behält die passendste.
+- **Varianten vergleichen** – im Face-Editor: zeigt alle Varianten mit Hinweisen, was vom Foto abweicht. „Diese nehmen“ baut das Face mit dieser Frisur neu.

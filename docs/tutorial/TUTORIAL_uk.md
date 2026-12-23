@@ -78,7 +78,7 @@
 - **Команда в редакторі облич:** у картці «Основа» введіть ID і назву команди та натисніть «Прийняти» – це стосується позначених облич. У «Пошуку гравця» команда стоїть поруч з ID; подвійний клік по стовпцю «Команда» відкриває «Призначити команду».
 - **Команди і довідка у вікні 3D:** кнопка «Довідка і команди» завжди видна. Введіть, наприклад, «шкіра тепліша», «вуха більші», «рот ширший», «очі ближче», «підігнати шкіру» або «замінити волосся». «Підігнати автоматично» працює одним кліком, навіть без вибору.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Підігнати тон шкіри під фото** / **Пом’якшити брови** (типово ввімкнено): після збирання тон шкіри звіряється з фото й підганяється, надто темні брови пом’якшуються.
+- **Згладити шкіру** / **Вирівняти тіні навколо очей** (типово вимкнено): для контрастних фото; згладжують плями на шкірі й темні кола під очима.
+- **Борода, волосся, світло:** обличчя отримує повну бороду донора зачіски, лише якщо її видно на самому фото; вуса й борідка беруться з фото. Довге світле волосся більше не затемнюється. Вирівнювання шкіри зберігає світло й тіні фото.
+- **Вибрати найкращу з 8 зачісок (довше):** За автоматичної зачіски програма збирає 8 варіантів (близько 4 хвилин на обличчя) і лишає найкращий.
+- **Порівняти варіанти** – у редакторі обличчя: показує всі варіанти й що в них відрізняється від фото. «Взяти цю» збирає обличчя знову з цією зачіскою.

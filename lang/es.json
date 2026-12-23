@@ -1000,5 +1000,15 @@
   "eye_rings": "Igualar ojeras",
   "sfp_blend": "Porcentaje de piel de la foto (100 = sustituir del todo, menos = mezclar con la piel actual):",
   "skin_fit": "Ajustar el tono de piel a la foto",
-  "brow_soften": "Suavizar las cejas"
+  "brow_soften": "Suavizar las cejas",
+  "best_of": "Elegir el mejor de 8 peinados (tarda más)",
+  "variants": "Comparar variantes",
+  "variants_none": "Aún no hay variantes. Activa «Elegir el mejor de 8 peinados», pon el peinado en automático y vuelve a crear la cara.",
+  "variants_take": "Usar esta",
+  "variants_likeness": "Impresión general {v}",
+  "issue_skin": "El tono de piel difiere",
+  "issue_hair_colour": "El color del pelo difiere",
+  "issue_hair_shape": "La forma del peinado difiere",
+  "issue_light": "La luz y las sombras difieren",
+  "issue_none": "No se midió ninguna diferencia clara"
 }

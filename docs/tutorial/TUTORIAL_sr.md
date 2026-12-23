@@ -78,7 +78,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Tim u uređivaču lica:** u kartici „Osnova“ upiši ID i naziv tima i klikni „Preuzmi“ – važi za označena lica. U „Traži igrača“ tim je pored ID-a igrača; dvoklik na kolonu „Tim“ otvara „Dodeli tim“.
 - **Komande i pomoć u 3D prozoru:** dugme „Pomoć i komande“ je uvek vidljivo. Upiši npr. „toplija koža“, „veće uši“, „šira usta“, „oči bliže“, „uskladi kožu“ ili „zameni kosu“. „Prilagodi automatski“ radi jednim klikom, i bez izbora.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Prilagodi ton kože fotografiji** / **Ublaži obrve** (подразумевано укључено): после израде тон коже се мери према фотографији и прилагођава, а претамне обрве се ублажавају.
+- **Zagladi kožu** / **Ublaži kolutove oko očiju** (подразумевано искључено): за контрастне фотографије; заглађује мрље на кожи и тамне подочњаке.
+- **Брада, коса, светло:** лице добија пуну браду донора фризуре само ако је показује сама фотографија; бркови и брадица долазе са фотографије. Дуга светла коса се више не затамњује. Уједначавање коже задржава светло и сенке са фотографије.
+- **Изабери најбољу од 8 фризура (траје дуже):** Уз аутоматску фризуру алат прави 8 варијанти (око 4 минута по лицу) и задржава најбољу.
+- **Упореди варијанте** – у уређивачу лица: приказује све варијанте са напоменама шта одступа од фотографије. „Узми ову“ поново прави лице са том фризуром.

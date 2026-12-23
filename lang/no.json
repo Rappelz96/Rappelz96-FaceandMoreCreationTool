@@ -1000,5 +1000,15 @@
   "eye_rings": "Jevn ut ringer rundt øynene",
   "sfp_blend": "Andel hud fra fotoet i prosent (100 = erstatt helt, mindre = bland med dagens hud):",
   "skin_fit": "Tilpass hudtone til fotoet",
-  "brow_soften": "Demp øyenbryn"
+  "brow_soften": "Demp øyenbryn",
+  "best_of": "Velg den beste av 8 frisyrer (tar lengre tid)",
+  "variants": "Sammenlign varianter",
+  "variants_none": "Ingen varianter ennå. Slå på «Velg den beste av 8 frisyrer», sett frisyren til automatisk og bygg ansiktet på nytt.",
+  "variants_take": "Bruk denne",
+  "variants_likeness": "Helhetsinntrykk {v}",
+  "issue_skin": "Hudtonen avviker",
+  "issue_hair_colour": "Hårfargen avviker",
+  "issue_hair_shape": "Frisyrens form avviker",
+  "issue_light": "Lys og skygge avviker",
+  "issue_none": "Ingen tydelig forskjell målt"
 }

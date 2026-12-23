@@ -78,7 +78,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Ekipa v urejevalniku obrazov:** v kartici „Osnova“ vpiši ID in ime ekipe ter klikni „Prevzemi“ – velja za označene obraze. V „Poišči igralca“ je ekipa ob ID-ju igralca; dvoklik na stolpec „Ekipa“ odpre „Dodeli ekipo“.
 - **Ukazi in pomoč v 3D oknu:** gumb „Pomoč in ukazi“ je vedno viden. Vpiši npr. „toplejša koža“, „večja ušesa“, „širša usta“, „oči bližje“, „uskladi kožo“ ali „zamenjaj lase“. „Samodejno prilagodi“ deluje z enim klikom, tudi brez izbire.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Prilagodi odtenek kože fotografiji** / **Ublaži obrvi** (privzeto vklopljeno): po izdelavi se ton kože izmeri po fotografiji in prilagodi, pretemne obrvi se omilijo.
+- **Zgladi kožo** / **Ublaži kolobarje okoli oči** (privzeto izklopljeno): za kontrastne fotografije; zgladi lise na koži in temne kolobarje.
+- **Brada, lasje, svetloba:** obraz dobi polno brado darovalca pričeske le, če jo kaže sama fotografija; brki in bradica pridejo s fotografije. Dolgih svetlih las ne temni več. Izenačevanje kože ohrani svetlobo in sence s fotografije.
+- **Izberi najboljšo od 8 pričesk (traja dlje):** Pri samodejni pričeski orodje izdela 8 različic (približno 4 minute na obraz) in obdrži najboljšo.
+- **Primerjaj različice** – v urejevalniku obraza: prikaže vse različice z opombami, kaj odstopa od fotografije. »Uporabi to« znova izdela obraz s to pričesko.

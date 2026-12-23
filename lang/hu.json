@@ -1000,5 +1000,15 @@
   "eye_rings": "Szemkörnyék kiegyenlítése",
   "sfp_blend": "A fotóról származó bőr aránya százalékban (100 = teljes csere, kevesebb = keverés a jelenlegi bőrrel):",
   "skin_fit": "Bőrtónus igazítása a fotóhoz",
-  "brow_soften": "Szemöldök enyhítése"
+  "brow_soften": "Szemöldök enyhítése",
+  "best_of": "A legjobb kiválasztása 8 frizurából (tovább tart)",
+  "variants": "Változatok összehasonlítása",
+  "variants_none": "Még nincsenek változatok. Kapcsolja be „A legjobb kiválasztása 8 frizurából” lehetőséget, állítsa a frizurát automatikusra, és készítse el újra az arcot.",
+  "variants_take": "Ezt használom",
+  "variants_likeness": "Összbenyomás {v}",
+  "issue_skin": "A bőrtónus eltér",
+  "issue_hair_colour": "A hajszín eltér",
+  "issue_hair_shape": "A frizura formája eltér",
+  "issue_light": "A fény és az árnyék eltér",
+  "issue_none": "Nem mérhető egyértelmű eltérés"
 }

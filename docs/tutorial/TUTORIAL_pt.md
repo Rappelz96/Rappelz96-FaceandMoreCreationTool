@@ -78,7 +78,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Equipa no editor de rostos:** no cartão «Base» escreve o ID e o nome da equipa e clica em «Aplicar» – vale para os rostos marcados. Em «Procurar jogador» a equipa está ao lado do ID; duplo clique na coluna «Equipa» abre «Atribuir equipa».
 - **Comandos e ajuda na janela 3D:** o botão «Ajuda e comandos» está sempre visível. Escreve p. ex. «pele mais quente», «orelhas maiores», «boca mais larga», «olhos mais juntos», «igualar pele» ou «trocar cabelo». «Ajustar automaticamente» funciona com um clique, mesmo sem seleção.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Ajustar o tom de pele à foto** / **Suavizar as sobrancelhas** (ativo por predefinição): após a criação, o tom de pele é medido pela foto e ajustado, e sobrancelhas demasiado escuras são suavizadas.
+- **Suavizar a pele** / **Atenuar olheiras** (desativado por predefinição): para fotos com muito contraste; suaviza manchas da pele e olheiras.
+- **Barba, cabelo, luz:** o rosto só recebe a barba completa do doador se a própria foto mostrar uma; bigode e cavanhaque vêm da foto. O cabelo claro e comprido já não é escurecido. A uniformização da pele mantém a luz e as sombras da foto.
+- **Escolher o melhor de 8 penteados (demora mais):** Com penteado automático a ferramenta cria 8 variantes (cerca de 4 minutos por rosto) e fica com a melhor.
+- **Comparar variantes** – no editor de rosto: mostra todas as variantes com o que difere da foto. «Usar esta» volta a criar o rosto com esse penteado.

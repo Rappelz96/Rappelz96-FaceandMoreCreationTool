@@ -1,3 +1,8 @@
+# v0.70.0 (Stable Release)
+
+- Neu: Bart nur passend zum Foto, langes helles Haar bleibt hell, Licht und Schatten bleiben beim Hautausgleich, Beste aus 8 Frisuren mit Varianten-Fenster, Haut aus Foto, vier Haut-Schalter, Ebenen-Studio-Werkzeuge mit Schrift-Ebene, Sperrmaske, Blender-Knopf, Scan-Übertragung, Tutorial-Kapitel 17 (27 Sprachen). Nicht im Spiel geprüft.
+- New: beard only when the photo has one, long light hair stays light, skin evening keeps light and shadow, best of 8 hairstyles with a variants window, skin from photo, four skin options, layer studio tools with text layer, freeze mask, Blender button, scan transfer, tutorial chapter 17 (27 languages). Not verified in game.
+
 # v0.69.2 (Stable Release)
 
 - Neu: Grafikkarte auch für Interpolation und Texturen, realistische Augen in der 3D-Vorschau, Frisuren-Fenster mit Kategorien/Ladefortschritt/OK/Ordner hinzufügen, Team-ID-Felder im Face-Editor, Tutorial-Kapitel 16 und Rundgang (27 Sprachen), Hauptfenster ohne Scrollen.

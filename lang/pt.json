@@ -1000,5 +1000,15 @@
   "eye_rings": "Atenuar olheiras",
   "sfp_blend": "Percentagem de pele da foto (100 = substituir totalmente, menos = misturar com a pele atual):",
   "skin_fit": "Ajustar o tom de pele à foto",
-  "brow_soften": "Suavizar as sobrancelhas"
+  "brow_soften": "Suavizar as sobrancelhas",
+  "best_of": "Escolher o melhor de 8 penteados (demora mais)",
+  "variants": "Comparar variantes",
+  "variants_none": "Ainda não há variantes. Ative «Escolher o melhor de 8 penteados», defina o penteado como automático e volte a criar o rosto.",
+  "variants_take": "Usar esta",
+  "variants_likeness": "Impressão geral {v}",
+  "issue_skin": "O tom de pele difere",
+  "issue_hair_colour": "A cor do cabelo difere",
+  "issue_hair_shape": "A forma do penteado difere",
+  "issue_light": "A luz e as sombras diferem",
+  "issue_none": "Nenhuma diferença clara medida"
 }

@@ -78,7 +78,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Tým v editoru obličejů:** v kartě „Základ“ napiš ID a název týmu a klikni na „Použít“ – platí pro označené obličeje. V „Hledat hráče“ je tým vedle ID hráče; dvojklik na sloupec „Tým“ otevře „Přiřadit tým“.
 - **Příkazy a nápověda v 3D okně:** tlačítko „Nápověda a příkazy“ je vždy vidět. Napiš např. „teplejší pleť“, „větší uši“, „širší ústa“, „oči blíž“, „sladit pleť“ nebo „vyměnit vlasy“. „Přizpůsobit automaticky“ funguje jedním kliknutím i bez výběru.
 
-## 17. New in version 0.70 (in progress)
+## 17. New in version 0.70
 
 - **Layer Studio:** use the ↶ and ↷ buttons (or Ctrl+Z / Ctrl+Y) to undo and redo; ▲ and ▼ change the layer order.
 - **UV view:** the "UV" checkbox draws the head model's triangles over the texture, so you see where a tattoo or scar lands on the head. Below the list you see the texture's size, format and mip levels.
@@ -88,3 +88,8 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Start Blender (Blender ▶):** next to the Blender export this button starts Blender. It uses the saved path or a standard install, otherwise you pick blender.exe once. It only starts the program; your face is not changed.
 - **Script layer (Aa):** in the layer studio the “Aa” button turns a text (name, phrase) into a tattoo layer. Position, size, rotation and opacity work like for any PNG layer.
 - **Skin from photo (face editor):** the “Skin from photo …” button rebuilds the skin of the opened face from a photo and writes it into a copy (new or empty folder). Head shape, hair and eyes stay, the original is not changed. Afterwards you see the skin distance to the photo before and after.
+- **Přizpůsobit odstín pleti fotce** / **Zjemnit obočí** (ve výchozím stavu zapnuto): po sestavení se odstín pleti změří podle fotky a upraví, příliš tmavé obočí se zjemní.
+- **Vyhladit pleť** / **Vyrovnat kruhy kolem očí** (ve výchozím stavu vypnuto): pro kontrastní fotky; vyhladí skvrny na pleti a vyrovná tmavé kruhy pod očima.
+- **Vousy, vlasy, světlo:** plnovous dárce účesu dostane obličej jen tehdy, když ho ukazuje sama fotka; knír a bradka pocházejí z fotky. Dlouhé světlé vlasy se už neztmavují. Vyrovnání pleti zachovává světlo a stíny z fotky.
+- **Vybrat nejlepší z 8 účesů (trvá déle):** Při automatickém účesu nástroj sestaví 8 variant (asi 4 minuty na obličej) a ponechá nejlepší.
+- **Porovnat varianty** – v editoru obličeje: ukáže všechny varianty s poznámkami, co se liší od fotky. „Použít tuto“ sestaví obličej znovu s tímto účesem.
