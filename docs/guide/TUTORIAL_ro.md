@@ -160,3 +160,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 
 - Mod în lot: subdosarele sunt echipe. O previzualizare arată ce se creează; poți seta echipe, exclude fotografii și alege jucători. Fețele ajung în ieșire/echipă/ID; cele existente sunt omise. 3D: fila „Cameră” are glisoare și lista tastelor.
 - În fila „Cameră”: rotește liber lumina (previzualizare material), arată fotografia în colț sau suprapune-o semitransparent peste cap în vederea „Față”.
+
+## 33. Noutăți în versiunea 0.86
+
+- Previzualizarea lotului arată verificarea fiecărei fotografii, iar după lot apare un raport (salvat și ca fișier text). În fila „Cameră” poți alege o fotografie laterală pentru o vedere laterală și o alinia cu patru glisoare.

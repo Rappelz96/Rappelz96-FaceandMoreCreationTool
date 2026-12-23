@@ -160,3 +160,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 
 - Batchmodus: submappen zijn teams. Een voorbeeld toont wat gebouwd wordt; je kunt teams instellen, foto's uitsluiten en spelers kiezen. Gezichten komen in uitvoer/team/ID; bestaande worden overgeslagen. 3D: het tabblad „Camera” heeft schuifregelaars en alle toetsen.
 - Op het tabblad „Camera”: draai het licht vrij (materiaalweergave), toon de foto in de hoek of leg hem in de weergave „Voor” halftransparant over het hoofd.
+
+## 33. Nieuw in versie 0.86
+
+- Het batchvoorbeeld toont de fotocontrole van elke foto en na de batch volgt een rapport (ook als tekstbestand opgeslagen). Op het tabblad „Camera” kun je voor een zijaanzicht een zijfoto kiezen en met vier schuifregelaars uitlijnen.

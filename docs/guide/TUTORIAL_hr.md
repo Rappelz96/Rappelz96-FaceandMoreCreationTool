@@ -160,3 +160,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 
 - Skupni način: podmape su momčadi. Pregled pokazuje što će se izraditi; možete postaviti momčadi, izuzeti fotografije i odabrati igrače. Lica idu u izlaz/momčad/ID; postojeća se preskaču. 3D: kartica „Kamera“ ima klizače i popis tipki.
 - Na kartici „Kamera“: slobodno okrećite svjetlo (pregled materijala), prikažite fotografiju u kutu ili je u pogledu „Sprijeda“ poluprozirno preklopite preko glave.
+
+## 33. Novo u verziji 0.86
+
+- Pregled skupa pokazuje provjeru svake fotografije, a nakon skupa slijedi izvješće (sprema se i kao tekstualna datoteka). Na kartici „Kamera“ možete za bočni pogled odabrati bočnu fotografiju i poravnati je s četiri klizača.

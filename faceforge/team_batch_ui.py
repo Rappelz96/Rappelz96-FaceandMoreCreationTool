@@ -4,6 +4,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from . import team_batch
+from .photocheck import describe
 
 
 class TeamBatchPreview:
@@ -24,6 +25,8 @@ class TeamBatchPreview:
         bottom.pack(side='bottom', fill='x')
         self.summary = ttk.Label(body, wraplength=720, justify='left')
         self.summary.pack(side='bottom', anchor='w', pady=4)
+        self.reasons = ttk.Label(body, wraplength=720, justify='left')
+        self.reasons.pack(side='bottom', anchor='w')
         tools = ttk.Frame(body)
         tools.pack(side='bottom', fill='x', pady=(6, 0))
         ttk.Label(tools, text=t('tb_team')).pack(side='left')
@@ -39,14 +42,18 @@ class TeamBatchPreview:
         self.start_button.pack(side='right', padx=6)
         area = ttk.Frame(body)
         area.pack(fill='both', expand=True, pady=(6, 0))
-        self.tree = ttk.Treeview(area, columns=('player', 'state'), selectmode='extended')
-        for column, key, width in (('#0', 'col_photo', 280), ('player', 'col_name', 220), ('state', 'col_status', 180)):
+        self.tree = ttk.Treeview(area, columns=('player', 'photo', 'state'), selectmode='extended')
+        for column, key, width in (('#0', 'col_photo', 250), ('player', 'col_name', 220),
+                                   ('photo', 'col_check', 110), ('state', 'col_status', 150)):
             self.tree.heading(column, text=t(key))
             self.tree.column(column, width=width)
         bar = ttk.Scrollbar(area, orient='vertical', command=self.tree.yview)
         self.tree.configure(yscrollcommand=bar.set)
         self.tree.pack(side='left', fill='both', expand=True)
         bar.pack(side='right', fill='y')
+        for grade in ('ok', 'bad'):                  # good photos keep the normal colour
+            self.tree.tag_configure(grade, foreground=app.grade_colors[grade])
+        self.tree.bind('<<TreeviewSelect>>', lambda _e: self.show_reasons())
         self.refresh()
 
     def plan(self):
@@ -63,16 +70,28 @@ class TeamBatchPreview:
             node = f'team{number}'
             unclear = sum(line[2] == team_batch.UNCLEAR for line in lines)
             self.tree.insert('', 'end', node, open=True, text=f'{team or self.t("tb_noteam")} ({len(lines)})',
-                             values=('', f'{self.t("tb_" + team_batch.UNCLEAR)}: {unclear}' if unclear else ''))
+                             values=('', '', f'{self.t("tb_" + team_batch.UNCLEAR)}: {unclear}' if unclear else ''))
             for key, row, state, _build, _folder in lines:
                 player = f"{row.get('name') or ''} ({row.get('id') or '–'})"
+                check = row.get('check')
+                grade = self.t('q_' + check[0]) if check else '–'
                 self.tree.insert(node, 'end', key, text=os.path.basename(row.get('source_photo') or row['photo']),
-                                 values=(player, self.t('tb_' + state)))
+                                 values=(player, grade, self.t('tb_' + state)), tags=(check[0],) if check else ())
         build = sum(line[3] for line in plan)
         unclear = sum(line[2] == team_batch.UNCLEAR for line in plan)
         self.summary.configure(text=self.t('tb_summary', teams=sum(bool(g) for g in groups), photos=len(plan),
                                            build=build, unclear=unclear, skip=len(plan) - build - unclear))
+        weak = sum(bool(line[3] and line[1].get('check') and line[1]['check'][0] == 'bad') for line in plan)
+        if weak:
+            self.summary.configure(text=self.summary.cget('text') + '\n' + self.t('tb_weak', n=weak))
+        self.show_reasons()
         self.start_button.configure(state='normal' if build else 'disabled')
+
+    def show_reasons(self):
+        """Why the photo of the selected line is rated as it is."""
+        keys = [k for k in self.tree.selection() if k in self.app.rows]
+        check = self.app.rows[keys[0]].get('check') if len(keys) == 1 else None
+        self.reasons.configure(text=describe(check[1], self.app.cfg['lang']) if check else '')
 
     def selected(self):
         """Photo rows of the selection; a selected team stands for all its photos."""

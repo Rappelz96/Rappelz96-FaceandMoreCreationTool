@@ -8,7 +8,7 @@ from dataclasses import replace
 from tkinter import filedialog, ttk
 
 from .model_viewer import Camera
-from .viewport_photo import front
+from .viewport_photo import SIDE_LIMITS, front
 
 TURN, SHIFT, ZOOM = 5.0, 0.03, 1.15      # degrees, share of the picture, factor per key press
 VIEW_NAMES = ('3d_front', '3d_back', '3d_left', '3d_right', '3d_top', '3d_bottom')      # keys 1-6; 7, 8 are ¾ views
@@ -130,6 +130,8 @@ class CameraPanel(ttk.Frame):
             row=0, column=0, columnspan=2, sticky='w')
         ttk.Button(photo, text=t('cam_photo_pick'), command=self.pick_photo).grid(row=0, column=2, sticky='e')
         self.row(photo, 'opacity', t('cam_overlay'), 0, 90, self.apply_opacity, number=1)
+        ttk.Button(photo, text=t('cam_side'), command=self.open_side).grid(row=2, column=0, columnspan=3, sticky='ew')
+        self.side_window = None
         self.scales['opacity'].configure(value=workspace.photo.opacity)
         self.values['opacity'].set(workspace.photo.opacity)
         self.problem = ttk.Label(self, style='Hint.TLabel', justify='left', wraplength=300)
@@ -194,7 +196,7 @@ class CameraPanel(ttk.Frame):
         self.scales['opacity'].configure(value=value)
         if value != self.ws.photo.opacity:
             self.ws.photo.opacity = value
-            if value and not front(self.ws.camera):       # the overlay only fits the front view
+            if value and not front(self.ws.camera) and not self.ws.photo.side_matches(self.ws.folder, self.ws.camera):
                 self.ws.view(0)
             self.ws.present()
 
@@ -211,6 +213,69 @@ class CameraPanel(ttk.Frame):
                 self.corner.set(True)
                 self.ws.photo.corner = True
             self.ws.present()
+
+    def open_side(self):
+        """Choose a side photo for the present view and align it with four sliders."""
+        ws = self.ws
+        if front(ws.camera):
+            return self.photo_problem('cam_side_hint')
+        folder, camera = ws.folder, ws.camera
+        entry = ws.photo.side(folder)
+        if not entry or not (abs(entry['yaw'] - camera.yaw) < 0.5 and abs(entry['pitch'] - camera.pitch) < 0.5):
+            path = filedialog.askopenfilename(parent=ws.win, filetypes=[
+                ('Fotos / photos', '*.jpg *.jpeg *.png *.webp *.bmp'), ('*', '*')])
+            if not path:
+                return
+            start = entry or dict(size=100, x=0, y=0, tilt=0)
+            entry = {**start, 'path': path, 'yaw': camera.yaw, 'pitch': camera.pitch}
+            ws.photo.set_side(folder, entry)
+        if not ws.photo.opacity:
+            self.apply_opacity(50)
+        ws.present()
+        self.side_dialog(folder, entry)
+
+    def side_dialog(self, folder, entry):
+        if self.side_window is not None and self.side_window.winfo_exists():
+            self.side_window.destroy()
+        t = self.ws.t
+        win = self.side_window = tk.Toplevel(self)
+        win.title(t('cam_side').rstrip(' .…'))
+        win.transient(self.winfo_toplevel())
+        win.resizable(False, False)
+        body = ttk.Frame(win, padding=10)
+        body.pack(fill='both', expand=True)
+        body.columnconfigure(1, weight=1, minsize=260)
+        entry = dict(entry)
+
+        def changed(field, source):
+            value = self.number(source)
+            if value is None or self.ws.folder != folder:
+                return
+            low, high = SIDE_LIMITS[field]
+            value = max(low, min(high, round(value)))
+            self.values['side_' + field].set(value)
+            self.scales['side_' + field].configure(value=value)
+            if value != entry[field]:
+                entry[field] = value
+                self.ws.photo.sides[str(folder)] = dict(entry)
+                self.ws.present()
+
+        def close(remove=False):
+            self.ws.photo.set_side(folder, None if remove else dict(entry))
+            win.destroy()
+            if self.ws.folder == folder:
+                self.ws.present()
+
+        for field, key in (('size', 'cam_zoom'), ('x', 'cam_pan_x'), ('y', 'cam_pan_y'), ('tilt', 'cam_pitch')):
+            start = entry[field]
+            self.row(body, 'side_' + field, t(key), *SIDE_LIMITS[field], lambda source, f=field: changed(f, source))
+            self.values['side_' + field].set(round(start))
+            self.scales['side_' + field].configure(value=start)
+        buttons = ttk.Frame(body)
+        buttons.grid(row=4, column=0, columnspan=3, sticky='ew', pady=(8, 0))
+        ttk.Button(buttons, text=t('cam_side_remove'), command=lambda: close(True)).pack(side='left')
+        ttk.Button(buttons, text=t('help_close'), command=close).pack(side='right')
+        win.protocol('WM_DELETE_WINDOW', close)
 
     def photo_problem(self, key):
         self.problem.configure(text=self.ws.t(key) if key else '')

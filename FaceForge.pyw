@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.85.0'
+VERSION = '0.86.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -2444,7 +2444,11 @@ class App:
         self.stop_flag.clear()
         cfg = {**self.cfg, **(overrides or {})}
         done_cb, folders = None, {}
+        self.batch_plan = team_plan
         if team_plan:
+            for i in todo:
+                self.rows[i].pop('error', None)
+                self.rows[i]['status_key'] = ''
             folders, done_cb = self.prepare_team_batch(team_plan, todo, cfg)
         jobs = [(i, self.build_cmd(self.rows[i], self.projects.options_for(
             self.rows[i], dict(cfg, out=folders.get(i, cfg['out']))))) for i in todo]
@@ -3751,6 +3755,8 @@ class App:
                     if code == 0:
                         code = 'EXPORT'
                     details.append(traceback.format_exc())
+                    self.q.put(('job_error', item, describe_error(cfg.get('lang', 'en'), ''.join(details),
+                                                                  code, logfile or job_cfg['out'])))
                     if logfile:
                         try:
                             with open(logfile, 'a', encoding='utf-8') as diagnostic:
@@ -3792,6 +3798,12 @@ class App:
                 done_cb()
             except Exception as ex:
                 self.log(str(ex))
+        plan, self.batch_plan = getattr(self, 'batch_plan', None), None
+        if plan:
+            if ok and not stopped:
+                self.play_jingle()
+            self.show_batch_report(plan, cfg)
+            return
         messages = _MESSAGES.get(self.cfg['lang'], _MESSAGES['en'])
         if done_cb and len(jobs) == 1 and not any(str(arg).endswith('photo2face.py') for arg in jobs[0][1][0]):
             return
@@ -3810,6 +3822,11 @@ class App:
                     self.touch_up()
         elif not (single and done_cb):
             messagebox.showinfo(messages['finished'], self.t('stopped_log') if stopped else text, parent=self.root)
+
+    def show_batch_report(self, plan, cfg):
+        from faceforge import batch_report
+        found = batch_report.entries(plan, self.rows, self.t, self.cfg['lang'])
+        batch_report.BatchReport(self, found, batch_report.save(cfg['out'], found), C_BG)
 
     def hint_summary(self, jobs):
         """List of what does not match the photo yet, from the check of every face just built."""
@@ -3898,6 +3915,9 @@ class App:
                         self.set_row(m[1], status=self.t(m[2]))
                         if m[2] == 'done' and m[1] in self.tree.selection():
                             self.show_preview()
+                elif m[0] == 'job_error':
+                    if m[1] in self.rows:
+                        self.rows[m[1]]['error'] = m[2]
                 elif m[0] == 'job_finished':
                     self.finish_jobs(*m[1:])
                 elif m[0] == 'project_export':

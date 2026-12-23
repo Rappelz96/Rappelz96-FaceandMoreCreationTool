@@ -1,3 +1,4 @@
+import json
 import os
 import tempfile
 import unittest
@@ -6,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from faceforge import batch_report
 from faceforge import camera_panel as cp
 from faceforge import team_batch as tb
 from faceforge import viewport_photo as vp
@@ -104,6 +106,50 @@ class ViewportPhotoTests(unittest.TestCase):
     def test_light_direction_round_trip(self):
         for side, height in ((0, 0), (80, 29), (-120, -45)):
             self.assertEqual(light_angles(light_vector(side, height)), {'side': side, 'height': height})
+
+
+class BatchReportTests(unittest.TestCase):
+    def test_outcomes_reasons_and_file(self):
+        rows = {'a': {'id': '1', 'name': 'A', 'team': 'X', 'status_key': 'done', 'source_photo': 'a.png'},
+                'b': {'id': '2', 'name': 'B', 'team': 'X', 'status_key': 'failed', 'error': 'disk full'},
+                'c': {'id': '', 'name': 'C', 'team': ''}}
+        plan = [('a', rows['a'], 'ready', True, 'out'), ('b', rows['b'], 'ready', True, 'out'),
+                ('c', rows['c'], 'unclear', False, 'out')]
+        found = batch_report.entries(plan, rows, lambda key, **_: key, 'en')
+        self.assertEqual([e['outcome'] for e in found], ['failed', 'unclear', 'built'])
+        self.assertEqual(found[0]['notes'], ['disk full'])
+        with tempfile.TemporaryDirectory() as out:
+            with open(batch_report.save(out, found), encoding='utf-8') as stream:
+                text = stream.read()
+        self.assertIn('disk full', text)
+        self.assertNotIn('()', text)
+
+
+class SidePhotoTests(unittest.TestCase):
+    def test_stored_next_to_the_face_and_removed(self):
+        with tempfile.TemporaryDirectory() as out:
+            face = os.path.join(out, '123')
+            entry = dict(path='p.png', yaw=90.0, pitch=0.0, size=70.0, x=8.0, y=0.0, tilt=5.0)
+            self.assertTrue(vp.ViewportPhoto().set_side(face, entry))
+            photo = vp.ViewportPhoto()
+            self.assertEqual(photo.side(face), entry)
+            self.assertTrue(photo.side_matches(face, Camera(yaw=90)))
+            self.assertFalse(photo.side_matches(face, Camera(yaw=40)))
+            photo.set_side(face, None)
+            self.assertIsNone(vp.read_side(face))
+
+    def test_broken_file_is_ignored(self):
+        with tempfile.TemporaryDirectory() as out:
+            with open(os.path.join(out, '5_view.json'), 'w', encoding='utf-8') as stream:
+                json.dump({'path': 'x'}, stream)
+            self.assertIsNone(vp.read_side(os.path.join(out, '5')))
+
+    def test_centre_of_the_photo_lands_on_its_place(self):
+        camera = Camera(yaw=90, zoom=1.5, pan_x=0.1)
+        entry = dict(size=50, x=10, y=-5, tilt=20)
+        a, b = vp.side_transform(entry, (200, 300), 400, camera)
+        np.testing.assert_allclose(a * (100 + 150j) + b, vp.to_screen(0.1 - 0.05j, 400, camera))
+        self.assertAlmostEqual(abs(a) * 300, 0.5 * 400 * 1.5)
 
 
 if __name__ == '__main__':

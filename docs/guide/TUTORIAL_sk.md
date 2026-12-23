@@ -160,3 +160,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 
 - Dávkový režim: podpriečinky sú tímy. Náhľad ukáže, čo sa vytvorí; môžete nastaviť tímy, vyradiť fotky a vybrať hráčov. Tváre sa uložia do výstup/tím/ID; existujúce sa preskočia. 3D: karta „Kamera“ má posuvníky a zoznam klávesov.
 - Na karte „Kamera“: voľne otáčajte svetlom (náhľad materiálu), zobrazte fotku v rohu alebo ju v pohľade „Spredu“ polopriehľadne priložte cez hlavu.
+
+## 33. Novinky vo verzii 0.86
+
+- Náhľad dávky ukazuje kontrolu každej fotky a po dávke sa zobrazí správa (uloží sa aj ako textový súbor). Na karte „Kamera“ možno pre bočný pohľad vybrať bočnú fotku a zarovnať ju štyrmi posuvníkmi.

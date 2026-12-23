@@ -160,3 +160,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 
 - Kötegelt mód: az almappák csapatok. Előnézet mutatja, mi készül; csapatot állíthatsz, fotókat zárhatsz ki és játékost választhatsz. Az arcok a kimenet/csapat/ID helyre kerülnek; a meglévők kimaradnak. 3D: a „Kamera” fülön csúszkák és a billentyűk listája van.
 - A „Kamera” fülön: forgasd szabadon a fényt (anyagnézet), mutasd a fotót a sarokban, vagy vetítsd félig átlátszóan a fejre az „Elölről” nézetben.
+
+## 33. A 0.86-os verzió újdonságai
+
+- A köteg előnézete megmutatja minden fotó ellenőrzését, a köteg után pedig jelentés jelenik meg (szövegfájlként is mentve). A „Kamera” fülön oldalnézethez oldalfotót választhatsz, és négy csúszkával igazíthatod.

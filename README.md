@@ -2,7 +2,12 @@
 
 Version **0.83.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.85.0
+## Neu in V 0.86.0
+
+- Batch: Foto-Ampel in der Vorschau und Abschlussbericht.
+- 3D Workspace: Seitenfoto zum Vergleichen. Details: Release-Notes-v0.86.0.md.
+
+## V 0.85.0
 
 - Batch nach Teams mit Vorschau; Unterordner sind Teams.
 - 3D Workspace: Reiter "Kamera" mit Reglern, freiem Licht, Foto in der Ansicht und Tastenliste. Details: Release-Notes-v0.85.0.md.

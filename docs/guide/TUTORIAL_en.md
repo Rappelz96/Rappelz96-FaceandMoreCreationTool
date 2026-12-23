@@ -239,3 +239,7 @@ Please report feedback and bugs as an issue on GitHub.
 
 - Batch mode: sub-folders are teams. A preview shows what will be built; you can set teams, exclude photos and choose players. Faces go to output/team/ID; existing ones are skipped. 3D workspace: the “Camera” tab has sliders and lists all keys.
 - In the “Camera” tab: turn the light freely (material preview), show the photo in the corner or lay it half-transparent over the head in the “Front” view.
+
+## 33. New in version 0.86
+
+- The batch preview shows the photo check of every photo, and a report follows the batch (also saved as a text file). In the “Camera” tab you can choose a side photo for a side view and align it with four sliders.

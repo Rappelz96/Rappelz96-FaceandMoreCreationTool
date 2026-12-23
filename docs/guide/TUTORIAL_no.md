@@ -160,3 +160,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 
 - Batchmodus: undermapper er lag. En forhåndsvisning viser hva som bygges; du kan sette lag, utelate bilder og velge spillere. Ansikter lagres i utdata/lag/ID; eksisterende hoppes over. 3D: fanen „Kamera“ har glidere og viser alle taster.
 - I fanen „Kamera“: drei lyset fritt (materialvisning), vis bildet i hjørnet eller legg det halvgjennomsiktig over hodet i visningen „Forfra“.
+
+## 33. Nytt i versjon 0.86
+
+- Forhåndsvisningen av batchen viser fotosjekken for hvert bilde, og etterpå kommer en rapport (også lagret som tekstfil). I fanen „Kamera“ kan du velge et sidebilde til en sidevisning og justere det med fire glidere.

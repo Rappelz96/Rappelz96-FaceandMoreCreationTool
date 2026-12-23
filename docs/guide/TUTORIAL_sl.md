@@ -160,3 +160,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 
 - Paketni način: podmape so ekipe. Predogled pokaže, kaj bo izdelano; nastavite lahko ekipe, izločite fotografije in izberete igralce. Obrazi gredo v izhod/ekipa/ID; obstoječi se preskočijo. 3D: zavihek „Kamera“ ima drsnike in seznam tipk.
 - Na zavihku „Kamera“: prosto obračajte svetlobo (predogled materiala), prikažite fotografijo v kotu ali jo v pogledu „Spredaj“ polprosojno položite čez glavo.
+
+## 33. Novosti v različici 0.86
+
+- Predogled paketa pokaže preverjanje vsake fotografije, po paketu pa sledi poročilo (shrani se tudi kot besedilna datoteka). Na zavihku „Kamera“ lahko za stranski pogled izberete stransko fotografijo in jo poravnate s štirimi drsniki.

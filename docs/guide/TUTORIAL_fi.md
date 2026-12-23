@@ -160,3 +160,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 
 - Eräajo: alikansiot ovat joukkueita. Esikatselu näyttää, mitä luodaan; voit asettaa joukkueet, jättää kuvia pois ja valita pelaajat. Kasvot menevät kansioon tuloste/joukkue/ID; olemassa olevat ohitetaan. 3D: ”Kamera”-välilehdellä on liukusäätimet ja näppäinluettelo.
 - ”Kamera”-välilehdellä: käännä valoa vapaasti (materiaalinäkymä), näytä kuva kulmassa tai aseta se puoliläpinäkyvänä pään päälle näkymässä ”Edestä”.
+
+## 33. Uutta versiossa 0.86
+
+- Erän esikatselu näyttää jokaisen kuvan tarkistuksen, ja erän jälkeen näytetään raportti (tallennetaan myös tekstitiedostona). ”Kamera”-välilehdellä voit valita sivukuvan sivunäkymään ja kohdistaa sen neljällä liukusäätimellä.

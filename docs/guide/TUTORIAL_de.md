@@ -239,3 +239,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 
 - Batch-Modus: Unterordner sind Teams. Eine Vorschau zeigt, was gebaut wird; du kannst Teams setzen, Fotos ausschließen und Spieler wählen. Die Gesichter landen in Ausgabe/Team/ID; vorhandene werden übersprungen. 3D Workspace: der Reiter „Kamera“ hat Regler und zeigt alle Tasten.
 - Im Reiter „Kamera“: Licht frei drehen (Materialvorschau), das Foto in der Ecke zeigen oder in der Ansicht „Vorne“ halbtransparent über den Kopf legen.
+
+## 33. Neu in Version 0.86
+
+- Die Batch-Vorschau zeigt den Foto-Check jedes Fotos, und nach dem Batch erscheint ein Bericht (auch als Textdatei). Im Reiter „Kamera“ kannst du für eine Seitenansicht ein Seitenfoto wählen und mit vier Reglern ausrichten.

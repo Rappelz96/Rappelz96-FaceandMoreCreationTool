@@ -1,7 +1,12 @@
 """The face's photo inside the 3D view: small in the corner, or laid half-transparent over the head (front view).
 
 The overlay is aligned once per face and photo on the eyes and the chin; after that it follows zoom and shift
-and stays put while the head is reshaped.  Switched off (the default) nothing is loaded or computed."""
+and stays put while the head is reshaped.  A side photo is aligned by hand (size, shift, tilt) for one view and
+remembered next to the face (<id>_view.json).  Switched off (the default) nothing is loaded or computed."""
+import json
+import math
+from pathlib import Path
+
 import numpy as np
 from PIL import Image, ImageOps, ImageTk
 
@@ -50,10 +55,43 @@ def front(camera):
     return min(camera.yaw % 360, -camera.yaw % 360) < 0.5 and abs(camera.pitch) < 0.5
 
 
+SIDE_LIMITS = dict(size=(20, 300), x=(-100, 100), y=(-100, 100), tilt=(-45, 45))
+
+
+def side_file(folder):
+    folder = Path(folder)
+    return folder.parent / (folder.name + '_view.json')
+
+
+def read_side(folder):
+    """The stored side photo of a face: path, yaw, pitch, size, x, y, tilt; None without one."""
+    try:
+        data = json.loads(side_file(folder).read_text(encoding='utf-8'))
+        entry = {key: float(data[key]) for key in ('yaw', 'pitch', *SIDE_LIMITS)}
+        entry['path'] = str(data['path'])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return entry
+
+
+def same_view(entry, camera):
+    return (abs((camera.yaw - entry['yaw'] + 180) % 360 - 180) < 0.5 and abs(camera.pitch - entry['pitch']) < 0.5)
+
+
+def side_transform(entry, photo_size, size, camera):
+    """(a, b) of screen ~ a * photo pixel + b; position and size are stored relative to the head."""
+    a = entry['size'] / 100 * size * camera.zoom / max(photo_size) * np.exp(1j * math.radians(entry['tilt']))
+    centre = to_screen(complex(entry['x'], entry['y']) / 100, size, camera)
+    return a, centre - a * complex(*photo_size) / 2
+
+
 def overlay(image, photo, photo_points, head_points, camera, opacity, alpha=None):
-    """The picture with the photo blended over it; `opacity` 0..1."""
-    size = image.size[0]
-    a, b = similarity(photo_points, to_screen(head_points, size, camera))
+    """The picture with the front photo blended over it; `opacity` 0..1."""
+    a, b = similarity(photo_points, to_screen(head_points, image.size[0], camera))
+    return place(image, photo, a, b, opacity, alpha)
+
+
+def place(image, photo, a, b, opacity, alpha=None):
     c, d = 1 / a, -b / a                          # PIL wants the way from the picture back to the photo
     data = (c.real, -c.imag, d.real, c.imag, c.real, d.imag)
     moved = photo.transform(image.size, Image.Transform.AFFINE, data, Image.Resampling.BILINEAR)
@@ -67,6 +105,8 @@ class ViewportPhoto:
         self.corner = False
         self.opacity = 0                          # per cent
         self.chosen = {}                          # face folder -> photo picked by the user
+        self.sides = {}                           # face folder -> side photo entry or None
+        self.side_key = self.side_image = self.side_alpha = None
         self.key = None                           # (folder, photo path) of the cache below
         self.image = self.alpha = self.points = self.head = None
         self.thumbnail = None
@@ -75,6 +115,38 @@ class ViewportPhoto:
     @property
     def active(self):
         return self.corner or self.opacity > 0
+
+    def side(self, folder):
+        key = str(folder)
+        if key not in self.sides:
+            self.sides[key] = read_side(folder)
+        return self.sides[key]
+
+    def set_side(self, folder, entry):
+        """Store (or with None remove) the side photo of a face; False when it could not be written."""
+        self.sides[str(folder)] = entry
+        try:
+            if entry:
+                side_file(folder).write_text(json.dumps(entry), encoding='utf-8')
+            elif side_file(folder).exists():
+                side_file(folder).unlink()
+        except OSError:
+            return False
+        return True
+
+    def side_matches(self, folder, camera):
+        entry = self.side(folder) if folder else None
+        return bool(entry) and same_view(entry, camera)
+
+    def load_side(self, path):
+        if path != self.side_key:
+            self.side_key, self.side_image, self.side_alpha = path, None, None
+            try:
+                self.side_image = load_photo(path)
+                self.side_alpha = cutout(path, self.side_image.size)
+            except (OSError, ValueError, RuntimeError):
+                pass
+        return self.side_image
 
     def load(self, folder):
         """The photo of the face in `folder`, or None."""
@@ -96,6 +168,14 @@ class ViewportPhoto:
         self.problem = ''
         if not self.active:
             return image
+        if self.opacity > 0 and self.side_matches(folder, camera):
+            entry = self.side(folder)
+            side = self.load_side(entry['path'])
+            if side is None:
+                self.problem = 'cam_nophoto'
+                return image
+            a, b = side_transform(entry, side.size, image.size[0], camera)
+            return place(image, side, a, b, self.opacity / 100, self.side_alpha)
         photo = self.load(folder)
         if photo is None:
             self.problem = 'cam_nophoto'

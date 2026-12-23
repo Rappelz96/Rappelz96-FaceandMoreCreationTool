@@ -160,3 +160,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 
 - Modo em lote: as subpastas são equipas. Uma pré-visualização mostra o que será criado; pode definir equipas, excluir fotos e escolher jogadores. Os rostos vão para saída/equipa/ID; os existentes são ignorados. 3D: o separador «Câmara» tem controlos e a lista de teclas.
 - No separador «Câmara»: rode a luz livremente (pré-visualização de material), mostre a foto no canto ou sobreponha-a semitransparente à cabeça na vista «Frente».
+
+## 33. Novidades na versão 0.86
+
+- A pré-visualização do lote mostra a verificação de cada foto e no fim surge um relatório (também guardado como ficheiro de texto). No separador «Câmara» pode escolher uma foto lateral para uma vista lateral e alinhá-la com quatro controlos.

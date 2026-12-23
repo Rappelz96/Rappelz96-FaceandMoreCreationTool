@@ -160,3 +160,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 
 - Modalità batch: le sottocartelle sono squadre. Un'anteprima mostra cosa verrà creato; puoi assegnare squadre, escludere foto e scegliere giocatori. I volti vanno in output/squadra/ID; quelli esistenti vengono saltati. 3D: la scheda «Telecamera» ha cursori e l'elenco dei tasti.
 - Nella scheda «Telecamera»: ruota liberamente la luce (anteprima materiale), mostra la foto nell'angolo o sovrapponila semitrasparente alla testa nella vista «Fronte».
+
+## 33. Novità della versione 0.86
+
+- L'anteprima del batch mostra il controllo di ogni foto e al termine compare un rapporto (salvato anche come file di testo). Nella scheda «Telecamera» puoi scegliere una foto laterale per una vista laterale e allinearla con quattro cursori.

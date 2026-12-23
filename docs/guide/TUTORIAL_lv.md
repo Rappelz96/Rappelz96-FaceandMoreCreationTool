@@ -160,3 +160,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 
 - Pakešu režīms: apakšmapes ir komandas. Priekšskatījums rāda, kas tiks veidots; varat iestatīt komandas, izslēgt foto un izvēlēties spēlētājus. Sejas nonāk izvade/komanda/ID; esošās tiek izlaistas. 3D: cilnē „Kamera“ ir slīdņi un taustiņu saraksts.
 - Cilnē „Kamera“: brīvi grieziet gaismu (materiāla priekšskatījums), rādiet foto stūrī vai skatā „Priekšpuse“ uzlieciet to puscaurspīdīgi virs galvas.
+
+## 33. Jaunumi 0.86 versijā
+
+- Pakešu priekšskatījums rāda katra foto pārbaudi, un pēc paketes parādās atskaite (saglabāta arī teksta failā). Cilnē „Kamera“ sānskatam var izvēlēties sānu foto un salāgot to ar četriem slīdņiem.

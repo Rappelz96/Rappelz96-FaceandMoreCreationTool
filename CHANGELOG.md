@@ -1,3 +1,10 @@
+# v0.86.0 — 2026-12-23
+
+## New Features
+- Batch by team ends with a final report: built, failed, stopped and skipped faces with reasons; open the folder or show the row. It is also saved as a text file in the output folder.
+- The batch preview shows the photo check of every photo, marks weak ones and says why.
+- 3D workspace: a side photo for any non-front view, aligned by hand (size, shift, tilt) and remembered next to the face.
+
 # v0.85.0 — 2026-12-23
 
 ## New Features

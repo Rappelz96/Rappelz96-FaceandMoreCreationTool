@@ -160,3 +160,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 
 - Dávkový režim: podsložky jsou týmy. Náhled ukáže, co se vytvoří; můžete nastavit týmy, vyřadit fotky a vybrat hráče. Obličeje se uloží do výstup/tým/ID; existující se přeskočí. 3D: karta „Kamera“ má posuvníky a seznam kláves.
 - Na kartě „Kamera“: volně otáčejte světlem (náhled materiálu), zobrazte fotku v rohu nebo ji v pohledu „Zepředu“ poloprůhledně přiložte přes hlavu.
+
+## 33. Novinky ve verzi 0.86
+
+- Náhled dávky ukazuje kontrolu každé fotky a po dávce se zobrazí zpráva (uloží se i jako textový soubor). Na kartě „Kamera“ lze pro boční pohled vybrat boční fotku a srovnat ji čtyřmi posuvníky.
