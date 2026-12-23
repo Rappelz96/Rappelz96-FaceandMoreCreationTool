@@ -62,6 +62,7 @@
   "mc_failed": "No creadas",
   "cp_btn": "Comparar caras",
   "cp_pick": "Selecciona de dos a cuatro caras.",
+  "ab_drag_hint": "Clic derecho: favorito. Arrastra una miniatura a la vista previa o a «Face Editor» para usarla.",
   "view_large": "Vista grande",
   "view_face": "Acercar a la cara",
   "pc_no_face": "No se encontró ningún rostro",

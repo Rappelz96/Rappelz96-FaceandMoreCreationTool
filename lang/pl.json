@@ -62,6 +62,7 @@
   "mc_failed": "Nie utworzono",
   "cp_btn": "Porównaj twarze",
   "cp_pick": "Wybierz od dwóch do czterech twarzy.",
+  "ab_drag_hint": "Prawy przycisk: ulubione. Przeciągnij kafelek na podgląd lub „Face Editor”, aby go użyć.",
   "view_large": "Duży widok",
   "view_face": "Na twarz",
   "pc_no_face": "Nie znaleziono twarzy",

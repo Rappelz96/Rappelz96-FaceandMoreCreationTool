@@ -62,6 +62,7 @@
   "mc_failed": "Ikke laget",
   "cp_btn": "Sammenlign ansikter",
   "cp_pick": "Velg to til fire ansikter.",
+  "ab_drag_hint": "Høyreklikk: favoritt. Dra en flis til forhåndsvisningen eller «Face Editor» for å bruke den.",
   "view_large": "Stor visning",
   "view_face": "Zoom til ansiktet",
   "pc_no_face": "Fant ikke noe ansikt",

@@ -62,6 +62,7 @@
   "mc_failed": "Nevytvořeno",
   "cp_btn": "Porovnat obličeje",
   "cp_pick": "Vyberte dva až čtyři obličeje.",
+  "ab_drag_hint": "Pravé tlačítko: oblíbené. Přetažením dlaždice na náhled nebo na „Face Editor“ ji použijete.",
   "view_large": "Velké zobrazení",
   "view_face": "Na obličej",
   "pc_no_face": "Obličej nenalezen",

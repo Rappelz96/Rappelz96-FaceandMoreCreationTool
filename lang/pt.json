@@ -62,6 +62,7 @@
   "mc_failed": "Não criadas",
   "cp_btn": "Comparar rostos",
   "cp_pick": "Selecione dois a quatro rostos.",
+  "ab_drag_hint": "Clique direito: favorito. Arraste um mosaico para a pré-visualização ou «Face Editor» para o usar.",
   "view_large": "Vista grande",
   "view_face": "No rosto",
   "pc_no_face": "Nenhum rosto encontrado",

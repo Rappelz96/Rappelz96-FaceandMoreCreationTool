@@ -62,6 +62,7 @@
   "mc_failed": "Non create",
   "cp_btn": "Confronta volti",
   "cp_pick": "Seleziona da due a quattro volti.",
+  "ab_drag_hint": "Clic destro: preferito. Trascina un riquadro sull’anteprima o su «Face Editor» per usarlo.",
   "view_large": "Vista grande",
   "view_face": "Sul volto",
   "pc_no_face": "Nessun volto trovato",

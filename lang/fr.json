@@ -62,6 +62,7 @@
   "mc_failed": "Non créées",
   "cp_btn": "Comparer les visages",
   "cp_pick": "Sélectionnez deux à quatre visages.",
+  "ab_drag_hint": "Clic droit : favori. Faites glisser une vignette sur l’aperçu ou sur « Face Editor » pour l’utiliser.",
   "view_large": "Grande vue",
   "view_face": "Sur le visage",
   "pc_no_face": "Aucun visage trouvé",

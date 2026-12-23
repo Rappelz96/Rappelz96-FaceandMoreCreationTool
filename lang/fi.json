@@ -62,6 +62,7 @@
   "mc_failed": "Ei luotu",
   "cp_btn": "Vertaa kasvoja",
   "cp_pick": "Valitse kahdet–neljät kasvot.",
+  "ab_drag_hint": "Hiiren oikea: suosikki. Käytä vetämällä ruutu esikatseluun tai ”Face Editoriin”.",
   "view_large": "Suuri näkymä",
   "view_face": "Kasvoihin",
   "pc_no_face": "Kasvoja ei löytynyt",

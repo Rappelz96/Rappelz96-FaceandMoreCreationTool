@@ -62,6 +62,7 @@
   "mc_failed": "Ikke oprettet",
   "cp_btn": "Sammenlign ansigter",
   "cp_pick": "Vælg to til fire ansigter.",
+  "ab_drag_hint": "Højreklik: favorit. Træk en flise til forhåndsvisningen eller „Face Editor“ for at bruge den.",
   "view_large": "Stor visning",
   "view_face": "Zoom på ansigtet",
   "pc_no_face": "Intet ansigt fundet",

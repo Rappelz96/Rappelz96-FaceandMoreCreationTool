@@ -62,6 +62,7 @@
   "mc_failed": "Inte skapade",
   "cp_btn": "Jämför ansikten",
   "cp_pick": "Välj två till fyra ansikten.",
+  "ab_drag_hint": "Högerklick: favorit. Dra en ruta till förhandsvisningen eller ”Face Editor” för att använda den.",
   "view_large": "Stor vy",
   "view_face": "Zooma på ansiktet",
   "pc_no_face": "Inget ansikte hittades",

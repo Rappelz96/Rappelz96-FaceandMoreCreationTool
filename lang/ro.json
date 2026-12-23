@@ -62,6 +62,7 @@
   "mc_failed": "Necreate",
   "cp_btn": "Compară fețele",
   "cp_pick": "Selectați între două și patru fețe.",
+  "ab_drag_hint": "Clic dreapta: favorit. Trageți o miniatură pe previzualizare sau pe „Face Editor” pentru a o folosi.",
   "view_large": "Vedere mare",
   "view_face": "Pe față",
   "pc_no_face": "Nu s-a găsit nicio față",

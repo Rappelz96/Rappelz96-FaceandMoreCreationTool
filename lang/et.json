@@ -62,6 +62,7 @@
   "mc_failed": "Loomata jäid",
   "cp_btn": "Võrdle nägusid",
   "cp_pick": "Vali kaks kuni neli nägu.",
+  "ab_drag_hint": "Paremklõps: lemmik. Kasutamiseks lohista paan eelvaatele või „Face Editorile“.",
   "view_large": "Suur vaade",
   "view_face": "Näole",
   "pc_no_face": "Nägu ei leitud",

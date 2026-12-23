@@ -110,6 +110,7 @@ T = {
     'mc_failed': ('Nicht erstellt', 'Not created'),
     'cp_btn': ('Gesichter vergleichen', 'Compare faces'),
     'cp_pick': ('Wähle zwei bis vier Gesichter aus.', 'Select two to four faces.'),
+    'ab_drag_hint': ('Rechtsklick: Favorit. Kachel auf die Vorschau oder auf „Face Editor“ ziehen: verwenden.', 'Right click: favourite. Drag a tile onto the preview or onto "Face Editor" to use it.'),
     'view_large': ('Große Ansicht', 'Large view'),
     'view_face': ('Aufs Gesicht', 'Zoom to face'),
     'pc_no_face': ('Kein Gesicht gefunden', 'No face found'),

@@ -41,6 +41,7 @@ class AssetBrowser:
         self.events = SimpleQueue()
         self.work = ThreadPoolExecutor(max_workers=1, thread_name_prefix='FaceForge asset browser')
         self.pictures = []
+        self.drag = None
         self.query = tk.StringVar()
         self.category = tk.StringVar()
         self.colour = tk.StringVar()
@@ -164,9 +165,12 @@ class AssetBrowser:
         self.colour_box = self.dropdown(left, 'colour', self.colour, list(self.colour_names))
         self.orders = dict(zip(map(self.t, ('ab_id', 'ab_id_reverse', 'ab_recent', 'pm_newest')),
                                ('id', 'reverse', 'recent', 'newest')))
+        self.orders['\u2605 ' + self.t('pm_favorite')] = 'favorite'
         self.dropdown(left, 'ab_sort', self.order, list(self.orders))
         self.rebuild_button = ttk.Button(left, text=self.t('ab_rebuild'), command=lambda: self.refresh(True))
         self.rebuild_button.pack(fill='x', pady=(12, 0))
+        ttk.Label(left, text=self.t('ab_drag_hint'), style='CardHint.TLabel', wraplength=170,
+                  justify='left').pack(anchor='w', pady=(8, 0))
 
         right = ttk.Frame(self.frame, padding=10, width=260, style='Card.TFrame')
         right.pack(side='right', fill='y')
@@ -328,7 +332,10 @@ class AssetBrowser:
             if order == 'newest':
                 return max((file[2] for file in record['files']), default=0)
             return (not record['id'].isdecimal(), int(record['id']) if record['id'].isdecimal() else record['id'])
-        return sorted(records, key=sort_key, reverse=order in ('reverse', 'recent', 'newest'))
+        found = sorted(records, key=sort_key, reverse=order in ('reverse', 'recent', 'newest'))
+        if order == 'favorite':             # favourites first, both halves by ID
+            found.sort(key=lambda record: not self.state.get(record['key'], {}).get('favorite'))
+        return found
 
     def filter_changed(self, *_):
         self.available = self.filtered()
@@ -369,9 +376,40 @@ class AssetBrowser:
                                 style='TileSelected.TButton' if self.selected == record else 'Tile.TButton',
                                 command=lambda r=record: self.select(r))
             button.asset_key = record['key']
+            self.bind_tile(button, record)
             button.grid(row=index // 3, column=index % 3, sticky='nsew', padx=2, pady=2)
             if not self.scanning:
                 self.page_jobs.append(self.request_preview(record, 63, button, 'page', self.generation))
+
+    def bind_tile(self, button, record):
+        """Right click: favourite.  Drag onto the preview, "use" or the Face Editor entry: use it."""
+        button.bind('<ButtonPress-3>', lambda _: (self.select(record), self.favorite()))
+        button.bind('<ButtonPress-1>', lambda e: setattr(self, 'drag', (record, e.x_root, e.y_root, False)), add='+')
+        button.bind('<B1-Motion>', self.drag_move, add='+')
+        button.bind('<ButtonRelease-1>', self.drag_end, add='+')
+
+    def drag_move(self, event):
+        if not self.drag:
+            return
+        record, x, y, moving = self.drag
+        if moving or abs(event.x_root - x) + abs(event.y_root - y) > 10:
+            self.drag = (record, x, y, True)
+            event.widget.configure(cursor='hand2')
+            self.status.configure(text=f"{record['id']}  \u2192  {self.t('ab_use_' + self.mode)}")
+
+    def drop_targets(self):
+        sidebar = getattr(self.app, 'sidebar', None)
+        return [self.large, self.use_button] + ([sidebar.buttons['editor']] if sidebar else [])
+
+    def drag_end(self, event):
+        drag, self.drag = self.drag, None
+        if not drag or not drag[3]:
+            return
+        event.widget.configure(cursor='')
+        self.status.configure(text='')
+        if self.frame.winfo_containing(event.x_root, event.y_root) in self.drop_targets():
+            self.select(drag[0])
+            self.use()
 
     def request_preview(self, record, size, widget, kind, generation):
         mode = self.mode

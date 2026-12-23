@@ -62,6 +62,7 @@
   "mc_failed": "Nem jött létre",
   "cp_btn": "Arcok összehasonlítása",
   "cp_pick": "Válasszon ki kettő–négy arcot.",
+  "ab_drag_hint": "Jobb kattintás: kedvenc. Használathoz húzza a csempét az előnézetre vagy a „Face Editor” elemre.",
   "view_large": "Nagy nézet",
   "view_face": "Az arcra",
   "pc_no_face": "Nem található arc",
