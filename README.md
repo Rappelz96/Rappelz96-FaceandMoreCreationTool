@@ -1,8 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.72.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.73.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.72.0
+## Neu in V 0.73.0
+
+- Viel schnellere 3D-Ansicht mit Grafikkarte, scharf auch beim Drehen. Details: Release-Notes-v0.73.0.md.
+
+## V 0.72.0
 
 - Frisurwahl: keine herabhängenden Zöpfe mehr, wenn das Foto keine zeigt. Details: Release-Notes-v0.72.0.md.
 

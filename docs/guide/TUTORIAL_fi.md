@@ -103,3 +103,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 19. Uutta versiossa 0.72
 
 - Kampauksen valinta: luovuttajat, joilla on riippuvia lettejä tai suortuvia, jätetään pois, jos kuvassasi niitä ei ole.
+
+## 20. Uutta versiossa 0.73
+
+- Näytönohjaimella 3D-näkymä on paljon nopeampi ja pysyy terävänä käännettäessä. Ilman sitä se toimii kuten ennen.

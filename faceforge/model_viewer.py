@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from pesfmt import FaceFpk, Fmdl
 from pesfmt.ftex import Ftex
+from . import gpu_view
 from .head import Head
 from .raster import rasterize_view, interpolate
 
@@ -145,6 +146,11 @@ class Scene:
                     head.parts = list(head.parts) + balls
                     textures = {eyeballs.STEM: eyeballs.texture(getattr(self, "iris", eyeballs.IRIS))}
             layers = 2 if any(not p.alpha_test for p in head.parts) else 0
+            images = [(textures or {}).get(p.texture) for p in head.parts]
+            images = [head.texture(p.texture) if image is None else image for p, image in zip(head.parts, images)]
+            drawn = gpu_view.draw_view(head.parts, images, size, rotation, center, mpp, (38, 42, 48), light, layers)
+            if drawn is not None:
+                return Image.fromarray(drawn)
             return Image.fromarray(head.render(size, rotation=rotation, frame=(center, mpp), textures=textures,
                                                     background=(38, 42, 48), light_dir=light, hair_layers=layers, rasterizer=rasterize_view)['image'])
         points = pos @ rotation.T

@@ -103,3 +103,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 19. Noutăți în versiunea 0.72
 
 - Alegerea coafurii: donatorii cu codițe sau șuvițe atârnate sunt excluși când fotografia dvs. nu are.
+
+## 20. Noutăți în versiunea 0.73
+
+- Cu o placă grafică vizualizarea 3D este mult mai rapidă și rămâne clară la rotire. Fără ea funcționează ca înainte.

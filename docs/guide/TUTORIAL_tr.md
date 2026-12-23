@@ -103,3 +103,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 19. 0.72 sürümündeki yenilikler
 
 - Saç modeli seçimi: fotoğrafınızda yoksa, sarkan örgü veya tutamları olan vericiler elenir.
+
+## 20. 0.73 sürümündeki yenilikler
+
+- Ekran kartıyla 3B görünüm çok daha hızlıdır ve döndürürken net kalır. Kart yoksa eskisi gibi çalışır.

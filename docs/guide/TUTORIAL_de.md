@@ -182,3 +182,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 19. Neu in Version 0.72
 
 - Frisurwahl: Spender mit herabhängenden Zöpfen oder Strähnen werden aussortiert, wenn dein Foto keine zeigt.
+
+## 20. Neu in Version 0.73
+
+- Die 3D-Ansicht ist mit Grafikkarte viel schneller und bleibt beim Drehen scharf. Ohne Grafikkarte arbeitet sie wie bisher.

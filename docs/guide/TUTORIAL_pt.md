@@ -103,3 +103,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 19. Novidades da versão 0.72
 
 - Escolha do penteado: os dadores com tranças ou madeixas pendentes são excluídos quando a sua foto não as mostra.
+
+## 20. Novidades da versão 0.73
+
+- Com placa gráfica a vista 3D é muito mais rápida e mantém-se nítida ao rodar. Sem ela funciona como antes.

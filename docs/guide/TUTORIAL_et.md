@@ -103,3 +103,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 19. Uut versioonis 0.72
 
 - Soengu valik: rippuvate patside või salkudega doonorid jäetakse välja, kui sinu fotol neid pole.
+
+## 20. Uut versioonis 0.73
+
+- Graafikakaardiga on 3D-vaade palju kiirem ja püsib pööramisel terav. Ilma kaardita töötab see nagu varem.

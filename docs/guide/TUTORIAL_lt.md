@@ -103,3 +103,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 19. Naujienos 0.72 versijoje
 
 - Šukuosenos parinkimas: donorai su nukarusiomis kasytėmis ar sruogomis atmetami, jei nuotraukoje jų nėra.
+
+## 20. Naujienos 0.73 versijoje
+
+- Su vaizdo plokšte 3D rodinys daug greitesnis ir sukant išlieka ryškus. Be jos veikia kaip anksčiau.

@@ -103,3 +103,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 19. Nouveautés de la version 0.72
 
 - Choix de la coiffure : les donneurs avec des tresses ou des mèches pendantes sont écartés si votre photo n'en montre pas.
+
+## 20. Nouveautés de la version 0.73
+
+- Avec une carte graphique, la vue 3D est bien plus rapide et reste nette pendant la rotation. Sans carte, elle fonctionne comme avant.

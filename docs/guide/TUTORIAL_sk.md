@@ -103,3 +103,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 19. Novinky vo verzii 0.72
 
 - Výber účesu: darcovia s visiacimi vrkočmi alebo prameňmi sa vyradia, ak na vašej fotke žiadne nie sú.
+
+## 20. Novinky vo verzii 0.73
+
+- S grafickou kartou je 3D zobrazenie oveľa rýchlejšie a pri otáčaní zostáva ostré. Bez nej funguje ako predtým.

@@ -103,3 +103,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 19. Novo u verziji 0.72
 
 - Odabir frizure: donori s visećim pletenicama ili pramenovima izostavljaju se kada ih na vašoj fotografiji nema.
+
+## 20. Novo u verziji 0.73
+
+- S grafičkom karticom 3D prikaz je mnogo brži i ostaje oštar pri okretanju. Bez nje radi kao i prije.

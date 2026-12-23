@@ -103,3 +103,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 19. Novo v različici 0.72
 
 - Izbira pričeske: darovalci z visečimi kitkami ali prameni se izločijo, kadar jih na vaši fotografiji ni.
+
+## 20. Novo v različici 0.73
+
+- Z grafično kartico je 3D-pogled veliko hitrejši in med vrtenjem ostane oster. Brez nje deluje kot prej.

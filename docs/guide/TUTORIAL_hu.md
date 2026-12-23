@@ -103,3 +103,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 19. Újdonságok a 0.72-es verzióban
 
 - Frizuraválasztás: a lelógó fonatos vagy tincses donorok kimaradnak, ha a fotóján nincs ilyen.
+
+## 20. Újdonságok a 0.73-as verzióban
+
+- Videokártyával a 3D nézet sokkal gyorsabb, és forgatás közben is éles marad. Anélkül a korábbi módon működik.

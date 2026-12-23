@@ -103,3 +103,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 19. Nytt i versjon 0.72
 
 - Valg av frisyre: donorer med hengende fletter eller hårstrå utelates når bildet ditt ikke viser noen.
+
+## 20. Nytt i versjon 0.73
+
+- Med skjermkort er 3D-visningen mye raskere og holder seg skarp under dreiing. Uten virker den som før.

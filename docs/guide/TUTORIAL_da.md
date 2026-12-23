@@ -103,3 +103,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 19. Nyt i version 0.72
 
 - Valg af frisure: donorer med hængende fletninger eller totter sorteres fra, når dit foto ikke viser nogen.
+
+## 20. Nyt i version 0.73
+
+- Med et grafikkort er 3D-visningen meget hurtigere og forbliver skarp under drejning. Uden virker den som før.

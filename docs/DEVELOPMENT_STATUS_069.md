@@ -133,3 +133,11 @@ two texture atlases. Not done: it needs format work that cannot be verified with
 
 - TESTED: Frisuren-Spender mit herabhaengendem Haar aussortieren (`photo2face.loose_hair`, `hairmatch.hanging_hair`, Schwelle 0.002).
 - IN-GAME NOT VERIFIED.
+
+## 0.73.0
+
+- TESTED: texturierte 3D-Ansicht komplett auf der Grafikkarte (`gpu_view.draw_view`), CPU-Weg unveraendert als Rueckfall.
+  Messung (RTX 4070 Laptop, tools/benchmark_view.py): 1024 px 890 -> 33 ms, 1600 px 1767 -> 73 ms; im Fenster beim Drehen
+  3,8 Bilder/s (384 px) -> 27 Bilder/s (652 px). Abweichung zum alten Bild: nur die frueheren dunklen Quadrate um Haarkarten.
+- OFFEN: Ladezeit eines Faces (ca. 1,3 s), Speicher/VRAM nicht gemessen, Editor-Vorschau (tools/touchup) nicht umgestellt,
+  andere Grafikkarten ungetestet.

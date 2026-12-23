@@ -1,3 +1,8 @@
+# v0.73.0
+
+- Neu: texturierte 3D-Ansicht komplett auf der Grafikkarte, beim Drehen in voller Aufloesung; dunkle Quadrate um Haarkarten entfallen. Ohne Grafikkarte wie bisher.
+- New: the textured 3D view is drawn entirely on the graphics card, full resolution while turning; dark squares around hair cards are gone. Without a card as before.
+
 # v0.72.0
 
 - Neu: Die Frisurwahl sortiert Spender mit herabhängenden Zöpfen oder Strähnen aus, wenn das Foto keine zeigt. Nicht im Spiel geprüft.

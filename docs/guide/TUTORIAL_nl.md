@@ -103,3 +103,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 19. Nieuw in versie 0.72
 
 - Kapselkeuze: donors met hangende vlechten of slierten vallen af wanneer je foto die niet toont.
+
+## 20. Nieuw in versie 0.73
+
+- Met een grafische kaart is de 3D-weergave veel sneller en blijft ze scherp tijdens het draaien. Zonder werkt ze als voorheen.

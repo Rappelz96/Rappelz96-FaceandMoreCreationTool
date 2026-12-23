@@ -7,6 +7,7 @@ import tkinter as tk
 import numpy as np
 from tkinter import ttk, filedialog, messagebox
 from PIL import Image, ImageTk
+from . import gpu_raster
 from .model_viewer import Camera, Scene, VIEWS
 from . import sculpt, hair_transform
 
@@ -17,6 +18,9 @@ ADJUST_DEFAULTS = dict(dx=0.0, dy=0.0, dz=0.0, scale=100.0, turn_x=0.0, turn_y=0
 # 3D view quality (Settings > Performance): drawing size while turning, the sizes (times the screen size) a resting view is
 # drawn again in the background, one after the other and scaled down, and the largest size in pixels
 VIEW_PROFILES = {'fast': (256, (), 1024), 'balanced': (384, (1.25,), 1280), 'best': (384, (1.25, 2.0), 1600)}
+
+
+CARD_DRAG_SIZE = 1024      # largest drawing size while turning when the graphics card draws the view
 
 
 def view_profile():
@@ -950,6 +954,8 @@ class Workspace:
             self.dirty = False
             shown = max(128, min(self.canvas.winfo_width(), self.canvas.winfo_height()))
             drag_size, stages, size_cap = view_profile()
+            if self.mode in ('textured', 'material') and gpu_raster.available():
+                drag_size = CARD_DRAG_SIZE           # the card draws the whole view: full size also while turning
             size = max(128, min(drag_size if self.dragging else 512, shown))
             if self.sharp_next:                  # larger than the screen, scaled down: smooth edges and fine texture
                 size = min(int(shown * stages[min(self.sharp_stage, len(stages) - 1)]), size_cap)
@@ -961,7 +967,7 @@ class Workspace:
             index = self.mesh_index if self.scene and self.isolated.get() else None
             self.future = self.pool.submit(self.render, self.folder, None if self.stale else self.scene, self.camera, size, self.mode, self.scene_factory, index, self.light_dir,
                                     self.compare.get(), self.original)
-        self.tick = self.win.after(30, self.poll)
+        self.tick = self.win.after(5 if self.future is not None or self.dragging else 30, self.poll)   # no waiting for a picture
 
     def open_texture_studio(self):
         if getattr(self, 'studio', None) is not None and self.studio.win.winfo_exists():

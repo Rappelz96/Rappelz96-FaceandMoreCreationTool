@@ -103,3 +103,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 19. Novinky ve verzi 0.72
 
 - Výběr účesu: dárci s visícími copánky nebo prameny se vyřadí, pokud na vaší fotce žádné nejsou.
+
+## 20. Novinky ve verzi 0.73
+
+- S grafickou kartou je 3D zobrazení mnohem rychlejší a při otáčení zůstává ostré. Bez ní funguje jako dřív.

@@ -103,3 +103,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 19. Nytt i version 0.72
 
 - Val av frisyr: donatorer med hängande flätor eller slingor väljs bort när ditt foto inte visar några.
+
+## 20. Nytt i version 0.73
+
+- Med grafikkort är 3D-vyn mycket snabbare och förblir skarp när den vrids. Utan fungerar den som tidigare.

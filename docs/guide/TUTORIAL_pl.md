@@ -103,3 +103,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 19. Nowości w wersji 0.72
 
 - Wybór fryzury: dawcy ze zwisającymi warkoczykami lub kosmykami są pomijani, gdy na zdjęciu ich nie ma.
+
+## 20. Nowości w wersji 0.73
+
+- Z kartą graficzną widok 3D jest znacznie szybszy i pozostaje ostry podczas obracania. Bez niej działa jak dotąd.

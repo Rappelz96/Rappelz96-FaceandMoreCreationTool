@@ -182,3 +182,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 19. New in version 0.72
 
 - Hairstyle choice: donors with hanging braids or strands are left out when your photo shows none.
+
+## 20. New in version 0.73
+
+- With a graphics card the 3D view is much faster and stays sharp while turning. Without one it works as before.

@@ -103,3 +103,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 19. Jaunumi versijā 0.72
 
 - Frizūras izvēle: donori ar nokarenām bizēm vai šķipsnām tiek izlaisti, ja jūsu foto to nav.
+
+## 20. Jaunumi versijā 0.73
+
+- Ar grafikas karti 3D skats ir daudz ātrāks un griežot paliek ass. Bez tās tas darbojas kā līdz šim.

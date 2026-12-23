@@ -103,3 +103,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 19. Novedades de la versión 0.72
 
 - Elección de peinado: se descartan los donantes con trenzas o mechones colgantes cuando tu foto no los muestra.
+
+## 20. Novedades de la versión 0.73
+
+- Con tarjeta gráfica la vista 3D es mucho más rápida y se mantiene nítida al girar. Sin ella funciona como antes.

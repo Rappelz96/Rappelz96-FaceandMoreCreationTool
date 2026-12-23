@@ -103,3 +103,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 19. Novità della versione 0.72
 
 - Scelta dell’acconciatura: i donatori con trecce o ciocche pendenti vengono esclusi se la tua foto non ne mostra.
+
+## 20. Novità della versione 0.73
+
+- Con una scheda grafica la vista 3D è molto più veloce e resta nitida durante la rotazione. Senza, funziona come prima.
