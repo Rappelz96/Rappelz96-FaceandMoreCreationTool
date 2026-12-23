@@ -73,6 +73,9 @@ def blotchiness(lab, valid):
     return float(np.sqrt(low[..., 1][valid > 0.5].var() + low[..., 2][valid > 0.5].var()))
 
 
+LIGHT_SHARE = 0.0         # the evening acts on colour only: evening the lightness too took the photo's light and shadow
+
+
 def even_skin_tone(texture, ref_uv, strength=1.0):
     """texture: RGBA array/image, PES face skin layout; ref_uv: reference landmark UVs.
 
@@ -116,6 +119,7 @@ def even_skin_tone(texture, ref_uv, strength=1.0):
         step = -np.clip(excess * np.array(gain, np.float32) * strength,
                         -np.array(limit, np.float32), np.array(limit, np.float32))
         delta += step * (protect * confidence)[..., None]
+    delta[..., 0] *= LIGHT_SHARE
     changed = float(np.abs(delta).max())
 
     corrected = lab + delta

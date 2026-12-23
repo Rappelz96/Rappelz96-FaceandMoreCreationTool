@@ -61,6 +61,51 @@ def iris_lab(rgb, landmarks):
     return None if len(pixels) < 12 else np.median(hairmatch.lab(pixels), axis=0)
 
 
+EYES_AND_BROWS = ((70, 63, 105, 66, 107, 133, 153, 145, 33), (336, 296, 334, 293, 300, 263, 374, 380, 362))
+LIPS = (61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146)
+OVAL = (10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150,
+        136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109)
+
+
+def _light_map(rgb, landmarks, size=128):
+    """(broad lightness, mask) of the face in a common frame: eyes level and at fixed places."""
+    from PIL import Image, ImageFilter
+    from .phototex import polygon_mask
+    L = np.asarray(landmarks)[:, :2].astype(np.float64)
+    a, b = (L[33] + L[133]) / 2, (L[362] + L[263]) / 2
+    ta, tb = np.array([0.32, 0.38]) * size, np.array([0.68, 0.38]) * size
+    z = complex(*(b - a)) / complex(*(tb - ta))                 # output -> input: in = z * (out - ta) + a
+    shift = complex(*a) - z * complex(*ta)
+    matrix = (z.real, -z.imag, shift.real, z.imag, z.real, shift.imag)
+    grey = Image.fromarray(np.asarray(rgb, np.uint8)[..., :3]).convert('L')
+    if abs(z) > 1.5:                                            # large photos: average before sampling
+        grey = grey.filter(ImageFilter.BoxBlur(abs(z) / 2))
+    out = grey.transform((size, size), Image.AFFINE, matrix, resample=Image.BILINEAR)
+    pts = np.array([complex(*p) for p in L])
+    pts = (pts - shift) / z
+    pts = np.stack([pts.real, pts.imag], 1)
+    mask = polygon_mask((size, size), pts[list(OVAL)], grow=-0.08) > 0.5
+    for region in (*EYES_AND_BROWS, LIPS):
+        mask &= ~(polygon_mask((size, size), pts[list(region)], grow=0.25) > 0.5)
+    mask &= np.arange(size)[:, None] < pts[2, 1] + 0.04 * size   # above the upper lip: no beard
+    return np.asarray(out.filter(ImageFilter.GaussianBlur(3)), np.float64), mask
+
+
+def shading(photo_rgb, photo_landmarks, face_rgb, face_landmarks):
+    """How alike light and shadow lie on forehead, cheeks and nose: (correlation 0..1 of the broad lightness,
+    contrast of the face relative to the photo).  None when too little skin is visible."""
+    a, ma = _light_map(photo_rgb, photo_landmarks)
+    b, mb = _light_map(face_rgb, face_landmarks)
+    m = ma & mb
+    if m.sum() < 500:
+        return None
+    x, y = a[m] - a[m].mean(), b[m] - b[m].mean()
+    if x.std() < 1e-6 or y.std() < 1e-6:
+        return None
+    contrast = (b[m].std() / max(b[m].mean(), 1.0)) / (a[m].std() / max(a[m].mean(), 1.0))
+    return float((x * y).mean() / (x.std() * y.std())), float(contrast)
+
+
 def delta_e(a, b):
     return None if a is None or b is None else float(np.linalg.norm(np.asarray(a) - np.asarray(b)))
 
@@ -74,7 +119,10 @@ def compare(photo_rgb, photo_landmarks, face_rgb, face_landmarks):
         out['hair'] = delta_e(hair_lab(photo_rgb), hair_lab(face_rgb))
     except Exception:
         out['hair'] = None
-    return {k: (None if v is None else round(v, 1)) for k, v in out.items()}
+    out = {k: (None if v is None else round(v, 1)) for k, v in out.items()}
+    light = shading(photo_rgb, photo_landmarks, face_rgb, face_landmarks)
+    out['shading'], out['contrast'] = (None, None) if light is None else (round(light[0], 3), round(light[1], 2))
+    return out
 
 
 def grade(value, good, fair):
