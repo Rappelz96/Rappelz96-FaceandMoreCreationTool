@@ -630,7 +630,8 @@ class ProjectManager:
         project = selection[0]
         win = tk.Toplevel(self.app.root)
         win.title(self.t('pm_versions'))
-        win.geometry('680x390')
+        from .ui_style import fit_geometry
+        fit_geometry(win, 680, 390)
         win.transient(self.app.root)
         table = ttk.Treeview(win, columns=('name', 'time', 'kind'), show='headings', selectmode='browse')
         for column, label in (('name', 'pm_title'), ('time', 'pm_recent'), ('kind', 'pm_versions')):

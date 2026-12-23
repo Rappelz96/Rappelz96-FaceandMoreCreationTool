@@ -126,3 +126,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 24. Noutăți în versiunea 0.77
 
 - Setările au acum un „Profil de performanță”. Alegerea automată urmează calculatorul tău; dacă schimbi singur vizualizarea 3D sau memoria cache, valorile tale rămân. Fețele create sunt aceleași cu orice profil.
+
+## 25. Noutăți în versiunea 0.78
+
+- Pe ecrane mici sau mărite, ferestrele și uneltele 3D încap acum: butoanele trec pe al doilea rând, iar coloanele înalte se pot derula.

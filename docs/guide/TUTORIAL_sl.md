@@ -126,3 +126,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 24. Novo v različici 0.77
 
 - V nastavitvah je zdaj „Profil zmogljivosti“. Samodejna izbira sledi vašemu računalniku; če sami spremenite 3D-pogled ali predpomnilnik, vaše vrednosti ostanejo. Izdelani obrazi so pri vseh profilih enaki.
+
+## 25. Novo v različici 0.78
+
+- Na majhnih ali povečanih zaslonih se okna in orodja 3D zdaj prilegajo: gumbi se premaknejo v drugo vrstico, visoke stolpce pa je mogoče drseti.

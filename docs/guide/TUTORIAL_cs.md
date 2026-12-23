@@ -126,3 +126,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 24. Novinky ve verzi 0.77
 
 - V nastavení je nově „Profil výkonu“. Automatická volba se řídí vaším počítačem; změníte-li 3D zobrazení nebo mezipaměť sami, vaše hodnoty zůstanou. Hotové tváře jsou u všech profilů stejné.
+
+## 25. Novinky ve verzi 0.78
+
+- Na malých nebo zvětšených obrazovkách se nyní okna i 3D nástroje vejdou: tlačítka se přesunou na druhý řádek a vysoké sloupce lze posouvat.

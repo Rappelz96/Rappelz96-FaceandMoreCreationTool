@@ -95,6 +95,13 @@ class PackDialog:
         self.ok_button = ttk.Button(buttons, text=self.t('ok'), command=self.accept)
         self.ok_button.pack(side='right', padx=(6, 0))
         self.buttons.append(self.ok_button)
+        # the controls keep their place at the bottom; in a low window the table gets smaller instead
+        table.pack_forget()
+        for widget in (active_bar, buttons, self.progress_bar, self.status):
+            options = {key: value for key, value in widget.pack_info().items() if key not in ('in', 'side')}
+            widget.pack_forget()
+            widget.pack(side='bottom', **options)
+        table.pack(fill='both', expand=True, padx=10)
         # show what is stored at once; look at the disk only when that may be out of date
         self.rows = {key: row for key, row in browser.pack_state.items() if row.get('available', True) and 'pack' in row}
         if self.rows:
@@ -311,7 +318,8 @@ def show_quality(browser, records):
     win = tk.Toplevel(browser.frame)
     t = browser.t
     win.title(t('quality_title'))
-    win.geometry('800x560')
+    from .ui_style import fit_geometry
+    fit_geometry(win, 800, 560)
     status = ttk.Label(win, text=t('ab_loading'))
     status.pack(fill='x')
     tree = ttk.Treeview(win, columns=('check', 'detail', 'action', 'file'), show='tree headings')

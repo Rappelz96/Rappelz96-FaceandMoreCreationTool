@@ -126,3 +126,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 24. Nowości w wersji 0.77
 
 - W ustawieniach jest teraz „Profil wydajności”. Wybór automatyczny dopasowuje się do komputera; jeśli sam zmienisz widok 3D lub pamięć podręczną, Twoje wartości zostają. Gotowe twarze są takie same w każdym profilu.
+
+## 25. Nowości w wersji 0.78
+
+- Na małych lub powiększonych ekranach okna i narzędzia 3D już się mieszczą: przyciski przechodzą do drugiego wiersza, a wysokie kolumny można przewijać.

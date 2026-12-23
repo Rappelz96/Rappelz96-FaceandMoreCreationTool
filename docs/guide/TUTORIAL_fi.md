@@ -126,3 +126,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 24. Uutta versiossa 0.77
 
 - Asetuksissa on nyt ”Suorituskykyprofiili”. Automaattinen valinta seuraa tietokonettasi; jos muutat 3D-näkymää tai välimuistia itse, arvosi säilyvät. Valmiit kasvot ovat samat kaikilla profiileilla.
+
+## 25. Uutta versiossa 0.78
+
+- Pienillä tai skaalatuilla näytöillä ikkunat ja 3D-työkalut mahtuvat nyt: painikkeet siirtyvät toiselle riville ja korkeita sarakkeita voi vierittää.

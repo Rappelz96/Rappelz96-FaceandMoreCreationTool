@@ -126,3 +126,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 24. Novedades de la versión 0.77
 
 - Los ajustes incluyen ahora un «Perfil de rendimiento». La opción automática se adapta a tu PC; si cambias tú la vista 3D o la caché, tus valores se conservan. Las caras creadas son iguales con todos los perfiles.
+
+## 25. Novedades de la versión 0.78
+
+- En pantallas pequeñas o ampliadas, las ventanas y las herramientas 3D ya caben: los botones pasan a una segunda línea y las columnas altas se pueden desplazar.

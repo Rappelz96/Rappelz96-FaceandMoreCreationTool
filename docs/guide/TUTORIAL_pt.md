@@ -126,3 +126,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 24. Novidades da versão 0.77
 
 - As definições têm agora um «Perfil de desempenho». A escolha automática segue o seu PC; se mudar a vista 3D ou a cache, os seus valores mantêm-se. Os rostos criados são iguais em todos os perfis.
+
+## 25. Novidades da versão 0.78
+
+- Em ecrãs pequenos ou ampliados, as janelas e as ferramentas 3D já cabem: os botões passam para uma segunda linha e as colunas altas podem ser deslocadas.

@@ -126,3 +126,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 24. Novità della versione 0.77
 
 - Nelle impostazioni c’è ora un «Profilo prestazioni». La scelta automatica segue il tuo PC; se cambi tu la vista 3D o la cache, i tuoi valori restano. I volti creati sono uguali con ogni profilo.
+
+## 25. Novità della versione 0.78
+
+- Su schermi piccoli o ingranditi finestre e strumenti 3D ora ci stanno: i pulsanti passano su una seconda riga e le colonne alte si possono scorrere.

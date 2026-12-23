@@ -126,3 +126,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 24. Uut versioonis 0.77
 
 - Seadetes on nüüd „Jõudlusprofiil“. Automaatne valik lähtub sinu arvutist; kui muudad 3D-vaadet või vahemälu ise, jäävad sinu väärtused alles. Valmis näod on iga profiiliga samad.
+
+## 25. Uut versioonis 0.78
+
+- Väikestel või suurendatud ekraanidel mahuvad aknad ja 3D-tööriistad nüüd ära: nupud liiguvad teisele reale ja kõrgeid veerge saab kerida.

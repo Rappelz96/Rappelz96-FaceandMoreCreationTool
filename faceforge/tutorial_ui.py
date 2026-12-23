@@ -17,7 +17,8 @@ class TutorialWindow:
         self.t, self.goto, self.step, self.chapters = translate, goto, -1, {}
         self.win = tk.Toplevel(parent)
         self.win.title(translate('tut_title'))
-        self.win.geometry('820x680')
+        from .ui_style import fit_geometry
+        fit_geometry(self.win, 820, 680)
         self.win.configure(bg=background)
         path = tutorial.tutorial_path(lang, folder)
         self.bar = ttk.Frame(self.win, padding=(8, 6))

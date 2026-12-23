@@ -126,3 +126,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 24. Nouveautés de la version 0.77
 
 - Les réglages proposent maintenant un « Profil de performance ». Le choix automatique suit votre PC ; si vous modifiez vous-même la vue 3D ou le cache, vos valeurs sont conservées. Les visages créés sont identiques avec chaque profil.
+
+## 25. Nouveautés de la version 0.78
+
+- Sur les petits écrans ou agrandis, les fenêtres et les outils 3D tiennent désormais : les boutons passent sur une deuxième ligne et les colonnes hautes défilent.

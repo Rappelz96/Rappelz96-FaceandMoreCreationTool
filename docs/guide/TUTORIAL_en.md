@@ -205,3 +205,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 24. New in version 0.77
 
 - Settings now have a "Performance preset". "Automatic" follows your PC; if you change the 3D view or the cache yourself, your values stay. Built faces are the same with every preset.
+
+## 25. New in version 0.78
+
+- On small or scaled screens, windows and 3D tools now fit: buttons move to a second line and tall columns can be scrolled.

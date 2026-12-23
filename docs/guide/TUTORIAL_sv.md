@@ -126,3 +126,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 24. Nytt i version 0.77
 
 - Inställningarna har nu en ”Prestandaprofil”. Det automatiska valet följer din dator; ändrar du själv 3D-vyn eller cachen behålls dina värden. Färdiga ansikten är likadana med alla profiler.
+
+## 25. Nytt i version 0.78
+
+- På små eller uppskalade skärmar får fönster och 3D-verktyg nu plats: knappar flyttas till en andra rad och höga kolumner kan rullas.

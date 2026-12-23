@@ -126,3 +126,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 24. Újdonságok a 0.77-ös verzióban
 
 - A beállításokban mostantól van „Teljesítményprofil”. Az automatikus választás a számítógépedhez igazodik; ha te módosítod a 3D-nézetet vagy a gyorsítótárat, a saját értékeid megmaradnak. A kész arcok minden profilban azonosak.
+
+## 25. Újdonságok a 0.78-ös verzióban
+
+- Kis vagy nagyított képernyőn az ablakok és a 3D-eszközök most már elférnek: a gombok új sorba kerülnek, a magas oszlopok görgethetők.

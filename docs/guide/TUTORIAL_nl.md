@@ -126,3 +126,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 24. Nieuw in versie 0.77
 
 - De instellingen hebben nu een "Prestatieprofiel". De automatische keuze volgt je pc; wijzig je zelf de 3D-weergave of de cache, dan blijven je waarden staan. Gemaakte gezichten zijn bij elk profiel gelijk.
+
+## 25. Nieuw in versie 0.78
+
+- Op kleine of vergrote schermen passen vensters en 3D-gereedschappen nu: knoppen gaan naar een tweede regel en hoge kolommen kun je scrollen.

@@ -126,3 +126,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 24. Naujienos 0.77 versijoje
 
 - Nustatymuose dabar yra „Našumo profilis“. Automatinis pasirinkimas priderinamas prie jūsų kompiuterio; jei patys pakeisite 3D rodinį ar podėlį, jūsų reikšmės išliks. Sukurti veidai vienodi su bet kuriuo profiliu.
+
+## 25. Naujienos 0.78 versijoje
+
+- Mažuose ar padidinto mastelio ekranuose langai ir 3D įrankiai dabar telpa: mygtukai perkeliami į antrą eilutę, o aukštus stulpelius galima slinkti.

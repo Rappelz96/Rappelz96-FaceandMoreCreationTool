@@ -19,8 +19,9 @@ class PhotoEnhanceDialog:
         self.win = tk.Toplevel(app.root)
         self.win.title(app.t('photo_enhance_title'))
         self.win.transient(app.root)
-        self.win.minsize(760, 560)
-        self.win.geometry('1120x760')
+        from .ui_style import apply_window_size
+        apply_window_size(self.win, '1120x760', center=True)
+        self.win.minsize(760, min(560, self.win.winfo_screenheight() - 90))
         self.before = None
         self.after = None
         self.before_photo = None

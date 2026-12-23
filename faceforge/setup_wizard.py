@@ -32,7 +32,8 @@ class SetupWizard:
         self.faces = list(self.cfg.get('faces') or [])
         self.win = tk.Toplevel(app.root)
         self.win.title(f'{APP_NAME} – {W["win"][0]} / {W["win"][1]}')
-        self.win.geometry('820x620')
+        from .ui_style import fit_geometry
+        fit_geometry(self.win, 820, 620)
         self.win.configure(bg=C_BG)
         self.win.transient(app.root)
         self.win.grab_set()

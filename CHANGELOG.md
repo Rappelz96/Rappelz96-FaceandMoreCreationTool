@@ -1,3 +1,15 @@
+# v0.78.0 — 2026-12-23
+
+## Improvements
+- On small or scaled screens (for example Full HD at 150 %) the Face Editor page fits without sideways scrolling.
+- Eye editor, hair swap, texture layers and the face pack window no longer cut off controls; a side column scrolls where the screen is too low.
+- In the 3D workspace the undo, redo, save and help buttons move to a second line when the window is narrow. In low windows the hint text is hidden so that the picture gets the room.
+- Help, tutorial, setup assistant and other windows are never larger than the screen.
+- Long explanation texts wrap instead of widening the window.
+
+## Technical Changes
+- Face building is unchanged.
+
 # v0.77.0 — 2026-12-23
 
 ## New Features

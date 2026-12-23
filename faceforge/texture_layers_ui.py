@@ -23,8 +23,9 @@ class LayerStudio:
         self.layers, self.images = [], {}
         self.history = tl.History()
         self.on_preview, self.preview_job, self.head, self.shown_live = on_preview, None, None, False
-        side = ttk.Frame(self.win, padding=8)
-        side.pack(side='left', fill='y')
+        from .ui_style import scroll_column
+        side = ttk.Frame(scroll_column(self.win, side='left', fill='y'), padding=8)
+        side.pack(fill='both', expand=True)
         self.texture = ttk.Combobox(side, state='readonly', values=self.textures, width=26)
         if self.textures:
             self.texture.current(self.textures.index('face_bsm_alp') if 'face_bsm_alp' in self.textures else 0)
@@ -98,6 +99,7 @@ class LayerStudio:
         self.base = None
         self.photo = None
         self.load_base()
+        self.win.geometry('+40+10')          # size follows the content, the side column scrolls
 
     def load_base(self):
         from pesfmt.ftex import Ftex

@@ -126,3 +126,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 24. Nytt i versjon 0.77
 
 - Innstillingene har nå en «Ytelsesprofil». Automatisk valg følger PC-en din; endrer du 3D-visningen eller hurtiglageret selv, beholdes verdiene dine. Ferdige ansikter er like med alle profiler.
+
+## 25. Nytt i versjon 0.78
+
+- På små eller skalerte skjermer får vinduer og 3D-verktøy nå plass: knapper flyttes til en ny linje, og høye kolonner kan rulles.

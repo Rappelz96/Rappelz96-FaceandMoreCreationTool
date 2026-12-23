@@ -126,3 +126,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 24. 0.77 sürümündeki yenilikler
 
 - Ayarlarda artık bir “Performans profili” var. Otomatik seçim bilgisayarınıza uyar; 3D görünümü veya önbelleği kendiniz değiştirirseniz değerleriniz korunur. Oluşturulan yüzler her profilde aynıdır.
+
+## 25. 0.78 sürümündeki yenilikler
+
+- Küçük veya ölçeklenmiş ekranlarda pencereler ve 3D araçları artık sığıyor: düğmeler ikinci satıra geçiyor, yüksek sütunlar kaydırılabiliyor.

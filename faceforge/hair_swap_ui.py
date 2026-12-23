@@ -73,8 +73,9 @@ class HairSwapWindow:
         ttk.Button(nav, text='>', width=3, command=lambda: self.move(1)).pack(side='left')
         self.progress = ttk.Progressbar(top, mode='determinate', maximum=1.0)
         self.progress_text = ttk.Label(top, text='', style='Hint.TLabel')
-        side = ttk.Frame(self.win, padding=8)
-        side.pack(side='left', fill='y')
+        from .ui_style import scroll_column
+        side = ttk.Frame(scroll_column(self.win, side='left', fill='y'), padding=8)
+        side.pack(fill='both', expand=True)
         self.view = tk.Label(side, width=48, height=22, relief='sunken')
         self.view.pack()
         self.info = ttk.Label(side, text='', wraplength=340, justify='left')
@@ -105,6 +106,7 @@ class HairSwapWindow:
         ttk.Button(side, text=self.t('hs_write'), command=self.write).pack(fill='x', pady=2)
         ttk.Button(side, text='OK', style='Accent.TButton', command=lambda: self.write(close=True)).pack(fill='x', pady=2)
         ttk.Label(side, text=self.t('hs_note'), wraplength=340, justify='left', foreground='#888888').pack(fill='x', pady=6)
+        self.win.geometry('+40+10')          # size follows the content, the side column scrolls
         if not self.records:
             self.info.configure(text=self.t('hs_no_library'))
         self.cells = {}

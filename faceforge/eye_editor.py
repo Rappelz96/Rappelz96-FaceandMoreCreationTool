@@ -31,7 +31,8 @@ class EyeEditor:
         from .ui_style import apply_window_size
         apply_window_size(self.win, '760x610', center=True)
         self.win.transient(parent)
-        body = ttk.Frame(self.win, padding=10)
+        from .ui_style import keep_on_screen, scroll_column
+        body = ttk.Frame(scroll_column(self.win, fill='both', expand=True), padding=10)
         body.pack(fill='both', expand=True)
         self.variables = {}
 
@@ -86,6 +87,7 @@ class EyeEditor:
         self.win.bind('<Control-s>', lambda _event: self.save())
         self.win.bind('<Control-z>', lambda _event: self.undo())
         self.win.bind('<Control-y>', lambda _event: self.redo())
+        keep_on_screen(self.win)
         self.history = History(EyeState.from_diff(self.original))
         self._writing = False
         for variable in self.variables.values():

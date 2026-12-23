@@ -205,3 +205,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 24. Neu in Version 0.77
 
 - Unter Einstellungen gibt es ein „Leistungsprofil“. „Automatisch“ richtet sich nach deinem PC; änderst du 3D-Darstellung oder Cache selbst, bleiben deine Werte. Fertige Faces sind in jedem Profil gleich.
+
+## 25. Neu in Version 0.78
+
+- Auf kleinen oder vergrößerten Bildschirmen passen Fenster und 3D-Werkzeuge jetzt auf den Bildschirm: Knöpfe rutschen in eine zweite Zeile, hohe Spalten lassen sich scrollen.

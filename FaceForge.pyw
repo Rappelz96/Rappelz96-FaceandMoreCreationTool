@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.77.0'
+VERSION = '0.78.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -427,7 +427,7 @@ class App:
             nb.add(pages[key])
         for key in keys:
             intro = ttk.Label(pages[key], text=self.t('ui_intro_' + key), style='Hint.TLabel',
-                              padding=(10, 6), justify='left')
+                              padding=(10, 6), justify='left', wraplength=600)
             intro.pack(fill='x')
             self._intros.append(intro)
             intro.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
@@ -614,6 +614,7 @@ class App:
         ttk.Label(bar, text=self.t('edit_hint'), style='Hint.TLabel').pack(side='left', padx=4)
         flow(bar)
 
+        from faceforge.ui_style import column_width
         mid = ttk.PanedWindow(f, orient='horizontal')
         mid.pack(fill='both', expand=True)
         left = ttk.Frame(mid)
@@ -621,7 +622,7 @@ class App:
         self.tree = ttk.Treeview(left, columns=cols, show='headings', selectmode='extended', height=5)
         for c, wdt in zip(cols, (230, 75, 170, 120, 95, 95)):
             self.tree.heading(c, text=self.t('col_' + c))
-            self.tree.column(c, width=wdt, anchor='w')
+            self.tree.column(c, width=column_width(f, wdt), anchor='w')
         sb = ttk.Scrollbar(left, orient='vertical', command=self.tree.yview)
         hsb = ttk.Scrollbar(left, orient='horizontal', command=self.tree.xview)
         self.tree.configure(yscrollcommand=sb.set, xscrollcommand=hsb.set)
@@ -802,8 +803,10 @@ class App:
                    command=self.touch_up).pack(side='left', padx=(14, 2))
         flow(act)
 
-        ttk.Label(f, text=self.t('beta_note') + '  ' + self.t('install_hint'), style='Note.TLabel',
-                  wraplength=1050).pack(fill='x', pady=(2, 0))
+        note = ttk.Label(f, text=self.t('beta_note') + '  ' + self.t('install_hint'), style='Note.TLabel')
+        note.pack(fill='x', pady=(2, 0))
+        from faceforge.ui_style import wrapping
+        wrapping(note)
 
         self.logbox = tk.Text(f, height=3, state='disabled', font=('Consolas', 9), bg=C_FIELD, fg=C_TEXT,
                               insertbackground=C_TEXT, relief='flat', highlightthickness=1,
@@ -837,7 +840,7 @@ class App:
                                                                                pady=(8, 0))
 
     def build_settings(self, f):
-        explain = ttk.Label(f, style='Note.TLabel', padding=(10, 0), justify='left')
+        explain = ttk.Label(f, style='Note.TLabel', padding=(10, 0), justify='left', wraplength=600)
         explain.pack(fill='x')
         explain.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
         categories = ttk.Notebook(f)
@@ -1100,7 +1103,8 @@ class App:
         win.title(self.t('help_title'))
         win.configure(bg=C_BG)
         win.transient(self.root)
-        win.geometry('760x620')
+        from faceforge.ui_style import fit_geometry
+        fit_geometry(win, 760, 620)
         body = ttk.Frame(win, padding=18)
         body.pack(fill='both', expand=True)
         ttk.Label(body, text=self.t('help_title'), style='HeadSub.TLabel').pack(anchor='w', pady=(0, 10))
@@ -1265,7 +1269,8 @@ class App:
     def show_face_audit(self, results):
         win = tk.Toplevel(self.root)
         win.title(self.t('audit_title'))
-        win.geometry('860x560')
+        from faceforge.ui_style import fit_geometry
+        fit_geometry(win, 860, 560)
         win.transient(self.root)
         body = ttk.Frame(win, padding=12)
         body.pack(fill='both', expand=True)

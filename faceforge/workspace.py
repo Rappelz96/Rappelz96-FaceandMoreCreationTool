@@ -8,6 +8,7 @@ import numpy as np
 from tkinter import ttk, filedialog, messagebox
 from PIL import Image, ImageTk
 from . import gpu_raster, local_cache
+from .ui_style import shown, wrap_tail
 from .model_viewer import Camera, Scene, VIEWS
 from . import sculpt, hair_transform
 
@@ -108,14 +109,18 @@ class Workspace:
         ttk.Checkbutton(actions, text=self.t('3d_compare'), variable=self.compare,
                         command=self.toggle_compare).pack(side='left', padx=8)
         # always visible, whichever tab is open: the list of typed commands and the mouse help
-        ttk.Button(actions, text='❓ ' + self.t('tp_help_button'), style='Accent.TButton',
+        helping = ttk.Frame(self.win)
+        ttk.Button(helping, text='❓ ' + self.t('tp_help_button'), style='Accent.TButton',
                    command=lambda: self.panel.show_help()).pack(side='right', padx=4)
+        wrap_tail(actions, helping)
         brush = ttk.Frame(self.win, padding=(6, 0, 6, 4))
         brush.pack(fill='x')
         explain = ttk.Label(self.win, text=self.t('ui_sub_brush'), style='Hint.TLabel', padding=(10, 0, 10, 4),
                             justify='left')
         explain.pack(fill='x')
         explain.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
+        # in low windows the picture needs the room more than the explanation does
+        self.win.bind('<Configure>', lambda e: e.widget is self.win and shown(explain, e.height >= 700, after=brush), add='+')
         ttk.Checkbutton(brush, text=self.t('sculpt_mode'), variable=self.sculpt_on,
                         command=self.toggle_sculpt).pack(side='left', padx=4)
         brush_box = ttk.Combobox(brush, textvariable=self.brush, values=list(self.brushes),
@@ -133,9 +138,11 @@ class Workspace:
             ttk.Label(brush, text=self.t(key)).pack(side='left', padx=(8, 2))
             ttk.Scale(brush, from_=low, to=high, variable=variable, length=70,
                       command=lambda _value: self.draw_cursor()).pack(side='left')
-        ttk.Button(brush, text=self.t('sculpt_save'), command=self.save_sculpt).pack(side='right')
-        ttk.Button(brush, text=self.t('sculpt_redo'), command=self.redo).pack(side='right', padx=4)
-        ttk.Button(brush, text=self.t('sculpt_undo'), command=self.undo).pack(side='right')
+        edits = ttk.Frame(self.win)
+        ttk.Button(edits, text=self.t('sculpt_save'), command=self.save_sculpt).pack(side='right')
+        ttk.Button(edits, text=self.t('sculpt_redo'), command=self.redo).pack(side='right', padx=4)
+        ttk.Button(edits, text=self.t('sculpt_undo'), command=self.undo).pack(side='right')
+        wrap_tail(brush, edits)
         bottom = ttk.Frame(self.win)
         bottom.pack(side='bottom', fill='x')
         self.busy_bar = ttk.Progressbar(bottom, mode='determinate', maximum=1.0, length=180)     # shown while something loads

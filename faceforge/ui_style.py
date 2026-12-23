@@ -1,5 +1,6 @@
 """Shared Tk design tokens and native window chrome."""
 import os
+import re
 import tkinter as tk
 from tkinter import ttk
 
@@ -261,6 +262,93 @@ def fit_texts(widget):
             fit_texts(child)
     except tk.TclError:
         pass
+
+
+def column_width(widget, width):
+    """A table column's starting width: narrower on small screens so that pages need no sideways scrolling."""
+    factor = max(.62, min(1.0, (widget.winfo_screenwidth() - 40) / 1880))
+    return int(width * factor)
+
+
+def wrapping(label, start=600):
+    """Let a long text break with the space it gets instead of forcing the window wide."""
+    label.configure(wraplength=start, justify='left')
+    label.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
+
+
+def wrap_tail(row, tail):
+    """Keep the right-hand buttons of a toolbar visible: they move to a second line when the row is too narrow.
+    tail: a frame with the same master as row, holding those buttons."""
+    below = ttk.Frame(row.master)            # packed only while it is used, so it costs no height otherwise
+    where = []
+
+    def place(_event=None):
+        need = sum(child.winfo_reqwidth() + 8 for child in row.pack_slaves() if child is not tail) + tail.winfo_reqwidth() + 16
+        inside = need <= row.winfo_width()
+        if where != [inside]:
+            where[:] = [inside]
+            tail.pack_forget()
+            if inside:
+                below.pack_forget()
+            else:
+                below.pack(after=row, fill='x')
+            tail.pack(in_=row if inside else below, side='right', padx=0 if inside else 6)
+            tail.lift()
+    row.bind('<Configure>', place, add='+')
+    place()
+
+
+def scroll_column(parent, **pack):
+    """A column that scrolls only when the screen is too low for it; returns the frame to fill."""
+    outer = ttk.Frame(parent)
+    outer.pack(**pack)
+    canvas = tk.Canvas(outer, highlightthickness=0, width=1, height=1, yscrollincrement=24,
+                       background=ttk.Style(parent).lookup('TFrame', 'background') or None)
+    bar = ttk.Scrollbar(outer, orient='vertical', command=canvas.yview)
+    canvas.configure(yscrollcommand=bar.set)
+    canvas.pack(side='left', fill='both', expand=True)
+    inner = ttk.Frame(canvas)
+    item = canvas.create_window(0, 0, window=inner, anchor='nw')
+    limit = parent.winfo_screenheight() - 140
+
+    def fit(_event=None):
+        canvas.configure(width=inner.winfo_reqwidth(), height=min(inner.winfo_reqheight(), limit))
+        canvas.itemconfigure(item, width=max(canvas.winfo_width(), inner.winfo_reqwidth()),
+                             height=max(canvas.winfo_height(), inner.winfo_reqheight()))
+        canvas.configure(scrollregion=(0, 0, inner.winfo_reqwidth(), inner.winfo_reqheight()))
+        needed = 1 < canvas.winfo_height() < inner.winfo_reqheight() - 2
+        if needed and not bar.winfo_manager():
+            bar.pack(side='right', fill='y')
+        elif not needed and bar.winfo_manager():
+            bar.pack_forget()
+
+    def wheel(event):
+        if bar.winfo_manager() and str(event.widget).startswith(str(outer)):
+            canvas.yview_scroll(-1 if event.delta > 0 else 1, 'units')
+    inner.bind('<Configure>', fit)
+    canvas.bind('<Configure>', fit)
+    parent.winfo_toplevel().bind('<MouseWheel>', wheel, add='+')
+    return inner
+
+
+def keep_on_screen(window):
+    """Make a window as large as its content asks for, but never larger than the screen or outside it."""
+    window.update()                          # twice: scroll columns take their size from the first pass
+    window.update()
+    sw, sh = window.winfo_screenwidth(), window.winfo_screenheight()
+    fixed = re.match(r'(\d+)x(\d+)', window.geometry())
+    width = max(window.winfo_reqwidth(), int(fixed[1]) if fixed and window.winfo_ismapped() else 0)
+    height = max(window.winfo_reqheight(), int(fixed[2]) if fixed and window.winfo_ismapped() else 0)
+    width, height = min(width, sw - 40), min(height, sh - 90)
+    window.minsize(min(width, window.minsize()[0] or width), min(height, window.minsize()[1] or height))
+    window.geometry(f'{width}x{height}+{max(0, (sw - width) // 2)}+{max(0, (sh - height) // 2 - 20)}')
+
+
+def fit_geometry(window, width, height):
+    """window.geometry(width x height), shrunk to what the screen offers."""
+    width = min(width, window.winfo_screenwidth() - 40)
+    height = min(height, window.winfo_screenheight() - 90)
+    window.geometry(f'{width}x{height}')
 
 
 def configure_row_stripes(tree):

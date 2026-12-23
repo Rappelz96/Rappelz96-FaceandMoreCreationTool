@@ -126,3 +126,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 24. Novinky vo verzii 0.77
 
 - V nastaveniach je nový „Profil výkonu“. Automatická voľba sa riadi vaším počítačom; ak 3D zobrazenie alebo vyrovnávaciu pamäť zmeníte sami, vaše hodnoty zostanú. Hotové tváre sú pri všetkých profiloch rovnaké.
+
+## 25. Novinky vo verzii 0.78
+
+- Na malých alebo zväčšených obrazovkách sa teraz okná aj 3D nástroje zmestia: tlačidlá sa presunú do druhého riadku a vysoké stĺpce sa dajú posúvať.

@@ -158,10 +158,11 @@ class HomePage:
         row.pack(fill='x')
         outer, body = card(row, self.t('dash_faces'))
         outer.pack(side='left', fill='both', expand=True, padx=(0, 8))
+        from .ui_style import column_width
         self.faces = ttk.Treeview(body, columns=('id', 'name', 'date'), show='headings', height=1, selectmode='browse')
         for column, key, width in (('id', 'col_id', 70), ('name', 'col_name', 150), ('date', 'ui_date', 120)):
             self.faces.heading(column, text=self.t(key).rstrip(':'))
-            self.faces.column(column, width=width, minwidth=50)
+            self.faces.column(column, width=column_width(self.faces, width), minwidth=50)
         self.faces.pack(fill='x')
         self.faces.bind('<Double-1>', self.open_face)
         outer, body = card(row, self.t('dash_projects'))
@@ -270,12 +271,13 @@ class FaceList:
         self.body = ttk.Frame(frame, style='Panel.TFrame')
         self.body.pack(fill='both', expand=True)
         self.table = ttk.Frame(self.body, style='Panel.TFrame')
+        from .ui_style import column_width
         self.tree = ttk.Treeview(self.table, columns=('id', 'name', 'team', 'folder'), show='headings', height=3,
                                  selectmode=selectmode)
         for column, key, width in (('id', 'col_id', 90), ('name', 'col_name', 200), ('team', 'col_team', 140),
                                    ('folder', 'out', 360)):
             self.tree.heading(column, text=app.t(key).rstrip(':'))
-            self.tree.column(column, width=width, minwidth=60, anchor='w')
+            self.tree.column(column, width=column_width(self.tree, width), minwidth=60, anchor='w')
         scroll = ttk.Scrollbar(self.table, orient='vertical', command=self.tree.yview)
         self.tree.configure(yscrollcommand=scroll.set)
         scroll.pack(side='right', fill='y')

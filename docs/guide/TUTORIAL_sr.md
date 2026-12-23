@@ -126,3 +126,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 ## 24. Ново у верзији 0.77
 
 - U podešavanjima sada postoji „Profil performansi”. Automatski izbor prati vaš računar; ako sami promenite 3D prikaz ili keš, vaše vrednosti ostaju. Gotova lica su ista u svakom profilu.
+
+## 25. Ново у верзији 0.78
+
+- Na malim ili uvećanim ekranima prozori i 3D alati sada staju: dugmad prelaze u drugi red, a visoke kolone mogu da se pomeraju.

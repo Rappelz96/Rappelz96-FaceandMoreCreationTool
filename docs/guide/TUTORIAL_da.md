@@ -126,3 +126,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 24. Nyt i version 0.77
 
 - Indstillingerne har nu en "Ydelsesprofil". Det automatiske valg følger din pc; ændrer du selv 3D-visningen eller cachen, beholdes dine værdier. Færdige ansigter er ens med alle profiler.
+
+## 25. Nyt i version 0.78
+
+- På små eller skalerede skærme passer vinduer og 3D-værktøjer nu: knapper flyttes til en ny linje, og høje kolonner kan rulles.
