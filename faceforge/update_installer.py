@@ -39,6 +39,7 @@ REQUIRED = {'faceforge.pyw', 'faceforge/__init__.py', 'faceforge/update_installe
 REQUIRED |= {f'lang/{code}.json' for code in (
     'bg cs da el es et fi fr hr hu it lt lv nl no pl pt ro ru sk sl sr sv tr uk'.split())}
 KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
+    'faceforge/view_motion.py',
     'faceforge/batch_report.py',
     'faceforge/blender_launch.py',
     'faceforge/camera_panel.py',

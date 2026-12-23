@@ -37,6 +37,8 @@
   "hair_auto": "automatisk",
   "hair_base": "fra grunnhodet",
   "recolour": "Farg håret på nytt",
+  "view_large": "Stor visning",
+  "view_face": "Zoom til ansiktet",
   "pc_no_face": "Fant ikke noe ansikt",
   "pc_tiny_image": "Bildet er for lite ({w}×{h} px, minst {m} px)",
   "pc_small_face": "Lite ansikt ({f} px høyt, bra fra {g} px)",

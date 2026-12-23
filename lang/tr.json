@@ -37,6 +37,8 @@
   "hair_auto": "otomatik",
   "hair_base": "temel kafadan",
   "recolour": "Saçı yeniden boya",
+  "view_large": "Büyük görünüm",
+  "view_face": "Yüze yaklaş",
   "pc_no_face": "Yüz bulunamadı",
   "pc_tiny_image": "Görüntü çok küçük ({w}×{h} px, en az {m} px)",
   "pc_small_face": "Küçük yüz ({f} px yükseklik, {g} px ve üzeri iyi)",

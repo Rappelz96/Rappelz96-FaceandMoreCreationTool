@@ -37,6 +37,8 @@
   "hair_auto": "automatiškai",
   "hair_base": "iš bazinės galvos",
   "recolour": "Perdažyti plaukus",
+  "view_large": "Didelis vaizdas",
+  "view_face": "Į veidą",
   "pc_no_face": "Veidas nerastas",
   "pc_tiny_image": "Vaizdas per mažas ({w}×{h} px, bent {m} px)",
   "pc_small_face": "Mažas veidas ({f} px aukščio, gerai nuo {g} px)",

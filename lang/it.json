@@ -37,6 +37,8 @@
   "hair_auto": "automatico",
   "hair_base": "dalla testa base",
   "recolour": "Ricolora capelli",
+  "view_large": "Vista grande",
+  "view_face": "Sul volto",
   "pc_no_face": "Nessun volto trovato",
   "pc_tiny_image": "Immagine troppo piccola ({w}×{h} px, almeno {m} px)",
   "pc_small_face": "Volto piccolo (alto {f} px, buono da {g} px)",

@@ -37,6 +37,8 @@
   "hair_auto": "automātiski",
   "hair_base": "no bāzes galvas",
   "recolour": "Pārkrāsot matus",
+  "view_large": "Lielais skats",
+  "view_face": "Uz seju",
   "pc_no_face": "Seja nav atrasta",
   "pc_tiny_image": "Attēls par mazu ({w}×{h} px, vismaz {m} px)",
   "pc_small_face": "Maza seja (augstums {f} px, labi no {g} px)",

@@ -37,6 +37,8 @@
   "hair_auto": "automat",
   "hair_base": "de la capul de bază",
   "recolour": "Recolorează părul",
+  "view_large": "Vedere mare",
+  "view_face": "Pe față",
   "pc_no_face": "Nu s-a găsit nicio față",
   "pc_tiny_image": "Imagine prea mică ({w}×{h} px, cel puțin {m} px)",
   "pc_small_face": "Față mică ({f} px înălțime, bine de la {g} px)",

@@ -12,6 +12,7 @@ from . import gpu_raster, local_cache
 from .ui_style import shown, wrap_tail
 from .model_viewer import Camera, Scene, VIEWS
 from .view_schedule import ViewSchedule, TURN_SPEED, TURN_INTERVAL, WHEEL_HOLD
+from .view_motion import GLIDE_SECONDS, between, face_camera
 from .view_polish import Panel, Photo
 from . import sculpt, hair_transform
 
@@ -92,6 +93,8 @@ class Workspace:
         self.split = False             # before | after in one picture
         self.side_drag = None          # set while the side photo dialog is open: move it with the mouse
         self.moving_side = False
+        self.gliding = None            # (start, end, time) of a running camera flight
+        self.large = tk.BooleanVar(self.win, False)
         self.sculpt_on = tk.BooleanVar(self.win, False)
         self.brush_size = tk.DoubleVar(self.win, 8)
         self.brush_strength = tk.DoubleVar(self.win, 50)
@@ -128,6 +131,9 @@ class Workspace:
                         command=self.request).pack(side='left')
         ttk.Checkbutton(actions, text=self.t('3d_compare'), variable=self.compare,
                         command=self.toggle_compare).pack(side='left', padx=8)
+        ttk.Checkbutton(actions, text=self.t('view_large') + ' (F)', variable=self.large,
+                        command=self.apply_large).pack(side='left')
+        ttk.Button(actions, text=self.t('view_face') + ' (G)', command=self.zoom_face).pack(side='left', padx=8)
         # always visible, whichever tab is open: the list of typed commands and the mouse help
         helping = ttk.Frame(self.win)
         ttk.Button(helping, text='❓ ' + self.t('tp_help_button'), style='Accent.TButton',
@@ -168,7 +174,7 @@ class Workspace:
         self.busy_bar = ttk.Progressbar(bottom, mode='determinate', maximum=1.0, length=180)     # shown while something loads
         self.status = ttk.Label(bottom, padding=5, style='Status.TLabel')
         self.status.pack(side='left', fill='x', expand=True)
-        left = ttk.Frame(self.win, padding=8, style='Card.TFrame')
+        left = self.side_left = ttk.Frame(self.win, padding=8, style='Card.TFrame')
         left.pack(side='left', fill='y')
         ttk.Button(left, text=self.t('ab_faces'), command=self.choose).pack(fill='x')
         ttk.Button(left, text='FPK / FMDL …', command=self.choose_file).pack(fill='x', pady=4)
@@ -242,6 +248,9 @@ class Workspace:
         self.canvas.bind('<Leave>', self.leave)
         from .camera_panel import bind_keys
         bind_keys(self)
+        for key, action in (('f', self.toggle_large), ('g', self.zoom_face)):
+            for name in (key, key.upper()):
+                self.canvas.bind(f'<{name}>', lambda _, run=action: run(), add='+')
         keys = self.win.winfo_toplevel() if embed else self.win
         for key, action in (('z', self.undo), ('y', self.redo)):
             for name in (key, key.upper()):
@@ -575,13 +584,51 @@ class Workspace:
     def view(self, i):
         self.overlay.set_active(i)
         yaw, pitch = VIEWS[i]
-        self.camera = replace(self.camera, yaw=yaw, pitch=pitch)
-        self.request()
+        self.glide(replace(self.camera, yaw=yaw, pitch=pitch))
 
     def reset(self):
         self.overlay.set_active(0)
-        self.camera = Camera()
+        self.glide(Camera())
+
+    def glide(self, target):
+        """Fly to another camera; any own movement of the view ends the flight."""
+        self.turntable.set(False)                    # a spinning head would end the flight at once
+        self.gliding = (self.camera, target, time.monotonic())
+        self.expected = self.camera
+        self.glide_step()
+
+    def glide_step(self):
+        if self.gliding is None:
+            return
+        start, end, since = self.gliding
+        if self.camera != self.expected:              # the user moved the view meanwhile
+            self.gliding = None
+            return
+        share = (time.monotonic() - since) / GLIDE_SECONDS
+        self.camera = self.expected = between(start, end, share)
         self.request()
+        if share >= 1:
+            self.gliding = None
+        else:
+            self.win.after(15, self.glide_step)
+
+    def zoom_face(self):
+        if self.scene is None or self.stroke_from is not None:
+            return
+        target = face_camera(self.scene, self.camera)
+        if target is not None:
+            self.turntable.set(False)
+            self.glide(target)
+
+    def toggle_large(self):
+        self.large.set(not self.large.get())
+        self.apply_large()
+
+    def apply_large(self):
+        """Hide or bring back the side columns so that the picture gets their room."""
+        for column in (self.side_left, self.tabs):
+            shown(column, not self.large.get(), before=self.canvas)
+        self.canvas.focus_set()
 
     def toggle_compare(self):
         self.adjust_commit()

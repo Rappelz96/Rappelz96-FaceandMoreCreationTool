@@ -37,6 +37,8 @@
   "hair_auto": "automatisk",
   "hair_base": "fra basishovedet",
   "recolour": "Farv håret om",
+  "view_large": "Stor visning",
+  "view_face": "Zoom på ansigtet",
   "pc_no_face": "Intet ansigt fundet",
   "pc_tiny_image": "Billedet er for lille ({w}×{h} px, mindst {m} px)",
   "pc_small_face": "Lille ansigt ({f} px højt, godt fra {g} px)",

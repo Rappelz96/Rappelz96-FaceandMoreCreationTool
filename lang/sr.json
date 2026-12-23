@@ -37,6 +37,8 @@
   "hair_auto": "automatski",
   "hair_base": "od osnovne glave",
   "recolour": "Prefarbaj kosu",
+  "view_large": "Велики приказ",
+  "view_face": "На лице",
   "pc_no_face": "Лице није пронађено",
   "pc_tiny_image": "Слика је премала ({w}×{h} px, најмање {m} px)",
   "pc_small_face": "Мало лице (висина {f} px, добро од {g} px)",

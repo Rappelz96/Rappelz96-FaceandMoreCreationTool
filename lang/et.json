@@ -37,6 +37,8 @@
   "hair_auto": "automaatne",
   "hair_base": "põhipeast",
   "recolour": "Värvi juuksed ümber",
+  "view_large": "Suur vaade",
+  "view_face": "Näole",
   "pc_no_face": "Nägu ei leitud",
   "pc_tiny_image": "Pilt on liiga väike ({w}×{h} px, vähemalt {m} px)",
   "pc_small_face": "Väike nägu (kõrgus {f} px, hea alates {g} px)",

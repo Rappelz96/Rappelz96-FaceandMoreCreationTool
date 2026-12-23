@@ -85,6 +85,8 @@ T = {
     'hair_cat_bald': ('ohne Haare', 'Without hair'),
     'hair_cat_count': ('{n} Frisuren-Spender aus installierten PES-Gesichtern', '{n} donor heads from installed PES faces'),
     'recolour': ('Haare umfärben', 'Recolour hair'),
+    'view_large': ('Große Ansicht', 'Large view'),
+    'view_face': ('Aufs Gesicht', 'Zoom to face'),
     'pc_no_face': ('Kein Gesicht gefunden', 'No face found'),
     'pc_tiny_image': ('Bild zu klein ({w}×{h} px, mindestens {m} px)', 'Image too small ({w}×{h} px, at least {m} px)'),
     'pc_small_face': ('Gesicht klein ({f} px hoch, gut ab {g} px)', 'Face small ({f} px high, good from {g} px)'),

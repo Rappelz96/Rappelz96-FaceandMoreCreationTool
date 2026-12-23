@@ -37,6 +37,8 @@
   "hair_auto": "automaticky",
   "hair_base": "ze základní hlavy",
   "recolour": "Přebarvit vlasy",
+  "view_large": "Velké zobrazení",
+  "view_face": "Na obličej",
   "pc_no_face": "Obličej nenalezen",
   "pc_tiny_image": "Obrázek je příliš malý ({w}×{h} px, alespoň {m} px)",
   "pc_small_face": "Malý obličej (výška {f} px, dobré od {g} px)",

@@ -37,6 +37,8 @@
   "hair_auto": "automatisch",
   "hair_base": "van basishoofd",
   "recolour": "Haar herkleuren",
+  "view_large": "Grote weergave",
+  "view_face": "Op het gezicht",
   "pc_no_face": "Geen gezicht gevonden",
   "pc_tiny_image": "Afbeelding te klein ({w}×{h} px, minstens {m} px)",
   "pc_small_face": "Klein gezicht ({f} px hoog, goed vanaf {g} px)",

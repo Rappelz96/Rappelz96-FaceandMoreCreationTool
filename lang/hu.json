@@ -37,6 +37,8 @@
   "hair_auto": "automatikus",
   "hair_base": "az alapfejből",
   "recolour": "Haj átszínezése",
+  "view_large": "Nagy nézet",
+  "view_face": "Az arcra",
   "pc_no_face": "Nem található arc",
   "pc_tiny_image": "A kép túl kicsi ({w}×{h} px, legalább {m} px)",
   "pc_small_face": "Kicsi arc ({f} px magas, {g} px-től jó)",

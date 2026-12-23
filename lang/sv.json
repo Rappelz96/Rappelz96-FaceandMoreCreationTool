@@ -37,6 +37,8 @@
   "hair_auto": "automatiskt",
   "hair_base": "från grundhuvudet",
   "recolour": "Färga om håret",
+  "view_large": "Stor vy",
+  "view_face": "Zooma på ansiktet",
   "pc_no_face": "Inget ansikte hittades",
   "pc_tiny_image": "Bilden är för liten ({w}×{h} px, minst {m} px)",
   "pc_small_face": "Litet ansikte ({f} px högt, bra från {g} px)",

@@ -37,6 +37,8 @@
   "hair_auto": "samodejno",
   "hair_base": "iz osnovne glave",
   "recolour": "Prebarvaj lase",
+  "view_large": "Velik pogled",
+  "view_face": "Na obraz",
   "pc_no_face": "Obraz ni najden",
   "pc_tiny_image": "Slika je premajhna ({w}×{h} px, vsaj {m} px)",
   "pc_small_face": "Majhen obraz (višina {f} px, dobro od {g} px)",

@@ -37,6 +37,8 @@
   "hair_auto": "automaattinen",
   "hair_base": "pohjapäästä",
   "recolour": "Värjää hiukset uudelleen",
+  "view_large": "Suuri näkymä",
+  "view_face": "Kasvoihin",
   "pc_no_face": "Kasvoja ei löytynyt",
   "pc_tiny_image": "Kuva on liian pieni ({w}×{h} px, vähintään {m} px)",
   "pc_small_face": "Pienet kasvot (korkeus {f} px, hyvä alkaen {g} px)",
