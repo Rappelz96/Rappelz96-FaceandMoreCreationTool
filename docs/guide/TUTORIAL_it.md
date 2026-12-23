@@ -122,3 +122,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 23. Novità della versione 0.76
 
 - La finestra dei pacchetti di volti mostra subito l’elenco salvato e cerca le modifiche molto più velocemente. «Cerca nuovi pacchetti ora» ricontrolla su richiesta.
+
+## 24. Novità della versione 0.77
+
+- Nelle impostazioni c’è ora un «Profilo prestazioni». La scelta automatica segue il tuo PC; se cambi tu la vista 3D o la cache, i tuoi valori restano. I volti creati sono uguali con ogni profilo.

@@ -201,3 +201,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 23. New in version 0.76
 
 - The face pack window shows the stored list at once and checks for changes much faster. "Scan for new packs now" checks again on request.
+
+## 24. New in version 0.77
+
+- Settings now have a "Performance preset". "Automatic" follows your PC; if you change the 3D view or the cache yourself, your values stay. Built faces are the same with every preset.

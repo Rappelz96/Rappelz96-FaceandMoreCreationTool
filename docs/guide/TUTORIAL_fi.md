@@ -122,3 +122,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 23. Uutta versiossa 0.76
 
 - Kasvopakettien ikkuna näyttää heti tallennetun luettelon ja tarkistaa muutokset paljon nopeammin. ”Hae uudet paketit nyt” tarkistaa uudelleen pyydettäessä.
+
+## 24. Uutta versiossa 0.77
+
+- Asetuksissa on nyt ”Suorituskykyprofiili”. Automaattinen valinta seuraa tietokonettasi; jos muutat 3D-näkymää tai välimuistia itse, arvosi säilyvät. Valmiit kasvot ovat samat kaikilla profiileilla.

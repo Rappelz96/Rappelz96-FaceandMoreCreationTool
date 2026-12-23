@@ -122,3 +122,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 23. Nytt i version 0.76
 
 - Fönstret för ansiktspaket visar den sparade listan direkt och söker mycket snabbare efter ändringar. ”Sök nya paket nu” söker igen när du vill.
+
+## 24. Nytt i version 0.77
+
+- Inställningarna har nu en ”Prestandaprofil”. Det automatiska valet följer din dator; ändrar du själv 3D-vyn eller cachen behålls dina värden. Färdiga ansikten är likadana med alla profiler.

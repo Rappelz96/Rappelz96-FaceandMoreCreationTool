@@ -15,10 +15,10 @@ class SettingsPanel(ttk.LabelFrame):
         self.cfg = performance.options(app.cfg.get('performance'))
         self.modes = {self.t('perf_' + mode): mode for mode in ('auto', 'cpu', 'gpu')}
         self.mode = tk.StringVar(value=self.t('perf_' + self.cfg['mode']))
-        ttk.Label(self, text=self.t('perf_mode')).grid(row=0, column=0, sticky='w')
-        ttk.Combobox(self, values=list(self.modes), textvariable=self.mode, state='readonly', width=25).grid(row=0, column=1, sticky='w', padx=8)
+        ttk.Label(self, text=self.t('perf_mode')).grid(row=1, column=0, sticky='w')
+        ttk.Combobox(self, values=list(self.modes), textvariable=self.mode, state='readonly', width=25).grid(row=1, column=1, sticky='w', padx=8)
         self.variables = {}
-        for row, key, low, high in ((1, 'cpu_threads', 0, 64), (2, 'cache_mb', 32, 4096), (3, 'gpu_memory_mb', 0, 65536)):
+        for row, key, low, high in ((2, 'cpu_threads', 0, 64), (3, 'cache_mb', 32, 4096), (4, 'gpu_memory_mb', 0, 65536)):
             variable = tk.StringVar(value=self.cfg[key])
             self.variables[key] = variable
             ttk.Label(self, text=self.t('perf_' + key)).grid(row=row, column=0, sticky='w', pady=2)
@@ -26,16 +26,17 @@ class SettingsPanel(ttk.LabelFrame):
         for index, key in enumerate(('energy_saving', 'background', 'animations', 'monitor')):
             variable = tk.BooleanVar(value=self.cfg[key])
             self.variables[key] = variable
-            ttk.Checkbutton(self, text=self.t('perf_' + key), variable=variable).grid(row=4 + index // 2, column=index % 2, sticky='w')
+            ttk.Checkbutton(self, text=self.t('perf_' + key), variable=variable).grid(row=5 + index // 2, column=index % 2, sticky='w')
         self.qualities = {self.t('perf_view_' + name): name for name in performance.VIEW_QUALITIES}
         self.quality = tk.StringVar(value=self.t('perf_view_' + self.cfg['view_quality']))
-        ttk.Label(self, text=self.t('perf_view_quality')).grid(row=8, column=0, sticky='w', pady=(6, 0))
+        ttk.Label(self, text=self.t('perf_view_quality')).grid(row=9, column=0, sticky='w', pady=(6, 0))
         ttk.Combobox(self, values=list(self.qualities), textvariable=self.quality, state='readonly',
-                     width=40).grid(row=8, column=1, columnspan=2, sticky='w', padx=8, pady=(6, 0))
+                     width=40).grid(row=9, column=1, columnspan=2, sticky='w', padx=8, pady=(6, 0))
+        self.build_preset()
         self.hardware_text = ttk.Label(self, text=self.t('perf_detecting'), wraplength=680, justify='left', style='Hint.TLabel')
-        self.hardware_text.grid(row=6, column=0, columnspan=3, sticky='w', pady=6)
+        self.hardware_text.grid(row=7, column=0, columnspan=3, sticky='w', pady=6)
         self.monitor_text = ttk.Label(self, font=('Segoe UI Semibold', 10))
-        self.monitor_text.grid(row=7, column=0, columnspan=3, sticky='w')
+        self.monitor_text.grid(row=8, column=0, columnspan=3, sticky='w')
         self.events = SimpleQueue()
         self.worker = ThreadPoolExecutor(max_workers=1)
         self.hardware_asked = False              # loads OpenCV and ONNX Runtime: only once the page is shown
@@ -48,6 +49,34 @@ class SettingsPanel(ttk.LabelFrame):
         self.poll_id = self.after(500, self.poll)
         self.bind('<Destroy>', self.close, add='+')
 
+    def build_preset(self):
+        """Preset box on top: it fills the values it covers; changing one of them means "custom"."""
+        detected = self.t('perf_preset_' + getattr(self.app, 'pc_class', 'high'))
+        self.presets = {f"{self.t('perf_auto')} ({detected})": 'auto',
+                        **{self.t('perf_preset_' + name): name for name in (*performance.PRESETS, 'custom')}}
+        labels = {name: label for label, name in self.presets.items()}
+        self.preset = tk.StringVar(value=labels[self.cfg['preset']])
+        ttk.Label(self, text=self.t('perf_preset')).grid(row=0, column=0, sticky='w')
+        box = ttk.Combobox(self, values=list(self.presets), textvariable=self.preset, state='readonly', width=40)
+        box.grid(row=0, column=1, columnspan=2, sticky='w', padx=8, pady=(0, 4))
+        filling = []
+
+        def fill(*_):
+            name = self.presets.get(self.preset.get(), 'custom')
+            values = performance.PRESETS.get(getattr(self.app, 'pc_class', 'high') if name == 'auto' else name)
+            if values:
+                filling.append(True)
+                self.quality.set(self.t('perf_view_' + values['view_quality']))
+                self.variables['cache_mb'].set(values['cache_mb'])
+                filling.pop()
+
+        def changed(*_):
+            if not filling:
+                self.preset.set(labels['custom'])
+        box.bind('<<ComboboxSelected>>', fill)
+        self.quality.trace_add('write', changed)
+        self.variables['cache_mb'].trace_add('write', changed)
+
     def detect(self, _event=None):
         if not self.hardware_asked:
             self.hardware_asked = True
@@ -56,6 +85,7 @@ class SettingsPanel(ttk.LabelFrame):
     def values(self):
         values = {key: variable.get() for key, variable in self.variables.items()}
         values['mode'] = self.modes.get(self.mode.get(), 'auto')
+        values['preset'] = self.presets.get(self.preset.get(), 'custom')
         values['view_quality'] = self.qualities.get(self.quality.get(), 'best')
         return performance.options(values)
 

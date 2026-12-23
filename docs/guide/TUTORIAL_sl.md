@@ -122,3 +122,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 23. Novo v različici 0.76
 
 - Okno s paketi obrazov takoj prikaže shranjeni seznam in veliko hitreje išče spremembe. „Poišči nove pakete zdaj“ na zahtevo preveri znova.
+
+## 24. Novo v različici 0.77
+
+- V nastavitvah je zdaj „Profil zmogljivosti“. Samodejna izbira sledi vašemu računalniku; če sami spremenite 3D-pogled ali predpomnilnik, vaše vrednosti ostanejo. Izdelani obrazi so pri vseh profilih enaki.

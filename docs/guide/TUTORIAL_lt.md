@@ -122,3 +122,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 23. Naujienos 0.76 versijoje
 
 - Veidų paketų langas iškart parodo išsaugotą sąrašą ir daug greičiau ieško pakeitimų. „Ieškoti naujų paketų dabar“ patikrina iš naujo, kai paprašote.
+
+## 24. Naujienos 0.77 versijoje
+
+- Nustatymuose dabar yra „Našumo profilis“. Automatinis pasirinkimas priderinamas prie jūsų kompiuterio; jei patys pakeisite 3D rodinį ar podėlį, jūsų reikšmės išliks. Sukurti veidai vienodi su bet kuriuo profiliu.

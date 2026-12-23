@@ -122,3 +122,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 23. Novo u verziji 0.76
 
 - Prozor s paketima lica odmah prikazuje spremljeni popis i mnogo brže traži promjene. „Potraži nove pakete” ponovno provjerava na zahtjev.
+
+## 24. Novo u verziji 0.77
+
+- U postavkama je sada „Profil performansi”. Automatski odabir prati vaše računalo; ako sami promijenite 3D prikaz ili predmemoriju, vaše vrijednosti ostaju. Gotova lica jednaka su u svakom profilu.

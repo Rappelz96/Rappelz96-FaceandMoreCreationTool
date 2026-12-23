@@ -122,3 +122,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 23. 0.76 sürümündeki yenilikler
 
 - Yüz paketi penceresi kayıtlı listeyi hemen gösterir ve değişiklikleri çok daha hızlı denetler. “Yeni paketleri şimdi tara” istendiğinde yeniden denetler.
+
+## 24. 0.77 sürümündeki yenilikler
+
+- Ayarlarda artık bir “Performans profili” var. Otomatik seçim bilgisayarınıza uyar; 3D görünümü veya önbelleği kendiniz değiştirirseniz değerleriniz korunur. Oluşturulan yüzler her profilde aynıdır.

@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.76.0'
+VERSION = '0.77.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -75,7 +75,9 @@ class App:
         self.root = root
         self.cfg = load_settings()
         from faceforge import performance
-        performance.apply(self.cfg.get('performance'))          # the 3D views read the quality and GPU settings from here
+        self.pc_class = performance.detect_class(root.winfo_screenwidth())
+        self.cfg['performance'] = performance.with_preset(self.cfg.get('performance'), self.pc_class)
+        performance.apply(self.cfg['performance'])          # the 3D views read the quality and GPU settings from here
         self.players = {}
         self.rows = {}          # tree item -> {'photo','id','name','status'}
         self.q = queue.Queue()

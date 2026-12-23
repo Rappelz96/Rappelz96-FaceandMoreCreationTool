@@ -122,3 +122,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 23. Novinky vo verzii 0.76
 
 - Okno balíkov tvárí hneď zobrazí uložený zoznam a zmeny hľadá oveľa rýchlejšie. „Vyhľadať nové balíky“ skontroluje všetko znova na požiadanie.
+
+## 24. Novinky vo verzii 0.77
+
+- V nastaveniach je nový „Profil výkonu“. Automatická voľba sa riadi vaším počítačom; ak 3D zobrazenie alebo vyrovnávaciu pamäť zmeníte sami, vaše hodnoty zostanú. Hotové tváre sú pri všetkých profiloch rovnaké.

@@ -122,3 +122,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 23. Nytt i versjon 0.76
 
 - Vinduet med ansiktspakker viser den lagrede listen med en gang og søker mye raskere etter endringer. «Søk etter nye pakker nå» søker på nytt når du vil.
+
+## 24. Nytt i versjon 0.77
+
+- Innstillingene har nå en «Ytelsesprofil». Automatisk valg følger PC-en din; endrer du 3D-visningen eller hurtiglageret selv, beholdes verdiene dine. Ferdige ansikter er like med alle profiler.

@@ -122,3 +122,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 23. Nyt i version 0.76
 
 - Vinduet med ansigtspakker viser straks den gemte liste og søger langt hurtigere efter ændringer. "Søg nye pakker nu" søger igen, når du vil.
+
+## 24. Nyt i version 0.77
+
+- Indstillingerne har nu en "Ydelsesprofil". Det automatiske valg følger din pc; ændrer du selv 3D-visningen eller cachen, beholdes dine værdier. Færdige ansigter er ens med alle profiler.

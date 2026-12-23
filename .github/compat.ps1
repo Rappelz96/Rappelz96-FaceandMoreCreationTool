@@ -3,7 +3,7 @@
 param([Parameter(Mandatory)][string]$Package)
 $ErrorActionPreference = 'Stop'
 $failed = @()
-foreach ($tag in 'v0.44-beta','v0.45','v0.45.1','v0.48','v0.49','v0.49.1','v0.49.2','v0.50.0b1','v0.50.0b2','v0.50.0b3','v0.50.0b4','v0.50.0b5','v0.50.0b6','v0.50.0b7','v0.50.0b8','v0.50.0b9','v0.50.0','v0.50.1','v0.51.0','v0.51.1','v0.52.0','v0.60.0','v0.65.0','v0.70.0','v0.71.0','v0.72.0','v0.73.0','v0.74.0','v0.75.0') {
+foreach ($tag in 'v0.44-beta','v0.45','v0.45.1','v0.48','v0.49','v0.49.1','v0.49.2','v0.50.0b1','v0.50.0b2','v0.50.0b3','v0.50.0b4','v0.50.0b5','v0.50.0b6','v0.50.0b7','v0.50.0b8','v0.50.0b9','v0.50.0','v0.50.1','v0.51.0','v0.51.1','v0.52.0','v0.60.0','v0.65.0','v0.70.0','v0.71.0','v0.72.0','v0.73.0','v0.74.0','v0.75.0','v0.76.0') {
     $root = Join-Path $env:RUNNER_TEMP "compat-$tag"
     git archive --format=zip --output="$root.zip" $tag
     Expand-Archive -LiteralPath "$root.zip" -DestinationPath $root -Force

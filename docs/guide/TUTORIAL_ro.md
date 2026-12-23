@@ -122,3 +122,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 23. Noutăți în versiunea 0.76
 
 - Fereastra pachetelor de fețe afișează imediat lista salvată și caută modificările mult mai repede. „Caută pachete noi acum” verifică din nou la cerere.
+
+## 24. Noutăți în versiunea 0.77
+
+- Setările au acum un „Profil de performanță”. Alegerea automată urmează calculatorul tău; dacă schimbi singur vizualizarea 3D sau memoria cache, valorile tale rămân. Fețele create sunt aceleași cu orice profil.

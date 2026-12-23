@@ -122,3 +122,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 23. Novedades de la versión 0.76
 
 - La ventana de paquetes de caras muestra al instante la lista guardada y busca cambios mucho más rápido. «Buscar paquetes nuevos ahora» vuelve a comprobar cuando quieras.
+
+## 24. Novedades de la versión 0.77
+
+- Los ajustes incluyen ahora un «Perfil de rendimiento». La opción automática se adapta a tu PC; si cambias tú la vista 3D o la caché, tus valores se conservan. Las caras creadas son iguales con todos los perfiles.

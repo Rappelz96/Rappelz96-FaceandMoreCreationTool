@@ -122,3 +122,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 23. Nowości w wersji 0.76
 
 - Okno paczek twarzy od razu pokazuje zapisaną listę i znacznie szybciej wyszukuje zmiany. „Szukaj nowych paczek teraz” sprawdza ponownie na żądanie.
+
+## 24. Nowości w wersji 0.77
+
+- W ustawieniach jest teraz „Profil wydajności”. Wybór automatyczny dopasowuje się do komputera; jeśli sam zmienisz widok 3D lub pamięć podręczną, Twoje wartości zostają. Gotowe twarze są takie same w każdym profilu.

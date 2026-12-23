@@ -122,3 +122,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 23. Uut versioonis 0.76
 
 - Näopakkide aken näitab kohe salvestatud loendit ja otsib muudatusi palju kiiremini. „Otsi uusi pakke kohe“ kontrollib soovi korral uuesti.
+
+## 24. Uut versioonis 0.77
+
+- Seadetes on nüüd „Jõudlusprofiil“. Automaatne valik lähtub sinu arvutist; kui muudad 3D-vaadet või vahemälu ise, jäävad sinu väärtused alles. Valmis näod on iga profiiliga samad.

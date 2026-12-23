@@ -122,3 +122,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 23. Nouveautés de la version 0.76
 
 - La fenêtre des packs de visages affiche aussitôt la liste enregistrée et recherche les changements bien plus vite. « Chercher de nouveaux packs » relance la vérification à la demande.
+
+## 24. Nouveautés de la version 0.77
+
+- Les réglages proposent maintenant un « Profil de performance ». Le choix automatique suit votre PC ; si vous modifiez vous-même la vue 3D ou le cache, vos valeurs sont conservées. Les visages créés sont identiques avec chaque profil.

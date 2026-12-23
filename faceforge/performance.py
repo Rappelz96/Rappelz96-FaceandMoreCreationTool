@@ -5,7 +5,12 @@ import time
 
 
 DEFAULTS = dict(mode='auto', cpu_threads=0, cache_mb=256, gpu_memory_mb=0,
-                energy_saving=False, background=True, animations=True, monitor=False, view_quality='best')
+                energy_saving=False, background=True, animations=True, monitor=False, view_quality='best',
+                preset='auto')
+# What a preset sets. Built faces are the same with every preset: only the program's own views and caches change.
+PRESETS = {'low': dict(view_quality='fast', cache_mb=128),
+           'balanced': dict(view_quality='balanced', cache_mb=256),
+           'high': dict(view_quality='best', cache_mb=512)}
 VIEW_QUALITIES = ('fast', 'balanced', 'best')   # 3D view: quick pictures / a sharper one after the pause / the sharpest, in steps
 _auto_choices = {}
 _last_backend = '—'
@@ -18,11 +23,59 @@ def options(values=None):
         cfg['mode'] = 'auto'
     if cfg['view_quality'] not in VIEW_QUALITIES:
         cfg['view_quality'] = DEFAULTS['view_quality']
+    if cfg['preset'] not in ('auto', 'custom', *PRESETS):
+        cfg['preset'] = 'auto'
     for key, minimum, maximum in (('cpu_threads', 0, 64), ('cache_mb', 32, 4096), ('gpu_memory_mb', 0, 65536)):
         try:
             cfg[key] = max(minimum, min(maximum, int(cfg[key])))
         except (TypeError, ValueError):
             cfg[key] = DEFAULTS[key]
+    return cfg
+
+
+def video_memory():
+    """Memory of the largest graphics card in bytes as the Windows driver reports it; 0 when unknown."""
+    best = 0
+    try:
+        import winreg
+        base = r'SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}'
+        for index in range(16):
+            try:
+                with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, f'{base}\\{index:04d}') as key:
+                    value = winreg.QueryValueEx(key, 'HardwareInformation.qwMemorySize')[0]
+            except OSError:
+                continue
+            best = max(best, value if isinstance(value, int) else int.from_bytes(value, 'little'))
+    except (ImportError, ValueError, TypeError):
+        pass
+    return best
+
+
+def pc_class(cores, ram, vram, width):
+    """'low', 'balanced' or 'high'. Unknown values (0) never make a PC look stronger."""
+    gib = 1024**3
+    if cores <= 4 or 0 < ram <= 8.5 * gib:
+        return 'low'
+    if cores >= 8 and ram >= 15 * gib and vram >= 3.5 * gib and width >= 1600:
+        return 'high'
+    return 'balanced'
+
+
+def detect_class(screen_width):
+    """Looked at once per start; reads Windows only, loads no image or AI library."""
+    return pc_class(os.cpu_count() or 1, physical_memory()[1], video_memory(), screen_width)
+
+
+def with_preset(stored, detected):
+    """The stored settings with their preset filled in. Settings saved before presets existed follow the
+    PC when their preset values were never changed, and stay as they are otherwise."""
+    cfg = dict(stored or {})
+    if stored and 'preset' not in cfg:
+        changed = any(cfg.get(key, DEFAULTS[key]) != DEFAULTS[key] for key in PRESETS['high'])
+        cfg['preset'] = 'custom' if changed else 'auto'
+    cfg = options(cfg)
+    name = detected if cfg['preset'] == 'auto' else cfg['preset']
+    cfg.update(PRESETS.get(name, {}))
     return cfg
 
 

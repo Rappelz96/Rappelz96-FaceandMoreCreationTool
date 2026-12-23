@@ -122,3 +122,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 23. Novinky ve verzi 0.76
 
 - Okno balíčků tváří hned zobrazí uložený seznam a změny hledá mnohem rychleji. „Vyhledat nové balíčky“ zkontroluje vše znovu na požádání.
+
+## 24. Novinky ve verzi 0.77
+
+- V nastavení je nově „Profil výkonu“. Automatická volba se řídí vaším počítačem; změníte-li 3D zobrazení nebo mezipaměť sami, vaše hodnoty zůstanou. Hotové tváře jsou u všech profilů stejné.

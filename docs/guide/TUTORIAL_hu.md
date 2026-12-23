@@ -122,3 +122,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 23. Újdonságok a 0.76-ös verzióban
 
 - Az arccsomagok ablaka azonnal megjeleníti az elmentett listát, és sokkal gyorsabban keresi a változásokat. A(z) „Új csomagok keresése most” kérésre újra ellenőriz.
+
+## 24. Újdonságok a 0.77-ös verzióban
+
+- A beállításokban mostantól van „Teljesítményprofil”. Az automatikus választás a számítógépedhez igazodik; ha te módosítod a 3D-nézetet vagy a gyorsítótárat, a saját értékeid megmaradnak. A kész arcok minden profilban azonosak.

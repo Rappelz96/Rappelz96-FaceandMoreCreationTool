@@ -122,3 +122,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 23. Nieuw in versie 0.76
 
 - Het venster met gezichtspakketten toont meteen de opgeslagen lijst en zoekt veel sneller naar wijzigingen. "Nu naar nieuwe packs zoeken" controleert opnieuw wanneer je wilt.
+
+## 24. Nieuw in versie 0.77
+
+- De instellingen hebben nu een "Prestatieprofiel". De automatische keuze volgt je pc; wijzig je zelf de 3D-weergave of de cache, dan blijven je waarden staan. Gemaakte gezichten zijn bij elk profiel gelijk.

@@ -201,3 +201,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 23. Neu in Version 0.76
 
 - Die Face-Pack-Verwaltung zeigt sofort den gespeicherten Stand und sucht viel schneller nach Änderungen. „Jetzt nach neuen Packs suchen“ prüft auf Wunsch neu.
+
+## 24. Neu in Version 0.77
+
+- Unter Einstellungen gibt es ein „Leistungsprofil“. „Automatisch“ richtet sich nach deinem PC; änderst du 3D-Darstellung oder Cache selbst, bleiben deine Werte. Fertige Faces sind in jedem Profil gleich.

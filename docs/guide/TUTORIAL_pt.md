@@ -122,3 +122,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 23. Novidades da versão 0.76
 
 - A janela dos pacotes de rostos mostra logo a lista guardada e procura alterações muito mais depressa. «Procurar novos pacotes agora» volta a verificar quando quiser.
+
+## 24. Novidades da versão 0.77
+
+- As definições têm agora um «Perfil de desempenho». A escolha automática segue o seu PC; se mudar a vista 3D ou a cache, os seus valores mantêm-se. Os rostos criados são iguais em todos os perfis.

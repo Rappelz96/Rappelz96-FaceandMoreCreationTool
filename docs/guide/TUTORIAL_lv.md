@@ -122,3 +122,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 23. Jaunumi versijā 0.76
 
 - Seju paku logs uzreiz parāda saglabāto sarakstu un daudz ātrāk meklē izmaiņas. „Meklēt jaunas pakas tagad“ pēc pieprasījuma pārbauda vēlreiz.
+
+## 24. Jaunumi versijā 0.77
+
+- Iestatījumos tagad ir „Veiktspējas profils“. Automātiskā izvēle pielāgojas jūsu datoram; ja paši maināt 3D skatu vai kešatmiņu, jūsu vērtības saglabājas. Izveidotās sejas visos profilos ir vienādas.

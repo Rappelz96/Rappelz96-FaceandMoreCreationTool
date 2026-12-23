@@ -122,3 +122,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 ## 23. Ново у верзији 0.76
 
 - Prozor sa paketima lica odmah prikazuje sačuvani spisak i mnogo brže traži izmene. „Potraži nove pakete” ponovo proverava na zahtev.
+
+## 24. Ново у верзији 0.77
+
+- U podešavanjima sada postoji „Profil performansi”. Automatski izbor prati vaš računar; ako sami promenite 3D prikaz ili keš, vaše vrednosti ostaju. Gotova lica su ista u svakom profilu.
