@@ -261,6 +261,8 @@
   "help_workflow": "Setează folderele pentru fețe și ieșire. Adaugă fotografii, verifică ID-urile și pornește crearea. Modul batch permite numirea folderului clubului.",
   "help_quality": "Folosește o fotografie frontală clară, cu lumină uniformă. Fotografiile laterale rotite 20–65 de grade ajută forma și textura. Îmbunătățirea creează o copie.",
   "help_limits": "Previzualizarea 3D arată mai multe unghiuri. Ceafa și urechile ascunse sunt estimate din capul de bază. Coafurile și texturile pot fi schimbate ulterior.",
+  "whats_new": "Noutăți",
+  "copy_sysinfo": "Copiază datele sistemului",
   "help_close": "OK",
   "memory_limit": "Limită RAM pentru procesare:",
   "memory_hint": "Limită dinamică sau maximă de lucru; RAM nu este rezervată.",

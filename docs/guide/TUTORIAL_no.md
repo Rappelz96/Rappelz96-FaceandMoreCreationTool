@@ -107,3 +107,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 20. Nytt i versjon 0.73
 
 - Med skjermkort er 3D-visningen mye raskere og holder seg skarp under dreiing. Uten virker den som før.
+
+## 21. Nytt i versjon 0.74
+
+- Etter en oppdatering viser et vindu nyhetene (på engelsk); åpne det igjen fra hjelpen (F1). En knapp der kopierer systeminfo til feilrapporter.

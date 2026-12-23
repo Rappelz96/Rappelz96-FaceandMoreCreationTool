@@ -186,3 +186,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 20. Neu in Version 0.73
 
 - Die 3D-Ansicht ist mit Grafikkarte viel schneller und bleibt beim Drehen scharf. Ohne Grafikkarte arbeitet sie wie bisher.
+
+## 21. Neu in Version 0.74
+
+- Nach einem Update zeigt ein Fenster die Neuerungen (auf Englisch); erneut zu öffnen über die Hilfe (F1). Dort kopiert ein Knopf die Systeminfo für Fehlerberichte.

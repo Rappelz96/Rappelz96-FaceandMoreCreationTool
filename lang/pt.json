@@ -261,6 +261,8 @@
   "help_workflow": "Defina as pastas de faces e de saída. Adicione fotos, confirme os IDs e inicie Criar. O modo em lote permite dar um nome à pasta do clube.",
   "help_quality": "Use uma foto frontal nítida e com luz uniforme. Fotos laterais rodadas 20–65 graus ajudam na forma e textura. Melhorar imagem cria uma cópia.",
   "help_limits": "A pré-visualização 3D mostra vários ângulos. A parte de trás da cabeça e as orelhas ocultas são estimadas a partir da cabeça base. Depois pode alterar penteados e texturas na edição.",
+  "whats_new": "Novidades",
+  "copy_sysinfo": "Copiar dados do sistema",
   "help_close": "OK",
   "memory_limit": "Limite de RAM para processamento:",
   "memory_hint": "Limite dinâmico ou máximo de trabalho; a RAM não é reservada.",

@@ -107,3 +107,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 20. Novidades da versão 0.73
 
 - Com placa gráfica a vista 3D é muito mais rápida e mantém-se nítida ao rodar. Sem ela funciona como antes.
+
+## 21. Novidades da versão 0.74
+
+- Após uma atualização, uma janela mostra as novidades (em inglês); volta a abrir-se pela ajuda (F1). Aí um botão copia os dados do sistema para relatar erros.

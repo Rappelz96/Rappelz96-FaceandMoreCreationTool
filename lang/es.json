@@ -261,6 +261,8 @@
   "help_workflow": "Configura las carpetas de caras y salida. Añade fotos, comprueba los ID y pulsa Crear. El modo por lotes permite nombrar una carpeta de club.",
   "help_quality": "Usa una foto frontal nítida y con luz uniforme. Las fotos laterales giradas entre 20 y 65 grados ayudan con la forma y la textura. Mejorar imagen crea una copia.",
   "help_limits": "La vista previa 3D muestra varios ángulos. La nuca y las orejas ocultas se estiman a partir de la cabeza base. Después puedes cambiar peinados y texturas en Retoque.",
+  "whats_new": "Novedades",
+  "copy_sysinfo": "Copiar datos del sistema",
   "help_close": "OK",
   "memory_limit": "Límite de RAM para el proceso:",
   "memory_hint": "Límite dinámico o máximo de trabajo; la RAM no se reserva.",

@@ -107,3 +107,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 20. Noutăți în versiunea 0.73
 
 - Cu o placă grafică vizualizarea 3D este mult mai rapidă și rămâne clară la rotire. Fără ea funcționează ca înainte.
+
+## 21. Noutăți în versiunea 0.74
+
+- După o actualizare, o fereastră arată noutățile (în engleză); se redeschide din ajutor (F1). Acolo un buton copiază datele sistemului pentru raportarea erorilor.

@@ -261,6 +261,8 @@
   "help_workflow": "Állítsd be az arcok és a kimenet mappáját. Adj hozzá fotókat, ellenőrizd az ID-ket, majd indítsd a létrehozást. A kötegelt mód klubmappát nevez el.",
   "help_quality": "Használj éles, szemből készült, egyenletesen megvilágított fotót. A 20–65 fokkal elfordított oldalnézet segíti a formát és textúrát. A képjavítás másolatot készít.",
   "help_limits": "A 3D előnézet több szöget mutat. A takart tarkót és füleket az alapfej alapján becsüli. A frizura és textúra később módosítható.",
+  "whats_new": "Újdonságok",
+  "copy_sysinfo": "Rendszeradatok másolása",
   "help_close": "OK",
   "memory_limit": "Feldolgozási RAM-korlát:",
   "memory_hint": "Dinamikus vagy maximális munkakeret; a RAM nincs lefoglalva.",

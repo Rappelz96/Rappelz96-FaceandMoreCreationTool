@@ -261,6 +261,8 @@
   "help_workflow": "Podesite fascikle lica i izlaza. Dodajte fotografije, proverite ID-jeve i pokrenite izradu. Grupni režim omogućava naziv klupske fascikle.",
   "help_quality": "Koristite oštru fotografiju spreda uz ravnomerno svetlo. Bočne fotografije okrenute 20–65 stepeni pomažu obliku i teksturi. Poboljšanje pravi kopiju.",
   "help_limits": "3D pregled prikazuje više uglova. Skriveni potiljak i uši procenjuju se iz osnovne glave. Frizure i teksture mogu se menjati naknadno.",
+  "whats_new": "Шта је ново",
+  "copy_sysinfo": "Копирај податке о систему",
   "help_close": "OK",
   "memory_limit": "Ograničenje RAM-a za obradu:",
   "memory_hint": "Dinamičko ili maksimalno radno ograničenje; RAM se ne rezerviše.",

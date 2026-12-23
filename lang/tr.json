@@ -261,6 +261,8 @@
   "help_workflow": "Yüz ve çıktı klasörlerini ayarlayın. Fotoğrafları ekleyip ID’leri kontrol edin ve Oluştur’u başlatın. Toplu mod kulüp klasörünü adlandırır.",
   "help_quality": "Düzgün ışıkta çekilmiş net bir önden fotoğraf kullanın. 20–65 derece dönük yan fotoğraflar şekil ve dokuya yardımcı olur. Görsel iyileştirme kopya oluşturur.",
   "help_limits": "3B önizleme birkaç açı gösterir. Görünmeyen arka kafa ve kulaklar temel kafadan tahmin edilir. Saç modelleri ve dokular sonradan düzenlenebilir.",
+  "whats_new": "Yenilikler",
+  "copy_sysinfo": "Sistem bilgisini kopyala",
   "help_close": "OK",
   "memory_limit": "İşlem RAM sınırı:",
   "memory_hint": "Dinamik veya en yüksek çalışma sınırı; RAM ayrılmaz.",

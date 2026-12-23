@@ -107,3 +107,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 20. Novinky ve verzi 0.73
 
 - S grafickou kartou je 3D zobrazení mnohem rychlejší a při otáčení zůstává ostré. Bez ní funguje jako dřív.
+
+## 21. Novinky ve verzi 0.74
+
+- Po aktualizaci okno ukáže novinky (anglicky); znovu ho otevřete v nápovědě (F1). Tlačítko tam zkopíruje údaje o systému pro hlášení chyb.

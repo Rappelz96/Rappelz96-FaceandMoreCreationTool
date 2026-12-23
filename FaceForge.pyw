@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.73.0'
+VERSION = '0.74.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -114,7 +114,30 @@ class App:
             root.after(300, self.open_wizard)
         else:
             root.after(1500, self.check_updates)
+            root.after(900, self.start_whats_new)
             self.start_donate_prompt()
+
+    def start_whats_new(self):
+        """Once after an update: show what is new (never blocks the start)."""
+        from faceforge import whats_new
+        try:
+            if whats_new.due(self.cfg, VERSION):
+                self.persist_options()
+                self.show_whats_new()
+        except Exception:  # noqa: BLE001 (release notes must never stop the program)
+            pass
+
+    def show_whats_new(self):
+        from faceforge import whats_new
+        whats_new.show(self.root, self.t('whats_new'), self.t('help_close'), os.path.join(HERE, 'CHANGELOG.md'),
+                       VERSION, (C_BG, C_FIELD, C_TEXT))
+
+    def copy_system_info(self):
+        from faceforge import whats_new
+        text = whats_new.system_info(VERSION, os.path.join(HERE, 'models'))
+        self.root.clipboard_clear()
+        self.root.clipboard_append(text)
+        messagebox.showinfo(self.t('copy_sysinfo'), text, parent=self.root)
 
     def start_donate_prompt(self):
         """Count this start; once in a while (not on the first starts) show the gentle donation reminder."""
@@ -137,6 +160,7 @@ class App:
     def open_wizard(self):
         def done(cfg):
             self.cfg.update(cfg)
+            self.cfg.setdefault('changelog_seen', VERSION)
             json.dump(self.cfg, open(SETTINGS, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
             self.build_ui()
             self.load_players()
@@ -1055,6 +1079,8 @@ class App:
         if pdf_path and os.path.isfile(pdf_path):
             ttk.Button(buttons, text=self.t('help_pdf'), command=lambda: os.startfile(pdf_path)).pack(side='left')
         ttk.Button(buttons, text=self.t('help_close'), command=win.destroy).pack(side='right')
+        ttk.Button(buttons, text=self.t('whats_new'), command=self.show_whats_new).pack(side='right', padx=(0, 6))
+        ttk.Button(buttons, text=self.t('copy_sysinfo'), command=self.copy_system_info).pack(side='right', padx=(0, 6))
 
     def read_form(self):
         self.cfg['update_repository'] = self.update_repo_var.get().strip()

@@ -107,3 +107,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 20. Novo v različici 0.73
 
 - Z grafično kartico je 3D-pogled veliko hitrejši in med vrtenjem ostane oster. Brez nje deluje kot prej.
+
+## 21. Novo v različici 0.74
+
+- Po posodobitvi okno prikaže novosti (v angleščini); znova ga odprete v pomoči (F1). Tam gumb kopira podatke o sistemu za poročila o napakah.

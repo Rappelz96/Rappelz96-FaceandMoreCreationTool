@@ -261,6 +261,8 @@
   "help_workflow": "Nastavite mape obrazov in izhoda. Dodajte fotografije, preverite ID-je in začnite izdelavo. Paketni način omogoča poimenovanje klubske mape.",
   "help_quality": "Uporabite ostro sprednjo fotografijo z enakomerno svetlobo. Stranske fotografije, obrnjene za 20–65 stopinj, pomagajo obliki in teksturi. Izboljšava ustvari kopijo.",
   "help_limits": "3D-predogled pokaže več kotov. Skriti zatilje in ušesa se ocenijo iz osnovne glave. Pričeske in teksture lahko pozneje spremenite.",
+  "whats_new": "Kaj je novega",
+  "copy_sysinfo": "Kopiraj podatke o sistemu",
   "help_close": "OK",
   "memory_limit": "Omejitev RAM-a za obdelavo:",
   "memory_hint": "Dinamična ali največja delovna omejitev; RAM ni rezerviran.",

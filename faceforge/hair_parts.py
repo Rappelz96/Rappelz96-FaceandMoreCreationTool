@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import local_cache
 from .hair import HAIR_MODEL, FACE_MODEL, SKIN, ear_points, beard_triangles
 from .head import Part
 
@@ -18,10 +19,28 @@ KINDS = ('scalp', 'hair', 'beard')
 _REFERENCE = {}
 
 
+def _stamp(folder):
+    """Changes when the model or a texture of the face changes; None when there is no face here."""
+    folder = Path(folder)
+    try:
+        files = [folder / '#Win' / 'face.fpk', *sorted(folder.glob('*.ftex'))]
+        stats = [(f.name, f.stat()) for f in files]
+    except OSError:
+        return None
+    return '|'.join(f'{name}:{s.st_size}:{s.st_mtime_ns}' for name, s in stats)
+
+
 def _measure(folder):
     try:
         from .hairmatch import reference_uvs
-        return reference_uvs(folder)
+        stamp = _stamp(folder)
+        known = local_cache.load('ear-reference').get(str(folder))
+        if stamp and isinstance(known, list) and known[0] == stamp:     # measured before: no landmark run
+            return known[1]
+        found = reference_uvs(folder)
+        if stamp:
+            local_cache.store('ear-reference', str(folder), [stamp, found])
+        return found
     except Exception as error:                          # no models, no face found, damaged texture ...
         LOG.info('hair parts: no landmarks from %s: %s', folder, error)
         return None

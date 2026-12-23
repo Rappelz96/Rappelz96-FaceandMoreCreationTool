@@ -107,3 +107,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 20. Novedades de la versión 0.73
 
 - Con tarjeta gráfica la vista 3D es mucho más rápida y se mantiene nítida al girar. Sin ella funciona como antes.
+
+## 21. Novedades de la versión 0.74
+
+- Tras una actualización, una ventana muestra las novedades (en inglés); se abre de nuevo desde la ayuda (F1). Allí un botón copia los datos del sistema para informar errores.

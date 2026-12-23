@@ -107,3 +107,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 20. 0.73 sürümündeki yenilikler
 
 - Ekran kartıyla 3B görünüm çok daha hızlıdır ve döndürürken net kalır. Kart yoksa eskisi gibi çalışır.
+
+## 21. 0.74 sürümündeki yenilikler
+
+- Güncellemeden sonra bir pencere yenilikleri gösterir (İngilizce); yardımdan (F1) yeniden açılır. Oradaki bir düğme hata bildirimi için sistem bilgisini kopyalar.

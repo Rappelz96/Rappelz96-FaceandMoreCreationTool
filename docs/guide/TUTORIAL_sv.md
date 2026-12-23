@@ -107,3 +107,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 20. Nytt i version 0.73
 
 - Med grafikkort är 3D-vyn mycket snabbare och förblir skarp när den vrids. Utan fungerar den som tidigare.
+
+## 21. Nytt i version 0.74
+
+- Efter en uppdatering visar ett fönster nyheterna (på engelska); öppna det igen via hjälpen (F1). En knapp där kopierar systeminfo för felrapporter.

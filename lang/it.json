@@ -261,6 +261,8 @@
   "help_workflow": "Imposta le cartelle dei volti e di output. Aggiungi le foto, controlla gli ID e avvia Crea. La modalità batch consente di assegnare un nome alla cartella della squadra.",
   "help_quality": "Usa una foto frontale nitida e con luce uniforme. Le foto laterali ruotate di 20–65 gradi aiutano forma e texture. Migliora immagine crea una copia.",
   "help_limits": "L’anteprima 3D mostra più angoli. Nuca e orecchie nascoste vengono stimate dalla testa base. Dopo la creazione puoi cambiare acconciature e texture in Ritocco.",
+  "whats_new": "Novità",
+  "copy_sysinfo": "Copia info di sistema",
   "help_close": "OK",
   "memory_limit": "Limite RAM di elaborazione:",
   "memory_hint": "Limite dinamico o massimo di lavoro; la RAM non viene riservata.",

@@ -186,3 +186,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 20. New in version 0.73
 
 - With a graphics card the 3D view is much faster and stays sharp while turning. Without one it works as before.
+
+## 21. New in version 0.74
+
+- After an update a window shows what is new; open it again from Help (F1). A button there copies system information for bug reports.

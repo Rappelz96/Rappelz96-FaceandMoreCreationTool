@@ -107,3 +107,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 20. Uut versioonis 0.73
 
 - Graafikakaardiga on 3D-vaade palju kiirem ja püsib pööramisel terav. Ilma kaardita töötab see nagu varem.
+
+## 21. Uut versioonis 0.74
+
+- Pärast uuendust näitab aken muudatusi (inglise keeles); selle saab uuesti avada abist (F1). Seal kopeerib nupp süsteemiinfo veateate jaoks.

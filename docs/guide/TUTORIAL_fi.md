@@ -107,3 +107,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 20. Uutta versiossa 0.73
 
 - Näytönohjaimella 3D-näkymä on paljon nopeampi ja pysyy terävänä käännettäessä. Ilman sitä se toimii kuten ennen.
+
+## 21. Uutta versiossa 0.74
+
+- Päivityksen jälkeen ikkuna näyttää uudistukset (englanniksi); sen saa uudelleen ohjeesta (F1). Siellä painike kopioi järjestelmätiedot vikailmoitusta varten.

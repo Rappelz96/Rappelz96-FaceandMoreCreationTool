@@ -261,6 +261,8 @@
   "help_workflow": "Nastavte složky obličejů a výstupu. Přidejte fotografie, zkontrolujte ID a spusťte tvorbu. Dávkový režim umožňuje pojmenovat složku klubu.",
   "help_quality": "Použijte ostrou čelní fotografii s rovnoměrným světlem. Boční fotografie otočené o 20–65 stupňů pomáhají tvaru a textuře. Vylepšení vytvoří kopii.",
   "help_limits": "3D náhled zobrazuje více úhlů. Skrytý týl a uši se odhadují ze základní hlavy. Účesy a textury lze upravit později.",
+  "whats_new": "Co je nového",
+  "copy_sysinfo": "Kopírovat údaje o systému",
   "help_close": "OK",
   "memory_limit": "Limit RAM pro zpracování:",
   "memory_hint": "Dynamický nebo maximální pracovní limit; RAM se nerezervuje.",

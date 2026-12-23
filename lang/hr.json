@@ -261,6 +261,8 @@
   "help_workflow": "Postavite mape lica i izlaza. Dodajte fotografije, provjerite ID i pokrenite izradu. Grupni način omogućuje naziv klupske mape.",
   "help_quality": "Koristite oštru fotografiju sprijeda s ravnomjernim svjetlom. Bočne fotografije zakrenute 20–65 stupnjeva pomažu obliku i teksturi. Poboljšanje stvara kopiju.",
   "help_limits": "3D pregled prikazuje više kutova. Skriveni zatiljak i uši procjenjuju se iz osnovne glave. Frizure i teksture možete kasnije mijenjati.",
+  "whats_new": "Što je novo",
+  "copy_sysinfo": "Kopiraj podatke o sustavu",
   "help_close": "OK",
   "memory_limit": "Ograničenje RAM-a za obradu:",
   "memory_hint": "Dinamičko ili maksimalno radno ograničenje; RAM se ne rezervira.",

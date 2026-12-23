@@ -107,3 +107,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 20. Nowości w wersji 0.73
 
 - Z kartą graficzną widok 3D jest znacznie szybszy i pozostaje ostry podczas obracania. Bez niej działa jak dotąd.
+
+## 21. Nowości w wersji 0.74
+
+- Po aktualizacji okno pokazuje nowości (po angielsku); można je ponownie otworzyć z pomocy (F1). Przycisk tam kopiuje dane o systemie do zgłoszenia błędu.

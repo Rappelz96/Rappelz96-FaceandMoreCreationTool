@@ -261,6 +261,8 @@
   "help_workflow": "Réglez les dossiers de visages et de sortie. Ajoutez les photos, vérifiez les ID puis lancez Créer. Le mode par lot permet de nommer le dossier du club.",
   "help_quality": "Utilisez une photo frontale nette avec un éclairage uniforme. Les vues latérales tournées de 20 à 65 degrés aident pour la forme et la texture. Améliorer l’image crée une copie.",
   "help_limits": "L’aperçu 3D montre plusieurs angles. La nuque et les oreilles cachées sont estimées depuis la tête de base. Vous pourrez ensuite changer la coiffure et les textures dans Retouche.",
+  "whats_new": "Nouveautés",
+  "copy_sysinfo": "Copier les infos système",
   "help_close": "OK",
   "memory_limit": "Limite de RAM de traitement :",
   "memory_hint": "Limite dynamique ou maximale de travail ; la RAM n’est pas réservée.",

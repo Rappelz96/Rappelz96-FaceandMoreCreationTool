@@ -261,6 +261,8 @@
   "help_workflow": "Määritä kasvot ja tulostiedosto sisältävät kansiot. Lisää kuvat, tarkista tunnukset ja aloita luonti. Erätila nimeää seuran kansion.",
   "help_quality": "Käytä terävää edestä kuvattua kuvaa tasaisessa valossa. 20–65 astetta käännetyt sivukuvat auttavat muotoa ja tekstuuria. Kuvan parannus luo kopion.",
   "help_limits": "3D-esikatselu näyttää useita kulmia. Piilotettu takaraivo ja korvat arvioidaan peruspään mukaan. Kampauksia ja tekstuureja voi muuttaa myöhemmin.",
+  "whats_new": "Uutta",
+  "copy_sysinfo": "Kopioi järjestelmätiedot",
   "help_close": "OK",
   "memory_limit": "Käsittelyn RAM-raja:",
   "memory_hint": "Dynaaminen tai enimmäistyöbudjetti; RAM-muistia ei varata.",

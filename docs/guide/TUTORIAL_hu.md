@@ -107,3 +107,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 20. Újdonságok a 0.73-as verzióban
 
 - Videokártyával a 3D nézet sokkal gyorsabb, és forgatás közben is éles marad. Anélkül a korábbi módon működik.
+
+## 21. Újdonságok a 0.74-es verzióban
+
+- Frissítés után egy ablak mutatja az újdonságokat (angolul); a súgóból (F1) újra megnyitható. Ott egy gomb a rendszeradatokat másolja hibajelentéshez.

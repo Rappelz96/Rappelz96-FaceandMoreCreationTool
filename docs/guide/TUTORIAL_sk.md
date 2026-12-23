@@ -107,3 +107,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 20. Novinky vo verzii 0.73
 
 - S grafickou kartou je 3D zobrazenie oveľa rýchlejšie a pri otáčaní zostáva ostré. Bez nej funguje ako predtým.
+
+## 21. Novinky vo verzii 0.74
+
+- Po aktualizácii okno ukáže novinky (po anglicky); znova ho otvoríte v pomocníkovi (F1). Tlačidlo tam skopíruje údaje o systéme pre hlásenie chýb.

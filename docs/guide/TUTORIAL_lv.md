@@ -107,3 +107,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 20. Jaunumi versijā 0.73
 
 - Ar grafikas karti 3D skats ir daudz ātrāks un griežot paliek ass. Bez tās tas darbojas kā līdz šim.
+
+## 21. Jaunumi versijā 0.74
+
+- Pēc atjaunināšanas logs parāda jaunumus (angļu valodā); to var atkal atvērt no palīdzības (F1). Tur poga nokopē sistēmas datus kļūdu ziņojumiem.

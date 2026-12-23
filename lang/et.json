@@ -261,6 +261,8 @@
   "help_workflow": "Määra nägude ja väljundi kaustad. Lisa fotod, kontrolli ID-sid ja alusta loomist. Pakettrežiimis saab klubikaustale nime anda.",
   "help_quality": "Kasuta teravat eestvaates fotot ühtlase valgusega. 20–65 kraadi pööratud külgvaated aitavad kuju ja tekstuuriga. Pildi parandamine loob koopia.",
   "help_limits": "3D eelvaade näitab mitut nurka. Varjatud kukal ja kõrvad hinnatakse põhja järgi. Soenguid ja tekstuure saab hiljem muuta.",
+  "whats_new": "Mis on uut",
+  "copy_sysinfo": "Kopeeri süsteemiinfo",
   "help_close": "OK",
   "memory_limit": "Töötluse RAM-i piirang:",
   "memory_hint": "Dünaamiline või maksimaalne tööpiir; RAM-i ei reserveerita.",

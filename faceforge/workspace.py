@@ -7,7 +7,7 @@ import tkinter as tk
 import numpy as np
 from tkinter import ttk, filedialog, messagebox
 from PIL import Image, ImageTk
-from . import gpu_raster
+from . import gpu_raster, local_cache
 from .model_viewer import Camera, Scene, VIEWS
 from . import sculpt, hair_transform
 
@@ -90,7 +90,10 @@ class Workspace:
         ttk.Button(toolbar, text=self.t('reset'), command=self.reset).pack(side='left', padx=4)
         self.modes = {self.t('3d_' + mode): mode for mode in ('textured', 'solid', 'wireframe', 'material')}
         box = self.mode_box = ttk.Combobox(toolbar, values=list(self.modes), state='readonly', width=22)
-        box.current(0)
+        saved = local_cache.load('view').get('mode')
+        if saved in self.modes.values():
+            self.mode = saved
+        box.current(list(self.modes.values()).index(self.mode))
         box.pack(side='right')
         box.bind('<<ComboboxSelected>>', lambda _: self.change_mode(self.modes[box.get()]))
         actions = ttk.Frame(self.win, padding=(6, 0, 6, 4))
@@ -541,6 +544,7 @@ class Workspace:
 
     def change_mode(self, mode):
         self.mode = mode
+        local_cache.store('view', 'mode', mode)
         self.request()
 
     def zoom_by(self, factor):

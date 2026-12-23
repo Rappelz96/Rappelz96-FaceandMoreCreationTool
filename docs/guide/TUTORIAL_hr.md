@@ -107,3 +107,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 20. Novo u verziji 0.73
 
 - S grafičkom karticom 3D prikaz je mnogo brži i ostaje oštar pri okretanju. Bez nje radi kao i prije.
+
+## 21. Novo u verziji 0.74
+
+- Nakon ažuriranja prozor prikazuje novosti (na engleskom); ponovno ga otvorite iz pomoći (F1). Ondje gumb kopira podatke o sustavu za prijavu pogrešaka.

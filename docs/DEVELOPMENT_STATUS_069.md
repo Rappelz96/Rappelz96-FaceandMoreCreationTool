@@ -141,3 +141,9 @@ two texture atlases. Not done: it needs format work that cannot be verified with
   3,8 Bilder/s (384 px) -> 27 Bilder/s (652 px). Abweichung zum alten Bild: nur die frueheren dunklen Quadrate um Haarkarten.
 - OFFEN: Ladezeit eines Faces (ca. 1,3 s), Speicher/VRAM nicht gemessen, Editor-Vorschau (tools/touchup) nicht umgestellt,
   andere Grafikkarten ungetestet.
+
+## 0.74.0
+
+- TESTED: Changelog-Fenster nach Update (faceforge/whats_new.py, Inhalt aus CHANGELOG.md, Englisch, je Version einmal; erneut ueber Hilfe F1), Systeminfo kopieren, gemerkte 3D-Darstellung, gemerkte Ohrposition (faceforge/local_cache.py, cache/): Oeffnen eines bekannten Faces nach Neustart ca. 1,8 -> 0,5 s.
+- Geprueft und nicht neu gebaut, weil vorhanden: Pruefung vor dem Export (export_check.py), Schritt-fuer-Schritt-Fuehrung (next_step.py), Qualitaetspruefung (quality.py).
+- OFFEN (0.75): Augenfarbe, erstes Laden eines unbekannten Faces, Speichermessung, andere Grafikkarten, Spieltest.

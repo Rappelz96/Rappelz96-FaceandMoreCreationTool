@@ -107,3 +107,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 20. Nieuw in versie 0.73
 
 - Met een grafische kaart is de 3D-weergave veel sneller en blijft ze scherp tijdens het draaien. Zonder werkt ze als voorheen.
+
+## 21. Nieuw in versie 0.74
+
+- Na een update toont een venster wat nieuw is (in het Engels); opnieuw te openen via Help (F1). Daar kopieert een knop systeeminfo voor foutmeldingen.

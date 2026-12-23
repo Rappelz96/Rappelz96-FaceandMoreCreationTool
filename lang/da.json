@@ -261,6 +261,8 @@
   "help_workflow": "Angiv mapper til ansigter og output. Tilføj fotos, kontrollér ID og start Opret. Batchtilstand lader dig navngive en klubmappe.",
   "help_quality": "Brug et skarpt frontfoto med jævnt lys. Sidefotos drejet 20–65 grader hjælper form og tekstur. Billedforbedring opretter en kopi.",
   "help_limits": "3D-forhåndsvisning viser flere vinkler. Skjult baghoved og ører estimeres fra bashovedet. Frisurer og teksturer kan ændres bagefter.",
+  "whats_new": "Nyheder",
+  "copy_sysinfo": "Kopiér systeminfo",
   "help_close": "OK",
   "memory_limit": "RAM-grænse for behandling:",
   "memory_hint": "Dynamisk eller maksimal arbejdsgrænse; RAM reserveres ikke.",

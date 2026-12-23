@@ -107,3 +107,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 20. Nouveautés de la version 0.73
 
 - Avec une carte graphique, la vue 3D est bien plus rapide et reste nette pendant la rotation. Sans carte, elle fonctionne comme avant.
+
+## 21. Nouveautés de la version 0.74
+
+- Après une mise à jour, une fenêtre présente les nouveautés (en anglais) ; on la rouvre depuis l’aide (F1). Un bouton y copie les infos système pour les rapports de bogue.

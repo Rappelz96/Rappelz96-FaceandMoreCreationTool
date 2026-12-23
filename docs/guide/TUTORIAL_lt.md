@@ -107,3 +107,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 20. Naujienos 0.73 versijoje
 
 - Su vaizdo plokšte 3D rodinys daug greitesnis ir sukant išlieka ryškus. Be jos veikia kaip anksčiau.
+
+## 21. Naujienos 0.74 versijoje
+
+- Po atnaujinimo langas parodo naujoves (anglų kalba); jį vėl atversite iš žinyno (F1). Ten mygtukas nukopijuoja sistemos duomenis pranešimui apie klaidą.

@@ -261,6 +261,8 @@
   "help_workflow": "Angi mapper for ansikter og utdata. Legg til bilder, kontroller ID og start bygging. Batchmodus lar deg navngi en klubbmappe.",
   "help_quality": "Bruk et skarpt frontfoto med jevnt lys. Sidebilder dreid 20–65 grader hjelper form og tekstur. Bildeforbedring lager en kopi.",
   "help_limits": "3D-forhåndsvisningen viser flere vinkler. Skjult bakhode og ører anslås fra basishodet. Frisyrer og teksturer kan endres etterpå.",
+  "whats_new": "Nyheter",
+  "copy_sysinfo": "Kopier systeminfo",
   "help_close": "OK",
   "memory_limit": "RAM-grense for behandling:",
   "memory_hint": "Dynamisk eller maksimal arbeidsgrense; RAM reserveres ikke.",

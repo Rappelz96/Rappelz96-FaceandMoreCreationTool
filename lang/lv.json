@@ -261,6 +261,8 @@
   "help_workflow": "Iestatiet seju un izvades mapes. Pievienojiet fotoattēlus, pārbaudiet ID un sāciet izveidi. Paketes režīms ļauj nosaukt kluba mapi.",
   "help_quality": "Izmantojiet asu frontālu fotoattēlu ar vienmērīgu apgaismojumu. Sānskati, pagriezti par 20–65 grādiem, palīdz formai un tekstūrai. Attēla uzlabošana veido kopiju.",
   "help_limits": "3D priekšskatījums rāda vairākus leņķus. Slēpto pakausi un ausis novērtē pēc pamata galvas. Frizūras un tekstūras var mainīt vēlāk.",
+  "whats_new": "Jaunumi",
+  "copy_sysinfo": "Kopēt sistēmas datus",
   "help_close": "OK",
   "memory_limit": "RAM ierobežojums apstrādei:",
   "memory_hint": "Dinamisks vai maksimālais darba limits; RAM netiek rezervēta.",

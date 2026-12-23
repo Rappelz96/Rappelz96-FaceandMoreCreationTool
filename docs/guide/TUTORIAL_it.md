@@ -107,3 +107,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 20. Novità della versione 0.73
 
 - Con una scheda grafica la vista 3D è molto più veloce e resta nitida durante la rotazione. Senza, funziona come prima.
+
+## 21. Novità della versione 0.74
+
+- Dopo un aggiornamento una finestra mostra le novità (in inglese); si riapre dalla guida (F1). Lì un pulsante copia le informazioni di sistema per le segnalazioni.

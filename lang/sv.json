@@ -261,6 +261,8 @@
   "help_workflow": "Ange mappar för ansikten och utdata. Lägg till bilder, kontrollera ID och starta Skapa. Batchläget låter dig namnge en klubbmapp.",
   "help_quality": "Använd ett skarpt porträtt framifrån med jämnt ljus. Sidobilder vridna 20–65 grader hjälper form och textur. Bildförbättring skapar en kopia.",
   "help_limits": "3D-förhandsvisningen visar flera vinklar. Dold bakhuvud och öron uppskattas från bashuvudet. Frisyrer och texturer kan ändras efteråt.",
+  "whats_new": "Nyheter",
+  "copy_sysinfo": "Kopiera systeminfo",
   "help_close": "OK",
   "memory_limit": "RAM-gräns för bearbetning:",
   "memory_hint": "Dynamisk eller maximal arbetsgräns; RAM reserveras inte.",

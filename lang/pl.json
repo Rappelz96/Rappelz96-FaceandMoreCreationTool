@@ -261,6 +261,8 @@
   "help_workflow": "Ustaw foldery twarzy i wyjściowy. Dodaj zdjęcia, sprawdź ID i wybierz Utwórz. Tryb wsadowy pozwala nazwać folder klubu.",
   "help_quality": "Użyj ostrego zdjęcia z przodu i równym oświetleniem. Zdjęcia boczne obrócone o 20–65 stopni pomagają dopasować kształt i teksturę. Poprawa obrazu tworzy kopię.",
   "help_limits": "Podgląd 3D pokazuje kilka kątów. Ukryty tył głowy i uszy są szacowane z głowy bazowej. Fryzury i tekstury zmienisz później w edycji.",
+  "whats_new": "Co nowego",
+  "copy_sysinfo": "Kopiuj dane o systemie",
   "help_close": "OK",
   "memory_limit": "Limit RAM dla przetwarzania:",
   "memory_hint": "Dynamiczny lub maksymalny limit pracy; RAM nie jest rezerwowany.",

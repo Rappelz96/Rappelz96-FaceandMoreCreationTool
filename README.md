@@ -1,8 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.73.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.74.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.73.0
+## Neu in V 0.74.0
+
+- Changelog nach jedem Update, schnelleres erneutes Öffnen eines Faces, gemerkte 3D-Darstellung, Systeminfo für Fehlerberichte.
+
+## V 0.73.0
 
 - Viel schnellere 3D-Ansicht mit Grafikkarte, scharf auch beim Drehen. Details: Release-Notes-v0.73.0.md.
 

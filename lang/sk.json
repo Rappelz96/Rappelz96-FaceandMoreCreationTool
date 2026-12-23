@@ -261,6 +261,8 @@
   "help_workflow": "Nastavte priečinky tvárí a výstupu. Pridajte fotografie, skontrolujte ID a spustite tvorbu. Dávkový režim umožňuje pomenovať priečinok klubu.",
   "help_quality": "Použite ostrú čelnú fotografiu s rovnomerným svetlom. Bočné fotografie otočené o 20–65 stupňov pomáhajú tvaru a textúre. Vylepšenie vytvorí kópiu.",
   "help_limits": "3D náhľad ukazuje viac uhlov. Skrytý zátylok a uši sa odhadujú zo základnej hlavy. Účesy a textúry možno upraviť neskôr.",
+  "whats_new": "Čo je nové",
+  "copy_sysinfo": "Kopírovať údaje o systéme",
   "help_close": "OK",
   "memory_limit": "Limit RAM na spracovanie:",
   "memory_hint": "Dynamický alebo maximálny pracovný limit; RAM sa nerezervuje.",

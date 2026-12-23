@@ -305,6 +305,8 @@ T = {
     'help_missing': ('Die Anleitung wurde nicht gefunden: {path}', 'Guide not found: {path}'),
     'help_title': ('Kurzhilfe', 'Quick help'),
     'help_close': ('Schließen', 'Close'),
+    'whats_new': ('Was ist neu', "What's new"),
+    'copy_sysinfo': ('Systeminfo kopieren', 'Copy system info'),
     'help_intro': ('Wähle ein Spielerfoto. Eine Spieler-ID im Dateinamen ist optional; wenn keine gefunden wird, vergibt FaceForge eine freie Face-ID. Füge bei Bedarf Seitenfotos derselben Person hinzu.', 'Choose a player photo. A player ID in the filename is optional; FaceForge assigns a free face ID when none is found. Add side photos of the same person when available.'),
     'help_workflow': ('1. PES-Face- und Ausgabeordner in Einstellungen festlegen.  2. Fotos hinzufügen; vorhandene IDs werden erkannt, sonst wird eine freie Face-ID vergeben.  3. Erstellen starten; im Batchmodus kannst du einen Vereinsnamen vergeben.', '1. Set PES face and output folders in Settings.  2. Add photos; existing IDs are detected, otherwise a free face ID is assigned.  3. Start Build; batch mode lets you name a club folder.'),
     'help_quality': ('Für bessere Ergebnisse: scharfes Frontfoto mit gleichmäßigem Licht verwenden; Seitenfotos etwa 20–65° gedreht hinzufügen. Bild verbessern erstellt eine separate Kopie.', 'For better results, use a sharp frontal photo with even light; add side photos turned about 20–65°. Enhance image creates a separate copy.'),

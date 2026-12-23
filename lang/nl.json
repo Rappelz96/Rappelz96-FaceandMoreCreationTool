@@ -261,6 +261,8 @@
   "help_workflow": "Stel gezichts- en uitvoermappen in. Voeg foto’s toe, controleer ID’s en start Maken. In batchmodus kun je de clubmap een naam geven.",
   "help_quality": "Gebruik een scherpe frontfoto met gelijkmatig licht. Zijfoto’s die 20–65 graden zijn gedraaid helpen bij vorm en textuur. Afbeelding verbeteren maakt een kopie.",
   "help_limits": "De 3D-preview toont meerdere hoeken. Verborgen achterhoofd en oren worden geschat op basis van het basishoofd. Pas kapsels en texturen later aan via Nabewerken.",
+  "whats_new": "Wat is nieuw",
+  "copy_sysinfo": "Systeeminfo kopiëren",
   "help_close": "OK",
   "memory_limit": "RAM-limiet voor verwerking:",
   "memory_hint": "Dynamische of maximale werklimiet; RAM wordt niet gereserveerd.",

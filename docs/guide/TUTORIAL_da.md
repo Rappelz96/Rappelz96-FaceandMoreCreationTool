@@ -107,3 +107,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 20. Nyt i version 0.73
 
 - Med et grafikkort er 3D-visningen meget hurtigere og forbliver skarp under drejning. Uden virker den som før.
+
+## 21. Nyt i version 0.74
+
+- Efter en opdatering viser et vindue nyhederne (på engelsk); åbn det igen fra hjælpen (F1). En knap dér kopierer systeminfo til fejlrapporter.

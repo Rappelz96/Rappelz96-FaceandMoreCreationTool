@@ -261,6 +261,8 @@
   "help_workflow": "Nustatykite veidų ir išvesties aplankus. Pridėkite nuotraukų, patikrinkite ID ir pradėkite kurti. Paketinis režimas leidžia pavadinti klubo aplanką.",
   "help_quality": "Naudokite ryškią priekinę nuotrauką su tolygiu apšvietimu. 20–65 laipsnių šoninės nuotraukos padeda formai ir tekstūrai. Vaizdo gerinimas kuria kopiją.",
   "help_limits": "3D peržiūra rodo kelis kampus. Paslėptas pakaušis ir ausys vertinami pagal bazinę galvą. Šukuosenas ir tekstūras galima keisti vėliau.",
+  "whats_new": "Kas naujo",
+  "copy_sysinfo": "Kopijuoti sistemos duomenis",
   "help_close": "OK",
   "memory_limit": "Apdorojimo RAM riba:",
   "memory_hint": "Dinaminė arba didžiausia darbo riba; RAM nerezervuojama.",
