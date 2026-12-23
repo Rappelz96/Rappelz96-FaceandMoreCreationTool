@@ -236,16 +236,16 @@ def hair_mismatch(pf, f, overlap=None, best_overlap=None, recolour=True):
 def loose_hair(head, shot, photo_debug):
     """Why this donor does not fit when its hair hangs where the photo has none; None when it fits or cannot be
     measured."""
-    from faceforge import landmarks, measures
+    from faceforge import hairmatch, landmarks
     try:
         marks = landmarks.detect(np.ascontiguousarray(shot['image']))
         if marks is None:
             return None
         alpha = head.front_hair_mask(shot['image'].shape[0], shot['frame'])
-        share = measures.hanging_hair(photo_debug['seg'], photo_debug['landmarks'], alpha, marks)
+        share = hairmatch.hanging_hair(photo_debug['seg'], photo_debug['landmarks'], alpha, marks)
     except Exception:                                     # noqa: BLE001 (no model: keep the donor)
         return None
-    return 'loose hair hangs below the nose, the photo shows none' if share > measures.HANGING_LIMIT else None
+    return 'loose hair hangs below the nose, the photo shows none' if share > hairmatch.HANGING_LIMIT else None
 
 
 def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, buzz=False, colour=None,

@@ -824,3 +824,31 @@ def rank_by_silhouette(candidates, photo_debug, ref_uv, size=96):
         return candidates, {}
     scored.sort(key=lambda c: c[0] + 4.0 * (1 - overlaps[c[1]]))
     return scored + [c for c in candidates if c[1] not in overlaps], overlaps
+
+
+HANGING_LIMIT = 0.002       # hair below the nose that the photo does not show, as a share of the face area
+
+
+def hanging_hair(photo_seg, photo_landmarks, face_alpha, face_landmarks, size=256):
+    """Hair of the built face hanging beside and below the nose where the photo shows none (braids or strands of
+    the hair donor), as a share of the face area.  face_alpha: hair coverage 0..1 in the pixels of the face
+    render.  The face skin of the photo does not count: there a beard is not loose hair."""
+    from PIL import Image
+    from .measures import OVAL, _common_frame         # here: measures imports this module
+    maps = []
+    for layer, marks, method in ((photo_seg, photo_landmarks, Image.NEAREST),
+                                 (np.clip(face_alpha, 0, 1) * 255, face_landmarks, Image.BILINEAR)):
+        matrix, pts, _ = _common_frame(marks, size, 0.39, 0.61, 0.50)
+        out = Image.fromarray(np.asarray(layer, np.uint8)).transform((size, size), Image.AFFINE, matrix,
+                                                                      resample=method, fillcolor=0)
+        maps.append((np.asarray(out), pts))
+    (seg, pts), (alpha, _) = maps
+    near = seg == HAIR_CLASS
+    for _ in range(4):                                  # tolerance: outlines never match exactly
+        grown = near.copy()
+        grown[1:] |= near[:-1]; grown[:-1] |= near[1:]; grown[:, 1:] |= near[:, :-1]; grown[:, :-1] |= near[:, 1:]
+        near = grown
+    loose = (alpha > 40) & ~near & (seg != FACE_CLASS) & (np.arange(size)[:, None] > pts[2, 1])
+    face = pts[list(OVAL)]
+    area = max(np.ptp(face[:, 0]) * np.ptp(face[:, 1]), 1.0)
+    return float(loose.sum() / area)

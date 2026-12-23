@@ -131,5 +131,5 @@ two texture atlases. Not done: it needs format work that cannot be verified with
 
 ## 0.72.0
 
-- TESTED: Frisuren-Spender mit herabhaengendem Haar aussortieren (`photo2face.loose_hair`, `measures.hanging_hair`, Schwelle 0.002).
+- TESTED: Frisuren-Spender mit herabhaengendem Haar aussortieren (`photo2face.loose_hair`, `hairmatch.hanging_hair`, Schwelle 0.002).
 - IN-GAME NOT VERIFIED.

@@ -20,12 +20,12 @@ def landmarks():
 class HangingHairTest(unittest.TestCase):
     def share(self, alpha, seg=None):
         seg = np.zeros((256, 256), np.uint8) if seg is None else seg
-        return measures.hanging_hair(seg, landmarks(), alpha, landmarks())
+        return hairmatch.hanging_hair(seg, landmarks(), alpha, landmarks())
 
     def test_braid_beside_the_jaw_is_found(self):
         alpha = np.zeros((256, 256))
         alpha[150:220, 60:70] = 1
-        self.assertGreater(self.share(alpha), measures.HANGING_LIMIT)
+        self.assertGreater(self.share(alpha), hairmatch.HANGING_LIMIT)
 
     def test_hair_on_top_is_not_hanging(self):
         alpha = np.zeros((256, 256))
