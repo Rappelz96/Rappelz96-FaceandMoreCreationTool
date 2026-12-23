@@ -28,7 +28,7 @@ class TutorialTests(unittest.TestCase):
     def test_every_language_file_present_and_named(self):
         from faceforge.update_installer import KNOWN_PROGRAM
         for path in tutorial.FOLDER.glob('TUTORIAL_*.md'):
-            self.assertIn(f'docs/tutorial/{path.name}', set(KNOWN_PROGRAM), path.name)
+            self.assertIn(f'docs/guide/{path.name}', set(KNOWN_PROGRAM), path.name)
 
 
 class TourTests(unittest.TestCase):

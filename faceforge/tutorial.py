@@ -2,12 +2,12 @@
 import re
 from pathlib import Path
 
-FOLDER = Path(__file__).resolve().parent.parent / 'docs' / 'tutorial'
+FOLDER = Path(__file__).resolve().parent.parent / 'docs' / 'guide'
 FALLBACK = 'en'
 
 
 def tutorial_path(lang, folder=FOLDER):
-    """docs/tutorial/TUTORIAL_<lang>.md, else the English one, else None."""
+    """docs/guide/TUTORIAL_<lang>.md, else the English one, else None."""
     folder = Path(folder)
     for code in (lang, FALLBACK):
         path = folder / f'TUTORIAL_{code}.md'

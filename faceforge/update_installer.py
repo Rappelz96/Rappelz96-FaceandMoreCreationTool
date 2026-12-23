@@ -96,32 +96,59 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/game_center_ui.py',
     'faceforge/tutorial_ui.py',
     'docs/tutorial/TUTORIAL_bg.md',
+    'docs/guide/TUTORIAL_bg.md',
     'docs/tutorial/TUTORIAL_cs.md',
+    'docs/guide/TUTORIAL_cs.md',
     'docs/tutorial/TUTORIAL_da.md',
+    'docs/guide/TUTORIAL_da.md',
     'docs/tutorial/TUTORIAL_de.md',
+    'docs/guide/TUTORIAL_de.md',
     'docs/tutorial/TUTORIAL_el.md',
+    'docs/guide/TUTORIAL_el.md',
     'docs/tutorial/TUTORIAL_en.md',
+    'docs/guide/TUTORIAL_en.md',
     'docs/tutorial/TUTORIAL_es.md',
+    'docs/guide/TUTORIAL_es.md',
     'docs/tutorial/TUTORIAL_et.md',
+    'docs/guide/TUTORIAL_et.md',
     'docs/tutorial/TUTORIAL_fi.md',
+    'docs/guide/TUTORIAL_fi.md',
     'docs/tutorial/TUTORIAL_fr.md',
+    'docs/guide/TUTORIAL_fr.md',
     'docs/tutorial/TUTORIAL_hr.md',
+    'docs/guide/TUTORIAL_hr.md',
     'docs/tutorial/TUTORIAL_hu.md',
+    'docs/guide/TUTORIAL_hu.md',
     'docs/tutorial/TUTORIAL_it.md',
+    'docs/guide/TUTORIAL_it.md',
     'docs/tutorial/TUTORIAL_lt.md',
+    'docs/guide/TUTORIAL_lt.md',
     'docs/tutorial/TUTORIAL_lv.md',
+    'docs/guide/TUTORIAL_lv.md',
     'docs/tutorial/TUTORIAL_nl.md',
+    'docs/guide/TUTORIAL_nl.md',
     'docs/tutorial/TUTORIAL_no.md',
+    'docs/guide/TUTORIAL_no.md',
     'docs/tutorial/TUTORIAL_pl.md',
+    'docs/guide/TUTORIAL_pl.md',
     'docs/tutorial/TUTORIAL_pt.md',
+    'docs/guide/TUTORIAL_pt.md',
     'docs/tutorial/TUTORIAL_ro.md',
+    'docs/guide/TUTORIAL_ro.md',
     'docs/tutorial/TUTORIAL_ru.md',
+    'docs/guide/TUTORIAL_ru.md',
     'docs/tutorial/TUTORIAL_sk.md',
+    'docs/guide/TUTORIAL_sk.md',
     'docs/tutorial/TUTORIAL_sl.md',
+    'docs/guide/TUTORIAL_sl.md',
     'docs/tutorial/TUTORIAL_sr.md',
+    'docs/guide/TUTORIAL_sr.md',
     'docs/tutorial/TUTORIAL_sv.md',
+    'docs/guide/TUTORIAL_sv.md',
     'docs/tutorial/TUTORIAL_tr.md',
+    'docs/guide/TUTORIAL_tr.md',
     'docs/tutorial/TUTORIAL_uk.md',
+    'docs/guide/TUTORIAL_uk.md',
     'faceforge/skintone.py',
     'faceforge/exports.py',
     'faceforge/face_packs.py',
@@ -460,7 +487,7 @@ def unpack(archive, staging, current, expected=None, cancelled=lambda: False):
 def compare_files(root, files, cancelled=lambda: False):
     """Classify only manifest-listed program files; never traverse user folders."""
     result = {'changed': [], 'added': [], 'unchanged': [], 'protected': sorted(PROTECTED)}
-    known = set(KNOWN_PROGRAM)
+    known = {name.casefold() for name in KNOWN_PROGRAM}          # the list has upper-case names, the lookup is lower-case
     state = inside(root, STATE + '/program-index.json')
     if state.is_file() and (Path(root) / 'FaceForge.pyw').is_file():
         index = json_data(state)
@@ -852,6 +879,10 @@ def build_package(root, output, minimum=SUPPORTED_FROM, notes='', migrations=())
             name = file.relative_to(root).as_posix()
             # Changed since Beta 4, whose installer does not know this file and would reject the update.
             if name == 'docs/Player-Creation-Studio.md':
+                continue
+            # Internal status notes and the old tutorial folder: the installers of 0.68-0.69.2 do not know these
+            # (upper-case names) and would reject the whole update when they changed.  Tutorials are in docs/guide.
+            if name.startswith(('docs/DEVELOPMENT_STATUS_', 'docs/tutorial/')):
                 continue
             try:
                 program_path(name)
