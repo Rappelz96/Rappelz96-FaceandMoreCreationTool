@@ -381,7 +381,7 @@ class App:
         hint = ttk.Label(right, text=self.t('donate_hint'), style='HeadVer.TLabel')
         hint.pack(anchor='e')
         self._header_extras = (subtitle, hint), (badge, actions)
-        if self.cfg.get('theme') in ('studio', 'studiodark'):
+        if self.cfg.get('theme') in ('studio', 'studiodark', 'graphite'):
             tk.Frame(parent, height=1, bg=C_LINE).pack(fill='x')
         else:
             tk.Frame(parent, height=2, bg=C_ACCENT).pack(fill='x')
@@ -925,7 +925,7 @@ class App:
         self.faces_box.pack(side='left', expand=True, fill='both')
         self.faces_box.insert('1.0', '\n'.join(self.cfg['faces']))
         ttk.Label(general, text=self.t('theme')).grid(row=1, column=0, sticky='w', pady=(10, 2))
-        theme_keys = ('cyber', 'studio', 'studiodark', 'original', 'dark', 'light')
+        theme_keys = ('graphite', 'cyber', 'studio', 'studiodark', 'original', 'dark', 'light')
         self.theme_labels = {self.t('theme_' + k): k for k in theme_keys}
         selected_theme = self.cfg.get('theme', 'cyber')
         if selected_theme not in theme_keys:

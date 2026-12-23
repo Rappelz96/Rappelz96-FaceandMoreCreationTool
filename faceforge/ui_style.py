@@ -5,6 +5,8 @@ import tkinter as tk
 from tkinter import ttk
 
 PALETTES = {
+    # anthracite, flat, one calm blue (0.88): background, panel, field, accent, glow, text, dim, line
+    'graphite': ('#16171a', '#1f2126', '#2a2d33', '#3d7eff', '#8fb4ff', '#eceef2', '#9aa0aa', '#34383f'),
     'cyber': ('#101a2b', '#1b2b42', '#253650', '#2388f5', '#55aaff', '#edf4ff', '#9db4d4', '#2f4461'),   # Cyber Blue
     'original': ('#151c25', '#202c39', '#29394a', '#147bc9', '#8cd2ff', '#f1f5f9', '#b4c5d5', '#3b5267'),
     'dark': ('#10131c', '#191f2c', '#252e40', '#7957d5', '#d2c3ff', '#f2f4f8', '#bcc6d8', '#404d64'),
@@ -15,7 +17,7 @@ PALETTES = {
 
 
 LIGHT_THEMES = ('light', 'studio')
-STUDIO_THEMES = ('studio', 'studiodark')
+STUDIO_THEMES = ('studio', 'studiodark', 'graphite')
 
 
 def apply(root, theme):
@@ -122,10 +124,8 @@ def apply(root, theme):
 def studio(style, theme, palette, grade):
     """Calm, Apple-inspired look: flat surfaces, no frames, one blue accent, soft grey controls."""
     background, panel, field, accent, glow, text, dim, line = palette
-    dark = theme == 'studiodark'
-    side = '#2c2c2e' if dark else '#e8e8ed'
-    soft = '#3a3a3c' if dark else '#e3e3e8'
-    softer = '#48484a' if dark else '#d8d8de'
+    side, soft, softer = {'studiodark': ('#2c2c2e', '#3a3a3c', '#48484a'),
+                          'graphite': ('#101114', '#2a2d33', '#383c44')}.get(theme, ('#e8e8ed', '#e3e3e8', '#d8d8de'))
     title = ('Segoe UI Semibold', 11)
     style.configure('.', bordercolor=background, lightcolor=background, darkcolor=background, focuscolor=accent)
     style.configure('Card.TFrame', background=panel, borderwidth=0)

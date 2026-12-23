@@ -236,7 +236,9 @@ class HomePage:
         self.diag.configure(text=('  \u00b7  ' if app.compact else '\n').join(lines))
         for tree in (self.faces, self.projects, self.exports):
             if not tree.get_children():
-                tree.insert('', 'end', values=(self.t('dash_empty'),) + ('',) * (len(tree['columns']) - 1))
+                columns = list(tree['columns'])          # the note goes into the widest column, not into "ID"
+                widest = max(columns, key=lambda c: tree.column(c, 'width'))
+                tree.insert('', 'end', values=[self.t('dash_empty') if c == widest else '' for c in columns])
 
     def refresh(self):
         app = self.app

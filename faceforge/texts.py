@@ -1136,6 +1136,7 @@ T = {
         'Operation'),
     'ui_target': ('Ziel',
         'Target'),
+    'theme_graphite': ('Graphit (Premium Dunkel)', 'Graphite (premium dark)'),
     'theme_cyber': ('Cyber Blue',
         'Cyber Blue'),
     'ui_intro_home': ('Dein Ausgangspunkt: Projekte anlegen, öffnen und verwalten und den Stand deiner Arbeit sehen.',
