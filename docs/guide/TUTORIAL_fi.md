@@ -130,3 +130,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 25. Uutta versiossa 0.78
 
 - Pienillä tai skaalatuilla näytöillä ikkunat ja 3D-työkalut mahtuvat nyt: painikkeet siirtyvät toiselle riville ja korkeita sarakkeita voi vierittää.
+
+## 26. Uutta versiossa 0.79
+
+- Toiminnon jälkeen tilarivi näyttää, onnistuiko se vai epäonnistuiko, ja prosentin, kun jotain lasketaan. Peliin asennuksessa on edistymispalkki.

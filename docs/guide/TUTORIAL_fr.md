@@ -130,3 +130,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 25. Nouveautés de la version 0.78
 
 - Sur les petits écrans ou agrandis, les fenêtres et les outils 3D tiennent désormais : les boutons passent sur une deuxième ligne et les colonnes hautes défilent.
+
+## 26. Nouveautés de la version 0.79
+
+- Après une action, la barre d’état indique si elle a réussi ou échoué, avec un pourcentage quand on peut compter. L’installation dans le jeu a une barre de progression.

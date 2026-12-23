@@ -130,3 +130,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 25. Nieuw in versie 0.78
 
 - Op kleine of vergrote schermen passen vensters en 3D-gereedschappen nu: knoppen gaan naar een tweede regel en hoge kolommen kun je scrollen.
+
+## 26. Nieuw in versie 0.79
+
+- Na een actie toont de statusregel of ze gelukt of mislukt is, met een percentage waar geteld wordt. Installeren in het spel heeft een voortgangsbalk.

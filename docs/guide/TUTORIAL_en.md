@@ -209,3 +209,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 25. New in version 0.78
 
 - On small or scaled screens, windows and 3D tools now fit: buttons move to a second line and tall columns can be scrolled.
+
+## 26. New in version 0.79
+
+- After an action the status line shows whether it finished or failed, with a percentage where something is counted. Installing into the game has a progress bar.

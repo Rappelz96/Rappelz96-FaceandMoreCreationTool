@@ -130,3 +130,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 25. Újdonságok a 0.78-ös verzióban
 
 - Kis vagy nagyított képernyőn az ablakok és a 3D-eszközök most már elférnek: a gombok új sorba kerülnek, a magas oszlopok görgethetők.
+
+## 26. Újdonságok a 0.79-ös verzióban
+
+- Egy művelet után az állapotsor megmutatja, sikerült-e, és ahol van mit számolni, százalékot is. A játékba telepítésnél folyamatjelző látható.

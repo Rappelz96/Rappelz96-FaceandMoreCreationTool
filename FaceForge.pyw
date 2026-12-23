@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.78.0'
+VERSION = '0.79.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -94,6 +94,8 @@ class App:
         self.root.protocol('WM_DELETE_WINDOW', self.close_app)
         self._img = None
         self.timed_tasks = {}
+        self.activity_percent = {}           # key -> (done, total) of tasks that know how far they are
+        self._outcome = None                 # 'done' / 'failed', shown for a moment after the last task
         self._elapsed_after = None
         self._progress_spinning = False
         self._etas, self._eta_key = {}, None     # remaining-time estimates, see track_eta()
@@ -271,17 +273,36 @@ class App:
 
     def begin_activity(self, key, task):
         self.timed_tasks[key] = (task, time.monotonic())
+        self._outcome = None
         self._refresh_activity_state()
         if self._elapsed_after is None:
             self.update_elapsed()
 
-    def end_activity(self, key):
+    def activity_progress(self, key, done, total):
+        """A real count of a running task: the footer bar then shows the percentage."""
+        if key in self.timed_tasks and total > 0:
+            self.activity_percent[key] = (min(done, total), total)
+            self.track_eta(key, done, total)
+            self._refresh_activity_state()
+
+    def outcome_text(self, ok):
+        from faceforge.job_errors import _MESSAGES
+        messages = _MESSAGES.get(self.cfg['lang'], _MESSAGES['en'])
+        return '\u2713 ' + messages['finished'] if ok else '\u2717 ' + self.t('failed')
+
+    def _forget_outcome(self, outcome):
+        if self._outcome is outcome:
+            self._outcome = None
+            self._refresh_activity_state()
+
+    def end_activity(self, key, ok=True):
         finished = self.timed_tasks.pop(key, None)
-        self._refresh_activity_state()
+        self.activity_percent.pop(key, None)
         if finished and not key.startswith('photo_check:'):
-            from faceforge.job_errors import _MESSAGES
-            messages = _MESSAGES.get(self.cfg['lang'], _MESSAGES['en'])
-            self.log(messages['finished'])
+            self._outcome = outcome = [self.outcome_text(ok)]
+            self.root.after(8000, lambda: self._forget_outcome(outcome))
+            self.log(outcome[0])
+        self._refresh_activity_state()
         if self._elapsed_after is None:
             self.update_elapsed()
 
@@ -294,18 +315,25 @@ class App:
             return
         if getattr(self, 'run_started', None) is not None:
             return
-        if self.timed_tasks:
+        keys = list(self.timed_tasks)
+        counted = self.activity_percent.get(keys[0]) if len(keys) == 1 else None
+        if keys and counted is None:
             self.status_lbl.configure(text=self.t('working'))
             if not self._progress_spinning and self.cfg.get('performance', {}).get('animations', True):
                 self.progress.configure(mode='indeterminate')
                 self.progress.start(12)
                 self._progress_spinning = True
+            return
+        if self._progress_spinning:
+            self.progress.stop()
+            self._progress_spinning = False
+        if counted:
+            share = counted[0] / counted[1]
+            self.progress.configure(mode='determinate', maximum=1000, value=1000 * share)
+            self.status_lbl.configure(text=f"{self.t('working')} {int(100 * share)} %")
         else:
-            if self._progress_spinning:
-                self.progress.stop()
-                self.progress.configure(mode='determinate', value=0)
-                self._progress_spinning = False
-            self.status_lbl.configure(text=self.t('idle'))
+            self.progress.configure(mode='determinate', value=0)
+            self.status_lbl.configure(text=self._outcome[0] if self._outcome else self.t('idle'))
 
     # ------------------------------------------------------------ layout
     def style(self):
@@ -1443,7 +1471,7 @@ class App:
                 self.root.after(0, lambda: (self.end_activity('pre_render'), os.startfile(out)))
             except Exception as e:
                 error = str(e)
-                self.root.after(0, lambda: (self.end_activity('pre_render'),
+                self.root.after(0, lambda: (self.end_activity('pre_render', False),
                                             messagebox.showerror(APP_NAME, error)))
         threading.Thread(target=work, daemon=True).start()
     def optimize_image(self):
@@ -2045,7 +2073,7 @@ class App:
         self.begin_activity('manual_export', 'working')
 
         def finish(error=None):
-            self.end_activity('manual_export')
+            self.end_activity('manual_export', not error)
             self.record_history('export_zip' if as_zip else 'export_selected', target, not error)
             if error:
                 messagebox.showerror(APP_NAME, error, parent=self.root)
@@ -2062,9 +2090,10 @@ class App:
                 if as_zip:
                     export_zip(rows, target, 'A')
                 else:
-                    for row in rows:
+                    for done, row in enumerate(rows, 1):
                         export_player(row['out'], target, row['id'], row.get('name', ''),
                                       cfg.get('layout', 'C'), replace=replace, group=row['group'])
+                        self.q.put(('call', lambda done=done: self.activity_progress('manual_export', done, len(rows))))
             except Exception as ex:
                 self.q.put(('call', lambda error=str(ex): finish(error)))
             else:
@@ -2117,7 +2146,7 @@ class App:
             return
         self.begin_activity('blender_export', 'working')
         def finish(error=None):
-            self.end_activity('blender_export')
+            self.end_activity('blender_export', not error)
             self.record_history('blender_export', target, not error)
             if error:
                 messagebox.showerror(APP_NAME, error, parent=self.root)
@@ -2161,7 +2190,7 @@ class App:
             return
         self.begin_activity('blender_import', 'working')
         def finish(result=None, error=None):
-            self.end_activity('blender_import')
+            self.end_activity('blender_import', not error)
             self.record_history('Blender \u2192 PES', result or destination, not error)
             if error:
                 messagebox.showerror(APP_NAME, error, parent=self.root)
@@ -3751,17 +3780,13 @@ class App:
                             self.show_check(m[1])
                 elif m[0] == 'audit_progress':
                     _, i, total = m
-                    self.track_eta('audit', i, total)
-                    self.progress.stop()
-                    self.progress.configure(mode='determinate', maximum=1000,
-                                            value=1000 * i / max(total, 1))
-                    self._progress_spinning = False
+                    self.activity_progress('face_audit', i, total)
                     self.status_lbl.configure(text=self.t('audit_progress', i=i, total=total))
                 elif m[0] == 'face_audit_done':
                     self.end_activity('face_audit')
                     self.show_face_audit(m[1])
                 elif m[0] == 'face_audit_error':
-                    self.end_activity('face_audit')
+                    self.end_activity('face_audit', False)
                     messagebox.showerror(APP_NAME, m[1], parent=self.root)
                 elif m[0] == 'face_audit_moved':
                     _, moved, errors, backups = m

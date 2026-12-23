@@ -130,3 +130,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 25. Uut versioonis 0.78
 
 - Väikestel või suurendatud ekraanidel mahuvad aknad ja 3D-tööriistad nüüd ära: nupud liiguvad teisele reale ja kõrgeid veerge saab kerida.
+
+## 26. Uut versioonis 0.79
+
+- Pärast tegevust näitab olekuriba, kas see õnnestus või ebaõnnestus, ja loendamise korral ka protsenti. Mängu paigaldamisel on edenemisriba.

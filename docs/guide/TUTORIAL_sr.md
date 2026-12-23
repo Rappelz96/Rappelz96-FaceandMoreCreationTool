@@ -130,3 +130,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 ## 25. Ново у верзији 0.78
 
 - Na malim ili uvećanim ekranima prozori i 3D alati sada staju: dugmad prelaze u drugi red, a visoke kolone mogu da se pomeraju.
+
+## 26. Ново у верзији 0.79
+
+- Posle radnje statusna traka pokazuje da li je završena ili nije uspela, uz procenat tamo gde se broji. Instalacija u igru ima traku napretka.

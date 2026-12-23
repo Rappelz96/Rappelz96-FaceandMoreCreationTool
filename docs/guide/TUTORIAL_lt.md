@@ -130,3 +130,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 25. Naujienos 0.78 versijoje
 
 - Mažuose ar padidinto mastelio ekranuose langai ir 3D įrankiai dabar telpa: mygtukai perkeliami į antrą eilutę, o aukštus stulpelius galima slinkti.
+
+## 26. Naujienos 0.79 versijoje
+
+- Po veiksmo būsenos juosta parodo, ar jis baigtas, ar nepavyko, o kai skaičiuojama – ir procentus. Diegiant į žaidimą rodoma eigos juosta.

@@ -130,3 +130,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 25. Nytt i version 0.78
 
 - På små eller uppskalade skärmar får fönster och 3D-verktyg nu plats: knappar flyttas till en andra rad och höga kolumner kan rullas.
+
+## 26. Nytt i version 0.79
+
+- Efter en åtgärd visar statusraden om den lyckades eller misslyckades, med procent där något räknas. Installationen i spelet har en förloppsindikator.

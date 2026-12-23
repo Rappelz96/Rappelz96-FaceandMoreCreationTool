@@ -130,3 +130,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 25. Novinky vo verzii 0.78
 
 - Na malých alebo zväčšených obrazovkách sa teraz okná aj 3D nástroje zmestia: tlačidlá sa presunú do druhého riadku a vysoké stĺpce sa dajú posúvať.
+
+## 26. Novinky vo verzii 0.79
+
+- Po akcii stavový riadok ukáže, či skončila, alebo zlyhala, a kde sa počíta, aj percentá. Inštalácia do hry má ukazovateľ priebehu.

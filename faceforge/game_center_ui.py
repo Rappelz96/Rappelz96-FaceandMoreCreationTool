@@ -35,6 +35,8 @@ class GameCenter:
         self.info.pack(anchor='w')
         self.report = tk.Text(body, width=70, height=12, wrap='word', state='disabled')
         self.report.pack(fill='both', expand=True, pady=6)
+        self.bar = ttk.Progressbar(body, mode='determinate', maximum=1)
+        self.bar.pack(fill='x', pady=(0, 6))
         buttons = ttk.Frame(body)
         buttons.pack(fill='x')
         self.install_button = ttk.Button(buttons, text=self.t('gc_install', n=len(self.rows)), command=self.install)
@@ -99,11 +101,12 @@ class GameCenter:
                                    parent=self.win):
             return
         self.install_button.configure(state='disabled')
+        self.bar.configure(value=0, maximum=max(1, len(self.rows)))
         self.installed = (root, len(self.rows), replaced)
 
         def work():
             try:
-                self.events.put(('done', gc.install(self.rows, root)))
+                self.events.put(('done', gc.install(self.rows, root, lambda i, n: self.events.put(('step', (i, n))))))
             except Exception as error:
                 self.events.put(('error', str(error)))
         threading.Thread(target=work, daemon=True).start()
@@ -136,7 +139,9 @@ class GameCenter:
         try:
             while True:
                 kind, value = self.events.get_nowait()
-                if kind == 'found':
+                if kind == 'step':
+                    self.bar.configure(value=value[0], maximum=max(1, value[1]))
+                elif kind == 'found':
                     names = [str(p) for p in value]
                     self.box.configure(values=names)
                     self.info.configure(text=self.t('gc_found', n=len(names)))

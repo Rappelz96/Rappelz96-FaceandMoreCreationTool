@@ -1,8 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.78.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.79.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.78.0
+## Neu in V 0.79.0
+
+- Fortschritt und Ergebnis (fertig oder Fehler) einheitlich in der Statuszeile, Balken bei der Installation ins Spiel. Details: Release-Notes-v0.79.0.md.
+
+## V 0.78.0
 
 - Kleine und skalierte Bildschirme: nichts mehr abgeschnitten im Face-Editor, in Dialogen und im 3D-Workspace. Details: Release-Notes-v0.78.0.md.
 

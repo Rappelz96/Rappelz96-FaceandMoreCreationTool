@@ -130,3 +130,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 25. Novinky ve verzi 0.78
 
 - Na malých nebo zvětšených obrazovkách se nyní okna i 3D nástroje vejdou: tlačítka se přesunou na druhý řádek a vysoké sloupce lze posouvat.
+
+## 26. Novinky ve verzi 0.79
+
+- Po akci stavový řádek ukáže, zda skončila, nebo selhala, a kde se počítá, i procenta. Instalace do hry má ukazatel průběhu.

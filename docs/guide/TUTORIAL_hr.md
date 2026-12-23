@@ -130,3 +130,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 25. Novo u verziji 0.78
 
 - Na malim ili uvećanim zaslonima prozori i 3D alati sada stanu: gumbi prelaze u drugi redak, a visoki stupci mogu se pomicati.
+
+## 26. Novo u verziji 0.79
+
+- Nakon radnje statusna traka pokazuje je li dovršena ili nije uspjela, uz postotak gdje se broji. Instalacija u igru ima traku napretka.

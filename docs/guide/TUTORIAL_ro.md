@@ -130,3 +130,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 25. Noutăți în versiunea 0.78
 
 - Pe ecrane mici sau mărite, ferestrele și uneltele 3D încap acum: butoanele trec pe al doilea rând, iar coloanele înalte se pot derula.
+
+## 26. Noutăți în versiunea 0.79
+
+- După o acțiune, bara de stare arată dacă s-a încheiat sau a eșuat, cu procent acolo unde se numără. Instalarea în joc are o bară de progres.

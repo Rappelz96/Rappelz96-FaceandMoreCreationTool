@@ -130,3 +130,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 25. Nytt i versjon 0.78
 
 - På små eller skalerte skjermer får vinduer og 3D-verktøy nå plass: knapper flyttes til en ny linje, og høye kolonner kan rulles.
+
+## 26. Nytt i versjon 0.79
+
+- Etter en handling viser statuslinjen om den ble fullført eller feilet, med prosent der noe telles. Installasjon i spillet har en fremdriftslinje.

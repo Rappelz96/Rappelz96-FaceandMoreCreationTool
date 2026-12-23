@@ -209,3 +209,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 25. Neu in Version 0.78
 
 - Auf kleinen oder vergrößerten Bildschirmen passen Fenster und 3D-Werkzeuge jetzt auf den Bildschirm: Knöpfe rutschen in eine zweite Zeile, hohe Spalten lassen sich scrollen.
+
+## 26. Neu in Version 0.79
+
+- Die Statuszeile zeigt nach einer Aktion, ob sie fertig oder fehlgeschlagen ist, und wo gezählt wird auch Prozent. Beim Installieren ins Spiel gibt es einen Balken.

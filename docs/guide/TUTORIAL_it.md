@@ -130,3 +130,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 25. Novità della versione 0.78
 
 - Su schermi piccoli o ingranditi finestre e strumenti 3D ora ci stanno: i pulsanti passano su una seconda riga e le colonne alte si possono scorrere.
+
+## 26. Novità della versione 0.79
+
+- Dopo un’azione la barra di stato mostra se è riuscita o fallita, con la percentuale dove si può contare. L’installazione nel gioco ha una barra di avanzamento.

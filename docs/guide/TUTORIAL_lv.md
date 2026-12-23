@@ -130,3 +130,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 25. Jaunumi versijā 0.78
 
 - Mazos vai palielinātos ekrānos logi un 3D rīki tagad ietilpst: pogas pārceļas uz otru rindu, un augstas kolonnas var ritināt.
+
+## 26. Jaunumi versijā 0.79
+
+- Pēc darbības statusa josla parāda, vai tā pabeigta vai neizdevās, un procentus, ja ir ko skaitīt. Instalējot spēlē, redzama norises josla.

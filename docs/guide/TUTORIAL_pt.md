@@ -130,3 +130,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 25. Novidades da versão 0.78
 
 - Em ecrãs pequenos ou ampliados, as janelas e as ferramentas 3D já cabem: os botões passam para uma segunda linha e as colunas altas podem ser deslocadas.
+
+## 26. Novidades da versão 0.79
+
+- Após uma ação, a barra de estado mostra se terminou ou falhou, com percentagem quando há contagem. A instalação no jogo tem uma barra de progresso.

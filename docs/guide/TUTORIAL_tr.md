@@ -130,3 +130,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 25. 0.78 sürümündeki yenilikler
 
 - Küçük veya ölçeklenmiş ekranlarda pencereler ve 3D araçları artık sığıyor: düğmeler ikinci satıra geçiyor, yüksek sütunlar kaydırılabiliyor.
+
+## 26. 0.79 sürümündeki yenilikler
+
+- Bir işlemden sonra durum çubuğu tamamlandığını veya başarısız olduğunu, sayım yapılabilen yerlerde yüzdeyi de gösterir. Oyuna kurulumda ilerleme çubuğu var.

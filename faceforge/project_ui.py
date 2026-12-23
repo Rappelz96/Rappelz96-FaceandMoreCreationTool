@@ -121,9 +121,12 @@ class ProjectManager:
         self.busy = True
         if status:
             self.set_status(status)
+            self.app.begin_activity('project', status)
 
         def finish(result=None, error=None):
             self.busy = False
+            if status:
+                self.app.end_activity('project', error is None)
             if error is not None:
                 if on_error:
                     on_error()

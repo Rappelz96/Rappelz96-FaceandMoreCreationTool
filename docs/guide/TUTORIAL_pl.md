@@ -130,3 +130,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 25. Nowości w wersji 0.78
 
 - Na małych lub powiększonych ekranach okna i narzędzia 3D już się mieszczą: przyciski przechodzą do drugiego wiersza, a wysokie kolumny można przewijać.
+
+## 26. Nowości w wersji 0.79
+
+- Po operacji pasek stanu pokazuje, czy się udała, a tam, gdzie coś jest liczone, także procent. Instalacja do gry ma pasek postępu.

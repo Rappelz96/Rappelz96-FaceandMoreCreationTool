@@ -130,3 +130,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 25. Novo v različici 0.78
 
 - Na majhnih ali povečanih zaslonih se okna in orodja 3D zdaj prilegajo: gumbi se premaknejo v drugo vrstico, visoke stolpce pa je mogoče drseti.
+
+## 26. Novo v različici 0.79
+
+- Po dejanju vrstica stanja pokaže, ali je uspelo ali ne, in odstotek, kjer je kaj šteti. Namestitev v igro ima vrstico napredka.

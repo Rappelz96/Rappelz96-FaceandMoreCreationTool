@@ -1,4 +1,4 @@
-name: Publish Rappelz96 FaceandMore CreationTool V 0.78.0
+name: Publish Rappelz96 FaceandMore CreationTool V 0.79.0
 
 on:
   push:
@@ -33,22 +33,22 @@ jobs:
       - name: Build update ZIP and manifest
         shell: pwsh
         run: |
-          $update = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Update.zip'
+          $update = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Update.zip'
           # No public manifest asset: its hashes are CRLF (Windows checkout), but Beta 1-5 fetch LF files
           # from raw.githubusercontent.com. Without it they download the full update ZIP.
-          python tools/install_update.py --build $update --notes Release-Notes-v0.78.0.md
+          python tools/install_update.py --build $update --notes Release-Notes-v0.79.0.md
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Install the new package with every older version
         shell: pwsh
-        run: ./.github/compat.ps1 -Package (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Update.zip')
+        run: ./.github/compat.ps1 -Package (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Update.zip')
 
       - name: Build Windows launchers
         shell: pwsh
         run: |
           cmd /c Build_Launcher.bat
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $starter = Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.78.0.exe'
+          $starter = Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.79.0.exe'
           & .\tools\build_update_bootstrap.ps1 -Destination $starter
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
@@ -66,26 +66,26 @@ jobs:
           $script = Get-ChildItem -LiteralPath $extract -Filter 'FaceForge.pyw' -File -Recurse | Select-Object -First 1
           if (-not $script) { throw 'FaceForge.pyw was not found inside the V 0.52.0 Windows package.' }
           $appRoot = $script.Directory.FullName
-          $update = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Update.zip'
-          python tools/install_update.py $update --root $appRoot --expected 0.78.0
+          $update = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Update.zip'
+          python tools/install_update.py $update --root $appRoot --expected 0.79.0
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item -LiteralPath 'Rappelz96-FaceandMoreCreationTool.exe' -Destination (Join-Path $appRoot 'Rappelz96-FaceandMoreCreationTool.exe') -Force
-          $windows = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Windows.zip'
+          $windows = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Windows.zip'
           Compress-Archive -Path (Join-Path $appRoot '*') -DestinationPath $windows -CompressionLevel Optimal
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Prepare source archive and SHA-256 checksums
         shell: pwsh
         run: |
-          $source = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Source.zip'
+          $source = Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Source.zip'
           git archive --format=zip --output=$source HEAD
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $files = @(
-            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Windows.zip'),
-            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Update.zip'),
-            (Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.78.0.exe'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Windows.zip'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Update.zip'),
+            (Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.79.0.exe'),
             $source,
-            (Join-Path $PWD 'Release-Notes-v0.78.0.md')
+            (Join-Path $PWD 'Release-Notes-v0.79.0.md')
           )
           $lines = foreach ($file in $files) {
             $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -99,19 +99,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = 'v0.78.0'
+          $tag = 'v0.79.0'
           gh release view $tag --repo Rappelz96/Rappelz96-FaceandMoreCreationTool *> $null
           if ($LASTEXITCODE -eq 0) {
             Write-Host "Release $tag already exists; skipping duplicate publication."
             exit 0
           }
           $assets = @(
-            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Windows.zip'),
-            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Update.zip'),
-            (Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.78.0.exe'),
-            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.78.0-Source.zip'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Windows.zip'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Update.zip'),
+            (Join-Path $env:RUNNER_TEMP 'FaceForge-Update-Starter-v0.79.0.exe'),
+            (Join-Path $env:RUNNER_TEMP 'Rappelz96-FaceandMoreCreationTool-v0.79.0-Source.zip'),
             (Join-Path $env:RUNNER_TEMP 'SHA256SUMS.txt'),
-            (Join-Path $PWD 'Release-Notes-v0.78.0.md')
+            (Join-Path $PWD 'Release-Notes-v0.79.0.md')
           )
-          gh release create $tag @assets --repo Rappelz96/Rappelz96-FaceandMoreCreationTool --title 'Rappelz96 FaceandMore CreationTool V 0.78.0' --notes-file Release-Notes-v0.78.0.md --latest --target $env:GITHUB_SHA
+          gh release create $tag @assets --repo Rappelz96/Rappelz96-FaceandMoreCreationTool --title 'Rappelz96 FaceandMore CreationTool V 0.79.0' --notes-file Release-Notes-v0.79.0.md --latest --target $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

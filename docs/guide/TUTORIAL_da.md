@@ -130,3 +130,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 25. Nyt i version 0.78
 
 - På små eller skalerede skærme passer vinduer og 3D-værktøjer nu: knapper flyttes til en ny linje, og høje kolonner kan rulles.
+
+## 26. Nyt i version 0.79
+
+- Efter en handling viser statuslinjen, om den lykkedes eller fejlede, og procent hvor der tælles. Installation i spillet har en statuslinje.
