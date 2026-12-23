@@ -164,3 +164,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 33. Novosti v različici 0.86
 
 - Predogled paketa pokaže preverjanje vsake fotografije, po paketu pa sledi poročilo (shrani se tudi kot besedilna datoteka). Na zavihku „Kamera“ lahko za stranski pogled izberete stransko fotografijo in jo poravnate s štirimi drsniki.
+
+## 34. Novosti v različici 0.87
+
+- Mape lig: liga/ekipa/fotografija. V predogledu lahko zamenjate fotografijo, iz poročila pa znova izdelate neuspešne. V 3D „Prej | Potem“ pokaže obe stanji, stransko fotografijo pa vlečete z miško.

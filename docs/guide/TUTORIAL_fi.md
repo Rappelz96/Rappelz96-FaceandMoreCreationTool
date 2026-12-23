@@ -164,3 +164,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 33. Uutta versiossa 0.86
 
 - Erän esikatselu näyttää jokaisen kuvan tarkistuksen, ja erän jälkeen näytetään raportti (tallennetaan myös tekstitiedostona). ”Kamera”-välilehdellä voit valita sivukuvan sivunäkymään ja kohdistaa sen neljällä liukusäätimellä.
+
+## 34. Uutta versiossa 0.87
+
+- Liigakansiot: liiga/joukkue/kuva. Esikatselussa voit vaihtaa kuvan ja raportista luoda epäonnistuneet uudelleen. 3D:ssä ”Ennen | Jälkeen” näyttää molemmat tilat, ja sivukuvaa voi vetää hiirellä.

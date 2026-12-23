@@ -164,3 +164,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 33. Nouveautés de la version 0.86
 
 - L'aperçu du lot montre le contrôle de chaque photo et un rapport suit le lot (aussi enregistré en fichier texte). Dans l'onglet « Caméra », vous pouvez choisir une photo de côté pour une vue de côté et l'ajuster avec quatre curseurs.
+
+## 34. Nouveautés de la version 0.87
+
+- Dossiers de ligue : ligue/équipe/photo. Vous pouvez remplacer une photo dans l'aperçu et recréer les échecs depuis le rapport. En 3D, « Avant | Après » montre les deux états et la photo de côté se déplace à la souris.

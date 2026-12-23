@@ -164,3 +164,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 33. Novo u verziji 0.86
 
 - Pregled skupa pokazuje provjeru svake fotografije, a nakon skupa slijedi izvješće (sprema se i kao tekstualna datoteka). Na kartici „Kamera“ možete za bočni pogled odabrati bočnu fotografiju i poravnati je s četiri klizača.
+
+## 34. Novo u verziji 0.87
+
+- Mape liga: liga/momčad/fotografija. U pregledu možete zamijeniti fotografiju, a iz izvješća ponovno izraditi neuspjele. U 3D „Prije | Poslije“ prikazuje oba stanja, a bočna fotografija povlači se mišem.

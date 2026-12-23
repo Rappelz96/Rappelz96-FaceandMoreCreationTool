@@ -164,3 +164,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 33. Novinky ve verzi 0.86
 
 - Náhled dávky ukazuje kontrolu každé fotky a po dávce se zobrazí zpráva (uloží se i jako textový soubor). Na kartě „Kamera“ lze pro boční pohled vybrat boční fotku a srovnat ji čtyřmi posuvníky.
+
+## 34. Novinky ve verzi 0.87
+
+- Složky lig: liga/tým/fotka. V náhledu lze vyměnit fotku a ze zprávy znovu sestavit neúspěšné. Ve 3D ukazuje „Před | Po“ oba stavy vedle sebe a boční fotku lze táhnout myší.

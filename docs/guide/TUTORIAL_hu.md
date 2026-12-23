@@ -164,3 +164,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 33. A 0.86-os verzió újdonságai
 
 - A köteg előnézete megmutatja minden fotó ellenőrzését, a köteg után pedig jelentés jelenik meg (szövegfájlként is mentve). A „Kamera” fülön oldalnézethez oldalfotót választhatsz, és négy csúszkával igazíthatod.
+
+## 34. A 0.87-es verzió újdonságai
+
+- Ligamappák: liga/csapat/fotó. Az előnézetben fotót cserélhetsz, a jelentésből újraépítheted a sikerteleneket. 3D-ben az „Előtte | Utána” mindkét állapotot mutatja, az oldalfotó egérrel húzható.

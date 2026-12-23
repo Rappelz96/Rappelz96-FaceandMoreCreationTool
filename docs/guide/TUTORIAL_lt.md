@@ -164,3 +164,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 33. Naujovės 0.86 versijoje
 
 - Paketo peržiūra rodo kiekvienos nuotraukos patikrą, o po paketo pateikiama ataskaita (įrašoma ir tekstiniu failu). Skirtuke „Kamera“ šoniniam rodiniui galite pasirinkti šoninę nuotrauką ir sulygiuoti ją keturiais slankikliais.
+
+## 34. Naujovės 0.87 versijoje
+
+- Lygų aplankai: lyga/komanda/nuotrauka. Peržiūroje galite pakeisti nuotrauką, o iš ataskaitos iš naujo sukurti nepavykusius. 3D „Prieš | Po“ rodo abi būsenas, o šoninę nuotrauką galima vilkti pele.

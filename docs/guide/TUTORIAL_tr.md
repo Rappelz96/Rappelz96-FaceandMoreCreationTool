@@ -164,3 +164,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 33. 0.86 sürümündeki yenilikler
 
 - Toplu işlem önizlemesi her fotoğrafın kontrolünü gösterir ve ardından bir rapor çıkar (metin dosyası olarak da kaydedilir). „Kamera“ sekmesinde yan görünüm için yan fotoğraf seçip dört kaydırıcıyla hizalayabilirsiniz.
+
+## 34. 0.87 sürümündeki yenilikler
+
+- Lig klasörleri: lig/takım/fotoğraf. Önizlemede fotoğraf değiştirebilir, rapordan başarısızları yeniden oluşturabilirsiniz. 3B'de „Önce | Sonra“ iki durumu gösterir, yan fotoğraf fareyle sürüklenir.

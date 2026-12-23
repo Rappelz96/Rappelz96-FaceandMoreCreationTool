@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.86.0'
+VERSION = '0.87.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -1392,6 +1392,13 @@ class App:
             self.log(self.t('players_missing') + f'  ({type(ex).__name__})')
 
     # ------------------------------------------------------------ photo list
+    def replace_photo(self, item, path):
+        self.end_activity('photo_check:' + item)
+        self.rows[item].update(source_photo=path, photo=path, check=None)
+        self.begin_activity('photo_check:' + item, 'task_photo_check')
+        self.check_q.put(item)
+        self.set_row(item)
+
     def add_row(self, photo, pid='', name='', status=None, check=None):
         if any(r.get('source_photo', r['photo']) == photo or photo in r.get('sides', []) for r in self.rows.values()):
             return
@@ -3826,7 +3833,18 @@ class App:
     def show_batch_report(self, plan, cfg):
         from faceforge import batch_report
         found = batch_report.entries(plan, self.rows, self.t, self.cfg['lang'])
-        batch_report.BatchReport(self, found, batch_report.save(cfg['out'], found), C_BG)
+        batch_report.BatchReport(self, found, batch_report.save(cfg['out'], found), C_BG,
+                                 retry=lambda items: self.retry_batch(plan, items))
+
+    def retry_batch(self, plan, items):
+        """Build the failed faces of a batch again; the built ones stay part of the team overviews."""
+        from faceforge import team_batch
+        again = []
+        for item, row, state, build, folder in plan:
+            if build and item not in items:
+                state, build = team_batch.BUILT, False
+            again.append((item, row, state, build, folder))
+        self.start_team_batch(again)
 
     def hint_summary(self, jobs):
         """List of what does not match the photo yet, from the check of every face just built."""

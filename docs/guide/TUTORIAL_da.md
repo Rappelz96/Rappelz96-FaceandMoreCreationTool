@@ -164,3 +164,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 33. Nyt i version 0.86
 
 - Batchens forhåndsvisning viser fotokontrollen for hvert foto, og bagefter kommer en rapport (også gemt som tekstfil). På fanen „Kamera“ kan du vælge et sidefoto til en sidevisning og justere det med fire skydere.
+
+## 34. Nyt i version 0.87
+
+- Ligamapper: liga/hold/foto. I forhåndsvisningen kan du skifte et foto, og fra rapporten kan du bygge de mislykkede igen. I 3D viser „Før | Efter“ begge tilstande, og sidefotoet kan trækkes med musen.

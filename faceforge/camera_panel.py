@@ -104,25 +104,27 @@ def bind_keys(workspace):
     for _label, _text, symbols, action in KEYS:
         for symbol in symbols:
             canvas.bind(f'<{symbol}>', lambda event, run=action: handle(event, run))
-    canvas.bind('<ButtonPress>', lambda _: canvas.focus_set(), add='+')
+    for button in (1, 2, 3):   # per button: a plain <ButtonPress> loses against the <ButtonPress-1> of the view
+        canvas.bind(f'<ButtonPress-{button}>', lambda _: canvas.focus_set(), add='+')
 
 
 class CameraPanel(ttk.Frame):
     def __init__(self, parent, workspace):
-        super().__init__(parent, padding=8)
+        super().__init__(parent)
         self.ws = workspace
         t = workspace.t
+        page = self.scrolling_page()
         self.values = {}
         self.scales = {}
-        grid = ttk.Frame(self)
+        grid = ttk.Frame(page)
         grid.pack(fill='x')
         grid.columnconfigure(1, weight=1)
         for field, key, low, high, _factor in SLIDERS:
             self.row(grid, field, t(key), low, high, lambda source, f=field: self.apply(f, source))
         for field, key, low, high in LIGHT:
             self.row(grid, field, t(key), low, high, lambda source, f=field: self.apply_light(f, source))
-        ttk.Button(self, text=t('reset'), command=workspace.reset).pack(fill='x', pady=4)
-        photo = ttk.Frame(self)
+        ttk.Button(page, text=t('reset'), command=workspace.reset).pack(fill='x', pady=4)
+        photo = ttk.Frame(page)
         photo.pack(fill='x')
         photo.columnconfigure(1, weight=1)
         self.corner = tk.BooleanVar(self, workspace.photo.corner)
@@ -132,14 +134,17 @@ class CameraPanel(ttk.Frame):
         self.row(photo, 'opacity', t('cam_overlay'), 0, 90, self.apply_opacity, number=1)
         ttk.Button(photo, text=t('cam_side'), command=self.open_side).grid(row=2, column=0, columnspan=3, sticky='ew')
         self.side_window = None
+        self.split = tk.BooleanVar(self, workspace.split)
+        ttk.Checkbutton(photo, text=t('cam_split'), variable=self.split, command=self.apply_split).grid(
+            row=3, column=0, columnspan=3, sticky='w')
         self.scales['opacity'].configure(value=workspace.photo.opacity)
         self.values['opacity'].set(workspace.photo.opacity)
-        self.problem = ttk.Label(self, style='Hint.TLabel', justify='left', wraplength=300)
+        self.problem = ttk.Label(page, style='Hint.TLabel', justify='left', wraplength=300)
         self.problem.pack(anchor='w', pady=(0, 4))
-        ttk.Label(self, text=t('cam_keys'), style='Panel.TLabel').pack(anchor='w')
-        area = ttk.Frame(self)                      # takes the height that is left and scrolls
+        ttk.Label(page, text=t('cam_keys'), style='Panel.TLabel').pack(anchor='w')
+        area = ttk.Frame(page)
         area.pack(fill='both', expand=True)
-        text = self.keys_text = tk.Text(area, wrap='word', width=20, height=4, relief='flat', padx=6, pady=4,
+        text = self.keys_text = tk.Text(area, wrap='word', width=20, height=18, relief='flat', padx=6, pady=4,
                                         font='TkDefaultFont', tabs=(110,))
         bar = ttk.Scrollbar(area, orient='vertical', command=text.yview)
         text.configure(yscrollcommand=bar.set)
@@ -157,7 +162,29 @@ class CameraPanel(ttk.Frame):
         text.configure(state='disabled', highlightthickness=0,
                        background=style.lookup('TEntry', 'fieldbackground') or 'white',
                        foreground=style.lookup('TLabel', 'foreground') or 'black')
+        self.scroll_with_wheel(page)
         self.sync()
+
+    def scrolling_page(self):
+        """The whole tab scrolls, so nothing is squeezed away in a low window."""
+        view = self.view = tk.Canvas(self, width=1, height=1, highlightthickness=0, borderwidth=0,
+                                     background=ttk.Style(self).lookup('TFrame', 'background') or 'white')
+        bar = ttk.Scrollbar(self, orient='vertical', command=view.yview)
+        view.configure(yscrollcommand=bar.set)
+        bar.pack(side='right', fill='y')
+        view.pack(side='left', fill='both', expand=True)
+        page = ttk.Frame(view, padding=8)
+        window = view.create_window(0, 0, window=page, anchor='nw')
+        page.bind('<Configure>', lambda event: view.configure(scrollregion=(0, 0, event.width, event.height)))
+        view.bind('<Configure>', lambda event: view.itemconfigure(window, width=event.width))
+        return page
+
+    def scroll_with_wheel(self, widget):
+        """The wheel moves the page; number fields, sliders and the key list keep their own wheel."""
+        if widget.winfo_class() not in ('Text', 'TSpinbox', 'TScale', 'TScrollbar'):
+            widget.bind('<MouseWheel>', lambda event: self.view.yview_scroll(-1 if event.delta > 0 else 1, 'units'))
+        for child in widget.winfo_children():
+            self.scroll_with_wheel(child)
 
     def row(self, parent, field, text, low, high, changed, number=None):
         """Label, slider and number field in one line; `changed` gets the new value or the field's variable."""
@@ -214,6 +241,10 @@ class CameraPanel(ttk.Frame):
                 self.ws.photo.corner = True
             self.ws.present()
 
+    def apply_split(self):
+        self.ws.split = self.split.get()
+        self.ws.request()
+
     def open_side(self):
         """Choose a side photo for the present view and align it with four sliders."""
         ws = self.ws
@@ -253,14 +284,27 @@ class CameraPanel(ttk.Frame):
                 return
             low, high = SIDE_LIMITS[field]
             value = max(low, min(high, round(value)))
+            if value == round(entry[field]):
+                return
             self.values['side_' + field].set(value)
             self.scales['side_' + field].configure(value=value)
-            if value != entry[field]:
-                entry[field] = value
-                self.ws.photo.sides[str(folder)] = dict(entry)
-                self.ws.present()
+            entry[field] = value
+            self.ws.photo.sides[str(folder)] = dict(entry)
+            self.ws.present()
+
+        def drag(dx, dy):
+            for field, step in (('x', dx), ('y', dy)):
+                low, high = SIDE_LIMITS[field]
+                entry[field] = max(low, min(high, entry[field] + step))
+                self.values['side_' + field].set(round(entry[field]))
+                self.scales['side_' + field].configure(value=entry[field])
+            self.ws.photo.sides[str(folder)] = dict(entry)
+            self.ws.present()
+
+        self.ws.side_drag = drag
 
         def close(remove=False):
+            self.ws.side_drag = None
             self.ws.photo.set_side(folder, None if remove else dict(entry))
             win.destroy()
             if self.ws.folder == folder:
@@ -271,8 +315,9 @@ class CameraPanel(ttk.Frame):
             self.row(body, 'side_' + field, t(key), *SIDE_LIMITS[field], lambda source, f=field: changed(f, source))
             self.values['side_' + field].set(round(start))
             self.scales['side_' + field].configure(value=start)
+        ttk.Label(body, text=t('cam_side_drag'), style='Hint.TLabel').grid(row=4, column=0, columnspan=3, sticky='w', pady=(4, 0))
         buttons = ttk.Frame(body)
-        buttons.grid(row=4, column=0, columnspan=3, sticky='ew', pady=(8, 0))
+        buttons.grid(row=5, column=0, columnspan=3, sticky='ew', pady=(8, 0))
         ttk.Button(buttons, text=t('cam_side_remove'), command=lambda: close(True)).pack(side='left')
         ttk.Button(buttons, text=t('help_close'), command=close).pack(side='right')
         win.protocol('WM_DELETE_WINDOW', close)

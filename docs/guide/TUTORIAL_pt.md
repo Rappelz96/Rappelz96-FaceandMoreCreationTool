@@ -164,3 +164,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 33. Novidades na versão 0.86
 
 - A pré-visualização do lote mostra a verificação de cada foto e no fim surge um relatório (também guardado como ficheiro de texto). No separador «Câmara» pode escolher uma foto lateral para uma vista lateral e alinhá-la com quatro controlos.
+
+## 34. Novidades na versão 0.87
+
+- Pastas de liga: liga/equipa/foto. Na pré-visualização pode trocar uma foto e no relatório criar de novo os falhados. Em 3D, «Antes | Depois» mostra os dois estados e a foto lateral arrasta-se com o rato.

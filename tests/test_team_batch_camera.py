@@ -27,7 +27,7 @@ class TeamBatchTest(unittest.TestCase):
             for name in ('a.jpg', 'Bayern/b.png', 'Bayern/deeper/c.jpg', 'Dortmund/d.JPG', 'notes.txt', '.x/e.jpg'):
                 touch(os.path.join(d, name))
             found = {(os.path.basename(p), team) for p, team in tb.scan(d, ('.jpg', '.png'))}
-        self.assertEqual(found, {('a.jpg', ''), ('b.png', 'Bayern'), ('d.JPG', 'Dortmund')})
+        self.assertEqual(found, {('a.jpg', ''), ('b.png', 'Bayern'), ('c.jpg', 'Bayern/deeper'), ('d.JPG', 'Dortmund')})
 
     def test_ids_in_team_folders_are_taken(self):
         with tempfile.TemporaryDirectory() as d:
@@ -150,6 +150,33 @@ class SidePhotoTests(unittest.TestCase):
         a, b = vp.side_transform(entry, (200, 300), 400, camera)
         np.testing.assert_allclose(a * (100 + 150j) + b, vp.to_screen(0.1 - 0.05j, 400, camera))
         self.assertAlmostEqual(abs(a) * 300, 0.5 * 400 * 1.5)
+
+
+class CanvasFocusTests(unittest.TestCase):
+    def test_every_mouse_button_gives_the_view_the_keyboard(self):
+        bound = {}
+
+        class Canvas:
+            def bind(self, sequence, function, add=None):
+                bound[sequence] = add
+
+        cp.bind_keys(type('W', (), {'canvas': Canvas()})())
+        for button in (1, 2, 3):              # added to the view's own handler of that button
+            self.assertEqual(bound[f'<ButtonPress-{button}>'], '+')
+
+
+class LeagueFolderTests(unittest.TestCase):
+    def test_league_and_team(self):
+        with tempfile.TemporaryDirectory() as root:
+            touch(os.path.join(root, 'Liga', 'Team', '1.png'))
+            touch(os.path.join(root, 'Liga', '2.png'))
+            found = {os.path.basename(path): team for path, team in tb.scan(root, ('.png',))}
+            self.assertEqual(found, {'1.png': 'Liga/Team', '2.png': 'Liga'})
+            os.makedirs(os.path.join(root, 'out', 'Liga', 'Team', '77'))
+            self.assertIn('77', tb.used_ids(os.path.join(root, 'out')))
+        self.assertEqual(tb.out_folder('o', 'Liga/Team', {}), os.path.join('o', 'Liga', 'Team'))
+        self.assertEqual(tb.entry_for('Liga/Team', {})['name'], 'Team')
+        self.assertEqual(tb.out_folder('o', '../Team', {}), os.path.join('o', 'Team'))
 
 
 if __name__ == '__main__':

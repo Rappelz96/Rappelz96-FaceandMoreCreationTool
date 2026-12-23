@@ -164,3 +164,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 33. Novinky vo verzii 0.86
 
 - Náhľad dávky ukazuje kontrolu každej fotky a po dávke sa zobrazí správa (uloží sa aj ako textový súbor). Na karte „Kamera“ možno pre bočný pohľad vybrať bočnú fotku a zarovnať ju štyrmi posuvníkmi.
+
+## 34. Novinky vo verzii 0.87
+
+- Priečinky líg: liga/tím/fotka. V náhľade možno vymeniť fotku a zo správy znova zostaviť neúspešné. V 3D ukazuje „Pred | Po“ oba stavy a bočnú fotku možno ťahať myšou.

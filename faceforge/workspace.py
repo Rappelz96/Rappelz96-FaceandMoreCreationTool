@@ -29,6 +29,15 @@ def view_profile():
     return VIEW_PROFILES[performance.current_options()['view_quality']]
 
 
+def split_picture(before, after):
+    """Left half of `before`, right half of `after`, with a line between them."""
+    image = after.convert('RGB')
+    half = image.size[0] // 2
+    image.paste(before.convert('RGB').crop((0, 0, half, image.size[1])), (0, 0))
+    image.paste((255, 196, 40), (half - 1, 0, half + 1, image.size[1]))
+    return image
+
+
 class Workspace:
     def __init__(self, parent, translate, folder, roots=(), embed=False):
         """embed: build into the frame `parent` (the main window's 3D page) instead of a window of its own."""
@@ -80,6 +89,9 @@ class Workspace:
         self.picture_box = None
         self.rendered = None           # (picture, camera) last shown
         self.photo = ViewportPhoto()
+        self.split = False             # before | after in one picture
+        self.side_drag = None          # set while the side photo dialog is open: move it with the mouse
+        self.moving_side = False
         self.sculpt_on = tk.BooleanVar(self.win, False)
         self.brush_size = tk.DoubleVar(self.win, 8)
         self.brush_strength = tk.DoubleVar(self.win, 50)
@@ -811,7 +823,9 @@ class Workspace:
         self.turntable.set(False)
         self.dragging = True
         self.last = (event.x, event.y)
-        if event.num == 1 and self.panel.painting():
+        if event.num == 1 and self.side_drag and self.photo.side_matches(self.folder, self.camera):
+            self.moving_side = True
+        elif event.num == 1 and self.panel.painting():
             self.painting = self.panel.paint(event.x, event.y)
             self.last_paint = (event.x, event.y)
         elif event.num == 1 and self.sculpt_on.get():
@@ -831,10 +845,16 @@ class Workspace:
             self.painting = False
             self.panel.record()
         self.dragging = False
+        self.moving_side = False
         self.request()
 
     def rotate(self, event):
-        if self.painting:
+        if self.moving_side and self.side_drag:
+            x, y = self.last
+            size = (self.picture_box[2] if self.picture_box else 1) * self.camera.zoom
+            self.last = (event.x, event.y)
+            self.side_drag((event.x - x) / size * 100, (event.y - y) / size * 100)
+        elif self.painting:
             self.pointer = (event.x, event.y)
             x, y = self.last_paint
             if (event.x - x) ** 2 + (event.y - y) ** 2 >= 64:
@@ -883,8 +903,9 @@ class Workspace:
 
     @staticmethod
     def render(folder, scene, camera, size, mode, factory, part_index=None, light_dir=None,
-               compare=False, original=None, draft=False):
-        """compare: draw the face as saved on disk (same camera) instead of the working state."""
+               compare=False, original=None, draft=False, split=False):
+        """compare: draw the face as saved on disk (same camera) instead of the working state.
+        split: the saved face in the left half, the working state in the right half."""
         if scene is None:
             scene = factory() if factory else Scene(folder)
             if not factory:          # a saved face: also split its hair model into scalp / hair / beard
@@ -896,7 +917,12 @@ class Workspace:
         if compare:
             original = original or Scene(folder)
             return folder, scene, original.render(camera, size, mode, part_index, light_dir, **quick), original
-        return folder, scene, scene.render(camera, size, mode, part_index, light_dir, **quick), original
+        image = scene.render(camera, size, mode, part_index, light_dir, **quick)
+        if split:
+            original = original or Scene(folder)
+            before = original.render(camera, size, mode, part_index, light_dir, **quick)
+            image = split_picture(before, image)
+        return folder, scene, image, original
 
     @staticmethod
     def capture_png(scene, camera, mode, part_index, path, light_dir=None):
@@ -1035,7 +1061,7 @@ class Workspace:
             if self.scene is not None:
                 self.scene.hide_hair = self.hide_hair
             self.future = self.pool.submit(self.render, self.folder, None if self.stale else self.scene, self.camera, size, self.mode, self.scene_factory, index, self.light_dir,
-                                    self.compare.get(), self.original, draft)
+                                    self.compare.get(), self.original, draft, self.split)
         wait = 5 if self.future is not None or interacting else 15 if turning else 30 if visible else 200
         self.tick = self.win.after(wait, self.poll)
 

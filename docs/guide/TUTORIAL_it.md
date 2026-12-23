@@ -164,3 +164,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 33. Novità della versione 0.86
 
 - L'anteprima del batch mostra il controllo di ogni foto e al termine compare un rapporto (salvato anche come file di testo). Nella scheda «Telecamera» puoi scegliere una foto laterale per una vista laterale e allinearla con quattro cursori.
+
+## 34. Novità della versione 0.87
+
+- Cartelle per campionato: campionato/squadra/foto. Nell'anteprima puoi sostituire una foto e dal rapporto ricreare i falliti. In 3D «Prima | Dopo» mostra entrambi gli stati e la foto laterale si trascina con il mouse.

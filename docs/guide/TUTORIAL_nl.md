@@ -164,3 +164,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 33. Nieuw in versie 0.86
 
 - Het batchvoorbeeld toont de fotocontrole van elke foto en na de batch volgt een rapport (ook als tekstbestand opgeslagen). Op het tabblad „Camera” kun je voor een zijaanzicht een zijfoto kiezen en met vier schuifregelaars uitlijnen.
+
+## 34. Nieuw in versie 0.87
+
+- Competitiemappen: competitie/team/foto. In het voorbeeld kun je een foto vervangen en vanuit het rapport mislukte opnieuw bouwen. In 3D toont „Voor | Na” beide standen en de zijfoto versleep je met de muis.

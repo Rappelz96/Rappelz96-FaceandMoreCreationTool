@@ -164,3 +164,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 33. Nowości w wersji 0.86
 
 - Podgląd wsadu pokazuje kontrolę każdego zdjęcia, a po wsadzie pojawia się raport (zapisywany też jako plik tekstowy). Na karcie „Kamera” możesz wybrać zdjęcie z boku dla widoku bocznego i dopasować je czterema suwakami.
+
+## 34. Nowości w wersji 0.87
+
+- Foldery lig: liga/drużyna/zdjęcie. W podglądzie można wymienić zdjęcie, a z raportu zbudować ponownie nieudane. W 3D „Przed | Po” pokazuje oba stany, a zdjęcie z boku przeciąga się myszą.

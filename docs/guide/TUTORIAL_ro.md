@@ -164,3 +164,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 33. Noutăți în versiunea 0.86
 
 - Previzualizarea lotului arată verificarea fiecărei fotografii, iar după lot apare un raport (salvat și ca fișier text). În fila „Cameră” poți alege o fotografie laterală pentru o vedere laterală și o alinia cu patru glisoare.
+
+## 34. Noutăți în versiunea 0.87
+
+- Dosare de ligă: ligă/echipă/fotografie. În previzualizare poți schimba o fotografie, iar din raport poți recrea cele eșuate. În 3D „Înainte | După” arată ambele stări, iar fotografia laterală se trage cu mouse-ul.

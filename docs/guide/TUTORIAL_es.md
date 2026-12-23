@@ -164,3 +164,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 33. Novedades de la versión 0.86
 
 - La vista previa del lote muestra la comprobación de cada foto y al terminar aparece un informe (guardado también como texto). En la pestaña «Cámara» puedes elegir una foto lateral para una vista lateral y ajustarla con cuatro controles.
+
+## 34. Novedades de la versión 0.87
+
+- Carpetas de liga: liga/equipo/foto. En la vista previa puedes cambiar una foto y desde el informe volver a crear los fallidos. En 3D, «Antes | Después» muestra ambos estados y la foto lateral se arrastra con el ratón.

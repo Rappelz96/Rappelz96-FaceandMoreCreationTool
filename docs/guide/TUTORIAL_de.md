@@ -243,3 +243,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 33. Neu in Version 0.86
 
 - Die Batch-Vorschau zeigt den Foto-Check jedes Fotos, und nach dem Batch erscheint ein Bericht (auch als Textdatei). Im Reiter „Kamera“ kannst du für eine Seitenansicht ein Seitenfoto wählen und mit vier Reglern ausrichten.
+
+## 34. Neu in Version 0.87
+
+- Liga-Ordner: Liga/Team/Foto. In der Vorschau kannst du ein Foto tauschen, im Bericht Fehlgeschlagene neu bauen. Im 3D Workspace zeigt „Vorher | Nachher“ beide Stände nebeneinander, und das Seitenfoto lässt sich mit der Maus ziehen.

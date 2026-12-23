@@ -1,7 +1,7 @@
 """Preview of a batch by team: nothing is built or written before "Start"."""
 import os
 import tkinter as tk
-from tkinter import ttk
+from tkinter import filedialog, ttk
 
 from . import team_batch
 from .photocheck import describe
@@ -17,7 +17,7 @@ class TeamBatchPreview:
         win.title(t('tb_title'))
         win.transient(app.root)
         win.configure(bg=background)
-        win.geometry('760x520')
+        win.geometry('900x540')
         body = ttk.Frame(win, padding=10)
         body.pack(fill='both', expand=True)
         ttk.Label(body, text=t('tb_hint'), wraplength=720, justify='left').pack(anchor='w')
@@ -33,7 +33,8 @@ class TeamBatchPreview:
         self.team = tk.StringVar(win)
         known = sorted({entry['name'] for entry in app.face_teams().values() if entry['name']})
         ttk.Combobox(tools, textvariable=self.team, values=known, width=24).pack(side='left', padx=4)
-        for key, command in (('tb_set', self.set_team), ('tb_exclude', self.exclude), ('tb_pick', self.pick)):
+        for key, command in (('tb_set', self.set_team), ('tb_exclude', self.exclude), ('tb_pick', self.pick),
+                             ('tb_photo', self.replace_photo)):
             ttk.Button(tools, text=t(key), command=command).pack(side='left', padx=2)
         self.rebuild = tk.BooleanVar(win, False)
         ttk.Checkbutton(bottom, text=t('tb_rebuild'), variable=self.rebuild, command=self.refresh).pack(side='left')
@@ -85,7 +86,10 @@ class TeamBatchPreview:
         if weak:
             self.summary.configure(text=self.summary.cget('text') + '\n' + self.t('tb_weak', n=weak))
         self.show_reasons()
-        self.start_button.configure(state='normal' if build else 'disabled')
+        waiting = any('photo_check:' + i in self.app.timed_tasks for i in self.items)
+        self.start_button.configure(state='normal' if build and not waiting else 'disabled')
+        if waiting:                                   # a replaced photo is still being checked
+            self.win.after(300, lambda: self.win.winfo_exists() and self.refresh())
 
     def show_reasons(self):
         """Why the photo of the selected line is rated as it is."""
@@ -116,6 +120,18 @@ class TeamBatchPreview:
             self.win.wait_window(self.app.find_player(keys[0]))
             if self.win.winfo_exists():
                 self.refresh()
+
+    def replace_photo(self):
+        """Another photo for the selected player; name and ID stay, the photo is checked again."""
+        keys = self.selected()
+        if len(keys) != 1:
+            return
+        path = filedialog.askopenfilename(parent=self.win, filetypes=[
+            ('Fotos / photos', '*.jpg *.jpeg *.png *.webp *.bmp'), ('*', '*')])
+        if path:
+            self.app.replace_photo(keys[0], path)
+            self.refresh()
+            self.tree.selection_set(keys[0])
 
     def start(self):
         plan = self.plan()

@@ -164,3 +164,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 33. Nytt i versjon 0.86
 
 - Forhåndsvisningen av batchen viser fotosjekken for hvert bilde, og etterpå kommer en rapport (også lagret som tekstfil). I fanen „Kamera“ kan du velge et sidebilde til en sidevisning og justere det med fire glidere.
+
+## 34. Nytt i versjon 0.87
+
+- Ligamapper: liga/lag/bilde. I forhåndsvisningen kan du bytte et bilde, og fra rapporten bygge de mislykkede på nytt. I 3D viser „Før | Etter“ begge tilstander, og sidebildet kan dras med musen.

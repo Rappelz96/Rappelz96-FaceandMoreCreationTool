@@ -164,3 +164,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 33. Jaunumi 0.86 versijā
 
 - Pakešu priekšskatījums rāda katra foto pārbaudi, un pēc paketes parādās atskaite (saglabāta arī teksta failā). Cilnē „Kamera“ sānskatam var izvēlēties sānu foto un salāgot to ar četriem slīdņiem.
+
+## 34. Jaunumi 0.87 versijā
+
+- Līgu mapes: līga/komanda/foto. Priekšskatījumā var nomainīt foto, bet no atskaites atkārtoti veidot neizdevušos. 3D „Pirms | Pēc“ rāda abus stāvokļus, un sānu foto var vilkt ar peli.

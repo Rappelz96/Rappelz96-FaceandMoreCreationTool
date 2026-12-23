@@ -164,3 +164,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 33. Nytt i version 0.86
 
 - Förhandsvisningen av batchen visar fotokontrollen för varje foto och efteråt kommer en rapport (sparas även som textfil). På fliken ”Kamera” kan du välja ett sidofoto för en sidovy och passa in det med fyra reglage.
+
+## 34. Nytt i version 0.87
+
+- Ligamappar: liga/lag/foto. I förhandsvisningen kan du byta ett foto och från rapporten bygga de misslyckade igen. I 3D visar ”Före | Efter” båda lägena, och sidofotot kan dras med musen.

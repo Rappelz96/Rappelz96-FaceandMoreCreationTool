@@ -164,3 +164,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 33. Uut versioonis 0.86
 
 - Partii eelvaade näitab iga foto kontrolli ja pärast partiid ilmub aruanne (salvestatakse ka tekstifailina). Vahekaardil „Kaamera“ saad külgvaatele valida külgfoto ja joondada selle nelja liuguriga.
+
+## 34. Uut versioonis 0.87
+
+- Liigakaustad: liiga/meeskond/foto. Eelvaates saab fotot vahetada ja aruandest ebaõnnestunud uuesti luua. 3D-s näitab „Enne | Pärast“ mõlemat seisu ja külgfotot saab hiirega lohistada.

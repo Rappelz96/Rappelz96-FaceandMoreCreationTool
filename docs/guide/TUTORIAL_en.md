@@ -243,3 +243,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 33. New in version 0.86
 
 - The batch preview shows the photo check of every photo, and a report follows the batch (also saved as a text file). In the “Camera” tab you can choose a side photo for a side view and align it with four sliders.
+
+## 34. New in version 0.87
+
+- League folders: league/team/photo. You can swap a photo in the preview and build failed faces again from the report. In the 3D workspace “Before | after” shows both states side by side, and the side photo can be dragged with the mouse.

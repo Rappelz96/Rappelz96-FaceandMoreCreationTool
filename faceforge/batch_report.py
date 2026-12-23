@@ -72,7 +72,8 @@ def save(out, found):
 
 
 class BatchReport:
-    def __init__(self, app, found, path, background='#101a2b'):
+    def __init__(self, app, found, path, background='#101a2b', retry=None):
+        """retry(items): build the failed ones again."""
         self.app, self.found = app, found
         t = app.t
         win = self.win = tk.Toplevel(app.root)
@@ -92,6 +93,10 @@ class BatchReport:
         ttk.Button(bottom, text=t('br_folder'), command=self.open_folder).pack(side='left')
         ttk.Button(bottom, text=t('br_show'), command=self.show_row).pack(side='left', padx=6)
         ttk.Button(bottom, text=t('help_close'), command=win.destroy).pack(side='right')
+        failed = [e['item'] for e in found if e['outcome'] in (FAILED, STOPPED)]
+        if failed and retry:
+            ttk.Button(bottom, text=t('br_retry', n=len(failed)), style='Accent.TButton',
+                       command=lambda: (win.destroy(), retry(failed))).pack(side='right', padx=6)
         if path:
             ttk.Label(body, text=t('br_saved', p=path), wraplength=740, justify='left').pack(side='bottom', anchor='w')
         self.detail = ttk.Label(body, wraplength=740, justify='left')
