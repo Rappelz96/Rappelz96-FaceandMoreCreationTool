@@ -151,3 +151,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 30. Újdonságok a 0.83-as verzióban
 
 - A FLAME beállítással a fotón látható mosoly vagy nyitott száj részben kikerül a fejformából.
+
+## 31. A 0.84-es verzió újdonságai
+
+- A program jobban felismeri a játékosokat a fájlnévből. Az állapot oszlop jelzi a bizonytalan és többértelmű találatokat; dupla kattintással kiválaszthatod a játékost, és a program megjegyzi. A „Saját frizura a facepackből“ beállítással a játékos arcának frizurája kerül be, ha használható. Régebbi lehet, mint a fotód.

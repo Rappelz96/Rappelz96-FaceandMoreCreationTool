@@ -230,3 +230,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 30. New in version 0.83
 
 - With the FLAME option, a smile or open mouth in the photo is partly taken out of the head shape.
+
+## 31. New in version 0.84
+
+- Players are recognised better from the file name (spellings, word order, initials). The status column shows uncertain or ambiguous hits; double-click to choose the player and FaceForge remembers it. With “Own hairstyle from the facepack” (hair “automatic”) the hair of that player's face is used when it is usable. It may be older than your photo.

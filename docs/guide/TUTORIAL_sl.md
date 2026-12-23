@@ -151,3 +151,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 30. Novosti v različici 0.83
 
 - Z možnostjo FLAME se nasmeh ali odprta usta na fotografiji delno odstranijo iz oblike glave.
+
+## 31. Novosti v različici 0.84
+
+- Igralci se po imenu datoteke prepoznajo bolje. Stolpec stanja pokaže negotove in dvoumne zadetke; z dvoklikom izberete igralca in program si to zapomni. Z možnostjo „Lastna pričeska iz facepacka“ se uporabi pričeska z obraza tega igralca, če je uporabna. Lahko je starejša od vaše fotografije.

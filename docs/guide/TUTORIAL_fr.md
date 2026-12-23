@@ -151,3 +151,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 30. Nouveautés de la version 0.83
 
 - Avec l’option FLAME, un sourire ou une bouche ouverte sur la photo est en partie retiré de la forme de la tête.
+
+## 31. Nouveautés de la version 0.84
+
+- Les joueurs sont mieux reconnus d'après le nom du fichier. La colonne d'état signale les résultats incertains ou ambigus ; double-cliquez pour choisir le joueur, le programme s'en souvient. Avec « Coiffure du joueur depuis le facepack », la coiffure de son visage est reprise si elle est utilisable. Elle peut être plus ancienne que votre photo.

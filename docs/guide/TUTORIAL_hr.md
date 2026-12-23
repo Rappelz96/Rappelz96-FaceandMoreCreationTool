@@ -151,3 +151,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 30. Novo u verziji 0.83
 
 - Uz opciju FLAME osmijeh ili otvorena usta na fotografiji djelomično se uklanjaju iz oblika glave.
+
+## 31. Novo u verziji 0.84
+
+- Igrači se bolje prepoznaju iz naziva datoteke. Stupac statusa pokazuje nesigurne i dvosmislene pogotke; dvoklikom odaberite igrača i program to pamti. Uz „Vlastita frizura iz facepacka“ koristi se frizura s lica tog igrača ako je upotrebljiva. Može biti starija od vaše fotografije.

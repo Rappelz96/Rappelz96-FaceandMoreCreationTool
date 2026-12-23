@@ -2,7 +2,12 @@
 
 Version **0.83.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.83.1
+## Neu in V 0.84.0
+
+- Spieler werden aus dem Dateinamen besser erkannt, unsichere Treffer markiert, deine Korrekturen gemerkt.
+- Frisur aus dem eigenen Gesicht des Spielers im Facepack. Details: Release-Notes-v0.84.0.md.
+
+## V 0.83.1
 
 - Die Mimik-Korrektur wirkt jetzt auch ohne neuen FLAME-Import. Details: Release-Notes-v0.83.1.md.
 

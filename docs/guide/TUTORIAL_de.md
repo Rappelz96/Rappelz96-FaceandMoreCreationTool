@@ -230,3 +230,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 30. Neu in Version 0.83
 
 - Mit dem FLAME-Haken wird ein Lächeln oder offener Mund im Foto teilweise aus der Kopfform herausgerechnet.
+
+## 31. Neu in Version 0.84
+
+- Spieler werden aus dem Dateinamen besser erkannt (Schreibweisen, Reihenfolge, Abkürzungen). Die Statusspalte zeigt unsichere oder mehrdeutige Treffer; per Doppelklick wählst du den Spieler, und FaceForge merkt sich das. Mit „Eigene Frisur aus dem Facepack“ (Haare „automatisch“) wird die Frisur aus dem Gesicht dieses Spielers genommen, wenn sie nutzbar ist. Sie kann älter sein als dein Foto.

@@ -151,3 +151,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 30. Nytt i versjon 0.83
 
 - Med FLAME-valget fjernes et smil eller en åpen munn på bildet delvis fra hodeformen.
+
+## 31. Nytt i versjon 0.84
+
+- Spillere gjenkjennes bedre ut fra filnavnet. Statuskolonnen viser usikre og flertydige treff; dobbeltklikk for å velge spilleren, og programmet husker det. Med „Egen frisyre fra facepacken“ brukes frisyren fra spillerens ansikt hvis den kan brukes. Den kan være eldre enn bildet ditt.

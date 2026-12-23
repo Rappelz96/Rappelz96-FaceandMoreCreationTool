@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.83.1'
+VERSION = '0.84.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -227,7 +227,7 @@ class App:
                 r = self.rows.get(item)
                 if not r or r.get('project'):
                     continue
-                rows.append({k: r[k] for k in ('source_photo', 'photo', 'id', 'name', 'out', 'status_key', 'sides', 'imported')
+                rows.append({k: r[k] for k in ('source_photo', 'photo', 'id', 'name', 'out', 'status_key', 'sides', 'imported', 'match')
                              if k in r and r[k] not in (None, '')})
             os.makedirs(os.path.dirname(self.SESSION_FILE), exist_ok=True)
             tmp = self.SESSION_FILE + '.tmp'
@@ -253,8 +253,10 @@ class App:
             before = set(self.rows)
             self.add_row(photo, str(r.get('id', '')), r.get('name', ''))
             for item in set(self.rows) - before:
-                extra = {k: r[k] for k in ('out', 'status_key', 'imported') if k in r}
+                extra = {k: r[k] for k in ('out', 'status_key', 'imported', 'match') if k in r}
                 self.rows[item].update(extra)
+                if r.get('match'):
+                    self.set_row(item, status=self.match_status(r.get('id'), r['match']))
                 for side in r.get('sides', []):
                     if os.path.isfile(side):
                         self.attach_side(item, side)
@@ -648,7 +650,7 @@ class App:
         left = ttk.Frame(mid)
         cols = ('photo', 'id', 'name', 'team', 'check', 'status')
         self.tree = ttk.Treeview(left, columns=cols, show='headings', selectmode='extended', height=5)
-        for c, wdt in zip(cols, (230, 75, 170, 120, 95, 95)):
+        for c, wdt in zip(cols, (190, 65, 150, 80, 80, 260)):
             self.tree.heading(c, text=self.t('col_' + c))
             self.tree.column(c, width=column_width(f, wdt), anchor='w')
         sb = ttk.Scrollbar(left, orient='vertical', command=self.tree.yview)
@@ -702,7 +704,7 @@ class App:
             self.rows.pop(item)
             self.add_row(r['photo'], r['id'], r['name'], r['status'], r.get('check'))
             new_item = next(it for it, row in self.rows.items() if row['photo'] == r['photo'])
-            self.rows[new_item].update({k: r[k] for k in ('out', 'status_key', 'source_photo', 'project') if k in r})
+            self.rows[new_item].update({k: r[k] for k in ('out', 'status_key', 'source_photo', 'project', 'match') if k in r})
             if r.get('project'):
                 self.projects.item = new_item
             if r.get('status_key'):
@@ -764,6 +766,8 @@ class App:
                      values=colour_labels(self.cfg['lang'])).pack(side='left', padx=(2, 12))
         self.rec_var = tk.BooleanVar(value=self.cfg['recolour'])
         ttk.Checkbutton(opt, text=self.t('recolour'), variable=self.rec_var).pack(side='left', padx=4)
+        self.own_hair_var = tk.BooleanVar(value=self.cfg.get('own_hair', True))
+        ttk.Checkbutton(opt, text=self.t('own_hair'), variable=self.own_hair_var).pack(side='left', padx=4)
         ttk.Label(opt, text=self.t('scalp_mode')).pack(side='left')
         self.scalp_labels = {self.t('scalp_' + key): key for key in ('auto', 'donor', 'photo')}
         scalp_key = self.cfg.get('scalp_mode', 'auto')
@@ -1187,6 +1191,7 @@ class App:
                             T['hair_undercut'][0]: 'undercut', T['hair_undercut'][1]: 'undercut',
                             T['hair_base'][0]: '', T['hair_base'][1]: ''}.get(h, h)
         self.cfg['recolour'] = bool(self.rec_var.get())
+        self.cfg['own_hair'] = bool(self.own_hair_var.get())
         self.cfg['hair_colour'] = colour_key(self.colour_var.get())
         self.cfg['beard_colour'] = colour_key(self.beard_colour_var.get())
         self.cfg['scalp_mode'] = self.scalp_labels.get(self.scalp_var.get(), 'auto')
@@ -1394,27 +1399,73 @@ class App:
         if owner:
             self.attach_side(owner, photo)
             return
+        match = None
         if not pid or not name:
-            fname, fid = from_filename(photo)
-            pid = pid or fid
-            if pid.isdigit() and int(pid) in self.players:
+            fname = from_filename(photo)[0]
+            if not pid:
+                match = self.match_player(photo)
+                pid, name = match['id'], name or match['name']
+            elif pid.isdigit() and int(pid) in self.players:
                 name = name or self.players[int(pid)]
-            elif fname and not pid:
-                hits = search(self.players, fname, 2)
-                if len(hits) == 1:
-                    pid, name = str(hits[0][0]), hits[0][1]
             name = name or fname
-        status = status or (self.t('ready') if pid else self.t('no_id'))
+        status = status or self.match_status(pid, match)
         stripe = 'row_even' if len(self.rows) % 2 == 0 else 'row_odd'
         item = self.tree.insert('', 'end', values=(os.path.basename(photo), pid, name, self.team_label(pid), '', status),
                                 tags=(stripe,))
         self.rows[item] = {'source_photo': photo, 'photo': photo, 'id': pid, 'name': name, 'status': status, 'check': check}
+        if match:
+            self.rows[item]['match'] = {k: match[k] for k in ('status', 'score', 'total', 'taken', 'candidates') if k in match}
         if check:
             self.set_row(item)
         else:
             self.begin_activity('photo_check:' + item, 'task_photo_check')
             self.check_q.put(item)
             self.set_row(item)
+
+    # ------------------------------------------------------------ which player is it
+    PLAYER_MATCHES = os.path.join(HERE, 'Data', 'player-matches.json')
+
+    def match_player(self, photo):
+        """Player of a photo file (faceforge.player_match): remembered corrections first, then ID and name."""
+        from faceforge import player_match
+        if getattr(self, '_player_index', None) is None or self._player_index.players is not self.players:
+            self._player_index = player_match.PlayerIndex(self.players)
+        found = self._player_index.match(photo, player_match.load_memory(self.PLAYER_MATCHES))
+        if found['status'] != 'manual' and found['id'] and any(r.get('id') == found['id'] for r in self.rows.values()):
+            found['taken'] = True
+        return found
+
+    def match_note(self, match):
+        """Short text for the status column; '' when nothing needs to be said."""
+        if not match:
+            return ''
+        if match.get('taken'):
+            return self.t('match_taken')
+        if match['status'] in ('auto', 'unsure'):
+            return self.t('match_' + match['status'], score=match['score'])
+        if match['status'] == 'ambiguous':
+            return self.t('match_ambiguous', n=match['total'])
+        return self.t('match_manual') if match['status'] == 'manual' else ''
+
+    def match_status(self, pid, match):
+        note = self.match_note(match)
+        return (self.t('ready') if pid else self.t('no_id')) + (' · ' + note if note else '')
+
+    def report_matches(self, before):
+        """Log the recognition of the photos added since `before`: one line per doubtful one and a total."""
+        self._player_index = None                   # the lookup tables (~60 MB) are only needed while adding
+        rows = [r for item, r in self.rows.items() if item not in before and r.get('match')]
+        if not rows or not self.players:
+            return
+        count = dict.fromkeys(('exact', 'auto', 'unsure', 'ambiguous', 'none', 'manual'), 0)
+        for r in rows:
+            match = r['match']
+            count[match['status']] += 1
+            note = self.match_note(match)
+            if note:
+                self.log(f"{os.path.basename(r['source_photo'])}: {r['name']} ({r['id'] or '–'}) · {note}")
+        self.log(self.t('match_summary', ok=count['exact'] + count['auto'], unsure=count['unsure'],
+                        many=count['ambiguous'], none=count['none'], manual=count['manual']))
 
     SIDE_WORDS = ('seite', 'seitlich', 'side', 'profil', 'profile', 'links', 'rechts', 'left', 'right')
 
@@ -1566,8 +1617,10 @@ class App:
             return
         files = filedialog.askopenfilenames(filetypes=[('Fotos / photos', ' '.join('*' + e for e in PHOTO_TYPES)),
                                                         ('*', '*')])
+        before = set(self.rows)
         for p in sorted(files, key=lambda p: any(w in self.SIDE_WORDS for w in self._name_words(p))):
             self.add_row(os.path.normpath(p))
+        self.report_matches(before)
 
     def batch(self):
         """Pick a folder, add supported photos and build them with detected or generated IDs."""
@@ -1608,7 +1661,8 @@ class App:
 
     # everything automatic, whatever was chosen last in the options; nothing is saved or installed
     ONE_CLICK = {'base': 'auto', 'hair': 'auto', 'reshape': True, 'recolour': True, 'hair_colour': '',
-                 'beard_colour': '', 'donor_beard': 'auto', 'best_of': False, 'render_result': True}
+                 'beard_colour': '', 'donor_beard': 'auto', 'best_of': False, 'render_result': True,
+                 'own_hair': True}
 
     def one_click(self):
         """Pick photos and get finished faces: add, check and build with automatic settings."""
@@ -1621,8 +1675,10 @@ class App:
             return
         self.sidebar.show('editor')
         files = [os.path.normpath(p) for p in files]
+        before = set(self.rows)
         for p in sorted(files, key=lambda p: any(w in self.SIDE_WORDS for w in self._name_words(p))):
             self.add_row(p)
+        self.report_matches(before)
         items = [i for i in self.tree.get_children() if self.rows[i].get('source_photo') in files]
         if items:
             self.tree.selection_set(items)
@@ -1631,9 +1687,11 @@ class App:
     def add_folder(self):
         d = filedialog.askdirectory()
         if d:
+            before = set(self.rows)
             for fn in sorted(os.listdir(d), key=lambda fn: (any(w in self.SIDE_WORDS for w in self._name_words(fn)), fn)):
                 if fn.lower().endswith(PHOTO_TYPES):
                     self.add_row(os.path.normpath(os.path.join(d, fn)))
+            self.report_matches(before)
         return d
 
     def import_output(self):
@@ -1880,8 +1938,11 @@ class App:
             team_id.set(current['id'])
             team_name.set(current['name'])
 
+        offered = [(int(p), n) for p, n in (self.rows[item].get('match') or {}).get('candidates', ())] if item else []
+        first = q.get()
+
         def refresh(*_):
-            hits[:] = search(self.players, q.get(), 200)
+            hits[:] = offered if offered and q.get() == first else search(self.players, q.get(), 200)
             if q.get().strip().isdigit() and not hits:
                 hits.append((int(q.get().strip()), ''))
             lb.delete(0, 'end')
@@ -1904,7 +1965,14 @@ class App:
                 except (OSError, ValueError) as error:
                     messagebox.showerror(APP_NAME, str(error), parent=dlg)
                     return
-            self.set_row(item, id=str(pid), name=name or self.rows[item]['name'], status=self.t('ready'))
+            from faceforge import player_match
+            try:
+                player_match.remember(self.PLAYER_MATCHES, self.rows[item].get('source_photo') or
+                                      self.rows[item]['photo'], pid)
+            except OSError as error:
+                self.log(str(error))
+            self.set_row(item, id=str(pid), name=name or self.rows[item]['name'], status=self.t('ready'),
+                         match={'status': 'manual', 'score': 100})
             dlg.destroy()
         q.trace_add('write', refresh)
         lb.bind('<Double-1>', take)
@@ -2398,6 +2466,10 @@ class App:
             cmd += ['--side', sp]
         if cfg['hair']:
             cmd += ['--hair', cfg['hair']]
+        # only for a real player whose recognition is not in doubt
+        if cfg['hair'] == 'auto' and cfg.get('own_hair', True) and str(r['id']).isdigit() \
+                and int(r['id']) in self.players and (r.get('match') or {}).get('status') != 'unsure':
+            cmd.append('--own-hair')
         if not cfg['recolour']:
             cmd.append('--keep-hair-colour')
         elif cfg.get('hair_colour'):

@@ -151,3 +151,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 30. Uutta versiossa 0.83
 
 - FLAME-valinnalla kuvassa näkyvä hymy tai avoin suu poistetaan osittain pään muodosta.
+
+## 31. Uutta versiossa 0.84
+
+- Pelaajat tunnistetaan tiedostonimestä paremmin. Tilasarake näyttää epävarmat ja moniselitteiset osumat; kaksoisnapsauta valitaksesi pelaajan, ja ohjelma muistaa sen. Valinnalla „Oma kampaus facepackista“ käytetään pelaajan kasvojen kampausta, jos se kelpaa. Se voi olla vanhempi kuin kuvasi.

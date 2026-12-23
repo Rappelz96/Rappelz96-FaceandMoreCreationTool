@@ -271,7 +271,7 @@ def loose_hair(head, shot, photo_debug):
 
 
 def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, buzz=False, colour=None,
-              tail=False, donor_beard='auto', undercut=False, geometry_light=False, render_hair=False):
+              tail=False, donor_beard='auto', undercut=False, geometry_light=False, render_hair=False, own=False):
     """Rank up to n compatible donor heads; save a scrollable preview sheet
     and return the best compatible donor's folder."""
     import copy
@@ -284,6 +284,15 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
     exclude = [os.path.join(r, pid) for r in GAME_FACES]
     best = hairmatch.suggest(pf, idx, n=4 * n, exclude=exclude, recolour=recolour, buzz=buzz, tail=tail,
                              undercut=undercut)
+    # the player's own head from an installed facepack goes first, unless it clearly does not fit the photo
+    mine = []
+    if own and not (buzz or tail or undercut):
+        mine = sorted(((hairmatch.distance(pf, e['features']), d, e['features'])
+                       for d, e in idx['heads'].items() if os.path.basename(d) == pid and e.get('features')),
+                      key=lambda t: t[0])[:1]
+        best = mine + [t for t in best if os.path.basename(t[1]) != pid]
+        if not mine and not quiet:
+            print(f'{pid}: kein eigener Kopf in den Facepacks, Frisur wird nach dem Foto gesucht', flush=True)
     if not best:
         raise SystemExit('Kein Haar-Spender im Index gefunden')
     overlaps = {}
@@ -291,12 +300,14 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
         if not quiet:
             print(f'{pid}: Haarumrisse der besten Spender vergleichen', flush=True)
         best, overlaps = hairmatch.rank_by_silhouette(best, photo_debug, idx['ref_uv'])
+        best = sorted(best, key=lambda t: t[1] not in [m[1] for m in mine])
     # the photo as skin once (on the base hair), so the tiles look like the result
     skin_tex = np.asarray(photo_texture(head, img, geometry_light=geometry_light), np.float32) if render_hair else None
     tiles, usable = [], []
     rejected, fallback = [], []
     strict = not (buzz or tail or undercut)
     best_overlap = max(overlaps.values()) if overlaps else None
+    own_why = None      # why the player's own hair was not taken
     for dist, d, f in best:
         h = copy.deepcopy(head)
         try:
@@ -305,7 +316,12 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
                 from faceforge.hair import shave_sides
                 shave_sides(h, idx['ref_uv'])
             if not render_hair:
+                why = hair_mismatch(pf, f, recolour=recolour) if mine and d == mine[0][1] else None
+                if why:
+                    raise ValueError(why)
                 SUGGESTED[pid] = []
+                if mine and d == mine[0][1]:
+                    OWN_HAIR[pid] = d
                 return d
             texs = {SKIN_TEXTURE: skin_tex}
             if recolour:
@@ -318,10 +334,14 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
             if strict and why is None:
                 why = loose_hair(h, shot, photo_debug)
         except Exception as ex:
+            if mine and d == mine[0][1]:
+                own_why = str(ex)
             if len(rejected) < 3:
                 rejected.append(f'{os.path.basename(d)}: {ex}')
             continue
         if why:                                         # clearly wrong: keep only as a last resort
+            if mine and d == mine[0][1]:
+                own_why = why
             if len(rejected) < 3:
                 rejected.append(f'{os.path.basename(d)}: {why}')
             fallback.append((dist, d, im))
@@ -361,6 +381,11 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
         if rejected:
             print('Übersprungene Haar-Spender (Auszug): ' + ' | '.join(rejected))
     SUGGESTED[pid] = usable
+    if mine and usable[0] == mine[0][1] and not (fallback and usable[0] == fallback[0][1]):
+        OWN_HAIR[pid] = usable[0]
+    if mine and not quiet:
+        print(f'{pid}: Frisur des Spielers aus dem Facepack übernommen ({usable[0]})' if pid in OWN_HAIR else
+              f'{pid}: Die eigene Facepack-Frisur ist nicht verwendbar ({own_why}), Frisur nach Foto gewählt', flush=True)
     unsure = (not tiles or (fallback and usable[0] == fallback[0][1])
               or (usable[0] in overlaps and overlaps[usable[0]] < 0.30))
     HAIR_NOTES[pid] = 'unsure' if unsure else None
@@ -368,6 +393,7 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
 
 
 SUGGESTED = {}      # pid -> donor folders of the last hair ranking
+OWN_HAIR = {}       # pid -> donor folder when the player's own facepack hair was taken
 HAIR_NOTES = {}     # pid -> 'unsure' when only doubtful donors were left or the outline fits poorly
 BASES = {}          # pid -> base heads of the last automatic choice (chosen one first)
 
@@ -440,7 +466,7 @@ def load_head_fit(path, key, head):
 def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=True, quiet=False,
           colour=None, donor_beard='auto', sides=(), name='', extras=False, hair_previews=24, scalp_mode='auto',
           use_flame=False, geometry_light=False, render_result=False, render_hair=False, beard_colour=None,
-          skin_even=True, skin_smooth=0.0, eye_rings=0.0, skin_fit=False, brow_soften=0.0):
+          skin_even=True, skin_smooth=0.0, eye_rings=0.0, skin_fit=False, brow_soften=0.0, own_hair=False):
     if reshape and use_flame:
         from faceforge.flame_prior import load_prior
         load_prior()
@@ -501,7 +527,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         hair_dir = pick_hair(head, img, pid, out_root, idx, recolour, quiet, n=hair_previews, buzz=hair_dir == 'buzz',
                              colour=colour, tail=hair_dir == 'tail' and mode != 'undercut',
                              donor_beard=donor_beard, undercut=mode == 'undercut', geometry_light=geometry_light,
-                             render_hair=render_hair)
+                             render_hair=render_hair, own=own_hair and mode == 'auto')
     if hair_dir:
         step(4, 'Haare einsetzen')
         from faceforge.hairmatch import photo_features
@@ -972,6 +998,8 @@ def main():
                                    'passendsten aus dem Spielordner, "buzz" für den passendsten '
                                    'Millimeterschnitt, "tail" für Zopf / Dutt, "bald" für Glatze, "undercut" für Dutt mit rasierten Seiten; '
                                    'ohne: Haare der Basis')
+    ap.add_argument('--own-hair', action='store_true',
+                    help='bei --hair auto zuerst die Frisur des Spielers mit dieser ID aus den Face-Ordnern nehmen')
     ap.add_argument('--keep-hair-colour', action='store_true',
                     help='Haarfarbe des Spenders lassen (sonst auf die Farbe im Foto umgefärbt)')
     ap.add_argument('--hair-colour', help='feste Haarfarbe statt aus dem Foto: schwarz, dunkelbraun, braun, '
@@ -999,10 +1027,10 @@ def main():
               sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
               scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
               render_result=render_result, render_hair=a.render_hair or best_of > 1, beard_colour=a.beard_colour,
-              skin_even=not a.no_skin_even, skin_smooth=a.skin_smooth, eye_rings=a.eye_rings, skin_fit=not a.no_skin_fit, brow_soften=a.brow_soften)
+              skin_even=not a.no_skin_even, skin_smooth=a.skin_smooth, eye_rings=a.eye_rings, skin_fit=not a.no_skin_fit, brow_soften=a.brow_soften, own_hair=a.own_hair)
 
     run(a.out, hair, a.render_result or best_of > 1)
-    if best_of > 1:
+    if best_of > 1 and a.id not in OWN_HAIR:     # the own hairstyle is not up for comparison
         keep_best(a, run)
     if not a.no_check:
         from tools.fix_faces import post_check

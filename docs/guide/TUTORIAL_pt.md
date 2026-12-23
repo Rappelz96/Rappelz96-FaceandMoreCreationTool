@@ -151,3 +151,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 30. Novidades da versão 0.83
 
 - Com a opção FLAME, um sorriso ou uma boca aberta na foto é em parte retirado da forma da cabeça.
+
+## 31. Novidades na versão 0.84
+
+- Os jogadores são melhor reconhecidos pelo nome do ficheiro. A coluna de estado mostra resultados incertos ou ambíguos; faça duplo clique para escolher o jogador e o programa memoriza. Com «Penteado próprio do facepack» usa-se o penteado do rosto desse jogador, se for utilizável. Pode ser mais antigo do que a sua foto.

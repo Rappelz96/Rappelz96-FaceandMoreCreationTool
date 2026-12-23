@@ -151,3 +151,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 30. Noutăți în versiunea 0.83
 
 - Cu opțiunea FLAME, un zâmbet sau o gură deschisă din fotografie este eliminată parțial din forma capului.
+
+## 31. Noutăți în versiunea 0.84
+
+- Jucătorii sunt recunoscuți mai bine după numele fișierului. Coloana de stare arată rezultatele nesigure sau ambigue; dublu clic pentru a alege jucătorul, iar programul reține. Cu „Coafura proprie din facepack” se folosește coafura feței acelui jucător, dacă este utilizabilă. Poate fi mai veche decât fotografia ta.

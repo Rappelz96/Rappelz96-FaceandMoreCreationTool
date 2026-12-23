@@ -151,3 +151,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 30. Novità della versione 0.83
 
 - Con l’opzione FLAME, un sorriso o una bocca aperta nella foto vengono in parte tolti dalla forma della testa.
+
+## 31. Novità della versione 0.84
+
+- I giocatori vengono riconosciuti meglio dal nome del file. La colonna di stato segnala risultati incerti o ambigui; con un doppio clic scegli il giocatore e il programma lo ricorda. Con «Acconciatura del giocatore dal facepack» si usa l'acconciatura del suo volto, se utilizzabile. Può essere più vecchia della tua foto.

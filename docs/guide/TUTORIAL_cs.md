@@ -151,3 +151,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 30. Novinky ve verzi 0.83
 
 - S volbou FLAME se úsměv nebo otevřená ústa na fotce zčásti odstraní z tvaru hlavy.
+
+## 31. Novinky ve verzi 0.84
+
+- Hráči se z názvu souboru rozpoznávají lépe. Sloupec stavu ukazuje nejisté a nejednoznačné shody; dvojklikem hráče vyberete a program si to zapamatuje. S volbou „Vlastní účes z facepacku“ se použije účes z obličeje tohoto hráče, pokud je použitelný. Může být starší než vaše fotka.

@@ -151,3 +151,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 30. Nytt i version 0.83
 
 - Med FLAME-valet tas ett leende eller en öppen mun på fotot delvis bort från huvudformen.
+
+## 31. Nytt i version 0.84
+
+- Spelare känns igen bättre utifrån filnamnet. Statuskolumnen visar osäkra och tvetydiga träffar; dubbelklicka för att välja spelaren så kommer programmet ihåg det. Med „Egen frisyr från facepacket“ används frisyren från spelarens ansikte om den går att använda. Den kan vara äldre än ditt foto.

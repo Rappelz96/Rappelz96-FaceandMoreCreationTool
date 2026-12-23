@@ -151,3 +151,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 30. Naujovės 0.83 versijoje
 
 - Įjungus FLAME, šypsena ar pravira burna nuotraukoje iš dalies pašalinama iš galvos formos.
+
+## 31. Naujovės 0.84 versijoje
+
+- Žaidėjai geriau atpažįstami pagal failo pavadinimą. Būsenos stulpelis rodo neaiškius ir dviprasmiškus atitikmenis; dukart spustelėję pasirinkite žaidėją, programa tai įsimins. Su „Sava šukuosena iš facepack“ naudojama to žaidėjo veido šukuosena, jei ji tinkama. Ji gali būti senesnė už jūsų nuotrauką.

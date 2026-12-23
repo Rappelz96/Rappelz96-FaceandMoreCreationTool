@@ -151,3 +151,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 30. Jaunumi versijā 0.83
 
 - Ar FLAME opciju smaids vai atvērta mute fotoattēlā daļēji tiek izņemta no galvas formas.
+
+## 31. Jaunumi 0.84 versijā
+
+- Spēlētāji tiek labāk atpazīti pēc faila nosaukuma. Statusa kolonna rāda nedrošas un neviennozīmīgas atbilstības; ar dubultklikšķi izvēlieties spēlētāju, programma to atcerēsies. Ar „Paša frizūra no facepack“ tiek izmantota šī spēlētāja sejas frizūra, ja tā ir derīga. Tā var būt vecāka par jūsu foto.

@@ -151,3 +151,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 30. 0.83 sürümündeki yenilikler
 
 - FLAME seçeneğiyle fotoğraftaki gülümseme veya açık ağız baş şeklinden kısmen çıkarılır.
+
+## 31. 0.84 sürümündeki yenilikler
+
+- Oyuncular dosya adından daha iyi tanınır. Durum sütunu belirsiz ve birden çok sonucu gösterir; oyuncuyu seçmek için çift tıklayın, program bunu hatırlar. „Facepack'teki kendi saç stili“ ile o oyuncunun yüzündeki saç stili, kullanılabiliyorsa alınır. Fotoğrafınızdan daha eski olabilir.

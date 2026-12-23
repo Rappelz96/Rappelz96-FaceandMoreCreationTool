@@ -25,6 +25,7 @@ DEFAULTS = {
     'scalp_mode': 'auto',
     'donor_beard': 'auto',
     'recolour': True,
+    'own_hair': True,
     'reshape': True,
     'use_flame': True,
     'geometry_light': True,

@@ -151,3 +151,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 30. Uut versioonis 0.83
 
 - FLAME-i valikuga eemaldatakse fotol olev naeratus või avatud suu osaliselt pea kujust.
+
+## 31. Uut versioonis 0.84
+
+- Mängijad tuvastatakse failinimest paremini. Olekuveerg näitab ebakindlaid ja mitmetähenduslikke vasteid; topeltklõpsuga valid mängija ja programm jätab selle meelde. Valikuga „Oma soeng facepack'ist“ kasutatakse selle mängija näo soengut, kui see on kasutatav. See võib olla sinu fotost vanem.

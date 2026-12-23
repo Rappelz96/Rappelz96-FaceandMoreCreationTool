@@ -151,3 +151,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 30. Nieuw in versie 0.83
 
 - Met de FLAME-optie wordt een glimlach of open mond op de foto deels uit de hoofdvorm gehaald.
+
+## 31. Nieuw in versie 0.84
+
+- Spelers worden beter herkend aan de bestandsnaam. De statuskolom toont onzekere en dubbelzinnige treffers; dubbelklik om de speler te kiezen en het programma onthoudt dat. Met „Eigen kapsel uit het facepack“ wordt het kapsel van het gezicht van die speler gebruikt, als het bruikbaar is. Het kan ouder zijn dan je foto.
