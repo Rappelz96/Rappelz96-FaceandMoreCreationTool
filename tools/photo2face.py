@@ -37,6 +37,9 @@ GAME_FACES = [p for p in os.environ.get('FACEFORGE_FACES', '').split(os.pathsep)
 SMOOTHED_MAPS = ('face_nrm', 'face_srm')
 DEFAULT_OUT = os.path.join(os.path.expanduser('~'), 'Desktop', 'FaceForge-Ausgabe')
 HAIR_PREVIEW_COUNTS = (6, 24, 100)
+SKIN_REACH = 6.0          # shape matching: heads this much further in skin tone (Lab) than the closest one
+SKIN_PER_SHAPE = 8.0      # this many Lab units weigh like one standard deviation of shape
+BUSY_WEIGHT = 20.0        # tattoos, scars, painted stubble of the base skin
 
 
 def load_photo(path):
@@ -69,8 +72,9 @@ def find_base(base):
     raise SystemExit('Kopf nicht gefunden: ' + base)
 
 
-def auto_base(photo, pid, quiet=False):
-    """Base head for the photo from the face folders (skin tone, no beard)."""
+def auto_base(photo, pid, quiet=False, match='skin'):
+    """Base head for the photo from the face folders (no beard).  match 'skin': closest skin tone;
+    'shape': closest face proportions among the heads with a similar skin tone."""
     from faceforge import hairmatch
     ref = None
     for hid in ('196381', None):                  # reference head for the index' UV points
@@ -87,10 +91,14 @@ def auto_base(photo, pid, quiet=False):
     if not ref:
         raise SystemExit('Kein Kopf in den Gesichter-Ordnern gefunden')
     idx = _index(ref, quiet)
-    pf = hairmatch.photo_features(np.asarray(load_photo(photo)))
-    best = hairmatch.suggest_base(pf, idx, n=15, exclude=[os.path.join(r, pid) for r in GAME_FACES])
+    rgb = np.asarray(load_photo(photo))
+    pf = hairmatch.photo_features(rgb)
+    exclude = [os.path.join(r, pid) for r in GAME_FACES]
+    best = hairmatch.suggest_base(pf, idx, n=15, exclude=exclude)
+    if best and match == 'shape':
+        best = shape_order(rgb, ref, idx, hairmatch.suggest_base(pf, idx, n=len(idx['heads']), exclude=exclude), quiet)
     # among the close skin tones, the smoothest skin (no tattoos, scars)
-    if best:
+    elif best:
         near = [t for t in best if t[0] <= best[0][0] + 4.0]
         rest = [t for t in best if t not in near]
         scored = []
@@ -129,6 +137,36 @@ def auto_base(photo, pid, quiet=False):
                   f'weitere: {", ".join(os.path.basename(x) for x in alts[:6])})', flush=True)
         return d
     return ref
+
+
+def shape_order(rgb, ref, idx, candidates, quiet, keep=40):
+    """[(skin distance, folder)] reordered by face proportions (skin tone and smooth skin still count)."""
+    from faceforge import hairmatch, head_match, landmarks
+    from faceforge.reshape import expression_strength
+    marks = landmarks.detect(np.ascontiguousarray(rgb))
+    uvs, points = head_match.reference(ref)
+
+    def progress(i, total):
+        if not quiet:
+            print(f'@@INDEX {i}/{total}', flush=True)
+    population = head_match.build(list(idx['heads']), uvs, progress=progress)
+    photo = head_match.features(head_match.frontal(marks, points))
+    shape = head_match.distances(photo, population, expression_strength(marks))
+    near = [(t[0], t[1]) for t in candidates if t[0] <= candidates[0][0] + SKIN_REACH and t[1] in shape]
+    near.sort(key=lambda t: shape[t[1]] + t[0] / SKIN_PER_SHAPE)
+    scored = []
+    for dist, d in near[:keep]:
+        try:
+            tex = Ftex.read(os.path.join(d, 'sourceimages', '#windx11', SKIN_TEXTURE + '.ftex')).image()
+            busy = hairmatch.skin_busyness(tex, idx['ref_uv'])
+        except Exception:                                  # noqa: BLE001
+            continue
+        scored.append((shape[d] + dist / SKIN_PER_SHAPE + BUSY_WEIGHT * busy, dist, d))
+    scored.sort()
+    if scored and not quiet:
+        print(f'Gesichtsform: bester Kopf {os.path.basename(scored[0][2])} (Formabstand {shape[scored[0][2]]:.2f}, '
+              f'aus {len(near)} Köpfen mit ähnlichem Hautton)', flush=True)
+    return [(dist, d) for _, dist, d in scored] or candidates[:15]
 
 
 def _index(base_dir, quiet):
@@ -223,7 +261,7 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
     for dist, d, f in best:
         h = copy.deepcopy(head)
         try:
-            transplant_hair(h, d, ref_uv=idx['ref_uv'], no_beard=drop_beard(pf, donor_beard))
+            transplant_hair(h, d, ref_uv=idx['ref_uv'], **beard_options(pf, donor_beard))
             if undercut:                               # preview as built: sides shaved
                 from faceforge.hair import shave_sides
                 shave_sides(h, idx['ref_uv'])
@@ -305,7 +343,15 @@ def drop_beard(photo_feats, donor_beard):
     shows no full beard), 'no' (always out), 'yes' (always keep)."""
     if donor_beard in ('no', 'yes'):
         return donor_beard == 'no'
+    if 'full_beard' in photo_feats:       # moustache and chin beard are in the photo skin already
+        return not photo_feats['full_beard']
     return photo_feats['beard'] < BEARD_PHOTO_MAX
+
+
+def beard_options(photo_feats, donor_beard):
+    """Arguments for transplant_hair: a beard that is left out also goes when it hangs together with the hair."""
+    drop = drop_beard(photo_feats, donor_beard)
+    return {'no_beard': drop, 'connected_beard': drop}
 
 
 def fit_key(base_dir, img, fit_sides, use_flame=False):
@@ -419,7 +465,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         from faceforge.hairmatch import photo_features
         try:
             transplant_hair(head, hair_dir, debug=hr, ref_uv=ref_uv,
-                            no_beard=drop_beard(photo_features(img), 'yes' if beard_colour and donor_beard != 'no' else donor_beard))
+                            **beard_options(photo_features(img), 'yes' if beard_colour and donor_beard != 'no' else donor_beard))
         except HairError as ex:
             raise SystemExit(f'Haar-Spender nicht verwendbar: {ex}') from ex
         skin_base = donor_skin_texture(hair_dir, base_dir, head.face.model('hair_high.fmdl'), ref_uv)
@@ -813,6 +859,8 @@ def main():
                     help='Seitenfoto derselben Person (Kopf etwa 20-65 Grad gedreht), auch mehrmals')
     ap.add_argument('--base', required=True, help='Kopfordner oder ID eines Gesichts im Spielordner, '
                                                   'oder "auto": passender Hautton, ohne Bart')
+    ap.add_argument('--base-match', choices=('skin', 'shape'), default='skin',
+                    help='Mit --base auto: Basiskopf nach Hautton (skin) oder nach Gesichtsform (shape) wählen')
     ap.add_argument('--id', required=True, help='Spieler-ID für Ordner und Texturpfade')
     ap.add_argument('--out', default=DEFAULT_OUT)
     ap.add_argument('--name', default='', help='Spielername (nur für die Anzeige)')
@@ -854,7 +902,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     hair = a.hair if a.hair in (None, 'auto', 'buzz', 'tail', 'bald', 'undercut') else find_base(a.hair)
-    base = auto_base(a.photo, a.id) if a.base == 'auto' else find_base(a.base)
+    base = auto_base(a.photo, a.id, match=a.base_match) if a.base == 'auto' else find_base(a.base)
     best_of = a.best_of if hair == 'auto' else 1
 
     def run(out_root, hair_dir, render_result, beard=None):

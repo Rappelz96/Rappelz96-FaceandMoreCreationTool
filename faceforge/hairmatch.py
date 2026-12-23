@@ -139,6 +139,7 @@ HAIR_COLOURS = {'schwarz': (20, 18, 17), 'dunkelbraun': (45, 33, 25), 'braun': (
                 'hellblond': (215, 192, 145), 'rot': (135, 66, 34), 'grau': (140, 137, 132)}
 
 
+LONG_HAIR_TOP = 0.42      # hair this high above the forehead (face heights) is not a crop showing the scalp
 HAIR_SKIN_RATIO = 0.40   # dark hair is at most this bright (luminance) relative to the skin next to it
 
 
@@ -160,7 +161,8 @@ def texture_target(photo_feats, skin_rgb):
     f = dict(photo_feats)
     if f.get('skin') is None or skin_rgb is None:
         return np.asarray(f['colour'], np.float64)
-    f['colour'] = hair_below_skin(f['colour'], f['skin'])
+    if f.get('top', 0.0) < LONG_HAIR_TOP:          # longer hair covers the scalp: blond stays blond
+        f['colour'] = hair_below_skin(f['colour'], f['skin'])
     t = np.clip(np.asarray(f['colour']) / np.maximum(np.asarray(f['skin']), 1) * np.asarray(skin_rgb), 0, 255)
     # dark hair stays dark: next to a lighter skin texture the ratio would make
     # black hair on dark skin grey.  Never much lighter than the photo shows it.
@@ -216,6 +218,34 @@ def _frame(P):
     if np.dot(top - chin, ey) < 0:
         ey = -ey
     return top, ex, ey, H
+
+
+JAW_PATCHES = ((212, 216, 207, 192, 213, 138, 135, 169, 210), (432, 436, 427, 416, 433, 367, 364, 394, 430))
+JAW_DARK_SHARE = 0.15     # full beard: this much of the lower cheeks is dark ...
+JAW_GRAIN = 1.9           # ... and this much grainier than cheek and forehead (a shadow is smooth)
+
+
+def full_beard(rgb, L, hair, cheek_luma):
+    """Does the photo show a beard on the lower cheeks (not only moustache or chin)?"""
+    from PIL import Image as _Im, ImageFilter as _If
+    from .measures import CHEEKS, FOREHEAD
+    from .phototex import polygon_mask
+    size = hair.shape
+
+    def area(*patches):
+        return np.logical_or.reduce([polygon_mask(size, L[list(p), :2]) > 0.5 for p in patches])
+    jaw, smooth = area(*JAW_PATCHES), area(*CHEEKS, FOREHEAD)
+    if jaw.sum() < 30 or smooth.sum() < 30:
+        return False
+    if hair[jaw].mean() > 0.3:
+        return True
+    y = np.asarray(rgb[..., :3], np.float64) @ [0.299, 0.587, 0.114]
+    scale = 200.0 / max(float(np.linalg.norm(L[234, :2] - L[454, :2])), 1.0)     # same grain at every photo size
+    small = _Im.fromarray(y.astype(np.uint8)).resize((max(1, int(size[1] * scale)), max(1, int(size[0] * scale))))
+    fine = np.abs(np.asarray(small, np.float32) - np.asarray(small.filter(_If.GaussianBlur(2)), np.float32))
+    fine = np.asarray(_Im.fromarray(np.clip(fine * 8, 0, 255).astype(np.uint8)).resize(size[::-1]), np.float32)
+    grain = np.median(fine[jaw]) / max(float(np.median(fine[smooth])), 1.0)
+    return bool((y[jaw] < cheek_luma * 0.70).mean() > JAW_DARK_SHARE and grain > JAW_GRAIN)
 
 
 def photo_features(rgb, debug=None):
@@ -296,7 +326,8 @@ def photo_features(rgb, debug=None):
     f = {'colour': None if colour is None else [float(c) for c in colour],
          'skin': None if skin is None else [float(c) for c in skin],
          'top': top_h, 'side': side, 'beard': beard, 'stache': stache, 'tuft': tuft,
-         'beard_rgb': None if beard_rgb is None else [float(c) for c in beard_rgb]}
+         'beard_rgb': None if beard_rgb is None else [float(c) for c in beard_rgb],
+         'full_beard': full_beard(rgb, L, hair, ref_y)}
     if debug is not None:
         debug.update(seg=seg, landmarks=L, hair_pixels=int(hair.sum()))
     return f
