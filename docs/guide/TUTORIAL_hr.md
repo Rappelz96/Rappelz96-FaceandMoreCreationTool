@@ -168,3 +168,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 34. Novo u verziji 0.87
 
 - Mape liga: liga/momčad/fotografija. U pregledu možete zamijeniti fotografiju, a iz izvješća ponovno izraditi neuspjele. U 3D „Prije | Poslije“ prikazuje oba stanja, a bočna fotografija povlači se mišem.
+
+## 35. Novo u verziji 0.87.1
+
+- Razlozi provjere fotografije prikazuju se na vašem jeziku. Popis svjetla pokazuje „Vlastito svjetlo“, slika odabrana s „Druga fotografija“ pamti se uz lice, a popis tipki razlikuje okretanje i nagib.

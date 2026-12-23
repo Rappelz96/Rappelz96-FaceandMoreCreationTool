@@ -168,3 +168,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 34. Nieuw in versie 0.87
 
 - Competitiemappen: competitie/team/foto. In het voorbeeld kun je een foto vervangen en vanuit het rapport mislukte opnieuw bouwen. In 3D toont „Voor | Na” beide standen en de zijfoto versleep je met de muis.
+
+## 35. Nieuw in versie 0.87.1
+
+- De redenen van de fotocontrole verschijnen in jouw taal. De lichtlijst toont „Eigen licht”, een via „Andere foto” gekozen beeld wordt bij het gezicht onthouden en de toetsenlijst onderscheidt draaien en kantelen.

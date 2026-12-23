@@ -168,3 +168,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 34. Novedades de la versión 0.87
 
 - Carpetas de liga: liga/equipo/foto. En la vista previa puedes cambiar una foto y desde el informe volver a crear los fallidos. En 3D, «Antes | Después» muestra ambos estados y la foto lateral se arrastra con el ratón.
+
+## 35. Novedades de la versión 0.87.1
+
+- Los motivos de la comprobación de fotos aparecen en tu idioma. La lista de luces muestra «Luz propia», la foto elegida con «Otra foto» se recuerda con la cara y la lista de teclas distingue giro e inclinación.

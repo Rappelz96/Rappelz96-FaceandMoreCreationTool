@@ -168,3 +168,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 34. Novinky ve verzi 0.87
 
 - Složky lig: liga/tým/fotka. V náhledu lze vyměnit fotku a ze zprávy znovu sestavit neúspěšné. Ve 3D ukazuje „Před | Po“ oba stavy vedle sebe a boční fotku lze táhnout myší.
+
+## 35. Novinky ve verzi 0.87.1
+
+- Důvody kontroly fotky jsou ve vašem jazyce. Seznam světel ukazuje „Vlastní světlo“, fotka vybraná přes „Jiná fotka“ se u obličeje pamatuje a seznam kláves rozlišuje otočení a náklon.

@@ -168,3 +168,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 34. Jaunumi 0.87 versijā
 
 - Līgu mapes: līga/komanda/foto. Priekšskatījumā var nomainīt foto, bet no atskaites atkārtoti veidot neizdevušos. 3D „Pirms | Pēc“ rāda abus stāvokļus, un sānu foto var vilkt ar peli.
+
+## 35. Jaunumi 0.87.1 versijā
+
+- Foto pārbaudes iemesli redzami jūsu valodā. Gaismas sarakstā ir „Sava gaisma“, ar „Cits foto“ izvēlētais attēls tiek atcerēts pie sejas, un taustiņu saraksts atšķir pagriešanu un sasvēršanu.

@@ -247,3 +247,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 34. Neu in Version 0.87
 
 - Liga-Ordner: Liga/Team/Foto. In der Vorschau kannst du ein Foto tauschen, im Bericht Fehlgeschlagene neu bauen. Im 3D Workspace zeigt „Vorher | Nachher“ beide Stände nebeneinander, und das Seitenfoto lässt sich mit der Maus ziehen.
+
+## 35. Neu in Version 0.87.1
+
+- Die Gründe des Foto-Checks erscheinen in deiner Sprache. Die Lichtliste zeigt „Eigenes Licht“, ein über „Anderes Foto“ gewähltes Bild wird beim Gesicht gemerkt, und die Tastenliste unterscheidet Drehung und Neigung.

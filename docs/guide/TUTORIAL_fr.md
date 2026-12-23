@@ -168,3 +168,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 34. Nouveautés de la version 0.87
 
 - Dossiers de ligue : ligue/équipe/photo. Vous pouvez remplacer une photo dans l'aperçu et recréer les échecs depuis le rapport. En 3D, « Avant | Après » montre les deux états et la photo de côté se déplace à la souris.
+
+## 35. Nouveautés de la version 0.87.1
+
+- Les raisons du contrôle photo s'affichent dans votre langue. La liste d'éclairage indique « Lumière personnalisée », la photo choisie via « Autre photo » est mémorisée avec le visage et la liste des touches distingue rotation et inclinaison.

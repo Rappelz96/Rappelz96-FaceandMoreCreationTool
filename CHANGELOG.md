@@ -1,3 +1,11 @@
+# v0.87.1 — 2026-12-23
+
+## Improvements
+- The reasons of the photo check are shown in the program language (before: German or English).
+- The light list shows "Custom light" when the light was set with the sliders.
+- A photo chosen with "Other photo" in the 3D view is remembered with the face.
+- The key list names rotation and tilt instead of "Rotate" twice.
+
 # v0.87.0 — 2026-12-23
 
 ## New Features

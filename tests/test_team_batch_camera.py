@@ -13,6 +13,7 @@ from faceforge import team_batch as tb
 from faceforge import viewport_photo as vp
 from faceforge.camera_panel import light_angles, light_vector
 from faceforge.model_viewer import Camera
+from faceforge.photocheck import describe
 
 
 def touch(path):
@@ -177,6 +178,23 @@ class LeagueFolderTests(unittest.TestCase):
         self.assertEqual(tb.out_folder('o', 'Liga/Team', {}), os.path.join('o', 'Liga', 'Team'))
         self.assertEqual(tb.entry_for('Liga/Team', {})['name'], 'Team')
         self.assertEqual(tb.out_folder('o', '../Team', {}), os.path.join('o', 'Team'))
+
+
+class PolishTests(unittest.TestCase):
+    def test_photo_check_reasons_follow_the_language(self):
+        reasons = [('small_face', {'f': 160, 'g': 200})]
+        self.assertIn('160', describe(reasons, 'fr'))
+        self.assertNotEqual(describe(reasons, 'fr'), describe(reasons, 'en'))
+
+    def test_chosen_photo_survives_removing_the_side_photo(self):
+        with tempfile.TemporaryDirectory() as out:
+            face, picture = os.path.join(out, '9'), os.path.join(out, 'p.png')
+            touch(picture)
+            photo = vp.ViewportPhoto()
+            photo.set_photo(face, picture)
+            photo.set_side(face, dict(path=picture, yaw=90.0, pitch=0.0, size=70.0, x=0.0, y=0.0, tilt=0.0))
+            photo.set_side(face, None)
+            self.assertEqual(vp.ViewportPhoto().chosen_photo(face), picture)
 
 
 if __name__ == '__main__':

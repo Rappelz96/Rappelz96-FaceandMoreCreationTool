@@ -168,3 +168,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 34. Nytt i versjon 0.87
 
 - Ligamapper: liga/lag/bilde. I forhåndsvisningen kan du bytte et bilde, og fra rapporten bygge de mislykkede på nytt. I 3D viser „Før | Etter“ begge tilstander, og sidebildet kan dras med musen.
+
+## 35. Nytt i versjon 0.87.1
+
+- Begrunnelsene fra fotosjekken vises på ditt språk. Lyslisten viser „Eget lys“, bildet valgt med „Annet bilde“ huskes ved ansiktet, og tastelisten skiller mellom dreining og helling.

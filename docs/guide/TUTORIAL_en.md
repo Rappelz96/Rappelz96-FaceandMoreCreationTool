@@ -247,3 +247,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 34. New in version 0.87
 
 - League folders: league/team/photo. You can swap a photo in the preview and build failed faces again from the report. In the 3D workspace “Before | after” shows both states side by side, and the side photo can be dragged with the mouse.
+
+## 35. New in version 0.87.1
+
+- The reasons of the photo check appear in your language. The light list shows “Custom light”, a picture chosen with “Other photo” is remembered with the face, and the key list tells rotation and tilt apart.

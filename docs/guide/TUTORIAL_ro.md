@@ -168,3 +168,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 34. Noutăți în versiunea 0.87
 
 - Dosare de ligă: ligă/echipă/fotografie. În previzualizare poți schimba o fotografie, iar din raport poți recrea cele eșuate. În 3D „Înainte | După” arată ambele stări, iar fotografia laterală se trage cu mouse-ul.
+
+## 35. Noutăți în versiunea 0.87.1
+
+- Motivele verificării fotografiei apar în limba ta. Lista de lumini arată „Lumină proprie”, imaginea aleasă cu „Altă fotografie” este reținută la față, iar lista tastelor deosebește rotirea de înclinare.

@@ -168,3 +168,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 34. Uut versioonis 0.87
 
 - Liigakaustad: liiga/meeskond/foto. Eelvaates saab fotot vahetada ja aruandest ebaõnnestunud uuesti luua. 3D-s näitab „Enne | Pärast“ mõlemat seisu ja külgfotot saab hiirega lohistada.
+
+## 35. Uut versioonis 0.87.1
+
+- Foto kontrolli põhjused kuvatakse sinu keeles. Valguse loend näitab „Oma valgus“, nupuga „Muu foto“ valitud pilt jääb näo juurde meelde ja klahvide loend eristab pööramist ja kallutamist.

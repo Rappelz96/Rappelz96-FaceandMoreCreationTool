@@ -168,3 +168,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 34. Novinky vo verzii 0.87
 
 - Priečinky líg: liga/tím/fotka. V náhľade možno vymeniť fotku a zo správy znova zostaviť neúspešné. V 3D ukazuje „Pred | Po“ oba stavy a bočnú fotku možno ťahať myšou.
+
+## 35. Novinky vo verzii 0.87.1
+
+- Dôvody kontroly fotky sú vo vašom jazyku. Zoznam svetiel ukazuje „Vlastné svetlo“, fotka vybraná cez „Iná fotka“ sa pri tvári pamätá a zoznam klávesov rozlišuje otočenie a náklon.

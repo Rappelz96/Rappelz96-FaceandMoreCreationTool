@@ -21,23 +21,6 @@ MIN_SIDE = 300                           # shorter image side in px
 
 GOOD, OK, BAD = 'good', 'ok', 'bad'
 
-REASONS = {
-    'no_face': ('Kein Gesicht gefunden', 'No face found'),
-    'tiny_image': ('Bild zu klein ({w}×{h} px, mindestens {m} px)', 'Image too small ({w}×{h} px, at least {m} px)'),
-    'small_face': ('Gesicht klein ({f} px hoch, gut ab {g} px)', 'Face small ({f} px high, good from {g} px)'),
-    'tiny_face': ('Gesicht zu klein ({f} px hoch, mindestens {m} px)', 'Face too small ({f} px high, at least {m} px)'),
-    'turned': ('Kopf zur Seite gedreht', 'Head turned to the side'),
-    'turned_much': ('Kopf stark gedreht, Foto von vorn nehmen', 'Head turned a lot, use a frontal photo'),
-    'tilted': ('Kopf schief ({a:.0f}°)', 'Head tilted ({a:.0f}°)'),
-    'expression': ('Mund offen oder breites Lächeln (besser ein neutrales Gesicht)',
-                   'Open mouth or broad smile (a neutral face is better)'),
-    'blurry': ('Unscharf', 'Blurry'),
-    'dark': ('Zu dunkel', 'Too dark'),
-    'bright': ('Überbelichtet', 'Overexposed'),
-    'shadow': ('Harte Schatten auf einer Gesichtshälfte (werden zu Flecken)',
-               'Hard shadow on one side of the face (turns into patches)'),
-}
-
 
 def check(rgb, mini=False):
     """rgb (H, W, 3) uint8 -> (grade, [(reason key, values)], numbers)."""
@@ -134,7 +117,7 @@ def _grade(issues):
 
 
 def describe(reasons, lang='de'):
-    i = 0 if lang == 'de' else 1
-    return '; '.join(REASONS[k][i].format(**v) for k, v in reasons)
-
-
+    """The reasons as one line in the program language (texts.py pc_<key> and lang/<code>.json)."""
+    from .language import lang_text
+    from .texts import T
+    return '; '.join(lang_text(lang, 'pc_' + key, T).format(**values) for key, values in reasons)

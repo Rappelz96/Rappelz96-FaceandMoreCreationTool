@@ -2,7 +2,11 @@
 
 Version **0.83.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.87.0
+## Neu in V 0.87.1
+
+- Foto-Check in allen Sprachen und kleine Verbesserungen im 3D Workspace.
+
+## V 0.87.0
 
 - Liga-Ordner, Fototausch in der Vorschau, Fehlgeschlagene neu bauen.
 - 3D Workspace: Vorher | Nachher, Seitenfoto mit der Maus. Details: Release-Notes-v0.87.0.md.

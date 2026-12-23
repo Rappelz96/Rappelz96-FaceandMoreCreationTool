@@ -168,3 +168,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 34. Nytt i version 0.87
 
 - Ligamappar: liga/lag/foto. I förhandsvisningen kan du byta ett foto och från rapporten bygga de misslyckade igen. I 3D visar ”Före | Efter” båda lägena, och sidofotot kan dras med musen.
+
+## 35. Nytt i version 0.87.1
+
+- Fotokontrollens orsaker visas på ditt språk. Ljuslistan visar ”Eget ljus”, bilden som valts med ”Annat foto” sparas med ansiktet och tangentlistan skiljer på vridning och lutning.

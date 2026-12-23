@@ -168,3 +168,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 34. Naujovės 0.87 versijoje
 
 - Lygų aplankai: lyga/komanda/nuotrauka. Peržiūroje galite pakeisti nuotrauką, o iš ataskaitos iš naujo sukurti nepavykusius. 3D „Prieš | Po“ rodo abi būsenas, o šoninę nuotrauką galima vilkti pele.
+
+## 35. Naujovės 0.87.1 versijoje
+
+- Nuotraukos patikros priežastys rodomos jūsų kalba. Šviesos sąraše matyti „Sava šviesa“, per „Kita nuotrauka“ pasirinktas vaizdas įsimenamas prie veido, o klavišų sąraše atskirti pasukimas ir pakreipimas.

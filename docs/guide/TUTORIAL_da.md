@@ -168,3 +168,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 34. Nyt i version 0.87
 
 - Ligamapper: liga/hold/foto. I forhåndsvisningen kan du skifte et foto, og fra rapporten kan du bygge de mislykkede igen. I 3D viser „Før | Efter“ begge tilstande, og sidefotoet kan trækkes med musen.
+
+## 35. Nyt i version 0.87.1
+
+- Fotokontrollens begrundelser vises på dit sprog. Lyslisten viser „Eget lys“, et billede valgt med „Andet foto“ huskes ved ansigtet, og tastlisten skelner mellem drejning og hældning.

@@ -181,7 +181,7 @@ class Workspace:
         self.parts = self.make_list(left)
         self.parts.bind('<<ListboxSelect>>', self.texture_preview)
         ttk.Label(left, text=self.t('3d_light'), style='Panel.TLabel').pack(pady=5)
-        light = ttk.Combobox(left, state='readonly', values=[self.t('3d_' + key)
+        light = self.light_box = ttk.Combobox(left, state='readonly', values=[self.t('3d_' + key)
                                                             for key in ('front', 'left', 'right', 'top')])
         light.current(0)
         light.pack(fill='x')
@@ -1085,6 +1085,7 @@ class Workspace:
     def set_light(self, direction):
         """Light from any direction; it shows in the material view, so that view is switched on."""
         self.light_dir = direction
+        self.light_box.set(self.t('light_custom'))
         if self.mode != 'material':
             self.mode_box.set(next(label for label, key in self.modes.items() if key == 'material'))
             self.change_mode('material')

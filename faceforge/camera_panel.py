@@ -15,8 +15,8 @@ VIEW_NAMES = ('3d_front', '3d_back', '3d_left', '3d_right', '3d_top', '3d_bottom
 
 # (label shown, text key of the meaning, Tk key symbols, action)
 KEYS = (
-    ('← →', 'cam_rotate', ('Left', 'Right'), ('yaw', -TURN, TURN)),
-    ('↑ ↓', 'cam_rotate', ('Up', 'Down'), ('pitch', -TURN, TURN)),
+    ('← →', 'cam_yaw', ('Left', 'Right'), ('yaw', -TURN, TURN)),
+    ('↑ ↓', 'cam_pitch', ('Up', 'Down'), ('pitch', -TURN, TURN)),
     ('Shift + ← → ↑ ↓', 'cam_pan', ('Shift-Left', 'Shift-Right', 'Shift-Up', 'Shift-Down'), ('pan',)),
     ('+ −', 'cam_zoom', ('plus', 'minus', 'KP_Add', 'KP_Subtract'), ('zoom',)),
     ('1 – 8', 'cam_views', tuple(f'Key-{n}' for n in range(1, 9)), ('view',)),
@@ -235,7 +235,7 @@ class CameraPanel(ttk.Frame):
         path = filedialog.askopenfilename(parent=self.ws.win, filetypes=[
             ('Fotos / photos', '*.jpg *.jpeg *.png *.webp *.bmp'), ('*', '*')])
         if path:
-            self.ws.photo.chosen[str(self.ws.folder)] = path
+            self.ws.photo.set_photo(self.ws.folder, path)
             if not self.ws.photo.active:
                 self.corner.set(True)
                 self.ws.photo.corner = True
@@ -328,7 +328,7 @@ class CameraPanel(ttk.Frame):
     def meaning(self, key):
         if key == 'cam_views':
             return ', '.join([self.ws.t(name) for name in VIEW_NAMES] + ['¾ ←', '¾ →'])
-        return self.ws.t(key)
+        return self.ws.t(key).split(' (')[0]          # "Rotation (°)" without the unit
 
     def apply(self, field, source):
         value = self.number(source)

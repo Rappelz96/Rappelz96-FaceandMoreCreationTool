@@ -168,3 +168,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 34. Uutta versiossa 0.87
 
 - Liigakansiot: liiga/joukkue/kuva. Esikatselussa voit vaihtaa kuvan ja raportista luoda epäonnistuneet uudelleen. 3D:ssä ”Ennen | Jälkeen” näyttää molemmat tilat, ja sivukuvaa voi vetää hiirellä.
+
+## 35. Uutta versiossa 0.87.1
+
+- Kuvantarkistuksen syyt näkyvät omalla kielelläsi. Valolista näyttää ”Oma valo”, ”Toinen kuva” -valinta muistetaan kasvojen yhteydessä ja näppäinluettelo erottaa kierron ja kallistuksen.

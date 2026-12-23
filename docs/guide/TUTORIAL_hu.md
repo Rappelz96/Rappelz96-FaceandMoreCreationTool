@@ -168,3 +168,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 34. A 0.87-es verzió újdonságai
 
 - Ligamappák: liga/csapat/fotó. Az előnézetben fotót cserélhetsz, a jelentésből újraépítheted a sikerteleneket. 3D-ben az „Előtte | Utána” mindkét állapotot mutatja, az oldalfotó egérrel húzható.
+
+## 35. A 0.87.1-es verzió újdonságai
+
+- A fotóellenőrzés indokai a saját nyelveden jelennek meg. A fénylista „Egyéni fény” feliratot mutat, a „Másik fotó” képét az arc megjegyzi, a billentyűlista pedig külön jelzi a forgatást és a döntést.

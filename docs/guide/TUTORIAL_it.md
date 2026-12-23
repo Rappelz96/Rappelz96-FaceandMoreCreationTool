@@ -168,3 +168,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 34. Novità della versione 0.87
 
 - Cartelle per campionato: campionato/squadra/foto. Nell'anteprima puoi sostituire una foto e dal rapporto ricreare i falliti. In 3D «Prima | Dopo» mostra entrambi gli stati e la foto laterale si trascina con il mouse.
+
+## 35. Novità della versione 0.87.1
+
+- I motivi del controllo foto compaiono nella tua lingua. L'elenco luci mostra «Luce personale», la foto scelta con «Altra foto» viene ricordata con il volto e l'elenco tasti distingue rotazione e inclinazione.

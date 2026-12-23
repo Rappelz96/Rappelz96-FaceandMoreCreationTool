@@ -168,3 +168,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 34. Nowości w wersji 0.87
 
 - Foldery lig: liga/drużyna/zdjęcie. W podglądzie można wymienić zdjęcie, a z raportu zbudować ponownie nieudane. W 3D „Przed | Po” pokazuje oba stany, a zdjęcie z boku przeciąga się myszą.
+
+## 35. Nowości w wersji 0.87.1
+
+- Powody kontroli zdjęcia są w twoim języku. Lista świateł pokazuje „Własne światło”, zdjęcie wybrane przez „Inne zdjęcie” jest zapamiętywane przy twarzy, a lista klawiszy rozróżnia obrót i pochylenie.

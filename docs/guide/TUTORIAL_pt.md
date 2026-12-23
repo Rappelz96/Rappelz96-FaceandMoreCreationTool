@@ -168,3 +168,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 34. Novidades na versão 0.87
 
 - Pastas de liga: liga/equipa/foto. Na pré-visualização pode trocar uma foto e no relatório criar de novo os falhados. Em 3D, «Antes | Depois» mostra os dois estados e a foto lateral arrasta-se com o rato.
+
+## 35. Novidades na versão 0.87.1
+
+- Os motivos da verificação de fotos aparecem no seu idioma. A lista de luz mostra «Luz própria», a foto escolhida em «Outra foto» fica guardada com o rosto e a lista de teclas distingue rotação e inclinação.

@@ -168,3 +168,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 34. 0.87 sürümündeki yenilikler
 
 - Lig klasörleri: lig/takım/fotoğraf. Önizlemede fotoğraf değiştirebilir, rapordan başarısızları yeniden oluşturabilirsiniz. 3B'de „Önce | Sonra“ iki durumu gösterir, yan fotoğraf fareyle sürüklenir.
+
+## 35. 0.87.1 sürümündeki yenilikler
+
+- Fotoğraf kontrolünün nedenleri kendi dilinizde görünür. Işık listesi „Özel ışık“ gösterir, „Başka fotoğraf“ ile seçilen resim yüzle birlikte hatırlanır ve tuş listesi döndürme ile eğmeyi ayırır.

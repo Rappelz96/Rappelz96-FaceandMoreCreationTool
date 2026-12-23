@@ -168,3 +168,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 34. Novosti v različici 0.87
 
 - Mape lig: liga/ekipa/fotografija. V predogledu lahko zamenjate fotografijo, iz poročila pa znova izdelate neuspešne. V 3D „Prej | Potem“ pokaže obe stanji, stransko fotografijo pa vlečete z miško.
+
+## 35. Novosti v različici 0.87.1
+
+- Razlogi preverjanja fotografije se prikažejo v vašem jeziku. Seznam luči pokaže „Lastna svetloba“, slika, izbrana z „Druga fotografija“, se zapomni pri obrazu, seznam tipk pa loči vrtenje in nagib.
