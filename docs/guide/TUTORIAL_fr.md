@@ -99,3 +99,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Automatique : les mèches peintes sur le front de la tête de base sont supprimées. Le blond clair est mesuré sur la partie claire des cheveux.
 - **Vérifier la qualité** (Face Editor): indique si les fichiers sont complets, ce qui diffère de la photo et ce que vous pouvez faire. Il ne confirme pas l'apparence en jeu.
 - La fenêtre des variantes affiche d'abord votre photo pour comparer.
+
+## 19. Nouveautés de la version 0.72
+
+- Choix de la coiffure : les donneurs avec des tresses ou des mèches pendantes sont écartés si votre photo n'en montre pas.

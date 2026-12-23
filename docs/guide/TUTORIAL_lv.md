@@ -99,3 +99,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Automātiski: uz pamata galvas pieres uzzīmētās matu šķipsnas tiek noņemtas. Gaišu blondu krāsu mēra matu gaišajā daļā.
 - **Pārbaudīt kvalitāti** (Face Editor): parāda, vai faili ir pilnīgi, kas atšķiras no foto un ko varat darīt. Tas neapstiprina izskatu spēlē.
 - Variantu logā vispirms redzams jūsu foto salīdzināšanai.
+
+## 19. Jaunumi versijā 0.72
+
+- Frizūras izvēle: donori ar nokarenām bizēm vai šķipsnām tiek izlaisti, ja jūsu foto to nav.

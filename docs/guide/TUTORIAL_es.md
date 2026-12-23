@@ -99,3 +99,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Automático: se eliminan los mechones pintados en la frente de la cabeza base. El rubio claro se mide en la parte clara del pelo.
 - **Comprobar calidad** (Face Editor): muestra si los archivos están completos, qué difiere de la foto y qué puedes hacer. No confirma el aspecto en el juego.
 - La ventana de variantes muestra primero tu foto para comparar.
+
+## 19. Novedades de la versión 0.72
+
+- Elección de peinado: se descartan los donantes con trenzas o mechones colgantes cuando tu foto no los muestra.

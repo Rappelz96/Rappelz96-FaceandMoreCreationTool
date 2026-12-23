@@ -99,3 +99,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Automatico: le ciocche dipinte sulla fronte della testa base vengono rimosse. Il biondo chiaro è misurato sulla parte chiara dei capelli.
 - **Controlla qualità** (Face Editor): mostra se i file sono completi, cosa differisce dalla foto e cosa puoi fare. Non conferma l'aspetto nel gioco.
 - La finestra delle varianti mostra per prima la tua foto per il confronto.
+
+## 19. Novità della versione 0.72
+
+- Scelta dell’acconciatura: i donatori con trecce o ciocche pendenti vengono esclusi se la tua foto non ne mostra.

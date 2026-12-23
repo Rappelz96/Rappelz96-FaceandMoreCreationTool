@@ -99,3 +99,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Automatisk: hårtotter malet på basishovedets pande fjernes. Lys blond måles fra den lyse del af håret.
 - **Tjek kvaliteten** (Face Editor): viser, om filerne er komplette, hvad der afviger fra fotoet, og hvad du kan gøre. Det bekræfter ikke udseendet i spillet.
 - Variantvinduet viser først dit foto til sammenligning.
+
+## 19. Nyt i version 0.72
+
+- Valg af frisure: donorer med hængende fletninger eller totter sorteres fra, når dit foto ikke viser nogen.

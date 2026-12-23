@@ -1,3 +1,8 @@
+# v0.72.0
+
+- Neu: Die Frisurwahl sortiert Spender mit herabhängenden Zöpfen oder Strähnen aus, wenn das Foto keine zeigt. Nicht im Spiel geprüft.
+- New: the hairstyle choice leaves out donors with hanging braids or strands when the photo shows none. Not verified in game.
+
 # v0.71.0
 
 - Neu: Gemalte Haarsträhnen auf der Stirn des Basiskopfes werden entfernt, helles Blond wird aus dem hellen Haarteil gemessen, Knopf „Qualität prüfen“ im Face-Editor, Foto als Vergleich im Varianten-Fenster, Tutorial-Kapitel 18 (27 Sprachen). Nicht im Spiel geprüft.

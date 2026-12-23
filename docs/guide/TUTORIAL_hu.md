@@ -99,3 +99,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - Automatikus: az alapfej homlokára festett hajtincsek eltűnnek. A világos szőkét a haj világos részéből méri.
 - **Minőség ellenőrzése** (Face Editor): megmutatja, teljesek-e a fájlok, mi tér el a fotótól, és mit tehet. A játékbeli megjelenést nem igazolja.
 - A változatok ablaka elsőként a fotóját mutatja összehasonlításhoz.
+
+## 19. Újdonságok a 0.72-es verzióban
+
+- Frizuraválasztás: a lelógó fonatos vagy tincses donorok kimaradnak, ha a fotóján nincs ilyen.

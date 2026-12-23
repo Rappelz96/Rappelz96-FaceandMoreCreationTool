@@ -178,3 +178,7 @@ Please report feedback and bugs as an issue on GitHub.
 - Automatic: hair strands painted on the base head's forehead are removed. Light blond is measured from the light part of the hair.
 - **Check quality** (Face Editor): shows whether the files are complete, what differs from the photo and what you can do. It does not confirm the look in the game.
 - The variants window shows your photo first for comparison.
+
+## 19. New in version 0.72
+
+- Hairstyle choice: donors with hanging braids or strands are left out when your photo shows none.

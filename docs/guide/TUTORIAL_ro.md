@@ -99,3 +99,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Automat: șuvițele pictate pe fruntea capului de bază sunt eliminate. Blondul deschis este măsurat din partea deschisă a părului.
 - **Verifică calitatea** (Face Editor): arată dacă fișierele sunt complete, ce diferă de fotografie și ce puteți face. Nu confirmă aspectul în joc.
 - Fereastra variantelor arată mai întâi fotografia dvs. pentru comparație.
+
+## 19. Noutăți în versiunea 0.72
+
+- Alegerea coafurii: donatorii cu codițe sau șuvițe atârnate sunt excluși când fotografia dvs. nu are.

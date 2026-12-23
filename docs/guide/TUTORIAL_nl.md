@@ -99,3 +99,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Automatisch: haarslierten die op het voorhoofd van het basishoofd zijn geschilderd, worden verwijderd. Lichtblond wordt gemeten in het lichte deel van het haar.
 - **Kwaliteit controleren** (Face Editor): toont of de bestanden compleet zijn, wat afwijkt van de foto en wat je kunt doen. Het bevestigt niet het uiterlijk in het spel.
 - Het variantenvenster toont eerst je foto ter vergelijking.
+
+## 19. Nieuw in versie 0.72
+
+- Kapselkeuze: donors met hangende vlechten of slierten vallen af wanneer je foto die niet toont.

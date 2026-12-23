@@ -99,3 +99,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Automaatne: baaspea otsmikule maalitud juuksesalgud eemaldatakse. Heledat blondi mõõdetakse juuste heledast osast.
 - **Kontrolli kvaliteeti** (Face Editor): näitab, kas failid on täielikud, mis erineb fotost ja mida saad teha. See ei kinnita välimust mängus.
 - Variantide aken näitab võrdluseks esimesena sinu fotot.
+
+## 19. Uut versioonis 0.72
+
+- Soengu valik: rippuvate patside või salkudega doonorid jäetakse välja, kui sinu fotol neid pole.

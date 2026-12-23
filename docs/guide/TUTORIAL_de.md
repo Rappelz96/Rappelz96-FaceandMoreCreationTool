@@ -178,3 +178,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - Automatisch: Haarsträhnen, die auf der Stirn des Basiskopfes gemalt sind, werden entfernt. Helles Blond wird aus dem hellen Haarteil gemessen.
 - **Qualität prüfen** (Face Editor): zeigt, ob die Dateien vollständig sind, was vom Foto abweicht und was du tun kannst. Es bestätigt nicht das Aussehen im Spiel.
 - Das Varianten-Fenster zeigt zuerst dein Foto zum Vergleich.
+
+## 19. Neu in Version 0.72
+
+- Frisurwahl: Spender mit herabhängenden Zöpfen oder Strähnen werden aussortiert, wenn dein Foto keine zeigt.

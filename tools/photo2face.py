@@ -233,6 +233,21 @@ def hair_mismatch(pf, f, overlap=None, best_overlap=None, recolour=True):
     return None
 
 
+def loose_hair(head, shot, photo_debug):
+    """Why this donor does not fit when its hair hangs where the photo has none; None when it fits or cannot be
+    measured."""
+    from faceforge import landmarks, measures
+    try:
+        marks = landmarks.detect(np.ascontiguousarray(shot['image']))
+        if marks is None:
+            return None
+        alpha = head.front_hair_mask(shot['image'].shape[0], shot['frame'])
+        share = measures.hanging_hair(photo_debug['seg'], photo_debug['landmarks'], alpha, marks)
+    except Exception:                                     # noqa: BLE001 (no model: keep the donor)
+        return None
+    return 'loose hair hangs below the nose, the photo shows none' if share > measures.HANGING_LIMIT else None
+
+
 def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, buzz=False, colour=None,
               tail=False, donor_beard='auto', undercut=False, geometry_light=False, render_hair=False):
     """Rank up to n compatible donor heads; save a scrollable preview sheet
@@ -273,10 +288,13 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
             texs = {SKIN_TEXTURE: skin_tex}
             if recolour:
                 texs.update(hair_colour(img, d, skin_tex, idx, colour, photo_feats=pf, donor_feats=f)[0])
-            im = Image.fromarray(h.render(320, hair_layers=8, textures=texs)['image'])
+            shot = h.render(320, hair_layers=8, textures=texs)
+            im = Image.fromarray(shot['image'])
             if has_hair_band(im, pf):
                 raise ValueError('white band in the hair (hair band / cap) does not match the photo')
             why = hair_mismatch(pf, f, overlaps.get(d), best_overlap, recolour) if strict else None
+            if strict and why is None:
+                why = loose_hair(h, shot, photo_debug)
         except Exception as ex:
             if len(rejected) < 3:
                 rejected.append(f'{os.path.basename(d)}: {ex}')

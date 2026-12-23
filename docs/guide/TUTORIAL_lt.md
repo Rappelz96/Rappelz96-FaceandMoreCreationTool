@@ -99,3 +99,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Automatiškai: ant bazinės galvos kaktos nupieštos plaukų sruogos pašalinamos. Šviesi blondinė spalva matuojama šviesiojoje plaukų dalyje.
 - **Tikrinti kokybę** (Face Editor): parodo, ar failai pilni, kas skiriasi nuo nuotraukos ir ką galite padaryti. Išvaizdos žaidime nepatvirtina.
 - Variantų lange pirmiausia rodoma jūsų nuotrauka palyginimui.
+
+## 19. Naujienos 0.72 versijoje
+
+- Šukuosenos parinkimas: donorai su nukarusiomis kasytėmis ar sruogomis atmetami, jei nuotraukoje jų nėra.

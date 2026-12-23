@@ -99,3 +99,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Automatycznie: kosmyki namalowane na czole głowy bazowej są usuwane. Jasny blond jest mierzony na jasnej części włosów.
 - **Sprawdź jakość** (Face Editor): pokazuje, czy pliki są kompletne, co różni się od zdjęcia i co można zrobić. Nie potwierdza wyglądu w grze.
 - Okno wariantów pokazuje najpierw twoje zdjęcie do porównania.
+
+## 19. Nowości w wersji 0.72
+
+- Wybór fryzury: dawcy ze zwisającymi warkoczykami lub kosmykami są pomijani, gdy na zdjęciu ich nie ma.

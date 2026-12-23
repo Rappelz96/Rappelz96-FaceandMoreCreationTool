@@ -99,3 +99,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Automaticky: prameny vlasů namalované na čele základní hlavy se odstraní. Světlá blond se měří ze světlé části vlasů.
 - **Zkontrolovat kvalitu** (Face Editor): ukáže, zda jsou soubory úplné, co se liší od fotky a co můžete udělat. Nepotvrzuje vzhled ve hře.
 - Okno variant zobrazuje jako první vaši fotku pro porovnání.
+
+## 19. Novinky ve verzi 0.72
+
+- Výběr účesu: dárci s visícími copánky nebo prameny se vyřadí, pokud na vaší fotce žádné nejsou.

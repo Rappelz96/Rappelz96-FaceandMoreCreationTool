@@ -99,3 +99,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Otomatik: temel kafanın alnına boyanmış saç telleri kaldırılır. Açık sarı, saçın açık kısmından ölçülür.
 - **Kaliteyi denetle** (Face Editor): dosyaların eksiksiz olup olmadığını, fotoğraftan neyin farklı olduğunu ve ne yapabileceğinizi gösterir. Oyundaki görünümü doğrulamaz.
 - Varyant penceresi karşılaştırma için önce fotoğrafınızı gösterir.
+
+## 19. 0.72 sürümündeki yenilikler
+
+- Saç modeli seçimi: fotoğrafınızda yoksa, sarkan örgü veya tutamları olan vericiler elenir.

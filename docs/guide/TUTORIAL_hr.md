@@ -99,3 +99,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Automatski: pramenovi naslikani na čelu osnovne glave uklanjaju se. Svijetloplava boja mjeri se na svijetlom dijelu kose.
 - **Provjeri kvalitetu** (Face Editor): pokazuje jesu li datoteke potpune, što odstupa od fotografije i što možete učiniti. Ne potvrđuje izgled u igri.
 - Prozor varijanti najprije prikazuje vašu fotografiju za usporedbu.
+
+## 19. Novo u verziji 0.72
+
+- Odabir frizure: donori s visećim pletenicama ili pramenovima izostavljaju se kada ih na vašoj fotografiji nema.

@@ -99,3 +99,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Automatisk: hårstrå malt på pannen til basishodet fjernes. Lys blond måles fra den lyse delen av håret.
 - **Sjekk kvaliteten** (Face Editor): viser om filene er komplette, hva som avviker fra bildet og hva du kan gjøre. Det bekrefter ikke utseendet i spillet.
 - Variantvinduet viser bildet ditt først til sammenligning.
+
+## 19. Nytt i versjon 0.72
+
+- Valg av frisyre: donorer med hengende fletter eller hårstrå utelates når bildet ditt ikke viser noen.

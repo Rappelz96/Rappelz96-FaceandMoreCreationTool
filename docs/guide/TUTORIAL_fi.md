@@ -99,3 +99,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Automaattisesti: peruspään otsaan maalatut hiussuortuvat poistetaan. Vaalea blondi mitataan hiusten vaaleasta osasta.
 - **Tarkista laatu** (Face Editor): näyttää, ovatko tiedostot täydelliset, mikä poikkeaa kuvasta ja mitä voit tehdä. Se ei vahvista ulkonäköä pelissä.
 - Versioikkuna näyttää ensin kuvasi vertailua varten.
+
+## 19. Uutta versiossa 0.72
+
+- Kampauksen valinta: luovuttajat, joilla on riippuvia lettejä tai suortuvia, jätetään pois, jos kuvassasi niitä ei ole.

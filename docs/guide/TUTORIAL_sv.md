@@ -99,3 +99,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Automatiskt: hårslingor målade på bashuvudets panna tas bort. Ljust blont mäts i den ljusa delen av håret.
 - **Kontrollera kvaliteten** (Face Editor): visar om filerna är kompletta, vad som avviker från fotot och vad du kan göra. Det bekräftar inte utseendet i spelet.
 - Variantfönstret visar först ditt foto som jämförelse.
+
+## 19. Nytt i version 0.72
+
+- Val av frisyr: donatorer med hängande flätor eller slingor väljs bort när ditt foto inte visar några.

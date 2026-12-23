@@ -99,3 +99,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - Automático: as madeixas pintadas na testa da cabeça base são removidas. O louro claro é medido na parte clara do cabelo.
 - **Verificar qualidade** (Face Editor): mostra se os ficheiros estão completos, o que difere da foto e o que pode fazer. Não confirma o aspeto no jogo.
 - A janela de variantes mostra primeiro a sua foto para comparação.
+
+## 19. Novidades da versão 0.72
+
+- Escolha do penteado: os dadores com tranças ou madeixas pendentes são excluídos quando a sua foto não as mostra.

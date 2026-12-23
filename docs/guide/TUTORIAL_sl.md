@@ -99,3 +99,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Samodejno: prameni, naslikani na čelu osnovne glave, se odstranijo. Svetlo blond se meri na svetlem delu las.
 - **Preveri kakovost** (Face Editor): pokaže, ali so datoteke popolne, kaj odstopa od fotografije in kaj lahko storite. Videza v igri ne potrjuje.
 - Okno različic najprej prikaže vašo fotografijo za primerjavo.
+
+## 19. Novo v različici 0.72
+
+- Izbira pričeske: darovalci z visečimi kitkami ali prameni se izločijo, kadar jih na vaši fotografiji ni.

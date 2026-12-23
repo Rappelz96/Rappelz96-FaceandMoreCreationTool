@@ -99,3 +99,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Automaticky: pramene vlasov namaľované na čele základnej hlavy sa odstránia. Svetlá blond sa meria zo svetlej časti vlasov.
 - **Skontrolovať kvalitu** (Face Editor): ukáže, či sú súbory úplné, čo sa líši od fotky a čo môžete urobiť. Nepotvrdzuje vzhľad v hre.
 - Okno variantov zobrazuje ako prvú vašu fotku na porovnanie.
+
+## 19. Novinky vo verzii 0.72
+
+- Výber účesu: darcovia s visiacimi vrkočmi alebo prameňmi sa vyradia, ak na vašej fotke žiadne nie sú.

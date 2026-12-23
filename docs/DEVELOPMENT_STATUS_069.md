@@ -128,3 +128,8 @@ two texture atlases. Not done: it needs format work that cannot be verified with
 - TESTED: „Qualität prüfen“ (`quality.face_check`), Foto als Vergleich im Varianten-Fenster.
 - PLANNED: Haarreste aus der Spender-Geometrie erkennen (foto3, hängende Zöpfe); Naht zwischen Stirn und Kopfhaut; Augenpartie.
 - IN-GAME NOT VERIFIED.
+
+## 0.72.0
+
+- TESTED: Frisuren-Spender mit herabhaengendem Haar aussortieren (`photo2face.loose_hair`, `measures.hanging_hair`, Schwelle 0.002).
+- IN-GAME NOT VERIFIED.
