@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.79.0'
+VERSION = '0.80.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -1133,6 +1133,8 @@ class App:
         win.transient(self.root)
         from faceforge.ui_style import fit_geometry
         fit_geometry(win, 760, 620)
+        from faceforge.window_memory import remember
+        remember(win, 'help')
         body = ttk.Frame(win, padding=18)
         body.pack(fill='both', expand=True)
         ttk.Label(body, text=self.t('help_title'), style='HeadSub.TLabel').pack(anchor='w', pady=(0, 10))
@@ -1299,6 +1301,8 @@ class App:
         win.title(self.t('audit_title'))
         from faceforge.ui_style import fit_geometry
         fit_geometry(win, 860, 560)
+        from faceforge.window_memory import remember
+        remember(win, 'face_audit')
         win.transient(self.root)
         body = ttk.Frame(win, padding=12)
         body.pack(fill='both', expand=True)
@@ -2429,6 +2433,8 @@ class App:
             messagebox.showerror(APP_NAME, self.t('ed_preview_error'), parent=self.root)
             return
         dlg = self._face_editor = tk.Toplevel(self.root)
+        from faceforge.window_memory import remember
+        remember(dlg, 'face_editor', size=False)
         dlg.title(self.t('touch_title', id=r['id'], name=r['name']))
         from faceforge.ui_style import apply_window_size
         W, H = apply_window_size(dlg, self.cfg.get('editor_size', 'auto'), center=True)
@@ -3502,6 +3508,8 @@ class App:
                   justify='left').pack(anchor='w', pady=(10, 0))
         win.bind('<Control-z>', lambda _: restore(history.undo()))
         win.bind('<Control-y>', lambda _: restore(history.redo()))
+        from faceforge.window_memory import remember
+        remember(win, 'retouch', size=False)
 
     def stop(self):
         self.stop_flag.set()

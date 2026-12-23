@@ -109,6 +109,8 @@ class PackDialog:
         if not self.rows or not self.fresh():
             self.check()
         self.poll_id = self.win.after(70, self.poll)
+        from .window_memory import remember
+        remember(self.win, 'pack_manager')
 
     def fresh(self):
         """True while the last complete check of the same folders is younger than the scan interval."""
@@ -320,6 +322,8 @@ def show_quality(browser, records):
     win.title(t('quality_title'))
     from .ui_style import fit_geometry
     fit_geometry(win, 800, 560)
+    from .window_memory import remember
+    remember(win, 'quality_report')
     status = ttk.Label(win, text=t('ab_loading'))
     status.pack(fill='x')
     tree = ttk.Treeview(win, columns=('check', 'detail', 'action', 'file'), show='tree headings')

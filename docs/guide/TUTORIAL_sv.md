@@ -134,3 +134,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 26. Nytt i version 0.79
 
 - Efter en åtgärd visar statusraden om den lyckades eller misslyckades, med procent där något räknas. Installationen i spelet har en förloppsindikator.
+
+## 27. Nytt i version 0.80
+
+- Dialoger och verktygsfönster öppnas där du lämnade dem; fönster som kan ändras behåller även storleken.

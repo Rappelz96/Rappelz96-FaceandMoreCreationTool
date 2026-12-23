@@ -134,3 +134,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 26. Nytt i versjon 0.79
 
 - Etter en handling viser statuslinjen om den ble fullført eller feilet, med prosent der noe telles. Installasjon i spillet har en fremdriftslinje.
+
+## 27. Nytt i versjon 0.80
+
+- Dialoger og verktøyvinduer åpnes der du forlot dem; vinduer som kan skaleres, husker også størrelsen.

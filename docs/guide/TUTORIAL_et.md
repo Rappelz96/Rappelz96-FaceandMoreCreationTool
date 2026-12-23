@@ -134,3 +134,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 26. Uut versioonis 0.79
 
 - Pärast tegevust näitab olekuriba, kas see õnnestus või ebaõnnestus, ja loendamise korral ka protsenti. Mängu paigaldamisel on edenemisriba.
+
+## 27. Uut versioonis 0.80
+
+- Dialoogid ja tööriistaaknad avanevad seal, kuhu need jätsid; muudetava suurusega aknad jätavad meelde ka suuruse.

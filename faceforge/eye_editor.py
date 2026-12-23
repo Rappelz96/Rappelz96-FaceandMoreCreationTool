@@ -93,6 +93,8 @@ class EyeEditor:
         for variable in self.variables.values():
             variable.trace_add('write', lambda *_: self._typed())
         self._refresh_diag(self.history.current)
+        from .window_memory import remember
+        remember(self.win, 'eye_editor')
 
     def _field(self, parent, column, label, key, value, low, high, increment):
         cell = ttk.Frame(parent)

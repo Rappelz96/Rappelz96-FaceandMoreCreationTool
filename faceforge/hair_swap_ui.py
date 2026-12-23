@@ -113,6 +113,8 @@ class HairSwapWindow:
         self.count_chips()
         self.win.after(50, self.poll)
         self.filter_changed()
+        from .window_memory import remember
+        remember(self.win, 'hair_swap', size=False)
 
     def dropdown(self, parent, names):
         box = ttk.Combobox(parent, state='readonly', width=13, values=list(names))

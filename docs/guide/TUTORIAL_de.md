@@ -213,3 +213,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 26. Neu in Version 0.79
 
 - Die Statuszeile zeigt nach einer Aktion, ob sie fertig oder fehlgeschlagen ist, und wo gezählt wird auch Prozent. Beim Installieren ins Spiel gibt es einen Balken.
+
+## 27. Neu in Version 0.80
+
+- Dialoge und Werkzeugfenster öffnen sich dort, wo du sie zuletzt hattest; frei skalierbare behalten auch ihre Größe.

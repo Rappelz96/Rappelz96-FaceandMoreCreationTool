@@ -134,3 +134,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 26. Nowości w wersji 0.79
 
 - Po operacji pasek stanu pokazuje, czy się udała, a tam, gdzie coś jest liczone, także procent. Instalacja do gry ma pasek postępu.
+
+## 27. Nowości w wersji 0.80
+
+- Okna dialogowe i narzędzi otwierają się tam, gdzie je zostawiono; te o zmiennym rozmiarze pamiętają też rozmiar.

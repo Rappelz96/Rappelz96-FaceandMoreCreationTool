@@ -42,6 +42,8 @@ class Workspace:
             self.win.title('FaceForge · 3D')
             from .ui_style import apply_window_size
             apply_window_size(self.win, '1280x800', center=True)
+            from .window_memory import remember
+            remember(self.win, 'workspace_3d')
         self.camera = Camera()
         self.mode = 'textured'
         self.folder = Path(folder)

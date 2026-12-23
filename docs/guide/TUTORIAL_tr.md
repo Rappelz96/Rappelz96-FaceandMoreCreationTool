@@ -134,3 +134,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 26. 0.79 sürümündeki yenilikler
 
 - Bir işlemden sonra durum çubuğu tamamlandığını veya başarısız olduğunu, sayım yapılabilen yerlerde yüzdeyi de gösterir. Oyuna kurulumda ilerleme çubuğu var.
+
+## 27. 0.80 sürümündeki yenilikler
+
+- İletişim ve araç pencereleri bıraktığınız yerde açılır; boyutu değiştirilebilenler boyutunu da korur.

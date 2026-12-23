@@ -134,3 +134,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 26. Novinky ve verzi 0.79
 
 - Po akci stavový řádek ukáže, zda skončila, nebo selhala, a kde se počítá, i procenta. Instalace do hry má ukazatel průběhu.
+
+## 27. Novinky ve verzi 0.80
+
+- Dialogy a okna nástrojů se otevírají tam, kde jste je nechali; okna s volitelnou velikostí si pamatují i velikost.

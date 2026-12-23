@@ -66,6 +66,8 @@ class TextureStudio:
         if self.textures:
             self.listbox.selection_set(0)
             self.refresh()
+        from .window_memory import remember
+        remember(self.win, 'texture_studio', size=False)
 
     def select(self, index):
         self.listbox.selection_clear(0, 'end')

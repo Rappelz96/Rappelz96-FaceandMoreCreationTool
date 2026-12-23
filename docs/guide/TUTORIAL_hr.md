@@ -134,3 +134,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 26. Novo u verziji 0.79
 
 - Nakon radnje statusna traka pokazuje je li dovršena ili nije uspjela, uz postotak gdje se broji. Instalacija u igru ima traku napretka.
+
+## 27. Novo u verziji 0.80
+
+- Dijalozi i prozori alata otvaraju se tamo gdje ste ih ostavili; oni promjenjive veličine pamte i veličinu.

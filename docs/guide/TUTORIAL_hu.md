@@ -134,3 +134,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 26. Újdonságok a 0.79-ös verzióban
 
 - Egy művelet után az állapotsor megmutatja, sikerült-e, és ahol van mit számolni, százalékot is. A játékba telepítésnél folyamatjelző látható.
+
+## 27. Újdonságok a 0.80-ös verzióban
+
+- A párbeszéd- és eszközablakok ott nyílnak meg, ahol hagyta őket; az átméretezhetők a méretüket is megjegyzik.

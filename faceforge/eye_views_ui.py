@@ -43,6 +43,8 @@ class EyeViewsWindow:
         self.win.protocol('WM_DELETE_WINDOW', self.close)
         self.update(state)
         self.win.after(100, self._poll)
+        from .window_memory import remember
+        remember(self.win, 'eye_views')
 
     def update(self, state):
         self.latest = state

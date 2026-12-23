@@ -46,6 +46,8 @@ class SkinMatchWindow:
         ttk.Label(side, text=self.t('sm_note'), wraplength=300, justify='left', foreground='#888888').pack(fill='x')
         self.view = tk.Label(self.win, width=48, height=22, relief='sunken')
         self.view.pack(side='left', padx=8, pady=8)
+        from .window_memory import remember
+        remember(self.win, 'skin_match', size=False)
 
     def steps(self):
         return tuple(step for step in skin_match.STEPS if self.vars[step].get())

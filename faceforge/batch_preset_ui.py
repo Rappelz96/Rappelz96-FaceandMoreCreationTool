@@ -48,6 +48,8 @@ class BatchPresetDialog:
         ttk.Label(body, text=self.t('bp_note'), wraplength=420, justify='left', foreground='#888888').pack(
             anchor='w', pady=(6, 0))
         self.win.after(100, self.poll)
+        from .window_memory import remember
+        remember(self.win, 'batch_preset', size=False)
 
     def write(self, text):
         self.report.configure(state='normal')

@@ -213,3 +213,7 @@ Please report feedback and bugs as an issue on GitHub.
 ## 26. New in version 0.79
 
 - After an action the status line shows whether it finished or failed, with a percentage where something is counted. Installing into the game has a progress bar.
+
+## 27. New in version 0.80
+
+- Dialogs and tool windows open where you left them; resizable ones also keep their size.

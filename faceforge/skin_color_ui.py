@@ -62,6 +62,8 @@ class SkinColorDialog:
         self.view = tk.Label(self.win)
         self.view.pack(side='left', padx=8, pady=8)
         self.load_base()
+        from .window_memory import remember
+        remember(self.win, 'skin_colour', size=False)
 
     def load_base(self):
         from pesfmt.ftex import Ftex

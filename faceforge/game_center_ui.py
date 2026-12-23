@@ -46,6 +46,8 @@ class GameCenter:
         ttk.Button(buttons, text=self.t('gc_undo'), command=self.undo_last).pack(side='right')
         self.win.after(100, self.poll)
         self.show_plan()
+        from .window_memory import remember
+        remember(self.win, 'game_center')
 
     def write(self, text):
         self.report.configure(state='normal')

@@ -83,6 +83,8 @@ class PhotoEnhanceDialog:
         self.win.bind('<Escape>', lambda _event: self.close())
         self._set_busy(True)
         threading.Thread(target=self._load_and_preview, daemon=True).start()
+        from .window_memory import remember
+        remember(self.win, 'photo_enhance')
 
     def _strength_changed(self, *_args):
         current = int(float(self.strength.get()))

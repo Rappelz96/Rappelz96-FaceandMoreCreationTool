@@ -134,3 +134,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 26. Uutta versiossa 0.79
 
 - Toiminnon jälkeen tilarivi näyttää, onnistuiko se vai epäonnistuiko, ja prosentin, kun jotain lasketaan. Peliin asennuksessa on edistymispalkki.
+
+## 27. Uutta versiossa 0.80
+
+- Valintaikkunat ja työkaluikkunat avautuvat siihen, mihin jätit ne; kokoa muutettavat säilyttävät myös kokonsa.

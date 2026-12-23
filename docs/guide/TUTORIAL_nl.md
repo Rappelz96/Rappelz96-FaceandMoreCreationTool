@@ -134,3 +134,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 26. Nieuw in versie 0.79
 
 - Na een actie toont de statusregel of ze gelukt of mislukt is, met een percentage waar geteld wordt. Installeren in het spel heeft een voortgangsbalk.
+
+## 27. Nieuw in versie 0.80
+
+- Dialogen en gereedschapsvensters openen waar je ze liet; aanpasbare vensters onthouden ook hun grootte.

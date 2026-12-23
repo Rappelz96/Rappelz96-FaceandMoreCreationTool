@@ -100,6 +100,8 @@ class LayerStudio:
         self.photo = None
         self.load_base()
         self.win.geometry('+40+10')          # size follows the content, the side column scrolls
+        from .window_memory import remember
+        remember(self.win, 'texture_layers', size=False)
 
     def load_base(self):
         from pesfmt.ftex import Ftex

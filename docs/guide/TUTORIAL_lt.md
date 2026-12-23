@@ -134,3 +134,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 26. Naujienos 0.79 versijoje
 
 - Po veiksmo būsenos juosta parodo, ar jis baigtas, ar nepavyko, o kai skaičiuojama – ir procentus. Diegiant į žaidimą rodoma eigos juosta.
+
+## 27. Naujienos 0.80 versijoje
+
+- Dialogai ir įrankių langai atsiveria ten, kur juos palikote; keičiamo dydžio langai išlaiko ir dydį.

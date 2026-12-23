@@ -134,3 +134,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 26. Noutăți în versiunea 0.79
 
 - După o acțiune, bara de stare arată dacă s-a încheiat sau a eșuat, cu procent acolo unde se numără. Instalarea în joc are o bară de progres.
+
+## 27. Noutăți în versiunea 0.80
+
+- Dialogurile și ferestrele de instrumente se deschid unde le-ați lăsat; cele redimensionabile își păstrează și mărimea.

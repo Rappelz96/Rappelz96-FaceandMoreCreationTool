@@ -64,11 +64,14 @@ class TutorialWindow:
                     t.insert('end', piece, tuple(x for x in (kind if kind != 'text' else '', style) if x))
                 t.insert('end', '\n')
         t.configure(state='disabled')
+        from .window_memory import remember
+        remember(self.win, 'tutorial')
 
     # ------------------------------------------------------------------ guided tour
     def begin(self):
         """Walk through the pages of the program: each step opens the page and shows its chapter of this tutorial."""
         self.step = 0
+        self.win.keep_memory = True                     # the tour sizes the window itself: not the user's choice
         self.start.pack_forget()
         for widget, side in ((self.previous, 'left'), (self.label, 'left'), (self.next, 'left'), (self.end, 'right')):
             widget.pack(side=side, padx=4)

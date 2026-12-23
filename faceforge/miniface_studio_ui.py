@@ -49,6 +49,8 @@ class MinifaceStudio:
         self.status.grid(row=4, column=0, columnspan=2, sticky='w', pady=(6, 0))
         self.show_current()
         self.win.after(150, self.poll)
+        from .window_memory import remember
+        remember(self.win, 'miniface_studio', size=False)
 
     def show(self, label, image):
         shown = ms.on_checkerboard(image).resize((self.SHOW, self.SHOW))

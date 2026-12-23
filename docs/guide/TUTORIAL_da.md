@@ -134,3 +134,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 26. Nyt i version 0.79
 
 - Efter en handling viser statuslinjen, om den lykkedes eller fejlede, og procent hvor der tælles. Installation i spillet har en statuslinje.
+
+## 27. Nyt i version 0.80
+
+- Dialoger og værktøjsvinduer åbner, hvor du forlod dem; vinduer, der kan skaleres, husker også størrelsen.

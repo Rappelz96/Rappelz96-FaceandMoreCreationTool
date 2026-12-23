@@ -134,3 +134,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 26. Novo v različici 0.79
 
 - Po dejanju vrstica stanja pokaže, ali je uspelo ali ne, in odstotek, kjer je kaj šteti. Namestitev v igro ima vrstico napredka.
+
+## 27. Novo v različici 0.80
+
+- Pogovorna okna in okna orodij se odprejo tam, kjer ste jih pustili; tista s spremenljivo velikostjo ohranijo tudi velikost.

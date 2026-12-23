@@ -134,3 +134,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 26. Novedades de la versión 0.79
 
 - Tras una acción, la barra de estado muestra si terminó o falló, con porcentaje donde hay algo que contar. La instalación en el juego tiene barra de progreso.
+
+## 27. Novedades de la versión 0.80
+
+- Los diálogos y las ventanas de herramientas se abren donde los dejaste; los redimensionables conservan también su tamaño.

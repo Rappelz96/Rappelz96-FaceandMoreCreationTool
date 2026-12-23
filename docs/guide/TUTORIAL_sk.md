@@ -134,3 +134,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 26. Novinky vo verzii 0.79
 
 - Po akcii stavový riadok ukáže, či skončila, alebo zlyhala, a kde sa počíta, aj percentá. Inštalácia do hry má ukazovateľ priebehu.
+
+## 27. Novinky vo verzii 0.80
+
+- Dialógy a okná nástrojov sa otvárajú tam, kde ste ich nechali; okná s voliteľnou veľkosťou si pamätajú aj veľkosť.

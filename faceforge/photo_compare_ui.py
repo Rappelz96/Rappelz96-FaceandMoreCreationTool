@@ -54,6 +54,8 @@ class PhotoCompareWindow:
         self.head_box.bind('<<ComboboxSelected>>', lambda _e: self.pick_head())
         self.use_button = ttk.Button(self.win, text=self.t('cmp_use_btn'), command=self.use_shown_head, state='disabled')
         ttk.Label(self.win, text=self.t('cmp_note'), foreground='#888888', wraplength=520, justify='left').pack(fill='x', padx=8, pady=6)
+        from .window_memory import remember
+        remember(self.win, 'photo_compare', size=False)
 
     def choose(self):
         path = filedialog.askopenfilename(parent=self.win, title=self.t('cmp_open'), filetypes=PHOTO_TYPES)

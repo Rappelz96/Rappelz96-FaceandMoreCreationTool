@@ -35,6 +35,8 @@ class MinifaceBatch:
         self.cancel_button = ttk.Button(row, text=self.t('mb_cancel'), command=self.stop.set, state='disabled')
         self.cancel_button.pack(side='left', padx=6)
         self.win.after(100, self.poll)
+        from .window_memory import remember
+        remember(self.win, 'miniface_batch', size=False)
 
     def write(self, text):
         self.report.configure(state='normal')

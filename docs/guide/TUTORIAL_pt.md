@@ -134,3 +134,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 26. Novidades da versão 0.79
 
 - Após uma ação, a barra de estado mostra se terminou ou falhou, com percentagem quando há contagem. A instalação no jogo tem uma barra de progresso.
+
+## 27. Novidades da versão 0.80
+
+- Os diálogos e janelas de ferramentas abrem onde os deixou; os redimensionáveis mantêm também o tamanho.

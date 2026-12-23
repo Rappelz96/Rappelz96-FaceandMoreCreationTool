@@ -134,3 +134,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 26. Jaunumi versijā 0.79
 
 - Pēc darbības statusa josla parāda, vai tā pabeigta vai neizdevās, un procentus, ja ir ko skaitīt. Instalējot spēlē, redzama norises josla.
+
+## 27. Jaunumi versijā 0.80
+
+- Dialogi un rīku logi atveras tur, kur tos atstājāt; maināma izmēra logi saglabā arī izmēru.

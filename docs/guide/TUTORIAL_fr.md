@@ -134,3 +134,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 26. Nouveautés de la version 0.79
 
 - Après une action, la barre d’état indique si elle a réussi ou échoué, avec un pourcentage quand on peut compter. L’installation dans le jeu a une barre de progression.
+
+## 27. Nouveautés de la version 0.80
+
+- Les dialogues et fenêtres d’outils s’ouvrent là où vous les avez laissés ; ceux qui sont redimensionnables gardent aussi leur taille.
