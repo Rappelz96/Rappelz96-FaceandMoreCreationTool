@@ -150,4 +150,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 
 ## 30. 0.83 sürümündeki yenilikler
 
-- FLAME seçeneğiyle fotoğraftaki gülümseme veya açık ağız baş şeklinden kısmen çıkarılır. Bunun için Ayarlar’da FLAME dosyasını bir kez daha içe aktarın.
+- FLAME seçeneğiyle fotoğraftaki gülümseme veya açık ağız baş şeklinden kısmen çıkarılır.

@@ -150,4 +150,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 
 ## 30. Novità della versione 0.83
 
-- Con l’opzione FLAME, un sorriso o una bocca aperta nella foto vengono in parte tolti dalla forma della testa. Reimporta una volta il file FLAME nelle Impostazioni.
+- Con l’opzione FLAME, un sorriso o una bocca aperta nella foto vengono in parte tolti dalla forma della testa.

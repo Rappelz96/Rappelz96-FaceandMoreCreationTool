@@ -150,4 +150,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 
 ## 30. Novinky vo verzii 0.83
 
-- S voľbou FLAME sa úsmev alebo otvorené ústa na fotke sčasti odstránia z tvaru hlavy. Importujte preto súbor FLAME v Nastaveniach ešte raz.
+- S voľbou FLAME sa úsmev alebo otvorené ústa na fotke sčasti odstránia z tvaru hlavy.

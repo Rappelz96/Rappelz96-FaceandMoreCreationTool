@@ -150,4 +150,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 
 ## 30. Uutta versiossa 0.83
 
-- FLAME-valinnalla kuvassa näkyvä hymy tai avoin suu poistetaan osittain pään muodosta. Tuo FLAME-tiedosto asetuksissa kerran uudelleen.
+- FLAME-valinnalla kuvassa näkyvä hymy tai avoin suu poistetaan osittain pään muodosta.

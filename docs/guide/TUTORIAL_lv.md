@@ -150,4 +150,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 
 ## 30. Jaunumi versijā 0.83
 
-- Ar FLAME opciju smaids vai atvērta mute fotoattēlā daļēji tiek izņemta no galvas formas. Tam iestatījumos vēlreiz importējiet FLAME failu.
+- Ar FLAME opciju smaids vai atvērta mute fotoattēlā daļēji tiek izņemta no galvas formas.

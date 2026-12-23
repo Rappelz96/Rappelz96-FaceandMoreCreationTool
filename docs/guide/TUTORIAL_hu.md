@@ -150,4 +150,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 
 ## 30. Újdonságok a 0.83-as verzióban
 
-- A FLAME beállítással a fotón látható mosoly vagy nyitott száj részben kikerül a fejformából. Ehhez importálja újra a FLAME-fájlt a Beállításokban.
+- A FLAME beállítással a fotón látható mosoly vagy nyitott száj részben kikerül a fejformából.

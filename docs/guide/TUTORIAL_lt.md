@@ -150,4 +150,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 
 ## 30. Naujovės 0.83 versijoje
 
-- Įjungus FLAME, šypsena ar pravira burna nuotraukoje iš dalies pašalinama iš galvos formos. Tam dar kartą importuokite FLAME failą nustatymuose.
+- Įjungus FLAME, šypsena ar pravira burna nuotraukoje iš dalies pašalinama iš galvos formos.

@@ -1,8 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.83.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.83.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.83.0
+## Neu in V 0.83.1
+
+- Die Mimik-Korrektur wirkt jetzt auch ohne neuen FLAME-Import. Details: Release-Notes-v0.83.1.md.
+
+## V 0.83.0
 
 - Mit FLAME wird eine erkannte Mimik teilweise aus der Kopfform herausgerechnet (FLAME einmal neu importieren). Details: Release-Notes-v0.83.0.md.
 

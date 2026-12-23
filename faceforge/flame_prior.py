@@ -4,6 +4,10 @@ FLAME 2023 Open: Max Planck Institute for Intelligent Systems, CC BY 4.0.
 https://flame.is.tue.mpg.de/modellicense.html
 Li et al., Learning a model of facial shape and expression from 4D scans, 2017.
 """
+import base64
+import hashlib
+import json
+import zlib
 from functools import lru_cache
 from pathlib import Path
 
@@ -15,6 +19,8 @@ from .raster import rasterize
 
 MODEL = Path(__file__).resolve().parents[1] / 'models' / 'flame2023_open.npz'
 SKIN_VERTICES = 3931
+# the expression modes come with the program (updates cannot write into models/)
+EXPRESSION = Path(__file__).resolve().parent / 'flame_expression.json'
 MIN_EXPRESSION = 0.05      # reshape.expression_strength below this counts as a neutral photo
 
 
@@ -85,12 +91,28 @@ def _load():
             expression = np.asarray(data['expression'], np.float64) if 'expression' in data.files else None
     except (OSError, ValueError, KeyError) as ex:
         raise PhotoTextureError(f'FLAME-Modell kann nicht geladen werden: {ex}') from ex
+    if expression is None:
+        expression = shipped_expression(vertices)
     ids, triangles, weights = _embedding(vertices, faces)
     neutral = np.einsum('nk,nkc->nc', weights, vertices[triangles])
     modes = np.einsum('nk,nkcp->ncp', weights, basis[triangles])
     if expression is not None:
         expression = np.einsum('nk,nkcp->ncp', weights, expression[triangles])
     return ids, neutral, modes, expression
+
+
+def shipped_expression(vertices):
+    """(n vertices, 3, modes) expression shapes for this FLAME mesh from the program's data file, or None."""
+    try:
+        doc = json.loads(EXPRESSION.read_text('utf-8'))
+        if doc['mesh'] != hashlib.sha256(np.asarray(vertices, '<f4').tobytes()).hexdigest():
+            return None
+        values = np.frombuffer(zlib.decompress(base64.b64decode(doc['data'])), '<f2').reshape(doc['shape'])
+    except (OSError, ValueError, KeyError, TypeError, zlib.error):
+        return None
+    out = np.zeros((len(vertices), *values.shape[1:]))
+    out[:len(values)] = values                  # skin vertices; the eyeballs do not move
+    return out
 
 
 def has_expression():

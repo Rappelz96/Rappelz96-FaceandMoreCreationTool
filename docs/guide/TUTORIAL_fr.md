@@ -150,4 +150,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 
 ## 30. Nouveautés de la version 0.83
 
-- Avec l’option FLAME, un sourire ou une bouche ouverte sur la photo est en partie retiré de la forme de la tête. Réimportez une fois le fichier FLAME dans les réglages.
+- Avec l’option FLAME, un sourire ou une bouche ouverte sur la photo est en partie retiré de la forme de la tête.

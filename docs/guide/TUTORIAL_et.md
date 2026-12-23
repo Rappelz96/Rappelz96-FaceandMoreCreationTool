@@ -150,4 +150,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 
 ## 30. Uut versioonis 0.83
 
-- FLAME-i valikuga eemaldatakse fotol olev naeratus või avatud suu osaliselt pea kujust. Selleks impordi FLAME-fail seadetes uuesti.
+- FLAME-i valikuga eemaldatakse fotol olev naeratus või avatud suu osaliselt pea kujust.

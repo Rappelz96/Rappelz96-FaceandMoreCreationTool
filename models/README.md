@@ -15,6 +15,9 @@ The Windows release includes these models. They are separate from the Python sou
   expression from 4D scans, ACM Transactions on Graphics (2017).
   https://doi.org/10.1145/3130800.3130813
 
+faceforge/flame_expression.json holds the first 50 expression modes of the same Open model (skin vertices,
+float16, compressed), under the same CC BY 4.0 terms.
+
 Only the Open model is bundled. Academic FLAME versions, albedo/texture spaces
 and Blender add-ons supplied separately by the user are excluded.
 The official Open-model terms additionally prohibit pornographic, libelous,

@@ -1,4 +1,7 @@
+import base64
+import json
 import unittest
+import zlib
 from unittest import mock
 
 import numpy as np
@@ -31,6 +34,17 @@ class ExpressionOffsetTests(unittest.TestCase):
 
     def test_an_old_import_without_expressions_changes_nothing(self):
         self.assertIsNone(self.offsets(self.neutral, None))
+
+
+class ShippedDataTests(unittest.TestCase):
+    def test_the_data_file_is_complete_and_only_used_for_its_own_mesh(self):
+        doc = json.loads(flame_prior.EXPRESSION.read_text('utf-8'))
+        self.assertEqual(doc['shape'], [flame_prior.SKIN_VERTICES, 3, 50])
+        self.assertIn('CC BY 4.0', doc['source'])
+        values = np.frombuffer(zlib.decompress(base64.b64decode(doc['data'])), '<f2')
+        self.assertEqual(values.size, flame_prior.SKIN_VERTICES * 3 * 50)
+        self.assertTrue(np.isfinite(values).all())
+        self.assertIsNone(flame_prior.shipped_expression(np.zeros((5023, 3))))
 
 
 if __name__ == '__main__':

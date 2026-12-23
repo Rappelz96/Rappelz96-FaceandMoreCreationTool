@@ -229,4 +229,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 
 ## 30. Neu in Version 0.83
 
-- Mit dem FLAME-Haken wird ein Lächeln oder offener Mund im Foto teilweise aus der Kopfform herausgerechnet. Dafür die FLAME-Datei unter Einstellungen einmal neu importieren.
+- Mit dem FLAME-Haken wird ein Lächeln oder offener Mund im Foto teilweise aus der Kopfform herausgerechnet.

@@ -150,4 +150,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 
 ## 30. Novo u verziji 0.83
 
-- Uz opciju FLAME osmijeh ili otvorena usta na fotografiji djelomično se uklanjaju iz oblika glave. Za to ponovno uvezite datoteku FLAME u postavkama.
+- Uz opciju FLAME osmijeh ili otvorena usta na fotografiji djelomično se uklanjaju iz oblika glave.

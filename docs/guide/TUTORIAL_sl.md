@@ -150,4 +150,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 
 ## 30. Novosti v različici 0.83
 
-- Z možnostjo FLAME se nasmeh ali odprta usta na fotografiji delno odstranijo iz oblike glave. Za to v nastavitvah še enkrat uvozite datoteko FLAME.
+- Z možnostjo FLAME se nasmeh ali odprta usta na fotografiji delno odstranijo iz oblike glave.

@@ -150,4 +150,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 
 ## 30. Noutăți în versiunea 0.83
 
-- Cu opțiunea FLAME, un zâmbet sau o gură deschisă din fotografie este eliminată parțial din forma capului. Importați din nou fișierul FLAME din Setări.
+- Cu opțiunea FLAME, un zâmbet sau o gură deschisă din fotografie este eliminată parțial din forma capului.

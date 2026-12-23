@@ -150,4 +150,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 
 ## 30. Nyt i version 0.83
 
-- Med FLAME slået til fjernes et smil eller en åben mund på fotoet delvist fra hovedformen. Importér FLAME-filen én gang til under Indstillinger.
+- Med FLAME slået til fjernes et smil eller en åben mund på fotoet delvist fra hovedformen.

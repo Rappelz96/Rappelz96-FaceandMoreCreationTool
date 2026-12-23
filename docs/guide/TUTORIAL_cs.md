@@ -150,4 +150,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 
 ## 30. Novinky ve verzi 0.83
 
-- S volbou FLAME se úsměv nebo otevřená ústa na fotce zčásti odstraní z tvaru hlavy. Importujte proto soubor FLAME v Nastavení ještě jednou.
+- S volbou FLAME se úsměv nebo otevřená ústa na fotce zčásti odstraní z tvaru hlavy.

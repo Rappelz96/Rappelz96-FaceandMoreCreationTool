@@ -150,4 +150,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 
 ## 30. Novidades da versão 0.83
 
-- Com a opção FLAME, um sorriso ou uma boca aberta na foto é em parte retirado da forma da cabeça. Para isso, volte a importar o ficheiro FLAME nas Definições.
+- Com a opção FLAME, um sorriso ou uma boca aberta na foto é em parte retirado da forma da cabeça.

@@ -150,4 +150,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 
 ## 30. Nowości w wersji 0.83
 
-- Z opcją FLAME uśmiech lub otwarte usta na zdjęciu są częściowo usuwane z kształtu głowy. W tym celu zaimportuj ponownie plik FLAME w Ustawieniach.
+- Z opcją FLAME uśmiech lub otwarte usta na zdjęciu są częściowo usuwane z kształtu głowy.

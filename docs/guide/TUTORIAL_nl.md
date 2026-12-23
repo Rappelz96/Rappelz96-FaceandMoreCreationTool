@@ -150,4 +150,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 
 ## 30. Nieuw in versie 0.83
 
-- Met de FLAME-optie wordt een glimlach of open mond op de foto deels uit de hoofdvorm gehaald. Importeer daarvoor het FLAME-bestand opnieuw bij Instellingen.
+- Met de FLAME-optie wordt een glimlach of open mond op de foto deels uit de hoofdvorm gehaald.
