@@ -111,3 +111,10 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 21. Uut versioonis 0.74
 
 - Pärast uuendust näitab aken muudatusi (inglise keeles); selle saab uuesti avada abist (F1). Seal kopeerib nupp süsteemiinfo veateate jaoks.
+
+## 22. Uut versioonis 0.75
+
+- Lehel „Eksport“ paigaldab mängu nüüd ainult nupp „Paigalda mängu“: see varundab asendatud failid, oskab tagasi võtta ja pakub puuduva rea lisamist faili sider.ini.
+- Topeltnupud on eemaldatud: kasuta külgriba, päist ja klahvi F1.
+- Uuendusi otsitakse kõige rohkem iga 12 tunni järel; uus versioon kuvatakse nupuna all paremal.
+- Madalates akendes on paigutus tihedam, et vähem kerida.

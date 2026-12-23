@@ -111,3 +111,10 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 21. Novo v različici 0.74
 
 - Po posodobitvi okno prikaže novosti (v angleščini); znova ga odprete v pomoči (F1). Tam gumb kopira podatke o sistemu za poročila o napakah.
+
+## 22. Novo v različici 0.75
+
+- Na strani „Izvoz“ v igro zdaj namesti samo gumb „Namesti v igro“: shrani zamenjane datoteke, omogoča razveljavitev in ponudi dodajanje manjkajoče vrstice v sider.ini.
+- Podvojeni gumbi so odstranjeni: uporabite stransko vrstico, glavo in F1.
+- Posodobitve se iščejo največ vsakih 12 ur; nova različica se pokaže kot gumb spodaj desno.
+- V nizkih oknih je postavitev gostejša, da je manj drsenja.

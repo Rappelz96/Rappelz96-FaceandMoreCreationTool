@@ -111,3 +111,10 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 21. Nouveautés de la version 0.74
 
 - Après une mise à jour, une fenêtre présente les nouveautés (en anglais) ; on la rouvre depuis l’aide (F1). Un bouton y copie les infos système pour les rapports de bogue.
+
+## 22. Nouveautés de la version 0.75
+
+- Sur la page « Exportation », seul le bouton « Installer dans le jeu » installe désormais dans le jeu : il sauvegarde ce qui est remplacé, peut annuler et propose d’ajouter la ligne manquante dans sider.ini.
+- Les boutons en double ont disparu : utilisez la barre latérale, l’en-tête et F1.
+- Les mises à jour sont recherchées au plus toutes les 12 heures ; une nouvelle version apparaît sous forme de bouton en bas à droite.
+- Dans les fenêtres peu hautes, la mise en page est plus dense pour moins faire défiler.

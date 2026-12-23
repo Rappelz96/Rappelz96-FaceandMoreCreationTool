@@ -23,6 +23,43 @@ class UpdateError(Exception):
     pass
 
 
+CHECK_INTERVAL = 12 * 3600          # seconds between two automatic checks
+
+
+def stored_check(cfg):
+    """The last successful check for the chosen repository and channel, or None."""
+    last = cfg.get('update_last_check')
+    if (not isinstance(last, dict) or not isinstance(last.get('time'), (int, float))
+            or not isinstance(last.get('result'), dict)
+            or last.get('repository') != cfg.get('update_repository', '').strip()
+            or last.get('beta') != bool(cfg.get('update_prereleases', False))):
+        return None
+    return last
+
+
+def check_due(cfg, now):
+    last = stored_check(cfg)
+    # a time in the future means the clock was changed: check again
+    return last is None or not 0 <= now - last['time'] < CHECK_INTERVAL
+
+
+def remember_check(cfg, result, now):
+    cfg['update_last_check'] = {'time': now, 'repository': cfg.get('update_repository', '').strip(),
+                                'beta': bool(cfg.get('update_prereleases', False)), 'result': result}
+
+
+def pending_release(cfg, current):
+    """The release found by the last check if it is still newer than the installed version."""
+    last = stored_check(cfg)
+    if not last or last['result'].get('state') != 'available':
+        return None
+    try:
+        newer = version_number(last['result'].get('version', '')) > version_number(current)
+    except (InvalidVersion, TypeError):
+        return None
+    return last['result'] if newer else None
+
+
 def repository_name(value):
     value = value.strip().rstrip('/')
     if value.startswith('https://'):

@@ -111,3 +111,10 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 21. Naujienos 0.74 versijoje
 
 - Po atnaujinimo langas parodo naujoves (anglų kalba); jį vėl atversite iš žinyno (F1). Ten mygtukas nukopijuoja sistemos duomenis pranešimui apie klaidą.
+
+## 22. Naujienos 0.75 versijoje
+
+- Puslapyje „Eksportas“ į žaidimą dabar diegia tik mygtukas „Įdiegti į žaidimą“: jis išsaugo keičiamus failus, leidžia atšaukti ir pasiūlo įrašyti trūkstamą eilutę į sider.ini.
+- Pasikartojantys mygtukai pašalinti: naudokite šoninę juostą, antraštę ir F1.
+- Atnaujinimų ieškoma ne dažniau kaip kas 12 valandų; nauja versija rodoma mygtuku apačioje dešinėje.
+- Žemuose languose išdėstymas glaustesnis, kad reikėtų mažiau slinkti.

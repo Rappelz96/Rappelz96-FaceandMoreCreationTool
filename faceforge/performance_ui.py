@@ -38,7 +38,8 @@ class SettingsPanel(ttk.LabelFrame):
         self.monitor_text.grid(row=7, column=0, columnspan=3, sticky='w')
         self.events = SimpleQueue()
         self.worker = ThreadPoolExecutor(max_workers=1)
-        self.worker.submit(lambda: self.events.put(('hardware', performance.hardware())))
+        self.hardware_asked = False              # loads OpenCV and ONNX Runtime: only once the page is shown
+        self.bind('<Map>', self.detect, add='+')
         self.gpu_data = None
         self.monitor_ticks = 0
         self.monitor = performance.Monitor()
@@ -46,6 +47,11 @@ class SettingsPanel(ttk.LabelFrame):
         self.device = None
         self.poll_id = self.after(500, self.poll)
         self.bind('<Destroy>', self.close, add='+')
+
+    def detect(self, _event=None):
+        if not self.hardware_asked:
+            self.hardware_asked = True
+            self.worker.submit(lambda: self.events.put(('hardware', performance.hardware())))
 
     def values(self):
         values = {key: variable.get() for key, variable in self.variables.items()}

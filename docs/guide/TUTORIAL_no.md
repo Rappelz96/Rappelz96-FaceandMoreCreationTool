@@ -111,3 +111,10 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 21. Nytt i versjon 0.74
 
 - Etter en oppdatering viser et vindu nyhetene (på engelsk); åpne det igjen fra hjelpen (F1). En knapp der kopierer systeminfo til feilrapporter.
+
+## 22. Nytt i versjon 0.75
+
+- På siden «Eksport» er det nå bare knappen «Installer i spillet» som installerer i spillet: den tar vare på det som erstattes, kan angre og tilbyr å legge til den manglende linjen i sider.ini.
+- Doble knapper er fjernet: bruk sidefeltet, topplinjen og F1.
+- Det søkes etter oppdateringer høyst hver 12. time; en ny versjon vises som en knapp nede til høyre.
+- I lave vinduer er oppsettet tettere, slik at du må rulle mindre.

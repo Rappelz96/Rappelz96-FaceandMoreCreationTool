@@ -60,6 +60,34 @@ class GameCenterTests(unittest.TestCase):
         self.assertFalse((self.mod / gc.FACE_PATH / '200').exists())
         self.assertEqual(gc.installs(self.mod), [])
 
+    def test_sider_folder_and_missing_mod_resolve_to_the_faceforge_mod(self):
+        sider = self.mod.parent.parent
+        self.assertEqual(gc.default_mod(sider), '')                     # no sider.ini yet
+        self.assertIsNone(gc.sider_of(self.mod))
+        (sider / 'sider.ini').write_bytes(b'[sider]\r\n')
+        self.mod.rmdir()
+        self.assertEqual(gc.resolve_mod(str(sider)), self.mod)
+        self.assertEqual(gc.resolve_mod(gc.default_mod(sider)), self.mod)
+        self.assertEqual(gc.sider_of(self.mod), sider)
+        self.assertIsNone(gc.resolve_mod(''))
+        self.assertIsNone(gc.resolve_mod(str(self.root / 'nowhere')))
+
+    def test_sider_ini_gets_the_root_once_and_keeps_its_bytes(self):
+        sider = self.mod.parent.parent
+        ini = sider / 'sider.ini'
+        before = b'; K\xf6pfe\r\n[sider]\r\ncpk.root = ".\\livecpk\\Other"\r\n'
+        ini.write_bytes(before)
+        self.assertTrue(gc.missing_root(sider, self.mod))
+        backup = gc.add_root(sider, self.mod)
+        self.assertEqual(backup.read_bytes(), before)
+        self.assertEqual(ini.read_bytes(), before.replace(
+            b'cpk.root', b'cpk.root = ".\\livecpk\\FaceForge"\r\ncpk.root', 1))
+        self.assertFalse(gc.missing_root(sider, self.mod))
+
+    def test_only_built_faces_count(self):
+        self.assertTrue(gc.is_built(make_face(self.out, '100')))
+        self.assertFalse(gc.is_built({'id': '200', 'out': str(self.out)}))
+
     def test_invalid_id(self):
         with self.assertRaises(ValueError):
             gc.plan([{'id': '../x', 'out': str(self.out)}], self.mod)

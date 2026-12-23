@@ -80,12 +80,6 @@ def reach_weights(weights, gap, reach=GAP_REACH):
     return np.asarray(weights, np.float64) * t * t * (3 - 2 * t)
 
 
-def pivot_of(positions, index):
-    """Centre of the group's bounding box."""
-    p = np.asarray(positions, np.float64)[index]
-    return (p.min(0) + p.max(0)) / 2
-
-
 def apply(vertices, index, weights, adjust, pivot):
     """Return `(before, after)` dicts of the changed columns for the vertices `index` of one mesh.
 

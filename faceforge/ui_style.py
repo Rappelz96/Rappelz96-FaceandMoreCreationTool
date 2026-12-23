@@ -210,6 +210,28 @@ def native_chrome(event):
             pass
 
 
+# Below this height of the page area (a maximised window on a 1080p screen has more) the window is laid out tighter.
+COMPACT_BELOW = 930
+
+
+def side_titles(cards, compact):
+    """Card headings beside their content instead of above it (saves one line per card)."""
+    width = max((len(card.heading.cget('text')) for card in cards), default=0)
+    for card in cards:
+        card.heading.configure(width=width if compact else 0)
+        card.heading.pack_configure(side='left' if compact else 'top', anchor='nw' if compact else 'w')
+        card.body.pack_configure(side='left' if compact else 'top')
+
+
+def shown(widget, visible, **where):
+    """Pack or unpack a widget, keeping how it was packed."""
+    if not visible and widget.winfo_manager():
+        widget.packing = {key: value for key, value in widget.pack_info().items() if key != 'in'}
+        widget.pack_forget()
+    elif visible and not widget.winfo_manager() and hasattr(widget, 'packing'):
+        widget.pack(**widget.packing, **where)
+
+
 def fit_texts(widget):
     """Widen comboboxes and table columns so that translated texts are not cut off."""
     from tkinter import font as tkfont

@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.74.0'
+VERSION = '0.75.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -86,6 +86,7 @@ class App:
         self.proc = None
         self.run_started = None
         self._update_check_running = False
+        self.update_notice_version = None
         from faceforge.update_ui import UpdateUI
         self.updater = UpdateUI(self, HERE, VERSION)
         self.root.protocol('WM_DELETE_WINDOW', self.close_app)
@@ -324,23 +325,30 @@ class App:
                 from PIL import Image, ImageTk
                 im = Image.open(logo).convert('RGBA')
                 im.thumbnail((64, 64))
-                self._logo = ImageTk.PhotoImage(im)
-                ttk.Label(h, image=self._logo, style='Head.TLabel').pack(side='left', padx=(0, 12))
+                small = im.copy()
+                small.thumbnail((34, 34))
+                self._logo, self._logo_small = ImageTk.PhotoImage(im), ImageTk.PhotoImage(small)
+                self._logo_label = ttk.Label(h, image=self._logo, style='Head.TLabel')
+                self._logo_label.pack(side='left', padx=(0, 12))
             except Exception:                  # noqa: BLE001 (logo is decoration)
                 pass
         txt = ttk.Frame(h, style='Head.TFrame')
         txt.pack(side='left')
         ttk.Label(txt, text='FaceForge', style='Head.TLabel').pack(anchor='w')
-        ttk.Label(txt, text=self.t('title').split('– ')[-1], style='HeadSub.TLabel').pack(anchor='w')
+        subtitle = ttk.Label(txt, text=self.t('title').split('– ')[-1], style='HeadSub.TLabel')
+        subtitle.pack(anchor='w')
         right = ttk.Frame(h, style='Head.TFrame')
         right.pack(side='right', anchor='ne')
-        ttk.Label(right, text=VERSION, style='Badge.TLabel', justify='right').pack(anchor='e')
+        badge = ttk.Label(right, text=VERSION, style='Badge.TLabel', justify='right')
+        badge.pack(anchor='e')
         actions = ttk.Frame(right, style='Head.TFrame')
         actions.pack(anchor='e', pady=(3, 0))
         ttk.Button(actions, text=self.t('donate'), style='Donate.TButton',
                    command=lambda: webbrowser.open(DONATE_URL)).pack(side='left', padx=(0, 4))
         ttk.Button(actions, text=self.t('credits'), command=self.show_credits).pack(side='left')
-        ttk.Label(right, text=self.t('donate_hint'), style='HeadVer.TLabel').pack(anchor='e')
+        hint = ttk.Label(right, text=self.t('donate_hint'), style='HeadVer.TLabel')
+        hint.pack(anchor='e')
+        self._header_extras = (subtitle, hint), (badge, actions)
         if self.cfg.get('theme') in ('studio', 'studiodark'):
             tk.Frame(parent, height=1, bg=C_LINE).pack(fill='x')
         else:
@@ -367,6 +375,7 @@ class App:
         self._main_hscrollbar_visible = False
         self._main_scroll_pending = False
         self._active_dimensions = None
+        self.compact, self._intros, self._group_cards = False, [], []
         # Progress bar, status and timers live in a footer outside the scrolled
         # area, so they stay visible on every page and window size.  Packed first
         # so the bottom edge is reserved before the other widgets claim space.
@@ -381,6 +390,8 @@ class App:
         self.elapsed_lbl.pack(side='right')
         self.status_lbl = ttk.Label(status_row, text=self.t('idle'), style='Status.TLabel')
         self.status_lbl.pack(side='left')
+        self.update_notice = ttk.Button(status_row, command=self.open_update_settings)
+        self.show_update_notice(self.update_notice_version)
         self.sidebar_slot = ttk.Frame(self.root, style='Nav.TFrame')
         self.sidebar_slot.pack(side='left', fill='y')
         self.main_canvas = tk.Canvas(self.root, bg=C_BG, highlightthickness=0, yscrollincrement=24,
@@ -416,6 +427,7 @@ class App:
             intro = ttk.Label(pages[key], text=self.t('ui_intro_' + key), style='Hint.TLabel',
                               padding=(10, 6), justify='left')
             intro.pack(fill='x')
+            self._intros.append(intro)
             intro.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
         self.history_file = os.path.join(HERE, 'Data', 'export-history.json')
         from faceforge.pages import HomePage, WorkspacePage, ExportPage
@@ -493,10 +505,37 @@ class App:
     def _resize_main_content(self, event=None):
         if not hasattr(self, 'main_canvas') or not hasattr(self, 'main_window'):
             return
+        self.apply_density(self.main_canvas.winfo_height())
         width = self.main_content.winfo_reqwidth()
         if not self._main_hscrollbar_visible:
             width = max(width, self.main_canvas.winfo_width())
         self.main_canvas.itemconfigure(self.main_window, width=max(1, width))
+        self._schedule_main_scroll()
+
+    def apply_density(self, height):
+        """Lay the window out tighter while it is low, so that the pages need no scrolling."""
+        from faceforge import ui_style
+        compact = 100 < height < ui_style.COMPACT_BELOW
+        if compact == self.compact or not hasattr(self, 'export_page'):
+            return
+        self.compact = compact
+        below, (badge, actions) = self._header_extras
+        for widget in below:
+            ui_style.shown(widget, not compact)
+        ui_style.shown(badge, not compact, before=actions)
+        if hasattr(self, '_logo_label'):
+            self._logo_label.configure(image=self._logo_small if compact else self._logo)
+        for intro in self._intros:
+            others = [child for child in intro.master.pack_slaves() if child is not intro]
+            ui_style.shown(intro, not compact, **({'before': others[0]} if others else {}))
+        ui_style.side_titles(self._group_cards, compact)
+        ui_style.side_titles([self.home_page.diag_card], compact)
+        self.home_page.diag_card.configure(padding=3 if compact else 8)
+        self.export_page.history.configure(height=2 if compact else 3)
+        self.export_page.faces.canvas.configure(height=80 if compact else 110)
+        if getattr(self, 'sidebar', None) and self.sidebar.current() == 'home':
+            self.home_page.refresh()
+        self._active_dimensions = None
         self._schedule_main_scroll()
 
     def _schedule_main_scroll(self, event=None):
@@ -650,6 +689,7 @@ class App:
             outer, body = card(groups, self.t('ui_group_' + key))
             outer.pack(fill='x', pady=2)
             rows[key] = body
+            self._group_cards.append(outer)
         style = ttk.Style(f)
         panel = style.lookup('Panel.TFrame', 'background')
         style.configure('Card.TCheckbutton', background=panel)
@@ -758,8 +798,6 @@ class App:
         ttk.Button(act, text=self.t('stop'), style='Danger.TButton', command=self.stop).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('touchup'), style='Accent.TButton',
                    command=self.touch_up).pack(side='left', padx=(14, 2))
-        ttk.Button(act, text=self.t('ui_to_export'),
-                   command=lambda: self.sidebar.show('export')).pack(side='left', padx=(14, 2))
         flow(act)
 
         ttk.Label(f, text=self.t('beta_note') + '  ' + self.t('install_hint'), style='Note.TLabel',
@@ -801,6 +839,7 @@ class App:
         explain.pack(fill='x')
         explain.bind('<Configure>', lambda e: e.widget.configure(wraplength=max(200, e.width - 20)))
         categories = ttk.Notebook(f)
+        self.settings_tabs = categories
         categories.pack(fill='both', expand=True, padx=4, pady=4)
         tabs = {key: ttk.Frame(categories, padding=10) for key in
                 ('general', 'paths', 'packs', 'performance', 'program')}
@@ -926,15 +965,13 @@ class App:
             ttk.Label(display, text=self.t(label)).grid(row=0, column=column, sticky='w', padx=4, pady=2)
             ttk.Combobox(display, textvariable=variable, values=list(self.window_labels), width=20).grid(row=0, column=column+1, sticky='ew', pady=2)
         ttk.Label(display, text=self.t('window_hint'), wraplength=600, style='Hint.TLabel').grid(row=1, column=0, columnspan=5, sticky='w', pady=2)
-        program = tabs['program']
+        program = self.program_tab = tabs['program']
         program.columnconfigure(0, weight=1)
         ttk.Button(g, text=self.t('wizard'), command=self.open_wizard).grid(row=13, column=0, sticky='w', pady=12)
         ttk.Button(g, text=self.t('flame_import'), command=self.import_flame).grid(row=14, column=0, sticky='w')
         self.flame_status = ttk.Label(g, text=self.t('flame_ready' if os.path.isfile(FLAME_MODEL) else 'flame_missing'))
         self.flame_status.grid(row=14, column=1, sticky='w')
         ttk.Label(program, text=f'{APP_NAME} {VERSION}', style='Hint.TLabel').grid(row=1, column=0, sticky='w', pady=12)
-        ttk.Button(program, text=self.t('help_open'), command=self.open_help).grid(row=2, column=0, sticky='w')
-        ttk.Button(program, text=self.t('credits'), command=self.show_credits).grid(row=3, column=0, sticky='w', pady=6)
         updates = ttk.LabelFrame(program, text=self.ut('updates'), padding=6)
         updates.grid(row=0, column=0, sticky='ew', pady=4)
         updates.columnconfigure(1, weight=1)
@@ -964,12 +1001,20 @@ class App:
         return update_text(self.cfg.get('lang', 'en'), key).format(**values)
 
     def check_updates(self, manual=False):
+        from faceforge import updates
         from faceforge.updates import check_release, repository_name, UpdateError
         if self._update_check_running:
             return
         if manual:
             self.persist_options()
         elif not self.cfg.get('check_updates_on_start', True):
+            return
+        if not manual and not updates.check_due(self.cfg, time.time()):
+            release = updates.pending_release(self.cfg, VERSION)        # no new query within 12 hours
+            if release:
+                self.updater.release = release
+                self.update_status.configure(text=self.ut('available', version=release['version']))
+                self.show_update_notice(release['version'])
             return
         repo = self.cfg.get('update_repository', '').strip()
         if not repo and not manual:
@@ -1009,6 +1054,11 @@ class App:
             text = self.ut('empty' if result['state'] == 'empty' else 'current')
         self.update_status.configure(text=text)
         self.log(text)
+        if not error:                                    # only a successful check counts for the 12 hours
+            from faceforge import updates
+            updates.remember_check(self.cfg, result, time.time())
+            self.persist_options()
+            self.show_update_notice(result['version'] if result['state'] == 'available' else None)
         if not error and result['state'] == 'available':
             self.updater.release = result
             if manual:
@@ -1160,6 +1210,19 @@ class App:
         env['OPENBLAS_NUM_THREADS'] = count
         env['FACEFORGE_MEMORY_LIMIT_GB'] = str(cfg.get('memory_limit_gb', 'dynamic'))
         return env
+
+    def show_update_notice(self, version):
+        """A quiet button in the status line while a newer version is known."""
+        self.update_notice_version = version
+        if version:
+            self.update_notice.configure(text=self.ut('available', version=version))
+            self.update_notice.pack(side='right', padx=(0, 10))
+        else:
+            self.update_notice.pack_forget()
+
+    def open_update_settings(self):
+        self.sidebar.show('settings')
+        self.settings_tabs.select(self.program_tab)
 
     def save_settings(self):
         old_pb = self.cfg['player_bin']
@@ -1875,7 +1938,6 @@ class App:
     # ------------------------------------------------------------ photo check
     def check_worker(self):
         """Grades photos in the background (face detection takes a moment)."""
-        from faceforge.photocheck import check, load_rgb
         while True:
             item = self.check_q.get()
             r = self.rows.get(item)
@@ -1883,7 +1945,7 @@ class App:
                 continue
             try:
                 from PIL import Image
-                from faceforge.photocheck import open_source_image
+                from faceforge.photocheck import check, load_rgb, open_source_image   # numpy: on first photo
                 source = r['photo']
                 with open_source_image(source) as image:
                     mini = source.lower().endswith('.dds') or max(image.size) <= 320
@@ -2123,68 +2185,15 @@ class App:
         """Game Integration Center: install the selected faces into a chosen mod folder, with undo."""
         rows = self.selected_outputs()
         if not rows:
-            messagebox.showinfo(APP_NAME, self.t('edit_hint'))
+            messagebox.showinfo(APP_NAME, self.t('install_pick'))
             return
         from faceforge.game_center_ui import GameCenter
 
         def remember(path):
             self.cfg['game_mod'] = path
             self.persist_options()
-        GameCenter(self.root, self.t, rows, self.cfg.get('game_mod', ''), remember, self.record_history, C_BG)
-
-    def install_sider(self):
-        """Only on this click: copy the selected finished faces into
-        <sider>\\livecpk\\FaceForge\\Asset\\model\\character\\face\\real\\<ID>, backing up
-        existing folders, and offer to add the cpk.root line to sider.ini."""
-        import datetime
-        self.read_form()
-        sel = self.selected_outputs()
-        if not sel:
-            messagebox.showinfo(APP_NAME, self.t('install_pick'))
-            return
-        sd = self.cfg.get('sider_dir') or self.guess_sider()
-        if not sd or not os.path.exists(os.path.join(sd, 'sider.ini')):
-            sd = filedialog.askdirectory(title=self.t('sider_dir'))
-            if not sd or not os.path.exists(os.path.join(sd, 'sider.ini')):
-                messagebox.showwarning(APP_NAME, self.t('install_nosider'))
-                return
-            self.cfg['sider_dir'] = os.path.normpath(sd)
-            self.sider_var.set(self.cfg['sider_dir'])
-        real = os.path.join(sd, 'livecpk', 'FaceForge', 'Asset', 'model', 'character', 'face', 'real')
-        if not messagebox.askyesno(APP_NAME, self.t('install_ask', n=len(sel), p=real)):
-            return
-        stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-        ok = bak = skip = 0
-        for row in sel:
-            pid = row['id']
-            src = os.path.join(row['out'], pid)
-            if not os.path.isdir(os.path.join(src, '#Win')):
-                skip += 1
-                continue
-            dst = os.path.join(real, pid)
-            if os.path.isdir(dst):
-                b = os.path.join(sd, 'livecpk', '_FaceForge_Sicherung', stamp, pid)
-                os.makedirs(os.path.dirname(b), exist_ok=True)
-                shutil.move(dst, b)
-                bak += 1
-            shutil.copytree(src, dst)
-            ok += 1
-        ini = os.path.join(sd, 'sider.ini')
-        line = 'cpk.root = ".\\livecpk\\FaceForge"'
-        txt = open(ini, encoding='utf-8', errors='replace').read()
-        active = [l.strip() for l in txt.splitlines() if not l.strip().startswith(('#', ';'))]
-        if not any(l.replace(' ', '').lower().rstrip('\\"').endswith('livecpk\\faceforge') for l in active
-                   if l.replace(' ', '').lower().startswith('cpk.root=')):
-            if messagebox.askyesno(APP_NAME, self.t('install_ini', line=line)):
-                shutil.copy2(ini, ini + f'.vor-FaceForge-{stamp}.bak')
-                # first in the list: sider uses the first root that has a file
-                lines = txt.splitlines()
-                k = next((j for j, l in enumerate(lines) if l.strip().startswith('cpk.root')), len(lines))
-                lines.insert(k, line)
-                open(ini, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(lines) + '\n')
-        self.record_history('install', real, ok > 0)
-        self.log(self.t('install_done', ok=ok, bak=bak, skip=skip, p=real))
-        messagebox.showinfo(APP_NAME, self.t('install_done', ok=ok, bak=bak, skip=skip, p=real))
+        GameCenter(self.root, self.t, rows, self.cfg.get('game_mod', ''), remember, self.record_history, C_BG,
+                   sider=self.sider_var.get().strip() or self.guess_sider())
 
     # ------------------------------------------------------------ building
     def next_custom_id(self):

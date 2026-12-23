@@ -162,10 +162,8 @@ class AssetBrowser:
         self.orders = dict(zip(map(self.t, ('ab_id', 'ab_id_reverse', 'ab_recent', 'pm_newest')),
                                ('id', 'reverse', 'recent', 'newest')))
         self.dropdown(left, 'ab_sort', self.order, list(self.orders))
-        self.refresh_button = ttk.Button(left, text=self.t('ab_refresh'), command=self.open_packs)
-        self.refresh_button.pack(fill='x', pady=(12, 4))
         self.rebuild_button = ttk.Button(left, text=self.t('ab_rebuild'), command=lambda: self.refresh(True))
-        self.rebuild_button.pack(fill='x')
+        self.rebuild_button.pack(fill='x', pady=(12, 0))
 
         right = ttk.Frame(self.frame, padding=10, width=260, style='Card.TFrame')
         right.pack(side='right', fill='y')
@@ -232,7 +230,6 @@ class AssetBrowser:
         from .eta import Eta
         self.scan_eta = Eta()
         self.last_roots = self.roots()
-        self.refresh_button.state(['disabled'])
         self.rebuild_button.state(['disabled'])
         self.status.configure(text=self.t('ab_loading'))
         self.cancel_page()
@@ -285,7 +282,6 @@ class AssetBrowser:
                     continue
                 if kind in ('scan', 'error'):
                     self.scanning = False
-                    self.refresh_button.state(['!disabled'])
                     self.rebuild_button.state(['!disabled'])
                     if kind == 'scan' and value is not None:
                         self.loaded = True

@@ -1,3 +1,4 @@
+from dataclasses import replace
 import unittest
 from pesfmt import FaceDiff
 from faceforge.eye_model import EyeState, diagnose
@@ -30,20 +31,20 @@ class EyeModelTests(unittest.TestCase):
 
     def test_mirror_from_right_is_symmetric(self):
         s = self.state.mirror_from('right')
-        self.assertEqual(diagnose(s.with_scale((1, 1, 1))), [])
+        self.assertEqual(diagnose(replace(s, scale=(1, 1, 1))), [])
         self.assertEqual(s.right_position, self.state.right_position)
 
     def test_average_symmetrizes(self):
         self.assertTrue(any(c == 'position_asymmetry' for c, _ in diagnose(self.state)))
         self.assertEqual(diagnose(self.state.average()), [])
 
-    def test_shift_and_spread_keep_symmetry(self):
+    def test_spread_keeps_symmetry(self):
         s = self.state.mirror_from('right')
-        s = s.shift_both(0.002, -0.001).spread(0.003).rotate_both(1.0, 2.0)
+        s = s.spread(0.003)
         self.assertEqual(diagnose(s), [])
 
     def test_out_of_range_reported(self):
-        s = self.state.with_scale((2.0, 1.0, 1.0))
+        s = replace(self.state, scale=(2.0, 1.0, 1.0))
         self.assertIn('out_of_range', [c for c, _ in diagnose(s)])
 
     def test_undo_redo(self):

@@ -111,3 +111,10 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 21. Novinky ve verzi 0.74
 
 - Po aktualizaci okno ukáže novinky (anglicky); znovu ho otevřete v nápovědě (F1). Tlačítko tam zkopíruje údaje o systému pro hlášení chyb.
+
+## 22. Novinky ve verzi 0.75
+
+- Na stránce „Export“ instaluje do hry už jen tlačítko „Nainstalovat do hry“: nahrazené soubory zálohuje, umí krok vrátit a nabídne doplnění chybějícího řádku do sider.ini.
+- Dvojitá tlačítka byla odstraněna: použijte postranní panel, horní lištu a F1.
+- Aktualizace se hledají nejvýše jednou za 12 hodin; nová verze se ukáže jako tlačítko vpravo dole.
+- V nízkých oknech je rozložení úspornější, aby se méně posouvalo.

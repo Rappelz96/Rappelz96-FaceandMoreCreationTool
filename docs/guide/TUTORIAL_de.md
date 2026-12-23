@@ -190,3 +190,10 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 21. Neu in Version 0.74
 
 - Nach einem Update zeigt ein Fenster die Neuerungen (auf Englisch); erneut zu öffnen über die Hilfe (F1). Dort kopiert ein Knopf die Systeminfo für Fehlerberichte.
+
+## 22. Neu in Version 0.75
+
+- Auf der Seite „Export“ installiert nur noch der Knopf „Ins Spiel installieren“ ins Spiel: Er sichert Ersetztes, kann rückgängig machen und bietet an, die fehlende Zeile in die sider.ini einzutragen.
+- Doppelte Knöpfe sind entfallen: Nutze die Seitenleiste, die Kopfzeile und F1.
+- Nach Updates wird höchstens alle 12 Stunden gesucht; eine neue Version erscheint als Knopf unten rechts.
+- In niedrigen Fenstern ist die Oberfläche dichter, damit weniger gescrollt werden muss.

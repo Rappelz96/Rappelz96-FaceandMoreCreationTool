@@ -45,6 +45,7 @@ class TourTests(unittest.TestCase):
             self.assertIn(19, numbers, path.name)       # "New in version 0.72"
             self.assertIn(20, numbers, path.name)       # "New in version 0.73"
             self.assertIn(21, numbers, path.name)       # "New in version 0.74"
+            self.assertIn(22, numbers, path.name)       # "New in version 0.75"
 
 
 if __name__ == '__main__':

@@ -65,6 +65,65 @@ def plan(rows, mod_root):
     return items
 
 
+def is_built(row):
+    return (Path(row['out']) / str(row['id']) / '#Win/face.fpk').is_file()
+
+
+def sider_of(mod_root):
+    """The Sider folder a mod folder belongs to (<sider>/livecpk/<Mod> with a sider.ini), else None."""
+    mod_root = Path(mod_root)
+    sider = mod_root.parent.parent
+    return sider if mod_root.parent.name.lower() == 'livecpk' and (sider / 'sider.ini').is_file() else None
+
+
+def resolve_mod(text):
+    """The mod folder meant by what was entered: an existing folder, the Sider folder itself (then its FaceForge
+    mod), or a mod folder of a Sider installation that does not exist yet. None if it is none of these."""
+    if not str(text).strip():
+        return None
+    path = Path(str(text).strip())
+    if (path / 'sider.ini').is_file():
+        return path / 'livecpk' / 'FaceForge'
+    return path if path.is_dir() or sider_of(path) else None
+
+
+def default_mod(sider_dir):
+    """<sider>/livecpk/FaceForge as text, or '' without a sider.ini."""
+    return str(Path(sider_dir) / 'livecpk' / 'FaceForge') if sider_dir and (Path(sider_dir) / 'sider.ini').is_file() else ''
+
+
+def root_line(mod_root):
+    return f'cpk.root = ".\\livecpk\\{Path(mod_root).name}"'
+
+
+def _ini_lines(sider):
+    # latin-1 keeps every byte of the file as it is
+    return (Path(sider) / 'sider.ini').read_bytes().decode('latin-1').splitlines()
+
+
+def missing_root(sider, mod_root):
+    """True if sider.ini does not load the mod folder yet."""
+    wanted = 'livecpk\\' + Path(mod_root).name.encode('utf-8').decode('latin-1').lower()
+    for line in _ini_lines(sider):
+        key, _, value = line.removeprefix('\xef\xbb\xbf').partition('=')
+        if key.strip().lower() == 'cpk.root' and value.strip().strip('"').rstrip('\\/').lower().replace('/', '\\').endswith(wanted):
+            return False
+    return True
+
+
+def add_root(sider, mod_root):
+    """Enter the mod first into sider.ini (Sider uses the first root that has a file). Returns the backup path."""
+    ini = Path(sider) / 'sider.ini'
+    backup = ini.with_name(f"sider.ini.vor-FaceForge-{time.strftime('%Y%m%d-%H%M%S')}.bak")
+    shutil.copy2(ini, backup)
+    lines = _ini_lines(sider)
+    index = next((i for i, line in enumerate(lines)
+                  if line.removeprefix('\xef\xbb\xbf').strip().startswith('cpk.root')), len(lines))
+    lines.insert(index, root_line(mod_root).encode('utf-8').decode('latin-1'))
+    ini.write_bytes(('\r\n'.join(lines) + '\r\n').encode('latin-1'))
+    return backup
+
+
 def journal_folder(mod_root):
     return Path(mod_root) / JOURNAL_NAME
 

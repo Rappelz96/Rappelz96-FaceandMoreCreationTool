@@ -19,7 +19,7 @@ class AutoFitTests(unittest.TestCase):
         vertices = {'position': np.c_[hair, np.ones(len(hair))].astype(np.float32)}
         index = np.arange(len(hair))
         weights = np.ones(len(hair))
-        return [(vertices, index, weights, skin)], ht.pivot_of(vertices['position'][:, :3], index)
+        return [(vertices, index, weights, skin)], (hair.min(0) + hair.max(0)) / 2
 
     def test_a_group_floating_off_the_head_is_moved_back(self):
         targets, pivot = self._target((0.0, 0.004, 0.0))

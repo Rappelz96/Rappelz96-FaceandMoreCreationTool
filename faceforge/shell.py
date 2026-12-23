@@ -76,8 +76,11 @@ class Sidebar(ttk.Frame):
 def card(parent, title=''):
     """Flat panel with an optional heading; returns (outer, body)."""
     outer = ttk.Frame(parent, style='Card.TFrame', padding=8)
+    outer.heading = None
     if title:
-        ttk.Label(outer, text=title, style='CardTitle.TLabel').pack(anchor='w', pady=(0, 4))
+        outer.heading = ttk.Label(outer, text=title, style='CardTitle.TLabel')
+        outer.heading.pack(anchor='w', pady=(0, 4))
     body = ttk.Frame(outer, style='Panel.TFrame')
     body.pack(fill='both', expand=True)
+    outer.body = body
     return outer, body

@@ -111,3 +111,10 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 21. Jaunumi versijā 0.74
 
 - Pēc atjaunināšanas logs parāda jaunumus (angļu valodā); to var atkal atvērt no palīdzības (F1). Tur poga nokopē sistēmas datus kļūdu ziņojumiem.
+
+## 22. Jaunumi versijā 0.75
+
+- Lapā „Eksports“ spēlē tagad instalē tikai poga „Instalēt spēlē“: tā saglabā aizstātos failus, ļauj atsaukt un piedāvā ierakstīt trūkstošo rindu failā sider.ini.
+- Dubultās pogas ir noņemtas: izmantojiet sānjoslu, galveni un F1.
+- Atjauninājumi tiek meklēti ne biežāk kā reizi 12 stundās; jauna versija parādās kā poga apakšā pa labi.
+- Zemos logos izkārtojums ir blīvāks, lai mazāk būtu jāritina.

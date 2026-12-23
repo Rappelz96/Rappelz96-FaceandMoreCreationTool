@@ -111,3 +111,10 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 21. Nieuw in versie 0.74
 
 - Na een update toont een venster wat nieuw is (in het Engels); opnieuw te openen via Help (F1). Daar kopieert een knop systeeminfo voor foutmeldingen.
+
+## 22. Nieuw in versie 0.75
+
+- Op de pagina “Export” installeert nu alleen de knop “In het spel installeren” in het spel: hij bewaart wat wordt vervangen, kan ongedaan maken en biedt aan de ontbrekende regel in sider.ini te zetten.
+- Dubbele knoppen zijn verdwenen: gebruik de zijbalk, de kopregel en F1.
+- Er wordt hooguit om de 12 uur naar updates gezocht; een nieuwe versie verschijnt als knop rechtsonder.
+- In lage vensters is de indeling compacter, zodat je minder hoeft te scrollen.

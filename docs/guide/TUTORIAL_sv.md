@@ -111,3 +111,10 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 21. Nytt i version 0.74
 
 - Efter en uppdatering visar ett fönster nyheterna (på engelska); öppna det igen via hjälpen (F1). En knapp där kopierar systeminfo för felrapporter.
+
+## 22. Nytt i version 0.75
+
+- På sidan ”Export” är det nu bara knappen ”Installera i spelet” som installerar i spelet: den sparar det som ersätts, kan ångra och erbjuder att lägga till raden som saknas i sider.ini.
+- Dubbla knappar är borttagna: använd sidofältet, sidhuvudet och F1.
+- Uppdateringar söks högst var 12:e timme; en ny version visas som en knapp längst ned till höger.
+- I låga fönster är layouten tätare så att du behöver rulla mindre.

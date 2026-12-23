@@ -190,3 +190,10 @@ Please report feedback and bugs as an issue on GitHub.
 ## 21. New in version 0.74
 
 - After an update a window shows what is new; open it again from Help (F1). A button there copies system information for bug reports.
+
+## 22. New in version 0.75
+
+- On the “Export” page only the “Install into game” button installs into the game now: it keeps replaced files, can undo, and offers to add the missing line to sider.ini.
+- Buttons that existed twice are gone: use the sidebar, the header and F1.
+- Updates are looked for at most every 12 hours; a new version shows as a button at the bottom right.
+- In low windows the layout is tighter, so that less scrolling is needed.

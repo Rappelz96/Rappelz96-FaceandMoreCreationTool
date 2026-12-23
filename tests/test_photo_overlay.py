@@ -25,17 +25,13 @@ class PhotoOverlayTests(unittest.TestCase):
         self.assertEqual(src.getpixel((10, 10)), (90, 90, 90))
         self.assertNotEqual(np.asarray(out).tobytes(), np.asarray(src).tobytes())
 
-    def test_tilt(self):
-        self.assertAlmostEqual(po.tilt_degrees(landmarks(0)), 0.0, places=6)
-        self.assertAlmostEqual(po.tilt_degrees(landmarks(100)), np.degrees(np.arctan2(100, 100)), places=6)
-
     def test_extend_stays_inside(self):
         (x0, y0), (x1, y1) = po._extend((100, 100), (200, 100), 400, 300)
         self.assertEqual((round(x0), round(x1), round(y0), round(y1)), (0, 400, 100, 100))
 
     def test_no_iris_is_safe(self):
         L = landmarks()[:468]
-        self.assertIsNone(po.tilt_degrees(L))
+        self.assertIsNone(po.iris_centres(L))
         po.draw_guides(Image.new('RGB', (400, 500)), L)
 
 

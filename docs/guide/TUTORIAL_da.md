@@ -111,3 +111,10 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 21. Nyt i version 0.74
 
 - Efter en opdatering viser et vindue nyhederne (på engelsk); åbn det igen fra hjælpen (F1). En knap dér kopierer systeminfo til fejlrapporter.
+
+## 22. Nyt i version 0.75
+
+- På siden "Eksport" er det nu kun knappen "Installér i spillet", der installerer i spillet: den gemmer erstattede filer, kan fortryde og tilbyder at tilføje den manglende linje i sider.ini.
+- Dobbelte knapper er fjernet: brug sidebjælken, topbjælken og F1.
+- Der søges højst efter opdateringer hver 12. time; en ny version vises som en knap nederst til højre.
+- I lave vinduer er opsætningen tættere, så der skal rulles mindre.

@@ -111,3 +111,10 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 21. 0.74 sürümündeki yenilikler
 
 - Güncellemeden sonra bir pencere yenilikleri gösterir (İngilizce); yardımdan (F1) yeniden açılır. Oradaki bir düğme hata bildirimi için sistem bilgisini kopyalar.
+
+## 22. 0.75 sürümündeki yenilikler
+
+- “Dışa aktarma” sayfasında oyuna artık yalnızca “Oyuna kur” düğmesi kurar: değiştirilen dosyaları saklar, geri alabilir ve sider.ini içindeki eksik satırı eklemeyi önerir.
+- İki kez bulunan düğmeler kaldırıldı: kenar çubuğunu, üst başlığı ve F1 tuşunu kullanın.
+- Güncellemeler en fazla 12 saatte bir aranır; yeni sürüm sağ altta bir düğme olarak görünür.
+- Alçak pencerelerde düzen daha sıkıdır; böylece daha az kaydırılır.

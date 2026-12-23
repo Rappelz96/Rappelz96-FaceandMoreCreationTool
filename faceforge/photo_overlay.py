@@ -61,10 +61,3 @@ def draw_guides(image, L):
     return out
 
 
-def tilt_degrees(L):
-    """Angle of the eye line against the horizontal (None without iris points)."""
-    iris = iris_centres(L)
-    if iris is None:
-        return None
-    (x0, y0), (x1, y1) = sorted(iris, key=lambda p: p[0])
-    return float(np.degrees(np.arctan2(y1 - y0, x1 - x0)))

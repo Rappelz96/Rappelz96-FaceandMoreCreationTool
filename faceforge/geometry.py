@@ -29,12 +29,6 @@ def estimate_mirror_x(points, search=0.02, steps=41, sample=1200):
     return float(best[1]), float(best[0])
 
 
-def mirror_points(points, x0=MIRROR_X):
-    p = np.array(points, float, copy=True)
-    p[..., 0] = 2 * x0 - p[..., 0]
-    return p
-
-
 def mirror_eye_position(pos):
     """Bone-local eye position of the opposite eye (measured rule, see module doc)."""
     x, y, z = pos
@@ -62,14 +56,6 @@ def rotation_matrix(rx=0.0, ry=0.0, rz=0.0, degrees=True):
     my = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
     mz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
     return mz @ my @ mx
-
-
-def transform_about(points, pivot, scale=1.0, rotation=(0, 0, 0), translation=(0, 0, 0)):
-    """Scale and rotate around pivot, then translate; the pivot itself only moves by translation."""
-    p = np.asarray(points, float)
-    c = np.asarray(pivot, float)
-    r = rotation_matrix(*rotation)
-    return (p - c) * scale @ r.T + c + np.asarray(translation, float)
 
 
 # Eye offsets of face_diff.bin -> world direction. Observed on face 125831 (+0.01 per axis,

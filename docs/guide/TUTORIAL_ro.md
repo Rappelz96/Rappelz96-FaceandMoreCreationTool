@@ -111,3 +111,10 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 21. Noutăți în versiunea 0.74
 
 - După o actualizare, o fereastră arată noutățile (în engleză); se redeschide din ajutor (F1). Acolo un buton copiază datele sistemului pentru raportarea erorilor.
+
+## 22. Noutăți în versiunea 0.75
+
+- Pe pagina „Export” doar butonul „Instalează în joc” mai instalează în joc: păstrează ce înlocuiește, poate anula și propune adăugarea liniei lipsă în sider.ini.
+- Butoanele duble au dispărut: folosiți bara laterală, antetul și F1.
+- Actualizările se caută cel mult o dată la 12 ore; o versiune nouă apare ca buton în dreapta jos.
+- În ferestrele joase aranjarea este mai strânsă, ca să derulați mai puțin.

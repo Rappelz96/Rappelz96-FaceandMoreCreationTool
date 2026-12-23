@@ -111,3 +111,10 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 21. Novo u verziji 0.74
 
 - Nakon ažuriranja prozor prikazuje novosti (na engleskom); ponovno ga otvorite iz pomoći (F1). Ondje gumb kopira podatke o sustavu za prijavu pogrešaka.
+
+## 22. Novo u verziji 0.75
+
+- Na stranici „Izvoz“ u igru sada instalira samo gumb „Instaliraj u igru“: čuva zamijenjene datoteke, može poništiti i nudi dodavanje retka koji nedostaje u sider.ini.
+- Dvostruki gumbi su uklonjeni: koristite bočnu traku, zaglavlje i F1.
+- Ažuriranja se traže najviše svakih 12 sati; nova verzija prikazuje se kao gumb dolje desno.
+- U niskim prozorima raspored je zbijeniji kako bi se manje pomicalo.

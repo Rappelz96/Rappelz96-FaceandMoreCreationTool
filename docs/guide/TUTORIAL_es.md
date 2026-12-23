@@ -111,3 +111,10 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 21. Novedades de la versión 0.74
 
 - Tras una actualización, una ventana muestra las novedades (en inglés); se abre de nuevo desde la ayuda (F1). Allí un botón copia los datos del sistema para informar errores.
+
+## 22. Novedades de la versión 0.75
+
+- En la página «Exportación» ya solo el botón «Instalar en el juego» instala en el juego: guarda lo reemplazado, permite deshacer y ofrece añadir la línea que falta en sider.ini.
+- Se han quitado los botones repetidos: usa la barra lateral, la cabecera y F1.
+- Las actualizaciones se buscan como máximo cada 12 horas; una versión nueva aparece como botón abajo a la derecha.
+- En ventanas bajas el diseño es más compacto para tener que desplazarse menos.

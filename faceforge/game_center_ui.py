@@ -10,8 +10,11 @@ from .setupcheck import inspect_face_folder
 
 
 class GameCenter:
-    def __init__(self, parent, translate, rows, remembered='', remember=None, record=None, background='#101a2b'):
-        self.t, self.rows, self.remember, self.record = translate, rows, remember, record
+    def __init__(self, parent, translate, rows, remembered='', remember=None, record=None, background='#101a2b',
+                 sider=''):
+        self.t, self.remember, self.record = translate, remember, record
+        self.rows = [row for row in rows if gc.is_built(row)]
+        self.skipped = len(rows) - len(self.rows)
         self.win = tk.Toplevel(parent)
         self.win.title(self.t('gc_title'))
         self.win.transient(parent)
@@ -23,7 +26,7 @@ class GameCenter:
         ttk.Label(body, text=self.t('gc_intro'), wraplength=520, justify='left').pack(anchor='w')
         row = ttk.Frame(body)
         row.pack(fill='x', pady=6)
-        self.choice = tk.StringVar(value=remembered)
+        self.choice = tk.StringVar(value=remembered or gc.default_mod(sider))
         self.box = ttk.Combobox(row, textvariable=self.choice, width=60)
         self.box.pack(side='left', fill='x', expand=True)
         ttk.Button(row, text=self.t('gc_find'), command=self.find).pack(side='left', padx=4)
@@ -34,8 +37,10 @@ class GameCenter:
         self.report.pack(fill='both', expand=True, pady=6)
         buttons = ttk.Frame(body)
         buttons.pack(fill='x')
-        self.install_button = ttk.Button(buttons, text=self.t('gc_install', n=len(rows)), command=self.install)
+        self.install_button = ttk.Button(buttons, text=self.t('gc_install', n=len(self.rows)), command=self.install)
         self.install_button.pack(side='left')
+        if not self.rows:
+            self.install_button.state(['disabled'])
         ttk.Button(buttons, text=self.t('gc_undo'), command=self.undo_last).pack(side='right')
         self.win.after(100, self.poll)
         self.show_plan()
@@ -47,8 +52,7 @@ class GameCenter:
         self.report.configure(state='disabled')
 
     def mod_root(self):
-        text = self.choice.get().strip()
-        return Path(text) if text and Path(text).is_dir() else None
+        return gc.resolve_mod(self.choice.get())
 
     def browse(self):
         folder = filedialog.askdirectory(title=self.t('gc_browse'), parent=self.win)
@@ -95,6 +99,7 @@ class GameCenter:
                                    parent=self.win):
             return
         self.install_button.configure(state='disabled')
+        self.installed = (root, len(self.rows), replaced)
 
         def work():
             try:
@@ -102,6 +107,17 @@ class GameCenter:
             except Exception as error:
                 self.events.put(('error', str(error)))
         threading.Thread(target=work, daemon=True).start()
+
+    def finish(self, root, installed, replaced):
+        """Summary, and the sider.ini line if Sider does not load this mod folder yet."""
+        self.write(self.t('install_done', ok=installed, bak=replaced, skip=self.skipped, p=str(root)))
+        sider = gc.sider_of(root)
+        try:
+            if sider and gc.missing_root(sider, root) and messagebox.askyesno(
+                    self.t('gc_title'), self.t('install_ini', line=gc.root_line(root)), parent=self.win):
+                gc.add_root(sider, root)
+        except OSError as error:
+            messagebox.showerror(self.t('gc_title'), self.t('gc_failed') + '\n' + str(error), parent=self.win)
 
     def undo_last(self):
         root = self.mod_root()
@@ -135,6 +151,7 @@ class GameCenter:
                         self.record('gc_install', self.choice.get(), True)
                     self.show_plan()
                     self.write(self.t('gc_done'))
+                    self.finish(*self.installed)
                 else:
                     self.install_button.configure(state='normal')
                     if self.record:

@@ -111,3 +111,10 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 21. Novinky vo verzii 0.74
 
 - Po aktualizácii okno ukáže novinky (po anglicky); znova ho otvoríte v pomocníkovi (F1). Tlačidlo tam skopíruje údaje o systéme pre hlásenie chýb.
+
+## 22. Novinky vo verzii 0.75
+
+- Na stránke „Export“ už do hry inštaluje iba tlačidlo „Nainštalovať do hry“: nahradené súbory zálohuje, vie krok vrátiť a ponúkne doplnenie chýbajúceho riadka do sider.ini.
+- Dvojité tlačidlá boli odstránené: použite bočný panel, hlavičku a F1.
+- Aktualizácie sa hľadajú najviac raz za 12 hodín; nová verzia sa zobrazí ako tlačidlo vpravo dole.
+- V nízkych oknách je rozloženie úspornejšie, aby sa menej posúvalo.

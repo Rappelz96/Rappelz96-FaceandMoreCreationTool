@@ -7,6 +7,7 @@ from unittest.mock import patch
 from zipfile import BadZipFile, ZipFile
 from zlib import error as ZlibError
 
+from faceforge import updates
 from faceforge import update_installer as installer
 from faceforge.updates import check_release, download_folder, download_release, download_selective, _TEXT
 
@@ -321,6 +322,29 @@ class DownloadTests(unittest.TestCase):
         for language, texts in _TEXT.items():
             self.assertEqual(set(texts), set(_TEXT['en']), language)
             self.assertIn('0.48', texts['summary'].format(current='0.44', version='0.48', size='1'))
+
+
+class TwelveHourCheckTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = {'update_repository': 'owner/repo', 'update_prereleases': False}
+
+    def test_due_again_after_twelve_hours_only(self):
+        self.assertTrue(updates.check_due(self.cfg, 1000.0))
+        updates.remember_check(self.cfg, {'state': 'current', 'version': 'v1.0'}, 1000.0)
+        self.assertFalse(updates.check_due(self.cfg, 1000.0 + 12 * 3600 - 1))
+        self.assertTrue(updates.check_due(self.cfg, 1000.0 + 12 * 3600))
+        self.assertTrue(updates.check_due(self.cfg, 999.0))          # clock set back
+
+    def test_other_repository_or_channel_checks_again(self):
+        updates.remember_check(self.cfg, {'state': 'current', 'version': 'v1.0'}, 1000.0)
+        self.assertTrue(updates.check_due(dict(self.cfg, update_prereleases=True), 1001.0))
+        self.assertTrue(updates.check_due(dict(self.cfg, update_repository='other/repo'), 1001.0))
+
+    def test_found_release_is_kept_until_installed(self):
+        updates.remember_check(self.cfg, {'state': 'available', 'version': 'v1.2'}, 1000.0)
+        self.assertEqual(updates.pending_release(self.cfg, '1.1')['version'], 'v1.2')
+        self.assertIsNone(updates.pending_release(self.cfg, '1.2'))
+        self.assertIsNone(updates.pending_release({'update_last_check': 'broken'}, '1.1'))
 
 
 if __name__ == '__main__':

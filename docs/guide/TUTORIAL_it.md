@@ -111,3 +111,10 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 21. Novità della versione 0.74
 
 - Dopo un aggiornamento una finestra mostra le novità (in inglese); si riapre dalla guida (F1). Lì un pulsante copia le informazioni di sistema per le segnalazioni.
+
+## 22. Novità della versione 0.75
+
+- Nella pagina «Esportazione» ora solo il pulsante «Installa nel gioco» installa nel gioco: salva ciò che sostituisce, permette di annullare e propone di aggiungere la riga mancante in sider.ini.
+- I pulsanti doppi sono stati rimossi: usa la barra laterale, l’intestazione e F1.
+- Gli aggiornamenti vengono cercati al massimo ogni 12 ore; una nuova versione appare come pulsante in basso a destra.
+- Nelle finestre basse il layout è più compatto, così si scorre meno.

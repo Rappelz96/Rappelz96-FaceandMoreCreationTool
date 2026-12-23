@@ -44,9 +44,6 @@ class EyeState:
         return diff
 
     # ---- edits (each returns a new state)
-    def with_scale(self, scale):
-        return replace(self, scale=tuple(scale))
-
     def mirror_from(self, side):
         """Make the other eye the mirror image of `side` ('right' or 'left')."""
         if side == 'right':
@@ -65,22 +62,11 @@ class EyeState:
                        left_rotation=rot_l,
                        right_rotation=geometry.mirror_eye_rotation(rot_l + (0.0,))[:2])
 
-    def shift_both(self, dx=0.0, dy=0.0):
-        """Move both eyes together along the two axes that are not mirrored."""
-        r, l = self.right_position, self.left_position
-        return replace(self, right_position=(r[0] + dx, r[1] + dy, r[2]),
-                       left_position=(l[0] + dx, l[1] + dy, l[2]))
-
     def spread(self, dz):
         """Mirrored Z offset: right Z += dz, left Z -= dz (sign meaning unverified)."""
         r, l = self.right_position, self.left_position
         return replace(self, right_position=(r[0], r[1], r[2] + dz),
                        left_position=(l[0], l[1], l[2] - dz))
-
-    def rotate_both(self, dx=0.0, dy=0.0):
-        """Rotate both eyes alike in the mirrored sense (y is mirrored)."""
-        (rx, ry), (lx, ly) = self.right_rotation, self.left_rotation
-        return replace(self, right_rotation=(rx + dx, ry + dy), left_rotation=(lx + dx, ly - dy))
 
     # ---- checks
     def out_of_range(self):

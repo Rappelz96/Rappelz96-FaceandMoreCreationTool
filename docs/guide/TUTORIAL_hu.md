@@ -111,3 +111,10 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 21. Újdonságok a 0.74-es verzióban
 
 - Frissítés után egy ablak mutatja az újdonságokat (angolul); a súgóból (F1) újra megnyitható. Ott egy gomb a rendszeradatokat másolja hibajelentéshez.
+
+## 22. Újdonságok a 0.75-ös verzióban
+
+- A(z) „Exportálás” oldalon már csak a „Telepítés a játékba” gomb telepít a játékba: elmenti a lecserélt fájlokat, visszavonható, és felajánlja a sider.ini hiányzó sorának beírását.
+- A kétszer szereplő gombok megszűntek: használd az oldalsávot, a fejlécet és az F1 billentyűt.
+- A program legfeljebb 12 óránként keres frissítést; az új verzió gombként jelenik meg jobbra lent.
+- Alacsony ablakban az elrendezés tömörebb, hogy kevesebbet kelljen görgetni.

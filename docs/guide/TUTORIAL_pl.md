@@ -111,3 +111,10 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 21. Nowości w wersji 0.74
 
 - Po aktualizacji okno pokazuje nowości (po angielsku); można je ponownie otworzyć z pomocy (F1). Przycisk tam kopiuje dane o systemie do zgłoszenia błędu.
+
+## 22. Nowości w wersji 0.75
+
+- Na stronie „Eksport” do gry instaluje już tylko przycisk „Zainstaluj w grze”: zachowuje zastępowane pliki, pozwala cofnąć i proponuje dopisanie brakującej linii w sider.ini.
+- Zdublowane przyciski usunięto: korzystaj z paska bocznego, nagłówka i F1.
+- Aktualizacje są sprawdzane najwyżej co 12 godzin; nowa wersja pojawia się jako przycisk w prawym dolnym rogu.
+- W niskich oknach układ jest ciaśniejszy, aby mniej przewijać.

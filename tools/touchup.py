@@ -152,10 +152,6 @@ def adjusted_head(out_root, pid, values):
     return head
 
 
-def preview_adjustments(out_root, pid, values, baseline=False, frame=None, retouch=None):
-    return PreviewRenderer(out_root, pid).render(values, baseline, frame, retouch)
-
-
 class PreviewRenderer:
     """Reuse the most recently adjusted geometry across colour edits."""
     def __init__(self, out_root, pid):

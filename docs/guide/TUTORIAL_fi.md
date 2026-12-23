@@ -111,3 +111,10 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 21. Uutta versiossa 0.74
 
 - Päivityksen jälkeen ikkuna näyttää uudistukset (englanniksi); sen saa uudelleen ohjeesta (F1). Siellä painike kopioi järjestelmätiedot vikailmoitusta varten.
+
+## 22. Uutta versiossa 0.75
+
+- Sivulla ”Vienti” peliin asentaa nyt vain painike ”Asenna peliin”: se varmuuskopioi korvatut tiedostot, osaa perua ja tarjoutuu lisäämään puuttuvan rivin sider.ini-tiedostoon.
+- Kahteen kertaan olleet painikkeet on poistettu: käytä sivupalkkia, yläpalkkia ja F1-näppäintä.
+- Päivityksiä haetaan enintään 12 tunnin välein; uusi versio näkyy painikkeena oikeassa alakulmassa.
+- Matalissa ikkunoissa asettelu on tiiviimpi, jotta vieritystä tarvitaan vähemmän.

@@ -58,10 +58,6 @@ class TransformTests(TestCase):
         for key in original:
             self.assertTrue(np.array_equal(self.mesh.vertices[key], original[key]))
 
-    def test_pivot_is_box_centre(self):
-        np.testing.assert_allclose(ht.pivot_of(self.mesh.vertices['position'], self.index), [0.5, 0.5, 0])
-
-
 class SkinGapTests(TestCase):
     def setUp(self):
         # skin = the plane z = 0; "beard" vertices stand on it: root at gap 0, tip 10 mm above it

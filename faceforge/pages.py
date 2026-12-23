@@ -182,12 +182,9 @@ class HomePage:
         self.exports.pack(fill='x')
         outer, body = card(frame, self.t('dash_diag'))
         outer.pack(fill='x', padx=8, pady=(4, 0))
+        self.diag_card = outer
         self.diag = ttk.Label(body, text='', style='CardHint.TLabel', justify='left')
         self.diag.pack(anchor='w')
-        bar = ttk.Frame(frame, padding=(8, 8, 8, 0))
-        bar.pack(fill='x')
-        for key, target in (('ui_3d', 'workspace'), ('ab_tab', 'assets'), ('ui_export', 'export')):
-            ttk.Button(bar, text=self.t(key), command=lambda name=target: app.sidebar.show(name)).pack(side='left', padx=(0, 6))
 
     def open_face(self, _event=None):
         selected = self.faces.selection()
@@ -233,7 +230,7 @@ class HomePage:
         lines = [f"FaceForge {self.version}  \u00b7  Python {facts['python']}",
                  f"{self.t('dash_model')}: " + ('\u2713' if facts['model'] else '\u2717'),
                  f"{self.t('dash_disk')}: " + (f"{facts['free_gb']} GB" if facts['free_gb'] is not None else '\u2013')]
-        self.diag.configure(text='\n'.join(lines))
+        self.diag.configure(text=('  \u00b7  ' if app.compact else '\n').join(lines))
         for tree in (self.faces, self.projects, self.exports):
             if not tree.get_children():
                 tree.insert('', 'end', values=(self.t('dash_empty'),) + ('',) * (len(tree['columns']) - 1))
@@ -469,7 +466,7 @@ class ExportPage:
         for key, command, style in (
                 ('export_selected', app.export_selected, 'Accent.TButton'),
                 ('export_zip', lambda: app.export_selected(as_zip=True), 'TButton'),
-                ('install', app.install_sider, 'TButton'), ('gc_btn', app.open_game_center, 'TButton'), ('mb_btn', app.open_miniface_batch, 'TButton'),
+                ('gc_btn', app.open_game_center, 'TButton'), ('mb_btn', app.open_miniface_batch, 'TButton'),
                 ('open_out', app.open_out, 'TButton')):
             ttk.Button(bar, text=self.t(key), style=style, command=command).pack(side='left', padx=(0, 6))
         self.progress = ttk.Progressbar(body, mode='determinate', style='Glow.Horizontal.TProgressbar')
