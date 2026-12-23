@@ -5,7 +5,6 @@ and stays put while the head is reshaped.  A side photo is aligned by hand (size
 remembered next to the face (<id>_view.json).  Switched off (the default) nothing is loaded or computed."""
 import json
 import math
-import os
 from pathlib import Path
 
 import numpy as np
@@ -64,34 +63,13 @@ def side_file(folder):
     return folder.parent / (folder.name + '_view.json')
 
 
-def read_view(folder):
-    """What is remembered about the 3D view of a face (side photo, chosen photo)."""
-    try:
-        data = json.loads(side_file(folder).read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return {}
-    return data if isinstance(data, dict) else {}
-
-
-def write_view(folder, data):
-    """False when it could not be written; an empty record removes the file."""
-    try:
-        if data:
-            side_file(folder).write_text(json.dumps(data), encoding='utf-8')
-        elif side_file(folder).exists():
-            side_file(folder).unlink()
-    except OSError:
-        return False
-    return True
-
-
 def read_side(folder):
     """The stored side photo of a face: path, yaw, pitch, size, x, y, tilt; None without one."""
-    data = read_view(folder)
     try:
+        data = json.loads(side_file(folder).read_text(encoding='utf-8'))
         entry = {key: float(data[key]) for key in ('yaw', 'pitch', *SIDE_LIMITS)}
         entry['path'] = str(data['path'])
-    except (ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError):
         return None
     return entry
 
@@ -147,20 +125,14 @@ class ViewportPhoto:
     def set_side(self, folder, entry):
         """Store (or with None remove) the side photo of a face; False when it could not be written."""
         self.sides[str(folder)] = entry
-        data = {k: v for k, v in read_view(folder).items() if k == 'photo'}
-        return write_view(folder, {**data, **(entry or {})})
-
-    def set_photo(self, folder, path):
-        """Remember the photo picked for this face."""
-        self.chosen[str(folder)] = str(path)
-        return write_view(folder, {**read_view(folder), 'photo': str(path)})
-
-    def chosen_photo(self, folder):
-        key = str(folder)
-        if key not in self.chosen:
-            self.chosen[key] = str(read_view(folder).get('photo') or '')
-        path = self.chosen[key]
-        return path if path and os.path.isfile(path) else None
+        try:
+            if entry:
+                side_file(folder).write_text(json.dumps(entry), encoding='utf-8')
+            elif side_file(folder).exists():
+                side_file(folder).unlink()
+        except OSError:
+            return False
+        return True
 
     def side_matches(self, folder, camera):
         entry = self.side(folder) if folder else None
@@ -178,7 +150,7 @@ class ViewportPhoto:
 
     def load(self, folder):
         """The photo of the face in `folder`, or None."""
-        path = self.chosen_photo(folder) or photo_of(folder)
+        path = self.chosen.get(str(folder)) or photo_of(folder)
         key = (str(folder), str(path))
         if key != self.key:
             self.key, self.image, self.points, self.head, self.thumbnail = key, None, None, None, None

@@ -10,10 +10,12 @@ from PIL import Image
 from faceforge import batch_report
 from faceforge import camera_panel as cp
 from faceforge import team_batch as tb
+from faceforge import view_polish
 from faceforge import viewport_photo as vp
 from faceforge.camera_panel import light_angles, light_vector
 from faceforge.model_viewer import Camera
 from faceforge.photocheck import describe
+from faceforge.update_installer import KNOWN_PROGRAM
 
 
 def touch(path):
@@ -190,11 +192,21 @@ class PolishTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             face, picture = os.path.join(out, '9'), os.path.join(out, 'p.png')
             touch(picture)
-            photo = vp.ViewportPhoto()
+            photo = view_polish.Photo()
             photo.set_photo(face, picture)
             photo.set_side(face, dict(path=picture, yaw=90.0, pitch=0.0, size=70.0, x=0.0, y=0.0, tilt=0.0))
             photo.set_side(face, None)
-            self.assertEqual(vp.ViewportPhoto().chosen_photo(face), picture)
+            self.assertEqual(view_polish.Photo().chosen_photo(face), picture)
+
+
+class UpdaterKnowsEveryFileTests(unittest.TestCase):
+    def test_no_program_file_is_missing(self):
+        """A file the updater does not know cannot be changed by a later update of a fresh install."""
+        root = Path(__file__).resolve().parents[1]
+        known = {name.casefold() for name in KNOWN_PROGRAM}
+        missing = [p.relative_to(root).as_posix() for folder in ('faceforge', 'tools')
+                   for p in (root / folder).glob('*.py') if p.relative_to(root).as_posix().casefold() not in known]
+        self.assertEqual(missing, [])
 
 
 if __name__ == '__main__':

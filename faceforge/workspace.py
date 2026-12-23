@@ -12,7 +12,7 @@ from . import gpu_raster, local_cache
 from .ui_style import shown, wrap_tail
 from .model_viewer import Camera, Scene, VIEWS
 from .view_schedule import ViewSchedule, TURN_SPEED, TURN_INTERVAL, WHEEL_HOLD
-from .viewport_photo import ViewportPhoto
+from .view_polish import Panel, Photo
 from . import sculpt, hair_transform
 
 LOG = logging.getLogger(__name__)
@@ -88,7 +88,7 @@ class Workspace:
         self.pointer = None
         self.picture_box = None
         self.rendered = None           # (picture, camera) last shown
-        self.photo = ViewportPhoto()
+        self.photo = Photo()
         self.split = False             # before | after in one picture
         self.side_drag = None          # set while the side photo dialog is open: move it with the mouse
         self.moving_side = False
@@ -259,8 +259,7 @@ class Workspace:
         """The Hair Studio and the camera tab are built when first opened (no library is read before)."""
         if self.tabs.select() == str(self.camera_tab):
             if self.camera_panel is None:
-                from .camera_panel import CameraPanel
-                self.camera_panel = CameraPanel(self.camera_tab, self)
+                self.camera_panel = Panel(self.camera_tab, self)
                 self.camera_panel.pack(fill='both', expand=True)
             self.camera_panel.sync()
         if self.studio is None and self.tabs.select() == str(self.studio_tab):

@@ -10,5 +10,8 @@
 - A photo chosen with "Other photo" in the 3D view is remembered with the face.
 - The key list names rotation and tilt instead of "Rotate" twice.
 
+## Bug Fixes
+- The updater now knows all program files. A freshly downloaded 0.87.0 updates to this version normally.
+
 ## Known limitations
 - IN-GAME NOT VERIFIED.
