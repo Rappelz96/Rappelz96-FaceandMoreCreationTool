@@ -9,6 +9,8 @@
   "import_output_none": "Jaunas gatavas sejas nav atrastas (mapes ar ID nosaukumiem).",
   "session_restored": "Pēdējā sesija atjaunota: {n} fotoattēli",
   "import_skipped": "Izlaistas {n} ielādētas sejas bez oriģinālā foto (tās netiek veidotas no jauna).",
+  "one_click": "⚡ Face ar 1 klikšķi …",
+  "one_click_no_face": "{name}: seja netika atrasta, netika izveidots.",
   "batch": "Pakešu režīms (mape) …",
   "batch_none": "Sarakstā nav foto.",
   "batch_log": "Pakete: {n} foto no {d}",

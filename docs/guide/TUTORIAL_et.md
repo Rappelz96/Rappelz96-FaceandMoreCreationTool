@@ -138,3 +138,8 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 27. Uut versioonis 0.80
 
 - Dialoogid ja tööriistaaknad avanevad seal, kuhu need jätsid; muudetava suurusega aknad jätavad meelde ka suuruse.
+
+## 28. Uut versioonis 0.81
+
+- „Face 1 klikiga“ (avaleht ja fotoriba): vali fotod ja saad valmis näod. Mängu ei paigaldata midagi.
+- Liiga tumedad või sooja tooniga fotod ning tugevad varjud näo ühel küljel tasandatakse enne värvide lugemist; fotofail jääb muutmata.

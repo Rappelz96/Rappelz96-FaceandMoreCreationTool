@@ -2,7 +2,11 @@
 
 Version **0.80.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
-## Neu in V 0.80.0
+## Neu in V 0.81.0
+
+- Knopf „1-Klick-Face“, bessere Belichtung und Farberkennung beim Einlesen, Seitenschatten werden aufgehellt. Details: Release-Notes-v0.81.0.md.
+
+## V 0.80.0
 
 - Dialoge und Werkzeugfenster merken sich Position und Größe. Details: Release-Notes-v0.80.0.md.
 

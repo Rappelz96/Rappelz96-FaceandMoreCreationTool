@@ -138,3 +138,8 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 27. Novidades da versão 0.80
 
 - Os diálogos e janelas de ferramentas abrem onde os deixou; os redimensionáveis mantêm também o tamanho.
+
+## 28. Novidades da versão 0.81
+
+- "Face com 1 clique" (página inicial e barra de fotos): escolha fotos e receba os rostos prontos. Nada é instalado no jogo.
+- Fotos demasiado escuras ou com tom quente e sombras fortes num lado do rosto são compensadas antes da leitura das cores; o ficheiro da foto não é alterado.

@@ -9,6 +9,8 @@
   "import_output_none": "Nema novih gotovih lica (mape s ID nazivima).",
   "session_restored": "Posljednja sesija vraćena: {n} fotografija",
   "import_skipped": "Preskočeno {n} učitanih lica bez izvorne fotografije (neće se ponovno izraditi).",
+  "one_click": "⚡ Face jednim klikom …",
+  "one_click_no_face": "{name}: lice nije pronađeno, nije izrađeno.",
   "batch": "Skupni način (mapa) …",
   "batch_none": "Nema fotografija na popisu.",
   "batch_log": "Skupno: {n} fotografija iz {d}",

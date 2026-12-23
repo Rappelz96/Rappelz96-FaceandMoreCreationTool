@@ -9,6 +9,8 @@
   "import_output_none": "Nessun nuovo volto completato trovato (cartelle con nome ID).",
   "session_restored": "Ultima sessione ripristinata: {n} foto",
   "import_skipped": "{n} volti caricati senza foto originale saltati (non vengono ricreati).",
+  "one_click": "⚡ Face con 1 clic …",
+  "one_click_no_face": "{name}: nessun volto trovato, non creato.",
   "batch": "Modalità batch (cartella) …",
   "batch_none": "Nessuna foto nell'elenco.",
   "batch_log": "Batch: {n} foto da {d}",

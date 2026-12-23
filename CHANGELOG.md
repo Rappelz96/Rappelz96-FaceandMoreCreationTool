@@ -1,3 +1,16 @@
+# v0.81.0 — 2026-12-23
+
+## New
+- "1-click face" button on the start page and above the photo list: pick photos and get built faces with automatic base head and hairstyle. Nothing is installed into the game.
+
+## Improvements
+- Clearly underexposed photos are brightened and strong warm colour casts are reduced before colours are read, so skin and hair colour come closer to the real ones.
+- A hard shadow on one side of the face is lightened.
+- Phone photos stored sideways are read the right way up.
+
+## Technical Changes
+- A normally lit photo is used as before; the photo file itself is never changed. `tools/photo2face.py --no-light-fix` switches the correction off.
+
 # v0.80.0 — 2026-12-23
 
 ## Improvements

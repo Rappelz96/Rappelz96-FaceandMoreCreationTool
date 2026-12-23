@@ -9,6 +9,8 @@
   "import_output_none": "Novih dokončanih obrazov ni bilo najdenih (mape z imeni ID).",
   "session_restored": "Zadnja seja obnovljena: {n} fotografij",
   "import_skipped": "Preskočenih {n} naloženih obrazov brez izvirne fotografije (ne bodo ponovno ustvarjeni).",
+  "one_click": "⚡ Face z 1 klikom …",
+  "one_click_no_face": "{name}: obraz ni najden, ni izdelano.",
   "batch": "Paketni način (mapa) …",
   "batch_none": "Na seznamu ni fotografij.",
   "batch_log": "Paket: {n} fotografij iz {d}",

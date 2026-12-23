@@ -11,7 +11,7 @@ Checks, all on the face MediaPipe finds:
 - light: too dark, too bright, one side much darker than the other (hard shadows)
 """
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 from .landmarks import detect
 
@@ -113,7 +113,7 @@ def open_source_image(path):
         raise
 def load_rgb(path):
     """Photo as RGB array; cut-outs put on light grey (as the build does)."""
-    im = open_source_image(path)
+    im = ImageOps.exif_transpose(open_source_image(path))
     if im.mode in ('RGBA', 'LA', 'PA') or (im.mode == 'P' and 'transparency' in im.info):
         im = im.convert('RGBA')
         bg = Image.new('RGBA', im.size, (235, 235, 235, 255))

@@ -9,6 +9,8 @@
   "import_output_none": "No se encontraron caras terminadas nuevas (carpetas con nombre de ID).",
   "session_restored": "Última sesión restaurada: {n} fotos",
   "import_skipped": "Se omitieron {n} caras cargadas sin foto original (no se vuelven a crear).",
+  "one_click": "⚡ Face con 1 clic …",
+  "one_click_no_face": "{name}: no se encontró ninguna cara, no se ha creado.",
   "batch": "Modo lote (carpeta) …",
   "batch_none": "No hay fotos en la lista.",
   "batch_log": "Lote: {n} fotos de {d}",

@@ -138,3 +138,8 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 ## 27. Nieuw in versie 0.80
 
 - Dialogen en gereedschapsvensters openen waar je ze liet; aanpasbare vensters onthouden ook hun grootte.
+
+## 28. Nieuw in versie 0.81
+
+- "Face met 1 klik" (startpagina en fotobalk): kies foto’s en krijg kant-en-klare gezichten. Er wordt niets in het spel geïnstalleerd.
+- Te donkere of warm getinte foto’s en harde schaduwen aan één kant van het gezicht worden gecorrigeerd voordat de kleuren worden gelezen; je fotobestand blijft ongewijzigd.

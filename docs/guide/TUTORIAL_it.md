@@ -138,3 +138,8 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 27. Novità della versione 0.80
 
 - Finestre di dialogo e strumenti si aprono dove li hai lasciati; quelli ridimensionabili mantengono anche la dimensione.
+
+## 28. Novità della versione 0.81
+
+- «Face con 1 clic» (pagina iniziale e barra delle foto): scegli le foto e ottieni i volti finiti. Nel gioco non viene installato nulla.
+- Le foto troppo scure o con dominante calda e le ombre nette su un lato del viso vengono compensate prima di leggere i colori; il file della foto non viene modificato.

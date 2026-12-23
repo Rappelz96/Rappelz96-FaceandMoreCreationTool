@@ -9,6 +9,8 @@
   "import_output_none": "Uusi valmis nägusid ei leitud (ID-nimega kaustad).",
   "session_restored": "Viimane seanss taastatud: {n} fotot",
   "import_skipped": "{n} laaditud nägu ilma originaalfotota jäeti vahele (neid ei looda uuesti).",
+  "one_click": "⚡ Face 1 klikiga …",
+  "one_click_no_face": "{name}: nägu ei leitud, ei loodud.",
   "batch": "Pakktöötlus (kaust) …",
   "batch_none": "Loendis pole fotosid.",
   "batch_log": "Pakk: {n} fotot kaustast {d}",

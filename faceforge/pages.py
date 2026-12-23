@@ -93,11 +93,13 @@ class HomePage:
         outer, quick = card(top, self.t('ui_quick'))
         outer.pack(side='left', fill='both', expand=True, padx=(0, 8))
         for index, (key, command, style) in enumerate((
-                ('add_files', app.quick_add, 'Accent.TButton'), ('pm_new', app.quick_new_project, 'TButton'),
+                ('one_click', app.one_click, 'Accent.TButton'), ('add_files', app.quick_add, 'TButton'),
+                ('pm_new', app.quick_new_project, 'TButton'),
                 ('open_out', app.open_out, 'TButton'), ('help_open', app.open_help, 'TButton'))):
             ttk.Button(quick, text='+ ' + self.t('ui_stat_projects') if key == 'pm_new' else self.t(key),
-                       style=style, command=command).grid(
-                row=index // 2, column=index % 2, sticky='ew', padx=3, pady=3)
+                       style=style, command=command).grid(          # the one-click button spans the first row
+                row=(index + 1) // 2, column=(index + 1) % 2 if index else 0, columnspan=1 if index else 2,
+                sticky='ew', padx=3, pady=3)
         quick.columnconfigure((0, 1), weight=1)
         outer, status = card(top, self.t('ui_status'))
         outer.pack(side='left', fill='both', expand=True)

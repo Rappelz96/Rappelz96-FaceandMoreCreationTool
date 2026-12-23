@@ -138,3 +138,8 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 27. Nytt i version 0.80
 
 - Dialoger och verktygsfönster öppnas där du lämnade dem; fönster som kan ändras behåller även storleken.
+
+## 28. Nytt i version 0.81
+
+- ”Face med 1 klick” (startsidan och fotofältet): välj bilder och få färdiga ansikten. Inget installeras i spelet.
+- För mörka eller varmtonade bilder och hårda skuggor på ena sidan av ansiktet jämnas ut innan färgerna läses av; din bildfil ändras inte.

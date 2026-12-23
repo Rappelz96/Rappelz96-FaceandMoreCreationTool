@@ -138,3 +138,8 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 27. 0.80 sürümündeki yenilikler
 
 - İletişim ve araç pencereleri bıraktığınız yerde açılır; boyutu değiştirilebilenler boyutunu da korur.
+
+## 28. 0.81 sürümündeki yenilikler
+
+- “Tek tıkla Face” (başlangıç sayfası ve fotoğraf çubuğu): fotoğrafları seçin, hazır yüzleri alın. Oyuna hiçbir şey yüklenmez.
+- Çok karanlık veya sıcak renk tonlu fotoğraflar ve yüzün bir tarafındaki sert gölgeler, renkler okunmadan önce dengelenir; fotoğraf dosyanız değişmez.

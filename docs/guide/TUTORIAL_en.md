@@ -217,3 +217,8 @@ Please report feedback and bugs as an issue on GitHub.
 ## 27. New in version 0.80
 
 - Dialogs and tool windows open where you left them; resizable ones also keep their size.
+
+## 28. New in version 0.81
+
+- "1-click face" (start page and photo bar): pick photos and get finished faces. Nothing is installed into the game.
+- Too dark or warm-tinted photos and hard shadows on one side of the face are evened out before colours are read; your photo file stays unchanged.

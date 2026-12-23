@@ -138,3 +138,8 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 27. Novo v različici 0.80
 
 - Pogovorna okna in okna orodij se odprejo tam, kjer ste jih pustili; tista s spremenljivo velikostjo ohranijo tudi velikost.
+
+## 28. Novosti v različici 0.81
+
+- »Face z 1 klikom« (začetna stran in vrstica s fotografijami): izberite fotografije in prejmite končane obraze. V igro se nič ne namesti.
+- Pretemne ali toplo obarvane fotografije in ostre sence na eni strani obraza se pred branjem barv izravnajo; datoteka fotografije ostane nespremenjena.

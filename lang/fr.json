@@ -9,6 +9,8 @@
   "import_output_none": "Aucun nouveau visage terminé trouvé (dossiers nommés par ID).",
   "session_restored": "Dernière session restaurée : {n} photos",
   "import_skipped": "{n} visages chargés sans photo d’origine ignorés (ils ne sont pas recréés).",
+  "one_click": "⚡ Face en 1 clic …",
+  "one_click_no_face": "{name}: aucun visage trouvé, non créé.",
   "batch": "Mode lot (dossier) …",
   "batch_none": "Aucune photo dans la liste.",
   "batch_log": "Lot : {n} photos de {d}",

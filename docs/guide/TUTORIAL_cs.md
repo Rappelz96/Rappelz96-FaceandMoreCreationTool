@@ -138,3 +138,8 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 27. Novinky ve verzi 0.80
 
 - Dialogy a okna nástrojů se otevírají tam, kde jste je nechali; okna s volitelnou velikostí si pamatují i velikost.
+
+## 28. Novinky ve verzi 0.81
+
+- „Face na 1 klik“ (úvodní stránka a lišta fotek): vyberte fotky a získáte hotové obličeje. Do hry se nic neinstaluje.
+- Příliš tmavé nebo teple zabarvené fotky a tvrdé stíny na jedné straně obličeje se před rozpoznáním barev vyrovnají; soubor s fotkou se nemění.

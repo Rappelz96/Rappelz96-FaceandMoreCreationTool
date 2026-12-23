@@ -9,6 +9,8 @@
   "import_output_none": "Ingen nye færdige ansigter fundet (mapper med ID-navne).",
   "session_restored": "Sidste session gendannet: {n} fotos",
   "import_skipped": "{n} indlæste ansigter uden originalfoto sprunget over (genskabes ikke).",
+  "one_click": "⚡ Face med 1 klik …",
+  "one_click_no_face": "{name}: intet ansigt fundet, ikke bygget.",
   "batch": "Batch-tilstand (mappe) …",
   "batch_none": "Ingen fotos i listen.",
   "batch_log": "Batch: {n} fotos fra {d}",

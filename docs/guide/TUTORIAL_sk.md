@@ -138,3 +138,8 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 27. Novinky vo verzii 0.80
 
 - Dialógy a okná nástrojov sa otvárajú tam, kde ste ich nechali; okná s voliteľnou veľkosťou si pamätajú aj veľkosť.
+
+## 28. Novinky vo verzii 0.81
+
+- „Face na 1 klik“ (úvodná stránka a lišta fotiek): vyberte fotky a získate hotové tváre. Do hry sa nič neinštaluje.
+- Príliš tmavé alebo teplo sfarbené fotky a tvrdé tiene na jednej strane tváre sa pred rozpoznaním farieb vyrovnajú; súbor s fotkou sa nemení.

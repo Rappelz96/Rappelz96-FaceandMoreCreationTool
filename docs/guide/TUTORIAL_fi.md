@@ -138,3 +138,8 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 27. Uutta versiossa 0.80
 
 - Valintaikkunat ja työkaluikkunat avautuvat siihen, mihin jätit ne; kokoa muutettavat säilyttävät myös kokonsa.
+
+## 28. Uutta versiossa 0.81
+
+- ”Face 1 napsautuksella” (aloitussivu ja valokuvapalkki): valitse kuvat ja saat valmiit kasvot. Peliin ei asenneta mitään.
+- Liian tummat tai lämminsävyiset kuvat ja kovat varjot kasvojen toisella puolella tasoitetaan ennen värien lukemista; kuvatiedosto ei muutu.

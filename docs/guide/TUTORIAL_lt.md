@@ -138,3 +138,8 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 27. Naujienos 0.80 versijoje
 
 - Dialogai ir įrankių langai atsiveria ten, kur juos palikote; keičiamo dydžio langai išlaiko ir dydį.
+
+## 28. Naujienos 0.81 versijoje
+
+- „Face vienu paspaudimu“ (pradžios puslapis ir nuotraukų juosta): pasirinkite nuotraukas ir gaukite paruoštus veidus. Į žaidimą nieko neįdiegiama.
+- Per tamsios ar šilto atspalvio nuotraukos ir ryškūs šešėliai vienoje veido pusėje išlyginami prieš nuskaitant spalvas; nuotraukos failas nekeičiamas.

@@ -217,3 +217,8 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 27. Neu in Version 0.80
 
 - Dialoge und Werkzeugfenster öffnen sich dort, wo du sie zuletzt hattest; frei skalierbare behalten auch ihre Größe.
+
+## 28. Neu in Version 0.81
+
+- „1-Klick-Face“ (Startseite und Foto-Leiste): Fotos wählen und fertige Faces erhalten. Ins Spiel wird nichts installiert.
+- Zu dunkle oder warmstichige Fotos und harte Schatten auf einer Gesichtshälfte werden vor der Farberkennung ausgeglichen; deine Fotodatei bleibt unverändert.

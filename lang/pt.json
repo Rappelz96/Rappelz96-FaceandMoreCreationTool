@@ -9,6 +9,8 @@
   "import_output_none": "Nenhum rosto concluído novo encontrado (pastas com nome de ID).",
   "session_restored": "Última sessão restaurada: {n} fotos",
   "import_skipped": "{n} rostos carregados sem foto original ignorados (não são recriados).",
+  "one_click": "⚡ Face com 1 clique …",
+  "one_click_no_face": "{name}: nenhum rosto encontrado, não criado.",
   "batch": "Modo lote (pasta) …",
   "batch_none": "Não há fotos na lista.",
   "batch_log": "Lote: {n} fotos de {d}",

@@ -43,6 +43,8 @@ T = {
     'source_fotmob': ('FotMob', 'FotMob'),
     'source_sortitoutsi': ('Sortitoutsi', 'Sortitoutsi'),
     'source_footyrenders': ('FootyRenders (cut-outs)', 'FootyRenders (cut-outs)'),
+    'one_click': ('⚡ 1-Klick-Face …', '⚡ 1-click face …'),
+    'one_click_no_face': ('{name}: kein Gesicht gefunden, nicht gebaut.', '{name}: no face found, not built.'),
     'batch': ('Batch-Modus (Ordner) …', 'Batch mode (folder) …'),
     'batch_none': ('Im Ordner sind keine neuen unterstützten Fotos.',
                    'The folder has no new supported photos.'),

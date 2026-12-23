@@ -138,3 +138,8 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 27. Nytt i versjon 0.80
 
 - Dialoger og verktøyvinduer åpnes der du forlot dem; vinduer som kan skaleres, husker også størrelsen.
+
+## 28. Nytt i versjon 0.81
+
+- «Face med 1 klikk» (startsiden og bildelinjen): velg bilder og få ferdige ansikter. Ingenting installeres i spillet.
+- For mørke eller varmtonede bilder og harde skygger på den ene siden av ansiktet jevnes ut før fargene leses; bildefilen endres ikke.

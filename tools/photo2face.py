@@ -21,7 +21,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pesfmt import FaceFpk  # noqa: E402
@@ -44,12 +44,34 @@ SKIN_PER_SHAPE = 8.0      # this many Lab units weigh like one standard deviatio
 BUSY_WEIGHT = 20.0        # tattoos, scars, painted stubble of the base skin
 
 
+LIGHT_FIX = True            # --no-light-fix: read the photo exactly as it is
+_PHOTOS = {}
+
+
 def load_photo(path):
-    """The photo as RGB.  Cut-out photos (with transparency) are put on a light
+    """The photo as the build reads it: upright, and with clearly wrong exposure, colour cast or a hard side
+    shadow corrected (a normally lit photo stays as it is; the file is never changed)."""
+    key = (os.path.abspath(path), os.stat(path).st_mtime_ns, LIGHT_FIX)
+    if key not in _PHOTOS:
+        image = read_photo(path)
+        if LIGHT_FIX:
+            from faceforge import photo_light
+            from faceforge.landmarks import detect
+            rgb = np.ascontiguousarray(image)
+            fixed, info = photo_light.correct(rgb, detect(rgb))
+            if info['changed']:
+                image = Image.fromarray(fixed)
+                print(f'  Foto korrigiert ({os.path.basename(path)}): {photo_light.describe(info)}', flush=True)
+        _PHOTOS[key] = image
+    return _PHOTOS[key].copy()
+
+
+def read_photo(path):
+    """The photo as RGB, turned upright by its EXIF tag.  Cut-out photos (with transparency) are put on a light
     grey background: the colours under transparent pixels are often smeared
     leftovers that would read as hair or skin."""
     from faceforge.photocheck import open_source_image
-    im = open_source_image(path)
+    im = ImageOps.exif_transpose(open_source_image(path))
     if im.mode in ('RGBA', 'LA', 'PA') or (im.mode == 'P' and 'transparency' in im.info):
         im = im.convert('RGBA')
         bg = Image.new('RGBA', im.size, (235, 235, 235, 255))
@@ -940,6 +962,8 @@ def main():
                     help='Hautflecken eines kontrastreichen Fotos glätten (0 = aus, 1 = stark)')
     ap.add_argument('--eye-rings', type=float, default=0.0, metavar='0..1',
                     help='dunkelrote Ringe um die Augen eines kontrastreichen Fotos ausgleichen (0 = aus)')
+    ap.add_argument('--no-light-fix', action='store_true',
+                    help='Belichtung, Farbstich und Seitenschatten des Fotos nicht korrigieren')
     ap.add_argument('--no-skin-fit', action='store_true', help='Hautton nicht an das Foto anpassen (Standard: anpassen)')
     ap.add_argument('--brow-soften', type=float, default=0.7, metavar='0..1',
                     help='zu dunkle Brauen abschwächen (Standard 0.7, 0 = aus)')
@@ -962,6 +986,8 @@ def main():
     ap.add_argument('--best-of', type=int, default=1, metavar='N',
                     help='Mit --hair auto: die N besten Frisuren bauen und die mit der höchsten DINOv2-Ähnlichkeit zum Foto behalten')
     a = ap.parse_args()
+    global LIGHT_FIX
+    LIGHT_FIX = not a.no_light_fix
     os.makedirs(a.out, exist_ok=True)
     hair = a.hair if a.hair in (None, 'auto', 'buzz', 'tail', 'bald', 'undercut') else find_base(a.hair)
     base = auto_base(a.photo, a.id, match=a.base_match) if a.base == 'auto' else find_base(a.base)

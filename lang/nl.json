@@ -9,6 +9,8 @@
   "import_output_none": "Geen nieuwe voltooide gezichten gevonden (mappen met ID-naam).",
   "session_restored": "Laatste sessie hersteld: {n} foto's",
   "import_skipped": "{n} ingelezen faces zonder originele foto overgeslagen (worden niet opnieuw gemaakt).",
+  "one_click": "⚡ Face met 1 klik …",
+  "one_click_no_face": "{name}: geen gezicht gevonden, niet gemaakt.",
   "batch": "Batchmodus (map) …",
   "batch_none": "Geen foto's in de lijst.",
   "batch_log": "Batch: {n} foto's uit {d}",

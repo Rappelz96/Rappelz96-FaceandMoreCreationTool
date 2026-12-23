@@ -138,3 +138,8 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 27. Nowości w wersji 0.80
 
 - Okna dialogowe i narzędzi otwierają się tam, gdzie je zostawiono; te o zmiennym rozmiarze pamiętają też rozmiar.
+
+## 28. Nowości w wersji 0.81
+
+- „Face jednym kliknięciem” (strona startowa i pasek zdjęć): wybierz zdjęcia i otrzymaj gotowe twarze. Nic nie jest instalowane w grze.
+- Zbyt ciemne lub ciepło zabarwione zdjęcia oraz ostre cienie po jednej stronie twarzy są wyrównywane przed odczytem kolorów; plik zdjęcia pozostaje bez zmian.

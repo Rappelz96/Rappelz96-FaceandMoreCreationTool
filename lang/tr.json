@@ -9,6 +9,8 @@
   "import_output_none": "Yeni tamamlanmış yüz bulunamadı (ID adlı klasörler).",
   "session_restored": "Son oturum geri yüklendi: {n} fotoğraf",
   "import_skipped": "Orijinal fotoğrafı olmayan {n} yüklenmiş yüz atlandı (yeniden oluşturulmaz).",
+  "one_click": "⚡ Tek tıkla Face …",
+  "one_click_no_face": "{name}: yüz bulunamadı, oluşturulmadı.",
   "batch": "Toplu mod (klasör) …",
   "batch_none": "Listede fotoğraf yok.",
   "batch_log": "Toplu: {d} içinden {n} fotoğraf",

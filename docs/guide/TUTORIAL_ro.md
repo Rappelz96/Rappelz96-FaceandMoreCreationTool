@@ -138,3 +138,8 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 27. Noutăți în versiunea 0.80
 
 - Dialogurile și ferestrele de instrumente se deschid unde le-ați lăsat; cele redimensionabile își păstrează și mărimea.
+
+## 28. Noutăți în versiunea 0.81
+
+- „Face dintr-un clic” (pagina de start și bara de fotografii): alegeți fotografii și primiți fețele gata. În joc nu se instalează nimic.
+- Fotografiile prea întunecate sau cu tentă caldă și umbrele puternice pe o parte a feței sunt compensate înainte de citirea culorilor; fișierul foto rămâne neschimbat.

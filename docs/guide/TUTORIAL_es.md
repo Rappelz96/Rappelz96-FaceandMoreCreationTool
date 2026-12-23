@@ -138,3 +138,8 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 27. Novedades de la versión 0.80
 
 - Los diálogos y las ventanas de herramientas se abren donde los dejaste; los redimensionables conservan también su tamaño.
+
+## 28. Novedades de la versión 0.81
+
+- «Face con 1 clic» (página de inicio y barra de fotos): eliges fotos y obtienes las caras terminadas. No se instala nada en el juego.
+- Las fotos demasiado oscuras o con tono cálido y las sombras duras en un lado de la cara se compensan antes de leer los colores; tu archivo de foto no cambia.

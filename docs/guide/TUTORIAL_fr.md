@@ -138,3 +138,8 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 27. Nouveautés de la version 0.80
 
 - Les dialogues et fenêtres d’outils s’ouvrent là où vous les avez laissés ; ceux qui sont redimensionnables gardent aussi leur taille.
+
+## 28. Nouveautés de la version 0.81
+
+- « Face en 1 clic » (page d’accueil et barre des photos) : choisissez des photos et obtenez les visages terminés. Rien n’est installé dans le jeu.
+- Les photos trop sombres ou à dominante chaude et les ombres dures d’un côté du visage sont corrigées avant la lecture des couleurs ; votre fichier photo n’est pas modifié.

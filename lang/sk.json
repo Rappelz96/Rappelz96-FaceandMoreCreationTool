@@ -9,6 +9,8 @@
   "import_output_none": "Nenašli sa žiadne nové hotové tváre (priečinky s názvom ID).",
   "session_restored": "Posledná relácia obnovená: {n} fotografií",
   "import_skipped": "{n} načítaných tvárí bez pôvodnej fotky preskočených (nevytvárajú sa znova).",
+  "one_click": "⚡ Face na 1 klik …",
+  "one_click_no_face": "{name}: tvár sa nenašla, nevytvorené.",
   "batch": "Dávkový režim (priečinok) …",
   "batch_none": "V zozname nie sú žiadne fotky.",
   "batch_log": "Dávka: {n} fotiek z {d}",

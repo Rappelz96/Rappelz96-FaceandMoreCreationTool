@@ -9,6 +9,8 @@
   "import_output_none": "Inga nya färdiga ansikten hittades (mappar med ID-namn).",
   "session_restored": "Senaste sessionen återställd: {n} foton",
   "import_skipped": "{n} inlästa ansikten utan originalfoto hoppades över (skapas inte på nytt).",
+  "one_click": "⚡ Face med 1 klick …",
+  "one_click_no_face": "{name}: inget ansikte hittades, inte byggt.",
   "batch": "Batchläge (mapp) …",
   "batch_none": "Inga foton i listan.",
   "batch_log": "Batch: {n} foton från {d}",

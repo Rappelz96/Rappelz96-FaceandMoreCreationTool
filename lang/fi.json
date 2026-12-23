@@ -9,6 +9,8 @@
   "import_output_none": "Uusia valmiita kasvoja ei löytynyt (ID-nimiset kansiot).",
   "session_restored": "Viimeisin istunto palautettu: {n} kuvaa",
   "import_skipped": "{n} ladattua kasvoa ilman alkuperäistä kuvaa ohitettiin (niitä ei luoda uudelleen).",
+  "one_click": "⚡ Face 1 napsautuksella …",
+  "one_click_no_face": "{name}: kasvoja ei löytynyt, ei luotu.",
   "batch": "Erätila (kansio) …",
   "batch_none": "Listassa ei ole kuvia.",
   "batch_log": "Erä: {n} kuvaa kansiosta {d}",

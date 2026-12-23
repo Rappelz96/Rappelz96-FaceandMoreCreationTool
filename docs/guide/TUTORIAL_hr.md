@@ -138,3 +138,8 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 ## 27. Novo u verziji 0.80
 
 - Dijalozi i prozori alata otvaraju se tamo gdje ste ih ostavili; oni promjenjive veličine pamte i veličinu.
+
+## 28. Novo u verziji 0.81
+
+- „Face jednim klikom“ (početna stranica i traka s fotografijama): odaberite fotografije i dobijte gotova lica. U igru se ništa ne instalira.
+- Pretamne ili toplo obojene fotografije i jake sjene na jednoj strani lica izravnavaju se prije očitavanja boja; datoteka fotografije ostaje nepromijenjena.

@@ -9,6 +9,8 @@
   "import_output_none": "Nie znaleziono nowych gotowych twarzy (foldery o nazwach ID).",
   "session_restored": "Przywrócono ostatnią sesję: {n} zdjęć",
   "import_skipped": "Pominięto {n} wczytanych twarzy bez oryginalnego zdjęcia (nie są tworzone ponownie).",
+  "one_click": "⚡ Face jednym kliknięciem …",
+  "one_click_no_face": "{name}: nie znaleziono twarzy, nie utworzono.",
   "batch": "Tryb wsadowy (folder) …",
   "batch_none": "Brak zdjęć na liście.",
   "batch_log": "Wsad: {n} zdjęć z {d}",

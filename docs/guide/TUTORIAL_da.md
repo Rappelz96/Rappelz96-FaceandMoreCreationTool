@@ -138,3 +138,8 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 27. Nyt i version 0.80
 
 - Dialoger og værktøjsvinduer åbner, hvor du forlod dem; vinduer, der kan skaleres, husker også størrelsen.
+
+## 28. Nyt i version 0.81
+
+- "Face med 1 klik" (startsiden og fotolinjen): vælg billeder og få færdige ansigter. Intet installeres i spillet.
+- For mørke eller varmt farvede billeder og hårde skygger i den ene side af ansigtet udjævnes, før farverne aflæses; din billedfil ændres ikke.

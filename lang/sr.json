@@ -9,6 +9,8 @@
   "import_output_none": "Nisu pronađena nova gotova lica (folderi sa ID nazivima).",
   "session_restored": "Poslednja sesija vraćena: {n} fotografija",
   "import_skipped": "Preskočeno {n} učitanih lica bez originalne fotografije (neće se ponovo praviti).",
+  "one_click": "⚡ Face једним кликом …",
+  "one_click_no_face": "{name}: лице није пронађено, није направљено.",
   "batch": "Grupni režim (fascikla) …",
   "batch_none": "Nema fotografija na listi.",
   "batch_log": "Grupno: {n} fotografija iz {d}",

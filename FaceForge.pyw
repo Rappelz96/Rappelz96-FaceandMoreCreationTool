@@ -26,7 +26,7 @@ C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.80.0'
+VERSION = '0.81.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -632,7 +632,7 @@ class App:
     def build_photos(self, f):
         bar = ttk.Frame(f, style='Toolbar.TFrame', padding=3)
         bar.pack(fill='x', pady=(4, 2))
-        for key, cmd in (('add_files', self.add_files), ('add_folder', self.add_folder),
+        for key, cmd in (('one_click', self.one_click), ('add_files', self.add_files), ('add_folder', self.add_folder),
                          ('import_output', self.import_output),
                          ('photo_sources', self.open_photo_sources), ('batch', self.batch),
                          ('add_side', self.add_side),
@@ -1584,13 +1584,49 @@ class App:
         if not club or not club.strip():
             return
         self.tree.selection_set(new)
-        def build_when_ready():
-            if any('photo_check:' + item in self.timed_tasks for item in new):
-                self.root.after(150, build_when_ready)
-            elif all(item in self.rows for item in new):
-                self.tree.selection_set(new)
-                self.start(True, club_name=club.strip())
-        build_when_ready()
+        self.build_when_checked(new, club_name=club.strip())
+
+    def build_when_checked(self, items, **options):
+        """Build the rows `items` as soon as their photo check has finished; photos without a face are left out."""
+        if any('photo_check:' + item in self.timed_tasks for item in items):
+            self.root.after(150, lambda: self.build_when_checked(items, **options))
+            return
+        if not all(item in self.rows for item in items):
+            return                                  # removed from the list while waiting
+        usable = []
+        for item in items:
+            check = self.rows[item].get('check')
+            if check and any(key == 'no_face' for key, _values in check[1]):
+                self.log(self.t('one_click_no_face', name=os.path.basename(self.rows[item]['source_photo'])))
+            else:
+                usable.append(item)
+        if not usable:
+            messagebox.showinfo(APP_NAME, self.t('nothing'))
+            return
+        self.tree.selection_set(usable)
+        self.start(True, **options)
+
+    # everything automatic, whatever was chosen last in the options; nothing is saved or installed
+    ONE_CLICK = {'base': 'auto', 'hair': 'auto', 'reshape': True, 'recolour': True, 'hair_colour': '',
+                 'beard_colour': '', 'donor_beard': 'auto', 'best_of': False, 'render_result': True}
+
+    def one_click(self):
+        """Pick photos and get finished faces: add, check and build with automatic settings."""
+        if self.projects.busy or (self.worker and self.worker.is_alive()):
+            messagebox.showinfo(APP_NAME, self.t('busy'))
+            return
+        files = filedialog.askopenfilenames(filetypes=[('Fotos / photos', ' '.join('*' + e for e in PHOTO_TYPES)),
+                                                        ('*', '*')])
+        if not files:
+            return
+        self.sidebar.show('editor')
+        files = [os.path.normpath(p) for p in files]
+        for p in sorted(files, key=lambda p: any(w in self.SIDE_WORDS for w in self._name_words(p))):
+            self.add_row(p)
+        items = [i for i in self.tree.get_children() if self.rows[i].get('source_photo') in files]
+        if items:
+            self.tree.selection_set(items)
+            self.build_when_checked(items, overrides=self.ONE_CLICK)
 
     def add_folder(self):
         d = filedialog.askdirectory()
@@ -2261,7 +2297,7 @@ class App:
                 return str(number)
         raise RuntimeError('No free custom face IDs remain in 900000–999999.')
 
-    def start(self, only_selected, club_name=None):
+    def start(self, only_selected, club_name=None, overrides=None):
         if self.projects.busy or (self.worker and self.worker.is_alive()):
             messagebox.showinfo(APP_NAME, self.t('busy'))
             return
@@ -2276,8 +2312,9 @@ class App:
             items = [i for i in items if i not in imported]
             if not items:
                 return
-        if not self.active_face_roots(self.cfg) and any(not os.path.isdir(self.projects.options_for(
-                self.rows[item], self.cfg).get('base', '')) for item in items):
+        wanted = {**self.cfg, **(overrides or {})}
+        if not self.active_face_roots(wanted) and any(not os.path.isdir(self.projects.options_for(
+                self.rows[item], wanted).get('base', '')) for item in items):
             messagebox.showinfo(APP_NAME, self.t('no_faces'))
             return
         if any('photo_check:' + item in self.timed_tasks for item in items):
@@ -2303,7 +2340,7 @@ class App:
         self.progress.configure(mode='determinate', value=0)
         self._progress_spinning = False
         self.stop_flag.clear()
-        cfg = dict(self.cfg)
+        cfg = {**self.cfg, **(overrides or {})}
         done_cb = None
         if club_name:
             safe = ''.join(c for c in club_name if c.isalnum() or c in ' _-.').strip().strip('.')

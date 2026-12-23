@@ -9,6 +9,8 @@
   "import_output_none": "Nem található új kész arc (ID nevű mappák).",
   "session_restored": "Utolsó munkamenet visszaállítva: {n} fénykép",
   "import_skipped": "{n} betöltött arc eredeti fotó nélkül kihagyva (nem készülnek újra).",
+  "one_click": "⚡ Face 1 kattintással …",
+  "one_click_no_face": "{name}: nem található arc, nem készült el.",
   "batch": "Kötegelt mód (mappa) …",
   "batch_none": "Nincs fotó a listában.",
   "batch_log": "Köteg: {n} fotó innen: {d}",

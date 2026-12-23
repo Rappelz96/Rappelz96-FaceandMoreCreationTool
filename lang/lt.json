@@ -9,6 +9,8 @@
   "import_output_none": "Naujų paruoštų veidų nerasta (aplankai su ID pavadinimais).",
   "session_restored": "Paskutinė sesija atkurta: {n} nuotraukų",
   "import_skipped": "Praleista {n} įkeltų veidų be originalios nuotraukos (jie nekuriami iš naujo).",
+  "one_click": "⚡ Face vienu paspaudimu …",
+  "one_click_no_face": "{name}: veidas nerastas, nesukurta.",
   "batch": "Paketinis režimas (aplankas) …",
   "batch_none": "Sąraše nėra nuotraukų.",
   "batch_log": "Paketas: {n} nuotraukos iš {d}",

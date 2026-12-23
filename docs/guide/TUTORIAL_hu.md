@@ -138,3 +138,8 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 27. Újdonságok a 0.80-ös verzióban
 
 - A párbeszéd- és eszközablakok ott nyílnak meg, ahol hagyta őket; az átméretezhetők a méretüket is megjegyzik.
+
+## 28. Újdonságok a 0.81-es verzióban
+
+- „Face 1 kattintással” (kezdőlap és fotósáv): válassz fotókat, és kész arcokat kapsz. A játékba semmi nem települ.
+- A túl sötét vagy meleg színárnyalatú fotókat és az arc egyik oldalán lévő kemény árnyékot a program a színek leolvasása előtt kiegyenlíti; a fotófájl nem változik.

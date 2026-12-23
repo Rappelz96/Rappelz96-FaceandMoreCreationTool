@@ -138,3 +138,8 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 27. Jaunumi versijā 0.80
 
 - Dialogi un rīku logi atveras tur, kur tos atstājāt; maināma izmēra logi saglabā arī izmēru.
+
+## 28. Jaunumi versijā 0.81
+
+- „Face ar 1 klikšķi” (sākumlapa un fotoattēlu josla): izvēlies fotoattēlus un saņem gatavas sejas. Spēlē nekas netiek instalēts.
+- Pārāk tumši vai silta toņa fotoattēli un asas ēnas vienā sejas pusē tiek izlīdzināti pirms krāsu nolasīšanas; fotoattēla fails netiek mainīts.
