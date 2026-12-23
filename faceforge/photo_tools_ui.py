@@ -12,6 +12,7 @@ from .photo_tools import Edit, apply, destination, load
 
 PREVIEW = 1000          # longest side of the working copy; the saved picture keeps the full resolution
 DOTS = ('#39d0ff', '#39d0ff', '#ff6fa5', '#ff6fa5')
+SEARCH = threading.Lock()
 
 
 class PhotoToolsDialog:
@@ -25,6 +26,8 @@ class PhotoToolsDialog:
         self.moves = np.zeros((4, 2))
         self.drag = None
         self.box = (0, 0, 1, 1)         # where the picture is on the canvas
+        self.shown = None               # (edit, canvas width, height) of that picture
+        self.waiting = None             # a face search that is about to start
         self.win = tk.Toplevel(app.root)
         self.win.title(self.t('pt_title'))
         self.win.transient(app.root)
@@ -77,7 +80,16 @@ class PhotoToolsDialog:
             self.found, self.moves = None, np.zeros((4, 2))
         self.draw()
         if geometry and self.pointing.get():
-            self.detect()
+            self.later()
+
+    def later(self):
+        """One search when a slider has come to rest, not one for every step of it."""
+        if self.waiting is not None:
+            self.win.after_cancel(self.waiting)
+        self.waiting = self.win.after(300, self.detect)
+
+    def geometry(self):
+        return self.edit.quarters, self.edit.mirror, self.edit.angle, self.edit.crop
 
     def turn(self, step):
         self.change(quarters=(self.edit.quarters + step) % 4, crop=None)
@@ -111,22 +123,24 @@ class PhotoToolsDialog:
         self.draw()
 
     def detect(self):
-        edit = self.edit
-        picture = np.asarray(apply(self.small, edit).convert('RGB'))
+        self.waiting = None
+        where = self.geometry()
+        picture = np.asarray(apply(self.small, self.edit).convert('RGB'))
         self.status.configure(text=self.t('pt_search'))
 
         def work():
             try:
                 from . import landmarks
-                points = landmarks.detect(picture)
+                with SEARCH:                        # one detector, one search at a time
+                    points = landmarks.detect(picture)
                 shares = None if points is None else photo_points.anchors(points) / picture.shape[1::-1]
             except Exception:  # noqa: BLE001 - shown as "no face found"
                 shares = None
-            self.win.after(0, lambda: self.detected(edit, shares))
+            self.win.after(0, lambda: self.detected(where, shares))
         threading.Thread(target=work, daemon=True).start()
 
-    def detected(self, edit, shares):
-        if edit != self.edit or not self.win.winfo_exists():
+    def detected(self, where, shares):
+        if not self.win.winfo_exists() or where != self.geometry():     # tone changes keep the result
             return
         self.found = shares
         self.status.configure(text=self.t('pt_hint' if shares is not None else 'pt_noface'))
@@ -134,13 +148,15 @@ class PhotoToolsDialog:
 
     # ------------------------------------------------------------ picture and mouse
     def draw(self):
-        picture = apply(self.small, self.edit)
         width, height = max(self.canvas.winfo_width(), 50), max(self.canvas.winfo_height(), 50)
-        scale = min(width / picture.width, height / picture.height)
-        size = (max(1, int(picture.width * scale)), max(1, int(picture.height * scale)))
-        picture = picture.resize(size, Image.Resampling.BILINEAR)
-        self.box = ((width - size[0]) // 2, (height - size[1]) // 2, size[0], size[1])
-        self.image = ImageTk.PhotoImage(picture, master=self.win)
+        if self.shown != (self.edit, width, height):      # dragging a point must not work on the picture again
+            picture = apply(self.small, self.edit)
+            scale = min(width / picture.width, height / picture.height)
+            size = (max(1, int(picture.width * scale)), max(1, int(picture.height * scale)))
+            picture = picture.resize(size, Image.Resampling.BILINEAR)
+            self.box = ((width - size[0]) // 2, (height - size[1]) // 2, size[0], size[1])
+            self.image = ImageTk.PhotoImage(picture, master=self.win)
+            self.shown = (self.edit, width, height)
         self.canvas.delete('all')
         self.canvas.create_image(self.box[0], self.box[1], anchor='nw', image=self.image)
         if self.pointing.get() and self.found is not None:
