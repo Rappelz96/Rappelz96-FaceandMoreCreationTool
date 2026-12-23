@@ -147,3 +147,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 ## 29. Novosti v različici 0.82
 
 - 3D delovni prostor ima zavihek »Hair Studio«: izberite pričesko iz knjižnice obrazov, nastavite barvo, lego in velikost, shranite kot predlogo in zapišite z »Zapiši v kopijo«. Brez grafične kartice se glava zdaj vrti veliko bolj gladko.
+
+## 30. Novosti v različici 0.83
+
+- Z možnostjo FLAME se nasmeh ali odprta usta na fotografiji delno odstranijo iz oblike glave. Za to v nastavitvah še enkrat uvozite datoteko FLAME.

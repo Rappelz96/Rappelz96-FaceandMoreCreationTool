@@ -54,15 +54,17 @@ def import_model(source, destination=MODEL):
             or faces.min() < 0 or faces.max() >= len(vertices)):
         raise ValueError('Invalid FLAME triangles.')
     modes = shape[..., :40]
+    expression = shape[..., 300:350]                  # used to take a smile or open mouth out of a photo
     if (vertices.dtype.kind != 'f' or modes.dtype.kind != 'f'
-            or not np.isfinite(vertices).all() or not np.isfinite(modes).all()):
+            or not np.isfinite(vertices).all() or not np.isfinite(modes).all()
+            or not np.isfinite(expression).all()):
         raise ValueError('Invalid FLAME vertex or shape values.')
     with tempfile.NamedTemporaryFile(dir=destination.parent, suffix='.tmp', delete=False) as stream:
         temporary = Path(stream.name)
     try:
         with temporary.open('wb') as stream:
             np.savez_compressed(stream, vertices=vertices.astype('f4'), faces=faces.astype('i4'),
-                                shape=modes.astype('f4'))
+                                shape=modes.astype('f4'), expression=expression.astype('f4'))
         temporary.replace(destination)
     finally:
         temporary.unlink(missing_ok=True)

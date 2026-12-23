@@ -147,3 +147,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 ## 29. Nytt i version 0.82
 
 - 3D-arbetsytan har fliken ”Hair Studio”: välj en frisyr ur ansiktsbiblioteket, ställ in färg, läge och storlek, spara som mall och skriv med ”Skriv till en kopia”. Utan grafikkort snurrar huvudet nu mycket mjukare.
+
+## 30. Nytt i version 0.83
+
+- Med FLAME-valet tas ett leende eller en öppen mun på fotot delvis bort från huvudformen. Importera FLAME-filen en gång till under Inställningar.

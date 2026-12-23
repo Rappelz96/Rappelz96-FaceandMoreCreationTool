@@ -147,3 +147,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 ## 29. Nouveautés de la version 0.82
 
 - L’espace 3D a un onglet « Hair Studio » : choisissez une coiffure de votre bibliothèque de visages, réglez couleur, position et taille, gardez-la comme modèle et enregistrez avec « Écrire dans une copie ». Sans carte graphique, la tête tourne désormais bien plus fluidement.
+
+## 30. Nouveautés de la version 0.83
+
+- Avec l’option FLAME, un sourire ou une bouche ouverte sur la photo est en partie retiré de la forme de la tête. Réimportez une fois le fichier FLAME dans les réglages.

@@ -147,3 +147,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 ## 29. Nyt i version 0.82
 
 - 3D-arbejdsområdet har fanen „Hair Studio“: vælg en frisure fra dit ansigtsbibliotek, indstil farve, placering og størrelse, gem den som skabelon og skriv den med „Skriv til en kopi“. Uden grafikkort drejer hovedet nu meget mere jævnt.
+
+## 30. Nyt i version 0.83
+
+- Med FLAME slået til fjernes et smil eller en åben mund på fotoet delvist fra hovedformen. Importér FLAME-filen én gang til under Indstillinger.

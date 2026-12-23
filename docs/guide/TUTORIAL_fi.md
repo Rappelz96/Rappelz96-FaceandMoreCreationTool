@@ -147,3 +147,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 ## 29. Uutta versiossa 0.82
 
 - 3D-työtilassa on ”Hair Studio” -välilehti: valitse kampaus kasvokirjastosta, säädä väri, paikka ja koko, tallenna malliksi ja kirjoita ”Kirjoita kopioon” -painikkeella. Ilman näytönohjainta pää pyörii nyt paljon sulavammin.
+
+## 30. Uutta versiossa 0.83
+
+- FLAME-valinnalla kuvassa näkyvä hymy tai avoin suu poistetaan osittain pään muodosta. Tuo FLAME-tiedosto asetuksissa kerran uudelleen.

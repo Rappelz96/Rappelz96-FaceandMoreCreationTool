@@ -147,3 +147,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 ## 29. Nowości w wersji 0.82
 
 - Obszar 3D ma kartę „Hair Studio”: wybierz fryzurę z biblioteki twarzy, ustaw kolor, położenie i rozmiar, zapisz jako szablon i zapisz przyciskiem „Zapisz do kopii”. Bez karty graficznej głowa obraca się teraz znacznie płynniej.
+
+## 30. Nowości w wersji 0.83
+
+- Z opcją FLAME uśmiech lub otwarte usta na zdjęciu są częściowo usuwane z kształtu głowy. W tym celu zaimportuj ponownie plik FLAME w Ustawieniach.

@@ -147,3 +147,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 ## 29. Jaunumi versijā 0.82
 
 - 3D darbvietā ir cilne „Hair Studio”: izvēlieties frizūru no seju bibliotēkas, iestatiet krāsu, pozīciju un izmēru, saglabājiet kā veidni un ierakstiet ar „Ierakstīt kopijā”. Bez grafikas kartes galva tagad griežas daudz vienmērīgāk.
+
+## 30. Jaunumi versijā 0.83
+
+- Ar FLAME opciju smaids vai atvērta mute fotoattēlā daļēji tiek izņemta no galvas formas. Tam iestatījumos vēlreiz importējiet FLAME failu.

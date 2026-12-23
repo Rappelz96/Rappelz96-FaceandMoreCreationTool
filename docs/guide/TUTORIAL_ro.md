@@ -147,3 +147,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 ## 29. Noutăți în versiunea 0.82
 
 - Spațiul 3D are fila „Hair Studio”: alegeți o coafură din biblioteca de fețe, reglați culoarea, poziția și mărimea, salvați ca șablon și scrieți cu „Scrie într-o copie”. Fără placă grafică, capul se rotește acum mult mai fluid.
+
+## 30. Noutăți în versiunea 0.83
+
+- Cu opțiunea FLAME, un zâmbet sau o gură deschisă din fotografie este eliminată parțial din forma capului. Importați din nou fișierul FLAME din Setări.

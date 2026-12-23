@@ -147,3 +147,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 ## 29. Nytt i versjon 0.82
 
 - 3D-arbeidsområdet har fanen «Hair Studio»: velg en frisyre fra ansiktsbiblioteket, still inn farge, plassering og størrelse, lagre som mal og skriv med «Skriv til en kopi». Uten grafikkort roterer hodet nå mye jevnere.
+
+## 30. Nytt i versjon 0.83
+
+- Med FLAME-valget fjernes et smil eller en åpen munn på bildet delvis fra hodeformen. Importer FLAME-filen én gang til under Innstillinger.

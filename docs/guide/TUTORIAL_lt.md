@@ -147,3 +147,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 ## 29. Naujovės 0.82 versijoje
 
 - 3D darbo srityje yra skirtukas „Hair Studio“: pasirinkite šukuoseną iš veidų bibliotekos, nustatykite spalvą, padėtį ir dydį, išsaugokite kaip šabloną ir įrašykite mygtuku „Įrašyti į kopiją“. Be vaizdo plokštės galva dabar sukasi daug sklandžiau.
+
+## 30. Naujovės 0.83 versijoje
+
+- Įjungus FLAME, šypsena ar pravira burna nuotraukoje iš dalies pašalinama iš galvos formos. Tam dar kartą importuokite FLAME failą nustatymuose.

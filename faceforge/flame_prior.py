@@ -15,6 +15,7 @@ from .raster import rasterize
 
 MODEL = Path(__file__).resolve().parents[1] / 'models' / 'flame2023_open.npz'
 SKIN_VERTICES = 3931
+MIN_EXPRESSION = 0.05      # reshape.expression_strength below this counts as a neutral photo
 
 
 def _embedding(vertices, faces):
@@ -68,6 +69,12 @@ def _embedding(vertices, faces):
 
 @lru_cache(maxsize=1)
 def load_prior():
+    return _load()[:3]
+
+
+@lru_cache(maxsize=1)
+def _load():
+    """ids, neutral points, identity modes and (None for an older import) expression modes."""
     if not MODEL.is_file():
         raise PhotoTextureError('FLAME 2023 Open fehlt. Modell mit tools/import_flame.py importieren.')
     try:
@@ -75,12 +82,52 @@ def load_prior():
             vertices = np.asarray(data['vertices'], np.float64)
             faces = np.asarray(data['faces'], np.intp)
             basis = np.asarray(data['shape'], np.float64)
+            expression = np.asarray(data['expression'], np.float64) if 'expression' in data.files else None
     except (OSError, ValueError, KeyError) as ex:
         raise PhotoTextureError(f'FLAME-Modell kann nicht geladen werden: {ex}') from ex
     ids, triangles, weights = _embedding(vertices, faces)
     neutral = np.einsum('nk,nkc->nc', weights, vertices[triangles])
     modes = np.einsum('nk,nkcp->ncp', weights, basis[triangles])
-    return ids, neutral, modes
+    if expression is not None:
+        expression = np.einsum('nk,nkcp->ncp', weights, expression[triangles])
+    return ids, neutral, modes, expression
+
+
+def has_expression():
+    return MODEL.is_file() and _load()[3] is not None
+
+
+def expression_offsets(landmarks):
+    """How far a smile or open mouth moves the photo landmarks, as (ids, (n, 2) pixel offsets: x right, y down).
+
+    Identity and expression are fitted together to the front view; only the expression part is returned.
+    None without expression modes or when the landmarks do not fit the model."""
+    ids, neutral, identity, expression = _load()
+    if expression is None:
+        return None
+    observed = np.stack([landmarks[ids, 0], -landmarks[ids, 1], -landmarks[ids, 2]], 1)
+    scale, rotation, shift = umeyama(observed, neutral)
+    if not np.isfinite(scale) or scale <= 0:
+        return None
+    target = scale * observed @ rotation.T + shift
+    modes = np.concatenate([identity, expression], axis=2)
+    penalty = np.diag(np.r_[np.full(identity.shape[2], 0.0025**2), np.full(expression.shape[2], 0.006**2)])
+    shape, values = neutral, np.zeros(modes.shape[2])
+    for _ in range(3):
+        s, r, t = umeyama(shape, target)
+        aligned = s * shape @ r.T + t
+        field = s * np.einsum('ij,njp->nip', r, modes)
+        field -= field.mean(axis=0, keepdims=True)
+        xy = field[:, :2].reshape(-1, modes.shape[2])
+        rest = (target - (aligned + field @ values))[:, :2].reshape(-1)
+        values = np.clip(values + np.linalg.solve(xy.T @ xy + penalty, xy.T @ rest - penalty @ values), -3, 3)
+        shape = neutral + modes @ values
+    if np.median(np.linalg.norm((target - aligned - field @ values)[:, :2], axis=1)) > 0.025:
+        return None
+    offset = field[..., identity.shape[2]:] @ values[identity.shape[2]:]
+    offset[:, 2] = 0.0
+    pixels = offset @ rotation / scale                 # back into the photo's frame
+    return ids, np.stack([pixels[:, 0], -pixels[:, 1]], 1)
 
 
 def regularize(points, moves, landmark_ids):

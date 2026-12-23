@@ -1,3 +1,11 @@
+# v0.83.0 — 2026-12-23
+
+## Improvements
+- With the FLAME option, a smile or open mouth recognised in the photo is partly taken out of the head shape. The gain is small. Neutral photos give the same head as before.
+
+## Technical Changes
+- The FLAME import now also stores 50 expression shapes. Import your FLAME 2023 Open file once again (Settings) to use the correction; an older import keeps working as before.
+
 # v0.82.0 — 2026-12-23
 
 ## New

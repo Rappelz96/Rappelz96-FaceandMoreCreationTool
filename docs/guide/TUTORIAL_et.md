@@ -147,3 +147,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 ## 29. Uut versioonis 0.82
 
 - 3D-tööalal on vahekaart „Hair Studio“: vali näoteegist soeng, määra värv, asend ja suurus, salvesta mallina ja kirjuta nupuga „Kirjuta koopiasse“. Ilma graafikakaardita pöörleb pea nüüd palju sujuvamalt.
+
+## 30. Uut versioonis 0.83
+
+- FLAME-i valikuga eemaldatakse fotol olev naeratus või avatud suu osaliselt pea kujust. Selleks impordi FLAME-fail seadetes uuesti.

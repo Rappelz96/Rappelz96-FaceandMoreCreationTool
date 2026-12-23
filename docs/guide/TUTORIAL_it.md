@@ -147,3 +147,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 ## 29. Novità della versione 0.82
 
 - Lo spazio 3D ha la scheda «Hair Studio»: scegli un’acconciatura dalla libreria dei volti, regola colore, posizione e dimensione, salvala come modello e scrivila con «Scrivi in una copia». Senza scheda grafica la testa ora ruota molto più fluidamente.
+
+## 30. Novità della versione 0.83
+
+- Con l’opzione FLAME, un sorriso o una bocca aperta nella foto vengono in parte tolti dalla forma della testa. Reimporta una volta il file FLAME nelle Impostazioni.

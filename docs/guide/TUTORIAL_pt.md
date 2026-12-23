@@ -147,3 +147,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 ## 29. Novidades da versão 0.82
 
 - O espaço 3D tem o separador «Hair Studio»: escolha um penteado da biblioteca de rostos, ajuste cor, posição e tamanho, guarde como modelo e grave com «Escrever numa cópia». Sem placa gráfica a cabeça roda agora de forma muito mais fluida.
+
+## 30. Novidades da versão 0.83
+
+- Com a opção FLAME, um sorriso ou uma boca aberta na foto é em parte retirado da forma da cabeça. Para isso, volte a importar o ficheiro FLAME nas Definições.

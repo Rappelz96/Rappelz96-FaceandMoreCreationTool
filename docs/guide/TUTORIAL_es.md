@@ -147,3 +147,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 ## 29. Novedades de la versión 0.82
 
 - El espacio 3D tiene la pestaña «Hair Studio»: elige un peinado de tu biblioteca de caras, ajusta color, posición y tamaño, guárdalo como plantilla y escríbelo con «Escribir en una copia». Sin tarjeta gráfica la cabeza gira ahora con mucha más fluidez.
+
+## 30. Novedades de la versión 0.83
+
+- Con la opción FLAME, una sonrisa o una boca abierta en la foto se eliminan en parte de la forma de la cabeza. Vuelve a importar el archivo FLAME en Ajustes.

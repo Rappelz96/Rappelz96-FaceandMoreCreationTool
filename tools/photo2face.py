@@ -412,7 +412,7 @@ def fit_key(base_dir, img, fit_sides, use_flame=False):
     for rgb in (img, *(rgb for _, rgb in fit_sides)):
         inputs.append((rgb.shape, hashlib.sha256(rgb.tobytes()).hexdigest()))
     from faceforge.reshape import RESHAPE_VERSION
-    return hashlib.sha256(json.dumps([2 if use_flame else 1, RESHAPE_VERSION, inputs]).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([3 if use_flame else 1, RESHAPE_VERSION, inputs]).encode()).hexdigest()
 
 
 def load_head_fit(path, key, head):

@@ -147,3 +147,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 ## 29. Újdonságok a 0.82-es verzióban
 
 - A 3D munkaterületen „Hair Studio” fül van: válasszon frizurát az arckönyvtárból, állítsa be a színt, helyzetet és méretet, mentse sablonként, és írja ki az „Írás másolatba” gombbal. Videokártya nélkül a fej most sokkal gördülékenyebben forog.
+
+## 30. Újdonságok a 0.83-as verzióban
+
+- A FLAME beállítással a fotón látható mosoly vagy nyitott száj részben kikerül a fejformából. Ehhez importálja újra a FLAME-fájlt a Beállításokban.

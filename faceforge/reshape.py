@@ -105,9 +105,12 @@ def _vertex_normals(pos, tris):
     return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
 
 
-def _view_constraints(head, photo, L, P3, depth=0.5, strength=0.9, cap=0.025):
+def _view_constraints(head, photo, L, P3, depth=0.5, strength=0.9, cap=0.025, offsets=None):
     """Return local 3D displacement constraints for one camera view."""
     P3, use, s, R, t, resid, rz = _fit(head, L, photo, P3)
+    if offsets is not None:                  # the part of the difference that is only the facial expression
+        ids, pixels = offsets
+        resid[ids] -= pixels
     d = np.zeros((len(L), 3))
     cam = np.zeros((len(L), 3))
     cam[:, 0], cam[:, 1] = resid[:, 0] / s, -resid[:, 1] / s
@@ -212,8 +215,15 @@ def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002,
         debug['expression'] = round(expression_strength(L), 2)
     # Front and oblique views contribute constraints to the same local-space
     # deformation field. Side views now guide geometry as well as texture.
+    offsets = None
+    if use_flame:
+        from .flame_prior import MIN_EXPRESSION, expression_offsets
+        if expression_strength(L) > MIN_EXPRESSION:
+            offsets = expression_offsets(L)
+        if debug is not None:
+            debug['flame_expression'] = offsets is not None
     front_P, front_d, front_error, front_ids = _view_constraints(
-        head, photo, L, P3, depth=depth, strength=strength, cap=cap)
+        head, photo, L, P3, depth=depth, strength=strength, cap=cap, offsets=offsets)
     if use_flame:
         from .flame_prior import regularize
         front_d, count = regularize(front_P, front_d, front_ids)

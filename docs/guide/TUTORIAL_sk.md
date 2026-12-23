@@ -147,3 +147,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 ## 29. Novinky vo verzii 0.82
 
 - V 3D pracovnej ploche je karta „Hair Studio“: vyberte účes z knižnice tvárí, nastavte farbu, polohu a veľkosť, uložte ako šablónu a zapíšte pomocou „Zapísať do kópie“. Bez grafickej karty sa hlava otáča oveľa plynulejšie.
+
+## 30. Novinky vo verzii 0.83
+
+- S voľbou FLAME sa úsmev alebo otvorené ústa na fotke sčasti odstránia z tvaru hlavy. Importujte preto súbor FLAME v Nastaveniach ešte raz.

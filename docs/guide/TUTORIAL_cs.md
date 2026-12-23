@@ -147,3 +147,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 ## 29. Novinky ve verzi 0.82
 
 - Ve 3D pracovní ploše je záložka „Hair Studio“: vyberte účes z knihovny obličejů, nastavte barvu, polohu a velikost, uložte jako šablonu a zapište pomocí „Zapsat do kopie“. Bez grafické karty se hlava otáčí mnohem plynuleji.
+
+## 30. Novinky ve verzi 0.83
+
+- S volbou FLAME se úsměv nebo otevřená ústa na fotce zčásti odstraní z tvaru hlavy. Importujte proto soubor FLAME v Nastavení ještě jednou.

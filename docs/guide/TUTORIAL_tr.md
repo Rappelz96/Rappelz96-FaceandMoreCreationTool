@@ -147,3 +147,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 ## 29. 0.82 sürümündeki yenilikler
 
 - 3D çalışma alanında “Hair Studio” sekmesi var: yüz kitaplığınızdan bir saç modeli seçin, rengi, konumu ve boyutu ayarlayın, şablon olarak saklayın ve “Kopyaya yaz” ile kaydedin. Ekran kartı olmadan baş artık çok daha akıcı dönüyor.
+
+## 30. 0.83 sürümündeki yenilikler
+
+- FLAME seçeneğiyle fotoğraftaki gülümseme veya açık ağız baş şeklinden kısmen çıkarılır. Bunun için Ayarlar’da FLAME dosyasını bir kez daha içe aktarın.

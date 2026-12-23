@@ -226,3 +226,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 ## 29. Neu in Version 0.82
 
 - Im 3D Workspace gibt es den Reiter „Hair Studio“: Frisur aus deiner Face-Bibliothek wählen, Farbe, Lage und Größe einstellen, als Vorlage speichern und mit „In Kopie schreiben“ sichern. Ohne Grafikkarte dreht sich der Kopf jetzt deutlich flüssiger.
+
+## 30. Neu in Version 0.83
+
+- Mit dem FLAME-Haken wird ein Lächeln oder offener Mund im Foto teilweise aus der Kopfform herausgerechnet. Dafür die FLAME-Datei unter Einstellungen einmal neu importieren.
