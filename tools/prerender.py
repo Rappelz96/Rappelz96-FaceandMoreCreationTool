@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tools.photo2face import load_photo, find_base, auto_base, GAME_FACES
+from faceforge import photo_points
 from faceforge.head import Head
 from faceforge.reshape import reshape_to_photo, _yaw
 from faceforge.phototex import photo_texture, SKIN_TEXTURE
@@ -17,6 +18,7 @@ def main():
     ap.add_argument('--flame', action='store_true', help='use FLAME 2023 Open for the shape fit')
     ap.add_argument('--geometry-light', action='store_true', help='estimate lighting from the fitted head')
     a=ap.parse_args()
+    photo_points.use(a.photo)                      # eyes and mouth corrected by hand
     photo=np.asarray(load_photo(a.photo)); base=auto_base(a.photo,'preview',quiet=True) if a.base=='auto' else find_base(a.base)
     sides=[]
     for p in a.side:

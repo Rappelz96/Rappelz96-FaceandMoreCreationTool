@@ -26,6 +26,7 @@ from PIL import Image, ImageOps
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pesfmt import FaceFpk  # noqa: E402
 from pesfmt.ftex import Ftex  # noqa: E402
+from faceforge import photo_points
 from faceforge.head import Head  # noqa: E402
 from faceforge.phototex import photo_texture, soften_features, SKIN_TEXTURE  # noqa: E402
 from faceforge.reshape import reshape_to_photo  # noqa: E402
@@ -1017,6 +1018,8 @@ def main():
     global LIGHT_FIX
     LIGHT_FIX = not a.no_light_fix
     os.makedirs(a.out, exist_ok=True)
+    if photo_points.use(a.photo):
+        print('eyes/mouth corrected by hand:', photo_points.sidecar(a.photo))
     hair = a.hair if a.hair in (None, 'auto', 'buzz', 'tail', 'bald', 'undercut') else find_base(a.hair)
     base = auto_base(a.photo, a.id, match=a.base_match) if a.base == 'auto' else find_base(a.base)
     best_of = a.best_of if hair == 'auto' else 1

@@ -5,6 +5,8 @@ import os
 
 import numpy as np
 
+from . import photo_points
+
 MODEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'models', 'face_landmarker.task')
 
 # landmark index groups of the MediaPipe face mesh (topology constants)
@@ -42,7 +44,8 @@ def detect(rgb):
     if not res.face_landmarks:
         return None
     h, w = rgb.shape[:2]
-    return np.array([[p.x * w, p.y * h, p.z * w] for p in res.face_landmarks[0]], np.float64)
+    points = np.array([[p.x * w, p.y * h, p.z * w] for p in res.face_landmarks[0]], np.float64)
+    return photo_points.apply(points, w, h)        # eyes and mouth corrected by hand, if registered
 
 
 def _get_loose():

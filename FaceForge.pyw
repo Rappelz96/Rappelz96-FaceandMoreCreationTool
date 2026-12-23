@@ -638,7 +638,8 @@ class App:
                          ('import_output', self.import_output),
                          ('photo_sources', self.open_photo_sources), ('batch', self.batch),
                          ('add_side', self.add_side),
-                         ('optimize_img', self.optimize_image), ('find_id', self.find_player),
+                         ('optimize_img', self.optimize_image), ('pt_title', self.photo_tools),
+                         ('find_id', self.find_player),
                          ('remove', self.remove_sel), ('clear', self.clear)):
             ttk.Button(bar, text=self.t(key), command=cmd).pack(side='left', padx=2)
         ttk.Label(bar, text=self.t('edit_hint'), style='Hint.TLabel').pack(side='left', padx=4)
@@ -1570,6 +1571,18 @@ class App:
 
         from faceforge.photo_enhance_ui import PhotoEnhanceDialog
         PhotoEnhanceDialog(self, src, save_copy, done)
+
+    def photo_tools(self):
+        sel = self.tree.selection()
+        if not sel:
+            messagebox.showinfo(APP_NAME, self.t('edit_hint'))
+            return
+        item = sel[0]
+        from faceforge.photo_tools_ui import PhotoToolsDialog
+        try:
+            PhotoToolsDialog(self, self.rows[item]['photo'], lambda path: self.replace_photo(item, path))
+        except (OSError, ValueError) as error:
+            messagebox.showerror(APP_NAME, str(error))
 
     def add_side(self):
         sel = self.tree.selection()
