@@ -143,3 +143,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 
 - „Face jednym kliknięciem” (strona startowa i pasek zdjęć): wybierz zdjęcia i otrzymaj gotowe twarze. Nic nie jest instalowane w grze.
 - Zbyt ciemne lub ciepło zabarwione zdjęcia oraz ostre cienie po jednej stronie twarzy są wyrównywane przed odczytem kolorów; plik zdjęcia pozostaje bez zmian.
+
+## 29. Nowości w wersji 0.82
+
+- Obszar 3D ma kartę „Hair Studio”: wybierz fryzurę z biblioteki twarzy, ustaw kolor, położenie i rozmiar, zapisz jako szablon i zapisz przyciskiem „Zapisz do kopii”. Bez karty graficznej głowa obraca się teraz znacznie płynniej.

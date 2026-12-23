@@ -143,3 +143,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 
 - ”Face med 1 klick” (startsidan och fotofältet): välj bilder och få färdiga ansikten. Inget installeras i spelet.
 - För mörka eller varmtonade bilder och hårda skuggor på ena sidan av ansiktet jämnas ut innan färgerna läses av; din bildfil ändras inte.
+
+## 29. Nytt i version 0.82
+
+- 3D-arbetsytan har fliken ”Hair Studio”: välj en frisyr ur ansiktsbiblioteket, ställ in färg, läge och storlek, spara som mall och skriv med ”Skriv till en kopia”. Utan grafikkort snurrar huvudet nu mycket mjukare.

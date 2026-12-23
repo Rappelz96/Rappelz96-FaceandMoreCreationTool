@@ -222,3 +222,7 @@ Please report feedback and bugs as an issue on GitHub.
 
 - "1-click face" (start page and photo bar): pick photos and get finished faces. Nothing is installed into the game.
 - Too dark or warm-tinted photos and hard shadows on one side of the face are evened out before colours are read; your photo file stays unchanged.
+
+## 29. New in version 0.82
+
+- The 3D workspace has a “Hair Studio” tab: pick a hairstyle from your face library, set colour, position and size, keep it as a preset and save it with “Write to a copy”. Without a graphics card the head now turns much more smoothly.

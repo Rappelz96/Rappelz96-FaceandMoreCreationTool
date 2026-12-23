@@ -67,11 +67,24 @@ def load(path=None):
     out = {}
     for name, item in raw.items():
         try:
-            out[str(name)] = {'donor': str(item['donor']), 'colour': clean_colour(item.get('colour')),
-                              'beard': bool(item.get('beard', False))}
+            out[str(name)] = _entry(item['donor'], item.get('colour'), item.get('beard', False),
+                                    item.get('beard_colour'), item.get('adjust'), item.get('move'))
         except (KeyError, TypeError, PresetError, AttributeError):
             continue
     return out
+
+
+def _entry(donor, colour, beard, beard_colour=None, adjust=None, move=None):
+    """The stored form; the studio's extra choices are only written when they are used."""
+    from .hair_studio import clean_adjust, clean_move
+    entry = {'donor': str(donor), 'colour': clean_colour(colour), 'beard': bool(beard)}
+    if clean_colour(beard_colour) is not None:
+        entry['beard_colour'] = clean_colour(beard_colour)
+    if clean_adjust(adjust) is not None:
+        entry['adjust'] = clean_adjust(adjust)
+    if clean_move(move) is not None:
+        entry['move'] = clean_move(move)
+    return entry
 
 
 def _write(items, path):
@@ -81,16 +94,16 @@ def _write(items, path):
     os.replace(temp, path)
 
 
-def save(name, donor, colour=None, beard=False, path=None):
+def save(name, donor, colour=None, beard=False, path=None, beard_colour=None, adjust=None, move=None):
     """Store (or replace) a preset.  Returns the cleaned name."""
-    name = ' '.join(str(name or '').split())[:MAX_NAME]
+    name = clean_name(name)
     if not name:
         raise PresetError('name')
     if not str(donor or '').strip():
         raise PresetError('donor')
     path = Path(path or default_path())
     items = load(path)
-    items[name] = {'donor': str(donor), 'colour': clean_colour(colour), 'beard': bool(beard)}
+    items[name] = _entry(donor, colour, beard, beard_colour, adjust, move)
     _write(items, path)
     return name
 
@@ -102,3 +115,43 @@ def delete(name, path=None):
         _write(items, path)
         return True
     return False
+
+
+def clean_name(name):
+    return ' '.join(str(name or '').split())[:MAX_NAME]
+
+
+def copy(name, new_name, path=None, move=False):
+    """Duplicate (or with move=True rename) a preset.  An existing other preset is never overwritten."""
+    path = Path(path or default_path())
+    items = load(path)
+    new_name = clean_name(new_name)
+    if name not in items or not new_name or new_name in items:
+        raise PresetError('name')
+    items[new_name] = items.pop(name) if move else dict(items[name])
+    _write(items, path)
+    return new_name
+
+
+def export_file(target, names=None, path=None):
+    items = load(path)
+    chosen = {n: v for n, v in items.items() if names is None or n in names}
+    _write(chosen, Path(target))
+    return len(chosen)
+
+
+def import_file(source, path=None):
+    """Add the presets of a file; a name that is taken gets a number.  Returns how many were added."""
+    path = Path(path or default_path())
+    items, added = load(path), 0
+    for name, entry in load(source).items():
+        if items.get(name) == entry:
+            continue
+        free, number = name, 2
+        while free in items:
+            free, number = f'{clean_name(name)[:MAX_NAME - 4]} {number}', number + 1
+        items[free] = entry
+        added += 1
+    if added:
+        _write(items, path)
+    return added

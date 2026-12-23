@@ -143,3 +143,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 
 - “Tek tıkla Face” (başlangıç sayfası ve fotoğraf çubuğu): fotoğrafları seçin, hazır yüzleri alın. Oyuna hiçbir şey yüklenmez.
 - Çok karanlık veya sıcak renk tonlu fotoğraflar ve yüzün bir tarafındaki sert gölgeler, renkler okunmadan önce dengelenir; fotoğraf dosyanız değişmez.
+
+## 29. 0.82 sürümündeki yenilikler
+
+- 3D çalışma alanında “Hair Studio” sekmesi var: yüz kitaplığınızdan bir saç modeli seçin, rengi, konumu ve boyutu ayarlayın, şablon olarak saklayın ve “Kopyaya yaz” ile kaydedin. Ekran kartı olmadan baş artık çok daha akıcı dönüyor.

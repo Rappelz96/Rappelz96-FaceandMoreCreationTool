@@ -143,3 +143,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 
 - „Face jednim klikom“ (početna stranica i traka s fotografijama): odaberite fotografije i dobijte gotova lica. U igru se ništa ne instalira.
 - Pretamne ili toplo obojene fotografije i jake sjene na jednoj strani lica izravnavaju se prije očitavanja boja; datoteka fotografije ostaje nepromijenjena.
+
+## 29. Novo u verziji 0.82
+
+- 3D radni prostor ima karticu „Hair Studio”: odaberite frizuru iz knjižnice lica, podesite boju, položaj i veličinu, spremite kao predložak i zapišite s „Zapiši u kopiju”. Bez grafičke kartice glava se sada okreće mnogo glađe.

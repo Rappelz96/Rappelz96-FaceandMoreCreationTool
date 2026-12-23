@@ -143,3 +143,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 
 - « Face en 1 clic » (page d’accueil et barre des photos) : choisissez des photos et obtenez les visages terminés. Rien n’est installé dans le jeu.
 - Les photos trop sombres ou à dominante chaude et les ombres dures d’un côté du visage sont corrigées avant la lecture des couleurs ; votre fichier photo n’est pas modifié.
+
+## 29. Nouveautés de la version 0.82
+
+- L’espace 3D a un onglet « Hair Studio » : choisissez une coiffure de votre bibliothèque de visages, réglez couleur, position et taille, gardez-la comme modèle et enregistrez avec « Écrire dans une copie ». Sans carte graphique, la tête tourne désormais bien plus fluidement.

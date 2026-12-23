@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 import logging
+import time
 import tkinter as tk
 import numpy as np
 from tkinter import ttk, filedialog, messagebox
@@ -10,6 +11,7 @@ from PIL import Image, ImageTk
 from . import gpu_raster, local_cache
 from .ui_style import shown, wrap_tail
 from .model_viewer import Camera, Scene, VIEWS
+from .view_schedule import ViewSchedule, TURN_SPEED, TURN_INTERVAL, WHEEL_HOLD
 from . import sculpt, hair_transform
 
 LOG = logging.getLogger(__name__)
@@ -19,9 +21,6 @@ ADJUST_DEFAULTS = dict(dx=0.0, dy=0.0, dz=0.0, scale=100.0, turn_x=0.0, turn_y=0
 # 3D view quality (Settings > Performance): drawing size while turning, the sizes (times the screen size) a resting view is
 # drawn again in the background, one after the other and scaled down, and the largest size in pixels
 VIEW_PROFILES = {'fast': (256, (), 1024), 'balanced': (384, (1.25,), 1280), 'best': (384, (1.25, 2.0), 1600)}
-
-
-CARD_DRAG_SIZE = 1024      # largest drawing size while turning when the graphics card draws the view
 
 
 def view_profile():
@@ -63,6 +62,10 @@ class Workspace:
         self.original = None
         self.light_dir = None
         self.dirty = True
+        self.schedule = ViewSchedule()
+        self.drawing = None            # (card, draft, size, started) of the picture being drawn
+        self.wheel_until = 0.0         # the mouse wheel counts as interaction for a moment
+        self.turned_at = None
         self.closed = False
         self.sculptor = None
         self.adjust = None                 # running hair/beard adjustment: base vertices per mesh, pivot, timer
@@ -197,6 +200,11 @@ class Workspace:
         redo.pack_configure(fill='x', expand=True)
         tabs.add(self.panel, text=self.t('tp_tab'))
         tabs.add(right, text=self.t('tp_info'))
+        self.hide_hair = False
+        self.studio = None
+        self.studio_tab = ttk.Frame(tabs)
+        tabs.add(self.studio_tab, text=self.t('hst_title'))
+        tabs.bind('<<NotebookTabChanged>>', self.open_studio, add='+')
         self.canvas = tk.Canvas(self.win, bg='#262a30', highlightthickness=0)
         self.canvas.pack(fill='both', expand=True)
         self.canvas.bind('<Configure>', lambda _: self.request())
@@ -226,6 +234,13 @@ class Workspace:
         from .ui_style import fit_texts
         fit_texts(self.win)
         self.tick = self.win.after(30, self.poll)
+
+    def open_studio(self, _event=None):
+        """The Hair Studio is built when its tab is opened for the first time (no library is read before)."""
+        if self.studio is None and self.tabs.select() == str(self.studio_tab):
+            from .hair_studio_ui import HairStudioPanel
+            self.studio = HairStudioPanel(self.studio_tab, self)
+            self.studio.pack(fill='both', expand=True)
 
     def build_adjust(self, parent):
         """Sliders that move, scale and turn the selected hair or beard group."""
@@ -840,6 +855,7 @@ class Workspace:
         if self.stroke_from is not None:
             return 'break'
         self.camera = replace(self.camera, zoom=max(.2, min(8, self.camera.zoom * 1.15 ** (event.delta/120))))
+        self.wheel_until = time.monotonic() + WHEEL_HOLD
         self.request()
         return 'break'
 
@@ -849,7 +865,7 @@ class Workspace:
 
     @staticmethod
     def render(folder, scene, camera, size, mode, factory, part_index=None, light_dir=None,
-               compare=False, original=None):
+               compare=False, original=None, draft=False):
         """compare: draw the face as saved on disk (same camera) instead of the working state."""
         if scene is None:
             scene = factory() if factory else Scene(folder)
@@ -858,10 +874,11 @@ class Workspace:
                     scene.load_groups()
                 except Exception:
                     LOG.exception('hair groups of %s', folder)
+        quick = {'draft': True} if draft else {}
         if compare:
             original = original or Scene(folder)
-            return folder, scene, original.render(camera, size, mode, part_index, light_dir), original
-        return folder, scene, scene.render(camera, size, mode, part_index, light_dir), original
+            return folder, scene, original.render(camera, size, mode, part_index, light_dir, **quick), original
+        return folder, scene, scene.render(camera, size, mode, part_index, light_dir, **quick), original
 
     @staticmethod
     def capture_png(scene, camera, mode, part_index, path, light_dir=None):
@@ -912,6 +929,10 @@ class Workspace:
             if self.scene is not None:
                 self.capture_button.configure(state='normal')
         if self.future and self.future.done():
+            if self.drawing and self.scene is not None:            # the first picture includes loading
+                card, draft, size, started = self.drawing
+                self.schedule.measured(card, draft, size, time.monotonic() - started)
+            self.drawing = None
             try:
                 folder, scene, image, original = self.future.result()
                 if original is not None and self.requested_revision == self.scene_revision:
@@ -957,30 +978,52 @@ class Workspace:
                     self.capture_button.configure(state='disabled')
                     self.status.configure(text=f"{self.t('ed_preview_error')} {error}")
             self.future = None
-            if not self.dirty and not self.dragging and self.sharp_stage < len(view_profile()[1]) and self.scene is not None \
-                    and not self.turntable.get():
-                self.dirty = self.sharp_next = True         # nothing changed: draw the view again, sharper
-            if self.turntable.get() and self.scene is not None:
-                self.camera = replace(self.camera, yaw=(self.camera.yaw + 8) % 360)
-                self.request()
-        if self.dirty and self.future is None:
+        now = time.monotonic()
+        if self.wheel_until and now >= self.wheel_until:
+            self.wheel_until = 0.0
+            self.request()                                     # the wheel rests: full quality again
+        interacting = self.dragging or bool(self.wheel_until)
+        visible = bool(self.canvas.winfo_viewable())
+        turning = self.turntable.get() and self.scene is not None and visible
+        if turning and self.future is None and (self.turned_at is None or now - self.turned_at >= TURN_INTERVAL):
+            step = TURN_SPEED * min(0.25, now - self.turned_at if self.turned_at else TURN_INTERVAL)
+            self.camera = replace(self.camera, yaw=(self.camera.yaw + step) % 360)
+            self.turned_at = now
+            self.request()
+        elif not turning:
+            self.turned_at = None
+        card = self.mode in ('textured', 'material') and gpu_raster.available()
+        shown = max(128, min(self.canvas.winfo_width(), self.canvas.winfo_height()))
+        drag_size, stages, size_cap = view_profile()
+        if not self.dirty and self.future is None and not interacting and not turning and self.scene is not None \
+                and self.sharp_stage < len(stages) \
+                and self.schedule.allows_sharp(card, min(int(shown * stages[self.sharp_stage]), size_cap)):
+            self.dirty = self.sharp_next = True                # nothing changed: draw the view again, sharper
+        if self.dirty and self.future is None and visible:     # a hidden view is drawn when it is shown again
             self.dirty = False
-            shown = max(128, min(self.canvas.winfo_width(), self.canvas.winfo_height()))
-            drag_size, stages, size_cap = view_profile()
-            if self.mode in ('textured', 'material') and gpu_raster.available():
-                drag_size = CARD_DRAG_SIZE           # the card draws the whole view: full size also while turning
-            size = max(128, min(drag_size if self.dragging else 512, shown))
+            draft = interacting or turning
+            if draft:
+                from . import performance
+                quality = performance.current_options()['view_quality']
+                size = self.schedule.drag_size(shown, card, quality, drag_size)
+            else:
+                size = max(128, min(512, shown))
             if self.sharp_next:                  # larger than the screen, scaled down: smooth edges and fine texture
                 size = min(int(shown * stages[min(self.sharp_stage, len(stages) - 1)]), size_cap)
                 self.sharp_stage += 1
                 self.sharp_next = False
+                draft = False
             self.status.configure(text=self.t('working'))
             self.requested_folder = self.folder
             self.requested_revision = self.scene_revision
             index = self.mesh_index if self.scene and self.isolated.get() else None
+            self.drawing = (card, draft, size, now)
+            if self.scene is not None:
+                self.scene.hide_hair = self.hide_hair
             self.future = self.pool.submit(self.render, self.folder, None if self.stale else self.scene, self.camera, size, self.mode, self.scene_factory, index, self.light_dir,
-                                    self.compare.get(), self.original)
-        self.tick = self.win.after(5 if self.future is not None or self.dragging else 30, self.poll)   # no waiting for a picture
+                                    self.compare.get(), self.original, draft)
+        wait = 5 if self.future is not None or interacting else 15 if turning else 30 if visible else 200
+        self.tick = self.win.after(wait, self.poll)
 
     def open_texture_studio(self):
         if getattr(self, 'studio', None) is not None and self.studio.win.winfo_exists():

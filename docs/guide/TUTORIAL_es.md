@@ -143,3 +143,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 
 - «Face con 1 clic» (página de inicio y barra de fotos): eliges fotos y obtienes las caras terminadas. No se instala nada en el juego.
 - Las fotos demasiado oscuras o con tono cálido y las sombras duras en un lado de la cara se compensan antes de leer los colores; tu archivo de foto no cambia.
+
+## 29. Novedades de la versión 0.82
+
+- El espacio 3D tiene la pestaña «Hair Studio»: elige un peinado de tu biblioteca de caras, ajusta color, posición y tamaño, guárdalo como plantilla y escríbelo con «Escribir en una copia». Sin tarjeta gráfica la cabeza gira ahora con mucha más fluidez.

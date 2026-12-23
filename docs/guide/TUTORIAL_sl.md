@@ -143,3 +143,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 
 - »Face z 1 klikom« (začetna stran in vrstica s fotografijami): izberite fotografije in prejmite končane obraze. V igro se nič ne namesti.
 - Pretemne ali toplo obarvane fotografije in ostre sence na eni strani obraza se pred branjem barv izravnajo; datoteka fotografije ostane nespremenjena.
+
+## 29. Novosti v različici 0.82
+
+- 3D delovni prostor ima zavihek »Hair Studio«: izberite pričesko iz knjižnice obrazov, nastavite barvo, lego in velikost, shranite kot predlogo in zapišite z »Zapiši v kopijo«. Brez grafične kartice se glava zdaj vrti veliko bolj gladko.

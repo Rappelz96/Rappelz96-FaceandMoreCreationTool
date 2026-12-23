@@ -8,6 +8,7 @@ Checks, all on the face MediaPipe finds:
   300x390 portraits gave good faces.
 - turned head (left/right) and tilted head
 - sharpness (fine detail in the face)
+- expression: open mouth or broad smile (changes mouth and cheeks of the face built)
 - light: too dark, too bright, one side much darker than the other (hard shadows)
 """
 import numpy as np
@@ -28,6 +29,8 @@ REASONS = {
     'turned': ('Kopf zur Seite gedreht', 'Head turned to the side'),
     'turned_much': ('Kopf stark gedreht, Foto von vorn nehmen', 'Head turned a lot, use a frontal photo'),
     'tilted': ('Kopf schief ({a:.0f}°)', 'Head tilted ({a:.0f}°)'),
+    'expression': ('Mund offen oder breites Lächeln (besser ein neutrales Gesicht)',
+                   'Open mouth or broad smile (a neutral face is better)'),
     'blurry': ('Unscharf', 'Blurry'),
     'dark': ('Zu dunkel', 'Too dark'),
     'bright': ('Überbelichtet', 'Overexposed'),
@@ -63,12 +66,16 @@ def check(rgb, mini=False):
     a = np.degrees(np.arctan2(L[263, 1] - L[33, 1], L[263, 0] - L[33, 0]))
     if abs(a) > 8:
         issues.append(('tilted', dict(a=abs(a)), OK))
+    from .reshape import expression_strength       # on first photo only
+    expression = expression_strength(L)
+    if expression > 0.5:
+        issues.append(('expression', {}, OK))
     # face box for light and sharpness
     x0, x1 = int(max(0, L[234, 0])), int(min(w, L[454, 0]))
     y0, y1 = int(max(0, L[10, 1])), int(min(h, L[152, 1]))
     grey = np.asarray(Image.fromarray(rgb).convert('L'), np.float32)
     face = grey[y0:y1, x0:x1]
-    nums = dict(face_px=round(face_h), turn=round(turn, 3), tilt=round(float(a), 1))
+    nums = dict(face_px=round(face_h), turn=round(turn, 3), tilt=round(float(a), 1), expression=round(expression, 2))
     if face.size > 100:
         # sharpness: fine detail relative to contrast, on a face scaled to 256 px height
         f = np.asarray(Image.fromarray(face.astype(np.uint8)).resize(

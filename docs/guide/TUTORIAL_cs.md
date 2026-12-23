@@ -143,3 +143,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 
 - „Face na 1 klik“ (úvodní stránka a lišta fotek): vyberte fotky a získáte hotové obličeje. Do hry se nic neinstaluje.
 - Příliš tmavé nebo teple zabarvené fotky a tvrdé stíny na jedné straně obličeje se před rozpoznáním barev vyrovnají; soubor s fotkou se nemění.
+
+## 29. Novinky ve verzi 0.82
+
+- Ve 3D pracovní ploše je záložka „Hair Studio“: vyberte účes z knihovny obličejů, nastavte barvu, polohu a velikost, uložte jako šablonu a zapište pomocí „Zapsat do kopie“. Bez grafické karty se hlava otáčí mnohem plynuleji.

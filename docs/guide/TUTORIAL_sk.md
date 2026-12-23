@@ -143,3 +143,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 
 - „Face na 1 klik“ (úvodná stránka a lišta fotiek): vyberte fotky a získate hotové tváre. Do hry sa nič neinštaluje.
 - Príliš tmavé alebo teplo sfarbené fotky a tvrdé tiene na jednej strane tváre sa pred rozpoznaním farieb vyrovnajú; súbor s fotkou sa nemení.
+
+## 29. Novinky vo verzii 0.82
+
+- V 3D pracovnej ploche je karta „Hair Studio“: vyberte účes z knižnice tvárí, nastavte farbu, polohu a veľkosť, uložte ako šablónu a zapíšte pomocou „Zapísať do kópie“. Bez grafickej karty sa hlava otáča oveľa plynulejšie.

@@ -143,3 +143,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 
 - "Face met 1 klik" (startpagina en fotobalk): kies foto’s en krijg kant-en-klare gezichten. Er wordt niets in het spel geïnstalleerd.
 - Te donkere of warm getinte foto’s en harde schaduwen aan één kant van het gezicht worden gecorrigeerd voordat de kleuren worden gelezen; je fotobestand blijft ongewijzigd.
+
+## 29. Nieuw in versie 0.82
+
+- De 3D-werkruimte heeft het tabblad „Hair Studio”: kies een kapsel uit je gezichtenbibliotheek, stel kleur, positie en grootte in, bewaar het als sjabloon en schrijf het met „Naar een kopie schrijven”. Zonder grafische kaart draait het hoofd nu veel soepeler.

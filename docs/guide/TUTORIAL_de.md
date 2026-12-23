@@ -222,3 +222,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 
 - „1-Klick-Face“ (Startseite und Foto-Leiste): Fotos wählen und fertige Faces erhalten. Ins Spiel wird nichts installiert.
 - Zu dunkle oder warmstichige Fotos und harte Schatten auf einer Gesichtshälfte werden vor der Farberkennung ausgeglichen; deine Fotodatei bleibt unverändert.
+
+## 29. Neu in Version 0.82
+
+- Im 3D Workspace gibt es den Reiter „Hair Studio“: Frisur aus deiner Face-Bibliothek wählen, Farbe, Lage und Größe einstellen, als Vorlage speichern und mit „In Kopie schreiben“ sichern. Ohne Grafikkarte dreht sich der Kopf jetzt deutlich flüssiger.

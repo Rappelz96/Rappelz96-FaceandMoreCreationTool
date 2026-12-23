@@ -105,11 +105,14 @@ def match_scalp_tone(skin, face_dir, donor_dir, ref_uv):
         return skin
 
 
-def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, ref_uv=None):
+def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, ref_uv=None, adjust=None,
+              beard_colour=None, notes=None):
     """Write a copy of `face_dir` at `destination` whose hair comes from `donor_dir`.
 
     colour: None keeps the donor's hair colour, otherwise a name of HAIR_COLOURS or (r, g, b).
     keep_beard: also take the donor's beard (default: the donor's beard is left out).
+    adjust: brightness / saturation / hue / contrast for the hair textures (hair_studio.tune).
+    beard_colour: colour for a kept beard that has textures of its own; otherwise 'beard_colour' goes into notes.
     Returns the destination path.  Raises HairSwapError (or hair.HairError for an unusable donor)."""
     face_dir, donor_dir, destination = str(face_dir), str(donor_dir), Path(destination)
     check_destination(face_dir, destination)
@@ -132,6 +135,21 @@ def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, r
             median = hair_median(donor_dir, features)
             if median is not None:
                 skin = recolour_scalp_hair(skin, face_dir, donor_dir, ref_uv, median, target)
+    if adjust:
+        from .hair_studio import tune
+        features = hairmatch.donor_features(donor_dir, ref_uv) or {}
+        for stem in features.get('hair_textures', []):
+            path = os.path.join(donor_dir, 'sourceimages', '#windx11', stem + '.ftex')
+            if stem in hair_tex or os.path.exists(path):
+                current = hair_tex[stem] if stem in hair_tex else np.asarray(Ftex.read(path).image(), np.float32)
+                hair_tex[stem] = tune(current, adjust)
+    if keep_beard and target_colour(beard_colour) is not None:
+        features = hairmatch.donor_features(donor_dir, ref_uv)
+        try:
+            hair_tex.update(hairmatch.recoloured_beard_textures(donor_dir, features, target_colour(beard_colour)))
+        except hairmatch.HairMatchError:
+            if notes is not None:
+                notes.append('beard_colour')
     face = head.face
     face.set_face_id(pid)
     work = destination.parent / (destination.name + '.partial')

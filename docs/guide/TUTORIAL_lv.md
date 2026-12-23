@@ -143,3 +143,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 
 - „Face ar 1 klikšķi” (sākumlapa un fotoattēlu josla): izvēlies fotoattēlus un saņem gatavas sejas. Spēlē nekas netiek instalēts.
 - Pārāk tumši vai silta toņa fotoattēli un asas ēnas vienā sejas pusē tiek izlīdzināti pirms krāsu nolasīšanas; fotoattēla fails netiek mainīts.
+
+## 29. Jaunumi versijā 0.82
+
+- 3D darbvietā ir cilne „Hair Studio”: izvēlieties frizūru no seju bibliotēkas, iestatiet krāsu, pozīciju un izmēru, saglabājiet kā veidni un ierakstiet ar „Ierakstīt kopijā”. Bez grafikas kartes galva tagad griežas daudz vienmērīgāk.

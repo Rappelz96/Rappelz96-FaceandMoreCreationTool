@@ -73,6 +73,7 @@ class Scene:
         self.span = max(float(np.linalg.norm(self.high - self.low)), 1e-5)
         self.realistic_eyes = True        # preview-only eyeballs (faceforge.eyeballs); the face files never get them
         self.iris = (112, 78, 48)
+        self.hide_hair = False            # preview only: leave the see-through hair and beard meshes out
         self.textures = {}
         self.errors = {}
         for part in self.head.parts:
@@ -120,7 +121,8 @@ class Scene:
         parts = self.head.parts
         return parts[index] if index < len(parts) else getattr(self, 'groups', [])[index - len(parts)]
 
-    def render(self, camera, size, mode, part_index=None, light_dir=None):
+    def render(self, camera, size, mode, part_index=None, light_dir=None, draft=False):
+        """draft: a quick picture while the view moves (without a graphics card: one hair layer)."""
         rotation = camera.rotation()
         center = (self.center @ rotation.T)[:2]
         mpp = self.span / (size * camera.zoom)
@@ -130,6 +132,10 @@ class Scene:
             pos, nrm, faces = part.pos, part.nrm, part.faces
         else:
             pos, nrm, faces = self.pos, self.nrm, self.faces
+        if getattr(self, 'hide_hair', False) and part_index is None:
+            keep = [p for p in self.head.parts if not p.alpha_test]
+        else:
+            keep = None
         if mode in ('textured', 'material'):
             light = (light_dir or (0.4, 0.6, 1)) if mode == 'material' else None
             head = self.head
@@ -138,7 +144,10 @@ class Scene:
                 # The shallow working view shares immutable geometry and cached textures.
                 head = copy(head)
                 head.parts = [part]
-            elif getattr(self, "realistic_eyes", False):
+            elif keep:
+                head = copy(head)
+                head.parts = keep
+            if part_index is None and getattr(self, "realistic_eyes", False):
                 from . import eyeballs
                 balls = self.eyeballs()
                 if balls:
@@ -151,6 +160,8 @@ class Scene:
             drawn = gpu_view.draw_view(head.parts, images, size, rotation, center, mpp, (38, 42, 48), light, layers)
             if drawn is not None:
                 return Image.fromarray(drawn)
+            if draft:
+                layers = min(layers, 1)
             return Image.fromarray(head.render(size, rotation=rotation, frame=(center, mpp), textures=textures,
                                                     background=(38, 42, 48), light_dir=light, hair_layers=layers, rasterizer=rasterize_view)['image'])
         points = pos @ rotation.T

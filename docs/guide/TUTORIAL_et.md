@@ -143,3 +143,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 
 - „Face 1 klikiga“ (avaleht ja fotoriba): vali fotod ja saad valmis näod. Mängu ei paigaldata midagi.
 - Liiga tumedad või sooja tooniga fotod ning tugevad varjud näo ühel küljel tasandatakse enne värvide lugemist; fotofail jääb muutmata.
+
+## 29. Uut versioonis 0.82
+
+- 3D-tööalal on vahekaart „Hair Studio“: vali näoteegist soeng, määra värv, asend ja suurus, salvesta mallina ja kirjuta nupuga „Kirjuta koopiasse“. Ilma graafikakaardita pöörleb pea nüüd palju sujuvamalt.

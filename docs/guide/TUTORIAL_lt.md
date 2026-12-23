@@ -143,3 +143,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 
 - „Face vienu paspaudimu“ (pradžios puslapis ir nuotraukų juosta): pasirinkite nuotraukas ir gaukite paruoštus veidus. Į žaidimą nieko neįdiegiama.
 - Per tamsios ar šilto atspalvio nuotraukos ir ryškūs šešėliai vienoje veido pusėje išlyginami prieš nuskaitant spalvas; nuotraukos failas nekeičiamas.
+
+## 29. Naujovės 0.82 versijoje
+
+- 3D darbo srityje yra skirtukas „Hair Studio“: pasirinkite šukuoseną iš veidų bibliotekos, nustatykite spalvą, padėtį ir dydį, išsaugokite kaip šabloną ir įrašykite mygtuku „Įrašyti į kopiją“. Be vaizdo plokštės galva dabar sukasi daug sklandžiau.

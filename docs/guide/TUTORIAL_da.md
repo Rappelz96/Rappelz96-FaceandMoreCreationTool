@@ -143,3 +143,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 
 - "Face med 1 klik" (startsiden og fotolinjen): vælg billeder og få færdige ansigter. Intet installeres i spillet.
 - For mørke eller varmt farvede billeder og hårde skygger i den ene side af ansigtet udjævnes, før farverne aflæses; din billedfil ændres ikke.
+
+## 29. Nyt i version 0.82
+
+- 3D-arbejdsområdet har fanen „Hair Studio“: vælg en frisure fra dit ansigtsbibliotek, indstil farve, placering og størrelse, gem den som skabelon og skriv den med „Skriv til en kopi“. Uden grafikkort drejer hovedet nu meget mere jævnt.

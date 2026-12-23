@@ -1,3 +1,19 @@
+# v0.82.0 — 2026-12-23
+
+## New
+- Hair Studio tab in the 3D workspace: pick a hairstyle from your installed face library (textured previews, categories, search, colour filter, sorting, favourites) and see it on the open face. No photo is needed.
+- Hair colour, beard colour, brightness, saturation, hue and contrast; position, size and rotation; remove hair, hide hair in the view, undo and redo.
+- Hair presets can also be renamed, duplicated, imported and exported, and keep the new settings.
+- The photo check now warns about an open mouth or a broad smile.
+
+## Improvements
+- Without a graphics card the 3D view is much smoother: measured while dragging 3 -> 12 pictures per second, memory in that test 896 -> 170 MB.
+- A hidden 3D view is no longer drawn, the turntable runs at most 25 pictures per second.
+
+## Technical Changes
+- New modules `view_schedule.py`, `hair_studio.py`, `hair_studio_ui.py`. The studio writes copies only; the face and the donor are not changed.
+- Old preset files are read unchanged.
+
 # v0.81.0 — 2026-12-23
 
 ## New

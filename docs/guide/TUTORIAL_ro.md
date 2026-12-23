@@ -143,3 +143,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 
 - „Face dintr-un clic” (pagina de start și bara de fotografii): alegeți fotografii și primiți fețele gata. În joc nu se instalează nimic.
 - Fotografiile prea întunecate sau cu tentă caldă și umbrele puternice pe o parte a feței sunt compensate înainte de citirea culorilor; fișierul foto rămâne neschimbat.
+
+## 29. Noutăți în versiunea 0.82
+
+- Spațiul 3D are fila „Hair Studio”: alegeți o coafură din biblioteca de fețe, reglați culoarea, poziția și mărimea, salvați ca șablon și scrieți cu „Scrie într-o copie”. Fără placă grafică, capul se rotește acum mult mai fluid.

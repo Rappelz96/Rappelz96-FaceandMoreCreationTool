@@ -143,3 +143,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 
 - „Face 1 kattintással” (kezdőlap és fotósáv): válassz fotókat, és kész arcokat kapsz. A játékba semmi nem települ.
 - A túl sötét vagy meleg színárnyalatú fotókat és az arc egyik oldalán lévő kemény árnyékot a program a színek leolvasása előtt kiegyenlíti; a fotófájl nem változik.
+
+## 29. Újdonságok a 0.82-es verzióban
+
+- A 3D munkaterületen „Hair Studio” fül van: válasszon frizurát az arckönyvtárból, állítsa be a színt, helyzetet és méretet, mentse sablonként, és írja ki az „Írás másolatba” gombbal. Videokártya nélkül a fej most sokkal gördülékenyebben forog.

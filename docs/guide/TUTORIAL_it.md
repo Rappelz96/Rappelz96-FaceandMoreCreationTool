@@ -143,3 +143,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 
 - «Face con 1 clic» (pagina iniziale e barra delle foto): scegli le foto e ottieni i volti finiti. Nel gioco non viene installato nulla.
 - Le foto troppo scure o con dominante calda e le ombre nette su un lato del viso vengono compensate prima di leggere i colori; il file della foto non viene modificato.
+
+## 29. Novità della versione 0.82
+
+- Lo spazio 3D ha la scheda «Hair Studio»: scegli un’acconciatura dalla libreria dei volti, regola colore, posizione e dimensione, salvala come modello e scrivila con «Scrivi in una copia». Senza scheda grafica la testa ora ruota molto più fluidamente.

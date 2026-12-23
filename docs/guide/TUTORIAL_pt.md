@@ -143,3 +143,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 
 - "Face com 1 clique" (página inicial e barra de fotos): escolha fotos e receba os rostos prontos. Nada é instalado no jogo.
 - Fotos demasiado escuras ou com tom quente e sombras fortes num lado do rosto são compensadas antes da leitura das cores; o ficheiro da foto não é alterado.
+
+## 29. Novidades da versão 0.82
+
+- O espaço 3D tem o separador «Hair Studio»: escolha um penteado da biblioteca de rostos, ajuste cor, posição e tamanho, guarde como modelo e grave com «Escrever numa cópia». Sem placa gráfica a cabeça roda agora de forma muito mais fluida.

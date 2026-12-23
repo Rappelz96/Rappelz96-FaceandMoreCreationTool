@@ -143,3 +143,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 
 - ”Face 1 napsautuksella” (aloitussivu ja valokuvapalkki): valitse kuvat ja saat valmiit kasvot. Peliin ei asenneta mitään.
 - Liian tummat tai lämminsävyiset kuvat ja kovat varjot kasvojen toisella puolella tasoitetaan ennen värien lukemista; kuvatiedosto ei muutu.
+
+## 29. Uutta versiossa 0.82
+
+- 3D-työtilassa on ”Hair Studio” -välilehti: valitse kampaus kasvokirjastosta, säädä väri, paikka ja koko, tallenna malliksi ja kirjoita ”Kirjoita kopioon” -painikkeella. Ilman näytönohjainta pää pyörii nyt paljon sulavammin.

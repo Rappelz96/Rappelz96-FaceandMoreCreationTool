@@ -143,3 +143,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 
 - «Face med 1 klikk» (startsiden og bildelinjen): velg bilder og få ferdige ansikter. Ingenting installeres i spillet.
 - For mørke eller varmtonede bilder og harde skygger på den ene siden av ansiktet jevnes ut før fargene leses; bildefilen endres ikke.
+
+## 29. Nytt i versjon 0.82
+
+- 3D-arbeidsområdet har fanen «Hair Studio»: velg en frisyre fra ansiktsbiblioteket, still inn farge, plassering og størrelse, lagre som mal og skriv med «Skriv til en kopi». Uten grafikkort roterer hodet nå mye jevnere.
