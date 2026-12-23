@@ -23,6 +23,7 @@ from faceforge.players import read_player_bin, search, from_filename  # noqa: E4
 
 C_BG, C_PANEL, C_FIELD = '#1e1e1e', '#252526', '#303033'
 C_ACCENT, C_GLOW, C_TEXT, C_DIM, C_LINE = '#1683d8', '#66c5ff', '#f0f0f0', '#b5b5b5', '#414145'
+from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
@@ -831,6 +832,9 @@ class App:
         ttk.Button(act, text=self.t('build'), style='Accent.TButton',
                    command=lambda: self.start(False)).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('build_sel'), command=lambda: self.start(True)).pack(side='left', padx=2)
+        self.gate = Gate()
+        self.pause_button = ttk.Button(act, text=self.t('pa_pause'), command=self.toggle_pause)
+        self.pause_button.pack(side='left', padx=2)
         ttk.Button(act, text=self.t('stop'), style='Danger.TButton', command=self.stop).pack(side='left', padx=2)
         ttk.Button(act, text=self.t('touchup'), style='Accent.TButton',
                    command=self.touch_up).pack(side='left', padx=(14, 2))
@@ -3699,6 +3703,14 @@ class App:
         from faceforge.window_memory import remember
         remember(win, 'retouch', size=False)
 
+    def toggle_pause(self):
+        running = getattr(self, 'run_started', None) is not None
+        if not running and not self.gate.paused.is_set():
+            return
+        self.pause_button.configure(text=self.t('pa_resume' if self.gate.toggle() else 'pa_pause'))
+        if self.gate.paused.is_set():
+            self.log(self.t('pa_soon'))
+
     def stop(self):
         self.stop_flag.set()
         if self.proc and self.proc.poll() is None:
@@ -3717,6 +3729,7 @@ class App:
         try:
             env = self.task_environment(cfg)
             for n, (item, (cmd, title)) in enumerate(jobs, 1):
+                self.gate.wait(self.stop_flag, lambda: self.q.put(('log', self.t('pa_waiting'))))
                 if self.stop_flag.is_set():
                     break
                 job_cfg = dict(cfg, out=cmd[cmd.index('--out') + 1]) if '--out' in cmd else cfg
@@ -3800,6 +3813,8 @@ class App:
     def finish_jobs(self, jobs, ok, bad, stopped, cfg, done_cb):
         from faceforge.job_errors import _MESSAGES
         self.run_started = None
+        self.gate.open()
+        self.pause_button.configure(text=self.t('pa_pause'))
         self.clear_eta()
         for item, _ in jobs:
             if item in self.rows and self.rows[item].get('status') in (self.t('waiting'), self.t('running')):
