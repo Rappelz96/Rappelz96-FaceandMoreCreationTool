@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 from .landmarks import detect
+from .raster import max_filter
 
 TOP, CHIN = 10, 152
 UV_FACE_H = 0.548          # forehead top (landmark 10) to chin in the common PES UV layout
@@ -125,7 +126,7 @@ def paint_scalp(tex, hair_model, ref_uv, hairline, colour, density=0.85, seed=7,
     if grow_px > 1:
         small = 256
         k = max(3, int(grow_px * small / h) * 2 + 1)
-        g = Image.fromarray((m * 255).astype(np.uint8)).resize((small, small)).filter(ImageFilter.MaxFilter(k))
+        g = max_filter(Image.fromarray((m * 255).astype(np.uint8)).resize((small, small)), k)
         g = np.asarray(g.resize((w, h), Image.BILINEAR), np.float32) / 255.0
         brow = min(ref_uv['brow_r'][1], ref_uv['brow_l'][1])
         rows = np.arange(h)[:, None] / h
@@ -135,7 +136,7 @@ def paint_scalp(tex, hair_model, ref_uv, hairline, colour, density=0.85, seed=7,
         # hairline above the scalp edge (high forehead): leave a strip bare
         small = 256
         k = max(3, int(-grow_px * small / h) * 2 + 1)
-        g = Image.fromarray(((1 - m) * 255).astype(np.uint8)).resize((small, small)).filter(ImageFilter.MaxFilter(k))
+        g = max_filter(Image.fromarray(((1 - m) * 255).astype(np.uint8)).resize((small, small)), k)
         g = np.asarray(g.resize((w, h), Image.BILINEAR), np.float32) / 255.0
         region = np.minimum(region, 1 - g)
     rng = np.random.default_rng(seed)
@@ -198,7 +199,7 @@ def paint_scalp(tex, hair_model, ref_uv, hairline, colour, density=0.85, seed=7,
         brow = min(ref_uv['brow_r'][1], ref_uv['brow_l'][1])
         dark = np.clip((0.82 - lum / max(float(skin @ lum3), 1.0)) / 0.12, 0, 1)
         dark *= (np.arange(h)[:, None] + 0.5) / h < brow + 0.008
-        fringe = np.asarray(Image.fromarray((dark * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))
+        fringe = np.asarray(max_filter(Image.fromarray((dark * 255).astype(np.uint8)), 9)
                             .filter(ImageFilter.GaussianBlur(max(2.0, w / 200))), np.float32) / 255.0
         wgt = np.maximum(wgt, fringe)
         a[..., :3] = a[..., :3] * (1 - wgt[..., None]) + skin[None, None] * pores[..., None] * wgt[..., None]

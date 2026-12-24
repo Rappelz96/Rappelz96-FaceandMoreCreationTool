@@ -21,6 +21,7 @@ import numpy as np
 from pesfmt import FaceFpk
 from pesfmt.ftex import Ftex
 
+from .raster import min_filter
 from .phototex import rbf_fit, rbf_eval, smoothstep
 from .reshape import _vertex_normals, _rotation_between
 
@@ -635,7 +636,7 @@ def donor_skin_texture(donor_dir, base_dir=None, hair_model=None, ref_uv=None, b
             mask[tid >= 0] = 1.0
     if ref_uv is not None:
         mask = _keep_off_the_face(mask, base_dir, ref_uv)
-    m = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(max(3, w // 128) | 1))
+    m = min_filter(Image.fromarray((mask * 255).astype(np.uint8)), max(3, w // 128) | 1)
     m = np.asarray(m.filter(ImageFilter.GaussianBlur(max(1, w // 256))), np.float32)[..., None] / 255.0
     scalp = donor[..., :3]
     if ref_uv is not None:

@@ -23,7 +23,7 @@ from PIL import Image, ImageFilter
 from .landmarks import detect_any, yaw_degrees, LEFT_EYE, RIGHT_EYE, LIPS_INNER, IRIS
 from .phototex import (head_landmarks, face_parts, umeyama, rbf_fit, rbf_eval, smoothstep, polygon_mask,
                        PhotoTextureError, SKIN_TEXTURE, SKIN_MATERIALS)
-from .raster import rasterize, interpolate, sample
+from .raster import rasterize, interpolate, sample, min_filter
 
 YAW_MIN, YAW_MAX = 18.0, 68.0
 LIPS_OUTER = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 409, 270, 269, 267, 0, 37, 39, 40, 185]
@@ -119,7 +119,7 @@ def side_texture(head, photo, tex, front_weight, mirror=True, lam=0.05, debug=No
 
     seg = _segment(photo)
     skin = (seg == FACE_CLASS).astype(np.float32)
-    skin = np.asarray(Image.fromarray((skin * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))
+    skin = np.asarray(min_filter(Image.fromarray((skin * 255).astype(np.uint8)), 5)
                       .filter(ImageFilter.GaussianBlur(max(1.0, pw / 400))), np.float32) / 255.0
     # eyes and mouth come from the front photo
     keep = np.zeros((ph, pw), np.float32)

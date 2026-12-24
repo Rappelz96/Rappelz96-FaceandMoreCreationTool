@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from .landmarks import detect, FACE_OVAL, LIPS_INNER, IRIS, LEFT_EYE, RIGHT_EYE
-from .raster import rasterize, interpolate, sample
+from .raster import rasterize, interpolate, sample, max_filter, median_filter
 
 SKIN_TEXTURE = 'face_bsm_alp'
 SKIN_MATERIALS = ('fox_skin_mat',)
@@ -86,7 +86,7 @@ def photo_hair_mask(photo, pw, below=None):
     if below is not None:
         hair[int(max(0, below)):] = False
     m = Image.fromarray((hair * 255).astype(np.uint8))
-    m = m.filter(ImageFilter.MaxFilter(max(3, pw // 90) | 1)).filter(ImageFilter.GaussianBlur(max(2, pw // 110)))
+    m = max_filter(m, max(3, pw // 90) | 1).filter(ImageFilter.GaussianBlur(max(2, pw // 110)))
     return np.asarray(m, np.float32) / 255.0
 
 
@@ -185,7 +185,7 @@ def forehead_skin_mask(photo, L):
     # brightness may vary more than colour (shading), hair differs in both
     dist = np.sqrt((0.5 * d[..., 0]) ** 2 + d[..., 1] ** 2 + d[..., 2] ** 2)
     skin = 1 - smoothstep(1.2, 2.2, dist)
-    skin = np.asarray(Image.fromarray((skin * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))
+    skin = np.asarray(median_filter(Image.fromarray((skin * 255).astype(np.uint8)), 5)
                       .filter(ImageFilter.GaussianBlur(0.01 * pw)), np.float32) / 255
     brow_y = L[BROW_POINTS, 1].mean()
     below = smoothstep(brow_y - 0.03 * pw, brow_y + 0.01 * pw, np.arange(ph, dtype=np.float32))[:, None]

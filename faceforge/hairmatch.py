@@ -26,6 +26,7 @@ from pesfmt import FaceFpk
 from pesfmt.ftex import Ftex
 
 from .landmarks import detect, FACE_OVAL, yaw_degrees
+from .raster import min_filter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEG_MODEL = os.path.join(ROOT, 'models', 'selfie_multiclass_256x256.tflite')
@@ -303,7 +304,7 @@ def photo_features(rgb, debug=None):
     from PIL import Image as _Im, ImageFilter as _If
     face_px = float(np.hypot(*(L[LM['top'], :2] - L[LM['chin'], :2])))
     k = max(3, int(face_px * 0.06) | 1)
-    inner = np.asarray(_Im.fromarray((oval * 255).astype(np.uint8)).filter(_If.MinFilter(k))) > 127
+    inner = np.asarray(min_filter(_Im.fromarray((oval * 255).astype(np.uint8)), k)) > 127
     low &= inner
     beard = 0.0
     if low.sum() > 30:

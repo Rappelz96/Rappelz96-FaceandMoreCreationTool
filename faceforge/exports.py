@@ -12,6 +12,7 @@ import os
 import numpy as np
 from PIL import Image, ImageFilter
 
+from .raster import connected_part, max_filter, min_filter
 from pesfmt.ftex import DXT5, _dds_header, encode_dxt
 
 MINI_SIZE = 256
@@ -31,17 +32,15 @@ def cutout(photo):
 def keep_person(alpha, point, gap=6):
     """Keep only the connected part of the mask that contains `point` (x, y); stray blobs are removed.
     Parts separated by at most `gap` pixels count as connected (hair strands, ears)."""
-    from PIL import ImageDraw
     alpha = np.asarray(alpha)
     h, w = alpha.shape
     mask = Image.fromarray(((alpha > 0) * 255).astype(np.uint8))
     if gap:
-        mask = mask.filter(ImageFilter.MaxFilter(2 * gap + 1))
+        mask = max_filter(mask, 2 * gap + 1)
     x, y = min(max(int(round(point[0])), 0), w - 1), min(max(int(round(point[1])), 0), h - 1)
     if mask.getpixel((x, y)) == 0:
         return alpha                              # the face point is not on the mask: change nothing
-    ImageDraw.floodfill(mask, (x, y), 128)        # the connected part around the point
-    return np.where(np.asarray(mask) == 128, alpha, 0).astype(np.uint8)
+    return np.where(connected_part(mask, (x, y)), alpha, 0).astype(np.uint8)
 
 
 def clean_edges(photo, alpha, erode=1, band=4):
@@ -50,8 +49,8 @@ def clean_edges(photo, alpha, erode=1, band=4):
     photo = np.asarray(photo)[..., :3].astype(np.float32)
     mask = Image.fromarray(((np.asarray(alpha) > 0) * 255).astype(np.uint8))
     if erode:
-        mask = mask.filter(ImageFilter.MinFilter(2 * erode + 1))
-    inner = np.asarray(mask.filter(ImageFilter.MinFilter(2 * band + 1)), np.float32) / 255.0
+        mask = min_filter(mask, 2 * erode + 1)
+    inner = np.asarray(min_filter(mask, 2 * band + 1), np.float32) / 255.0
     outer = np.asarray(mask) > 0
     radius = band * 1.5
     weight = np.asarray(Image.fromarray((inner * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius)), np.float32) / 255.0

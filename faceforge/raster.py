@@ -148,3 +148,31 @@ def rasterize_view(tri, width, height, depth=None, min_depth=None):
                 if len(pixel):
                     commit(pixel, triangle, z, weights)
     return ids.reshape(height, width), bary.reshape(height, width, 3), zbuf.reshape(height, width)
+
+
+# ------------------------------------------------------------------ masks
+# The same results as Pillow's MinFilter / MaxFilter / MedianFilter (edge pixels repeated), many times quicker.
+def _filtered(image, size, step):
+    import cv2
+    from PIL import Image
+    return Image.fromarray(step(cv2, np.asarray(image), size))
+
+
+def min_filter(image, size):
+    """uint8 grey image (PIL) -> PIL image: the smallest value in a size x size window."""
+    return _filtered(image, size, lambda cv2, a, n: cv2.erode(a, np.ones((n, n), np.uint8), borderType=cv2.BORDER_REPLICATE))
+
+
+def max_filter(image, size):
+    return _filtered(image, size, lambda cv2, a, n: cv2.dilate(a, np.ones((n, n), np.uint8), borderType=cv2.BORDER_REPLICATE))
+
+
+def median_filter(image, size):
+    return _filtered(image, size, lambda cv2, a, n: cv2.medianBlur(a, n))
+
+
+def connected_part(mask, point):
+    """Boolean: the pixels of a uint8 mask that are joined (up, down, left, right) with the set pixel `point` (x, y)."""
+    import cv2
+    _, labels = cv2.connectedComponents((np.asarray(mask) > 0).astype(np.uint8), connectivity=4)
+    return labels == labels[point[1], point[0]]
