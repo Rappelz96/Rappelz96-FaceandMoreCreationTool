@@ -208,3 +208,5 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Pipetta: bőrtónus képről …** → Bőr kiegyenlítése
 - **Frizura tükrözése** → Frizurakönyvtár
 - **Előnézetek törlése** → Teljesítmény és hardver
+- **Arccsomag importálása ZIP-ből …**
+- **Kép beillesztése a vágólapról (Ctrl+V)**

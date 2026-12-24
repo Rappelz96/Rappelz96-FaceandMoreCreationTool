@@ -208,3 +208,5 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Kvapkadlo: tón z obrázka …** → Zjednotiť pleť
 - **Zrkadliť účes** → Knižnica účesov
 - **Vymazať náhľady** → Výkon a hardvér
+- **Importovať balík tvárí zo ZIP …**
+- **Vložiť obrázok zo schránky (Ctrl+V)**

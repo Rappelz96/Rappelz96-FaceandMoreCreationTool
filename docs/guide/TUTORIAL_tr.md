@@ -208,3 +208,5 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Damlalık: görselden ten rengi …** → Cildi eşitle
 - **Saç modelini aynala** → Saç stili kitaplığı
 - **Önizlemeleri sil** → Performans ve donanım
+- **ZIP’ten yüz paketi içe aktar …**
+- **Panodaki resmi yapıştır (Ctrl+V)**

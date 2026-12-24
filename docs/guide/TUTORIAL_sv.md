@@ -208,3 +208,5 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Pipett: hudton från bild …** → Jämna ut huden
 - **Spegla frisyren** → Frisyrbibliotek
 - **Radera förhandsvisningar** → Prestanda och maskinvara
+- **Importera ansiktspaket från ZIP …**
+- **Klistra in bild från urklipp (Ctrl+V)**

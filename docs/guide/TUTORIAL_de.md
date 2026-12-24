@@ -287,3 +287,5 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Pipette** (Hautton angleichen): in ein Bild klicken und diese Hautfarbe als Vorbild nehmen.
 - **Frisur spiegeln** (Haare tauschen): Scheitel und rasierte Seite wechseln die Seite.
 - **Speicherverwaltung** (Einstellungen → Leistung): Platzverbrauch ansehen und Vorschaubilder löschen.
+- **Face-Pack aus ZIP importieren …**
+- **Bild aus der Zwischenablage einfügen (Strg+V)**

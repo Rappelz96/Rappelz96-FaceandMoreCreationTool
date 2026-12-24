@@ -208,3 +208,5 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Pipett: nahatoon pildilt …** → Ühtlusta nahk
 - **Peegelda soeng** → Soengute teek
 - **Kustuta eelvaated** → Jõudlus ja riistvara
+- **Impordi näopakk ZIP-failist …**
+- **Kleebi pilt lõikelaualt (Ctrl+V)**

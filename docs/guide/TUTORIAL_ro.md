@@ -208,3 +208,5 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Pipetă: ton din imagine …** → Uniformizează pielea
 - **Oglindește coafura** → Bibliotecă de coafuri
 - **Șterge previzualizările** → Performanță și hardware
+- **Importă pachet de fețe din ZIP …**
+- **Lipește imaginea din clipboard (Ctrl+V)**

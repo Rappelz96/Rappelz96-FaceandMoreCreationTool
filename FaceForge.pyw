@@ -701,6 +701,7 @@ class App:
         self.tree.bind('<Double-1>', self.edit_row)
         self.tree.bind('<<TreeviewSelect>>', lambda e: self.show_preview())
         self.tree.bind('<Delete>', lambda e: self.remove_sel())
+        self.tree.bind('<Control-v>', lambda e: self.paste_photo())
         menu = tk.Menu(self.tree, tearoff=False)
         for key, command in (('touchup', self.touch_up), ('build_sel', lambda: self.start(True)),
                              ('find_id', self.find_player), ('fteam_assign', self.assign_team),
@@ -1029,6 +1030,7 @@ class App:
             ttk.Label(pack, text=self.t(key)).grid(row=row, column=0, sticky='w', pady=2)
             ttk.Spinbox(pack, from_=low, to=high, textvariable=variable, width=8).grid(row=row, column=1, sticky='w', pady=2)
         ttk.Button(pack, text=self.t('pack_scan_now'), command=self.open_pack_management).grid(row=7, column=0, columnspan=2, sticky='ew', pady=(6, 2))
+        ttk.Button(pack, text=self.t('zp_btn'), command=self.import_zip_pack).grid(row=8, column=0, columnspan=2, sticky='ew', pady=2)
         from faceforge.performance_ui import SettingsPanel
         self.performance_panel = SettingsPanel(tabs['performance'], self)
         self.performance_panel.pack(anchor='nw', fill='x')
@@ -1270,6 +1272,50 @@ class App:
             self.cfg[key] = normalize_window_size(self.window_labels.get(variable.get(), variable.get()))
         self.cfg['sound_file'] = self.sound_file_var.get().strip()
         self.cfg['theme'] = self.theme_labels.get(self.theme_var.get(), 'original')
+
+    def import_zip_pack(self):
+        """A face pack the user downloaded as a ZIP: unpacked into a folder of its own and added to the face folders."""
+        from faceforge import pack_zip
+        if getattr(self, '_zip_thread', None) is not None and self._zip_thread.is_alive():
+            return
+        source = filedialog.askopenfilename(parent=self.root, title=self.t('zp_btn'), filetypes=[('ZIP', '*.zip')])
+        if not source:
+            return
+        destination = filedialog.askdirectory(parent=self.root, title=self.t('zp_target'))
+        if not destination:
+            return
+        state = {'count': (0, 0)}
+
+        def work():
+            try:
+                state['result'] = pack_zip.import_pack(source, destination,
+                                                       progress=lambda done, total: state.update(count=(done, total)))
+            except Exception as error:  # noqa: BLE001 (shown below)
+                state['error'] = error
+
+        def poll():
+            if self._zip_thread.is_alive():
+                self.background_progress('zip', self.t('zp_btn'), *state['count'])
+                self.root.after(300, poll)
+                return
+            self.background_done('zip')
+            if 'result' not in state:
+                error = state['error']
+                known = isinstance(error, pack_zip.PackZipError)
+                messagebox.showerror(APP_NAME, self.t('zp_' + error.args[0]) if known else str(error), parent=self.root)
+                return
+            folder, faces = state['result']
+            from pathlib import Path
+            lines = [l.strip() for l in self.faces_box.get('1.0', 'end').splitlines() if l.strip()]
+            if not any(folder.resolve().is_relative_to(Path(l).resolve()) for l in lines):
+                self.faces_box.insert('end', ('\n' if lines else '') + str(folder))
+            self.persist_options()
+            messagebox.showinfo(APP_NAME, self.t('zp_done', n=faces, p=str(folder)), parent=self.root)
+            self.open_pack_management()
+
+        self._zip_thread = threading.Thread(target=work, daemon=True)
+        self._zip_thread.start()
+        poll()
 
     def open_pack_management(self):
         self.persist_options()
@@ -1635,33 +1681,47 @@ class App:
             self.attach_side(sel[0], os.path.normpath(p))
 
     def open_photo_sources(self):
+        from faceforge import photo_search
         sel = self.tree.selection()
         if not sel:
             messagebox.showinfo(APP_NAME, self.t('edit_hint'))
             return
         row = self.rows[sel[0]]
-        name = (row.get('name') or '').strip()
-        if not name:
-            name = os.path.splitext(os.path.basename(row.get('photo', '')))[0]
-        from urllib.parse import quote_plus
-        q = quote_plus(name)
-        sources = (
-            ('source_transfermarkt', f'https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query={q}'),
-            ('source_sofascore', f'https://www.sofascore.com/search?q={q}'),
-            ('source_fotmob', f'https://www.fotmob.com/search?q={q}'),
-            ('source_sortitoutsi', f'https://www.google.com/search?q={quote_plus("site:sortitoutsi.net " + name)}'),
-            ('source_footyrenders', f'https://www.google.com/search?q={quote_plus("site:footyrenders.com " + name)}'),
-        )
-        dlg = tk.Toplevel(self.root)
-        dlg.title(self.t('source_title', name=name))
-        dlg.transient(self.root)
-        dlg.configure(bg=C_BG)
-        dlg.resizable(False, False)
-        body = ttk.Frame(dlg, padding=12)
-        body.pack(fill='both', expand=True)
-        ttk.Label(body, text=self.t('source_note'), wraplength=430, justify='left').pack(anchor='w', pady=(0, 10))
-        for key, url in sources:
-            ttk.Button(body, text=self.t(key), command=lambda u=url: webbrowser.open(u)).pack(fill='x', pady=2)
+        name = (row.get('name') or '').strip() or os.path.splitext(os.path.basename(row.get('photo', '')))[0]
+        photo_search.open_dialog(self.root, self.t, name, self.paste_photo, C_BG)
+
+    def paste_photo(self):
+        """The picture in the clipboard goes to the marked player: a turned head as side photo, a front view as photo."""
+        from faceforge import photo_search, landmarks
+        image = photo_search.clipboard_image()
+        if image is None:
+            messagebox.showinfo(APP_NAME, self.t('ps_nothing'))
+            return
+        import numpy as np
+        try:
+            points = landmarks.detect(np.asarray(image))
+        except (OSError, RuntimeError, ImportError):          # no landmark model
+            points = None
+        angle = photo_search.head_angle(points) if points is not None else None
+        sel = self.tree.selection()
+        item = sel[0] if sel else None
+        row = dict(self.rows[item]) if item else {}
+        path = photo_search.save(image, os.path.join(HERE, 'Data', 'web-photos'), row.get('name') or 'photo')
+        path = os.path.normpath(path)
+        if item and angle in (None, 'left', 'right'):
+            self.attach_side(item, path)
+            self.log(self.t('ps_noface' if angle is None else 'ps_side'))
+            return
+        if item and messagebox.askyesno(APP_NAME, self.t('ps_replace')):
+            self.tree.selection_set(item)
+            self.remove_sel()
+            self.add_row(path, row.get('id', ''), row.get('name', ''))
+            for new, entry in self.rows.items():      # stays marked, so side photos can follow
+                if entry['photo'] == path:
+                    self.tree.selection_set(new)
+        else:
+            self.add_row(path)
+        self.log(self.t('ps_front_added'))
 
     def set_row(self, item, **kw):
         r = self.rows[item]

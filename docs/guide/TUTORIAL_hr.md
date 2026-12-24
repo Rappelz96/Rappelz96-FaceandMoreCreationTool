@@ -208,3 +208,5 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Kapaljka: ton kože sa slike …** → Uskladi kožu
 - **Zrcali frizuru** → Biblioteka frizura
 - **Izbriši preglede** → Performanse i hardver
+- **Uvezi paket lica iz ZIP-a …**
+- **Zalijepi sliku iz međuspremnika (Ctrl+V)**

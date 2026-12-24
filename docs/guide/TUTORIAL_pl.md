@@ -208,3 +208,5 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Pipeta: odcień skóry z obrazu …** → Wyrównaj skórę
 - **Odbij fryzurę** → Biblioteka fryzur
 - **Usuń podglądy** → Wydajność i sprzęt
+- **Importuj paczkę twarzy z ZIP …**
+- **Wklej obraz ze schowka (Ctrl+V)**

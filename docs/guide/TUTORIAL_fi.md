@@ -208,3 +208,5 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Pipetti: ihonsävy kuvasta …** → Tasaa iho
 - **Peilaa kampaus** → Kampauskirjasto
 - **Poista esikatselut** → Suorituskyky ja laitteisto
+- **Tuo kasvopaketti ZIP-tiedostosta …**
+- **Liitä kuva leikepöydältä (Ctrl+V)**

@@ -208,3 +208,5 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Kapalka: ton kože s slike …** → Uskladi kožo
 - **Zrcali pričesko** → Knjižnica pričesk
 - **Izbriši predoglede** → Zmogljivost in strojna oprema
+- **Uvozi paket obrazov iz ZIP …**
+- **Prilepi sliko iz odložišča (Ctrl+V)**

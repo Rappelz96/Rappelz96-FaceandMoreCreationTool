@@ -208,3 +208,5 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Contagocce: tono da immagine …** → Uniforma la pelle
 - **Specchia acconciatura** → Libreria di acconciature
 - **Elimina anteprime** → Prestazioni e hardware
+- **Importa pacchetto volti da ZIP …**
+- **Incolla immagine dagli appunti (Ctrl+V)**

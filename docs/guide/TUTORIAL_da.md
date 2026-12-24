@@ -208,3 +208,5 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Pipette: hudtone fra billede …** → Afstem huden
 - **Spejlvend frisure** → Frisurebibliotek
 - **Slet forhåndsvisninger** → Ydelse og hardware
+- **Importer ansigtspakke fra ZIP …**
+- **Indsæt billede fra udklipsholderen (Ctrl+V)**

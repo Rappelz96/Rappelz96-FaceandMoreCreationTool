@@ -208,3 +208,5 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Пипета: тон коже са слике …** → Uskladi kožu
 - **Пресликај фризуру** → Biblioteka frizura
 - **Обриши прегледе** → Перформансе и хардвер
+- **Увези пакет лица из ZIP …**
+- **Налепи слику из оставе (Ctrl+V)**

@@ -287,3 +287,5 @@ Please report feedback and bugs as an issue on GitHub.
 - **Colour picker** (Match skin): click a picture and use that skin colour as the target.
 - **Mirror hairstyle** (Swap hair): parting and shaved side change sides.
 - **Cache** (Settings → Performance): see how much room it takes and delete preview pictures.
+- **Import face pack from ZIP …**
+- **Paste picture from the clipboard (Ctrl+V)**

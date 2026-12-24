@@ -208,3 +208,5 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Pipete: ādas tonis no attēla …** → Saskaņot ādu
 - **Spoguļot frizūru** → Frizūru bibliotēka
 - **Dzēst priekšskatījumus** → Veiktspēja un aparatūra
+- **Importēt seju paku no ZIP …**
+- **Ielīmēt attēlu no starpliktuves (Ctrl+V)**

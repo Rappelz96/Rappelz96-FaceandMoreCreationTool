@@ -208,3 +208,5 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Pipette: hudtone fra bilde …** → Tilpass huden
 - **Speilvend frisyre** → Frisyrebibliotek
 - **Slett forhåndsvisninger** → Ytelse og maskinvare
+- **Importer ansiktspakke fra ZIP …**
+- **Lim inn bilde fra utklippstavlen (Ctrl+V)**

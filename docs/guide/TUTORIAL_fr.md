@@ -208,3 +208,5 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Pipette : teint depuis une image …** → Harmoniser la peau
 - **Inverser la coiffure** → Bibliothèque de coiffures
 - **Supprimer les aperçus** → Performances et matériel
+- **Importer un pack de visages (ZIP) …**
+- **Coller l’image du presse-papiers (Ctrl+V)**

@@ -208,3 +208,5 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Pipet: huidtint uit afbeelding …** → Huid gelijktrekken
 - **Kapsel spiegelen** → Kapselbibliotheek
 - **Voorbeelden verwijderen** → Prestaties en hardware
+- **Gezichtenpakket uit ZIP importeren …**
+- **Afbeelding van klembord plakken (Ctrl+V)**

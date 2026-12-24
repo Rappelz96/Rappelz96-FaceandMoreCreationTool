@@ -208,3 +208,5 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Conta-gotas: tom de uma imagem …** → Igualar a pele
 - **Espelhar penteado** → Biblioteca de penteados
 - **Apagar pré-visualizações** → Desempenho e hardware
+- **Importar pacote de rostos de ZIP …**
+- **Colar imagem da área de transferência (Ctrl+V)**

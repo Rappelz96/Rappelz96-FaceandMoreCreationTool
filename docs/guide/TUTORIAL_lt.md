@@ -208,3 +208,5 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Pipetė: odos tonas iš paveikslo …** → Suderinti odą
 - **Atspindėti šukuoseną** → Šukuosenų biblioteka
 - **Trinti peržiūras** → Našumas ir aparatinė įranga
+- **Importuoti veidų paketą iš ZIP …**
+- **Įklijuoti paveikslą iš iškarpinės (Ctrl+V)**

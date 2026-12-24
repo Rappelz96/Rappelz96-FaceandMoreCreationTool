@@ -208,3 +208,5 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Kapátko: tón z obrázku …** → Sjednotit pleť
 - **Zrcadlit účes** → Knihovna účesů
 - **Smazat náhledy** → Výkon a hardware
+- **Importovat balík obličejů ze ZIP …**
+- **Vložit obrázek ze schránky (Ctrl+V)**

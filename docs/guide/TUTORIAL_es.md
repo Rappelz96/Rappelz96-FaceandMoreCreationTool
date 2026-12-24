@@ -208,3 +208,5 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Cuentagotas: tono de una imagen …** → Igualar la piel
 - **Reflejar peinado** → Biblioteca de peinados
 - **Borrar vistas previas** → Rendimiento y hardware
+- **Importar paquete de caras desde ZIP …**
+- **Pegar imagen del portapapeles (Ctrl+V)**
