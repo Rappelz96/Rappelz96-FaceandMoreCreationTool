@@ -220,3 +220,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Antes de guardar una textura, el programa muestra formato, resolución, tamaño del archivo y porcentaje del área modificada.
 - En el Estudio de texturas, las líneas UV muestran dónde están los modelos sobre la textura y cuántos triángulos quedan fuera.
 - El Estudio de capas recuerda las capas por cara y textura y las vuelve a mostrar la próxima vez; el facepack no cambia.
+- **Visualización nítida:** Se aplica desde el próximo inicio. Con escala de Windows al 125 o 150 % el texto se ve nítido; las imágenes parecen proporcionalmente más pequeñas.

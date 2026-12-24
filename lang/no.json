@@ -943,6 +943,8 @@
   "tex_uv_out": "Utenfor teksturen: {n} av {total} trekanter",
   "tex_uv_none": "Det er ingen kjent UV-tilordning for denne teksturen.",
   "lay_missing": "{n} huskede lag mangler: bildefilen ble ikke funnet.",
+  "sharp_display": "Skarp visning",
+  "sharp_display_hint": "Gjelder fra neste oppstart. Ved 125 eller 150 % Windows-skalering blir teksten skarp; bilder virker forholdsvis mindre.",
   "tex_note": "Kanaler vises rått som R/G/B/A uten tolkning. Import skriver bare i en kopi og bare i samme størrelse. Ikke verifisert i spillet.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -220,3 +220,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Ennen tekstuurin tallennusta ohjelma näyttää muodon, tarkkuuden, tiedostokoon ja muuttuneen alueen osuuden.
 - Tekstuuristudiossa UV-viivat näyttävät, missä mallit ovat tekstuurilla ja montako kolmiota on sen ulkopuolella.
 - Tasostudio muistaa tasot kasvoittain ja tekstuureittain ja näyttää ne ensi kerralla uudelleen; facepack pysyy ennallaan.
+- **Terävä näyttö:** Voimaan seuraavasta käynnistyksestä. Windowsin 125 tai 150 %:n skaalauksella teksti on terävä; kuvat näyttävät suhteessa pienemmiltä.

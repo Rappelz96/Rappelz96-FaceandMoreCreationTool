@@ -220,3 +220,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Pirms tekstūras saglabāšanas programma parāda formātu, izšķirtspēju, faila lielumu un mainītā laukuma daļu.
 - Tekstūru studijā UV līnijas rāda, kur modeļi atrodas uz tekstūras un cik trīsstūru ir ārpus tās.
 - Slāņu studija atceras slāņus katrai sejai un tekstūrai un nākamreiz tos atkal parāda; facepack paliek nemainīgs.
+- **Ass attēlojums:** Spēkā no nākamās palaišanas. Pie Windows mērogošanas 125 vai 150 % teksts kļūst ass; attēli šķiet samērā mazāki.

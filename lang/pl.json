@@ -943,6 +943,8 @@
   "tex_uv_out": "Poza teksturą: {n} z {total} trójkątów",
   "tex_uv_none": "Dla tej tekstury nie jest znane mapowanie UV.",
   "lay_missing": "Brakuje {n} zapamiętanych warstw: nie znaleziono pliku obrazu.",
+  "sharp_display": "Ostry obraz",
+  "sharp_display_hint": "Działa od następnego uruchomienia. Przy skalowaniu Windows 125 lub 150 % tekst jest ostry; obrazy wydają się proporcjonalnie mniejsze.",
   "tex_note": "Kanały są pokazywane surowo jako R/G/B/A, bez interpretacji. Import zapisuje tylko do kopii i tylko w tym samym rozmiarze. Niesprawdzone w grze.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -943,6 +943,8 @@
   "tex_uv_out": "Hors de la texture : {n} triangles sur {total}",
   "tex_uv_none": "Aucune correspondance UV n’est connue pour cette texture.",
   "lay_missing": "{n} calque(s) mémorisé(s) manquant(s) : fichier image introuvable.",
+  "sharp_display": "Affichage net",
+  "sharp_display_hint": "Prend effet au prochain démarrage. Avec une mise à l’échelle Windows de 125 ou 150 %, le texte devient net ; les images paraissent proportionnellement plus petites.",
   "tex_note": "Les canaux sont affichés bruts en R/V/B/A, sans interprétation. L'import n'écrit que dans une copie et à la même taille. Non vérifié en jeu.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

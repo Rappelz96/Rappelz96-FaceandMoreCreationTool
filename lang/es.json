@@ -943,6 +943,8 @@
   "tex_uv_out": "Fuera de la textura: {n} de {total} triángulos",
   "tex_uv_none": "No se conoce ninguna asignación UV para esta textura.",
   "lay_missing": "Faltan {n} capa(s) recordadas: no se encontró el archivo de imagen.",
+  "sharp_display": "Visualización nítida",
+  "sharp_display_hint": "Se aplica desde el próximo inicio. Con escala de Windows al 125 o 150 % el texto se ve nítido; las imágenes parecen proporcionalmente más pequeñas.",
   "tex_note": "Los canales se muestran en bruto como R/G/B/A, sin interpretar. La importación solo escribe en una copia y solo con el mismo tamaño. No verificado en el juego.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

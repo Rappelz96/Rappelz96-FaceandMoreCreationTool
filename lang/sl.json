@@ -943,6 +943,8 @@
   "tex_uv_out": "Zunaj teksture: {n} od {total} trikotnikov",
   "tex_uv_none": "Za to teksturo UV preslikava ni znana.",
   "lay_missing": "Manjka {n} zapomnjenih plasti: slikovne datoteke ni mogoče najti.",
+  "sharp_display": "Oster prikaz",
+  "sharp_display_hint": "Velja od naslednjega zagona. Pri povečavi Windows 125 ali 150 % je besedilo ostro; slike se zdijo sorazmerno manjše.",
   "tex_note": "Kanali so prikazani surovo kot R/G/B/A, brez razlage. Uvoz piše samo v kopijo in samo v enaki velikosti. V igri ni preverjeno.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

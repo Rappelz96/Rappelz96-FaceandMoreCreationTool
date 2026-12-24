@@ -93,7 +93,7 @@ class TextureStudio:
     def fit_strip(self, holder, canvas):
         """One row of small pictures; it scrolls sideways when the screen is narrower than the row."""
         self.strip.update_idletasks()
-        wanted, limit = self.strip.winfo_reqwidth(), self.win.winfo_screenwidth() - 280     # beside the list column
+        wanted, limit = self.strip.winfo_reqwidth(), self.win.winfo_screenwidth() - self.listbox.master.winfo_reqwidth() - 40
         canvas.configure(width=min(wanted, limit), height=self.strip.winfo_reqheight(),
                          scrollregion=(0, 0, wanted, self.strip.winfo_reqheight()), xscrollincrement=40)
         if wanted <= limit:

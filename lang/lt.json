@@ -943,6 +943,8 @@
   "tex_uv_out": "Už tekstūros ribų: {n} iš {total} trikampių",
   "tex_uv_none": "Šios tekstūros UV susiejimas nežinomas.",
   "lay_missing": "Trūksta {n} įsimintų sluoksnių: paveikslėlio failas nerastas.",
+  "sharp_display": "Ryškus vaizdas",
+  "sharp_display_hint": "Įsigalioja nuo kito paleidimo. Kai Windows mastelis 125 ar 150 %, tekstas tampa ryškus; paveikslėliai atrodo santykinai mažesni.",
   "tex_note": "Kanalai rodomi neapdoroti kaip R/G/B/A, be aiškinimo. Importas rašo tik į kopiją ir tik to paties dydžio. Žaidime nepatikrinta.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

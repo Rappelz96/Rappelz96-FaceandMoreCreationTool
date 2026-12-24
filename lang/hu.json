@@ -943,6 +943,8 @@
   "tex_uv_out": "A textúrán kívül: {n} háromszög a {total} közül",
   "tex_uv_none": "Ehhez a textúrához nem ismert UV-hozzárendelés.",
   "lay_missing": "{n} megjegyzett réteg hiányzik: a képfájl nem található.",
+  "sharp_display": "Éles megjelenítés",
+  "sharp_display_hint": "A következő indítástól érvényes. 125 vagy 150 %-os Windows-nagyításnál a szöveg éles lesz; a képek arányaiban kisebbnek hatnak.",
   "tex_note": "A csatornák nyersen jelennek meg R/G/B/A-ként, értelmezés nélkül. Az import csak másolatba ír, és csak azonos méretben. Játékban nem ellenőrizve.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

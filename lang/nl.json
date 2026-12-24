@@ -943,6 +943,8 @@
   "tex_uv_out": "Buiten de textuur: {n} van {total} driehoeken",
   "tex_uv_none": "Voor deze textuur is geen UV-koppeling bekend.",
   "lay_missing": "{n} onthouden laag/lagen ontbreken: afbeeldingsbestand niet gevonden.",
+  "sharp_display": "Scherpe weergave",
+  "sharp_display_hint": "Geldt vanaf de volgende start. Bij 125 of 150 % Windows-schaling wordt de tekst scherp; afbeeldingen lijken verhoudingsgewijs kleiner.",
   "tex_note": "Kanalen worden ruw getoond als R/G/B/A, zonder interpretatie. Import schrijft alleen naar een kopie en alleen bij dezelfde grootte. Niet in het spel gecontroleerd.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

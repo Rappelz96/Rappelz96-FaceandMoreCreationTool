@@ -943,6 +943,8 @@
   "tex_uv_out": "Utanför texturen: {n} av {total} trianglar",
   "tex_uv_none": "Ingen UV-koppling är känd för denna textur.",
   "lay_missing": "{n} sparade lager saknas: bildfilen hittades inte.",
+  "sharp_display": "Skarp visning",
+  "sharp_display_hint": "Gäller från nästa start. Vid 125 eller 150 % Windows-skalning blir texten skarp; bilder ser förhållandevis mindre ut.",
   "tex_note": "Kanaler visas råa som R/G/B/A utan tolkning. Import skriver bara i en kopia och bara i samma storlek. Inte verifierat i spelet.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

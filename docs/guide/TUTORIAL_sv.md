@@ -220,3 +220,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Innan en textur sparas visar programmet format, upplösning, filstorlek och andelen ändrad yta.
 - I texturstudion visar UV-linjerna var modellerna ligger på texturen och hur många trianglar som hamnar utanför.
 - Lagerstudion kommer ihåg lagren per ansikte och textur och visar dem igen nästa gång; facepacket förblir oförändrat.
+- **Skarp visning:** Gäller från nästa start. Vid 125 eller 150 % Windows-skalning blir texten skarp; bilder ser förhållandevis mindre ut.

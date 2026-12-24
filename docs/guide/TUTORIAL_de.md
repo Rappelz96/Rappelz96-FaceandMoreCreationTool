@@ -299,3 +299,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - Vor dem Speichern einer Textur zeigt das Programm Format, Auflösung, Dateigröße und den Anteil der geänderten Fläche.
 - Im Textur-Studio zeigen die UV-Linien, wo die Modelle auf der Textur liegen, und wie viele Dreiecke außerhalb liegen.
 - Das Ebenen-Studio merkt sich die Ebenen je Face und Textur und zeigt sie beim nächsten Öffnen wieder; das Facepack bleibt unverändert.
+- **Scharfe Darstellung:** Gilt ab dem nächsten Start. Bei 125 oder 150 % Windows-Skalierung wird der Text scharf; Bilder wirken im Verhältnis kleiner.

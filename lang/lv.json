@@ -943,6 +943,8 @@
   "tex_uv_out": "Ārpus tekstūras: {n} no {total} trīsstūriem",
   "tex_uv_none": "Šai tekstūrai UV piesaiste nav zināma.",
   "lay_missing": "Trūkst {n} atcerēto slāņu: attēla fails nav atrasts.",
+  "sharp_display": "Ass attēlojums",
+  "sharp_display_hint": "Spēkā no nākamās palaišanas. Pie Windows mērogošanas 125 vai 150 % teksts kļūst ass; attēli šķiet samērā mazāki.",
   "tex_note": "Kanāli tiek rādīti neapstrādāti kā R/G/B/A, bez skaidrojuma. Imports raksta tikai kopijā un tikai tāda paša izmēra. Spēlē nepārbaudīts.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

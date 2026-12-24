@@ -220,3 +220,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - Textúra mentése előtt a program megmutatja a formátumot, a felbontást, a fájlméretet és a módosított terület arányát.
 - A textúrastúdióban az UV-vonalak megmutatják, hol fekszenek a modellek a textúrán, és hány háromszög esik kívülre.
 - A rétegstúdió arconként és textúránként megjegyzi a rétegeket, és legközelebb újra megmutatja őket; a facepack változatlan marad.
+- **Éles megjelenítés:** A következő indítástól érvényes. 125 vagy 150 %-os Windows-nagyításnál a szöveg éles lesz; a képek arányaiban kisebbnek hatnak.

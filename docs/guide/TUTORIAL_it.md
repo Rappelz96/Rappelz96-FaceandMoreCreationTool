@@ -220,3 +220,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Prima di salvare una texture, il programma mostra formato, risoluzione, dimensione del file e quota di area modificata.
 - Nello Studio texture le linee UV mostrano dove si trovano i modelli sulla texture e quanti triangoli restano fuori.
 - Lo Studio livelli ricorda i livelli per volto e texture e li mostra di nuovo la volta successiva; il facepack resta invariato.
+- **Visualizzazione nitida:** Vale dal prossimo avvio. Con il ridimensionamento di Windows al 125 o 150 % il testo diventa nitido; le immagini sembrano in proporzione più piccole.

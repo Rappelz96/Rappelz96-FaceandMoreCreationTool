@@ -944,6 +944,8 @@
   "tex_uv_out": "Mimo texturu: {n} z {total} trojúhelníků",
   "tex_uv_none": "Pro tuto texturu není známo žádné UV mapování.",
   "lay_missing": "Chybí {n} zapamatovaných vrstev: soubor obrázku nebyl nalezen.",
+  "sharp_display": "Ostré zobrazení",
+  "sharp_display_hint": "Platí od příštího spuštění. Při měřítku Windows 125 nebo 150 % je text ostrý; obrázky působí v poměru menší.",
   "tex_note": "Kanály se zobrazují syrově jako R/G/B/A, bez výkladu. Import zapisuje jen do kopie a jen ve stejné velikosti. Ve hře neověřeno.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -220,3 +220,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Før en tekstur gemmes, viser programmet format, opløsning, filstørrelse og andelen af ændret område.
 - I teksturstudiet viser UV-linjerne, hvor modellerne ligger på teksturen, og hvor mange trekanter der ligger udenfor.
 - Lagstudiet husker lagene pr. ansigt og tekstur og viser dem igen næste gang; facepacken forbliver uændret.
+- **Skarp visning:** Gælder fra næste start. Ved 125 eller 150 % Windows-skalering bliver teksten skarp; billeder virker forholdsvis mindre.

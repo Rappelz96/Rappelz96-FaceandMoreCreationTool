@@ -943,6 +943,8 @@
   "tex_uv_out": "În afara texturii: {n} din {total} triunghiuri",
   "tex_uv_none": "Pentru această textură nu se cunoaște nicio mapare UV.",
   "lay_missing": "Lipsesc {n} straturi memorate: fișierul imagine nu a fost găsit.",
+  "sharp_display": "Afișare clară",
+  "sharp_display_hint": "Se aplică de la următoarea pornire. La scalarea Windows de 125 sau 150 % textul devine clar; imaginile par proporțional mai mici.",
   "tex_note": "Canalele sunt afișate brut ca R/G/B/A, fără interpretare. Importul scrie doar într-o copie și doar la aceeași dimensiune. Neverificat în joc.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

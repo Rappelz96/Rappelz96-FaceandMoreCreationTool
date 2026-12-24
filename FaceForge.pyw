@@ -1047,6 +1047,10 @@ class App:
             ttk.Label(display, text=self.t(label)).grid(row=0, column=column, sticky='w', padx=4, pady=2)
             ttk.Combobox(display, textvariable=variable, values=list(self.window_labels), width=20).grid(row=0, column=column+1, sticky='ew', pady=2)
         ttk.Label(display, text=self.t('window_hint'), wraplength=600, style='Hint.TLabel').grid(row=1, column=0, columnspan=5, sticky='w', pady=2)
+        self.sharp_var = tk.BooleanVar(value=bool(self.cfg.get('sharp_display')))
+        ttk.Checkbutton(display, text=self.t('sharp_display'), variable=self.sharp_var,
+                        command=self.persist_options).grid(row=2, column=0, columnspan=5, sticky='w', padx=4, pady=(6, 0))
+        ttk.Label(display, text=self.t('sharp_display_hint'), wraplength=600, style='Hint.TLabel').grid(row=3, column=0, columnspan=5, sticky='w', pady=2)
         program = self.program_tab = tabs['program']
         program.columnconfigure(0, weight=1)
         ttk.Button(g, text=self.t('wizard'), command=self.open_wizard).grid(row=13, column=0, sticky='w', pady=12)
@@ -1273,6 +1277,7 @@ class App:
             self.cfg[key] = normalize_window_size(self.window_labels.get(variable.get(), variable.get()))
         self.cfg['sound_file'] = self.sound_file_var.get().strip()
         self.cfg['theme'] = self.theme_labels.get(self.theme_var.get(), 'original')
+        self.cfg['sharp_display'] = bool(self.sharp_var.get())
 
     def import_zip_pack(self):
         """A face pack the user downloaded as a ZIP: unpacked into a folder of its own and added to the face folders."""
@@ -4233,12 +4238,24 @@ class App:
         self.root.after(150, self.poll)
 
 
+def sharp_display(cfg):
+    """Optional and off by default: tell Windows that the program scales itself, so text stays sharp at 125/150 %.
+    It has to happen before the first window exists."""
+    if cfg.get('sharp_display'):
+        try:
+            import ctypes
+            ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        except Exception:                  # noqa: BLE001 - older Windows: stays as before
+            pass
+
+
 def main():
     try:                                   # own taskbar entry with our icon instead of Python's
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Rappelz96.FaceandMoreCreationTool')
     except Exception:                      # noqa: BLE001
         pass
+    sharp_display(load_settings())
     root = tk.Tk()
     ico = os.path.join(HERE, 'assets', 'icon.ico')
     if os.path.exists(ico):

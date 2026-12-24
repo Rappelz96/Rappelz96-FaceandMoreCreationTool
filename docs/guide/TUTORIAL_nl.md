@@ -220,3 +220,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Voordat een textuur wordt opgeslagen, toont het programma formaat, resolutie, bestandsgrootte en het aandeel gewijzigd gebied.
 - In de Textuurstudio tonen de UV-lijnen waar de modellen op de textuur liggen en hoeveel driehoeken erbuiten vallen.
 - De Lagenstudio onthoudt de lagen per gezicht en textuur en toont ze de volgende keer weer; het facepack blijft ongewijzigd.
+- **Scherpe weergave:** Geldt vanaf de volgende start. Bij 125 of 150 % Windows-schaling wordt de tekst scherp; afbeeldingen lijken verhoudingsgewijs kleiner.

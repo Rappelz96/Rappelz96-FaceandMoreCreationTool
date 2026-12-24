@@ -220,3 +220,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Bir doku kaydedilmeden önce program biçimi, çözünürlüğü, dosya boyutunu ve değişen alanın oranını gösterir.
 - Doku Stüdyosunda UV çizgileri, modellerin doku üzerinde nerede olduğunu ve kaç üçgenin dışarıda kaldığını gösterir.
 - Katman Stüdyosu katmanları yüz ve doku başına hatırlar ve bir dahaki sefere yeniden gösterir; facepack değişmeden kalır.
+- **Keskin görüntü:** Sonraki açılıştan itibaren geçerlidir. Windows ölçeklendirmesi %125 veya %150 iken metin keskinleşir; resimler oransal olarak daha küçük görünür.

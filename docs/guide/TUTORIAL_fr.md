@@ -220,3 +220,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Avant d’enregistrer une texture, le programme affiche le format, la résolution, la taille du fichier et la part de surface modifiée.
 - Dans le Studio de textures, les lignes UV montrent où les modèles se trouvent sur la texture et combien de triangles sont en dehors.
 - Le Studio de calques mémorise les calques par visage et par texture et les réaffiche la fois suivante ; le facepack reste inchangé.
+- **Affichage net:** Prend effet au prochain démarrage. Avec une mise à l’échelle Windows de 125 ou 150 %, le texte devient net ; les images paraissent proportionnellement plus petites.

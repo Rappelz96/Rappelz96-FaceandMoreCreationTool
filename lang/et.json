@@ -943,6 +943,8 @@
   "tex_uv_out": "Tekstuurist väljas: {n} kolmnurka {total}-st",
   "tex_uv_none": "Selle tekstuuri UV-seos pole teada.",
   "lay_missing": "{n} meelde jäetud kihti puudub: pildifaili ei leitud.",
+  "sharp_display": "Terav kuva",
+  "sharp_display_hint": "Kehtib alates järgmisest käivitusest. Windowsi 125 või 150 % skaleerimisel on tekst terav; pildid paistavad võrdluses väiksemad.",
   "tex_note": "Kanaleid näidatakse toorelt kui R/G/B/A, ilma tõlgendamata. Import kirjutab ainult koopiasse ja ainult sama suurusega. Mängus kontrollimata.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",
