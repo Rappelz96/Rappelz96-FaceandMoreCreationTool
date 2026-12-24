@@ -481,6 +481,8 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
         o = ob.get(dh.strings[b.name])
         if o is not None:
             b.world_position, b.local_position = o.world_position, o.local_position
+    from .hair_eyes import keep_eyes
+    keep_eyes(oh, dh)                           # eyes the face keeps in its hair model stay with the face
     dh.update_bounds()
 
     head.face._models[HAIR_MODEL] = dh

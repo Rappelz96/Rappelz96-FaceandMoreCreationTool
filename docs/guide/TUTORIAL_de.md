@@ -293,4 +293,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **In Blender bearbeiten:** Nicht übernommen – das Gesicht bleibt unverändert: Ein Objekt fehlt oder wurde umbenannt; Flächen oder Reihenfolge der Punkte wurden verändert. Das Face wurde inzwischen geändert. Bitte erneut in Blender öffnen.
 - **+1:** Gleiche Frisur auch bei
 - **Nicht als Frisur nutzbar:** Dieser Filter unter Assets zeigt diese Faces; beim Anklicken steht der Grund dabei.
-- Augenteile, die im Haarmodell stecken, werden beim Tausch weggelassen.
+- Augenteile, die im Haarmodell stecken, werden beim Tausch weggelassen. Die eigenen Augen des Faces bleiben dabei erhalten.

@@ -214,4 +214,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Upraviť v Blenderi:** Neprevzaté – tvár zostáva bez zmeny: Objekt chýba alebo bol premenovaný; Zmenili sa plochy alebo poradie bodov. Tvár sa medzitým zmenila. Otvorte ju v Blenderi znova.
 - **+1:** Rovnaký účes aj u
 - **Nedá sa použiť ako účes:** Tento filter v Assets zobrazí tieto tváre; po kliknutí sa ukáže dôvod.
-- Časti očí v modeli vlasov sa pri výmene vynechajú.
+- Časti očí v modeli vlasov sa pri výmene vynechajú. Tvári zostanú jej vlastné oči.

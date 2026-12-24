@@ -293,4 +293,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **Edit in Blender:** Not taken over – the face stays as it is: An object is missing or was renamed; Faces or the order of the vertices were changed. The face has changed meanwhile. Please open it in Blender again.
 - **+1:** Same hairstyle also in
 - **Not usable as a hairstyle:** This filter in Assets lists these faces; click one to read the reason.
-- Eye parts inside a hair model are left out when swapping.
+- Eye parts inside a hair model are left out when swapping. The face keeps its own eyes.

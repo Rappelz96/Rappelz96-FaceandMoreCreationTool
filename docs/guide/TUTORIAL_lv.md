@@ -214,4 +214,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Rediģēt Blender:** Nav pārņemts – seja paliek nemainīta: Trūkst objekta vai tas pārdēvēts; Mainītas skaldnes vai punktu secība. Seja pa to laiku ir mainījusies. Atveriet to Blender vēlreiz.
 - **+1:** Tāda pati frizūra arī
 - **Nevar izmantot kā frizūru:** Šis filtrs sadaļā Assets parāda šīs sejas; noklikšķiniet uz sejas, lai redzētu iemeslu.
-- Matu modelī esošās acu daļas nomaiņā tiek izlaistas.
+- Matu modelī esošās acu daļas nomaiņā tiek izlaistas. Seja saglabā savas acis.

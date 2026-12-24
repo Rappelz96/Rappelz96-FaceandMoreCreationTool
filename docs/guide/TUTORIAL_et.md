@@ -214,4 +214,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Muuda Blenderis:** Üle ei võetud – nägu jääb samaks: Objekt puudub või on ümber nimetatud; Tahke või punktide järjekorda muudeti. Nägu on vahepeal muutunud. Ava see Blenderis uuesti.
 - **+1:** Sama soeng ka
 - **Ei sobi soenguks:** See filter Assets all näitab neid nägusid; põhjuse nägemiseks klõpsake näol.
-- Juuksemudelis olevad silmaosad jäetakse vahetamisel välja.
+- Juuksemudelis olevad silmaosad jäetakse vahetamisel välja. Näole jäävad tema enda silmad.

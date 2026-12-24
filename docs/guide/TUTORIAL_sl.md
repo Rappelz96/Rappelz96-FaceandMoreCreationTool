@@ -214,4 +214,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Uredi v Blenderju:** Ni prevzeto – obraz ostane enak: Predmet manjka ali je preimenovan; Spremenjene so ploskve ali vrstni red točk. Obraz se je medtem spremenil. Znova ga odprite v Blenderju.
 - **+1:** Enaka pričeska tudi pri
 - **Ni uporabno kot pričeska:** Ta filter v Assets prikaže te obraze; kliknite enega za prikaz razloga.
-- Deli oči v modelu las se pri zamenjavi izpustijo.
+- Deli oči v modelu las se pri zamenjavi izpustijo. Obraz obdrži svoje oči.

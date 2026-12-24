@@ -214,4 +214,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Edytuj w Blenderze:** Nie przeniesiono – twarz pozostaje bez zmian: Brakuje obiektu lub zmieniono jego nazwę; Zmieniono ściany lub kolejność punktów. Twarz w międzyczasie się zmieniła. Otwórz ją ponownie w Blenderze.
 - **+1:** Ta sama fryzura także u
 - **Nie nadaje się jako fryzura:** Ten filtr w Assets pokazuje te twarze; kliknij jedną, aby zobaczyć powód.
-- Części oczu w modelu włosów są pomijane przy zamianie.
+- Części oczu w modelu włosów są pomijane przy zamianie. Twarz zachowuje własne oczy.

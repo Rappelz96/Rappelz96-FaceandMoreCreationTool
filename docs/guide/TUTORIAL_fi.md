@@ -214,4 +214,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Muokkaa Blenderissä:** Ei siirretty – kasvot pysyvät ennallaan: Objekti puuttuu tai on nimetty uudelleen; Pintoja tai pisteiden järjestystä on muutettu. Kasvot ovat sillä välin muuttuneet. Avaa ne uudelleen Blenderissä.
 - **+1:** Sama kampaus myös
 - **Ei kelpaa kampaukseksi:** Tämä Assets-näkymän suodatin näyttää nämä kasvot; napsauta yhtä nähdäksesi syyn.
-- Hiusmallissa olevat silmäosat jätetään vaihdossa pois.
+- Hiusmallissa olevat silmäosat jätetään vaihdossa pois. Kasvojen omat silmät säilyvät.

@@ -214,4 +214,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Uredi u Blenderu:** Nije preuzeto – lice ostaje isto: Objekt nedostaje ili je preimenovan; Promijenjene su plohe ili redoslijed točaka. Lice se u međuvremenu promijenilo. Otvorite ga ponovno u Blenderu.
 - **+1:** Ista frizura i kod
 - **Ne može se koristiti kao frizura:** Ovaj filtar u Assets prikazuje ta lica; kliknite jedno da vidite razlog.
-- Dijelovi očiju u modelu kose izostavljaju se pri zamjeni.
+- Dijelovi očiju u modelu kose izostavljaju se pri zamjeni. Lice zadržava vlastite oči.

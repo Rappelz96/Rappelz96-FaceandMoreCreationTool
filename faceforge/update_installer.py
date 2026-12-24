@@ -51,6 +51,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/build_clock.py',
     'faceforge/hair_same.py',
     'faceforge/hair_why.py',
+    'faceforge/hair_eyes.py',
     'faceforge/pause.py', 'faceforge/miniface_check.py', 'faceforge/face_check_ui.py',
     'faceforge/photo_points.py', 'faceforge/photo_tools.py', 'faceforge/photo_tools_ui.py',
     'faceforge/batch_report.py',
