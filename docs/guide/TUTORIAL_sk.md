@@ -221,3 +221,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - V Textúrovom štúdiu ukazujú UV línie, kde modely na textúre ležia a koľko trojuholníkov je mimo nej.
 - Štúdio vrstiev si pamätá vrstvy pre každú tvár a textúru a nabudúce ich znova zobrazí; facepack zostáva bez zmeny.
 - **Ostré zobrazenie:** Platí od ďalšieho spustenia. Pri mierke Windows 125 alebo 150 % je text ostrý; obrázky pôsobia pomerne menšie.
+- Ak beží viac úloh naraz, päta zobrazí každú zvlášť; zastaviť možno vytváranie tvárí.

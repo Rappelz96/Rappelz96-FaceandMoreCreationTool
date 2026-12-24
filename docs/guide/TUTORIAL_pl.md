@@ -221,3 +221,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - W Studiu tekstur linie UV pokazują, gdzie modele leżą na teksturze i ile trójkątów jest poza nią.
 - Studio warstw pamięta warstwy dla każdej twarzy i tekstury i pokazuje je przy następnym otwarciu; facepack pozostaje bez zmian.
 - **Ostry obraz:** Działa od następnego uruchomienia. Przy skalowaniu Windows 125 lub 150 % tekst jest ostry; obrazy wydają się proporcjonalnie mniejsze.
+- Gdy działa kilka zadań naraz, stopka pokazuje każde osobno; tworzenie twarzy można zatrzymać.

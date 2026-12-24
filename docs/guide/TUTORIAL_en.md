@@ -300,3 +300,4 @@ Please report feedback and bugs as an issue on GitHub.
 - In the Texture Studio the UV lines show where the models lie on the texture and how many triangles lie outside it.
 - The Layer Studio remembers the layers per face and texture and shows them again next time; the facepack stays unchanged.
 - **Sharp display:** Applies from the next start. At 125 or 150 % Windows scaling the text becomes sharp; pictures look smaller in comparison.
+- When several tasks run at once, the footer lists each one; a stop button is offered for building faces.

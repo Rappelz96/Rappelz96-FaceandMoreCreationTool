@@ -221,3 +221,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Nello Studio texture le linee UV mostrano dove si trovano i modelli sulla texture e quanti triangoli restano fuori.
 - Lo Studio livelli ricorda i livelli per volto e texture e li mostra di nuovo la volta successiva; il facepack resta invariato.
 - **Visualizzazione nitida:** Vale dal prossimo avvio. Con il ridimensionamento di Windows al 125 o 150 % il testo diventa nitido; le immagini sembrano in proporzione più piccole.
+- Se più attività sono in corso, il piè di pagina le elenca una per una; la creazione dei volti si può fermare.

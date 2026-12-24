@@ -221,3 +221,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Tekstūrų studijoje UV linijos rodo, kur modeliai yra tekstūroje ir kiek trikampių yra už jos ribų.
 - Sluoksnių studija įsimena sluoksnius pagal veidą ir tekstūrą ir kitą kartą juos vėl parodo; facepack lieka nepakeistas.
 - **Ryškus vaizdas:** Įsigalioja nuo kito paleidimo. Kai Windows mastelis 125 ar 150 %, tekstas tampa ryškus; paveikslėliai atrodo santykinai mažesni.
+- Kai vienu metu vyksta kelios užduotys, poraštėje rodoma kiekviena; sustabdyti galima veidų kūrimą.

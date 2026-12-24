@@ -80,6 +80,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/team_batch.py',
     'faceforge/team_batch_ui.py',
     'faceforge/uv_map.py',
+    'faceforge/task_list.py',
     'faceforge/view_polish.py',
     'faceforge/view_schedule.py',
     'faceforge/viewport_photo.py',

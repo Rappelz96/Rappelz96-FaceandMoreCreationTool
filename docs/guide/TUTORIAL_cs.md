@@ -221,3 +221,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - V Texturovém studiu ukazují UV linie, kde modely na textuře leží a kolik trojúhelníků je mimo ni.
 - Studio vrstev si pamatuje vrstvy pro každý obličej a texturu a příště je znovu zobrazí; facepack zůstává beze změny.
 - **Ostré zobrazení:** Platí od příštího spuštění. Při měřítku Windows 125 nebo 150 % je text ostrý; obrázky působí v poměru menší.
+- Běží-li více úloh najednou, zápatí zobrazí každou zvlášť; zastavit lze vytváření obličejů.

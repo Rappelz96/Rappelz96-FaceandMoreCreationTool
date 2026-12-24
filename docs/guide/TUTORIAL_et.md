@@ -221,3 +221,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Tekstuuristuudios näitavad UV-jooned, kus mudelid tekstuuril asuvad ja mitu kolmnurka on väljaspool.
 - Kihistuudio jätab kihid iga näo ja tekstuuri kohta meelde ja näitab neid järgmisel korral uuesti; facepack jääb muutmata.
 - **Terav kuva:** Kehtib alates järgmisest käivitusest. Windowsi 125 või 150 % skaleerimisel on tekst terav; pildid paistavad võrdluses väiksemad.
+- Kui mitu ülesannet töötab korraga, näitab jalus igaüht eraldi; peatada saab nägude loomist.

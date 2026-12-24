@@ -221,3 +221,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - În Studioul de texturi, liniile UV arată unde se află modelele pe textură și câte triunghiuri sunt în afara ei.
 - Studioul de straturi reține straturile pentru fiecare față și textură și le arată din nou data viitoare; facepack-ul rămâne neschimbat.
 - **Afișare clară:** Se aplică de la următoarea pornire. La scalarea Windows de 125 sau 150 % textul devine clar; imaginile par proporțional mai mici.
+- Când rulează mai multe sarcini deodată, subsolul le arată pe fiecare; crearea fețelor poate fi oprită.

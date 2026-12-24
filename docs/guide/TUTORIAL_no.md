@@ -221,3 +221,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - I teksturstudioet viser UV-linjene hvor modellene ligger på teksturen, og hvor mange trekanter som ligger utenfor.
 - Lagstudioet husker lagene per ansikt og tekstur og viser dem igjen neste gang; facepacken forblir uendret.
 - **Skarp visning:** Gjelder fra neste oppstart. Ved 125 eller 150 % Windows-skalering blir teksten skarp; bilder virker forholdsvis mindre.
+- Kjører flere oppgaver samtidig, viser bunnteksten hver for seg; bygging av ansikter kan stoppes.

@@ -39,6 +39,7 @@ language.background = lambda: C_BG   # the picker follows the theme colour
 from faceforge.options import (COLOURS, BEARDS, beard_labels, beard_label, beard_key, base_key,  # noqa: E402,F401
                                colour_labels, colour_label, colour_key)
 from faceforge.settings import APP_NAME, SETTINGS, DEFAULTS, load_settings  # noqa: E402,F401
+from faceforge import task_list  # noqa: E402
 from faceforge import setup_wizard  # noqa: E402
 from faceforge.setup_wizard import SetupWizard  # noqa: E402,F401
 
@@ -331,6 +332,7 @@ class App:
                                  for key in self.timed_tasks))
         if not hasattr(self, 'progress') or not self.progress.winfo_exists():
             return
+        task_list.refresh(self)
         if getattr(self, 'run_started', None) is not None:
             return
         keys = list(self.timed_tasks)
@@ -4106,6 +4108,7 @@ class App:
         if started is None and self.timed_tasks:
             _, started = min(self.timed_tasks.values(), key=lambda x: x[1])
         dlg_eta = getattr(self, 'dlg_eta', None)         # touch-up window shows the remaining time too
+        task_list.refresh(self)
         if started is None:
             self.clear_eta()
             self.elapsed_lbl.configure(text='')

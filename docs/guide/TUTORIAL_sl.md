@@ -221,3 +221,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - V studiu za teksture UV črte pokažejo, kje modeli ležijo na teksturi in koliko trikotnikov je zunaj nje.
 - Studio za plasti si zapomni plasti za vsak obraz in teksturo ter jih naslednjič znova pokaže; facepack ostane nespremenjen.
 - **Oster prikaz:** Velja od naslednjega zagona. Pri povečavi Windows 125 ali 150 % je besedilo ostro; slike se zdijo sorazmerno manjše.
+- Ko teče več nalog hkrati, noga prikaže vsako posebej; izdelavo obrazov je mogoče ustaviti.
