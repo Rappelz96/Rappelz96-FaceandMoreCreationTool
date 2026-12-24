@@ -1,3 +1,8 @@
+# v0.95.1 — 2026-12-24
+
+## Improvements
+- Building a face and saving textures is faster again: 0.95.0 had become about one second slower per face. The files are byte for byte the same.
+
 # v0.95.0 — 2026-12-24
 
 ## New Features
