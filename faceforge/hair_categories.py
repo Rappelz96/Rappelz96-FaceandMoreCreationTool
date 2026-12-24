@@ -68,9 +68,11 @@ class CategorizedHairStudio(HairStudioPanel):
     def show_editor(self):
         usable = [r for r in self.records.values() if hair_studio.usable(r, self.ws.folder.name)]
         self.choices, offered = hair_editor.options(usable, self.preferences, self.choices)
+        tiles = hair_same.collapse(usable, self.preferences)[0]          # count what the gallery shows
         for field, box in self.editor_boxes.items():
+            number = hair_editor.counts(tiles, self.preferences, self.choices, field)
             self.editor_values[field] = ('',) + offered[field]
-            box.configure(values=[self.t('hed_any')] + [self.value_label(v) for v in offered[field]],
+            box.configure(values=[self.t('hed_any')] + [f'{self.value_label(v)} ({number[v]})' for v in offered[field]],
                           state='readonly' if offered[field] else 'disabled')
             box.current(self.editor_values[field].index(self.choices.get(field, '')))
         self.title_editor()

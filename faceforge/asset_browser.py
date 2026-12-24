@@ -226,7 +226,7 @@ class AssetBrowser:
         self.filter_changed()
 
     def categories(self):
-        current = self.category.get()
+        current = getattr(self, 'category_names', {}).get(self.category.get(), '')
         self.category_names = {self.t('hair_cat_all'): ''}
         if self.mode in ('hair', 'beard'):
             self.category_names.update({self.t('ab_beard' if k == 'beard' else 'hair_cat_' + k): k
@@ -234,8 +234,14 @@ class AssetBrowser:
         for value in self.state.values():
             if (tag := value.get('category')) and tag not in self.category_names.values():
                 self.category_names.setdefault(self.t('hair_cat_' + tag) if tag in STYLE_TYPES else tag, tag)
+        if self.records:                               # how many faces each category holds
+            rows = list(self.records.values())
+            self.category_names = {
+                (f"{name} ({sum(catalog.matches(r, '', self.mode, key, '', self.state) for r in rows)})" if key else name): key
+                for name, key in self.category_names.items()}
         self.category_box.configure(values=list(self.category_names))
-        self.category.set(current if current in self.category_names else next(iter(self.category_names)))
+        self.category.set(next((n for n, k in self.category_names.items() if k == current),
+                               next(iter(self.category_names))))
 
     def refresh(self, rebuild=False):
         if self.scanning:
@@ -305,6 +311,7 @@ class AssetBrowser:
                     if kind == 'scan' and value is not None:
                         self.loaded = True
                         self.records, unavailable = value
+                        self.categories()
                         self.status.configure(text=self.t('ab_unavailable') + '\n' + '\n'.join(unavailable)
                                               if unavailable else '')
                         self.select(None)

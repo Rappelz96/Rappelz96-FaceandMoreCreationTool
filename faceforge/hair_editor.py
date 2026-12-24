@@ -27,6 +27,17 @@ def fits(found, choices):
     return all(_WITHOUT[v] not in found if v in _WITHOUT else v in found for v in choices.values())
 
 
+def counts(records, preferences, choices, field):
+    """{value: how many of these hairstyles remain when it is chosen for the field}."""
+    found = [tags(r, preferences) for r in records]
+    result = {}
+    for value in FIELDS[field]:
+        wanted = dict(choices, **{field: value})
+        wanted = {f: v for f, v in wanted.items() if v and f not in locked(wanted)}
+        result[value] = sum(fits(t, wanted) for t in found)
+    return result
+
+
 def options(records, preferences, choices):
     """(choices that stay valid, {field: values that still lead to at least one hairstyle})."""
     found = [tags(r, preferences) for r in records]
