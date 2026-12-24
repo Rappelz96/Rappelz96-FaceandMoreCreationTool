@@ -182,3 +182,8 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Kontrolli minifaces'e:** Ilma minifaceta; Sama pilt mitmel mängijal.
 - **Võrdle nägusid:** Vali kaks kuni neli nägu.
 - **Ressursid:** Paremklõps: lemmik. Kasutamiseks lohista paan eelvaatele või „Face Editorile“.
+
+## 37. Uut versioonis 0.89
+
+- **Hair Studio:** Uued soengukategooriad: Crew Cut, French Crop, Textured Crop, Keskel lahk, Küljelahk, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Lokkis, Laineline.
+- Määramiseks klõpsa soengul ja vali väljal „Oma kategooria“. Uued kategooriad on tühjad, kuni sa need määrad; üks soengu kohta. Need kehtivad ka varade sirvijas ja juuste vahetamisel.

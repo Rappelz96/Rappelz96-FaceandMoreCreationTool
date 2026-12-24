@@ -261,3 +261,8 @@ Please report feedback and bugs as an issue on GitHub.
 - **Check minifaces:** Without miniface; Same picture for several players.
 - **Compare faces:** Select two to four faces.
 - **Assets:** Right click: favourite. Drag a tile onto the preview or onto "Face Editor" to use it.
+
+## 37. New in version 0.89
+
+- **Hair Studio:** New hairstyle categories: Crew Cut, French Crop, Textured Crop, Middle part, Side part, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Curly, Wavy.
+- To assign: click a hairstyle and choose under “Own category”. The new categories stay empty until you assign; one per hairstyle. The asset browser and “Change hair” use them too.

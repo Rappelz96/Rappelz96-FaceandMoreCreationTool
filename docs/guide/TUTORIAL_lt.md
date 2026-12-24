@@ -182,3 +182,8 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Tikrinti minifaces:** Be miniface; Tas pats paveikslas keliems žaidėjams.
 - **Palyginti veidus:** Pasirinkite nuo dviejų iki keturių veidų.
 - **Ištekliai:** Dešinysis spustelėjimas: mėgstamas. Nutempkite plytelę ant peržiūros ar „Face Editor“, kad panaudotumėte.
+
+## 37. Naujovės 0.89 versijoje
+
+- **Hair Studio:** Naujos šukuosenų kategorijos: Crew Cut, French Crop, Textured Crop, Sklastymas per vidurį, Šoninis sklastymas, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Garbanoti, Banguoti.
+- Priskyrimas: spustelėk šukuoseną ir pasirink lauke „Sava kategorija“. Naujos kategorijos tuščios, kol nepriskiri; po vieną šukuosenai. Jos galioja ir išteklių naršyklėje bei keičiant plaukus.

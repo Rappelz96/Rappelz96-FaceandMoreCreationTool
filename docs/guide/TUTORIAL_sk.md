@@ -182,3 +182,8 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Skontrolovať minifaces:** Bez minifacu; Rovnaký obrázok u viacerých hráčov.
 - **Porovnať tváre:** Vyberte dve až štyri tváre.
 - **Zdroje:** Pravé tlačidlo: obľúbené. Potiahnutím dlaždice na náhľad alebo na „Face Editor“ ju použijete.
+
+## 37. Novinky vo verzii 0.89
+
+- **Hair Studio:** Nové kategórie účesov: Crew Cut, French Crop, Textured Crop, Cestička v strede, Cestička na boku, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kučeravé, Vlnité.
+- Priradenie: klikni na účes a vyber v poli „Vlastná kategória“. Nové kategórie sú prázdne, kým nič nepriradíš; jedna na účes. Platia aj v prehliadači assetov a pri výmene vlasov.

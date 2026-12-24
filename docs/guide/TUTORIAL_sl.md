@@ -182,3 +182,8 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Preveri minifaces:** Brez minifacea; Ista slika pri več igralcih.
 - **Primerjaj obraze:** Izberite dva do štiri obraze.
 - **Viri:** Desni klik: priljubljeno. Za uporabo povlecite ploščico na predogled ali na »Face Editor«.
+
+## 37. Novosti v različici 0.89
+
+- **Hair Studio:** Nove kategorije pričesk: Crew Cut, French Crop, Textured Crop, Preča na sredini, Stranska preča, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kodrasti, Valoviti.
+- Dodelitev: klikni pričesko in izberi pod »Lastna kategorija«. Nove kategorije so prazne, dokler jih ne dodeliš; ena na pričesko. Veljajo tudi v brskalniku sredstev in pri menjavi las.

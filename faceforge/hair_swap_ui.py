@@ -123,6 +123,10 @@ class HairSwapWindow:
         box.bind('<<ComboboxSelected>>', lambda _e: self.filter_changed())
         return box
 
+    def preferences(self):
+        """Favourites and own categories, written by the asset browser and the Hair Studio."""
+        return catalog.read_dict(self.cache.parent.parent / 'Data' / 'asset-library.json')
+
     def donors(self):
         own = self.face_dir.name
         query = self.query.get().strip()
@@ -131,7 +135,7 @@ class HairSwapWindow:
         rows = [r for r in self.records.values()
                 if r.get('compatible') and 'hair_high.fmdl' in r.get('models', []) and r['id'] != own
                 and Path(r['path']).joinpath('#Win/face.fpk').is_file()
-                and catalog.matches(r, query, 'hair', category, colour, {})]
+                and catalog.matches(r, query, 'hair', category, colour, self.preferences())]
         return sorted(rows, key=lambda r: (not r['id'].isdecimal(), int(r['id']) if r['id'].isdecimal() else r['id']))
 
     def filter_changed(self):
@@ -160,11 +164,12 @@ class HairSwapWindow:
     def count_chips(self):
         """Write the number of available styles on every category button (colour and search ignored)."""
         own = self.face_dir.name
+        preferences = self.preferences()
         usable = [r for r in self.records.values()
                   if r.get('compatible') and 'hair_high.fmdl' in r.get('models', []) and r['id'] != own]
         for key, button in self.chip_buttons.items():
             name = self.t('hair_cat_all') if not key else self.t('ab_beard' if key == 'beard' else 'hair_cat_' + key)
-            number = len(usable) if not key else sum(1 for r in usable if catalog.matches(r, '', 'hair', key, '', {}))
+            number = len(usable) if not key else sum(1 for r in usable if catalog.matches(r, '', 'hair', key, '', preferences))
             button.configure(text=f'{name} ({number})')
 
     # ----------------------------------------------------------- background work with a visible progress

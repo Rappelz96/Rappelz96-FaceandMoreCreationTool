@@ -182,3 +182,8 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Minifaces controleren:** Zonder miniface; Dezelfde afbeelding bij meerdere spelers.
 - **Gezichten vergelijken:** Selecteer twee tot vier gezichten.
 - **Assets:** Rechtsklik: favoriet. Sleep een tegel op het voorbeeld of op „Face Editor” om hem te gebruiken.
+
+## 37. Nieuw in versie 0.89
+
+- **Hair Studio:** Nieuwe kapselcategorieën: Crew Cut, French Crop, Textured Crop, Middenscheiding, Zijscheiding, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Krullend, Golvend.
+- Toewijzen: klik op een kapsel en kies bij „Eigen categorie”. De nieuwe categorieën zijn leeg tot je toewijst; één per kapsel. Ze gelden ook in de assetbrowser en bij haar wisselen.

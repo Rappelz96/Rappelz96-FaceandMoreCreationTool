@@ -182,3 +182,8 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Tjek minifaces:** Uden miniface; Samme billede for flere spillere.
 - **Sammenlign ansigter:** Vælg to til fire ansigter.
 - **Ressourcer:** Højreklik: favorit. Træk en flise til forhåndsvisningen eller „Face Editor“ for at bruge den.
+
+## 37. Nyt i version 0.89
+
+- **Hair Studio:** Nye frisurekategorier: Crew Cut, French Crop, Textured Crop, Midterskilning, Sideskilning, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Krøllet, Bølget.
+- Tildel: klik på en frisure, og vælg under „Egen kategori“. De nye kategorier er tomme, indtil du tildeler; én pr. frisure. De virker også i asset-browseren og ved skift af hår.

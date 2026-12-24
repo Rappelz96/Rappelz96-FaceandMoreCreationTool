@@ -182,3 +182,8 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Sprawdź minifaces:** Bez miniface; Ten sam obraz u kilku graczy.
 - **Porównaj twarze:** Wybierz od dwóch do czterech twarzy.
 - **Zasoby:** Prawy przycisk: ulubione. Przeciągnij kafelek na podgląd lub „Face Editor”, aby go użyć.
+
+## 37. Nowości w wersji 0.89
+
+- **Hair Studio:** Nowe kategorie fryzur: Crew Cut, French Crop, Textured Crop, Przedziałek na środku, Przedziałek z boku, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kręcone, Falowane.
+- Przypisanie: kliknij fryzurę i wybierz w polu „Własna kategoria”. Nowe kategorie są puste, dopóki ich nie przypiszesz; jedna na fryzurę. Działają też w przeglądarce zasobów i przy zmianie włosów.

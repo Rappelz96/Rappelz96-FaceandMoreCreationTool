@@ -182,3 +182,8 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Verifică minifaces:** Fără miniface; Aceeași imagine la mai mulți jucători.
 - **Compară fețele:** Selectați între două și patru fețe.
 - **Resurse:** Clic dreapta: favorit. Trageți o miniatură pe previzualizare sau pe „Face Editor” pentru a o folosi.
+
+## 37. Noutăți în versiunea 0.89
+
+- **Hair Studio:** Categorii noi de coafuri: Crew Cut, French Crop, Textured Crop, Cărare pe mijloc, Cărare într-o parte, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Creț, Ondulat.
+- Atribuire: dă clic pe o coafură și alege la „Categorie proprie”. Categoriile noi sunt goale până le atribui; una per coafură. Sunt valabile și în browserul de resurse și la schimbarea părului.

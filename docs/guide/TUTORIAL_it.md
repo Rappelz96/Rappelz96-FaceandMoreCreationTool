@@ -182,3 +182,8 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Controlla miniface:** Senza miniface; Stessa immagine per più giocatori.
 - **Confronta volti:** Seleziona da due a quattro volti.
 - **Risorse:** Clic destro: preferito. Trascina un riquadro sull’anteprima o su «Face Editor» per usarlo.
+
+## 37. Novità della versione 0.89
+
+- **Hair Studio:** Nuove categorie di acconciature: Crew Cut, French Crop, Textured Crop, Riga in mezzo, Riga di lato, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Ricci, Mossi.
+- Per assegnare: fai clic su un’acconciatura e scegli in «Categoria personale». Le nuove categorie restano vuote finché non assegni; una per acconciatura. Valgono anche nel browser delle risorse e nel cambio capelli.

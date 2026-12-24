@@ -182,3 +182,8 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Minifaces ellenőrzése:** Miniface nélkül; Azonos kép több játékosnál.
 - **Arcok összehasonlítása:** Válasszon ki kettő–négy arcot.
 - **Eszközök:** Jobb kattintás: kedvenc. Használathoz húzza a csempét az előnézetre vagy a „Face Editor” elemre.
+
+## 37. A 0.89-es verzió újdonságai
+
+- **Hair Studio:** Új frizurakategóriák: Crew Cut, French Crop, Textured Crop, Középső választék, Oldalválaszték, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Göndör, Hullámos.
+- Hozzárendelés: kattints egy frizurára, és válassz a(z) „Saját kategória” mezőben. Az új kategóriák üresek, amíg nem rendelsz hozzá; frizuránként egy. Az eszközböngészőben és a hajcserénél is érvényesek.

@@ -182,3 +182,8 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Provjeri minifaces:** Bez minifacea; Ista slika kod više igrača.
 - **Usporedi lica:** Odaberite dva do četiri lica.
 - **Resursi:** Desni klik: favorit. Povucite pločicu na pregled ili na „Face Editor“ za upotrebu.
+
+## 37. Novo u verziji 0.89
+
+- **Hair Studio:** Nove kategorije frizura: Crew Cut, French Crop, Textured Crop, Razdjeljak po sredini, Razdjeljak sa strane, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kovrčava, Valovita.
+- Dodjela: klikni frizuru i odaberi pod „Vlastita kategorija“. Nove kategorije su prazne dok ih ne dodijeliš; jedna po frizuri. Vrijede i u pregledniku resursa i pri zamjeni kose.

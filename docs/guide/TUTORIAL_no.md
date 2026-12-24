@@ -182,3 +182,8 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Sjekk minifaces:** Uten miniface; Samme bilde for flere spillere.
 - **Sammenlign ansikter:** Velg to til fire ansikter.
 - **Ressurser:** Høyreklikk: favoritt. Dra en flis til forhåndsvisningen eller «Face Editor» for å bruke den.
+
+## 37. Nytt i versjon 0.89
+
+- **Hair Studio:** Nye frisyrekategorier: Crew Cut, French Crop, Textured Crop, Midtskill, Sideskill, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Krøllete, Bølgete.
+- Tildel: klikk på en frisyre og velg under «Egen kategori». De nye kategoriene er tomme til du tildeler; én per frisyre. De gjelder også i ressursleseren og ved bytte av hår.

@@ -14,7 +14,10 @@ from . import asset_catalog as catalog
 from .editor import write_json
 
 PAGE = 12
-HAIR_TYPES = ('short', 'medium', 'long', 'high_volume', 'ponytail_bun', 'buzz', 'bald', 'beard')
+# categories only the user assigns (there is no automatic recognition for them)
+STYLE_TYPES = ('crew_cut', 'french_crop', 'textured_crop', 'middle_part', 'side_part', 'undercut', 'fade',
+               'high_fade', 'low_fade', 'mullet', 'slick_back', 'curly', 'wavy')
+HAIR_TYPES = ('short', 'medium', 'long', 'high_volume', 'ponytail_bun', 'buzz', 'bald', 'beard') + STYLE_TYPES
 COLOURS = ('dark', 'brown', 'light', 'red', 'grey')
 
 
@@ -225,8 +228,9 @@ class AssetBrowser:
         if self.mode in ('hair', 'beard'):
             self.category_names.update({self.t('ab_beard' if k == 'beard' else 'hair_cat_' + k): k
                                         for k in HAIR_TYPES})
-        self.category_names.update({tag: tag for value in self.state.values()
-                                    if (tag := value.get('category')) and tag not in self.category_names})
+        for value in self.state.values():
+            if (tag := value.get('category')) and tag not in self.category_names.values():
+                self.category_names.setdefault(self.t('hair_cat_' + tag) if tag in STYLE_TYPES else tag, tag)
         self.category_box.configure(values=list(self.category_names))
         self.category.set(current if current in self.category_names else next(iter(self.category_names)))
 
@@ -435,7 +439,8 @@ class AssetBrowser:
         self.large.configure(image='')
         self.large.asset_image = None
         preference = self.state.get(record['key'], {}) if record else {}
-        self.tag.set(preference.get('category', ''))
+        own = preference.get('category', '')
+        self.tag.set(self.t('hair_cat_' + own) if own in STYLE_TYPES else own)
         self.use_button.configure(text=self.t('ab_use_' + self.mode))
         can_use = bool(record and 'face_high.fmdl' in record['models'] and
                        (self.mode == 'face' or record.get('compatible')))
@@ -496,7 +501,9 @@ class AssetBrowser:
                 self.filter_changed()
 
     def save_category(self):
-        if self.record_preference({'category': self.tag.get().strip()[:80]}):
+        text = self.tag.get().strip()[:80]
+        key = next((k for k in STYLE_TYPES if self.t('hair_cat_' + k).casefold() == text.casefold()), text)
+        if self.record_preference({'category': key}):
             self.categories()
             self.filter_changed()
 

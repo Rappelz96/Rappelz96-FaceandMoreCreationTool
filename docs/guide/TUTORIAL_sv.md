@@ -182,3 +182,8 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Kontrollera minifaces:** Utan miniface; Samma bild för flera spelare.
 - **Jämför ansikten:** Välj två till fyra ansikten.
 - **Resurser:** Högerklick: favorit. Dra en ruta till förhandsvisningen eller ”Face Editor” för att använda den.
+
+## 37. Nytt i version 0.89
+
+- **Hair Studio:** Nya frisyrkategorier: Crew Cut, French Crop, Textured Crop, Mittbena, Sidbena, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Lockigt, Vågigt.
+- Tilldela: klicka på en frisyr och välj under ”Egen kategori”. De nya kategorierna är tomma tills du tilldelar; en per frisyr. De gäller också i resursläsaren och vid byte av hår.

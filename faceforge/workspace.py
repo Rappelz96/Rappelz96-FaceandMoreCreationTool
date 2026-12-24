@@ -272,8 +272,8 @@ class Workspace:
                 self.camera_panel.pack(fill='both', expand=True)
             self.camera_panel.sync()
         if self.studio is None and self.tabs.select() == str(self.studio_tab):
-            from .hair_studio_ui import HairStudioPanel
-            self.studio = HairStudioPanel(self.studio_tab, self)
+            from .hair_categories import CategorizedHairStudio
+            self.studio = CategorizedHairStudio(self.studio_tab, self)
             self.studio.pack(fill='both', expand=True)
 
     def build_adjust(self, parent):

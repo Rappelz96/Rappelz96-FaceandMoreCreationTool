@@ -182,3 +182,8 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Revisar minifaces:** Sin miniface; La misma imagen en varios jugadores.
 - **Comparar caras:** Selecciona de dos a cuatro caras.
 - **Recursos:** Clic derecho: favorito. Arrastra una miniatura a la vista previa o a «Face Editor» para usarla.
+
+## 37. Novedades de la versión 0.89
+
+- **Hair Studio:** Nuevas categorías de peinado: Crew Cut, French Crop, Textured Crop, Raya al medio, Raya al lado, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Rizado, Ondulado.
+- Para asignar: haz clic en un peinado y elige en «Categoría propia». Las nuevas categorías están vacías hasta que asignes; una por peinado. También valen en el explorador de recursos y al cambiar el pelo.

@@ -261,3 +261,8 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Minifaces prüfen:** Ohne Miniface; Gleiches Bild bei mehreren Spielern.
 - **Gesichter vergleichen:** Wähle zwei bis vier Gesichter aus.
 - **Assets:** Rechtsklick: Favorit. Kachel auf die Vorschau oder auf „Face Editor“ ziehen: verwenden.
+
+## 37. Neu in Version 0.89
+
+- **Hair Studio:** Neue Frisurenkategorien: Crew Cut, French Crop, Textured Crop, Mittelscheitel, Seitenscheitel, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Locken, Wellen.
+- Zuordnen: Frisur anklicken und unter „Eigene Kategorie“ wählen. Die neuen Kategorien sind leer, bis du zuordnest; je Frisur eine. Sie wirken auch im Asset-Browser und bei „Haare tauschen“.

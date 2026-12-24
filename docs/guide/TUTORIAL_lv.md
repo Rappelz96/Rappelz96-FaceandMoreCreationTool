@@ -182,3 +182,8 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Pārbaudīt minifaces:** Bez miniface; Viens attēls vairākiem spēlētājiem.
 - **Salīdzināt sejas:** Atlasiet divas līdz četras sejas.
 - **Resursi:** Labais klikšķis: izlase. Velciet flīzi uz priekšskatījumu vai “Face Editor”, lai to izmantotu.
+
+## 37. Jaunumi 0.89 versijā
+
+- **Hair Studio:** Jaunas frizūru kategorijas: Crew Cut, French Crop, Textured Crop, Celiņš pa vidu, Celiņš sānos, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Cirtaini, Viļņaini.
+- Piešķiršana: noklikšķini uz frizūras un izvēlies laukā „Sava kategorija“. Jaunās kategorijas ir tukšas, līdz tās piešķir; viena katrai frizūrai. Tās darbojas arī resursu pārlūkā un matu maiņā.

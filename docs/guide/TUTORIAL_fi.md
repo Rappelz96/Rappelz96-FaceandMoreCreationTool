@@ -182,3 +182,8 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Tarkista minifacet:** Ilman minifacea; Sama kuva usealla pelaajalla.
 - **Vertaa kasvoja:** Valitse kahdet–neljät kasvot.
 - **Resurssit:** Hiiren oikea: suosikki. Käytä vetämällä ruutu esikatseluun tai ”Face Editoriin”.
+
+## 37. Uutta versiossa 0.89
+
+- **Hair Studio:** Uudet kampausluokat: Crew Cut, French Crop, Textured Crop, Keskijakaus, Sivujakaus, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kihara, Laineikas.
+- Määritä: napsauta kampausta ja valitse kohdasta ”Oma luokka”. Uudet luokat ovat tyhjiä, kunnes määrität ne; yksi kampausta kohti. Ne toimivat myös resurssiselaimessa ja hiusten vaihdossa.

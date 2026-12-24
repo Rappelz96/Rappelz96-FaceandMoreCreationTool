@@ -182,3 +182,8 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Vérifier les minifaces:** Sans miniface; Même image pour plusieurs joueurs.
 - **Comparer les visages:** Sélectionnez deux à quatre visages.
 - **Ressources:** Clic droit : favori. Faites glisser une vignette sur l’aperçu ou sur « Face Editor » pour l’utiliser.
+
+## 37. Nouveautés de la version 0.89
+
+- **Hair Studio:** Nouvelles catégories de coiffures: Crew Cut, French Crop, Textured Crop, Raie au milieu, Raie sur le côté, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Bouclée, Ondulée.
+- Pour attribuer : clique sur une coiffure et choisis sous « Catégorie personnelle ». Les nouvelles catégories restent vides tant que tu n’attribues rien ; une par coiffure. Elles valent aussi dans l’explorateur d’assets et pour changer les cheveux.

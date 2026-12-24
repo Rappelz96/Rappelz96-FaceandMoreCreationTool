@@ -182,3 +182,8 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Verificar minifaces:** Sem miniface; A mesma imagem em vários jogadores.
 - **Comparar rostos:** Selecione dois a quatro rostos.
 - **Recursos:** Clique direito: favorito. Arraste um mosaico para a pré-visualização ou «Face Editor» para o usar.
+
+## 37. Novidades na versão 0.89
+
+- **Hair Studio:** Novas categorias de penteado: Crew Cut, French Crop, Textured Crop, Risca ao meio, Risca ao lado, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Encaracolado, Ondulado.
+- Para atribuir: clica num penteado e escolhe em «Categoria própria». As novas categorias ficam vazias até atribuíres; uma por penteado. Também valem no explorador de recursos e ao trocar o cabelo.

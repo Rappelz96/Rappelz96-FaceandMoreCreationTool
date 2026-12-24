@@ -182,3 +182,8 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Minifaces denetle:** Miniface olmayanlar; Birden çok oyuncuda aynı resim.
 - **Yüzleri karşılaştır:** İki ile dört arasında yüz seçin.
 - **Varlıklar:** Sağ tık: favori. Kullanmak için kutucuğu önizlemeye veya “Face Editor” üzerine sürükleyin.
+
+## 37. 0.89 sürümündeki yenilikler
+
+- **Hair Studio:** Yeni saç modeli kategorileri: Crew Cut, French Crop, Textured Crop, Ortadan ayrık, Yandan ayrık, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kıvırcık, Dalgalı.
+- Atamak için bir saç modeline tıkla ve “Kendi kategorim” alanından seç. Yeni kategoriler sen atayana kadar boştur; her saç modeline bir tane. Varlık tarayıcısında ve saç değiştirmede de geçerlidir.
