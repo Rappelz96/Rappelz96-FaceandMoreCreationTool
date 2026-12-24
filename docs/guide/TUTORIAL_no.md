@@ -187,3 +187,5 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 
 - **Hair Studio:** Nye frisyrekategorier: Crew Cut, French Crop, Textured Crop, Midtskill, Sideskill, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Krøllete, Bølgete.
 - Tildel: klikk på en frisyre og velg under «Egen kategori». De nye kategoriene er tomme til du tildeler; én per frisyre. De gjelder også i ressursleseren og ved bytte av hår.
+- Kort, halvlangt og langt bestemmes nå av hårlengden; skjegget teller ikke. Les inn biblioteket på nytt én gang i ressursleseren.
+- «Kortklipt» finner frisyrer igjen, også når du bygger fra bilder.

@@ -187,3 +187,5 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 
 - **Hair Studio:** Új frizurakategóriák: Crew Cut, French Crop, Textured Crop, Középső választék, Oldalválaszték, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Göndör, Hullámos.
 - Hozzárendelés: kattints egy frizurára, és válassz a(z) „Saját kategória” mezőben. Az új kategóriák üresek, amíg nem rendelsz hozzá; frizuránként egy. Az eszközböngészőben és a hajcserénél is érvényesek.
+- A rövid, félhosszú és hosszú mostantól a haj hossza alapján dől el; a szakáll nem számít. Az eszközböngészőben olvasd be egyszer újra a könyvtárat.
+- A „Rövidre nyírt” újra talál frizurákat, fotóból építéskor is.

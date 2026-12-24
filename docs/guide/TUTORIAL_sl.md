@@ -187,3 +187,5 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 
 - **Hair Studio:** Nove kategorije pričesk: Crew Cut, French Crop, Textured Crop, Preča na sredini, Stranska preča, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kodrasti, Valoviti.
 - Dodelitev: klikni pričesko in izberi pod »Lastna kategorija«. Nove kategorije so prazne, dokler jih ne dodeliš; ena na pričesko. Veljajo tudi v brskalniku sredstev in pri menjavi las.
+- Kratki, srednje dolgi in dolgi se zdaj določajo po dolžini las; brada ne šteje. V brskalniku sredstev knjižnico enkrat znova preberi.
+- »Zelo kratka« spet najde pričeske, tudi pri gradnji iz fotografij.

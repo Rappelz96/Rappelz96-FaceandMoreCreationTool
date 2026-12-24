@@ -187,3 +187,5 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 
 - **Hair Studio:** Nuove categorie di acconciature: Crew Cut, French Crop, Textured Crop, Riga in mezzo, Riga di lato, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Ricci, Mossi.
 - Per assegnare: fai clic su un’acconciatura e scegli in «Categoria personale». Le nuove categorie restano vuote finché non assegni; una per acconciatura. Valgono anche nel browser delle risorse e nel cambio capelli.
+- Corti, medi e lunghi ora dipendono dalla lunghezza dei capelli; la barba non conta. Rileggi una volta la libreria nel browser delle risorse.
+- «Molto corta» trova di nuovo acconciature, anche quando si crea dalle foto.

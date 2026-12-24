@@ -187,3 +187,5 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 
 - **Hair Studio:** Nové kategorie účesů: Crew Cut, French Crop, Textured Crop, Pěšinka uprostřed, Pěšinka na straně, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kudrnaté, Vlnité.
 - Přiřazení: klikni na účes a vyber v poli „Vlastní kategorie“. Nové kategorie jsou prázdné, dokud nic nepřiřadíš; jedna na účes. Platí i v prohlížeči assetů a při výměně vlasů.
+- Krátké, středně dlouhé a dlouhé se nově určují podle délky vlasů; vousy se nepočítají. V prohlížeči assetů knihovnu jednou znovu načti.
+- „Velmi krátké“ opět nachází účesy, i při stavbě z fotek.

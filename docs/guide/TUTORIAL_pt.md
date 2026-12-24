@@ -187,3 +187,5 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 
 - **Hair Studio:** Novas categorias de penteado: Crew Cut, French Crop, Textured Crop, Risca ao meio, Risca ao lado, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Encaracolado, Ondulado.
 - Para atribuir: clica num penteado e escolhe em «Categoria própria». As novas categorias ficam vazias até atribuíres; uma por penteado. Também valem no explorador de recursos e ao trocar o cabelo.
+- Curto, médio e comprido são agora definidos pelo comprimento do cabelo; a barba não conta. Volta a ler a biblioteca uma vez no explorador de recursos.
+- «Muito curto» volta a encontrar penteados, também ao criar a partir de fotos.

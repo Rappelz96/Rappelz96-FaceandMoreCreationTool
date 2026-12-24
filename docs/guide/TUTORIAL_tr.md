@@ -187,3 +187,5 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 
 - **Hair Studio:** Yeni saç modeli kategorileri: Crew Cut, French Crop, Textured Crop, Ortadan ayrık, Yandan ayrık, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kıvırcık, Dalgalı.
 - Atamak için bir saç modeline tıkla ve “Kendi kategorim” alanından seç. Yeni kategoriler sen atayana kadar boştur; her saç modeline bir tane. Varlık tarayıcısında ve saç değiştirmede de geçerlidir.
+- Kısa, orta ve uzun artık saç uzunluğuna göre belirleniyor; sakal sayılmaz. Varlık tarayıcısında kitaplığı bir kez yeniden tara.
+- “Çok kısa” yeniden saç modeli buluyor, fotoğraflardan oluştururken de.

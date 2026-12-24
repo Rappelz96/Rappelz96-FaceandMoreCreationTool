@@ -187,3 +187,5 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 
 - **Hair Studio:** Nowe kategorie fryzur: Crew Cut, French Crop, Textured Crop, Przedziałek na środku, Przedziałek z boku, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kręcone, Falowane.
 - Przypisanie: kliknij fryzurę i wybierz w polu „Własna kategoria”. Nowe kategorie są puste, dopóki ich nie przypiszesz; jedna na fryzurę. Działają też w przeglądarce zasobów i przy zmianie włosów.
+- Krótkie, średnie i długie są teraz wyznaczane według długości włosów; broda się nie liczy. Wczytaj raz bibliotekę ponownie w przeglądarce zasobów.
+- „Bardzo krótkie” znów znajduje fryzury, także przy budowaniu ze zdjęć.

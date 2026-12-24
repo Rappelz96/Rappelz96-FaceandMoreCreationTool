@@ -187,3 +187,5 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 
 - **Hair Studio:** Uudet kampausluokat: Crew Cut, French Crop, Textured Crop, Keskijakaus, Sivujakaus, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kihara, Laineikas.
 - Määritä: napsauta kampausta ja valitse kohdasta ”Oma luokka”. Uudet luokat ovat tyhjiä, kunnes määrität ne; yksi kampausta kohti. Ne toimivat myös resurssiselaimessa ja hiusten vaihdossa.
+- Lyhyt, puolipitkä ja pitkä määräytyvät nyt hiusten pituuden mukaan; partaa ei lasketa. Lue kirjasto kerran uudelleen resurssiselaimessa.
+- ”Siili” löytää taas kampauksia, myös rakennettaessa kuvista.

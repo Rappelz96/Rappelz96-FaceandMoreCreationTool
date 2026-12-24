@@ -187,3 +187,5 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 
 - **Hair Studio:** Naujos šukuosenų kategorijos: Crew Cut, French Crop, Textured Crop, Sklastymas per vidurį, Šoninis sklastymas, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Garbanoti, Banguoti.
 - Priskyrimas: spustelėk šukuoseną ir pasirink lauke „Sava kategorija“. Naujos kategorijos tuščios, kol nepriskiri; po vieną šukuosenai. Jos galioja ir išteklių naršyklėje bei keičiant plaukus.
+- Trumpi, vidutinio ilgio ir ilgi dabar nustatomi pagal plaukų ilgį; barzda neskaičiuojama. Išteklių naršyklėje vieną kartą iš naujo nuskaityk biblioteką.
+- „Trumpai kirpti“ vėl randa šukuosenas, taip pat kuriant iš nuotraukų.

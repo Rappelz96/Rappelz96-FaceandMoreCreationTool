@@ -266,3 +266,5 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 
 - **Hair Studio:** Neue Frisurenkategorien: Crew Cut, French Crop, Textured Crop, Mittelscheitel, Seitenscheitel, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Locken, Wellen.
 - Zuordnen: Frisur anklicken und unter „Eigene Kategorie“ wählen. Die neuen Kategorien sind leer, bis du zuordnest; je Frisur eine. Sie wirken auch im Asset-Browser und bei „Haare tauschen“.
+- Kurz, Mittellang und Lang werden neu nach der Haarlänge bestimmt, der Bart zählt nicht mit. Im Asset-Browser die Bibliothek einmal neu einlesen.
+- „Buzz Cut“ findet wieder Frisuren, auch beim Bauen aus Fotos.

@@ -187,3 +187,5 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 
 - **Hair Studio:** Nuevas categorías de peinado: Crew Cut, French Crop, Textured Crop, Raya al medio, Raya al lado, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Rizado, Ondulado.
 - Para asignar: haz clic en un peinado y elige en «Categoría propia». Las nuevas categorías están vacías hasta que asignes; una por peinado. También valen en el explorador de recursos y al cambiar el pelo.
+- Corto, medio y largo se deciden ahora por la longitud del pelo; la barba no cuenta. Vuelve a leer la biblioteca una vez en el explorador de recursos.
+- «Rapado» vuelve a encontrar peinados, también al crear desde fotos.

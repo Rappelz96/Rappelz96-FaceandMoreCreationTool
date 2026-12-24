@@ -187,3 +187,5 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 
 - **Hair Studio:** Nieuwe kapselcategorieën: Crew Cut, French Crop, Textured Crop, Middenscheiding, Zijscheiding, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Krullend, Golvend.
 - Toewijzen: klik op een kapsel en kies bij „Eigen categorie”. De nieuwe categorieën zijn leeg tot je toewijst; één per kapsel. Ze gelden ook in de assetbrowser en bij haar wisselen.
+- Kort, halflang en lang worden nu bepaald door de haarlengte; de baard telt niet mee. Lees de bibliotheek één keer opnieuw in de assetbrowser.
+- „Kortgeschoren” vindt weer kapsels, ook bij het bouwen uit foto’s.

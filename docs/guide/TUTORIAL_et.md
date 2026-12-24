@@ -187,3 +187,5 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 
 - **Hair Studio:** Uued soengukategooriad: Crew Cut, French Crop, Textured Crop, Keskel lahk, Küljelahk, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Lokkis, Laineline.
 - Määramiseks klõpsa soengul ja vali väljal „Oma kategooria“. Uued kategooriad on tühjad, kuni sa need määrad; üks soengu kohta. Need kehtivad ka varade sirvijas ja juuste vahetamisel.
+- Lühike, keskmine ja pikk määratakse nüüd juuste pikkuse järgi; habe ei loe. Loe teek varade sirvijas üks kord uuesti sisse.
+- „Siilisoeng“ leiab jälle soenguid, ka fotodest ehitamisel.

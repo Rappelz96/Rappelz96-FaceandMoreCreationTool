@@ -266,3 +266,5 @@ Please report feedback and bugs as an issue on GitHub.
 
 - **Hair Studio:** New hairstyle categories: Crew Cut, French Crop, Textured Crop, Middle part, Side part, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Curly, Wavy.
 - To assign: click a hairstyle and choose under “Own category”. The new categories stay empty until you assign; one per hairstyle. The asset browser and “Change hair” use them too.
+- Short, medium and long are now decided by the hair length; the beard does not count. Rescan the library once in the asset browser.
+- “Buzz cut” finds hairstyles again, also when building from photos.

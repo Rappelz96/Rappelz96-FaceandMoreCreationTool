@@ -48,6 +48,9 @@ def signature(folder):
     return files
 
 
+SCHEMA = 5      # raise when inspect() records something new: the next library scan reads every face again
+
+
 def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False, *, selected=None, merge=False, workers=1):
     roots = list(dict.fromkeys(Path(root).resolve() for root in roots if root))
     folders, unavailable = {}, []
@@ -82,7 +85,7 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
         try:
             files = signature(folder)
             old = previous.get(key) or {}
-            if (files == old.get('files') and old.get('schema') == 3 and not old.get('external') and not old.get('issues')
+            if (files == old.get('files') and old.get('schema') == SCHEMA and not old.get('external') and not old.get('issues')
                     and (old.get('compatible') or not ref_uv or 'hair_high.fmdl' not in old.get('models', []))):
                 record = old.copy()
             else:
@@ -90,7 +93,7 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
         except (OSError, ValueError) as error:
             record = {'issues': [str(error)], 'files': [], 'models': [], 'types': [], 'colour': None}
         return key, dict(record, key=key, path=str(folder), id=folder.name,
-                         duplicate=counts[folder.name.casefold()] > 1, schema=3)
+                         duplicate=counts[folder.name.casefold()] > 1, schema=SCHEMA)
 
     completed = 0
     items = iter(folders.items())
@@ -135,7 +138,7 @@ def inspect(folder, roots, files, ref_uv):
                     types.append('beard')
                 beard_colour = features.get('beard_colour')
                 beard_only_textures = features.get('beard_only_textures', [])
-                hair_features = {key: features[key] for key in ('top', 'side', 'beard', 'tail') if key in features}
+                hair_features = {key: features[key] for key in ('top', 'side', 'beard', 'tail', 'drop', 'low', 'off') if key in features}
                 rgb = features.get('colour')
                 if rgb is not None:
                     colour = tuple(round(float(value)) for value in rgb)

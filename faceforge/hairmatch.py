@@ -390,6 +390,41 @@ def _hair_meshes(model):
             if 'hair' in model.material_of(i)['name'].lower() and 'uv0' in model.meshes[i].vertices]
 
 
+def _hang(hm, hair_meshes, s_pos, P, H):
+    """How far down the hair hangs, how much of it is below the ears and how far it stands off the skin,
+    all without the beard."""
+    from .hair import _nearest
+    behind = min(P['left'][2], P['right'][2]) - 0.01
+    heights, area = [], 0.0
+    for i in hair_meshes:
+        mesh = hm.meshes[i]
+        points = mesh.positions().astype(np.float64)
+        heights.append(points[points[:, 2] < behind, 1])
+        t = points[mesh.triangles.astype(np.int64)]
+        centre = t.mean(1)
+        low = (centre[:, 2] < behind) & (centre[:, 1] < P['top'][1] - EAR_LINE * H)
+        area += float(np.linalg.norm(np.cross(t[low, 1] - t[low, 0], t[low, 2] - t[low, 0]), axis=1).sum()) / 2
+    heights = np.concatenate(heights or [np.empty(0)])
+    drop = float((P['top'][1] - np.percentile(heights, 2)) / H) if len(heights) else 0.0
+    cap = np.concatenate([hm.meshes[i].positions() for i in hair_meshes] or [np.empty((0, 3))]).astype(np.float64)
+    cap = cap[(cap[:, 2] < behind) | (cap[:, 1] > P['top'][1] - 0.15 * H)]
+    cap = cap[::max(1, len(cap) // 1500)]
+    off = float(np.percentile(_nearest(cap, s_pos)[1], 95) / H) if len(cap) else 0.0
+    return drop, float(area / H ** 2), off
+
+
+def hang_features(face_dir, ref_uv):
+    """Only the length numbers of a face folder (models alone, no textures), for an index built without them."""
+    f = FaceFpk.read(os.path.join(face_dir, '#Win', 'face.fpk'))
+    hm, fm = f.model('hair_high.fmdl'), f.model('face_high.fmdl')
+    skin = [mesh for model in (fm, hm) for i, mesh in enumerate(model.meshes) if model.material_of(i)['name'] == SKIN]
+    s_pos = np.concatenate([m.positions() for m in skin]).astype(np.float64)
+    s_uv = np.concatenate([m.uvs(0) for m in skin]).astype(np.float64)
+    P = {k: s_pos[np.argmin(((s_uv - np.array(uv)) ** 2).sum(1))] for k, uv in ref_uv.items()}
+    H = P['top'][1] - P['chin'][1]
+    return dict(zip(('drop', 'low', 'off'), _hang(hm, _hair_meshes(hm), s_pos, P, H)))
+
+
 def donor_features(face_dir, ref_uv):
     """Hair numbers of a face folder, or None when it has no usable hair model
     (no hair_high.fmdl, or no scalp in it, so it cannot be transplanted)."""
@@ -428,6 +463,7 @@ def donor_features(face_dir, ref_uv):
         if band.any():
             feats['side'] = float(max(0.0, (np.abs(hp[band, 0] - mid).max() - half) / H))
         feats['tail'] = _tail(hm, hp, s_pos, P, H)
+        feats['drop'], feats['low'], feats['off'] = _hang(hm, hi, s_pos, P, H)
         # beard: lower-face skin points with hair just in front of them
         low = (s_pos[:, 1] < P['nose'][1] - 0.04 * H) & (s_pos[:, 1] > P['chin'][1] - 0.02 * H) \
             & (np.abs(s_pos[:, 0] - mid) < half * 0.85) & (s_pos[:, 2] > P['right'][2])
@@ -589,7 +625,16 @@ def build_index(roots, ref_dir, progress=None, index_path=INDEX):
             continue
         e = idx['heads'].get(d)
         if e is not None and e.get('key') == k and (e.get('features') is None or 'tail' in e['features']):
-            continue
+            if e.get('features') is None or 'off' in e['features']:
+                continue
+            try:
+                e['features'].update(hang_features(d, idx['ref_uv']))
+                changed = True
+                if progress and n % 10 == 0:
+                    progress(n, len(dirs), d, None)
+                continue
+            except Exception:  # noqa: BLE001 (measure the whole head again below)
+                pass
         try:
             f = donor_features(d, idx['ref_uv'])
         except Exception as ex:                   # a broken folder must not stop the index
@@ -659,10 +704,17 @@ def distance(a, b, colour_unit=None):
 
 
 BUZZ_TOP, BUZZ_SIDE = 0.05, 0.03     # 'Millimeterschnitt': hair at most this far above / beside the head
+# Length, in face heights below the forehead top (the beard in front of the face sides does not count):
+LONG_DROP = 0.95          # 'Lang': the hair reaches down to this
+EAR_LINE = 0.6            # roughly the ear lobes
+MEDIUM_AREA = 1.0         # 'Mittellang': at least this much hair surface below EAR_LINE (in face heights squared)
+BUZZ_OFF = 0.073          # 'Buzz Cut': 95 % of the hair lies this close to the skin (in face heights)
 TAIL_MIN = 0.25                      # 'Zopf / Dutt': hair stands off this much more at the back
 
 
 def is_buzz(f):
+    if 'off' in f:                  # 'top' contains the skull's own height, so it cannot tell a buzz cut
+        return f['off'] <= BUZZ_OFF
     return f['top'] <= BUZZ_TOP and f['side'] <= BUZZ_SIDE
 
 
@@ -686,11 +738,10 @@ def catalog(index, exclude=()):
         top, side, tail = float(f.get('top', 0)), float(f.get('side', 0)), float(f.get('tail', 0))
         item = {'id': pid, 'dir': os.path.abspath(folder), 'top': top, 'side': side, 'tail': tail,
                 'beard': float(f.get('beard', 0))}
-        groups['bald' if top < 0.015 and side < 0.015 else 'buzz' if is_buzz(f) else 'short'].append(item)
-        if top >= 0.14 or side >= 0.12:
-            groups['medium'].append(item)
-        if top >= 0.28 or side >= 0.25 or tail >= TAIL_MIN:
-            groups['long'].append(item)
+        # exactly one length per head; an index without the length numbers (older build) counts as short
+        groups['bald' if top < 0.015 and side < 0.015 else 'buzz' if is_buzz(f)
+               else 'long' if float(f.get('drop', 0)) >= LONG_DROP or tail >= TAIL_MIN
+               else 'medium' if float(f.get('low', 0)) >= MEDIUM_AREA else 'short'].append(item)
         if top >= 0.25 and side >= 0.12:
             groups['high_volume'].append(item)
         if tail >= TAIL_MIN:

@@ -187,3 +187,5 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 
 - **Hair Studio:** Categorii noi de coafuri: Crew Cut, French Crop, Textured Crop, Cărare pe mijloc, Cărare într-o parte, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Creț, Ondulat.
 - Atribuire: dă clic pe o coafură și alege la „Categorie proprie”. Categoriile noi sunt goale până le atribui; una per coafură. Sunt valabile și în browserul de resurse și la schimbarea părului.
+- Scurt, mediu și lung se stabilesc acum după lungimea părului; barba nu contează. Recitește o dată biblioteca în browserul de resurse.
+- „Foarte scurtă” găsește din nou coafuri, și la construirea din fotografii.

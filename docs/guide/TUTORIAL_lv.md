@@ -187,3 +187,5 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 
 - **Hair Studio:** Jaunas frizūru kategorijas: Crew Cut, French Crop, Textured Crop, Celiņš pa vidu, Celiņš sānos, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Cirtaini, Viļņaini.
 - Piešķiršana: noklikšķini uz frizūras un izvēlies laukā „Sava kategorija“. Jaunās kategorijas ir tukšas, līdz tās piešķir; viena katrai frizūrai. Tās darbojas arī resursu pārlūkā un matu maiņā.
+- Īsi, vidēji un gari tagad tiek noteikti pēc matu garuma; bārda netiek skaitīta. Resursu pārlūkā vienreiz ielasi bibliotēku no jauna.
+- „Ļoti īsa“ atkal atrod frizūras, arī veidojot no fotoattēliem.

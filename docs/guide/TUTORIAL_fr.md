@@ -187,3 +187,5 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 
 - **Hair Studio:** Nouvelles catégories de coiffures: Crew Cut, French Crop, Textured Crop, Raie au milieu, Raie sur le côté, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Bouclée, Ondulée.
 - Pour attribuer : clique sur une coiffure et choisis sous « Catégorie personnelle ». Les nouvelles catégories restent vides tant que tu n’attribues rien ; une par coiffure. Elles valent aussi dans l’explorateur d’assets et pour changer les cheveux.
+- Court, mi-long et long sont désormais définis par la longueur des cheveux ; la barbe ne compte pas. Relis une fois la bibliothèque dans l’explorateur d’assets.
+- « Très courte » trouve de nouveau des coiffures, aussi lors de la création à partir de photos.

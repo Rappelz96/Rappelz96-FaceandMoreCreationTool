@@ -187,3 +187,5 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 
 - **Hair Studio:** Nye frisurekategorier: Crew Cut, French Crop, Textured Crop, Midterskilning, Sideskilning, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Krøllet, Bølget.
 - Tildel: klik på en frisure, og vælg under „Egen kategori“. De nye kategorier er tomme, indtil du tildeler; én pr. frisure. De virker også i asset-browseren og ved skift af hår.
+- Kort, mellemlangt og langt bestemmes nu efter hårets længde; skægget tæller ikke. Indlæs biblioteket igen én gang i asset-browseren.
+- „Meget kort“ finder igen frisurer, også når der bygges fra fotos.

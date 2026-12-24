@@ -187,3 +187,5 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 
 - **Hair Studio:** Nya frisyrkategorier: Crew Cut, French Crop, Textured Crop, Mittbena, Sidbena, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Lockigt, Vågigt.
 - Tilldela: klicka på en frisyr och välj under ”Egen kategori”. De nya kategorierna är tomma tills du tilldelar; en per frisyr. De gäller också i resursläsaren och vid byte av hår.
+- Kort, halvlångt och långt avgörs nu av hårets längd; skägget räknas inte. Läs in biblioteket på nytt en gång i resursläsaren.
+- ”Mycket kort” hittar frisyrer igen, även när du bygger från foton.

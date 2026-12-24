@@ -187,3 +187,5 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 
 - **Hair Studio:** Nove kategorije frizura: Crew Cut, French Crop, Textured Crop, Razdjeljak po sredini, Razdjeljak sa strane, Undercut, Fade, High Fade, Low Fade, Mullet, Slick Back, Kovrčava, Valovita.
 - Dodjela: klikni frizuru i odaberi pod „Vlastita kategorija“. Nove kategorije su prazne dok ih ne dodijeliš; jedna po frizuri. Vrijede i u pregledniku resursa i pri zamjeni kose.
+- Kratka, srednje duga i duga sada se određuju prema duljini kose; brada se ne broji. Jednom ponovno učitaj biblioteku u pregledniku resursa.
+- „Vrlo kratka“ ponovno pronalazi frizure, i pri izradi iz fotografija.
