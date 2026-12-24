@@ -189,3 +189,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Tildel: klik på en frisure, og vælg under „Egen kategori“. De nye kategorier er tomme, indtil du tildeler; én pr. frisure. De virker også i asset-browseren og ved skift af hår.
 - Kort, mellemlangt og langt bestemmes nu efter hårets længde; skægget tæller ikke. Indlæs biblioteket igen én gang i asset-browseren.
 - „Meget kort“ finder igen frisurer, også når der bygges fra fotos.
+- **Frisurebibliotek:** Kategorier til venstre, frisurer på et neutralt hoved, visning forfra eller bagfra, tre størrelser. Et klik viser frisuren på dit ansigt; der skrives først til en kopi.
+- Skift af hår: nogle hoveder med langt hår får ikke længere en plet i nakken efter en kort frisure.
+- Mange frisurer er nu forsorteret efter stil (forslag skønnet ud fra billeder). Dit eget valg går altid forud.
+- Tomme kategorier vises ikke længere.

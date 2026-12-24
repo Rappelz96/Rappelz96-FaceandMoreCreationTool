@@ -189,3 +189,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Atamak için bir saç modeline tıkla ve “Kendi kategorim” alanından seç. Yeni kategoriler sen atayana kadar boştur; her saç modeline bir tane. Varlık tarayıcısında ve saç değiştirmede de geçerlidir.
 - Kısa, orta ve uzun artık saç uzunluğuna göre belirleniyor; sakal sayılmaz. Varlık tarayıcısında kitaplığı bir kez yeniden tara.
 - “Çok kısa” yeniden saç modeli buluyor, fotoğraflardan oluştururken de.
+- **Saç stili kitaplığı:** Kategoriler solda, saç modelleri sade bir kafada, önden veya arkadan görünüm, üç boyut. Tek tıkla model senin yüzünde görünür; yalnızca bir kopyaya yazılır.
+- Saç değiştirme: bazı uzun saçlı kafalarda kısa saç modelinden sonra ensede artık leke kalmıyor.
+- Birçok saç modeli artık stile göre önceden sıralı (görsellere bakılarak yapılan öneri). Kendi seçiminiz her zaman önceliklidir.
+- Boş kategoriler artık gösterilmiyor.

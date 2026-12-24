@@ -149,6 +149,7 @@ def inspect(folder, roots, files, ref_uv):
 
 
 def matches(record, query, mode, category, colour, state):
+    from .hair_suggest import category_of
     preference = state.get(record['key'], {})
     if query.casefold() not in (record['id'] + ' ' + record['path'] + ' ' +
                                preference.get('category', '')).casefold():
@@ -157,7 +158,7 @@ def matches(record, query, mode, category, colour, state):
         return False
     if mode in ('hair', 'beard') and 'hair_high.fmdl' not in record['models'] and 'bald' not in record['types']:
         return False
-    return ((not category or category in record['types'] or category == preference.get('category'))
+    return ((not category or category in record['types'] or category == category_of(record, state)[0])
             and (not colour or colour == hair_colour(record.get('beard_colour') if mode == 'beard' else record['colour'])))
 
 

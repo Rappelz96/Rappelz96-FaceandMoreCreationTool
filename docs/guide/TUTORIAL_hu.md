@@ -189,3 +189,7 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - Hozzárendelés: kattints egy frizurára, és válassz a(z) „Saját kategória” mezőben. Az új kategóriák üresek, amíg nem rendelsz hozzá; frizuránként egy. Az eszközböngészőben és a hajcserénél is érvényesek.
 - A rövid, félhosszú és hosszú mostantól a haj hossza alapján dől el; a szakáll nem számít. Az eszközböngészőben olvasd be egyszer újra a könyvtárat.
 - A „Rövidre nyírt” újra talál frizurákat, fotóból építéskor is.
+- **Frizurakönyvtár:** Kategóriák bal oldalt, frizurák semleges fejen, elöl- vagy hátulnézet, három méret. Egy kattintás a te arcodon mutatja a frizurát; csak másolatba ír.
+- Hajcsere: néhány hosszú hajú fejen rövid frizura után már nem marad folt a tarkón.
+- Sok frizura már stílus szerint elő van válogatva (képek alapján becsült javaslat). A saját választásod mindig elsőbbséget élvez.
+- Az üres kategóriák már nem jelennek meg.

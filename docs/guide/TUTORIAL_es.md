@@ -189,3 +189,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Para asignar: haz clic en un peinado y elige en «Categoría propia». Las nuevas categorías están vacías hasta que asignes; una por peinado. También valen en el explorador de recursos y al cambiar el pelo.
 - Corto, medio y largo se deciden ahora por la longitud del pelo; la barba no cuenta. Vuelve a leer la biblioteca una vez en el explorador de recursos.
 - «Rapado» vuelve a encontrar peinados, también al crear desde fotos.
+- **Biblioteca de peinados:** Categorías a la izquierda, peinados en una cabeza neutra, vista de frente o de atrás, tres tamaños. Un clic muestra el peinado en tu cara; solo se escribe en una copia.
+- Cambio de pelo: algunas cabezas con pelo largo ya no conservan un parche en la nuca tras un peinado corto.
+- Muchos peinados ya están preclasificados por estilo (sugerencia estimada a partir de imágenes). Tu elección siempre tiene prioridad.
+- Las categorías vacías ya no se muestran.

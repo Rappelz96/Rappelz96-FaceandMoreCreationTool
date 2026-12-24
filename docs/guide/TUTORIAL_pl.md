@@ -189,3 +189,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Przypisanie: kliknij fryzurę i wybierz w polu „Własna kategoria”. Nowe kategorie są puste, dopóki ich nie przypiszesz; jedna na fryzurę. Działają też w przeglądarce zasobów i przy zmianie włosów.
 - Krótkie, średnie i długie są teraz wyznaczane według długości włosów; broda się nie liczy. Wczytaj raz bibliotekę ponownie w przeglądarce zasobów.
 - „Bardzo krótkie” znów znajduje fryzury, także przy budowaniu ze zdjęć.
+- **Biblioteka fryzur:** Kategorie po lewej, fryzury na neutralnej głowie, widok z przodu lub z tyłu, trzy rozmiary. Jedno kliknięcie pokazuje fryzurę na twojej twarzy; zapis następuje dopiero do kopii.
+- Zamiana włosów: na niektórych głowach z długimi włosami po krótkiej fryzurze nie zostaje już płat na karku.
+- Wiele fryzur jest teraz wstępnie posortowanych według stylu (propozycja na podstawie obrazów). Twój wybór ma zawsze pierwszeństwo.
+- Puste kategorie nie są już wyświetlane.

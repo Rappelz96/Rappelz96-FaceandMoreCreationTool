@@ -268,3 +268,7 @@ Please report feedback and bugs as an issue on GitHub.
 - To assign: click a hairstyle and choose under “Own category”. The new categories stay empty until you assign; one per hairstyle. The asset browser and “Change hair” use them too.
 - Short, medium and long are now decided by the hair length; the beard does not count. Rescan the library once in the asset browser.
 - “Buzz cut” finds hairstyles again, also when building from photos.
+- **Hairstyle library:** Categories on the left, hairstyles on a plain head, front or back view, three sizes. One click shows the style on your face; nothing is written until you save a copy.
+- **Hair swap:** some long haired heads no longer keep a flap in the nape after a short hairstyle.
+- Many hairstyles are now pre-sorted by style (a **suggestion**, judged from pictures). Your own choice always wins, also "none".
+- Categories without a single hairstyle are no longer shown.

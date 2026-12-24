@@ -189,3 +189,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Tildel: klikk på en frisyre og velg under «Egen kategori». De nye kategoriene er tomme til du tildeler; én per frisyre. De gjelder også i ressursleseren og ved bytte av hår.
 - Kort, halvlangt og langt bestemmes nå av hårlengden; skjegget teller ikke. Les inn biblioteket på nytt én gang i ressursleseren.
 - «Kortklipt» finner frisyrer igjen, også når du bygger fra bilder.
+- **Frisyrebibliotek:** Kategorier til venstre, frisyrer på et nøytralt hode, visning forfra eller bakfra, tre størrelser. Ett klikk viser frisyren på ansiktet ditt; det skrives først til en kopi.
+- Bytte hår: noen hoder med langt hår får ikke lenger en flekk i nakken etter en kort frisyre.
+- Mange frisyrer er nå forhåndssortert etter stil (forslag vurdert ut fra bilder). Ditt eget valg går alltid foran.
+- Tomme kategorier vises ikke lenger.

@@ -283,6 +283,47 @@ def shares_uv_layout(face_dir, ref_dir, need=0.9):
     return float((dist < 0.004).mean()) >= need
 
 
+# A hair shaped scalp stands this far out (m) AND hangs this wide below the ears (in half face widths); of 1126
+# library heads only the ones that cover their ears meet both (normal long necklines stay below 1.05).
+SHELL_EXCESS, SHELL_FLAP = 0.035, 1.1
+
+
+def scalp_excess(of, oh, df, dh):
+    """How far (m) the lower scalp of our hair model stands outside the donor's scalp, fitted to our head by the
+    face models alone.  Some long haired heads have a scalp that is itself shaped like the hair: it hides ears
+    and neck, and a short style laid on it shows a cap with a flap in the nape."""
+    stack = lambda model, get: np.concatenate([get(m) for _, m in _skin(model)]).astype(np.float64)
+    ours_uv, ours = stack(of, lambda m: m.uvs(0)), stack(of, lambda m: m.positions())
+    donor_uv, donor = stack(df, lambda m: m.uvs(0)), stack(df, lambda m: m.positions())
+    j, dist = _nearest(donor_uv, ours_uv)
+    good = dist < 0.004
+    if good.sum() < 100:
+        return 0.0
+    disp = ours[j] - donor
+    shift = np.median(disp[good], 0)
+    sel = np.nonzero(good)[0]
+    sel = sel[np.random.default_rng(1).choice(len(sel), min(900, len(sel)), replace=False)]
+    field = rbf_fit(donor[sel], disp[sel], 1e-4)
+    scalp = stack(dh, lambda m: m.positions())
+    near = 1.0 - smoothstep(0.012, 0.045, _nearest(scalp, donor[good])[1])
+    fitted = scalp + shift + (rbf_eval(field, scalp) - shift) * near[:, None]
+    k, _ = _nearest(stack(dh, lambda m: m.uvs(0)), stack(oh, lambda m: m.uvs(0)))
+    centre = np.array((0.0, fitted[:, 1].mean(), fitted[:, 2].mean()))
+    out = np.linalg.norm(stack(oh, lambda m: m.positions())[k] - centre, axis=1) - np.linalg.norm(fitted - centre, axis=1)
+    low = fitted[:, 1] < np.percentile(fitted[:, 1], 45)
+    return float(np.percentile(out[low], 90))
+
+
+def scalp_flap(of, oh, ref_uv):
+    """Widest point of our hair model's scalp below the ears, in half face widths."""
+    left, right, _ = ear_points(of, oh, ref_uv)
+    scalp = np.concatenate([m.positions() for _, m in _skin(oh)]).astype(np.float64)
+    below = scalp[:, 1] < (left[1] + right[1]) / 2 - 0.025
+    if not below.any():
+        return 0.0
+    return float(np.abs(scalp[below, 0] - (left[0] + right[0]) / 2).max() / (abs(left[0] - right[0]) / 2))
+
+
 def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, connected_beard=False):
     """Put the donor's hair model on the head (in place).  Returns the set of
     texture stems that must come from the donor folder.  no_beard (with
@@ -334,6 +375,22 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
     sel = sel[rng.choice(len(sel), min(900, len(sel)), replace=False)]
     model = rbf_fit(d_pos[sel], disp[sel], 1e-4)
 
+    # a scalp shaped like long hair must not be taken over: keep only what meets our face, warp the rest
+    shaped = ref_uv is not None and scalp_flap(of, oh, ref_uv) > SHELL_FLAP \
+        and scalp_excess(of, oh, df, dh) > SHELL_EXCESS
+    if shaped:
+        face = [m for _, m in _skin(of)]
+        o_uv = np.concatenate([m.uvs(0) for m in face]).astype(np.float64)
+        o_pos = np.concatenate([m.positions() for m in face]).astype(np.float64)
+        o_nrm = np.concatenate([m.vertices['normal'] for m in face])
+        o_tan = np.concatenate([m.vertices['tangent'] for m in face]) if o_tan is not None else None
+        idx, dist = _nearest(d_uv, o_uv)
+        good = dist < 0.004
+        disp = o_pos[idx] - d_pos
+        sel = np.nonzero(good)[0]
+        sel = sel[np.random.default_rng(1).choice(len(sel), min(900, len(sel)), replace=False)]
+        model = rbf_fit(d_pos[sel], disp[sel], 1e-4)
+
     scalp_ref = d_pos[good]
     if len(scalp_ref) > 4096:
         rng = np.random.default_rng(42)
@@ -342,7 +399,7 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
     moved = []
     for i, mesh in enumerate(dh.meshes):
         old = mesh.positions().astype(np.float64)
-        if dh.material_of(i)['name'] == SKIN:
+        if dh.material_of(i)['name'] == SKIN and not shaped:
             # scalp: exactly our scalp (closed seam), with our normals
             j, dd = _nearest(mesh.uvs(0).astype(np.float64), o_uv)
             new = o_pos[j]
@@ -365,6 +422,10 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
         length = np.linalg.norm(delta, axis=1, keepdims=True)
         delta *= np.minimum(1.0, 0.025 / np.maximum(length, 1e-12))
         new = old + np.median(disp[good], axis=0) + delta
+        if dh.material_of(i)['name'] == SKIN:          # shaped head: the scalp meets our face exactly
+            j, dd = _nearest(mesh.uvs(0).astype(np.float64), o_uv)
+            new[dd < 0.001] = o_pos[j][dd < 0.001]
+            mesh.vertices['normal'][dd < 0.001] = o_nrm[j][dd < 0.001]
         tris = mesh.triangles.astype(np.int64)
         rot = _rotation_between(_vertex_normals(old, tris), _vertex_normals(new, tris))
         for key in ('normal', 'tangent'):
@@ -396,10 +457,11 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
         debug['hair_move_mm_max'] = float(m.max() * 1000)
         debug['skin_matched'] = float(good.mean())
         debug['beard_hidden'] = beard_hidden
+        debug['shaped_scalp'] = shaped
     return donor_tex
 
 
-def donor_skin_texture(donor_dir, base_dir=None, hair_model=None, ref_uv=None):
+def donor_skin_texture(donor_dir, base_dir=None, hair_model=None, ref_uv=None, behind=None):
     """Skin texture base for the photo (float (H, W, 4)).
 
     Without base_dir: the donor's face_bsm_alp as it is.  With base_dir and
@@ -426,6 +488,17 @@ def donor_skin_texture(donor_dir, base_dir=None, hair_model=None, ref_uv=None):
         uv = mesh.uvs(0).astype(np.float64) * [w, h]
         tid, _, _ = rasterize(uv[mesh.triangles.astype(np.int64)], w, h)
         mask[tid >= 0] = 1.0
+    if behind is not None and ref_uv is not None:
+        # the face model of a head with a hair shaped scalp: its old long hair is painted on neck and temples too
+        for _, mesh in _skin(behind):
+            uv, pos = mesh.uvs(0).astype(np.float64), mesh.positions().astype(np.float64)
+            ears = [pos[np.argmin(((uv - np.array(ref_uv[k])) ** 2).sum(1))] for k in ('left', 'right')]
+            front, level = min(e[2] for e in ears), min(e[1] for e in ears)
+            tri = mesh.triangles.astype(np.int64)
+            centre = pos[tri].mean(1)                  # temples above ear level, else only well behind: not the beard
+            tri = tri[np.where(centre[:, 1] > level, centre[:, 2] < front + 0.01, centre[:, 2] < front - 0.005)]
+            tid, _, _ = rasterize((uv * [w, h])[tri], w, h)
+            mask[tid >= 0] = 1.0
     m = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(max(3, w // 128) | 1))
     m = np.asarray(m.filter(ImageFilter.GaussianBlur(max(1, w // 256))), np.float32)[..., None] / 255.0
     scalp = donor[..., :3]

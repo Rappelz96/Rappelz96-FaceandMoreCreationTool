@@ -189,3 +189,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Priradenie: klikni na účes a vyber v poli „Vlastná kategória“. Nové kategórie sú prázdne, kým nič nepriradíš; jedna na účes. Platia aj v prehliadači assetov a pri výmene vlasov.
 - Krátke, stredne dlhé a dlhé sa po novom určujú podľa dĺžky vlasov; brada sa nepočíta. V prehliadači assetov knižnicu raz znova načítaj.
 - „Veľmi krátke“ opäť nachádza účesy, aj pri tvorbe z fotiek.
+- **Knižnica účesov:** Kategórie vľavo, účesy na neutrálnej hlave, pohľad spredu alebo zozadu, tri veľkosti. Jedno kliknutie ukáže účes na tvojej tvári; zapisuje sa až do kópie.
+- Výmena vlasov: pri niektorých dlhovlasých hlavách už po krátkom účese nezostáva škvrna na zátylku.
+- Mnohé účesy sú už vopred zaradené podľa štýlu (návrh odhadnutý z obrázkov). Vaša voľba má vždy prednosť.
+- Prázdne kategórie sa už nezobrazujú.

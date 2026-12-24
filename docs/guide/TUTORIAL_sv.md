@@ -189,3 +189,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Tilldela: klicka på en frisyr och välj under ”Egen kategori”. De nya kategorierna är tomma tills du tilldelar; en per frisyr. De gäller också i resursläsaren och vid byte av hår.
 - Kort, halvlångt och långt avgörs nu av hårets längd; skägget räknas inte. Läs in biblioteket på nytt en gång i resursläsaren.
 - ”Mycket kort” hittar frisyrer igen, även när du bygger från foton.
+- **Frisyrbibliotek:** Kategorier till vänster, frisyrer på ett neutralt huvud, vy framifrån eller bakifrån, tre storlekar. Ett klick visar frisyren på ditt ansikte; det skrivs först till en kopia.
+- Byte av hår: vissa huvuden med långt hår får inte längre en fläck i nacken efter en kort frisyr.
+- Många frisyrer är nu försorterade efter stil (förslag bedömt från bilder). Ditt eget val går alltid före.
+- Tomma kategorier visas inte längre.

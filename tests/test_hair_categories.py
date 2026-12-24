@@ -8,7 +8,8 @@ from unittest import mock
 
 import numpy as np
 
-from faceforge import asset_catalog as catalog, hairmatch
+from faceforge import asset_catalog as catalog, hair, hair_suggest, hairmatch
+from faceforge.asset_browser import STYLE_TYPES
 from faceforge.asset_browser import HAIR_TYPES, STYLE_TYPES, AssetBrowser
 from faceforge.language import lang_text
 from faceforge.texts import T
@@ -79,6 +80,26 @@ class HairCategoryTest(unittest.TestCase):
         self.assertGreater(low, 0)
         self.assertEqual(off, 0.0)                       # every hair point lies on the skin
         self.assertEqual(hairmatch._hang(SimpleNamespace(meshes=[]), [], points, landmarks, 0.2), (0.0, 0.0, 0.0))
+
+    def test_only_a_bulging_scalp_counts_as_hair_shaped(self):
+        def model(scale):
+            turn, height = np.meshgrid(np.linspace(0, 2 * np.pi, 40), np.linspace(-1.4, 1.4, 30))
+            points = 0.09 * np.stack([np.cos(height) * np.sin(turn), np.sin(height), np.cos(height) * np.cos(turn)], -1)
+            uv = np.stack([turn / 7, (height + 1.5) / 3], -1)
+            mesh = SimpleNamespace(positions=lambda: points.reshape(-1, 3) * scale, uvs=lambda _i: uv.reshape(-1, 2))
+            return SimpleNamespace(meshes=[mesh], material_of=lambda _i: dict(name=hair.SKIN))
+        face, donor = model(1.0), model(1.0)
+        self.assertLess(hair.scalp_excess(face, model(1.0), face, donor), 0.005)
+        self.assertGreater(hair.scalp_excess(face, model(1.6), face, donor), hair.SHELL_EXCESS)
+
+    def test_a_suggested_style_yields_to_the_own_choice(self):
+        donor = next(d for d, style in hair_suggest.SUGGESTED.items() if style == 'fade')
+        record = dict(key='k', id=donor, path=donor, types=['short'], models=['hair_high.fmdl'])
+        self.assertTrue(catalog.matches(record, '', 'hair', 'fade', '', {}))
+        self.assertTrue(catalog.matches(record, '', 'hair', 'fade', '', {'k': dict(favorite=True)}))
+        for own in ('', 'mullet'):
+            self.assertFalse(catalog.matches(record, '', 'hair', 'fade', '', {'k': dict(category=own)}))
+        self.assertTrue(set(hair_suggest.SUGGESTED.values()) <= set(STYLE_TYPES))
 
 
 if __name__ == '__main__':

@@ -189,3 +189,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Přiřazení: klikni na účes a vyber v poli „Vlastní kategorie“. Nové kategorie jsou prázdné, dokud nic nepřiřadíš; jedna na účes. Platí i v prohlížeči assetů a při výměně vlasů.
 - Krátké, středně dlouhé a dlouhé se nově určují podle délky vlasů; vousy se nepočítají. V prohlížeči assetů knihovnu jednou znovu načti.
 - „Velmi krátké“ opět nachází účesy, i při stavbě z fotek.
+- **Knihovna účesů:** Kategorie vlevo, účesy na neutrální hlavě, pohled zepředu nebo zezadu, tři velikosti. Jedno kliknutí ukáže účes na tvém obličeji; zapisuje se až do kopie.
+- Výměna vlasů: u některých dlouhovlasých hlav už po krátkém účesu nezůstává skvrna na zátylku.
+- Mnoho účesů je už předem zařazeno podle stylu (návrh odhadnutý z obrázků). Vaše volba má vždy přednost.
+- Prázdné kategorie se už nezobrazují.

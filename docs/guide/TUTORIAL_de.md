@@ -268,3 +268,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - Zuordnen: Frisur anklicken und unter „Eigene Kategorie“ wählen. Die neuen Kategorien sind leer, bis du zuordnest; je Frisur eine. Sie wirken auch im Asset-Browser und bei „Haare tauschen“.
 - Kurz, Mittellang und Lang werden neu nach der Haarlänge bestimmt, der Bart zählt nicht mit. Im Asset-Browser die Bibliothek einmal neu einlesen.
 - „Buzz Cut“ findet wieder Frisuren, auch beim Bauen aus Fotos.
+- **Haarstil-Bibliothek:** Kategorien links, Frisuren auf neutralem Kopf, Ansicht von vorn oder hinten, drei Größen. Ein Klick zeigt die Frisur an deinem Gesicht; geschrieben wird erst in eine Kopie.
+- **Haare tauschen:** Bei manchen Köpfen mit langen Haaren bleibt nach einer Kurzhaarfrisur kein Lappen mehr im Nacken stehen.
+- Viele Frisuren sind jetzt schon nach Stil vorsortiert (**Vorschlag**, nach Bildern geschätzt). Deine eigene Zuordnung hat immer Vorrang, auch „keine“.
+- Kategorien ohne eine einzige Frisur werden nicht mehr angezeigt.

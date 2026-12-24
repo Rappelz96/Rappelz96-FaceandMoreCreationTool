@@ -189,3 +189,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - Para atribuir: clica num penteado e escolhe em «Categoria própria». As novas categorias ficam vazias até atribuíres; uma por penteado. Também valem no explorador de recursos e ao trocar o cabelo.
 - Curto, médio e comprido são agora definidos pelo comprimento do cabelo; a barba não conta. Volta a ler a biblioteca uma vez no explorador de recursos.
 - «Muito curto» volta a encontrar penteados, também ao criar a partir de fotos.
+- **Biblioteca de penteados:** Categorias à esquerda, penteados numa cabeça neutra, vista de frente ou de trás, três tamanhos. Um clique mostra o penteado na tua cara; só se escreve numa cópia.
+- Troca de cabelo: algumas cabeças de cabelo comprido já não ficam com uma mancha na nuca após um corte curto.
+- Muitos penteados já estão pré-ordenados por estilo (sugestão avaliada por imagens). A sua escolha prevalece sempre.
+- As categorias vazias já não são mostradas.

@@ -122,9 +122,11 @@ def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, r
     pid = os.path.basename(os.path.normpath(face_dir))
     head = Head(face_dir)
     ref_uv = ref_uv or hairmatch.reference_uvs(face_dir)
-    hair.transplant_hair(head, donor_dir, ref_uv=ref_uv, no_beard=not keep_beard, connected_beard=True)
+    info = {}
+    hair.transplant_hair(head, donor_dir, debug=info, ref_uv=ref_uv, no_beard=not keep_beard, connected_beard=True)
     # skin: the face's own texture with the donor's scalp colours and hairline alpha
-    skin = hair.donor_skin_texture(donor_dir, face_dir, head.face.model(hair.HAIR_MODEL), ref_uv)
+    skin = hair.donor_skin_texture(donor_dir, face_dir, head.face.model(hair.HAIR_MODEL), ref_uv,
+                                   behind=head.face.model(hair.FACE_MODEL) if info.get('shaped_scalp') else None)
     skin = match_scalp_tone(skin, face_dir, donor_dir, ref_uv)
     hair_tex = {}
     target = target_colour(colour)

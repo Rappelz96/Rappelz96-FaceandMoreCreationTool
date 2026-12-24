@@ -189,3 +189,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Toewijzen: klik op een kapsel en kies bij „Eigen categorie”. De nieuwe categorieën zijn leeg tot je toewijst; één per kapsel. Ze gelden ook in de assetbrowser en bij haar wisselen.
 - Kort, halflang en lang worden nu bepaald door de haarlengte; de baard telt niet mee. Lees de bibliotheek één keer opnieuw in de assetbrowser.
 - „Kortgeschoren” vindt weer kapsels, ook bij het bouwen uit foto’s.
+- **Kapselbibliotheek:** Categorieën links, kapsels op een neutraal hoofd, aanzicht van voren of achteren, drie groottes. Eén klik toont het kapsel op jouw gezicht; er wordt pas in een kopie geschreven.
+- Haar wisselen: sommige hoofden met lang haar houden na een kort kapsel geen lap meer in de nek.
+- Veel kapsels zijn nu al op stijl voorgesorteerd (voorstel op basis van afbeeldingen). Je eigen keuze gaat altijd voor.
+- Lege categorieën worden niet meer getoond.

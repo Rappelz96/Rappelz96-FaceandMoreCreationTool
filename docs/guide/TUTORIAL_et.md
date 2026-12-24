@@ -189,3 +189,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Määramiseks klõpsa soengul ja vali väljal „Oma kategooria“. Uued kategooriad on tühjad, kuni sa need määrad; üks soengu kohta. Need kehtivad ka varade sirvijas ja juuste vahetamisel.
 - Lühike, keskmine ja pikk määratakse nüüd juuste pikkuse järgi; habe ei loe. Loe teek varade sirvijas üks kord uuesti sisse.
 - „Siilisoeng“ leiab jälle soenguid, ka fotodest ehitamisel.
+- **Soengute teek:** Kategooriad vasakul, soengud neutraalsel peal, vaade eest või tagant, kolm suurust. Üks klõps näitab soengut sinu näol; kirjutatakse alles koopiasse.
+- Juuste vahetus: mõnel pikkade juustega peal ei jää lühikese soengu järel enam kuklasse lappi.
+- Paljud soengud on nüüd stiili järgi eelsorditud (soovitus piltide põhjal). Sinu enda valik on alati ülimuslik.
+- Tühje kategooriaid enam ei näidata.

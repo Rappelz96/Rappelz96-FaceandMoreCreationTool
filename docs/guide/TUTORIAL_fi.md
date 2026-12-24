@@ -189,3 +189,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Määritä: napsauta kampausta ja valitse kohdasta ”Oma luokka”. Uudet luokat ovat tyhjiä, kunnes määrität ne; yksi kampausta kohti. Ne toimivat myös resurssiselaimessa ja hiusten vaihdossa.
 - Lyhyt, puolipitkä ja pitkä määräytyvät nyt hiusten pituuden mukaan; partaa ei lasketa. Lue kirjasto kerran uudelleen resurssiselaimessa.
 - ”Siili” löytää taas kampauksia, myös rakennettaessa kuvista.
+- **Kampauskirjasto:** Luokat vasemmalla, kampaukset neutraalissa päässä, näkymä edestä tai takaa, kolme kokoa. Yksi napsautus näyttää kampauksen kasvoillasi; vasta kopioon kirjoitetaan.
+- Hiusten vaihto: joihinkin pitkätukkaisiin päihin ei lyhyen kampauksen jälkeen enää jää läikkää niskaan.
+- Monet kampaukset on nyt valmiiksi lajiteltu tyylin mukaan (kuvista arvioitu ehdotus). Oma valintasi voittaa aina.
+- Tyhjiä luokkia ei enää näytetä.

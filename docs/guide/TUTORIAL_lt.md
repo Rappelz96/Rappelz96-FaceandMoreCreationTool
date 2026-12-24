@@ -189,3 +189,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Priskyrimas: spustelėk šukuoseną ir pasirink lauke „Sava kategorija“. Naujos kategorijos tuščios, kol nepriskiri; po vieną šukuosenai. Jos galioja ir išteklių naršyklėje bei keičiant plaukus.
 - Trumpi, vidutinio ilgio ir ilgi dabar nustatomi pagal plaukų ilgį; barzda neskaičiuojama. Išteklių naršyklėje vieną kartą iš naujo nuskaityk biblioteką.
 - „Trumpai kirpti“ vėl randa šukuosenas, taip pat kuriant iš nuotraukų.
+- **Šukuosenų biblioteka:** Kategorijos kairėje, šukuosenos ant neutralios galvos, vaizdas iš priekio ar iš nugaros, trys dydžiai. Vienas spustelėjimas parodo šukuoseną ant tavo veido; įrašoma tik į kopiją.
+- Plaukų keitimas: kai kuriose ilgaplaukėse galvose po trumpos šukuosenos sprande nebelieka lopo.
+- Daug šukuosenų dabar iš anksto surūšiuota pagal stilių (pasiūlymas pagal paveikslėlius). Jūsų pasirinkimas visada viršesnis.
+- Tuščios kategorijos neberodomos.

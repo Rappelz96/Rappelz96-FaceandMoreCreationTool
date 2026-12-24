@@ -189,3 +189,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Dodjela: klikni frizuru i odaberi pod „Vlastita kategorija“. Nove kategorije su prazne dok ih ne dodijeliš; jedna po frizuri. Vrijede i u pregledniku resursa i pri zamjeni kose.
 - Kratka, srednje duga i duga sada se određuju prema duljini kose; brada se ne broji. Jednom ponovno učitaj biblioteku u pregledniku resursa.
 - „Vrlo kratka“ ponovno pronalazi frizure, i pri izradi iz fotografija.
+- **Biblioteka frizura:** Kategorije lijevo, frizure na neutralnoj glavi, pogled sprijeda ili straga, tri veličine. Jedan klik pokazuje frizuru na tvom licu; zapisuje se tek u kopiju.
+- Zamjena kose: na nekim glavama s dugom kosom nakon kratke frizure više ne ostaje krpa na zatiljku.
+- Mnoge su frizure sada unaprijed razvrstane po stilu (prijedlog prema slikama). Vaš izbor uvijek ima prednost.
+- Prazne se kategorije više ne prikazuju.

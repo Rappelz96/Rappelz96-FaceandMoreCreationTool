@@ -189,3 +189,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Per assegnare: fai clic su un’acconciatura e scegli in «Categoria personale». Le nuove categorie restano vuote finché non assegni; una per acconciatura. Valgono anche nel browser delle risorse e nel cambio capelli.
 - Corti, medi e lunghi ora dipendono dalla lunghezza dei capelli; la barba non conta. Rileggi una volta la libreria nel browser delle risorse.
 - «Molto corta» trova di nuovo acconciature, anche quando si crea dalle foto.
+- **Libreria di acconciature:** Categorie a sinistra, acconciature su una testa neutra, vista davanti o da dietro, tre dimensioni. Un clic mostra l’acconciatura sul tuo viso; si scrive solo in una copia.
+- Cambio capelli: alcune teste con capelli lunghi non conservano più una chiazza sulla nuca dopo un taglio corto.
+- Molte acconciature sono ora preordinate per stile (suggerimento stimato dalle immagini). La tua scelta ha sempre la precedenza.
+- Le categorie vuote non vengono più mostrate.

@@ -189,3 +189,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Dodelitev: klikni pričesko in izberi pod »Lastna kategorija«. Nove kategorije so prazne, dokler jih ne dodeliš; ena na pričesko. Veljajo tudi v brskalniku sredstev in pri menjavi las.
 - Kratki, srednje dolgi in dolgi se zdaj določajo po dolžini las; brada ne šteje. V brskalniku sredstev knjižnico enkrat znova preberi.
 - »Zelo kratka« spet najde pričeske, tudi pri gradnji iz fotografij.
+- **Knjižnica pričesk:** Kategorije levo, pričeske na nevtralni glavi, pogled od spredaj ali od zadaj, tri velikosti. En klik pokaže pričesko na tvojem obrazu; zapiše se šele v kopijo.
+- Menjava las: na nekaterih glavah z dolgimi lasmi po kratki pričeski na tilniku ne ostane več zaplata.
+- Številne pričeske so zdaj vnaprej razvrščene po slogu (predlog po slikah). Vaša izbira ima vedno prednost.
+- Praznih kategorij ni več na seznamu.

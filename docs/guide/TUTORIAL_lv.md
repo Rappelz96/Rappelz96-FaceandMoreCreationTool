@@ -189,3 +189,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Piešķiršana: noklikšķini uz frizūras un izvēlies laukā „Sava kategorija“. Jaunās kategorijas ir tukšas, līdz tās piešķir; viena katrai frizūrai. Tās darbojas arī resursu pārlūkā un matu maiņā.
 - Īsi, vidēji un gari tagad tiek noteikti pēc matu garuma; bārda netiek skaitīta. Resursu pārlūkā vienreiz ielasi bibliotēku no jauna.
 - „Ļoti īsa“ atkal atrod frizūras, arī veidojot no fotoattēliem.
+- **Frizūru bibliotēka:** Kategorijas pa kreisi, frizūras uz neitrālas galvas, skats no priekšas vai aizmugures, trīs izmēri. Viens klikšķis parāda frizūru uz tavas sejas; ierakstīts tiek tikai kopijā.
+- Matu maiņa: dažām galvām ar gariem matiem pēc īsas frizūras pakausī vairs nepaliek pleķis.
+- Daudzas frizūras tagad ir iepriekš sašķirotas pēc stila (ieteikums pēc attēliem). Jūsu izvēle vienmēr ir noteicošā.
+- Tukšas kategorijas vairs netiek rādītas.

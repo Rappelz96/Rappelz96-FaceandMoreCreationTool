@@ -189,3 +189,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Atribuire: dă clic pe o coafură și alege la „Categorie proprie”. Categoriile noi sunt goale până le atribui; una per coafură. Sunt valabile și în browserul de resurse și la schimbarea părului.
 - Scurt, mediu și lung se stabilesc acum după lungimea părului; barba nu contează. Recitește o dată biblioteca în browserul de resurse.
 - „Foarte scurtă” găsește din nou coafuri, și la construirea din fotografii.
+- **Bibliotecă de coafuri:** Categorii în stânga, coafuri pe un cap neutru, vedere din față sau din spate, trei mărimi. Un clic arată coafura pe fața ta; se scrie abia într-o copie.
+- Schimbarea părului: unele capete cu păr lung nu mai rămân cu o pată pe ceafă după o tunsoare scurtă.
+- Multe coafuri sunt acum presortate după stil (sugestie apreciată din imagini). Alegerea ta are mereu prioritate.
+- Categoriile goale nu mai sunt afișate.

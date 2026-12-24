@@ -189,3 +189,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Pour attribuer : clique sur une coiffure et choisis sous « Catégorie personnelle ». Les nouvelles catégories restent vides tant que tu n’attribues rien ; une par coiffure. Elles valent aussi dans l’explorateur d’assets et pour changer les cheveux.
 - Court, mi-long et long sont désormais définis par la longueur des cheveux ; la barbe ne compte pas. Relis une fois la bibliothèque dans l’explorateur d’assets.
 - « Très courte » trouve de nouveau des coiffures, aussi lors de la création à partir de photos.
+- **Bibliothèque de coiffures:** Catégories à gauche, coiffures sur une tête neutre, vue de face ou de dos, trois tailles. Un clic montre la coiffure sur ton visage ; l’écriture ne se fait que dans une copie.
+- Changement de cheveux : certaines têtes aux cheveux longs ne gardent plus de plaque sur la nuque après une coupe courte.
+- De nombreuses coiffures sont désormais prétriées par style (suggestion estimée d’après des images). Votre choix reste prioritaire.
+- Les catégories vides ne sont plus affichées.

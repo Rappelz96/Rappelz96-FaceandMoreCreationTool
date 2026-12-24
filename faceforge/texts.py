@@ -98,6 +98,7 @@ T = {
     'hair_cat_wavy': ('Wellen', 'Wavy'),
     'hair_cat_own': ('Eigene Kategorie', 'Own category'),
     'hair_cat_none': ('keine', 'none'),
+    'hair_cat_suggested': ('Stil (Vorschlag)', 'Style (suggestion)'),
     'hair_cat_count': ('{n} Frisuren-Spender aus installierten PES-Gesichtern', '{n} donor heads from installed PES faces'),
     'recolour': ('Haare umfärben', 'Recolour hair'),
     'pt_title': ('Foto-Werkzeuge', 'Photo tools'),
