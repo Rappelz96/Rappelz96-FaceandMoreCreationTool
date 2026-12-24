@@ -2,6 +2,11 @@
 
 Version **0.83.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
+## Neu in V 0.89.0
+
+- Haarstil-Bibliothek mit Kategorien, Haar-Editor im Haar-Studio, eigene Kategorien und Stil-Vorschläge.
+- Richtige Filter für Kurz/Mittellang/Lang und Buzz Cut, Nackenfehler beim Haartausch behoben.
+
 ## Neu in V 0.88.0
 
 - Neues Design „Graphit“, große 3D-Ansicht (F), Zoom aufs Gesicht (G), sanfte Kamerafahrten.
