@@ -217,3 +217,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Oogdelen in een haarmodel worden bij het wisselen weggelaten. Het gezicht houdt zijn eigen ogen.
 - **Voor en na naast elkaar:** In de kapselbibliotheek blader je met de pijltjestoetsen door de kapsels.
 - **Verliesvrij opslaan:** bij het opslaan van een textuur worden alleen de gewijzigde 4×4-blokken opnieuw berekend; de rest blijft ongewijzigd.
+- Voordat een textuur wordt opgeslagen, toont het programma formaat, resolutie, bestandsgrootte en het aandeel gewijzigd gebied.

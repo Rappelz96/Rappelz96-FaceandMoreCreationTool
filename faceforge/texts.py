@@ -604,6 +604,8 @@ T = {
     'tex_exported': ('Exportiert: {p}', 'Exported: {p}'),
     'tex_imported': ('Kopie geschrieben: {p}\nDas Original wurde nicht verändert.', 'Copy written: {p}\nThe original was not changed.'),
     'tex_size': ('Das PNG hat eine andere Größe: {e}', 'The PNG has a different size: {e}'),
+    'tex_confirm': ('{name}\n{info}\nDateigröße: {old} → {new}\nGeänderte Fläche: {share} %\n\nKopie jetzt schreiben?',
+                    '{name}\n{info}\nFile size: {old} → {new}\nChanged area: {share} %\n\nWrite the copy now?'),
     'tex_note': ('Kanäle werden roh als R/G/B/A gezeigt, ohne Deutung. Import schreibt nur in eine Kopie und nur in gleicher Größe. Im Spiel nicht geprüft.', 'Channels are shown raw as R/G/B/A, without interpretation. Import writes only into a copy and only at the same size. Not verified in game.'),
     'mini_title': ('Miniface {id}', 'Miniface {id}'),
     'mini_btn': ('Miniface …', 'Miniface …'),

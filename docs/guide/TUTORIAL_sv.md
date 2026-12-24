@@ -217,3 +217,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Ögondelar i hårmodellen utelämnas vid byte. Ansiktet behåller sina egna ögon.
 - **Före och efter bredvid varandra:** I frisyrbiblioteket bläddrar piltangenterna bland frisyrerna.
 - **Förlustfri sparning:** när en textur sparas beräknas bara de ändrade 4×4-blocken om; resten förblir oförändrat.
+- Innan en textur sparas visar programmet format, upplösning, filstorlek och andelen ändrad yta.

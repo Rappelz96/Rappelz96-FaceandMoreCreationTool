@@ -937,6 +937,7 @@
   "tex_exported": "Izvoženo: {p}",
   "tex_imported": "Kopija zapisana: {p}\nOriginal ni spremenjen.",
   "tex_size": "PNG ima drugo velikost: {e}",
+  "tex_confirm": "{name}\n{info}\nVelikost datoteke: {old} → {new}\nSpremenjena površina: {share} %\n\nŽelite zdaj zapisati kopijo?",
   "tex_note": "Kanali so prikazani surovo kot R/G/B/A, brez razlage. Uvoz piše samo v kopijo in samo v enaki velikosti. V igri ni preverjeno.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -937,6 +937,7 @@
   "tex_exported": "Eksportuota: {p}",
   "tex_imported": "Kopija įrašyta: {p}\nOriginalas nepakeistas.",
   "tex_size": "PNG kitokio dydžio: {e}",
+  "tex_confirm": "{name}\n{info}\nFailo dydis: {old} → {new}\nPakeistas plotas: {share} %\n\nĮrašyti kopiją dabar?",
   "tex_note": "Kanalai rodomi neapdoroti kaip R/G/B/A, be aiškinimo. Importas rašo tik į kopiją ir tik to paties dydžio. Žaidime nepatikrinta.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

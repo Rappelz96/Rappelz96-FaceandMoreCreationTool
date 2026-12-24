@@ -937,6 +937,7 @@
   "tex_exported": "Eksportēts: {p}",
   "tex_imported": "Kopija ierakstīta: {p}\nOriģināls netika mainīts.",
   "tex_size": "PNG ir cits izmērs: {e}",
+  "tex_confirm": "{name}\n{info}\nFaila lielums: {old} → {new}\nMainītais laukums: {share} %\n\nVai rakstīt kopiju tagad?",
   "tex_note": "Kanāli tiek rādīti neapstrādāti kā R/G/B/A, bez skaidrojuma. Imports raksta tikai kopijā un tikai tāda paša izmēra. Spēlē nepārbaudīts.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

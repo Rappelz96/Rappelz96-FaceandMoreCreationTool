@@ -937,6 +937,7 @@
   "tex_exported": "Exportálva: {p}",
   "tex_imported": "Másolat kiírva: {p}\nAz eredeti nem változott.",
   "tex_size": "A PNG mérete eltér: {e}",
+  "tex_confirm": "{name}\n{info}\nFájlméret: {old} → {new}\nMódosított terület: {share} %\n\nMegírja most a másolatot?",
   "tex_note": "A csatornák nyersen jelennek meg R/G/B/A-ként, értelmezés nélkül. Az import csak másolatba ír, és csak azonos méretben. Játékban nem ellenőrizve.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -8,6 +8,7 @@ from PIL import ImageTk
 from . import texture_layers as tl
 from . import texture_studio as ts
 from . import uv_map
+from .texture_studio_ui import confirm_save
 
 
 class LayerStudio:
@@ -328,7 +329,9 @@ class LayerStudio:
             return
         destination = Path(folder) / self.face_dir.name
         try:
-            tl.apply_to_copy(self.face_dir, self.texture.get(), self.layers, destination)
+            if tl.apply_to_copy(self.face_dir, self.texture.get(), self.layers, destination,
+                                confirm=confirm_save(self.win, self.t, self.t('lay_title'))) is None:
+                return
             messagebox.showinfo(self.t('lay_title'), self.t('lay_done', p=str(destination)), parent=self.win)
         except Exception as error:
             messagebox.showerror(self.t('lay_title'), str(error), parent=self.win)

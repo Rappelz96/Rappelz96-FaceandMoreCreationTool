@@ -6,6 +6,19 @@ from pathlib import Path
 from PIL import ImageTk
 
 from . import texture_studio as ts
+from . import uv_map
+
+
+def confirm_save(win, t, title):
+    """Callback for import_png: shows what would be written and asks before writing."""
+    def ask(s):
+        def size(n):
+            return f'{n / 1024:.0f} KB' if n < 1024 * 1024 else f'{n / 1024 / 1024:.2f} MB'
+        share = '0' if not s['share'] else '< 0.1' if s['share'] < 0.1 else f"{s['share']:.1f}"
+        return messagebox.askokcancel(title, t('tex_confirm', name=s['name'], info=uv_map.texture_info(s['texture']),
+                                               old=size(s['old_size']), new=size(s['new_size']), share=share),
+                                      parent=win)
+    return ask
 
 
 class TextureStudio:
@@ -129,7 +142,9 @@ class TextureStudio:
             return
         destination = Path(folder) / self.face_dir.name
         try:
-            written = ts.import_png(self.face_dir, item[0], png, destination)
+            if ts.import_png(self.face_dir, item[0], png, destination,
+                             confirm_save(self.win, self.t, self.t('tex_title'))) is None:
+                return
             messagebox.showinfo(self.t('tex_title'), self.t('tex_imported', p=str(destination)), parent=self.win)
         except ValueError as error:
             messagebox.showerror(self.t('tex_title'), self.t('tex_size', e=str(error)), parent=self.win)

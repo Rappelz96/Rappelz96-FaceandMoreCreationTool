@@ -296,3 +296,4 @@ Please report feedback and bugs as an issue on GitHub.
 - Eye parts inside a hair model are left out when swapping. The face keeps its own eyes.
 - **Before and after side by side:** In the hairstyle library the arrow keys step through the styles.
 - **Lossless saving:** Saving a texture recomputes only the changed 4×4 blocks; the rest stays unchanged.
+- Before a texture is saved, the program shows format, resolution, file size and the share of changed area.

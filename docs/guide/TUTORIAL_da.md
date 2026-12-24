@@ -217,3 +217,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Øjendele i hårmodellen udelades ved skift. Ansigtet beholder sine egne øjne.
 - **Før og efter side om side:** I frisurebiblioteket bladrer piletasterne gennem frisurerne.
 - **Tabsfri lagring:** Når en tekstur gemmes, beregnes kun de ændrede 4×4-blokke igen; resten forbliver uændret.
+- Før en tekstur gemmes, viser programmet format, opløsning, filstørrelse og andelen af ændret område.

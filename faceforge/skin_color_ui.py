@@ -8,6 +8,7 @@ from PIL import Image, ImageTk
 
 from . import skin_color as sc
 from . import texture_studio as ts
+from .texture_studio_ui import confirm_save
 
 
 class SkinColorDialog:
@@ -150,7 +151,10 @@ class SkinColorDialog:
             with tempfile.TemporaryDirectory(prefix='faceforge-skin-') as scratch:
                 png = Path(scratch) / 'skin.png'
                 result.save(png)
-                ts.import_png(self.face_dir, self.texture.get(), png, destination)
+                written = ts.import_png(self.face_dir, self.texture.get(), png, destination,
+                                        confirm_save(self.win, self.t, self.t('sc_title')))
+            if written is None:
+                return
             messagebox.showinfo(self.t('sc_title'), self.t('sc_done', p=str(destination)), parent=self.win)
         except Exception as error:  # noqa: BLE001
             messagebox.showerror(self.t('sc_title'), str(error), parent=self.win)

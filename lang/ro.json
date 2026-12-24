@@ -937,6 +937,7 @@
   "tex_exported": "Exportat: {p}",
   "tex_imported": "Copie scrisă: {p}\nOriginalul nu a fost modificat.",
   "tex_size": "PNG-ul are altă dimensiune: {e}",
+  "tex_confirm": "{name}\n{info}\nDimensiunea fișierului: {old} → {new}\nSuprafață modificată: {share} %\n\nScrieți copia acum?",
   "tex_note": "Canalele sunt afișate brut ca R/G/B/A, fără interpretare. Importul scrie doar într-o copie și doar la aceeași dimensiune. Neverificat în joc.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

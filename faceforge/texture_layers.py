@@ -162,7 +162,7 @@ def load_layers(path):
     return [Layer(**{k: v for k, v in item.items() if k in Layer.__dataclass_fields__}) for item in data]
 
 
-def apply_to_copy(face_dir, stem, layers, destination, alpha_follows=False):
+def apply_to_copy(face_dir, stem, layers, destination, alpha_follows=False, confirm=None):
     """Composite the layers onto texture `stem` and write the result into a copy of the face at `destination`."""
     from pesfmt.ftex import Ftex
     source = texture_studio.texture_dir(face_dir) / (stem + '.ftex')
@@ -175,7 +175,7 @@ def apply_to_copy(face_dir, stem, layers, destination, alpha_follows=False):
     with tempfile.TemporaryDirectory(prefix='faceforge-layers-') as scratch:
         png = Path(scratch) / 'composite.png'
         result.save(png)
-        return texture_studio.import_png(face_dir, stem, png, destination)
+        return texture_studio.import_png(face_dir, stem, png, destination, confirm)
 
 
 class History:

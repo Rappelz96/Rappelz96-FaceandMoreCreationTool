@@ -217,3 +217,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Dijelovi očiju u modelu kose izostavljaju se pri zamjeni. Lice zadržava vlastite oči.
 - **Prije i poslije usporedno:** U biblioteci frizura strelicama se prelazi kroz frizure.
 - **Spremanje bez gubitaka:** Pri spremanju teksture ponovno se izračunavaju samo promijenjeni blokovi 4×4; ostalo ostaje nepromijenjeno.
+- Prije spremanja teksture program prikazuje format, razlučivost, veličinu datoteke i udio promijenjene površine.

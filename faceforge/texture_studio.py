@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from pesfmt.ftex import Ftex
+from pesfmt.ftex import DXT1, Ftex
 
 CHANNELS = ('rgba', 'rgb', 'r', 'g', 'b', 'a')
 _INDEX = {'r': 0, 'g': 1, 'b': 2, 'a': 3}
@@ -64,10 +64,20 @@ def export_png(ftex_path, png_path):
     return png_path
 
 
-def import_png(face_dir, stem, png_path, destination):
+def change_summary(name, texture, data):
+    """What writing `data` over `texture` would do; 'share' is the percentage of 4x4 blocks that change."""
+    new = Ftex(data)                                  # must parse again before anything is written
+    size = 8 if texture.format == DXT1 else 16
+    a, b = (np.frombuffer(t.levels[0], np.uint8).reshape(-1, size) for t in (texture, new))
+    return {'name': name, 'texture': texture, 'old_size': len(texture.raw), 'new_size': len(data),
+            'share': float((a != b).any(1).mean() * 100)}
+
+
+def import_png(face_dir, stem, png_path, destination, confirm=None):
     """Copy the face folder to the new/empty `destination` and replace texture `stem` there by the PNG.
     Returns the written .ftex.  Raises ValueError when the size differs, FileExistsError when the
-    destination is in use or inside the source."""
+    destination is in use or inside the source.  `confirm` gets the change_summary before anything is written;
+    when it returns False nothing is written and the result is None."""
     face_dir, destination = Path(face_dir), Path(destination)
     source = texture_dir(face_dir) / (stem + '.ftex')
     if not source.is_file():
@@ -81,7 +91,9 @@ def import_png(face_dir, stem, png_path, destination):
     if image.size != (texture.width, texture.height):
         raise ValueError(f'size {image.size[0]}x{image.size[1]} != {texture.width}x{texture.height}')
     data = texture.to_bytes_with(image)
-    Ftex(data)                                        # must parse again before anything is written
+    summary = change_summary(source.name, texture, data)
+    if confirm is not None and not confirm(summary):
+        return None
     shutil.copytree(face_dir, destination, dirs_exist_ok=True)
     target = texture_dir(destination) / (stem + '.ftex')
     target.write_bytes(data)

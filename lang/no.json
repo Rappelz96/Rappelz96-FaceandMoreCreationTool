@@ -937,6 +937,7 @@
   "tex_exported": "Eksportert: {p}",
   "tex_imported": "Kopi skrevet: {p}\nOriginalen er ikke endret.",
   "tex_size": "PNG-en har en annen størrelse: {e}",
+  "tex_confirm": "{name}\n{info}\nFilstørrelse: {old} → {new}\nEndret område: {share} %\n\nSkrive kopien nå?",
   "tex_note": "Kanaler vises rått som R/G/B/A uten tolkning. Import skriver bare i en kopi og bare i samme størrelse. Ikke verifisert i spillet.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

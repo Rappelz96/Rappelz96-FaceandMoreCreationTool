@@ -937,6 +937,7 @@
   "tex_exported": "Eksporditud: {p}",
   "tex_imported": "Koopia kirjutatud: {p}\nOriginaali ei muudetud.",
   "tex_size": "PNG-l on teine suurus: {e}",
+  "tex_confirm": "{name}\n{info}\nFaili suurus: {old} → {new}\nMuudetud ala: {share} %\n\nKas kirjutada koopia kohe?",
   "tex_note": "Kanaleid näidatakse toorelt kui R/G/B/A, ilma tõlgendamata. Import kirjutab ainult koopiasse ja ainult sama suurusega. Mängus kontrollimata.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

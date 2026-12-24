@@ -217,3 +217,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Deli oči v modelu las se pri zamenjavi izpustijo. Obraz obdrži svoje oči.
 - **Prej in potem drug ob drugem:** V knjižnici pričesk se s puščicami pomikate med pričeskami.
 - **Shranjevanje brez izgub:** pri shranjevanju teksture se znova izračunajo le spremenjeni bloki 4×4; drugo ostane nespremenjeno.
+- Pred shranjevanjem teksture program prikaže format, ločljivost, velikost datoteke in delež spremenjene površine.

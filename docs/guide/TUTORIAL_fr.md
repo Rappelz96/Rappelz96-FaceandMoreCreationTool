@@ -217,3 +217,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Les parties des yeux dans le modèle de cheveux sont omises lors de l’échange. Le visage garde ses propres yeux.
 - **Avant et après côte à côte:** Dans la bibliothèque de coiffures, les flèches font défiler les coiffures.
 - **Enregistrement sans perte :** À l’enregistrement d’une texture, seuls les blocs 4×4 modifiés sont recalculés ; le reste ne change pas.
+- Avant d’enregistrer une texture, le programme affiche le format, la résolution, la taille du fichier et la part de surface modifiée.

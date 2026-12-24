@@ -217,3 +217,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Matu modelī esošās acu daļas nomaiņā tiek izlaistas. Seja saglabā savas acis.
 - **Pirms un pēc blakus:** Frizūru bibliotēkā ar bulttaustiņiem var pārlūkot frizūras.
 - **Saglabāšana bez zudumiem:** saglabājot tekstūru, no jauna tiek aprēķināti tikai mainītie 4×4 bloki; pārējais paliek nemainīgs.
+- Pirms tekstūras saglabāšanas programma parāda formātu, izšķirtspēju, faila lielumu un mainītā laukuma daļu.

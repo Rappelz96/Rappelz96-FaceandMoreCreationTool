@@ -937,6 +937,7 @@
   "tex_exported": "Geëxporteerd: {p}",
   "tex_imported": "Kopie geschreven: {p}\nHet origineel is niet gewijzigd.",
   "tex_size": "De PNG heeft een andere grootte: {e}",
+  "tex_confirm": "{name}\n{info}\nBestandsgrootte: {old} → {new}\nGewijzigd gebied: {share} %\n\nDe kopie nu schrijven?",
   "tex_note": "Kanalen worden ruw getoond als R/G/B/A, zonder interpretatie. Import schrijft alleen naar een kopie en alleen bij dezelfde grootte. Niet in het spel gecontroleerd.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -937,6 +937,7 @@
   "tex_exported": "Wyeksportowano: {p}",
   "tex_imported": "Kopia zapisana: {p}\nOryginał nie został zmieniony.",
   "tex_size": "PNG ma inny rozmiar: {e}",
+  "tex_confirm": "{name}\n{info}\nRozmiar pliku: {old} → {new}\nZmieniony obszar: {share} %\n\nZapisać kopię teraz?",
   "tex_note": "Kanały są pokazywane surowo jako R/G/B/A, bez interpretacji. Import zapisuje tylko do kopii i tylko w tym samym rozmiarze. Niesprawdzone w grze.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -937,6 +937,7 @@
   "tex_exported": "Dışa aktarıldı: {p}",
   "tex_imported": "Kopya yazıldı: {p}\nOrijinal değiştirilmedi.",
   "tex_size": "PNG farklı boyutta: {e}",
+  "tex_confirm": "{name}\n{info}\nDosya boyutu: {old} → {new}\nDeğişen alan: {share} %\n\nKopya şimdi yazılsın mı?",
   "tex_note": "Kanallar yorumlanmadan ham R/G/B/A olarak gösterilir. İçe aktarma yalnızca kopyaya ve yalnızca aynı boyutta yazar. Oyunda doğrulanmadı.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

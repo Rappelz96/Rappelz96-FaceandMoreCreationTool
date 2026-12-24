@@ -217,3 +217,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Părțile ochilor din modelul de păr sunt omise la schimb. Fața își păstrează propriii ochi.
 - **Înainte și după, alăturat:** În biblioteca de coafuri, tastele săgeți parcurg coafurile.
 - **Salvare fără pierderi:** la salvarea unei texturi se recalculează doar blocurile 4×4 modificate; restul rămâne neschimbat.
+- Înainte de salvarea unei texturi, programul arată formatul, rezoluția, dimensiunea fișierului și ponderea suprafeței modificate.

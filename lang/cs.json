@@ -938,6 +938,7 @@
   "tex_exported": "Exportováno: {p}",
   "tex_imported": "Kopie zapsána: {p}\nOriginál nebyl změněn.",
   "tex_size": "PNG má jinou velikost: {e}",
+  "tex_confirm": "{name}\n{info}\nVelikost souboru: {old} → {new}\nZměněná plocha: {share} %\n\nZapsat kopii nyní?",
   "tex_note": "Kanály se zobrazují syrově jako R/G/B/A, bez výkladu. Import zapisuje jen do kopie a jen ve stejné velikosti. Ve hře neověřeno.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

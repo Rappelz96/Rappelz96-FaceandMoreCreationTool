@@ -217,3 +217,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Las partes de los ojos del modelo de pelo se omiten al cambiar. La cara conserva sus propios ojos.
 - **Antes y después juntos:** En la biblioteca de peinados, las flechas recorren los peinados.
 - **Guardado sin pérdidas:** Al guardar una textura solo se recalculan los bloques de 4×4 modificados; el resto no cambia.
+- Antes de guardar una textura, el programa muestra formato, resolución, tamaño del archivo y porcentaje del área modificada.

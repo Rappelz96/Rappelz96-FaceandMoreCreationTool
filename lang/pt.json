@@ -937,6 +937,7 @@
   "tex_exported": "Exportado: {p}",
   "tex_imported": "Cópia gravada: {p}\nO original não foi alterado.",
   "tex_size": "O PNG tem outro tamanho: {e}",
+  "tex_confirm": "{name}\n{info}\nTamanho do ficheiro: {old} → {new}\nÁrea alterada: {share} %\n\nEscrever a cópia agora?",
   "tex_note": "Os canais são mostrados em bruto como R/G/B/A, sem interpretação. A importação só grava numa cópia e só com o mesmo tamanho. Não verificado no jogo.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

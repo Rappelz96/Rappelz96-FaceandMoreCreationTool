@@ -217,3 +217,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Části očí v modelu vlasů se při výměně vynechají. Obličeji zůstanou jeho vlastní oči.
 - **Před a po vedle sebe:** V knihovně účesů se mezi účesy pohybujete šipkami.
 - **Bezeztrátové ukládání:** Při uložení textury se přepočítají jen změněné bloky 4×4; zbytek zůstává beze změny.
+- Před uložením textury program zobrazí formát, rozlišení, velikost souboru a podíl změněné plochy.

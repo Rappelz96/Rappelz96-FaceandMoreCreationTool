@@ -71,6 +71,15 @@ class TextureStudioTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             ts.import_png(self.face, self.stem, full, os.path.join(self.face, 'inside'))
 
+    def test_nothing_is_written_when_the_question_is_answered_with_no(self):
+        png = os.path.join(self.tmp.name, 'same.png')
+        ts.export_png(dict(ts.list_textures(self.face))[self.stem], png)
+        dest, seen = os.path.join(self.tmp.name, 'asked'), []
+        self.assertIsNone(ts.import_png(self.face, self.stem, png, dest, lambda s: seen.append(s) or False))
+        self.assertFalse(os.path.exists(dest))
+        self.assertEqual(seen[0]['share'], 0.0)
+        self.assertEqual(seen[0]['old_size'], seen[0]['new_size'])
+
 
 if __name__ == '__main__':
     unittest.main()
