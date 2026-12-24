@@ -197,3 +197,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Teegi lugemine on nüüd näha ka peaakna alumisel real.
 - Küsimärk pildi all stiilikategoorias tähendab, et stiil on vaid soovitus.
 - Juukseredaktor Hair Studios: filtreerib olemasolevaid soenguid pikkuse, tekstuuri, kohevuse, lahu ja külgede järgi.
+- 3D workspace: **Foto kõrval**.
+- **Kortsud / vanus** / ka reljeefina (kontrolli mängus)
+- **Peegelda soeng** / Mirror hairstyle
+- **Kustuta eelvaated** / Delete preview pictures

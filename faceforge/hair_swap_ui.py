@@ -106,6 +106,8 @@ class HairSwapWindow:
         self.colour.bind('<<ComboboxSelected>>', self.colour_picked)
         self.beard = tk.BooleanVar(value=False)
         ttk.Checkbutton(side, text=self.t('hs_beard'), variable=self.beard).pack(anchor='w', pady=(6, 0))
+        self.mirror = tk.BooleanVar(value=False)
+        ttk.Checkbutton(side, text=self.t('hs_mirror'), variable=self.mirror).pack(anchor='w')
         ttk.Button(side, text=self.t('hs_preview'), command=self.preview).pack(fill='x', pady=(8, 2))
         self.toggle = ttk.Button(side, text=self.t('hs_toggle'), command=self.toggle_view, state='disabled')
         self.toggle.pack(fill='x', pady=2)
@@ -375,7 +377,8 @@ class HairSwapWindow:
         return COLOURS[max(0, index)][0] or None
 
     def options(self):
-        return dict(colour=self.colour_choice(), keep_beard=bool(self.beard.get()))
+        return dict(colour=self.colour_choice(), keep_beard=bool(self.beard.get()),
+                    mirror=bool(self.mirror.get()))
 
     def toggle_view(self):
         self.showing_after = not self.showing_after

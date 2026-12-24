@@ -197,3 +197,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Bibliotēkas nolasīšana tagad redzama arī galvenā loga apakšā.
 - Jautājuma zīme zem attēla stila kategorijā nozīmē, ka stils ir tikai ieteikums.
 - Matu redaktors Hair Studio: filtrē esošās frizūras pēc garuma, tekstūras, apjoma, celiņa un sāniem.
+- 3D workspace: **Foto blakus**.
+- **Grumbas / vecums** / arī kā reljefs (pārbaudīt spēlē)
+- **Spoguļot frizūru** / Mirror hairstyle
+- **Dzēst priekšskatījumus** / Delete preview pictures

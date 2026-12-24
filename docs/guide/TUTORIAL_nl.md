@@ -197,3 +197,7 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Het inlezen van de bibliotheek is nu ook onderin het hoofdvenster te zien.
 - In een stijlcategorie betekent een ‘?’ onder de afbeelding dat de stijl alleen een voorstel is.
 - Haareditor in Hair Studio: filtert bestaande kapsels op lengte, textuur, volume, scheiding en zijkanten.
+- 3D workspace: **Foto ernaast**.
+- **Rimpels / leeftijd** / ook als reliëf (in het spel controleren)
+- **Kapsel spiegelen** / Mirror hairstyle
+- **Voorbeelden verwijderen** / Delete preview pictures

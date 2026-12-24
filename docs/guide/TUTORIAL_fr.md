@@ -197,3 +197,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - La lecture de la bibliothèque s’affiche désormais aussi en bas de la fenêtre principale.
 - Dans une catégorie de style, un « ? » sous l’image indique que ce n’est qu’une suggestion.
 - Éditeur de cheveux dans le Hair Studio : filtre les coiffures existantes par longueur, texture, volume, raie et côtés.
+- 3D workspace: **Photo à côté**.
+- **Rides / âge** / aussi en relief (à vérifier en jeu)
+- **Inverser la coiffure** / Mirror hairstyle
+- **Supprimer les aperçus** / Delete preview pictures

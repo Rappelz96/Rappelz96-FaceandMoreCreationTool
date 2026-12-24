@@ -37,6 +37,16 @@ class SkinMatchWindow:
             check.pack(anchor='w', pady=2)
             if step == 'photo' and self.photo_rgb is None:
                 check.configure(state='disabled')
+        heading = ttk.Label(side, text=self.t('sm_wrinkles') + ': 0')
+        heading.pack(anchor='w', pady=(8, 0))
+        self.age = tk.DoubleVar(value=0)
+
+        def moved(_value):
+            heading.configure(text=f"{self.t('sm_wrinkles')}: {self.age.get():.0f}")
+            self.steps_changed()
+        ttk.Scale(side, from_=0, to=100, variable=self.age, command=moved).pack(fill='x')
+        self.relief = tk.BooleanVar(value=False)
+        ttk.Checkbutton(side, text=self.t('sm_relief'), variable=self.relief).pack(anchor='w')
         ttk.Button(side, text=self.t('sm_preview'), command=self.preview).pack(fill='x', pady=(10, 2))
         self.toggle = ttk.Button(side, text=self.t('hs_toggle'), command=self.toggle_view, state='disabled')
         self.toggle.pack(fill='x', pady=2)
@@ -71,7 +81,7 @@ class SkinMatchWindow:
 
     def preview(self):
         steps = self.steps()
-        if not steps:
+        if not steps and not self.age.get():
             return
         self.win.configure(cursor='watch')
         self.info.configure(text=self.t('hs_working'))
@@ -79,7 +89,8 @@ class SkinMatchWindow:
         scratch = Path(tempfile.mkdtemp(prefix='faceforge-skinmatch-ui-'))
         try:
             try:
-                folder, info = skin_match.write_copy(self.face_dir, scratch / self.face_dir.name, steps, self.ref(), self.photo_rgb)
+                folder, info = skin_match.write_copy(self.face_dir, scratch / self.face_dir.name, steps, self.ref(), self.photo_rgb,
+                                                    self.age.get() / 100)
             except skin_match.SkinMatchError as error:
                 self.info.configure(text=self.t('sm_nothing') if str(error) == 'nothing'
                                     else self.t('sm_problem', e=str(error)))
@@ -109,7 +120,7 @@ class SkinMatchWindow:
 
     def write(self):
         steps = self.steps()
-        if not steps:
+        if not steps and not self.age.get():
             return
         folder = filedialog.askdirectory(parent=self.win, title=self.t('tex_import_to'))
         if not folder:
@@ -118,8 +129,12 @@ class SkinMatchWindow:
         self.win.configure(cursor='watch')
         self.win.update_idletasks()
         try:
-            skin_match.write_copy(self.face_dir, destination, steps, self.ref(), self.photo_rgb)
-            messagebox.showinfo(self.t('sm_title'), self.t('hs_done', p=str(destination)), parent=self.win)
+            _, info = skin_match.write_copy(self.face_dir, destination, steps, self.ref(), self.photo_rgb,
+                                            self.age.get() / 100, self.relief.get())
+            done = self.t('hs_done', p=str(destination))
+            if info.get('relief') is False:
+                done += '\n' + self.t('sm_relief_no')
+            messagebox.showinfo(self.t('sm_title'), done, parent=self.win)
         except skin_match.SkinMatchError as error:
             messagebox.showinfo(self.t('sm_title'), self.t('sm_nothing') if str(error) == 'nothing'
                                 else self.t('sm_problem', e=str(error)), parent=self.win)

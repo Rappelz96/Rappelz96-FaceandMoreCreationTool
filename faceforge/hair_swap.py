@@ -5,6 +5,7 @@ recolouring from `hairmatch`); nothing about PES formats is new here.  The face 
 the scalp, eyes) stays; the result is written into a copy, the original and the donor are never changed."""
 import os
 import shutil
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -106,15 +107,21 @@ def match_scalp_tone(skin, face_dir, donor_dir, ref_uv):
 
 
 def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, ref_uv=None, adjust=None,
-              beard_colour=None, notes=None):
+              beard_colour=None, notes=None, mirror=False):
     """Write a copy of `face_dir` at `destination` whose hair comes from `donor_dir`.
 
     colour: None keeps the donor's hair colour, otherwise a name of HAIR_COLOURS or (r, g, b).
     keep_beard: also take the donor's beard (default: the donor's beard is left out).
     adjust: brightness / saturation / hue / contrast for the hair textures (hair_studio.tune).
     beard_colour: colour for a kept beard that has textures of its own; otherwise 'beard_colour' goes into notes.
+    mirror: take the donor's hair left-right mirrored (hair_mirror).
     Returns the destination path.  Raises HairSwapError (or hair.HairError for an unusable donor)."""
     face_dir, donor_dir, destination = str(face_dir), str(donor_dir), Path(destination)
+    if mirror:
+        from .hair_mirror import mirrored_donor
+        with tempfile.TemporaryDirectory(prefix='faceforge-mirror-') as scratch:
+            return swap_hair(face_dir, mirrored_donor(donor_dir, scratch), destination, colour, keep_beard, ref_uv,
+                             adjust, beard_colour, notes)
     check_destination(face_dir, destination)
     for folder in (face_dir, donor_dir):
         if not os.path.isfile(os.path.join(folder, '#Win', 'face.fpk')):

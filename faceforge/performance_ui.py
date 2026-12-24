@@ -5,7 +5,7 @@ from queue import Empty, SimpleQueue
 import tkinter as tk
 from tkinter import ttk
 
-from . import performance
+from . import performance, storage
 
 
 class SettingsPanel(ttk.LabelFrame):
@@ -37,10 +37,14 @@ class SettingsPanel(ttk.LabelFrame):
         self.hardware_text.grid(row=7, column=0, columnspan=3, sticky='w', pady=6)
         self.monitor_text = ttk.Label(self, font=('Segoe UI Semibold', 10))
         self.monitor_text.grid(row=8, column=0, columnspan=3, sticky='w')
+        self.storage_text = ttk.Label(self, text='')
+        self.storage_text.grid(row=10, column=0, columnspan=2, sticky='w', pady=(8, 0))
+        ttk.Button(self, text=self.t('perf_clear_previews'), command=self.clear_previews).grid(row=10, column=2, sticky='w', pady=(8, 0))
         self.events = SimpleQueue()
         self.worker = ThreadPoolExecutor(max_workers=1)
         self.hardware_asked = False              # loads OpenCV and ONNX Runtime: only once the page is shown
         self.bind('<Map>', self.detect, add='+')
+        self.bind('<Map>', self.measure_storage, add='+')
         self.gpu_data = None
         self.monitor_ticks = 0
         self.monitor = performance.Monitor()
@@ -82,6 +86,16 @@ class SettingsPanel(ttk.LabelFrame):
             self.hardware_asked = True
             self.worker.submit(lambda: self.events.put(('hardware', performance.hardware())))
 
+    def measure_storage(self, event=None):
+        if event is None or event.widget is self:
+            self.worker.submit(lambda: self.events.put(('storage', storage.usage())))
+
+    def clear_previews(self):
+        def work():
+            storage.clear_previews()
+            self.events.put(('storage', storage.usage()))
+        self.worker.submit(work)
+
     def values(self):
         values = {key: variable.get() for key, variable in self.variables.items()}
         values['mode'] = self.modes.get(self.mode.get(), 'auto')
@@ -92,7 +106,9 @@ class SettingsPanel(ttk.LabelFrame):
     def poll(self):
         try:
             kind, value = self.events.get_nowait()
-            if kind == 'hardware':
+            if kind == 'storage':
+                self.storage_text.configure(text=self.t('perf_storage', **{k: f'{v / 1024**2:.0f} MB' for k, v in value.items()}))
+            elif kind == 'hardware':
                 self.device = value
             else:
                 self.gpu_data = value

@@ -133,6 +133,10 @@ class Workspace:
                         command=self.toggle_compare).pack(side='left', padx=8)
         ttk.Checkbutton(actions, text=self.t('view_large') + ' (F)', variable=self.large,
                         command=self.apply_large).pack(side='left')
+        self.beside = tk.BooleanVar(self.win, False)
+        self.photo_pane = None                               # built when first switched on
+        ttk.Checkbutton(actions, text=self.t('view_photo_beside'), variable=self.beside,
+                        command=self.toggle_photo_pane).pack(side='left', padx=8)
         ttk.Button(actions, text=self.t('view_face') + ' (G)', command=self.zoom_face).pack(side='left', padx=8)
         # always visible, whichever tab is open: the list of typed commands and the mouse help
         helping = ttk.Frame(self.win)
@@ -1124,6 +1128,8 @@ class Workspace:
         self.picture_box = (self.canvas.winfo_width()/2 - display_size/2,
                             self.canvas.winfo_height()/2 - display_size/2, display_size)
         self.photo.draw_corner(self.canvas, self.folder, display_size)
+        if self.photo_pane is not None:
+            self.photo_pane.show(self.folder)
         self.draw_cursor()
         if self.camera_panel is not None:
             self.camera_panel.photo_problem(self.photo.problem)
@@ -1204,6 +1210,13 @@ class Workspace:
             self.busy_bar.stop()
             self.busy_bar.configure(mode='determinate', value=fraction)
         self.status.configure(text=text)
+
+    def toggle_photo_pane(self):
+        if self.photo_pane is None:
+            from .photo_pane import PhotoPane
+            self.photo_pane = PhotoPane(self.canvas, self.photo, self.t('cam_nophoto'))
+        self.photo_pane.toggle(self.beside.get())
+        self.photo_pane.show(self.folder)
 
     def open_photo_compare(self):
         if getattr(self, 'photo_compare', None) is not None and self.photo_compare.win.winfo_exists():

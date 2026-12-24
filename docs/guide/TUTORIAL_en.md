@@ -276,3 +276,7 @@ Please report feedback and bugs as an issue on GitHub.
 - Reading the library now also shows in the progress line at the bottom of the main window, on every page.
 - Inside a style category, a **?** under a picture means the style is only a suggestion.
 - **Hair editor** in the Hair Studio: choose length, texture, volume, front, parting, sides/neck and tied back. Only combinations with at least one hairstyle can be chosen; plus "Random style" and "Reset". It picks existing hairstyles, it does not shape new ones.
+- **Photo beside** (3D workspace): shows the photo large next to the 3D head, to compare while working.
+- **Wrinkles / age** / also as relief (check in game)
+- **Mirror hairstyle** / Mirror hairstyle
+- **Delete preview pictures** / Delete preview pictures

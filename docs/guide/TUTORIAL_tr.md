@@ -197,3 +197,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Kitaplığın okunması artık ana pencerenin altında da görünüyor.
 - Stil kategorisinde resmin altındaki «?», stilin yalnızca bir öneri olduğunu gösterir.
 - Hair Studio’da saç düzenleyici: mevcut saç modellerini uzunluk, doku, hacim, ayrım ve yanlara göre süzer.
+- 3D workspace: **Fotoğraf yanda**.
+- **Kırışıklık / yaş** / kabartma olarak da (oyunda kontrol edin)
+- **Saç modelini aynala** / Mirror hairstyle
+- **Önizlemeleri sil** / Delete preview pictures

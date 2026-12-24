@@ -197,3 +197,7 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - La lectura de la biblioteca ahora también se ve en la barra inferior de la ventana principal.
 - Dentro de una categoría de estilo, un «?» bajo la imagen indica que es solo una sugerencia.
 - Editor de pelo en Hair Studio: filtra los peinados existentes por largo, textura, volumen, raya y lados.
+- 3D workspace: **Foto al lado**.
+- **Arrugas / edad** / también como relieve (comprobar en el juego)
+- **Reflejar peinado** / Mirror hairstyle
+- **Borrar vistas previas** / Delete preview pictures

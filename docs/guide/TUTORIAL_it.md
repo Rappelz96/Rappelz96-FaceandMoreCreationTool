@@ -197,3 +197,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - La lettura della libreria ora compare anche in basso nella finestra principale.
 - In una categoria di stile, un «?» sotto l’immagine indica che è solo un suggerimento.
 - Editor capelli in Hair Studio: filtra le acconciature esistenti per lunghezza, texture, volume, riga e lati.
+- 3D workspace: **Foto accanto**.
+- **Rughe / età** / anche come rilievo (controllare in gioco)
+- **Specchia acconciatura** / Mirror hairstyle
+- **Elimina anteprime** / Delete preview pictures

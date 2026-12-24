@@ -197,3 +197,8 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Indlæsning af biblioteket ses nu også nederst i hovedvinduet.
 - Et spørgsmålstegn under en frisure i en stilkategori betyder, at stilen kun er et forslag.
 - Håreditor i Hair Studio: filtrerer eksisterende frisurer efter længde, struktur, volumen, skilning og sider.
+- 3D workspace: **Foto ved siden af**.
+- 3D workspace: **Foto ved siden af**.
+- **Rynker / alder** / også som relief (tjek i spillet)
+- **Spejlvend frisure** / Mirror hairstyle
+- **Slet forhåndsvisninger** / Delete preview pictures

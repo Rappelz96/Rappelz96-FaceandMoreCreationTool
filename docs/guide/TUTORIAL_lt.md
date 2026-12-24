@@ -197,3 +197,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Bibliotekos nuskaitymas dabar matomas ir pagrindinio lango apačioje.
 - Klaustukas po paveikslėliu stiliaus kategorijoje reiškia, kad stilius tik pasiūlytas.
 - Plaukų redaktorius Hair Studio: filtruoja esamas šukuosenas pagal ilgį, tekstūrą, apimtį, sklastymą ir šonus.
+- 3D workspace: **Nuotrauka šalia**.
+- **Raukšlės / amžius** / ir kaip reljefas (patikrinti žaidime)
+- **Atspindėti šukuoseną** / Mirror hairstyle
+- **Trinti peržiūras** / Delete preview pictures

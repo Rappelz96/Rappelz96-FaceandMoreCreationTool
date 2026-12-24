@@ -197,3 +197,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Učitavanje knjižnice sada se vidi i u donjem retku glavnog prozora.
 - Upitnik ispod slike u kategoriji stila znači da je stil samo prijedlog.
 - Uređivač kose u Hair Studiju: filtrira postojeće frizure po duljini, teksturi, volumenu, razdjeljku i stranama.
+- 3D workspace: **Fotografija pored**.
+- **Bore / starenje** / i kao reljef (provjeriti u igri)
+- **Zrcali frizuru** / Mirror hairstyle
+- **Izbriši preglede** / Delete preview pictures

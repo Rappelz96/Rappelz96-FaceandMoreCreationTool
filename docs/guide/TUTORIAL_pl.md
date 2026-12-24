@@ -197,3 +197,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Wczytywanie biblioteki widać teraz także na dole głównego okna.
 - Znak zapytania pod obrazkiem w kategorii stylu oznacza, że to tylko propozycja.
 - Edytor włosów w Hair Studio: filtruje istniejące fryzury według długości, faktury, objętości, przedziałka i boków.
+- 3D workspace: **Zdjęcie obok**.
+- **Zmarszczki / wiek** / także jako relief (sprawdź w grze)
+- **Odbij fryzurę** / Mirror hairstyle
+- **Usuń podglądy** / Delete preview pictures

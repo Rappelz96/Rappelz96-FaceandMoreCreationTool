@@ -197,3 +197,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Kirjaston luku näkyy nyt myös pääikkunan alarivillä.
 - Kysymysmerkki kuvan alla tyyliluokassa tarkoittaa, että tyyli on vain ehdotus.
 - Hiuseditori Hair Studiossa: suodattaa olemassa olevia kampauksia pituuden, rakenteen, tuuheuden, jakauksen ja sivujen mukaan.
+- 3D workspace: **Kuva vieressä**.
+- **Rypyt / ikä** / myös kohokuviona (tarkista pelissä)
+- **Peilaa kampaus** / Mirror hairstyle
+- **Poista esikatselut** / Delete preview pictures

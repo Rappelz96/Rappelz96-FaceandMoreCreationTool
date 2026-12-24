@@ -41,6 +41,10 @@ REQUIRED |= {f'lang/{code}.json' for code in (
 KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/view_motion.py', 'faceforge/hair_categories.py', 'faceforge/hair_editor.py', 'faceforge/hair_gallery.py',
     'faceforge/hair_suggest.py',
+    'faceforge/photo_pane.py',
+    'faceforge/wrinkles.py',
+    'faceforge/hair_mirror.py',
+    'faceforge/storage.py',
     'faceforge/pause.py', 'faceforge/miniface_check.py', 'faceforge/face_check_ui.py',
     'faceforge/photo_points.py', 'faceforge/photo_tools.py', 'faceforge/photo_tools_ui.py',
     'faceforge/batch_report.py',
