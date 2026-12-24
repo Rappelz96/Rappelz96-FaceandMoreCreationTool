@@ -210,3 +210,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Vymazať náhľady** → Výkon a hardvér
 - **Importovať balík tvárí zo ZIP …**
 - **Vložiť obrázok zo schránky (Ctrl+V)**
+- **Upraviť v Blenderi:** Blender sa otvorí s tvárou a vlasmi. Tvarujte a uložte Ctrl+S. Body nepridávajte ani nemažte.

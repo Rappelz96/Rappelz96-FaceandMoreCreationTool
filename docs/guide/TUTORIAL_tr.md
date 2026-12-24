@@ -210,3 +210,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Önizlemeleri sil** → Performans ve donanım
 - **ZIP’ten yüz paketi içe aktar …**
 - **Panodaki resmi yapıştır (Ctrl+V)**
+- **Blender’da düzenle:** Blender yüz ve saçla açılır. Biçimlendirip Ctrl+S ile kaydedin. Nokta eklemeyin veya silmeyin.

@@ -210,3 +210,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Elimina anteprime** → Prestazioni e hardware
 - **Importa pacchetto volti da ZIP …**
 - **Incolla immagine dagli appunti (Ctrl+V)**
+- **Modifica in Blender:** Blender si apre con viso e capelli. Modella e salva con Ctrl+S. Non aggiungere né eliminare vertici.

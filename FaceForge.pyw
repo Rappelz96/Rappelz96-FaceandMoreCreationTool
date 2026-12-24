@@ -2426,6 +2426,61 @@ class App:
                 self.q.put(('call', finish))
         threading.Thread(target=work, daemon=True).start()
 
+    def edit_in_blender(self):
+        """One click: the marked face opens in Blender; what is saved there is offered back as a copy."""
+        from faceforge import blender_bridge, blender_launch
+        selected = self.workspace_page.faces.selected()
+        if not selected:
+            messagebox.showinfo(APP_NAME, self.t('ui_pick_face'), parent=self.root)
+            return
+        exe = blender_launch.find_blender(self.cfg.get('blender_path', ''))
+        if not exe:
+            exe = filedialog.askopenfilename(parent=self.root, title='blender.exe',
+                                             filetypes=[('Blender', 'blender.exe'), ('*', '*.*')])
+            if not exe:
+                return
+        face = os.path.join(selected[0]['out'], selected[0]['id'])
+        try:
+            work = blender_bridge.prepare(face, os.path.join(HERE, 'Data', 'blender'))
+            process = blender_bridge.open_in_blender(exe, work)
+        except Exception as error:  # noqa: BLE001 (unreadable face, Blender not startable)
+            messagebox.showerror(APP_NAME, str(error), parent=self.root)
+            return
+        if self.cfg.get('blender_path') != exe:
+            self.cfg['blender_path'] = exe
+            self.persist_options()
+        messagebox.showinfo(APP_NAME, self.t('bb_hint'), parent=self.root)
+        self.watch_blender(work, face, process, None)
+
+    def watch_blender(self, work, face, process, seen):
+        from faceforge import blender_bridge
+        running = process.poll() is None
+        stamp = blender_bridge.changed_at(work)
+        if stamp is not None and stamp != seen:
+            seen = stamp
+            self.offer_blender_result(work, face)
+        if running:
+            self.root.after(1500, self.watch_blender, work, face, process, seen)
+
+    def offer_blender_result(self, work, face):
+        from faceforge import blender_bridge
+        try:
+            _, moved = blender_bridge.take_back(work)
+            if not messagebox.askyesno(APP_NAME, self.t('bb_ask', n=moved), parent=self.root):
+                return
+            target, _ = blender_bridge.take_back(work, os.path.join(HERE, 'Data', 'blender', 'results'))
+        except blender_bridge.BridgeError as error:
+            if error.args[0] != 'unchanged':         # the first save, made by the script itself, changes nothing
+                messagebox.showerror(APP_NAME, self.t('bb_' + error.args[0]), parent=self.root)
+            return
+
+        def open_3d():
+            from faceforge.workspace import Workspace
+            window = tk.Toplevel(self.root)
+            window.geometry('1280x800')
+            Workspace(window, self.t, str(target))
+        blender_bridge.show_result(self.root, self.t, face, target, os.path.join(HERE, 'cache', 'asset-library'), open_3d)
+
     def open_blender(self):
         """Start Blender (saved path, else a standard install, else the user picks blender.exe once)."""
         from faceforge import blender_launch

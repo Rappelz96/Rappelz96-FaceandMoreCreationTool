@@ -210,3 +210,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Обриши прегледе** → Перформансе и хардвер
 - **Увези пакет лица из ZIP …**
 - **Налепи слику из оставе (Ctrl+V)**
+- **Уреди у Blender-у:** Blender се отвара са лицем и косом. Обликујте и сачувајте са Ctrl+S. Не додајте и не бришите тачке.

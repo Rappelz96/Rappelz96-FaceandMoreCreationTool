@@ -210,3 +210,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Supprimer les aperçus** → Performances et matériel
 - **Importer un pack de visages (ZIP) …**
 - **Coller l’image du presse-papiers (Ctrl+V)**
+- **Modifier dans Blender:** Blender s’ouvre avec le visage et les cheveux. Modelez puis enregistrez avec Ctrl+S. N’ajoutez ni ne supprimez de points.

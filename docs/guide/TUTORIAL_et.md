@@ -210,3 +210,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Kustuta eelvaated** → Jõudlus ja riistvara
 - **Impordi näopakk ZIP-failist …**
 - **Kleebi pilt lõikelaualt (Ctrl+V)**
+- **Muuda Blenderis:** Blender avaneb näo ja juustega. Kujunda ja salvesta Ctrl+S. Ära lisa ega kustuta punkte.

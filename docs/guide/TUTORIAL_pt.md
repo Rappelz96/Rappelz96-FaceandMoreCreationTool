@@ -210,3 +210,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Apagar pré-visualizações** → Desempenho e hardware
 - **Importar pacote de rostos de ZIP …**
 - **Colar imagem da área de transferência (Ctrl+V)**
+- **Editar no Blender:** O Blender abre com rosto e cabelo. Modele e guarde com Ctrl+S. Não adicione nem apague vértices.

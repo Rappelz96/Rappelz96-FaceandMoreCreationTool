@@ -210,3 +210,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Radera förhandsvisningar** → Prestanda och maskinvara
 - **Importera ansiktspaket från ZIP …**
 - **Klistra in bild från urklipp (Ctrl+V)**
+- **Redigera i Blender:** Blender öppnas med ansikte och hår. Forma och spara med Ctrl+S. Lägg inte till eller ta bort punkter.

@@ -210,3 +210,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Borrar vistas previas** → Rendimiento y hardware
 - **Importar paquete de caras desde ZIP …**
 - **Pegar imagen del portapapeles (Ctrl+V)**
+- **Editar en Blender:** Blender se abre con la cara y el pelo. Modela y guarda con Ctrl+S. No añadas ni borres vértices.

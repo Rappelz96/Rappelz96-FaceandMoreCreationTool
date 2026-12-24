@@ -210,3 +210,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Usuń podglądy** → Wydajność i sprzęt
 - **Importuj paczkę twarzy z ZIP …**
 - **Wklej obraz ze schowka (Ctrl+V)**
+- **Edytuj w Blenderze:** Blender otworzy się z twarzą i włosami. Kształtuj i zapisz Ctrl+S. Nie dodawaj ani nie usuwaj punktów.

@@ -210,3 +210,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Izbriši predoglede** → Zmogljivost in strojna oprema
 - **Uvozi paket obrazov iz ZIP …**
 - **Prilepi sliko iz odložišča (Ctrl+V)**
+- **Uredi v Blenderju:** Blender se odpre z obrazom in lasmi. Oblikujte in shranite s Ctrl+S. Točk ne dodajajte in ne brišite.

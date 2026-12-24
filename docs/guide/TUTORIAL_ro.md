@@ -210,3 +210,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Șterge previzualizările** → Performanță și hardware
 - **Importă pachet de fețe din ZIP …**
 - **Lipește imaginea din clipboard (Ctrl+V)**
+- **Editează în Blender:** Blender se deschide cu fața și părul. Modelați și salvați cu Ctrl+S. Nu adăugați și nu ștergeți puncte.

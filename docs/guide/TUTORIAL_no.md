@@ -210,3 +210,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Slett forhåndsvisninger** → Ytelse og maskinvare
 - **Importer ansiktspakke fra ZIP …**
 - **Lim inn bilde fra utklippstavlen (Ctrl+V)**
+- **Rediger i Blender:** Blender åpnes med ansikt og hår. Form og lagre med Ctrl+S. Ikke legg til eller slett punkter.

@@ -210,3 +210,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Smazat náhledy** → Výkon a hardware
 - **Importovat balík obličejů ze ZIP …**
 - **Vložit obrázek ze schránky (Ctrl+V)**
+- **Upravit v Blenderu:** Blender se otevře s obličejem a vlasy. Tvarujte a uložte Ctrl+S. Body nepřidávejte ani nemažte.

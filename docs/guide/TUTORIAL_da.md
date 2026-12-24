@@ -210,3 +210,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Slet forhåndsvisninger** → Ydelse og hardware
 - **Importer ansigtspakke fra ZIP …**
 - **Indsæt billede fra udklipsholderen (Ctrl+V)**
+- **Rediger i Blender:** Blender åbner med ansigt og hår. Form og gem med Ctrl+S. Tilføj eller slet ikke punkter.

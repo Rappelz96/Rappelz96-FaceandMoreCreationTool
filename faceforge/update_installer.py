@@ -47,6 +47,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/storage.py',
     'faceforge/pack_zip.py',
     'faceforge/photo_search.py',
+    'faceforge/blender_bridge.py',
     'faceforge/pause.py', 'faceforge/miniface_check.py', 'faceforge/face_check_ui.py',
     'faceforge/photo_points.py', 'faceforge/photo_tools.py', 'faceforge/photo_tools_ui.py',
     'faceforge/batch_report.py',

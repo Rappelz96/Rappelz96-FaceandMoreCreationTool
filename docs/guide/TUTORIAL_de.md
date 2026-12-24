@@ -289,3 +289,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Speicherverwaltung** (Einstellungen → Leistung): Platzverbrauch ansehen und Vorschaubilder löschen.
 - **Face-Pack aus ZIP importieren …**
 - **Bild aus der Zwischenablage einfügen (Strg+V)**
+- **In Blender bearbeiten:** Blender öffnet sich mit Gesicht und Haar. Forme, was du willst, und speichere mit Strg+S. Dann bietet FaceForge an, die Änderung zu übernehmen. Punkte nicht hinzufügen oder löschen.

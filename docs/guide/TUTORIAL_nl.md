@@ -210,3 +210,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Voorbeelden verwijderen** → Prestaties en hardware
 - **Gezichtenpakket uit ZIP importeren …**
 - **Afbeelding van klembord plakken (Ctrl+V)**
+- **Bewerken in Blender:** Blender opent met gezicht en haar. Vorm en sla op met Ctrl+S. Voeg geen punten toe en verwijder er geen.

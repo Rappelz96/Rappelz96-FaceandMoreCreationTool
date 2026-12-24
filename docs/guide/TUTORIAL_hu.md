@@ -210,3 +210,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Előnézetek törlése** → Teljesítmény és hardver
 - **Arccsomag importálása ZIP-ből …**
 - **Kép beillesztése a vágólapról (Ctrl+V)**
+- **Szerkesztés Blenderben:** A Blender az arccal és hajjal nyílik meg. Formázza, majd mentse Ctrl+S-sel. Ne adjon hozzá és ne töröljön pontokat.

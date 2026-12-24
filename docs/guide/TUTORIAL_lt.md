@@ -210,3 +210,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Trinti peržiūras** → Našumas ir aparatinė įranga
 - **Importuoti veidų paketą iš ZIP …**
 - **Įklijuoti paveikslą iš iškarpinės (Ctrl+V)**
+- **Taisyti programoje Blender:** Blender atsidaro su veidu ir plaukais. Formuokite ir įrašykite Ctrl+S. Taškų nepridėkite ir netrinkite.

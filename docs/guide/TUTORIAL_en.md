@@ -289,3 +289,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **Cache** (Settings → Performance): see how much room it takes and delete preview pictures.
 - **Import face pack from ZIP …**
 - **Paste picture from the clipboard (Ctrl+V)**
+- **Edit in Blender:** Blender opens with face and hair. Shape what you like and save with Ctrl+S. FaceForge then offers to take the change over. Do not add or delete vertices.

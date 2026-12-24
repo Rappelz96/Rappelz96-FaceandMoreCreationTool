@@ -210,3 +210,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Dzēst priekšskatījumus** → Veiktspēja un aparatūra
 - **Importēt seju paku no ZIP …**
 - **Ielīmēt attēlu no starpliktuves (Ctrl+V)**
+- **Rediģēt Blender:** Blender atveras ar seju un matiem. Veidojiet un saglabājiet ar Ctrl+S. Nepievienojiet un nedzēsiet punktus.
