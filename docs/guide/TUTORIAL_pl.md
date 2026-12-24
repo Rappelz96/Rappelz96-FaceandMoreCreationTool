@@ -197,8 +197,14 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Wczytywanie biblioteki widać teraz także na dole głównego okna.
 - Znak zapytania pod obrazkiem w kategorii stylu oznacza, że to tylko propozycja.
 - Edytor włosów w Hair Studio: filtruje istniejące fryzury według długości, faktury, objętości, przedziałka i boków.
-- 3D workspace: **Zdjęcie obok**.
-- **Zmarszczki / wiek** / także jako relief (sprawdź w grze)
-- **Odbij fryzurę** / Mirror hairstyle
-- **Usuń podglądy** / Delete preview pictures
-- **Pipeta: odcień skóry z obrazu …** / Pick skin colour from picture …
+
+## 38. Nowości w wersji 0.90
+
+- **⚡ Face jednym kliknięciem …** ◀
+- **Face Editor:** Dodaj zdjęcia ▾ · Edytuj zdjęcie ▾
+- **Okno główne:** Automatycznie (ekran) ⛶
+- **Zdjęcie obok** → 3D Workspace
+- **Zmarszczki / wiek**, także jako relief (sprawdź w grze) → Wyrównaj skórę
+- **Pipeta: odcień skóry z obrazu …** → Wyrównaj skórę
+- **Odbij fryzurę** → Biblioteka fryzur
+- **Usuń podglądy** → Wydajność i sprzęt

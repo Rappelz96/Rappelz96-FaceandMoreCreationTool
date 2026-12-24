@@ -197,9 +197,14 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Načítání knihovny je nyní vidět i v dolním řádku hlavního okna.
 - Otazník pod účesem v kategorii stylu znamená, že jde jen o návrh.
 - Editor vlasů v Hair Studiu: filtruje existující účesy podle délky, textury, objemu, pěšinky a boků.
-- 3D workspace: **Fotka vedle**.
-- 3D workspace: **Fotka vedle**.
-- **Vrásky / stárnutí** / také jako reliéf (ověřit ve hře)
-- **Zrcadlit účes** / Mirror hairstyle
-- **Smazat náhledy** / Delete preview pictures
-- **Kapátko: tón z obrázku …** / Pick skin colour from picture …
+
+## 38. Novinky ve verzi 0.90
+
+- **⚡ Face na 1 klik …** ◀
+- **Face Editor:** Přidat fotky ▾ · Upravit fotku ▾
+- **Hlavní okno:** Automaticky (obrazovka) ⛶
+- **Fotka vedle** → 3D Workspace
+- **Vrásky / stárnutí**, také jako reliéf (ověřit ve hře) → Sjednotit pleť
+- **Kapátko: tón z obrázku …** → Sjednotit pleť
+- **Zrcadlit účes** → Knihovna účesů
+- **Smazat náhledy** → Výkon a hardware

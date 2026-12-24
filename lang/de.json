@@ -193,6 +193,8 @@
   "hair_cat_none": "keine",
   "hair_cat_suggested": "Stil (Vorschlag)",
   "view_photo_beside": "Foto daneben",
+  "menu_add_photos": "Fotos hinzufügen",
+  "menu_edit_photo": "Foto bearbeiten",
   "sm_pick": "Pipette: Hautton aus Bild …",
   "sm_pick_hint": "Auf eine Hautstelle klicken",
   "perf_storage": "Zwischenspeicher: Vorschaubilder {previews} · Modelle {models} · Verzeichnisse {other}",

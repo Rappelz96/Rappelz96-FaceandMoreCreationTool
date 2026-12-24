@@ -197,8 +197,14 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - La lectura de la biblioteca ahora también se ve en la barra inferior de la ventana principal.
 - Dentro de una categoría de estilo, un «?» bajo la imagen indica que es solo una sugerencia.
 - Editor de pelo en Hair Studio: filtra los peinados existentes por largo, textura, volumen, raya y lados.
-- 3D workspace: **Foto al lado**.
-- **Arrugas / edad** / también como relieve (comprobar en el juego)
-- **Reflejar peinado** / Mirror hairstyle
-- **Borrar vistas previas** / Delete preview pictures
-- **Cuentagotas: tono de una imagen …** / Pick skin colour from picture …
+
+## 38. Novedades de la versión 0.90
+
+- **⚡ Face con 1 clic …** ◀
+- **Face Editor:** Añadir fotos ▾ · Editar foto ▾
+- **Ventana principal:** Automático (pantalla) ⛶
+- **Foto al lado** → 3D Workspace
+- **Arrugas / edad**, también como relieve (comprobar en el juego) → Igualar la piel
+- **Cuentagotas: tono de una imagen …** → Igualar la piel
+- **Reflejar peinado** → Biblioteca de peinados
+- **Borrar vistas previas** → Rendimiento y hardware

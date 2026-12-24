@@ -276,8 +276,14 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - Das Einlesen der Bibliothek siehst du jetzt auch unten in der Fortschrittszeile des Hauptfensters, egal in welchem Bereich du bist.
 - In einer Stil-Kategorie zeigt ein **?** unter dem Bild, dass die Zuordnung nur ein Vorschlag ist.
 - **Haar-Editor** im Haar-Studio: Länge, Textur, Volumen, Vorne, Scheitel, Seiten/Nacken und Zusammengebunden wählen. Nur Kombinationen mit mindestens einer Frisur sind wählbar. Dazu „Zufallsfrisur“ und „Zurücksetzen“. Er wählt vorhandene Frisuren aus, er formt keine neuen.
+
+## 38. Neu in Version 0.90
+
+- **⚡ 1-Klick-Face** sitzt jetzt ganz oben in der linken Leiste, von jeder Seite erreichbar.
+- **Face Editor:** Die Knopfleiste ist in „Fotos hinzufügen“ und „Foto bearbeiten“ zusammengefasst; die Seite passt wieder ins Fenster.
+- Mit der Fenstergröße **Automatisch** startet das Programm maximiert.
 - **Foto daneben** (3D Workspace): zeigt das Foto groß neben dem 3D-Kopf, zum Vergleichen beim Bearbeiten.
-- **Falten / Alterung** / auch als Relief (im Spiel prüfen)
-- **Frisur spiegeln** / Mirror hairstyle
-- **Vorschaubilder löschen** / Delete preview pictures
-- **Pipette: Hautton aus Bild …** / Pick skin colour from picture …
+- **Falten / Alterung** (Hautton angleichen): Regler von 0 bis 100, das Ergebnis kommt in eine Kopie. „Auch als Relief“ ändert zusätzlich die Relief-Textur; bitte im Spiel prüfen.
+- **Pipette** (Hautton angleichen): in ein Bild klicken und diese Hautfarbe als Vorbild nehmen.
+- **Frisur spiegeln** (Haare tauschen): Scheitel und rasierte Seite wechseln die Seite.
+- **Speicherverwaltung** (Einstellungen → Leistung): Platzverbrauch ansehen und Vorschaubilder löschen.

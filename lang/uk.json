@@ -427,6 +427,8 @@
   "hair_cat_none": "немає",
   "hair_cat_suggested": "Стиль (припущення)",
   "view_photo_beside": "Фото поруч",
+  "menu_add_photos": "Додати фото",
+  "menu_edit_photo": "Редагувати фото",
   "sm_pick": "Піпетка: тон шкіри з картинки …",
   "sm_pick_hint": "Клацніть по ділянці шкіри",
   "perf_storage": "Кеш: мініатюри {previews} · моделі {models} · індекси {other}",

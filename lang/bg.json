@@ -97,6 +97,8 @@
   "cam_light_height": "Височина на светлината (°)",
   "cam_photo": "Снимка в ъгъла",
   "view_photo_beside": "Снимка отстрани",
+  "menu_add_photos": "Добавяне на снимки",
+  "menu_edit_photo": "Обработка на снимка",
   "sm_pick": "Пипета: тон от снимка …",
   "sm_pick_hint": "Щракнете върху кожата",
   "perf_storage": "Кеш: прегледи {previews} · модели {models} · индекси {other}",

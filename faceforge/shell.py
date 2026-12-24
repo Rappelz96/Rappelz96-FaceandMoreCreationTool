@@ -42,10 +42,14 @@ class Tooltip:
 class Sidebar(ttk.Frame):
     """Drives a notebook whose own tab row is hidden."""
 
-    def __init__(self, parent, translate, notebook, pages, footer='', extras=()):
+    def __init__(self, parent, translate, notebook, pages, footer='', extras=(), top=()):
         super().__init__(parent, style='Nav.TFrame', padding=(8, 14))
         self.notebook, self.pages, self.buttons = notebook, pages, {}
         ttk.Label(self, text='FaceForge', style='NavBrand.TLabel').pack(anchor='w', padx=8, pady=(0, 14))
+        for label, command in top:                 # the main action, above the pages; its text carries its own symbol
+            start = ttk.Button(self, text=translate(label), style='Accent.TButton', command=command)
+            start.pack(fill='x', pady=(0, 12))
+            Tooltip(start, translate(label))
         for number, (key, glyph, label) in enumerate(SECTIONS, 1):
             button = ttk.Button(self, text=f'{glyph}   {translate(label)}', style='Nav.TButton',
                                 command=lambda name=key: self.show(name))

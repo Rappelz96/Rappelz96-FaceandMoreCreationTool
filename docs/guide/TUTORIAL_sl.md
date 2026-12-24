@@ -197,8 +197,14 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Branje knjižnice je zdaj vidno tudi na dnu glavnega okna.
 - Vprašaj pod sliko v kategoriji sloga pomeni, da je slog le predlog.
 - Urejevalnik las v Hair Studiu: filtrira obstoječe pričeske po dolžini, teksturi, volumnu, preči in straneh.
-- 3D workspace: **Fotografija ob strani**.
-- **Gube / staranje** / tudi kot relief (preveriti v igri)
-- **Zrcali pričesko** / Mirror hairstyle
-- **Izbriši predoglede** / Delete preview pictures
-- **Kapalka: ton kože s slike …** / Pick skin colour from picture …
+
+## 38. Novosti v različici 0.90
+
+- **⚡ Face z 1 klikom …** ◀
+- **Face Editor:** Dodaj fotografije ▾ · Uredi fotografijo ▾
+- **Glavno okno:** Samodejno (zaslon) ⛶
+- **Fotografija ob strani** → 3D Workspace
+- **Gube / staranje**, tudi kot relief (preveriti v igri) → Uskladi kožo
+- **Kapalka: ton kože s slike …** → Uskladi kožo
+- **Zrcali pričesko** → Knjižnica pričesk
+- **Izbriši predoglede** → Zmogljivost in strojna oprema

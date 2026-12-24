@@ -427,6 +427,8 @@
   "hair_cat_none": "žiadna",
   "hair_cat_suggested": "Štýl (návrh)",
   "view_photo_beside": "Fotka vedľa",
+  "menu_add_photos": "Pridať fotky",
+  "menu_edit_photo": "Upraviť fotku",
   "sm_pick": "Kvapkadlo: tón z obrázka …",
   "sm_pick_hint": "Kliknite na miesto na koži",
   "perf_storage": "Vyrovnávacia pamäť: náhľady {previews} · modely {models} · indexy {other}",

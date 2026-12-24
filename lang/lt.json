@@ -427,6 +427,8 @@
   "hair_cat_none": "nėra",
   "hair_cat_suggested": "Stilius (pasiūlymas)",
   "view_photo_beside": "Nuotrauka šalia",
+  "menu_add_photos": "Pridėti nuotraukų",
+  "menu_edit_photo": "Taisyti nuotrauką",
   "sm_pick": "Pipetė: odos tonas iš paveikslo …",
   "sm_pick_hint": "Spustelėkite odą",
   "perf_storage": "Podėlis: peržiūros {previews} · modeliai {models} · rodyklės {other}",

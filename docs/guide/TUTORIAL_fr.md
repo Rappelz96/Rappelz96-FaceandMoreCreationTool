@@ -197,8 +197,14 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - La lecture de la bibliothèque s’affiche désormais aussi en bas de la fenêtre principale.
 - Dans une catégorie de style, un « ? » sous l’image indique que ce n’est qu’une suggestion.
 - Éditeur de cheveux dans le Hair Studio : filtre les coiffures existantes par longueur, texture, volume, raie et côtés.
-- 3D workspace: **Photo à côté**.
-- **Rides / âge** / aussi en relief (à vérifier en jeu)
-- **Inverser la coiffure** / Mirror hairstyle
-- **Supprimer les aperçus** / Delete preview pictures
-- **Pipette : teint depuis une image …** / Pick skin colour from picture …
+
+## 38. Nouveautés de la version 0.90
+
+- **⚡ Face en 1 clic …** ◀
+- **Face Editor:** Ajouter des photos ▾ · Modifier la photo ▾
+- **Fenêtre principale:** Automatique (écran) ⛶
+- **Photo à côté** → 3D Workspace
+- **Rides / âge**, aussi en relief (à vérifier en jeu) → Harmoniser la peau
+- **Pipette : teint depuis une image …** → Harmoniser la peau
+- **Inverser la coiffure** → Bibliothèque de coiffures
+- **Supprimer les aperçus** → Performances et matériel

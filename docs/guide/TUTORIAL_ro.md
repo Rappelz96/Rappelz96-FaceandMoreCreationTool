@@ -197,8 +197,14 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Citirea bibliotecii se vede acum și în partea de jos a ferestrei principale.
 - Într-o categorie de stil, un „?” sub imagine arată că stilul este doar o sugestie.
 - Editor de păr în Hair Studio: filtrează coafurile existente după lungime, textură, volum, cărare și laterale.
-- 3D workspace: **Fotografie alături**.
-- **Riduri / vârstă** / și ca relief (verificați în joc)
-- **Oglindește coafura** / Mirror hairstyle
-- **Șterge previzualizările** / Delete preview pictures
-- **Pipetă: ton din imagine …** / Pick skin colour from picture …
+
+## 38. Noutăți în versiunea 0.90
+
+- **⚡ Face dintr-un clic …** ◀
+- **Face Editor:** Adaugă fotografii ▾ · Editează fotografia ▾
+- **Fereastra principală:** Automat (ecran) ⛶
+- **Fotografie alături** → 3D Workspace
+- **Riduri / vârstă**, și ca relief (verificați în joc) → Uniformizează pielea
+- **Pipetă: ton din imagine …** → Uniformizează pielea
+- **Oglindește coafura** → Bibliotecă de coafuri
+- **Șterge previzualizările** → Performanță și hardware

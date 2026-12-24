@@ -427,6 +427,8 @@
   "hair_cat_none": "aucune",
   "hair_cat_suggested": "Style (suggestion)",
   "view_photo_beside": "Photo à côté",
+  "menu_add_photos": "Ajouter des photos",
+  "menu_edit_photo": "Modifier la photo",
   "sm_pick": "Pipette : teint depuis une image …",
   "sm_pick_hint": "Cliquez sur une zone de peau",
   "perf_storage": "Cache : aperçus {previews} · modèles {models} · index {other}",

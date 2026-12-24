@@ -427,6 +427,8 @@
   "hair_cat_none": "καμία",
   "hair_cat_suggested": "Στυλ (πρόταση)",
   "view_photo_beside": "Φωτογραφία δίπλα",
+  "menu_add_photos": "Προσθήκη φωτογραφιών",
+  "menu_edit_photo": "Επεξεργασία φωτογραφίας",
   "sm_pick": "Σταγονόμετρο: τόνος από εικόνα …",
   "sm_pick_hint": "Κάντε κλικ στο δέρμα",
   "perf_storage": "Προσωρινή μνήμη: προεπισκοπήσεις {previews} · μοντέλα {models} · ευρετήρια {other}",

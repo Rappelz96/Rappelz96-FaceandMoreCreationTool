@@ -427,6 +427,8 @@
   "hair_cat_none": "geen",
   "hair_cat_suggested": "Stijl (voorstel)",
   "view_photo_beside": "Foto ernaast",
+  "menu_add_photos": "Foto's toevoegen",
+  "menu_edit_photo": "Foto bewerken",
   "sm_pick": "Pipet: huidtint uit afbeelding …",
   "sm_pick_hint": "Klik op een stukje huid",
   "perf_storage": "Cache: voorbeelden {previews} · modellen {models} · indexen {other}",

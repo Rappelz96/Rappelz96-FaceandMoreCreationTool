@@ -427,6 +427,8 @@
   "hair_cat_none": "nenhuma",
   "hair_cat_suggested": "Estilo (sugestão)",
   "view_photo_beside": "Foto ao lado",
+  "menu_add_photos": "Adicionar fotos",
+  "menu_edit_photo": "Editar foto",
   "sm_pick": "Conta-gotas: tom de uma imagem …",
   "sm_pick_hint": "Clique numa zona de pele",
   "perf_storage": "Cache: pré-visualizações {previews} · modelos {models} · índices {other}",

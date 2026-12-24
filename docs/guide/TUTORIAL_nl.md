@@ -197,8 +197,14 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Het inlezen van de bibliotheek is nu ook onderin het hoofdvenster te zien.
 - In een stijlcategorie betekent een ‘?’ onder de afbeelding dat de stijl alleen een voorstel is.
 - Haareditor in Hair Studio: filtert bestaande kapsels op lengte, textuur, volume, scheiding en zijkanten.
-- 3D workspace: **Foto ernaast**.
-- **Rimpels / leeftijd** / ook als reliëf (in het spel controleren)
-- **Kapsel spiegelen** / Mirror hairstyle
-- **Voorbeelden verwijderen** / Delete preview pictures
-- **Pipet: huidtint uit afbeelding …** / Pick skin colour from picture …
+
+## 38. Nieuw in versie 0.90
+
+- **⚡ Face met 1 klik …** ◀
+- **Face Editor:** Foto's toevoegen ▾ · Foto bewerken ▾
+- **Hoofdvenster:** Automatisch (scherm) ⛶
+- **Foto ernaast** → 3D Workspace
+- **Rimpels / leeftijd**, ook als reliëf (in het spel controleren) → Huid gelijktrekken
+- **Pipet: huidtint uit afbeelding …** → Huid gelijktrekken
+- **Kapsel spiegelen** → Kapselbibliotheek
+- **Voorbeelden verwijderen** → Prestaties en hardware

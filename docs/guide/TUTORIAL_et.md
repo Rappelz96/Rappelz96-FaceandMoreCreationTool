@@ -197,8 +197,14 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Teegi lugemine on nüüd näha ka peaakna alumisel real.
 - Küsimärk pildi all stiilikategoorias tähendab, et stiil on vaid soovitus.
 - Juukseredaktor Hair Studios: filtreerib olemasolevaid soenguid pikkuse, tekstuuri, kohevuse, lahu ja külgede järgi.
-- 3D workspace: **Foto kõrval**.
-- **Kortsud / vanus** / ka reljeefina (kontrolli mängus)
-- **Peegelda soeng** / Mirror hairstyle
-- **Kustuta eelvaated** / Delete preview pictures
-- **Pipett: nahatoon pildilt …** / Pick skin colour from picture …
+
+## 38. Uut versioonis 0.90
+
+- **⚡ Face 1 klikiga …** ◀
+- **Face Editor:** Lisa fotod ▾ · Muuda fotot ▾
+- **Põhiaken:** Automaatne (ekraan) ⛶
+- **Foto kõrval** → 3D Workspace
+- **Kortsud / vanus**, ka reljeefina (kontrolli mängus) → Ühtlusta nahk
+- **Pipett: nahatoon pildilt …** → Ühtlusta nahk
+- **Peegelda soeng** → Soengute teek
+- **Kustuta eelvaated** → Jõudlus ja riistvara

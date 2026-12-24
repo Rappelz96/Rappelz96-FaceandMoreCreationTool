@@ -197,8 +197,14 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Inläsningen av biblioteket syns nu även längst ned i huvudfönstret.
 - Ett frågetecken under bilden i en stilkategori betyder att stilen bara är ett förslag.
 - Hårredigerare i Hair Studio: filtrerar befintliga frisyrer efter längd, textur, volym, bena och sidor.
-- 3D workspace: **Foto bredvid**.
-- **Rynkor / ålder** / även som relief (kontrollera i spelet)
-- **Spegla frisyren** / Mirror hairstyle
-- **Radera förhandsvisningar** / Delete preview pictures
-- **Pipett: hudton från bild …** / Pick skin colour from picture …
+
+## 38. Nytt i version 0.90
+
+- **⚡ Face med 1 klick …** ◀
+- **Face Editor:** Lägg till foton ▾ · Redigera foto ▾
+- **Huvudfönster:** Automatiskt (skärm) ⛶
+- **Foto bredvid** → 3D Workspace
+- **Rynkor / ålder**, även som relief (kontrollera i spelet) → Jämna ut huden
+- **Pipett: hudton från bild …** → Jämna ut huden
+- **Spegla frisyren** → Frisyrbibliotek
+- **Radera förhandsvisningar** → Prestanda och maskinvara

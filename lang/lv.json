@@ -427,6 +427,8 @@
   "hair_cat_none": "nav",
   "hair_cat_suggested": "Stils (ieteikums)",
   "view_photo_beside": "Foto blakus",
+  "menu_add_photos": "Pievienot foto",
+  "menu_edit_photo": "Rediģēt foto",
   "sm_pick": "Pipete: ādas tonis no attēla …",
   "sm_pick_hint": "Noklikšķiniet uz ādas",
   "perf_storage": "Kešatmiņa: priekšskatījumi {previews} · modeļi {models} · rādītāji {other}",

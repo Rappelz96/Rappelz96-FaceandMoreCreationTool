@@ -427,6 +427,8 @@
   "hair_cat_none": "nema",
   "hair_cat_suggested": "Stil (prijedlog)",
   "view_photo_beside": "Fotografija pored",
+  "menu_add_photos": "Dodaj fotografije",
+  "menu_edit_photo": "Uredi fotografiju",
   "sm_pick": "Kapaljka: ton kože sa slike …",
   "sm_pick_hint": "Kliknite na kožu",
   "perf_storage": "Predmemorija: pregledi {previews} · modeli {models} · indeksi {other}",

@@ -197,8 +197,14 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Innlesing av biblioteket vises nå også nederst i hovedvinduet.
 - Et spørsmålstegn under bildet i en stilkategori betyr at stilen bare er et forslag.
 - Håreditor i Hair Studio: filtrerer eksisterende frisyrer etter lengde, tekstur, volum, skill og sider.
-- 3D workspace: **Foto ved siden av**.
-- **Rynker / alder** / også som relieff (sjekk i spillet)
-- **Speilvend frisyre** / Mirror hairstyle
-- **Slett forhåndsvisninger** / Delete preview pictures
-- **Pipette: hudtone fra bilde …** / Pick skin colour from picture …
+
+## 38. Nytt i versjon 0.90
+
+- **⚡ Face med 1 klikk …** ◀
+- **Face Editor:** Legg til bilder ▾ · Rediger bilde ▾
+- **Hovedvindu:** Automatisk (skjerm) ⛶
+- **Foto ved siden av** → 3D Workspace
+- **Rynker / alder**, også som relieff (sjekk i spillet) → Tilpass huden
+- **Pipette: hudtone fra bilde …** → Tilpass huden
+- **Speilvend frisyre** → Frisyrebibliotek
+- **Slett forhåndsvisninger** → Ytelse og maskinvare

@@ -197,8 +197,14 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - A könyvtár beolvasása már a főablak alsó sorában is látszik.
 - Stíluskategóriában a kép alatti kérdőjel azt jelzi, hogy a besorolás csak javaslat.
 - Hajszerkesztő a Hair Studióban: a meglévő frizurákat hossz, textúra, dússág, választék és oldalak szerint szűri.
-- 3D workspace: **Fotó mellette**.
-- **Ráncok / öregedés** / domborzatként is (játékban ellenőrizni)
-- **Frizura tükrözése** / Mirror hairstyle
-- **Előnézetek törlése** / Delete preview pictures
-- **Pipetta: bőrtónus képről …** / Pick skin colour from picture …
+
+## 38. A 0.90-es verzió újdonságai
+
+- **⚡ Face 1 kattintással …** ◀
+- **Face Editor:** Fotók hozzáadása ▾ · Fotó szerkesztése ▾
+- **Főablak:** Automatikus (képernyő) ⛶
+- **Fotó mellette** → 3D Workspace
+- **Ráncok / öregedés**, domborzatként is (játékban ellenőrizni) → Bőr kiegyenlítése
+- **Pipetta: bőrtónus képről …** → Bőr kiegyenlítése
+- **Frizura tükrözése** → Frizurakönyvtár
+- **Előnézetek törlése** → Teljesítmény és hardver

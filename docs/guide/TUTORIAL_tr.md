@@ -197,8 +197,14 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Kitaplığın okunması artık ana pencerenin altında da görünüyor.
 - Stil kategorisinde resmin altındaki «?», stilin yalnızca bir öneri olduğunu gösterir.
 - Hair Studio’da saç düzenleyici: mevcut saç modellerini uzunluk, doku, hacim, ayrım ve yanlara göre süzer.
-- 3D workspace: **Fotoğraf yanda**.
-- **Kırışıklık / yaş** / kabartma olarak da (oyunda kontrol edin)
-- **Saç modelini aynala** / Mirror hairstyle
-- **Önizlemeleri sil** / Delete preview pictures
-- **Damlalık: görselden ten rengi …** / Pick skin colour from picture …
+
+## 38. 0.90 sürümündeki yenilikler
+
+- **⚡ Tek tıkla Face …** ◀
+- **Face Editor:** Fotoğraf ekle ▾ · Fotoğrafı düzenle ▾
+- **Ana pencere:** Otomatik (ekran) ⛶
+- **Fotoğraf yanda** → 3D Workspace
+- **Kırışıklık / yaş**, kabartma olarak da (oyunda kontrol edin) → Cildi eşitle
+- **Damlalık: görselden ten rengi …** → Cildi eşitle
+- **Saç modelini aynala** → Saç stili kitaplığı
+- **Önizlemeleri sil** → Performans ve donanım

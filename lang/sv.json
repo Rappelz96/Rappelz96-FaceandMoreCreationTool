@@ -427,6 +427,8 @@
   "hair_cat_none": "ingen",
   "hair_cat_suggested": "Stil (förslag)",
   "view_photo_beside": "Foto bredvid",
+  "menu_add_photos": "Lägg till foton",
+  "menu_edit_photo": "Redigera foto",
   "sm_pick": "Pipett: hudton från bild …",
   "sm_pick_hint": "Klicka på en hudyta",
   "perf_storage": "Cache: förhandsvisningar {previews} · modeller {models} · index {other}",

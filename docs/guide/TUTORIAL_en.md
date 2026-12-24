@@ -276,8 +276,14 @@ Please report feedback and bugs as an issue on GitHub.
 - Reading the library now also shows in the progress line at the bottom of the main window, on every page.
 - Inside a style category, a **?** under a picture means the style is only a suggestion.
 - **Hair editor** in the Hair Studio: choose length, texture, volume, front, parting, sides/neck and tied back. Only combinations with at least one hairstyle can be chosen; plus "Random style" and "Reset". It picks existing hairstyles, it does not shape new ones.
+
+## 38. New in version 0.90
+
+- **⚡ 1-click face** is now at the top of the left bar, reachable from every page.
+- **Face Editor:** the buttons are grouped into "Add photos" and "Edit photo"; the page fits the window again.
+- With the window size **Automatic** the program starts maximized.
 - **Photo beside** (3D workspace): shows the photo large next to the 3D head, to compare while working.
-- **Wrinkles / age** / also as relief (check in game)
-- **Mirror hairstyle** / Mirror hairstyle
-- **Delete preview pictures** / Delete preview pictures
-- **Pick skin colour from picture …** / Pick skin colour from picture …
+- **Wrinkles / age** (Match skin): a slider from 0 to 100, written into a copy. "Also as relief" also changes the normal texture; check it in game.
+- **Colour picker** (Match skin): click a picture and use that skin colour as the target.
+- **Mirror hairstyle** (Swap hair): parting and shaved side change sides.
+- **Cache** (Settings → Performance): see how much room it takes and delete preview pictures.

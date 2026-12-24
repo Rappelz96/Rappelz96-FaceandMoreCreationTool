@@ -193,6 +193,8 @@
   "hair_cat_none": "none",
   "hair_cat_suggested": "Style (suggestion)",
   "view_photo_beside": "Photo beside",
+  "menu_add_photos": "Add photos",
+  "menu_edit_photo": "Edit photo",
   "sm_pick": "Pick skin colour from picture …",
   "sm_pick_hint": "Click a patch of skin",
   "perf_storage": "Cache: preview pictures {previews} · models {models} · indexes {other}",

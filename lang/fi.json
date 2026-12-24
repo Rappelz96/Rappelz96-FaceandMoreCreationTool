@@ -427,6 +427,8 @@
   "hair_cat_none": "ei mitään",
   "hair_cat_suggested": "Tyyli (ehdotus)",
   "view_photo_beside": "Kuva vieressä",
+  "menu_add_photos": "Lisää kuvia",
+  "menu_edit_photo": "Muokkaa kuvaa",
   "sm_pick": "Pipetti: ihonsävy kuvasta …",
   "sm_pick_hint": "Napsauta ihoa",
   "perf_storage": "Välimuisti: esikatselut {previews} · mallit {models} · hakemistot {other}",

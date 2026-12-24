@@ -197,8 +197,14 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - La lettura della libreria ora compare anche in basso nella finestra principale.
 - In una categoria di stile, un «?» sotto l’immagine indica che è solo un suggerimento.
 - Editor capelli in Hair Studio: filtra le acconciature esistenti per lunghezza, texture, volume, riga e lati.
-- 3D workspace: **Foto accanto**.
-- **Rughe / età** / anche come rilievo (controllare in gioco)
-- **Specchia acconciatura** / Mirror hairstyle
-- **Elimina anteprime** / Delete preview pictures
-- **Contagocce: tono da immagine …** / Pick skin colour from picture …
+
+## 38. Novità della versione 0.90
+
+- **⚡ Face con 1 clic …** ◀
+- **Face Editor:** Aggiungi foto ▾ · Modifica foto ▾
+- **Finestra principale:** Automatica (schermo) ⛶
+- **Foto accanto** → 3D Workspace
+- **Rughe / età**, anche come rilievo (controllare in gioco) → Uniforma la pelle
+- **Contagocce: tono da immagine …** → Uniforma la pelle
+- **Specchia acconciatura** → Libreria di acconciature
+- **Elimina anteprime** → Prestazioni e hardware

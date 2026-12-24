@@ -27,7 +27,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.89.0'
+VERSION = '0.90.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -104,6 +104,11 @@ class App:
         root.bind_all('<F1>', lambda e: self.open_help())
         from faceforge.ui_style import apply_window_size
         apply_window_size(root, self.cfg.get('window_size', 'auto'), center=True)
+        if self.cfg.get('window_size', 'auto') == 'auto':
+            try:                                 # "automatic" fills the screen; restoring gives the size set above
+                root.state('zoomed')
+            except tk.TclError:                  # not every window system knows this state
+                pass
         from faceforge.project_ui import ProjectManager
         self.projects = ProjectManager(self, os.path.join(HERE, 'Data', 'Projects'))
         self.build_ui()
@@ -498,7 +503,8 @@ class App:
         self.workspace_page = WorkspacePage(self, pages['workspace'])
         from faceforge.shell import Sidebar
         self.sidebar = Sidebar(self.sidebar_slot, self.t, nb, pages, footer=VERSION,
-                               extras=(('\u2753', 'tut_btn', self.open_tutorial),))
+                               extras=(('\u2753', 'tut_btn', self.open_tutorial),),
+                               top=(('one_click', self.one_click),))
         self.sidebar.pack(fill='y', expand=True)
         for number, key in enumerate(keys, 1):
             self.root.bind(f'<Control-Key-{number}>', lambda e, name=key: self.sidebar.show(name))
@@ -654,14 +660,26 @@ class App:
     def build_photos(self, f):
         bar = ttk.Frame(f, style='Toolbar.TFrame', padding=3)
         bar.pack(fill='x', pady=(4, 2))
-        for key, cmd in (('one_click', self.one_click), ('add_files', self.add_files), ('add_folder', self.add_folder),
-                         ('import_output', self.import_output),
-                         ('photo_sources', self.open_photo_sources), ('batch', self.batch),
-                         ('add_side', self.add_side),
-                         ('optimize_img', self.optimize_image), ('pt_title', self.photo_tools),
-                         ('find_id', self.find_player),
-                         ('remove', self.remove_sel), ('clear', self.clear)):
+        def button(key, cmd):
             ttk.Button(bar, text=self.t(key), command=cmd).pack(side='left', padx=2)
+
+        def group(key, entries):
+            """One button that opens the related commands as a menu, so that the bar stays in one row."""
+            opener = ttk.Menubutton(bar, text=self.t(key))
+            menu = tk.Menu(opener, tearoff=False)
+            for label, cmd in entries:
+                menu.add_command(label=self.t(label), command=cmd)
+            opener.configure(menu=menu)
+            opener.pack(side='left', padx=2)
+
+        group('menu_add_photos', (('add_files', self.add_files), ('add_folder', self.add_folder),
+                              ('photo_sources', self.open_photo_sources), ('import_output', self.import_output),
+                              ('batch', self.batch)))
+        group('menu_edit_photo', (('add_side', self.add_side), ('optimize_img', self.optimize_image),
+                                ('pt_title', self.photo_tools)))
+        button('find_id', self.find_player)
+        button('remove', self.remove_sel)
+        button('clear', self.clear)
         ttk.Label(bar, text=self.t('edit_hint'), style='Hint.TLabel').pack(side='left', padx=4)
         flow(bar)
 
@@ -671,7 +689,7 @@ class App:
         left = ttk.Frame(mid)
         cols = ('photo', 'id', 'name', 'team', 'check', 'status')
         self.tree = ttk.Treeview(left, columns=cols, show='headings', selectmode='extended', height=5)
-        for c, wdt in zip(cols, (190, 65, 150, 80, 80, 260)):
+        for c, wdt in zip(cols, (150, 60, 140, 70, 80, 130)):
             self.tree.heading(c, text=self.t('col_' + c))
             self.tree.column(c, width=column_width(f, wdt), anchor='w')
         sb = ttk.Scrollbar(left, orient='vertical', command=self.tree.yview)

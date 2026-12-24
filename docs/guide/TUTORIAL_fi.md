@@ -197,8 +197,14 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Kirjaston luku näkyy nyt myös pääikkunan alarivillä.
 - Kysymysmerkki kuvan alla tyyliluokassa tarkoittaa, että tyyli on vain ehdotus.
 - Hiuseditori Hair Studiossa: suodattaa olemassa olevia kampauksia pituuden, rakenteen, tuuheuden, jakauksen ja sivujen mukaan.
-- 3D workspace: **Kuva vieressä**.
-- **Rypyt / ikä** / myös kohokuviona (tarkista pelissä)
-- **Peilaa kampaus** / Mirror hairstyle
-- **Poista esikatselut** / Delete preview pictures
-- **Pipetti: ihonsävy kuvasta …** / Pick skin colour from picture …
+
+## 38. Uutta versiossa 0.90
+
+- **⚡ Face 1 napsautuksella …** ◀
+- **Face Editor:** Lisää kuvia ▾ · Muokkaa kuvaa ▾
+- **Pääikkuna:** Automaattinen (näyttö) ⛶
+- **Kuva vieressä** → 3D Workspace
+- **Rypyt / ikä**, myös kohokuviona (tarkista pelissä) → Tasaa iho
+- **Pipetti: ihonsävy kuvasta …** → Tasaa iho
+- **Peilaa kampaus** → Kampauskirjasto
+- **Poista esikatselut** → Suorituskyky ja laitteisto

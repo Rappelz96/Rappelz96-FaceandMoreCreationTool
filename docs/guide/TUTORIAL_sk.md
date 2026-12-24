@@ -197,8 +197,14 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Načítanie knižnice vidno teraz aj v dolnom riadku hlavného okna.
 - Otáznik pod obrázkom v kategórii štýlu znamená, že ide len o návrh.
 - Editor vlasov v Hair Studiu: filtruje existujúce účesy podľa dĺžky, textúry, objemu, cestičky a bokov.
-- 3D workspace: **Fotka vedľa**.
-- **Vrásky / starnutie** / aj ako reliéf (overiť v hre)
-- **Zrkadliť účes** / Mirror hairstyle
-- **Vymazať náhľady** / Delete preview pictures
-- **Kvapkadlo: tón z obrázka …** / Pick skin colour from picture …
+
+## 38. Novinky vo verzii 0.90
+
+- **⚡ Face na 1 klik …** ◀
+- **Face Editor:** Pridať fotky ▾ · Upraviť fotku ▾
+- **Hlavné okno:** Automaticky (obrazovka) ⛶
+- **Fotka vedľa** → 3D Workspace
+- **Vrásky / starnutie**, aj ako reliéf (overiť v hre) → Zjednotiť pleť
+- **Kvapkadlo: tón z obrázka …** → Zjednotiť pleť
+- **Zrkadliť účes** → Knižnica účesov
+- **Vymazať náhľady** → Výkon a hardvér

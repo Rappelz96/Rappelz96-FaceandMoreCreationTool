@@ -427,6 +427,8 @@
   "hair_cat_none": "ingen",
   "hair_cat_suggested": "Stil (forslag)",
   "view_photo_beside": "Foto ved siden av",
+  "menu_add_photos": "Legg til bilder",
+  "menu_edit_photo": "Rediger bilde",
   "sm_pick": "Pipette: hudtone fra bilde …",
   "sm_pick_hint": "Klikk på et stykke hud",
   "perf_storage": "Hurtigbuffer: forhåndsvisninger {previews} · modeller {models} · indekser {other}",

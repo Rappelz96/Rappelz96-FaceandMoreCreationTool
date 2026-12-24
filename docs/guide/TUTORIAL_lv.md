@@ -197,8 +197,14 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Bibliotēkas nolasīšana tagad redzama arī galvenā loga apakšā.
 - Jautājuma zīme zem attēla stila kategorijā nozīmē, ka stils ir tikai ieteikums.
 - Matu redaktors Hair Studio: filtrē esošās frizūras pēc garuma, tekstūras, apjoma, celiņa un sāniem.
-- 3D workspace: **Foto blakus**.
-- **Grumbas / vecums** / arī kā reljefs (pārbaudīt spēlē)
-- **Spoguļot frizūru** / Mirror hairstyle
-- **Dzēst priekšskatījumus** / Delete preview pictures
-- **Pipete: ādas tonis no attēla …** / Pick skin colour from picture …
+
+## 38. Jaunumi 0.90 versijā
+
+- **⚡ Face ar 1 klikšķi …** ◀
+- **Face Editor:** Pievienot foto ▾ · Rediģēt foto ▾
+- **Galvenais logs:** Automātiski (ekrāns) ⛶
+- **Foto blakus** → 3D Workspace
+- **Grumbas / vecums**, arī kā reljefs (pārbaudīt spēlē) → Saskaņot ādu
+- **Pipete: ādas tonis no attēla …** → Saskaņot ādu
+- **Spoguļot frizūru** → Frizūru bibliotēka
+- **Dzēst priekšskatījumus** → Veiktspēja un aparatūra

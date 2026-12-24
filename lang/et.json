@@ -427,6 +427,8 @@
   "hair_cat_none": "puudub",
   "hair_cat_suggested": "Stiil (soovitus)",
   "view_photo_beside": "Foto kõrval",
+  "menu_add_photos": "Lisa fotod",
+  "menu_edit_photo": "Muuda fotot",
   "sm_pick": "Pipett: nahatoon pildilt …",
   "sm_pick_hint": "Klõpsa nahal",
   "perf_storage": "Vahemälu: eelvaated {previews} · mudelid {models} · indeksid {other}",
