@@ -1,6 +1,12 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.83.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.95.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+
+## Neu in V 0.95.0
+
+- Frisurenbibliothek: Vorher und Nachher nebeneinander, Pfeiltasten; gleiche Frisuren nur einmal
+- Textur-Studio mit UV-Linien, verlustfreies Speichern mit Rückfrage; Ebenen werden gemerkt
+- Aufgabenliste in der Fußzeile, Schalter „Scharfe Darstellung“, Prüfung vor dem Übernehmen aus Blender
 
 ## Neu in V 0.91.0
 
