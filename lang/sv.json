@@ -427,6 +427,7 @@
   "hair_cat_none": "ingen",
   "hair_cat_suggested": "Stil (förslag)",
   "view_photo_beside": "Foto bredvid",
+  "hair_same": "Samma frisyr även hos: {ids}",
   "bb_blocked": "Inte överfört – ansiktet är oförändrat:",
   "bb_missing": "Ett objekt saknas eller har bytt namn",
   "bb_topology": "Ytor eller punkternas ordning har ändrats",

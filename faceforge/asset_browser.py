@@ -10,6 +10,7 @@ from tkinter import ttk
 
 from PIL import ImageTk
 
+from . import hair_same
 from . import asset_catalog as catalog
 from .editor import write_json
 
@@ -32,7 +33,7 @@ class AssetBrowser:
         self.pack_state = catalog.read_dict(self.preferences.with_name('face-packs.json'))
         self.notified_packs = {}
         self.detect_after = None
-        self.available = []
+        self.available, self.same = [], {}
         self.selected = None
         self.page = self.generation = self.detail_generation = 0
         self.loaded, self.scanning = bool(self.records), False
@@ -344,6 +345,10 @@ class AssetBrowser:
         found = sorted(records, key=sort_key, reverse=order in ('reverse', 'recent', 'newest'))
         if order == 'favorite':             # favourites first, both halves by ID
             found.sort(key=lambda record: not self.state.get(record['key'], {}).get('favorite'))
+        self.same = {}
+        if self.mode in ('hair', 'beard') and scope not in ('issues', 'duplicate'):     # those lists show every face
+            chosen = (self.selected['key'],) if self.selected else ()
+            found, self.same = hair_same.collapse(found, self.state, keep=chosen)
         return found
 
     def filter_changed(self, *_):
@@ -381,7 +386,8 @@ class AssetBrowser:
         for index, record in enumerate(self.available[self.page * PAGE:(self.page + 1) * PAGE]):
             favorite = self.state.get(record['key'], {}).get('favorite')
             mark = ('★ ' if favorite else '') + ('⚠ ' if record['issues'] or record['duplicate'] else '')
-            button = ttk.Button(self.grid, text=mark + record['id'], width=9,
+            extra = f" +{len(self.same[record['key']])}" if record['key'] in self.same else ''
+            button = ttk.Button(self.grid, text=mark + record['id'] + extra, width=11 if extra else 9,
                                 style='TileSelected.TButton' if self.selected == record else 'Tile.TButton',
                                 command=lambda r=record: self.select(r))
             button.asset_key = record['key']
@@ -453,7 +459,9 @@ class AssetBrowser:
         self.favorite_button.state(['!disabled' if record else 'disabled'])
         self.viewer_button.state(['!disabled' if record else 'disabled'])
         self.favorite_button.configure(text=('★ ' if preference.get('favorite') else '☆ ') + self.t('pm_favorite'))
-        self.summary.configure(text=f"{record['id']}\n{record['path']}" if record else '')
+        also = self.same.get(record['key']) if record else None
+        self.summary.configure(text=(f"{record['id']}\n{record['path']}" if record else '')
+                                    + (f"\n{self.t('hair_same', ids=', '.join(also))}" if also else ''))
         self.details.configure(state='normal')
         self.details.delete('1.0', 'end')
         if record:

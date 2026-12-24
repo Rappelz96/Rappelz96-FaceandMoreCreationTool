@@ -427,6 +427,7 @@
   "hair_cat_none": "niciuna",
   "hair_cat_suggested": "Stil (sugestie)",
   "view_photo_beside": "Fotografie alături",
+  "hair_same": "Aceeași coafură și la: {ids}",
   "bb_blocked": "Nepreluat – fața rămâne neschimbată:",
   "bb_missing": "Lipsește un obiect sau a fost redenumit",
   "bb_topology": "S-au schimbat fețele sau ordinea punctelor",

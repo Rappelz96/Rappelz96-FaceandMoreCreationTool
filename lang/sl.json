@@ -427,6 +427,7 @@
   "hair_cat_none": "brez",
   "hair_cat_suggested": "Slog (predlog)",
   "view_photo_beside": "Fotografija ob strani",
+  "hair_same": "Enaka pričeska tudi pri: {ids}",
   "bb_blocked": "Ni prevzeto – obraz ostane enak:",
   "bb_missing": "Predmet manjka ali je preimenovan",
   "bb_topology": "Spremenjene so ploskve ali vrstni red točk",

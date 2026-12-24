@@ -97,6 +97,7 @@
   "cam_light_height": "Výška světla (°)",
   "cam_photo": "Fotka v rohu",
   "view_photo_beside": "Fotka vedle",
+  "hair_same": "Stejný účes také u: {ids}",
   "bb_blocked": "Nepřevzato – obličej zůstává beze změny:",
   "bb_missing": "Objekt chybí nebo byl přejmenován",
   "bb_topology": "Změněny plochy nebo pořadí bodů",

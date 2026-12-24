@@ -427,6 +427,7 @@
   "hair_cat_none": "geen",
   "hair_cat_suggested": "Stijl (voorstel)",
   "view_photo_beside": "Foto ernaast",
+  "hair_same": "Zelfde kapsel ook bij: {ids}",
   "bb_blocked": "Niet overgenomen – het gezicht blijft zoals het is:",
   "bb_missing": "Een object ontbreekt of is hernoemd",
   "bb_topology": "Vlakken of de volgorde van de punten zijn gewijzigd",

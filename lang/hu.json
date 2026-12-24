@@ -427,6 +427,7 @@
   "hair_cat_none": "nincs",
   "hair_cat_suggested": "Stílus (javaslat)",
   "view_photo_beside": "Fotó mellette",
+  "hair_same": "Ugyanez a frizura itt is: {ids}",
   "bb_blocked": "Nem került átvételre – az arc változatlan:",
   "bb_missing": "Egy objektum hiányzik vagy átnevezték",
   "bb_topology": "Megváltoztak a lapok vagy a pontok sorrendje",

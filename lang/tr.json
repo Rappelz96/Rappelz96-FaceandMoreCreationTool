@@ -427,6 +427,7 @@
   "hair_cat_none": "yok",
   "hair_cat_suggested": "Stil (öneri)",
   "view_photo_beside": "Fotoğraf yanda",
+  "hair_same": "Aynı saç modeli şunlarda da var: {ids}",
   "bb_blocked": "Aktarılmadı – yüz olduğu gibi kalıyor:",
   "bb_missing": "Bir nesne eksik veya yeniden adlandırılmış",
   "bb_topology": "Yüzeyler veya noktaların sırası değişmiş",

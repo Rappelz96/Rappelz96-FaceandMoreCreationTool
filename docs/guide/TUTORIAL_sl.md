@@ -212,3 +212,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Prilepi sliko iz odložišča (Ctrl+V)**
 - **Uredi v Blenderju:** Blender se odpre z obrazom in lasmi. Oblikujte in shranite s Ctrl+S. Točk ne dodajajte in ne brišite.
 - **Uredi v Blenderju:** Ni prevzeto – obraz ostane enak: Predmet manjka ali je preimenovan; Spremenjene so ploskve ali vrstni red točk. Obraz se je medtem spremenil. Znova ga odprite v Blenderju.
+- **+1:** Enaka pričeska tudi pri

@@ -427,6 +427,7 @@
   "hair_cat_none": "puudub",
   "hair_cat_suggested": "Stiil (soovitus)",
   "view_photo_beside": "Foto kõrval",
+  "hair_same": "Sama soeng ka: {ids}",
   "bb_blocked": "Üle ei võetud – nägu jääb samaks:",
   "bb_missing": "Objekt puudub või on ümber nimetatud",
   "bb_topology": "Tahke või punktide järjekorda muudeti",

@@ -427,6 +427,7 @@
   "hair_cat_none": "nenhuma",
   "hair_cat_suggested": "Estilo (sugestão)",
   "view_photo_beside": "Foto ao lado",
+  "hair_same": "Mesmo penteado também em: {ids}",
   "bb_blocked": "Não aplicado – o rosto fica como está:",
   "bb_missing": "Falta um objeto ou foi renomeado",
   "bb_topology": "As faces ou a ordem dos vértices foram alteradas",

@@ -427,6 +427,7 @@
   "hair_cat_none": "nessuna",
   "hair_cat_suggested": "Stile (suggerimento)",
   "view_photo_beside": "Foto accanto",
+  "hair_same": "Stessa pettinatura anche in: {ids}",
   "bb_blocked": "Non riportato – il viso resta invariato:",
   "bb_missing": "Un oggetto manca o è stato rinominato",
   "bb_topology": "Sono cambiate le facce o l’ordine dei vertici",

@@ -427,6 +427,7 @@
   "hair_cat_none": "nema",
   "hair_cat_suggested": "Stil (prijedlog)",
   "view_photo_beside": "Fotografija pored",
+  "hair_same": "Ista frizura i kod: {ids}",
   "bb_blocked": "Nije preuzeto – lice ostaje isto:",
   "bb_missing": "Objekt nedostaje ili je preimenovan",
   "bb_topology": "Promijenjene su plohe ili redoslijed točaka",

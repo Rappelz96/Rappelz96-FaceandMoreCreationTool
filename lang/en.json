@@ -193,6 +193,7 @@
   "hair_cat_none": "none",
   "hair_cat_suggested": "Style (suggestion)",
   "view_photo_beside": "Photo beside",
+  "hair_same": "Same hairstyle also in: {ids}",
   "bb_blocked": "Not taken over – the face stays as it is:",
   "bb_missing": "An object is missing or was renamed",
   "bb_topology": "Faces or the order of the vertices were changed",

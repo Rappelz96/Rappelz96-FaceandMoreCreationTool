@@ -427,6 +427,7 @@
   "hair_cat_none": "aucune",
   "hair_cat_suggested": "Style (suggestion)",
   "view_photo_beside": "Photo à côté",
+  "hair_same": "Même coiffure aussi chez : {ids}",
   "bb_blocked": "Non repris – le visage reste inchangé :",
   "bb_missing": "Un objet manque ou a été renommé",
   "bb_topology": "Les faces ou l’ordre des points ont changé",

@@ -427,6 +427,7 @@
   "hair_cat_none": "nėra",
   "hair_cat_suggested": "Stilius (pasiūlymas)",
   "view_photo_beside": "Nuotrauka šalia",
+  "hair_same": "Ta pati šukuosena ir: {ids}",
   "bb_blocked": "Neperkelta – veidas lieka toks pat:",
   "bb_missing": "Trūksta objekto arba jis pervadintas",
   "bb_topology": "Pakeisti paviršiai arba taškų tvarka",

@@ -212,3 +212,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Vložiť obrázok zo schránky (Ctrl+V)**
 - **Upraviť v Blenderi:** Blender sa otvorí s tvárou a vlasmi. Tvarujte a uložte Ctrl+S. Body nepridávajte ani nemažte.
 - **Upraviť v Blenderi:** Neprevzaté – tvár zostáva bez zmeny: Objekt chýba alebo bol premenovaný; Zmenili sa plochy alebo poradie bodov. Tvár sa medzitým zmenila. Otvorte ju v Blenderi znova.
+- **+1:** Rovnaký účes aj u

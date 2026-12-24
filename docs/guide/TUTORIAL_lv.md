@@ -212,3 +212,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Ielīmēt attēlu no starpliktuves (Ctrl+V)**
 - **Rediģēt Blender:** Blender atveras ar seju un matiem. Veidojiet un saglabājiet ar Ctrl+S. Nepievienojiet un nedzēsiet punktus.
 - **Rediģēt Blender:** Nav pārņemts – seja paliek nemainīta: Trūkst objekta vai tas pārdēvēts; Mainītas skaldnes vai punktu secība. Seja pa to laiku ir mainījusies. Atveriet to Blender vēlreiz.
+- **+1:** Tāda pati frizūra arī

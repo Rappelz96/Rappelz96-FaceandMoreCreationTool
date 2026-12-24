@@ -173,6 +173,7 @@ T = {
     'cam_light_side': ('Licht seitlich (°)', 'Light sideways (°)'),
     'cam_light_height': ('Lichthöhe (°)', 'Light height (°)'),
     'cam_photo': ('Foto in der Ecke', 'Photo in the corner'),
+    'hair_same': ('Gleiche Frisur auch bei: {ids}', 'Same hairstyle also in: {ids}'),
     'bb_blocked': ('Nicht übernommen – das Gesicht bleibt unverändert:', 'Not taken over – the face stays as it is:'),
     'bb_missing': ('Ein Objekt fehlt oder wurde umbenannt', 'An object is missing or was renamed'),
     'bb_topology': ('Flächen oder Reihenfolge der Punkte wurden verändert', 'Faces or the order of the vertices were changed'),

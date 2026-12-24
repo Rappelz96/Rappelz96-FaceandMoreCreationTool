@@ -193,6 +193,7 @@
   "hair_cat_none": "keine",
   "hair_cat_suggested": "Stil (Vorschlag)",
   "view_photo_beside": "Foto daneben",
+  "hair_same": "Gleiche Frisur auch bei: {ids}",
   "bb_blocked": "Nicht übernommen – das Gesicht bleibt unverändert:",
   "bb_missing": "Ein Objekt fehlt oder wurde umbenannt",
   "bb_topology": "Flächen oder Reihenfolge der Punkte wurden verändert",

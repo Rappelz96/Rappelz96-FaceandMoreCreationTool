@@ -212,3 +212,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Liitä kuva leikepöydältä (Ctrl+V)**
 - **Muokkaa Blenderissä:** Blender avautuu kasvoineen ja hiuksineen. Muotoile ja tallenna Ctrl+S. Älä lisää tai poista pisteitä.
 - **Muokkaa Blenderissä:** Ei siirretty – kasvot pysyvät ennallaan: Objekti puuttuu tai on nimetty uudelleen; Pintoja tai pisteiden järjestystä on muutettu. Kasvot ovat sillä välin muuttuneet. Avaa ne uudelleen Blenderissä.
+- **+1:** Sama kampaus myös

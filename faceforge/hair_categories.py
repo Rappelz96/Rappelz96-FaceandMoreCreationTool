@@ -7,6 +7,7 @@ import json
 import random
 from tkinter import ttk
 
+from . import hair_same
 from . import asset_catalog as catalog
 from . import hair_editor, hair_studio
 from .asset_browser import HAIR_TYPES, STYLE_TYPES
@@ -141,8 +142,8 @@ class CategorizedHairStudio(HairStudioPanel):
         names, keys = [], []
         for key in ('',) + tuple(HAIR_TYPES):
             name = self.t('hair_cat_all') if not key else self.t('ab_beard' if key == 'beard' else 'hair_cat_' + key)
-            number = len(usable) if not key else sum(
-                1 for r in usable if catalog.matches(r, '', 'hair', key, '', self.preferences))
+            number = len(hair_same.collapse(usable if not key else
+                [r for r in usable if catalog.matches(r, '', 'hair', key, '', self.preferences)])[0])
             if number or not key or key == chosen:
                 names.append(f'{name} ({number})')
                 keys.append(key)

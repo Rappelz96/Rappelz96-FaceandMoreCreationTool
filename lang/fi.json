@@ -427,6 +427,7 @@
   "hair_cat_none": "ei mitään",
   "hair_cat_suggested": "Tyyli (ehdotus)",
   "view_photo_beside": "Kuva vieressä",
+  "hair_same": "Sama kampaus myös: {ids}",
   "bb_blocked": "Ei siirretty – kasvot pysyvät ennallaan:",
   "bb_missing": "Objekti puuttuu tai on nimetty uudelleen",
   "bb_topology": "Pintoja tai pisteiden järjestystä on muutettu",

@@ -427,6 +427,7 @@
   "hair_cat_none": "nav",
   "hair_cat_suggested": "Stils (ieteikums)",
   "view_photo_beside": "Foto blakus",
+  "hair_same": "Tāda pati frizūra arī: {ids}",
   "bb_blocked": "Nav pārņemts – seja paliek nemainīta:",
   "bb_missing": "Trūkst objekta vai tas pārdēvēts",
   "bb_topology": "Mainītas skaldnes vai punktu secība",

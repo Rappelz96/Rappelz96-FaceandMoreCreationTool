@@ -427,6 +427,7 @@
   "hair_cat_none": "brak",
   "hair_cat_suggested": "Styl (propozycja)",
   "view_photo_beside": "Zdjęcie obok",
+  "hair_same": "Ta sama fryzura także u: {ids}",
   "bb_blocked": "Nie przeniesiono – twarz pozostaje bez zmian:",
   "bb_missing": "Brakuje obiektu lub zmieniono jego nazwę",
   "bb_topology": "Zmieniono ściany lub kolejność punktów",

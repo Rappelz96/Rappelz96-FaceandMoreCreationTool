@@ -212,3 +212,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Colar imagem da área de transferência (Ctrl+V)**
 - **Editar no Blender:** O Blender abre com rosto e cabelo. Modele e guarde com Ctrl+S. Não adicione nem apague vértices.
 - **Editar no Blender:** Não aplicado – o rosto fica como está: Falta um objeto ou foi renomeado; As faces ou a ordem dos vértices foram alteradas. O rosto mudou entretanto. Abra-o de novo no Blender.
+- **+1:** Mesmo penteado também em

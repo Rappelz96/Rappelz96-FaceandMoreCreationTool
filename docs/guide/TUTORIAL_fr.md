@@ -212,3 +212,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Coller l’image du presse-papiers (Ctrl+V)**
 - **Modifier dans Blender:** Blender s’ouvre avec le visage et les cheveux. Modelez puis enregistrez avec Ctrl+S. N’ajoutez ni ne supprimez de points.
 - **Modifier dans Blender:** Non repris – le visage reste inchangé : Un objet manque ou a été renommé; Les faces ou l’ordre des points ont changé. Le visage a changé entre-temps. Rouvrez-le dans Blender.
+- **+1:** Même coiffure aussi chez 

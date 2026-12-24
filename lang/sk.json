@@ -427,6 +427,7 @@
   "hair_cat_none": "žiadna",
   "hair_cat_suggested": "Štýl (návrh)",
   "view_photo_beside": "Fotka vedľa",
+  "hair_same": "Rovnaký účes aj u: {ids}",
   "bb_blocked": "Neprevzaté – tvár zostáva bez zmeny:",
   "bb_missing": "Objekt chýba alebo bol premenovaný",
   "bb_topology": "Zmenili sa plochy alebo poradie bodov",

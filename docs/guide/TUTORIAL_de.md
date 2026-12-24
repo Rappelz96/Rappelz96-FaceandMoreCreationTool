@@ -291,3 +291,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Bild aus der Zwischenablage einfügen (Strg+V)**
 - **In Blender bearbeiten:** Blender öffnet sich mit Gesicht und Haar. Forme, was du willst, und speichere mit Strg+S. Dann bietet Rappelz96 FaceandMore CreationTool an, die Änderung zu übernehmen. Punkte nicht hinzufügen oder löschen.
 - **In Blender bearbeiten:** Nicht übernommen – das Gesicht bleibt unverändert: Ein Objekt fehlt oder wurde umbenannt; Flächen oder Reihenfolge der Punkte wurden verändert. Das Face wurde inzwischen geändert. Bitte erneut in Blender öffnen.
+- **+1:** Gleiche Frisur auch bei

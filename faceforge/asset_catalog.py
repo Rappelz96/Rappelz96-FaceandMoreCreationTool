@@ -96,6 +96,9 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
                 record = old.copy()
             else:
                 record = inspect(folder, roots, files, ref_uv)
+            if 'hair_key' not in record and 'hair_high.fmdl' in record.get('models', []):
+                from .hair_same import hair_key      # also for entries read by an older version
+                record['hair_key'] = hair_key(folder, roots)
         except (OSError, ValueError) as error:
             record = {'issues': [str(error)], 'files': [], 'models': [], 'types': [], 'colour': None}
         return key, dict(record, key=key, path=str(folder), id=folder.name,

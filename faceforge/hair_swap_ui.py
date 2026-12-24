@@ -9,6 +9,7 @@ from tkinter import colorchooser, filedialog, messagebox, ttk
 
 from PIL import Image, ImageTk
 
+from . import hair_same
 from . import asset_catalog as catalog
 from . import hair_gallery, hair_presets, hair_swap, hairmatch
 from .asset_browser import HAIR_TYPES, STYLE_TYPES
@@ -19,6 +20,7 @@ COLOUR_FILTERS = ('dark', 'brown', 'light', 'red', 'grey')
 
 
 class HairSwapWindow:
+    same = {}          # {record key: ids with the identical hairstyle}, set by the list
     def __init__(self, parent, translate, face_dir, report=None, cache=None):
         """report(text, fraction): shows the progress on the page that opened the window (fraction None = busy, False =
         finished); cache: the asset library folder (default: the program's own)."""
@@ -159,7 +161,10 @@ class HairSwapWindow:
                 if r.get('compatible') and 'hair_high.fmdl' in r.get('models', []) and r['id'] != own
                 and Path(r['path']).joinpath('#Win/face.fpk').is_file()
                 and catalog.matches(r, query, 'hair', category, colour, self.preferences())]
-        return sorted(rows, key=lambda r: (not r['id'].isdecimal(), int(r['id']) if r['id'].isdecimal() else r['id']))
+        rows = sorted(rows, key=lambda r: (not r['id'].isdecimal(), int(r['id']) if r['id'].isdecimal() else r['id']))
+        chosen = (self.selected['key'],) if getattr(self, 'selected', None) else ()
+        shown, self.same = hair_same.collapse(rows, self.preferences(), keep=chosen)
+        return shown
 
     def filter_changed(self):
         self.page = 0
@@ -195,7 +200,8 @@ class HairSwapWindow:
             button.pack_forget()
         for key, button in self.chip_buttons.items():
             name = self.t('hair_cat_all') if not key else self.t('ab_beard' if key == 'beard' else 'hair_cat_' + key)
-            number = len(usable) if not key else sum(1 for r in usable if catalog.matches(r, '', 'hair', key, '', preferences))
+            number = len(hair_same.collapse(usable if not key else
+                                             [r for r in usable if catalog.matches(r, '', 'hair', key, '', preferences)])[0])
             button.configure(text=f'{name} ({number})')
             if number or not key or key == self.category.get():
                 button.pack(fill='x')
@@ -319,7 +325,8 @@ class HairSwapWindow:
         """Inside a style category a question mark tells that the style is only a suggestion."""
         from .hair_suggest import category_of
         guessed = self.category.get() in STYLE_TYPES and category_of(record, self.preferences())[1]
-        return record['id'] + ('  ?' if guessed else '')
+        extra = f" +{len(self.same[record['key']])}" if record['key'] in self.same else ''
+        return record['id'] + extra + ('  ?' if guessed else '')
 
     def tile_style(self, record):
         return 'TileSelected.TButton' if self.selected and self.selected['key'] == record['key'] else 'Tile.TButton'
@@ -335,7 +342,9 @@ class HairSwapWindow:
 
     def select(self, record):
         self.selected = record
-        self.info.configure(text=f"{record['id']} · {record['path']}{self.style_note(record)}")
+        also = self.same.get(record['key'])
+        self.info.configure(text=f"{record['id']} · {record['path']}{self.style_note(record)}"
+                                 + (f"\n{self.t('hair_same', ids=', '.join(also))}" if also else ''))
         for button in self.cells.values():
             if button.winfo_exists():
                 button.configure(style=self.tile_style({'key': button.record_key}))

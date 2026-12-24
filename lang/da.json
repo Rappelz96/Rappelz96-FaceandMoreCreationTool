@@ -97,6 +97,7 @@
   "cam_light_height": "Lyshøjde (°)",
   "cam_photo": "Foto i hjørnet",
   "view_photo_beside": "Foto ved siden af",
+  "hair_same": "Samme frisure også hos: {ids}",
   "bb_blocked": "Ikke overført – ansigtet er uændret:",
   "bb_missing": "Et objekt mangler eller er omdøbt",
   "bb_topology": "Flader eller punkternes rækkefølge er ændret",
