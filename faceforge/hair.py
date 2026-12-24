@@ -73,7 +73,7 @@ def _nearest(a, b, chunk=2048):
         cap = 4 * 1024**3
     if setting == 'dynamic':
         cap = 4 * 1024**3
-    budget = max(8 * 1024**2, min(cap, int(available * 0.25)))
+    budget = int(max(8 * 1024**2, min(cap, int(available * 0.25))))
     # Pairwise subtraction uses 8 bytes per coordinate and the squared-distance
     # reduction another 8 bytes per pair; include both in the budget estimate.
     bytes_per_pair = 8 * (max(1, b.shape[1]) + 1)

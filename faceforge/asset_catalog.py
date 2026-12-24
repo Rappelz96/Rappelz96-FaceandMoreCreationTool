@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image
 
 from .editor import write_json
+from . import parallel
 from .hair import FACE_MODEL, HAIR_MODEL, drop_eye_parts, missing_textures, model_skin_uvs, skin_pairing
 from .hairmatch import INDEX, catalog, donor_features, reference_uvs
 from .setupcheck import inspect_face_folder
@@ -106,6 +107,27 @@ def check_layout(record, folder, usual_layout):
     record['compatible'] = record['hair_fit']
 
 
+_job = {}            # what a reading process needs for every folder, set once per process
+
+
+def _start_reader(roots, ref_uv, ours):
+    _job.update(roots=roots, ref_uv=ref_uv, ours=ours)
+
+
+def _read_folder(folder):
+    """One new folder, read in a process of its own.  None: the scan reads it itself (and notes what is wrong)."""
+    try:
+        roots = _job['roots']
+        record = inspect(folder, roots, signature(folder), _job['ref_uv'])
+        check_layout(record, folder, lambda: _job['ours'])
+        if 'hair_key' not in record and 'hair_high.fmdl' in record.get('models', []):
+            from .hair_same import hair_key
+            record['hair_key'] = hair_key(folder, roots)
+        return record
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False, *, selected=None, merge=False, workers=1):
     roots = list(dict.fromkeys(Path(root).resolve() for root in roots if root))
     folders, unavailable = {}, []
@@ -144,9 +166,25 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
                 layout.append(standard_layout(known + sorted(folders.values())))
             return layout[0]
 
+    workers = max(1, min(int(workers), 8))
+    # many folders never read before: several processes, the threads below only finish the rest
+    fresh = {}
+    new = [key for key in folders if (previous.get(key) or {}).get('schema') != SCHEMA]
+    number = parallel.processes(len(new), workers) if workers > 1 else 0
+    if number:
+        records = parallel.run(_read_folder, [folders[key] for key in new], number, _start_reader,
+                               (roots, ref_uv, usual_layout()), lambda done, _: progress(done, len(folders)), cancelled)
+        if cancelled():
+            return None
+        fresh = {key: record for key, record in zip(new, records) if record is not None}
+
     def examine(item):
         key, folder = item
         try:
+            if key in fresh:
+                record = fresh[key]
+                return key, dict(record, key=key, path=str(folder), id=folder.name,
+                                 duplicate=counts[folder.name.casefold()] > 1, schema=SCHEMA)
             files = signature(folder)
             old = previous.get(key) or {}
             if (files == old.get('files') and old.get('schema') == SCHEMA
@@ -166,7 +204,6 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
 
     completed = 0
     items = iter(folders.items())
-    workers = max(1, min(int(workers), 8))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while batch := list(islice(items, workers * 2)):
             if cancelled():
@@ -177,7 +214,7 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
                 entries[key] = record
                 completed += 1
                 if completed % 20 == 0:
-                    progress(completed, len(folders))
+                    progress(max(completed, len(fresh)), len(folders))
     progress(len(folders), len(folders))
     cache.mkdir(parents=True, exist_ok=True)
     write_json(cache_file, entries)

@@ -11,7 +11,7 @@ import numpy as np
 
 from pesfmt import FaceFpk
 
-from . import hairmatch
+from . import hairmatch, parallel
 
 FILE = Path(__file__).with_name('hair_templates.json')
 VERSION = 1
@@ -93,6 +93,15 @@ def load(path=FILE):
         return []
 
 
+def _measure(job):
+    """[time stamp, shape] of one face folder; [0, None] for what cannot be read."""
+    path, ref_uv = job
+    try:
+        return [os.stat(os.path.join(path, '#Win', 'face.fpk')).st_mtime_ns, shape(path, ref_uv)]
+    except Exception:  # noqa: BLE001 (skip what cannot be read)
+        return [0, None]
+
+
 def find(template, records, ref_uv, cache, progress=None):
     """(record, exact) for a template: the face it was made with, else the most similar hairstyle of `records`;
     (None, False) when nothing is within LIMIT.  Shapes are remembered in the file `cache`."""
@@ -112,6 +121,15 @@ def find(template, records, ref_uv, cache, progress=None):
     except (OSError, ValueError, KeyError, AttributeError):
         known = {}
     best, lowest, new = None, LIMIT, 0
+    missing = [record['path'] for record in records if record['path'] not in known]
+    number = parallel.processes(len(missing))
+    if number:                                      # many at once: several processes
+        entries = parallel.run(_measure, [(path, ref_uv) for path in missing], number,
+                               progress=lambda done, total: progress and progress(done, total))
+        for path, entry in zip(missing, entries):
+            if entry is not None:
+                known[path] = entry
+                new += 1
     for number, record in enumerate(records, 1):
         try:
             stamp = os.stat(os.path.join(record['path'], '#Win', 'face.fpk')).st_mtime_ns
