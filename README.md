@@ -1,6 +1,6 @@
 # Rappelz96 FaceandMoreCreationTool
 
-Version **0.96.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
+Version **0.97.0** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
 ## Neu in V 0.95.0
 
