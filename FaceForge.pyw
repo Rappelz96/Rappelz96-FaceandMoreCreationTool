@@ -3888,6 +3888,7 @@ class App:
                 label = self.rows.get(item, {}).get('name') or self.rows.get(item, {}).get('id', '')
                 self.q.put(('job_row', item, 'running', job_cfg['out']))
                 self.q.put(('log', title))
+                self.q.put(('build_start', cmd))
                 self.q.put(('step', n, len(jobs), 0, 8, label))
                 details = []
                 logfile = ''
@@ -3927,6 +3928,7 @@ class App:
                         break
                     if code != 0:
                         raise RuntimeError('Worker exit code ' + str(code))
+                    self.q.put(('build_timed',))
                     row = dict(self.rows.get(item, {}))
                     if row and not any(str(arg).endswith('hair_gallery.py') for arg in cmd):
                         dst = self.export_face(row, job_cfg)
@@ -4055,6 +4057,25 @@ class App:
         eta.update(done, total)
         self._eta_key = key
 
+    def build_times(self):
+        if getattr(self, '_build_times', None) is None:
+            from faceforge.build_clock import BuildClock
+            self._build_times = BuildClock(os.path.join(HERE, 'Data', 'build_times.json'))
+        return self._build_times
+
+    def build_progress(self, n, total, k, K):
+        """The bar value (0..1000) at step k of face n; the remaining time comes from the learned step times."""
+        known = self.build_times().step(k)
+        if known is None:                        # another kind of job: count the steps
+            self.track_eta('build', (n - 1) + k / K, total)
+            return 1000 * ((n - 1) + k / K) / total
+        from faceforge.eta import Eta
+        share, left = known
+        eta = self._etas.setdefault('build', Eta())
+        eta.smoothed, eta.stamp = left + (total - n) * self.build_times().total(), eta.clock()
+        self._eta_key = 'build'
+        return 1000 * (n - 1 + share) / total
+
     def clear_eta(self, *keys):
         for key in keys or list(self._etas):
             self._etas.pop(key, None)
@@ -4132,15 +4153,19 @@ class App:
                     m[1]()
                 elif m[0] == 'step':
                     _, n, total, k, K, name = m
-                    v = 1000 * ((n - 1) + k / K) / total
                     self.clear_eta('index')            # the one-off index build is over
-                    self.track_eta('build', (n - 1) + k / K, total)
+                    v = self.build_progress(n, total, k, K)
                     for bar in self.bars():
                         bar.configure(mode='determinate', value=v)
                     self.status_lbl.configure(text=self.t('prog', n=n, total=total, name=name, k=max(k, 1), K=K,
                                                           step=self.t('step%d' % min(8, max(k, 1)))))
+                elif m[0] == 'build_start':
+                    self.build_times().start(m[1])
+                elif m[0] == 'build_timed':
+                    self.build_times().finish()
                 elif m[0] == 'index':
                     _, n, total, i, k, name = m
+                    self.build_times().spoil()
                     self.clear_eta('build')            # build time restarts after the index
                     self.track_eta('index', i, k)
                     for bar in self.bars():

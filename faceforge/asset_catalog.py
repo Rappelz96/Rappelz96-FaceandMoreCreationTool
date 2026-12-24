@@ -48,6 +48,11 @@ def signature(folder):
     return files
 
 
+def dependencies(roots, ids):
+    """State of the other players' folders a face takes textures from, so it is read again only when one changes."""
+    return [[os.path.join(str(root), pid), signature(os.path.join(str(root), pid))] for pid in ids for root in roots]
+
+
 SCHEMA = 5      # raise when inspect() records something new: the next library scan reads every face again
 
 
@@ -85,7 +90,8 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
         try:
             files = signature(folder)
             old = previous.get(key) or {}
-            if (files == old.get('files') and old.get('schema') == SCHEMA and not old.get('external') and not old.get('issues')
+            if (files == old.get('files') and old.get('schema') == SCHEMA
+                    and (not old.get('external') or old.get('deps') == dependencies(roots, old.get('refs', ()))) and not old.get('issues')
                     and (old.get('compatible') or not ref_uv or 'hair_high.fmdl' not in old.get('models', []))):
                 record = old.copy()
             else:
@@ -122,11 +128,12 @@ def inspect(folder, roots, files, ref_uv):
     result = inspect_face_folder(str(folder), [str(root) for root in roots])
     models, types, colour = [], [], None
     beard_colour, hair_features, beard_only_textures = None, {}, []
-    external = False
+    external, refs = False, []
     try:
         face = FaceFpk.read(folder / '#Win/face.fpk')
         models = face.model_names()
-        external = bool(face.face_ids() - {folder.name})
+        refs = sorted(face.face_ids() - {folder.name})
+        external = bool(refs)
         if 'hair_high.fmdl' not in models and 'face_high.fmdl' in models:
             types = ['bald']
         else:
@@ -144,7 +151,7 @@ def inspect(folder, roots, files, ref_uv):
                     colour = tuple(round(float(value)) for value in rgb)
     except Exception as error:
         LOG.debug('Unable to classify %s: %s', folder, error)
-    return dict(models=models, types=types, colour=colour, external=external, compatible=bool(types),
+    return dict(models=models, types=types, colour=colour, external=external, refs=refs, deps=dependencies(roots, refs), compatible=bool(types),
                 issues=result['issues'], files=files, beard_colour=beard_colour, hair_features=hair_features, beard_only_textures=beard_only_textures)
 
 
