@@ -61,8 +61,13 @@ class TextureStudio:
         main.pack(side='left', fill='both', expand=True)
         self.view = ttk.Label(main)
         self.view.pack(padx=8, pady=8)
-        self.strip = ttk.Frame(main)
-        self.strip.pack(fill='x', padx=8, pady=(0, 8))
+        holder = ttk.Frame(main)
+        holder.pack(fill='x', padx=8, pady=(0, 8))
+        canvas = tk.Canvas(holder, highlightthickness=0, width=1, height=1,
+                           background=ttk.Style(self.win).lookup('TFrame', 'background') or None)
+        canvas.pack(fill='x')
+        self.strip = ttk.Frame(canvas)
+        canvas.create_window(0, 0, window=self.strip, anchor='nw')
         self.thumbs = []
         for index, (stem, path) in enumerate(self.textures):
             try:
@@ -78,11 +83,29 @@ class TextureStudio:
             button = ttk.Button(cell, image=photo, style='Icon.TButton', command=lambda i=index: self.select(i))
             button.pack()
             ttk.Label(cell, text=stem.replace('_alp', '')[:12]).pack()
+        self.fit_strip(holder, canvas)
         if self.textures:
             self.listbox.selection_set(0)
             self.refresh()
         from .window_memory import remember
         remember(self.win, 'texture_studio', size=False)
+
+    def fit_strip(self, holder, canvas):
+        """One row of small pictures; it scrolls sideways when the screen is narrower than the row."""
+        self.strip.update_idletasks()
+        wanted, limit = self.strip.winfo_reqwidth(), self.win.winfo_screenwidth() - 280     # beside the list column
+        canvas.configure(width=min(wanted, limit), height=self.strip.winfo_reqheight(),
+                         scrollregion=(0, 0, wanted, self.strip.winfo_reqheight()), xscrollincrement=40)
+        if wanted <= limit:
+            return
+        bar = ttk.Scrollbar(holder, orient='horizontal', command=canvas.xview)
+        canvas.configure(xscrollcommand=bar.set)
+        bar.pack(fill='x')
+
+        def wheel(event):
+            if str(event.widget).startswith(str(holder)):
+                canvas.xview_scroll(-2 if event.delta > 0 else 2, 'units')
+        self.win.bind('<MouseWheel>', wheel)
 
     def select(self, index):
         self.listbox.selection_clear(0, 'end')

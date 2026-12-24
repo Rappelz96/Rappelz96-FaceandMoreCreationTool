@@ -1145,11 +1145,11 @@ class Workspace:
             self.request()
 
     def open_texture_studio(self):
-        if getattr(self, 'studio', None) is not None and self.studio.win.winfo_exists():
-            self.studio.win.lift()
+        if getattr(self, 'texture_window', None) is not None and self.texture_window.win.winfo_exists():
+            self.texture_window.win.lift()
             return
         from .texture_studio_ui import TextureStudio
-        self.studio = TextureStudio(self.win, self.t, self.folder, self.folder.parent / '_original' / self.folder.name)
+        self.texture_window = TextureStudio(self.win, self.t, self.folder, self.folder.parent / '_original' / self.folder.name)
 
     def open_layer_studio(self):
         if getattr(self, 'layer_studio', None) is not None and self.layer_studio.win.winfo_exists():
