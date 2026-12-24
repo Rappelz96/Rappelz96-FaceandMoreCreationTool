@@ -218,3 +218,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Før og etter side om side:** I frisyrebiblioteket blar piltastene gjennom frisyrene.
 - **Tapsfri lagring:** Når en tekstur lagres, beregnes bare de endrede 4×4-blokkene på nytt; resten forblir uendret.
 - Før en tekstur lagres, viser programmet format, oppløsning, filstørrelse og andelen endret område.
+- I teksturstudioet viser UV-linjene hvor modellene ligger på teksturen, og hvor mange trekanter som ligger utenfor.

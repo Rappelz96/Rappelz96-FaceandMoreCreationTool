@@ -297,3 +297,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Vorher und Nachher nebeneinander:** In der Frisurenbibliothek blättern die Pfeiltasten durch die Frisuren.
 - **Verlustfreies Speichern:** Beim Speichern einer Textur werden nur die geänderten 4×4-Blöcke neu berechnet; der Rest bleibt unverändert.
 - Vor dem Speichern einer Textur zeigt das Programm Format, Auflösung, Dateigröße und den Anteil der geänderten Fläche.
+- Im Textur-Studio zeigen die UV-Linien, wo die Modelle auf der Textur liegen, und wie viele Dreiecke außerhalb liegen.

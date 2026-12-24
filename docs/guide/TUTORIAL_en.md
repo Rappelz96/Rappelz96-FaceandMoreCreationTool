@@ -297,3 +297,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **Before and after side by side:** In the hairstyle library the arrow keys step through the styles.
 - **Lossless saving:** Saving a texture recomputes only the changed 4×4 blocks; the rest stays unchanged.
 - Before a texture is saved, the program shows format, resolution, file size and the share of changed area.
+- In the Texture Studio the UV lines show where the models lie on the texture and how many triangles lie outside it.

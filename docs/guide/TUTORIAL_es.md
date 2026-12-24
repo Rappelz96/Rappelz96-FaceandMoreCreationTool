@@ -218,3 +218,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Antes y después juntos:** En la biblioteca de peinados, las flechas recorren los peinados.
 - **Guardado sin pérdidas:** Al guardar una textura solo se recalculan los bloques de 4×4 modificados; el resto no cambia.
 - Antes de guardar una textura, el programa muestra formato, resolución, tamaño del archivo y porcentaje del área modificada.
+- En el Estudio de texturas, las líneas UV muestran dónde están los modelos sobre la textura y cuántos triángulos quedan fuera.

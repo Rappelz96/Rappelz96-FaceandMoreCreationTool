@@ -218,3 +218,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Enne ja pärast kõrvuti:** Soengute kogus saab soenguid sirvida nooleklahvidega.
 - **Kadudeta salvestamine:** Tekstuuri salvestamisel arvutatakse uuesti ainult muudetud 4×4 plokid; ülejäänu jääb muutmata.
 - Enne tekstuuri salvestamist näitab programm vormingut, eraldusvõimet, faili suurust ja muudetud ala osakaalu.
+- Tekstuuristuudios näitavad UV-jooned, kus mudelid tekstuuril asuvad ja mitu kolmnurka on väljaspool.

@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from pathlib import Path
 
-from PIL import ImageTk
+from PIL import Image, ImageTk
 
 from . import texture_studio as ts
 from . import uv_map
@@ -46,6 +46,8 @@ class TextureStudio:
         self.channel.current(0)
         self.channel.pack(anchor='w')
         self.channel.bind('<<ComboboxSelected>>', lambda _e: self.refresh())
+        self.head, self.show_uv = None, tk.BooleanVar(value=False)
+        ttk.Checkbutton(side, text=self.t('tex_uv'), variable=self.show_uv, command=self.refresh).pack(anchor='w', pady=(6, 0))
         self.split = tk.DoubleVar(value=0.0)
         self.slider = ttk.Scale(side, from_=0, to=1, variable=self.split, command=lambda _v: self.refresh())
         if self.original_dir:
@@ -110,10 +112,31 @@ class TextureStudio:
                     shown = ts.compare_image(other, shown, self.split.get())
             self.info.configure(text=f"{stem}.ftex\n{meta['width']} × {meta['height']} · {meta['mips']} mips · fmt {meta['format']}")
             shown.thumbnail((self.SIZE, self.SIZE))
+            if self.show_uv.get():
+                shown = self.add_uv(stem, shown)
             self.photo = ImageTk.PhotoImage(shown, master=self.win)
             self.view.configure(image=self.photo)
         except Exception as error:
             self.info.configure(text=f'{stem}: {error}')
+
+    def add_uv(self, stem, shown):
+        """The UV lines over the picture, and in the info text how many triangles leave the texture."""
+        try:
+            if self.head is None:                        # the models are read only when asked for
+                from .head import Head
+                self.head = Head(str(self.face_dir))
+            stem = ts.uv_stem(self.head, stem)
+            out, total = ts.uv_outside(self.head, stem)
+        except Exception as error:
+            self.info.configure(text=f"{self.info.cget('text')}\n{error}")
+            return shown
+        note = self.t('tex_uv_none') if not total else \
+            self.t('tex_uv_out', n=out, total=total) if out else self.t('tex_uv_ok')
+        self.info.configure(text=f"{self.info.cget('text')}\n{note}")
+        if not total:
+            return shown
+        lines = uv_map.overlay(self.head, stem, shown.size)
+        return Image.alpha_composite(shown.convert('RGBA'), lines).convert('RGB')
 
     def export(self):
         item = self.current()

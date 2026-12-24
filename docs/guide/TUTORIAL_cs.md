@@ -218,3 +218,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Před a po vedle sebe:** V knihovně účesů se mezi účesy pohybujete šipkami.
 - **Bezeztrátové ukládání:** Při uložení textury se přepočítají jen změněné bloky 4×4; zbytek zůstává beze změny.
 - Před uložením textury program zobrazí formát, rozlišení, velikost souboru a podíl změněné plochy.
+- V Texturovém studiu ukazují UV linie, kde modely na textuře leží a kolik trojúhelníků je mimo ni.

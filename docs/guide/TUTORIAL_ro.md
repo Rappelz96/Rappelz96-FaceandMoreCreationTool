@@ -218,3 +218,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Înainte și după, alăturat:** În biblioteca de coafuri, tastele săgeți parcurg coafurile.
 - **Salvare fără pierderi:** la salvarea unei texturi se recalculează doar blocurile 4×4 modificate; restul rămâne neschimbat.
 - Înainte de salvarea unei texturi, programul arată formatul, rezoluția, dimensiunea fișierului și ponderea suprafeței modificate.
+- În Studioul de texturi, liniile UV arată unde se află modelele pe textură și câte triunghiuri sunt în afara ei.

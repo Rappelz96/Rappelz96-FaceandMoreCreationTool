@@ -218,3 +218,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Prima e dopo affiancati:** Nella libreria delle pettinature le frecce scorrono le pettinature.
 - **Salvataggio senza perdite:** Salvando una texture vengono ricalcolati solo i blocchi 4×4 modificati; il resto resta invariato.
 - Prima di salvare una texture, il programma mostra formato, risoluzione, dimensione del file e quota di area modificata.
+- Nello Studio texture le linee UV mostrano dove si trovano i modelli sulla texture e quanti triangoli restano fuori.

@@ -218,3 +218,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Pirms un pēc blakus:** Frizūru bibliotēkā ar bulttaustiņiem var pārlūkot frizūras.
 - **Saglabāšana bez zudumiem:** saglabājot tekstūru, no jauna tiek aprēķināti tikai mainītie 4×4 bloki; pārējais paliek nemainīgs.
 - Pirms tekstūras saglabāšanas programma parāda formātu, izšķirtspēju, faila lielumu un mainītā laukuma daļu.
+- Tekstūru studijā UV līnijas rāda, kur modeļi atrodas uz tekstūras un cik trīsstūru ir ārpus tās.

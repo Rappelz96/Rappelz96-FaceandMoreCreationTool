@@ -218,3 +218,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Före och efter bredvid varandra:** I frisyrbiblioteket bläddrar piltangenterna bland frisyrerna.
 - **Förlustfri sparning:** när en textur sparas beräknas bara de ändrade 4×4-blocken om; resten förblir oförändrat.
 - Innan en textur sparas visar programmet format, upplösning, filstorlek och andelen ändrad yta.
+- I texturstudion visar UV-linjerna var modellerna ligger på texturen och hur många trianglar som hamnar utanför.

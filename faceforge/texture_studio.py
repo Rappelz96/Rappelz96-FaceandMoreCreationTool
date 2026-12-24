@@ -29,6 +29,26 @@ def describe(path):
     return {'width': t.width, 'height': t.height, 'format': t.format, 'mips': t.mip_count}
 
 
+def uv_stem(head, stem):
+    """The texture whose meshes show the UV layout of `stem`: itself, or for a normal/specular/roughness map the
+    colour texture of the same name."""
+    used = {part.texture for part in head.parts}
+    base = stem[:-4] if stem.endswith(('_nrm', '_srm', '_trm')) else None
+    names = (stem,) if base is None else (stem, base + '_bsm_alp', base + '_bsm', base)
+    return next((name for name in names if name in used), stem)
+
+
+def uv_outside(head, stem):
+    """(triangles reaching outside the 0..1 square, all triangles) of the meshes using the texture."""
+    out = total = 0
+    for part in head.parts:
+        if part.texture == stem:
+            uv = np.asarray(part.uv)[part.faces]
+            out += int(((uv < -0.002) | (uv > 1.002)).any((1, 2)).sum())
+            total += len(part.faces)
+    return out, total
+
+
 def channel_image(image, channel='rgba'):
     """PIL image showing one channel: 'rgba' on a checkerboard, 'rgb' without alpha, or a single channel as grey."""
     if channel not in CHANNELS:

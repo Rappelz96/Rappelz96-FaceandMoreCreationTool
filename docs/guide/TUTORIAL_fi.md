@@ -218,3 +218,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Ennen ja jälkeen vierekkäin:** Kampauskirjastossa nuolinäppäimillä selataan kampauksia.
 - **Häviötön tallennus:** Tekstuuria tallennettaessa lasketaan uudelleen vain muuttuneet 4×4-lohkot; muu pysyy ennallaan.
 - Ennen tekstuurin tallennusta ohjelma näyttää muodon, tarkkuuden, tiedostokoon ja muuttuneen alueen osuuden.
+- Tekstuuristudiossa UV-viivat näyttävät, missä mallit ovat tekstuurilla ja montako kolmiota on sen ulkopuolella.

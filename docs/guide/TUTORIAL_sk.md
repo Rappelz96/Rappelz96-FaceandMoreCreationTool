@@ -218,3 +218,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Pred a po vedľa seba:** V knižnici účesov sa medzi účesmi pohybujete šípkami.
 - **Bezstratové ukladanie:** pri ukladaní textúry sa prepočítajú iba zmenené bloky 4×4; zvyšok zostáva bez zmeny.
 - Pred uložením textúry program zobrazí formát, rozlíšenie, veľkosť súboru a podiel zmenenej plochy.
+- V Textúrovom štúdiu ukazujú UV línie, kde modely na textúre ležia a koľko trojuholníkov je mimo nej.

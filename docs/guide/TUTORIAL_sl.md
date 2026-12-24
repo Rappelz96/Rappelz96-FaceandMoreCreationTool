@@ -218,3 +218,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Prej in potem drug ob drugem:** V knjižnici pričesk se s puščicami pomikate med pričeskami.
 - **Shranjevanje brez izgub:** pri shranjevanju teksture se znova izračunajo le spremenjeni bloki 4×4; drugo ostane nespremenjeno.
 - Pred shranjevanjem teksture program prikaže format, ločljivost, velikost datoteke in delež spremenjene površine.
+- V studiu za teksture UV črte pokažejo, kje modeli ležijo na teksturi in koliko trikotnikov je zunaj nje.

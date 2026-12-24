@@ -218,3 +218,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Prije i poslije usporedno:** U biblioteci frizura strelicama se prelazi kroz frizure.
 - **Spremanje bez gubitaka:** Pri spremanju teksture ponovno se izračunavaju samo promijenjeni blokovi 4×4; ostalo ostaje nepromijenjeno.
 - Prije spremanja teksture program prikazuje format, razlučivost, veličinu datoteke i udio promijenjene površine.
+- U studiju za teksture UV linije pokazuju gdje modeli leže na teksturi i koliko je trokuta izvan nje.

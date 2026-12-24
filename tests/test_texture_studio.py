@@ -3,6 +3,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from types import SimpleNamespace
 
 import numpy as np
 from PIL import Image
@@ -79,6 +80,24 @@ class TextureStudioTests(unittest.TestCase):
         self.assertFalse(os.path.exists(dest))
         self.assertEqual(seen[0]['share'], 0.0)
         self.assertEqual(seen[0]['old_size'], seen[0]['new_size'])
+
+
+class UvLayoutTests(unittest.TestCase):
+    def head(self):
+        inside = SimpleNamespace(texture='face_bsm_alp', uv=[[0.1, 0.1], [0.9, 0.1], [0.5, 0.9]], faces=[[0, 1, 2]])
+        outside = SimpleNamespace(texture='eye', uv=[[0.1, 0.1], [1.4, 0.1], [0.5, 0.9]], faces=[[0, 1, 2]])
+        return SimpleNamespace(parts=[inside, outside])
+
+    def test_maps_share_the_layout_of_their_colour_texture(self):
+        head = self.head()
+        for stem in ('face_nrm', 'face_srm', 'face_trm', 'face_bsm_alp'):
+            self.assertEqual(ts.uv_stem(head, stem), 'face_bsm_alp', stem)
+        self.assertEqual(ts.uv_stem(head, 'eye_nrm'), 'eye')
+        self.assertEqual(ts.uv_stem(head, 'eye_occlusion_alp'), 'eye_occlusion_alp')
+
+    def test_triangles_outside_the_texture_are_counted(self):
+        self.assertEqual(ts.uv_outside(self.head(), 'face_bsm_alp'), (0, 1))
+        self.assertEqual(ts.uv_outside(self.head(), 'eye'), (1, 1))
 
 
 if __name__ == '__main__':

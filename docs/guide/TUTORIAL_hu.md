@@ -218,3 +218,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Előtte és utána egymás mellett:** A frizuratárban a nyílbillentyűkkel lehet lapozni a frizurák között.
 - **Veszteségmentes mentés:** Textúra mentésekor csak a módosított 4×4-es blokkok számítódnak újra; a többi változatlan marad.
 - Textúra mentése előtt a program megmutatja a formátumot, a felbontást, a fájlméretet és a módosított terület arányát.
+- A textúrastúdióban az UV-vonalak megmutatják, hol fekszenek a modellek a textúrán, és hány háromszög esik kívülre.
