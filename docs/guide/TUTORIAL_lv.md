@@ -216,3 +216,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Nevar izmantot kā frizūru:** Šis filtrs sadaļā Assets parāda šīs sejas; noklikšķiniet uz sejas, lai redzētu iemeslu.
 - Matu modelī esošās acu daļas nomaiņā tiek izlaistas. Seja saglabā savas acis.
 - **Pirms un pēc blakus:** Frizūru bibliotēkā ar bulttaustiņiem var pārlūkot frizūras.
+- **Saglabāšana bez zudumiem:** saglabājot tekstūru, no jauna tiek aprēķināti tikai mainītie 4×4 bloki; pārējais paliek nemainīgs.

@@ -216,3 +216,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Inutilisable comme coiffure:** Ce filtre dans Assets affiche ces visages ; cliquez sur l’un d’eux pour voir la raison.
 - Les parties des yeux dans le modèle de cheveux sont omises lors de l’échange. Le visage garde ses propres yeux.
 - **Avant et après côte à côte:** Dans la bibliothèque de coiffures, les flèches font défiler les coiffures.
+- **Enregistrement sans perte :** À l’enregistrement d’une texture, seuls les blocs 4×4 modifiés sont recalculés ; le reste ne change pas.

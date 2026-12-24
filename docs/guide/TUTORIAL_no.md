@@ -216,3 +216,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Kan ikke brukes som frisyre:** Dette filteret under Assets viser disse ansiktene; klikk på ett for å se årsaken.
 - Øyedeler i hårmodellen utelates ved bytte. Ansiktet beholder sine egne øyne.
 - **Før og etter side om side:** I frisyrebiblioteket blar piltastene gjennom frisyrene.
+- **Tapsfri lagring:** Når en tekstur lagres, beregnes bare de endrede 4×4-blokkene på nytt; resten forblir uendret.

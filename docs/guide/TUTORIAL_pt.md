@@ -216,3 +216,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Não utilizável como penteado:** Este filtro em Assets mostra esses rostos; clique num para ver o motivo.
 - As partes dos olhos no modelo de cabelo são omitidas na troca. O rosto mantém os seus próprios olhos.
 - **Antes e depois lado a lado:** Na biblioteca de penteados, as setas percorrem os penteados.
+- **Gravação sem perdas:** ao guardar uma textura só são recalculados os blocos 4×4 alterados; o resto fica inalterado.

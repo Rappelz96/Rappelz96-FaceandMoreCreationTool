@@ -216,3 +216,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Saç modeli olarak kullanılamaz:** Assets içindeki bu filtre bu yüzleri gösterir; nedeni görmek için birine tıklayın.
 - Saç modelindeki göz parçaları değiştirirken atlanır. Yüz kendi gözlerini korur.
 - **Önce ve sonra yan yana:** Saç modeli kitaplığında ok tuşları modeller arasında gezinir.
+- **Kayıpsız kaydetme:** Bir doku kaydedilirken yalnızca değişen 4×4 bloklar yeniden hesaplanır; gerisi aynı kalır.

@@ -216,3 +216,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Nedá sa použiť ako účes:** Tento filter v Assets zobrazí tieto tváre; po kliknutí sa ukáže dôvod.
 - Časti očí v modeli vlasov sa pri výmene vynechajú. Tvári zostanú jej vlastné oči.
 - **Pred a po vedľa seba:** V knižnici účesov sa medzi účesmi pohybujete šípkami.
+- **Bezstratové ukladanie:** pri ukladaní textúry sa prepočítajú iba zmenené bloky 4×4; zvyšok zostáva bez zmeny.

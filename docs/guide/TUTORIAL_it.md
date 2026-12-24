@@ -216,3 +216,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Non utilizzabile come pettinatura:** Questo filtro in Assets mostra questi visi; fai clic su uno per leggere il motivo.
 - Le parti degli occhi nel modello dei capelli vengono omesse nello scambio. Il viso conserva i propri occhi.
 - **Prima e dopo affiancati:** Nella libreria delle pettinature le frecce scorrono le pettinature.
+- **Salvataggio senza perdite:** Salvando una texture vengono ricalcolati solo i blocchi 4×4 modificati; il resto resta invariato.

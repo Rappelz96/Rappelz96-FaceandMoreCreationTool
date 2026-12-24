@@ -216,3 +216,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Ei sobi soenguks:** See filter Assets all näitab neid nägusid; põhjuse nägemiseks klõpsake näol.
 - Juuksemudelis olevad silmaosad jäetakse vahetamisel välja. Näole jäävad tema enda silmad.
 - **Enne ja pärast kõrvuti:** Soengute kogus saab soenguid sirvida nooleklahvidega.
+- **Kadudeta salvestamine:** Tekstuuri salvestamisel arvutatakse uuesti ainult muudetud 4×4 plokid; ülejäänu jääb muutmata.

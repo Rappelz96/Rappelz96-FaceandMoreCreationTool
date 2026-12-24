@@ -28,6 +28,7 @@ class Ftex:
         if d[:4] != b'FTEX':
             raise ValueError('not an ftex file')
         self.head = d[:64]
+        self.raw = bytes(d)
         self.format, self.width, self.height, self.depth, self.mip_count = struct.unpack_from('<HHHHB', d, 8)
         self.table = [list(struct.unpack_from('<IIIBBH', d, 64 + i * 16)) for i in range(self.mip_count)]
         self.levels, self.chunk_sizes = [], []
@@ -62,25 +63,26 @@ class Ftex:
         return decode_blocks(self.levels[mip], w, h, self.format)
 
     def to_bytes_with(self, img):
-        """A new file with the same format, size, mips and chunking, holding img."""
+        """A new file with the same format, size, mips and chunking, holding img.
+
+        Block compression loses a little every time it is redone, so only the 4x4 blocks whose pixels differ from
+        this texture are encoded again; all others keep their bytes. Without any change the file is returned as is."""
         if img.size != (self.width, self.height):
             raise ValueError(f'image size {img.size} != {(self.width, self.height)}')
         out = bytearray(self.head) + bytearray(16 * self.mip_count)
         table = [list(x) for x in self.table]
         blobs = []
-        rgba = img.convert('RGBA')
+        rgba, old = img.convert('RGBA'), self.image()
+        levels = []
         for i in range(self.mip_count):
             w, h = max(1, self.width >> i), max(1, self.height >> i)
-            if i == 0:
-                li = rgba
-            else:
-                # colour and alpha separately: PIL premultiplies RGBA when
-                # resizing, which would blacken colour under alpha 0
-                li = rgba.convert('RGB').resize((w, h), Image.LANCZOS).convert('RGBA')
-                li.putalpha(rgba.getchannel('A').resize((w, h), Image.LANCZOS))
-            data = encode_blocks(li, self.format)
-            if len(data) != len(self.levels[i]):
-                raise ValueError('mip %d: %d bytes, expected %d' % (i, len(data), len(self.levels[i])))
+            # a smaller level changes where the same scaling of the old and the new picture differ (the file's own
+            # smaller levels may have been scaled by another tool, so they are no measure for that)
+            before = self.image() if i == 0 else _scaled(old, w, h)
+            levels.append(_patched(self.levels[i], before, rgba if i == 0 else _scaled(rgba, w, h), self.format, i))
+        if levels == self.levels:
+            return self.raw
+        for i, data in enumerate(levels):
             tab, dat, pos, p = bytearray(), bytearray(), 8 * len(self.chunk_sizes[i]), 0
             for s in self.chunk_sizes[i]:
                 part = data[p:p + s]; p += s
@@ -99,6 +101,34 @@ class Ftex:
     def write_with(self, img, path):
         with open(path, 'wb') as f:
             f.write(self.to_bytes_with(img))
+
+
+def _scaled(rgba, w, h):
+    # colour and alpha separately: PIL premultiplies RGBA when resizing, which would blacken colour under alpha 0
+    out = rgba.convert('RGB').resize((w, h), Image.LANCZOS).convert('RGBA')
+    out.putalpha(rgba.getchannel('A').resize((w, h), Image.LANCZOS))
+    return out
+
+
+def _patched(data, before, after, fmt, mip):
+    """`data` (the compressed blocks of one level) with the blocks encoded again where `after` differs from `before`."""
+    pixels = _blocks(after)
+    changed = np.flatnonzero((pixels != _blocks(before)).any((1, 2)))
+    size = 8 if fmt == DXT1 else 16
+    if len(data) != len(pixels) * size:
+        raise ValueError('mip %d: %d bytes, expected %d' % (mip, len(pixels) * size, len(data)))
+    if not len(changed):
+        return data
+    # the changed blocks side by side as one small picture, 64 to a row
+    columns = min(64, len(changed))
+    rows = (len(changed) + columns - 1) // columns
+    sheet = np.zeros((rows * columns, 16, 4), np.uint8)
+    sheet[:len(changed)] = pixels[changed]
+    sheet = sheet.reshape(rows, columns, 4, 4, 4).transpose(0, 2, 1, 3, 4).reshape(rows * 4, columns * 4, 4)
+    encoded = np.frombuffer(encode_blocks(Image.fromarray(sheet, 'RGBA'), fmt), np.uint8).reshape(-1, size)
+    out = np.frombuffer(data, np.uint8).reshape(-1, size).copy()
+    out[changed] = encoded[:len(changed)]
+    return out.tobytes()
 
 
 # ---------------------------------------------------------------- codecs

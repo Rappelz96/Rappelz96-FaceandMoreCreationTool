@@ -295,3 +295,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Nicht als Frisur nutzbar:** Dieser Filter unter Assets zeigt diese Faces; beim Anklicken steht der Grund dabei.
 - Augenteile, die im Haarmodell stecken, werden beim Tausch weggelassen. Die eigenen Augen des Faces bleiben dabei erhalten.
 - **Vorher und Nachher nebeneinander:** In der Frisurenbibliothek blättern die Pfeiltasten durch die Frisuren.
+- **Verlustfreies Speichern:** Beim Speichern einer Textur werden nur die geänderten 4×4-Blöcke neu berechnet; der Rest bleibt unverändert.

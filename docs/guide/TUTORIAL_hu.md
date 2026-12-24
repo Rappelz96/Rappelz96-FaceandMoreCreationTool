@@ -216,3 +216,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Frizuraként nem használható:** Az Assets ezen szűrője ezeket az arcokat mutatja; kattintson egyre az ok megtekintéséhez.
 - A hajmodellben lévő szemrészek csere közben kimaradnak. Az arc megtartja a saját szemét.
 - **Előtte és utána egymás mellett:** A frizuratárban a nyílbillentyűkkel lehet lapozni a frizurák között.
+- **Veszteségmentes mentés:** Textúra mentésekor csak a módosított 4×4-es blokkok számítódnak újra; a többi változatlan marad.

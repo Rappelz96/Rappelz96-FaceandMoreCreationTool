@@ -216,3 +216,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Nu poate fi folosit ca tunsoare:** Acest filtru din Assets arată aceste fețe; faceți clic pe una pentru a vedea motivul.
 - Părțile ochilor din modelul de păr sunt omise la schimb. Fața își păstrează propriii ochi.
 - **Înainte și după, alăturat:** În biblioteca de coafuri, tastele săgeți parcurg coafurile.
+- **Salvare fără pierderi:** la salvarea unei texturi se recalculează doar blocurile 4×4 modificate; restul rămâne neschimbat.

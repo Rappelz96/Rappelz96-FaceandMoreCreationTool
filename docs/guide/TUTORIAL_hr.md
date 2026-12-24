@@ -216,3 +216,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Ne može se koristiti kao frizura:** Ovaj filtar u Assets prikazuje ta lica; kliknite jedno da vidite razlog.
 - Dijelovi očiju u modelu kose izostavljaju se pri zamjeni. Lice zadržava vlastite oči.
 - **Prije i poslije usporedno:** U biblioteci frizura strelicama se prelazi kroz frizure.
+- **Spremanje bez gubitaka:** Pri spremanju teksture ponovno se izračunavaju samo promijenjeni blokovi 4×4; ostalo ostaje nepromijenjeno.

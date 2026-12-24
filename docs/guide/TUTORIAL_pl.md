@@ -216,3 +216,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Nie nadaje się jako fryzura:** Ten filtr w Assets pokazuje te twarze; kliknij jedną, aby zobaczyć powód.
 - Części oczu w modelu włosów są pomijane przy zamianie. Twarz zachowuje własne oczy.
 - **Przed i po obok siebie:** W bibliotece fryzur strzałki przewijają fryzury.
+- **Zapis bez strat:** przy zapisywaniu tekstury przeliczane są tylko zmienione bloki 4×4; reszta pozostaje bez zmian.
