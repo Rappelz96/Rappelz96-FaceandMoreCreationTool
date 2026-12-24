@@ -1,8 +1,10 @@
 """Edit the shape of a face in Blender without an add-on and take it back.
 
 The face and hair meshes are written as OBJ, a small script makes Blender load them, and every save in Blender writes the
-vertex positions back (positions.json).  Only positions are taken: vertices must not be added or removed.  The original
-face is never changed; the result is a copy."""
+vertex positions back (positions.json), together with what each object looked like when it was loaded and looks now.
+Only positions are taken: a changed structure (vertices, faces, order, objects) is refused, other changes are named.
+The original face is never changed; the result is a copy."""
+import hashlib
 import json
 import os
 import shutil
@@ -21,22 +23,43 @@ MODELS = {'face': 'face_high.fmdl', 'hair': 'hair_high.fmdl'}
 RESULT, SCRIPT, START = 'positions.json', 'open_in_blender.py', 'edit.blend'
 MOVED = 1e-5                                   # m: below this a vertex counts as untouched
 
-BLENDER_SCRIPT = '''import json, os, sys
+BLENDER_SCRIPT = '''import hashlib, json, os, sys
 import bpy
 from bpy.app.handlers import persistent
 
 FOLDER = sys.argv[sys.argv.index('--') + 1]
 
 
+def digest(value):
+    return hashlib.sha1(repr(value).encode()).hexdigest()
+
+
+def state(obj):
+    mesh = obj.data
+    return {'faces': digest([tuple(face.vertices) for face in mesh.polygons]),
+            'uv': digest([(round(d.uv.x, 5), round(d.uv.y, 5)) for layer in mesh.uv_layers for d in layer.data]),
+            'materials': [slot.material.name if slot.material else '' for slot in obj.material_slots],
+            'modifiers': [modifier.type for modifier in obj.modifiers],
+            'shapekeys': len(mesh.shape_keys.key_blocks) if mesh.shape_keys else 0}
+
+
+BASE = {}
+
+
 @persistent
 def send_back(*_):
-    data = {}
+    data, now, extra = {}, {}, []
     for obj in bpy.data.objects:
-        if obj.type != 'MESH' or not obj.name.startswith('ff_'):
+        if obj.type != 'MESH':
+            continue
+        if obj.name not in BASE:
+            extra.append(obj.name)
             continue
         obj.update_from_editmode()
         points = [obj.matrix_world @ vertex.co for vertex in obj.data.vertices]
         data[obj.name] = [[p.x, p.z, -p.y] for p in points]        # Blender is Z up, the game is Y up
+        now[obj.name] = state(obj)
+    data['_base'], data['_now'], data['_extra'] = BASE, now, extra
     target = os.path.join(FOLDER, 'positions.json')
     with open(target + '.tmp', 'w', encoding='utf-8') as out:
         json.dump(data, out)
@@ -51,13 +74,14 @@ for window in bpy.context.window_manager.windows:
     for area in window.screen.areas:
         if area.type == 'VIEW_3D':
             area.spaces.active.shading.type = 'MATERIAL'
-bpy.app.handlers.save_post.append(send_back)
+BASE.update({obj.name: state(obj) for obj in bpy.data.objects if obj.type == 'MESH'})
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(FOLDER, 'edit.blend'))
+bpy.app.handlers.save_post.append(send_back)          # only the saves of the user report back
 '''
 
 
 class BridgeError(ValueError):
-    """args[0] is one of: unchanged, count, unreadable."""
+    """args[0] is one of: unchanged, unreadable, source, blocked."""
 
 
 def _new_folder(parent, name):
@@ -66,6 +90,10 @@ def _new_folder(parent, name):
         folder, number = Path(parent) / f'{name}_{number}', number + 1
     folder.mkdir(parents=True)
     return folder
+
+
+def _digest(face_dir):
+    return hashlib.sha256((Path(face_dir) / '#Win' / 'face.fpk').read_bytes()).hexdigest()
 
 
 def prepare(face_dir, work_root):
@@ -92,7 +120,7 @@ def prepare(face_dir, work_root):
                 entries[i] = f'map_Kd {stem}.png'
         material.write_text('\n'.join(entries), 'utf-8', newline='\n')
     (work / SCRIPT).write_text(BLENDER_SCRIPT, 'utf-8')
-    (work / 'info.json').write_text(json.dumps({'source': str(face_dir)}), 'utf-8')
+    (work / 'info.json').write_text(json.dumps({'source': str(face_dir), 'sha256': _digest(face_dir)}), 'utf-8')
     return work
 
 
@@ -129,54 +157,106 @@ def weld(old, new):
     return new
 
 
-def take_back(work, destination_root=None):
-    """A copy of the face with the shapes as last saved in Blender; returns (folder, moved vertices).
-    Without destination_root nothing is written and the folder is None: only to see whether something moved."""
+# code -> level: 'error' and 'unsupported' refuse the take-over, 'warning' is named and left behind
+LEVELS = {'missing': 'error', 'count': 'unsupported', 'topology': 'unsupported', 'uv': 'warning',
+          'materials': 'warning', 'modifiers': 'warning', 'shapekeys': 'warning', 'extra': 'warning'}
+
+
+def compare(names, base, now, points, counts, extra=()):
+    """[(code, [object names])] of what differs from the loaded state, the refusing findings first."""
+    found = {}
+    for name in names:
+        if name not in now or name not in base:
+            found.setdefault('missing', []).append(name)
+            continue
+        if len(points.get(name, ())) != counts[name]:
+            found.setdefault('count', []).append(name)
+        elif now[name]['faces'] != base[name]['faces']:
+            found.setdefault('topology', []).append(name)
+        for code in ('uv', 'materials', 'modifiers', 'shapekeys'):
+            if now[name][code] != base[name][code] and not (code == 'uv' and name in found.get('count', ())):
+                found.setdefault(code, []).append(name)
+    if extra:
+        found['extra'] = list(extra)
+    return [(code, found[code]) for code in LEVELS if code in found]
+
+
+class Check:
+    """What the last save in Blender would change: findings, moved vertices, the changed models."""
+
+    def __init__(self, source, sha256, face, findings, moved, models):
+        self.source, self.sha256, self.face = source, sha256, face
+        self.findings, self.moved, self.models = findings, moved, models
+
+    @property
+    def blocked(self):
+        return any(LEVELS[code] != 'warning' for code, _ in self.findings)
+
+
+def inspect(work):
+    """Read the last save and check it against the face it came from; nothing is written."""
     work = Path(work)
     try:
-        source = Path(json.loads((work / 'info.json').read_text('utf-8'))['source'])
+        info = json.loads((work / 'info.json').read_text('utf-8'))
+        source, sha256 = Path(info['source']), info['sha256']
         data = json.loads((work / RESULT).read_text('utf-8'))
+        base, now, extra = data['_base'], data['_now'], data['_extra']
+        if _digest(source) != sha256:
+            raise BridgeError('source')
         face = FaceFpk.read(str(source / '#Win' / 'face.fpk'))
-    except (OSError, ValueError, KeyError) as error:
+        meshes = [(f'ff_{short}_{index}', name, mesh) for short, name in MODELS.items()
+                  for index, mesh in enumerate(face.model(name).meshes)]
+        findings = compare([key for key, _, _ in meshes], base, now, data,
+                           {key: len(mesh.positions()) for key, _, mesh in meshes}, extra)
+        check = Check(source, sha256, face, findings, 0, [])
+        if check.blocked:
+            return check
+        old = [mesh.positions().astype(np.float64) for _, _, mesh in meshes]
+        new = [np.asarray(data[key], np.float64) for key, _, _ in meshes]
+    except BridgeError:
+        raise
+    except (OSError, ValueError, KeyError, TypeError) as error:
         raise BridgeError('unreadable', str(error)) from error
-    total, meshes = 0, []
-    for short, name in MODELS.items():
-        model = face.model(name)
-        for index, mesh in enumerate(model.meshes):
-            points = data.get(f'ff_{short}_{index}')
-            old = mesh.positions().astype(np.float64)
-            new = np.asarray(points if points is not None else [], np.float64)
-            if new.shape != old.shape or not np.isfinite(new).all():
-                raise BridgeError('count', f'{short} {index}')
-            meshes.append((mesh, old, new))
-    welded = weld([old for _, old, _ in meshes], [new for _, _, new in meshes])
-    start = 0
-    for mesh, old, _ in meshes:
-        new, start = welded[start:start + len(old)], start + len(old)
-        moved = np.linalg.norm(new - old, axis=1) > MOVED
+    if any(a.shape != b.shape or not np.isfinite(b).all() for a, b in zip(old, new)):
+        raise BridgeError('unreadable', 'positions')
+    welded, start = weld(old, new), 0
+    for (_, model_name, mesh), before in zip(meshes, old):
+        after, start = welded[start:start + len(before)], start + len(before)
+        moved = np.linalg.norm(after - before, axis=1) > MOVED
         if not moved.any():
             continue
-        total += int(moved.sum())
-        new[~moved] = old[~moved]
+        check.moved += int(moved.sum())
+        if model_name not in check.models:
+            check.models.append(model_name)
+        after[~moved] = before[~moved]
         triangles = mesh.triangles.astype(np.int64)
-        turn = _rotation_between(_vertex_normals(old, triangles), _vertex_normals(new, triangles))
+        turn = _rotation_between(_vertex_normals(before, triangles), _vertex_normals(after, triangles))
         for key in ('normal', 'tangent'):
             if key in mesh.vertices:
                 values = mesh.vertices[key].astype(np.float64)
                 xyz = np.einsum('nij,nj->ni', turn, values[:, :3])
                 values[:, :3] = xyz / (np.linalg.norm(xyz, axis=1, keepdims=True) + 1e-12)
                 mesh.vertices[key] = values.astype(mesh.vertices[key].dtype)
-        mesh.set_positions(new)
-    if not total:
+        mesh.set_positions(after)
+    for model_name in check.models:
+        face.model(model_name).update_bounds()          # the game culls by these boxes
+    return check
+
+
+def publish(check, destination_root):
+    """Write the checked shapes into a copy of the face; returns its folder."""
+    if check.blocked:
+        raise BridgeError('blocked')
+    if not check.moved:
         raise BridgeError('unchanged')
-    if destination_root is None:
-        return None, total
-    parent = _new_folder(destination_root, f'{source.name}_{time.strftime("%Y%m%d-%H%M%S")}')
-    target = parent / source.name
-    shutil.copytree(source, target)
-    face.write(str(target / '#Win' / 'face.fpk'))
-    FaceFpk.read(str(target / '#Win' / 'face.fpk'))           # must read back
-    return target, total
+    if _digest(check.source) != check.sha256:            # rebuilt while the question was open
+        raise BridgeError('source')
+    parent = _new_folder(destination_root, f'{check.source.name}_{time.strftime("%Y%m%d-%H%M%S")}')
+    target = parent / check.source.name
+    shutil.copytree(check.source, target)
+    check.face.write(str(target / '#Win' / 'face.fpk'))
+    FaceFpk.read(str(target / '#Win' / 'face.fpk'))       # must read back
+    return target
 
 
 def show_result(parent, translate, before, after, cache, open_3d):

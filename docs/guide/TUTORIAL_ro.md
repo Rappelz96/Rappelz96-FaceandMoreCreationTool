@@ -211,3 +211,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Importă pachet de fețe din ZIP …**
 - **Lipește imaginea din clipboard (Ctrl+V)**
 - **Editează în Blender:** Blender se deschide cu fața și părul. Modelați și salvați cu Ctrl+S. Nu adăugați și nu ștergeți puncte.
+- **Editează în Blender:** Nepreluat – fața rămâne neschimbată: Lipsește un obiect sau a fost redenumit; S-au schimbat fețele sau ordinea punctelor. Fața s-a modificat între timp. Deschideți-o din nou în Blender.

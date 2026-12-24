@@ -211,3 +211,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Impordi näopakk ZIP-failist …**
 - **Kleebi pilt lõikelaualt (Ctrl+V)**
 - **Muuda Blenderis:** Blender avaneb näo ja juustega. Kujunda ja salvesta Ctrl+S. Ära lisa ega kustuta punkte.
+- **Muuda Blenderis:** Üle ei võetud – nägu jääb samaks: Objekt puudub või on ümber nimetatud; Tahke või punktide järjekorda muudeti. Nägu on vahepeal muutunud. Ava see Blenderis uuesti.

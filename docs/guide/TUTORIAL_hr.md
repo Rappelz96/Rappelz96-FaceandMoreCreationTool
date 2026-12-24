@@ -211,3 +211,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Uvezi paket lica iz ZIP-a …**
 - **Zalijepi sliku iz međuspremnika (Ctrl+V)**
 - **Uredi u Blenderu:** Blender se otvara s licem i kosom. Oblikujte i spremite s Ctrl+S. Ne dodajte i ne brišite točke.
+- **Uredi u Blenderu:** Nije preuzeto – lice ostaje isto: Objekt nedostaje ili je preimenovan; Promijenjene su plohe ili redoslijed točaka. Lice se u međuvremenu promijenilo. Otvorite ga ponovno u Blenderu.

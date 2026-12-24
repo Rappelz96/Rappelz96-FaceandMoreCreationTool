@@ -211,3 +211,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Gezichtenpakket uit ZIP importeren …**
 - **Afbeelding van klembord plakken (Ctrl+V)**
 - **Bewerken in Blender:** Blender opent met gezicht en haar. Vorm en sla op met Ctrl+S. Voeg geen punten toe en verwijder er geen.
+- **Bewerken in Blender:** Niet overgenomen – het gezicht blijft zoals het is: Een object ontbreekt of is hernoemd; Vlakken of de volgorde van de punten zijn gewijzigd. Het gezicht is intussen gewijzigd. Open het opnieuw in Blender.

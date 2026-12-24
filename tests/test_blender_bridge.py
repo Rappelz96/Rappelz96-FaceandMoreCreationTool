@@ -20,11 +20,24 @@ class Bridge(unittest.TestCase):
         new = [np.array([[0.0, 0.5, 0], [1, 0, 0]]), old[1].copy()]
         self.assertEqual(bb.weld(old, new).tolist(), [[0, 0.5, 0], [1, 0, 0], [0, 0.5, 0]])
 
+    def test_compare_levels(self):
+        state = {'faces': 'a', 'uv': 'u', 'materials': ['m'], 'modifiers': [], 'shapekeys': 0}
+        names, points, counts = ['x', 'y'], {'x': [0, 0], 'y': [0]}, {'x': 2, 'y': 1}
+        base = {'x': state, 'y': state}
+        self.assertEqual(bb.compare(names, base, base, points, counts), [])
+        now = {'x': dict(state, faces='b', uv='v')}
+        self.assertEqual(bb.compare(names, base, now, points, counts, ['Cube']),
+                         [('missing', ['y']), ('topology', ['x']), ('uv', ['x']), ('extra', ['Cube'])])
+        self.assertEqual(bb.compare(['x'], base, base, {'x': [0]}, counts), [('count', ['x'])])
+        warning = bb.Check(None, '', None, [('uv', ['x'])], 1, [])
+        self.assertFalse(warning.blocked)
+        self.assertTrue(bb.Check(None, '', None, [('topology', ['x'])], 0, []).blocked)
+
     def test_missing_result_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(bb.changed_at(tmp))
             with self.assertRaises(bb.BridgeError) as caught:
-                bb.take_back(tmp)
+                bb.inspect(tmp)
             self.assertEqual(caught.exception.args[0], 'unreadable')
 
 

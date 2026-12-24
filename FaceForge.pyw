@@ -376,6 +376,7 @@ class App:
         parent = parent or self.root
         h = ttk.Frame(parent, style='Head.TFrame', padding=(16, 5))
         h.pack(fill='x')
+        self._header = h
         logo = os.path.join(HERE, 'assets', 'logo.png')
         if os.path.exists(logo):
             try:
@@ -449,6 +450,7 @@ class App:
         self.status_lbl.pack(side='left')
         self.update_notice = ttk.Button(status_row, command=self.open_update_settings)
         self.show_update_notice(self.update_notice_version)
+        self.header(self.root)          # over the whole width, so logo and name sit at the very left
         self.sidebar_slot = ttk.Frame(self.root, style='Nav.TFrame')
         self.sidebar_slot.pack(side='left', fill='y')
         self.main_canvas = tk.Canvas(self.root, bg=C_BG, highlightthickness=0, yscrollincrement=24,
@@ -467,7 +469,6 @@ class App:
         self.root.bind('<Button-5>', self._main_mousewheel)
         self.root.bind('<Shift-Button-4>', self._main_mousewheel)
         self.root.bind('<Shift-Button-5>', self._main_mousewheel)
-        self.header(self.main_content)
         from faceforge.performance_ui import ResourceGraph
         self.resource_graph = ResourceGraph(self.main_content, self.t)
         nb = ttk.Notebook(self.main_content, style='Shell.TNotebook')
@@ -563,7 +564,8 @@ class App:
     def _resize_main_content(self, event=None):
         if not hasattr(self, 'main_canvas') or not hasattr(self, 'main_window'):
             return
-        self.apply_density(self.main_canvas.winfo_height())
+        # header and page area together: the sum does not change when the header gets tighter, so it cannot flip
+        self.apply_density(self.main_canvas.winfo_height() + self._header.winfo_height())
         width = self.main_content.winfo_reqwidth()
         if not self._main_hscrollbar_visible:
             width = max(width, self.main_canvas.winfo_width())
@@ -2462,15 +2464,25 @@ class App:
             self.root.after(1500, self.watch_blender, work, face, process, seen)
 
     def offer_blender_result(self, work, face):
+        """Every save in Blender gets an answer: refused with the reason, nothing moved, or the question to take over."""
         from faceforge import blender_bridge
         try:
-            _, moved = blender_bridge.take_back(work)
-            if not messagebox.askyesno(APP_NAME, self.t('bb_ask', n=moved), parent=self.root):
+            check = blender_bridge.inspect(work)
+            notes = ''.join(f"\n• {self.t('bb_' + code)} ({', '.join(names[:4])}{' …' if len(names) > 4 else ''})"
+                            for code, names in check.findings)
+            if check.blocked:
+                messagebox.showerror(APP_NAME, self.t('bb_blocked') + '\n' + notes, parent=self.root)
                 return
-            target, _ = blender_bridge.take_back(work, os.path.join(HERE, 'Data', 'blender', 'results'))
-        except blender_bridge.BridgeError as error:
-            if error.args[0] != 'unchanged':         # the first save, made by the script itself, changes nothing
-                messagebox.showerror(APP_NAME, self.t('bb_' + error.args[0]), parent=self.root)
+            notes = '\n\n' + self.t('bb_ignored') + notes if notes else ''
+            if not check.moved:
+                messagebox.showinfo(APP_NAME, self.t('bb_nothing') + notes, parent=self.root)
+                return
+            if not messagebox.askyesno(APP_NAME, self.t('bb_ask', n=check.moved) + notes, parent=self.root):
+                return
+            target = blender_bridge.publish(check, os.path.join(HERE, 'Data', 'blender', 'results'))
+        except (blender_bridge.BridgeError, OSError) as error:
+            code = error.args[0] if isinstance(error, blender_bridge.BridgeError) else None
+            messagebox.showerror(APP_NAME, self.t('bb_' + code) if code else str(error), parent=self.root)
             return
 
         def open_3d():

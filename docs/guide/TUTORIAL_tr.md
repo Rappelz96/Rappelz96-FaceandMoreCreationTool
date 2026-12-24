@@ -211,3 +211,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **ZIP’ten yüz paketi içe aktar …**
 - **Panodaki resmi yapıştır (Ctrl+V)**
 - **Blender’da düzenle:** Blender yüz ve saçla açılır. Biçimlendirip Ctrl+S ile kaydedin. Nokta eklemeyin veya silmeyin.
+- **Blender’da düzenle:** Aktarılmadı – yüz olduğu gibi kalıyor: Bir nesne eksik veya yeniden adlandırılmış; Yüzeyler veya noktaların sırası değişmiş. Yüz bu arada değişti. Lütfen Blender’da yeniden açın.

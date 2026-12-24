@@ -45,7 +45,6 @@ class Sidebar(ttk.Frame):
     def __init__(self, parent, translate, notebook, pages, footer='', extras=(), top=()):
         super().__init__(parent, style='Nav.TFrame', padding=(8, 14))
         self.notebook, self.pages, self.buttons = notebook, pages, {}
-        ttk.Label(self, text='Rappelz96\nFaceandMore\nCreationTool', style='NavBrand.TLabel').pack(anchor='w', padx=8, pady=(0, 14))
         for label, command in top:                 # the main action, above the pages; its text carries its own symbol
             start = ttk.Button(self, text=translate(label), style='Accent.TButton', command=command)
             start.pack(fill='x', pady=(0, 12))

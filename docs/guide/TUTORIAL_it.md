@@ -211,3 +211,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Importa pacchetto volti da ZIP …**
 - **Incolla immagine dagli appunti (Ctrl+V)**
 - **Modifica in Blender:** Blender si apre con viso e capelli. Modella e salva con Ctrl+S. Non aggiungere né eliminare vertici.
+- **Modifica in Blender:** Non riportato – il viso resta invariato: Un oggetto manca o è stato rinominato; Sono cambiate le facce o l’ordine dei vertici. Il viso è cambiato nel frattempo. Riaprilo in Blender.

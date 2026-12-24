@@ -211,3 +211,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Importar paquete de caras desde ZIP …**
 - **Pegar imagen del portapapeles (Ctrl+V)**
 - **Editar en Blender:** Blender se abre con la cara y el pelo. Modela y guarda con Ctrl+S. No añadas ni borres vértices.
+- **Editar en Blender:** No se ha aplicado: la cara queda igual: Falta un objeto o se ha renombrado; Se han cambiado las caras o el orden de los vértices. La cara ha cambiado mientras tanto. Ábrela de nuevo en Blender.

@@ -211,3 +211,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Importer ansigtspakke fra ZIP …**
 - **Indsæt billede fra udklipsholderen (Ctrl+V)**
 - **Rediger i Blender:** Blender åbner med ansigt og hår. Form og gem med Ctrl+S. Tilføj eller slet ikke punkter.
+- **Rediger i Blender:** Ikke overført – ansigtet er uændret: Et objekt mangler eller er omdøbt; Flader eller punkternes rækkefølge er ændret. Ansigtet er ændret i mellemtiden. Åbn det i Blender igen.
