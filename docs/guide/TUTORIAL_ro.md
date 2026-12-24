@@ -213,3 +213,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Editează în Blender:** Blender se deschide cu fața și părul. Modelați și salvați cu Ctrl+S. Nu adăugați și nu ștergeți puncte.
 - **Editează în Blender:** Nepreluat – fața rămâne neschimbată: Lipsește un obiect sau a fost redenumit; S-au schimbat fețele sau ordinea punctelor. Fața s-a modificat între timp. Deschideți-o din nou în Blender.
 - **+1:** Aceeași coafură și la
+- **Nu poate fi folosit ca tunsoare:** Acest filtru din Assets arată aceste fețe; faceți clic pe una pentru a vedea motivul.

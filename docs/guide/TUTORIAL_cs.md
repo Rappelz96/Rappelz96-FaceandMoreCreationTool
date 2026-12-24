@@ -213,3 +213,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Upravit v Blenderu:** Blender se otevře s obličejem a vlasy. Tvarujte a uložte Ctrl+S. Body nepřidávejte ani nemažte.
 - **Upravit v Blenderu:** Nepřevzato – obličej zůstává beze změny: Objekt chybí nebo byl přejmenován; Změněny plochy nebo pořadí bodů. Obličej se mezitím změnil. Otevřete ho v Blenderu znovu.
 - **+1:** Stejný účes také u
+- **Nelze použít jako účes:** Tento filtr v Assets zobrazí tyto obličeje; po kliknutí se ukáže důvod.

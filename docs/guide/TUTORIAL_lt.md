@@ -213,3 +213,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Taisyti programoje Blender:** Blender atsidaro su veidu ir plaukais. Formuokite ir įrašykite Ctrl+S. Taškų nepridėkite ir netrinkite.
 - **Taisyti programoje Blender:** Neperkelta – veidas lieka toks pat: Trūksta objekto arba jis pervadintas; Pakeisti paviršiai arba taškų tvarka. Veidas per tą laiką pasikeitė. Atverkite jį Blender iš naujo.
 - **+1:** Ta pati šukuosena ir
+- **Netinka kaip šukuosena:** Šis filtras skiltyje „Assets“ rodo šiuos veidus; spustelėkite veidą, kad pamatytumėte priežastį.

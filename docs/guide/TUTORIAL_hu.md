@@ -213,3 +213,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Szerkesztés Blenderben:** A Blender az arccal és hajjal nyílik meg. Formázza, majd mentse Ctrl+S-sel. Ne adjon hozzá és ne töröljön pontokat.
 - **Szerkesztés Blenderben:** Nem került átvételre – az arc változatlan: Egy objektum hiányzik vagy átnevezték; Megváltoztak a lapok vagy a pontok sorrendje. Az arc időközben megváltozott. Nyissa meg újra a Blenderben.
 - **+1:** Ugyanez a frizura itt is
+- **Frizuraként nem használható:** Az Assets ezen szűrője ezeket az arcokat mutatja; kattintson egyre az ok megtekintéséhez.

@@ -292,3 +292,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **Edit in Blender:** Blender opens with face and hair. Shape what you like and save with Ctrl+S. Rappelz96 FaceandMore CreationTool then offers to take the change over. Do not add or delete vertices.
 - **Edit in Blender:** Not taken over – the face stays as it is: An object is missing or was renamed; Faces or the order of the vertices were changed. The face has changed meanwhile. Please open it in Blender again.
 - **+1:** Same hairstyle also in
+- **Not usable as a hairstyle:** This filter in Assets lists these faces; click one to read the reason.

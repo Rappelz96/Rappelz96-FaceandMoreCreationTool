@@ -10,7 +10,8 @@ from tkinter import ttk
 
 from PIL import ImageTk
 
-from . import hair_same
+from . import hair_same, hair_why
+from .hair_studio import usable
 from . import asset_catalog as catalog
 from .editor import write_json
 
@@ -162,8 +163,8 @@ class AssetBrowser:
         ttk.Label(left, text=self.t('pm_search'), style='Panel.TLabel').pack(anchor='w', pady=(10, 0))
         ttk.Entry(left, textvariable=self.query, width=20).pack(fill='x')
         self.query.trace_add('write', self.filter_changed)
-        self.scopes = dict(zip(map(self.t, ('hair_cat_all', 'pm_favorite', 'ab_recent', 'ab_issues', 'ab_duplicates')),
-                               ('', 'favorite', 'recent', 'issues', 'duplicate')))
+        self.scopes = dict(zip(map(self.t, ('hair_cat_all', 'pm_favorite', 'ab_recent', 'ab_issues', 'ab_duplicates', 'hair_unused')),
+                               ('', 'favorite', 'recent', 'issues', 'duplicate', 'unused')))
         self.dropdown(left, 'ab_filter', self.scope, list(self.scopes))
         self.category_box = self.dropdown(left, 'pm_category', self.category, [self.t('hair_cat_all')])
         self.colour_names = {self.t('hair_cat_all'): '', **{self.t('ab_' + key): key for key in COLOURS}}
@@ -332,9 +333,11 @@ class AssetBrowser:
         order = self.orders.get(self.order.get())
         def accepts(record):
             preference = self.state.get(record['key'], {})
+            if scope == 'unused':
+                return not usable(record)
             return (not scope or (record.get(scope) if scope in ('issues', 'duplicate') else preference.get(scope)))
         records = [record for record in self.active_records() if accepts(record) and catalog.matches(
-            record, self.query.get().strip(), self.mode, self.category_names.get(self.category.get()),
+            record, self.query.get().strip(), 'face' if scope == 'unused' else self.mode, self.category_names.get(self.category.get()),
             self.colour_names.get(self.colour.get()), self.state)]
         def sort_key(record):
             if order == 'recent':
@@ -346,7 +349,7 @@ class AssetBrowser:
         if order == 'favorite':             # favourites first, both halves by ID
             found.sort(key=lambda record: not self.state.get(record['key'], {}).get('favorite'))
         self.same = {}
-        if self.mode in ('hair', 'beard') and scope not in ('issues', 'duplicate'):     # those lists show every face
+        if self.mode in ('hair', 'beard') and scope not in ('issues', 'duplicate', 'unused'):     # those lists show every face
             chosen = (self.selected['key'],) if self.selected else ()
             found, self.same = hair_same.collapse(found, self.state, keep=chosen)
         return found
@@ -460,8 +463,12 @@ class AssetBrowser:
         self.viewer_button.state(['!disabled' if record else 'disabled'])
         self.favorite_button.configure(text=('★ ' if preference.get('favorite') else '☆ ') + self.t('pm_favorite'))
         also = self.same.get(record['key']) if record else None
+        why = None
+        if record and (self.mode != 'face' or self.scopes.get(self.scope.get()) == 'unused'):
+            why = hair_why.reason(record)
         self.summary.configure(text=(f"{record['id']}\n{record['path']}" if record else '')
-                                    + (f"\n{self.t('hair_same', ids=', '.join(also))}" if also else ''))
+                                    + (f"\n{self.t('hair_same', ids=', '.join(also))}" if also else '')
+                                    + (f"\n{self.t('hair_unused')}: {self.t(why[0], **why[1])}" if why else ''))
         self.details.configure(state='normal')
         self.details.delete('1.0', 'end')
         if record:
