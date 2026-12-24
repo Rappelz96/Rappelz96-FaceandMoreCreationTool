@@ -2,8 +2,8 @@
 
 **Windows 64-bit** · PES 2021 / Football Life
 
-## New
+## New Features
 - "Shut down when done" next to Stop: after building faces the PC shuts down after a 60 second countdown that can be cancelled. Off at every start; nothing happens after Stop.
 
-## Changes
+## Improvements
 - "Batch mode" is now called "Whole team".
