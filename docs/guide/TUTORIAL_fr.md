@@ -218,6 +218,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Lier une bibliothèque de coiffures:** Les fichiers restent à leur place ; rien n’est copié.
 - **Retirer le bandeau:** Quand le programme choisit lui-même la coiffure, il la met en miroir selon la photo et laisse de côté le bandeau.
 - **Moustache seule:** En reprenant la barbe, vous pouvez aussi ne prendre que la moustache ou que la barbe du menton et des joues (seulement pour les barbes avec leurs propres pièces 3D).
+- **Préréglages (fourni):** Les modèles fournis ne contiennent que des nombres, aucune coiffure. Si l’originale manque, la plus proche de vos dossiers est choisie, ou aucune si rien ne convient. La première recherche peut prendre quelques minutes.
 - Les parties des yeux dans le modèle de cheveux sont omises lors de l’échange. Le visage garde ses propres yeux.
 - **Avant et après côte à côte:** Dans la bibliothèque de coiffures, les flèches font défiler les coiffures.
 - **Enregistrement sans perte :** À l’enregistrement d’une texture, seuls les blocs 4×4 modifiés sont recalculés ; le reste ne change pas.

@@ -218,6 +218,7 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Připojit knihovnu účesů:** Soubory zůstávají, kde jsou; nic se nekopíruje.
 - **Odstranit čelenku:** Když program vybírá účes sám, zrcadlí ho podle fotky a vynechá čelenku.
 - **Jen knír:** Při převzetí vousů lze vzít i jen knír nebo jen vousy na bradě a tvářích (jen u vousů s vlastními 3D díly).
+- **Předvolby (součást programu):** Přiložené šablony obsahují jen čísla, ne účes. Chybí-li originál, vybere se nejpodobnější z vašich složek, nebo žádný, pokud se nic nehodí. První hledání může trvat několik minut.
 - Části očí v modelu vlasů se při výměně vynechají. Obličeji zůstanou jeho vlastní oči.
 - **Před a po vedle sebe:** V knihovně účesů se mezi účesy pohybujete šipkami.
 - **Bezeztrátové ukládání:** Při uložení textury se přepočítají jen změněné bloky 4×4; zbytek zůstává beze změny.

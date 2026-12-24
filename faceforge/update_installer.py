@@ -138,6 +138,8 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/hair_swap.py',
     'faceforge/hair_swap_ui.py',
     'faceforge/hair_presets.py',
+    'faceforge/hair_templates.json',
+    'faceforge/hair_templates.py',
     'faceforge/skin_match.py',
     'faceforge/skin_match_ui.py',
     'faceforge/photo_compare.py',

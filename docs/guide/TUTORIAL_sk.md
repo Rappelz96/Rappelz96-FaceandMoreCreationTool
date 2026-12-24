@@ -218,6 +218,7 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Pripojiť knižnicu účesov:** Súbory zostávajú, kde sú; nič sa nekopíruje.
 - **Odstrániť čelenku:** Keď program vyberá účes sám, zrkadlí ho podľa fotky a vynechá čelenku.
 - **Len fúzy:** Pri prevzatí brady možno vziať aj len fúzy alebo len bradu na brade a lícach (len pri bradách s vlastnými 3D dielmi).
+- **Predvoľby (súčasť programu):** Priložené šablóny obsahujú len čísla, nie účes. Ak originál chýba, vyberie sa najpodobnejší z vašich priečinkov, alebo žiadny, ak nič nesedí. Prvé hľadanie môže trvať niekoľko minút.
 - Časti očí v modeli vlasov sa pri výmene vynechajú. Tvári zostanú jej vlastné oči.
 - **Pred a po vedľa seba:** V knižnici účesov sa medzi účesmi pohybujete šípkami.
 - **Bezstratové ukladanie:** pri ukladaní textúry sa prepočítajú iba zmenené bloky 4×4; zvyšok zostáva bez zmeny.

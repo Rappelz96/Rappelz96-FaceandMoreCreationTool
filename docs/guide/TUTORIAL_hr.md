@@ -218,6 +218,7 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Poveži biblioteku frizura:** Datoteke ostaju gdje jesu; ništa se ne kopira.
 - **Ukloni traku za kosu:** Kada program sam bira frizuru, zrcali je prema fotografiji i izostavlja traku za kosu.
 - **Samo brkovi:** Pri preuzimanju brade možete uzeti i samo brkove ili samo bradu na podbratku i obrazima (samo kod brada s vlastitim 3D dijelovima).
+- **Predlošci (uključen):** Uključeni predlošci sadrže samo brojeve, ne i frizuru. Ako original nedostaje, bira se najsličnija iz vaših mapa ili nijedna ako ništa ne odgovara. Prvo pretraživanje može potrajati nekoliko minuta.
 - Dijelovi očiju u modelu kose izostavljaju se pri zamjeni. Lice zadržava vlastite oči.
 - **Prije i poslije usporedno:** U biblioteci frizura strelicama se prelazi kroz frizure.
 - **Spremanje bez gubitaka:** Pri spremanju teksture ponovno se izračunavaju samo promijenjeni blokovi 4×4; ostalo ostaje nepromijenjeno.

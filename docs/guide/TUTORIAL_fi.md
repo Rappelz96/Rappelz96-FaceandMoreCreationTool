@@ -218,6 +218,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Liitä kampauskirjasto:** Tiedostot pysyvät paikoillaan; mitään ei kopioida.
 - **Poista otsapanta:** Kun ohjelma valitsee kampauksen itse, se peilaa sen kuvan mukaiseksi ja jättää otsapannan pois.
 - **Vain viikset:** Partaa siirrettäessä voit ottaa myös vain viikset tai vain leuka- ja poskiparran (vain parroissa, joilla on omat 3D-osat).
+- **Esiasetukset (mukana):** Mukana tulevat mallit sisältävät vain lukuja, eivät kampausta. Jos alkuperäinen puuttuu, valitaan kansioistasi samankaltaisin, tai ei mitään, jos mikään ei sovi. Ensimmäinen haku voi kestää muutaman minuutin.
 - Hiusmallissa olevat silmäosat jätetään vaihdossa pois. Kasvojen omat silmät säilyvät.
 - **Ennen ja jälkeen vierekkäin:** Kampauskirjastossa nuolinäppäimillä selataan kampauksia.
 - **Häviötön tallennus:** Tekstuuria tallennettaessa lasketaan uudelleen vain muuttuneet 4×4-lohkot; muu pysyy ennallaan.

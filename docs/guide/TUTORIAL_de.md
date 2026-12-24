@@ -297,6 +297,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Frisurenbibliothek einbinden:** Die Dateien bleiben, wo sie sind; es wird nichts kopiert.
 - **Stirnband entfernen:** Wählt das Programm die Frisur selbst, wird sie passend zum Foto gespiegelt und ohne Stirnband eingesetzt.
 - **Nur Schnurrbart:** Beim Übernehmen des Bartes lassen sich Schnurrbart oder Kinn- und Wangenbart auch einzeln wählen (nur bei Bärten mit eigenen 3D-Teilen).
+- **Vorlagen (mitgeliefert):** Mitgelieferte Vorlagen enthalten nur Zahlen, keine Frisur. Fehlt die Originalfrisur, wird die ähnlichste aus deinen Ordnern gewählt, oder keine, wenn nichts passt. Die erste Suche kann bei vielen Frisuren einige Minuten dauern.
 - Augenteile, die im Haarmodell stecken, werden beim Tausch weggelassen. Die eigenen Augen des Faces bleiben dabei erhalten.
 - **Vorher und Nachher nebeneinander:** In der Frisurenbibliothek blättern die Pfeiltasten durch die Frisuren.
 - **Verlustfreies Speichern:** Beim Speichern einer Textur werden nur die geänderten 4×4-Blöcke neu berechnet; der Rest bleibt unverändert.

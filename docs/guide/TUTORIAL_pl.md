@@ -218,6 +218,7 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Dołącz bibliotekę fryzur:** Pliki zostają na miejscu; nic nie jest kopiowane.
 - **Usuń opaskę:** Gdy program sam wybiera fryzurę, odbija ją lustrzanie zgodnie ze zdjęciem i pomija opaskę.
 - **Tylko wąsy:** Przejmując zarost, można wziąć też same wąsy albo samą brodę na podbródku i policzkach (tylko przy zaroście z własnymi elementami 3D).
+- **Szablony (w zestawie):** Dołączone szablony zawierają tylko liczby, żadnej fryzury. Gdy brakuje oryginału, wybierana jest najbardziej podobna z twoich folderów albo żadna, jeśli nic nie pasuje. Pierwsze wyszukiwanie może potrwać kilka minut.
 - Części oczu w modelu włosów są pomijane przy zamianie. Twarz zachowuje własne oczy.
 - **Przed i po obok siebie:** W bibliotece fryzur strzałki przewijają fryzury.
 - **Zapis bez strat:** przy zapisywaniu tekstury przeliczane są tylko zmienione bloki 4×4; reszta pozostaje bez zmian.

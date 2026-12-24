@@ -11,7 +11,7 @@ from PIL import Image, ImageTk
 
 from . import hair_same
 from . import asset_catalog as catalog
-from . import hair_gallery, hair_presets, hair_swap, hairmatch
+from . import hair_gallery, hair_presets, hair_swap, hair_templates, hairmatch
 from .asset_browser import HAIR_TYPES, STYLE_TYPES
 from .options import COLOURS, colour_label
 
@@ -260,6 +260,11 @@ class HairSwapWindow:
                         self.busy_state('', False)
                     else:
                         self.busy_state(self.t('hs_loading', a=done, b=total), done / total)
+                elif kind == 'template':
+                    self.template_done(*data)
+                elif kind == 'template_progress':
+                    done, total = data
+                    self.busy_state(self.t('hs_scanning', a=done, b=total), done / total)
                 elif kind == 'preview':
                     self.preview_done(*data)
                 elif kind == 'scan':
@@ -448,7 +453,12 @@ class HairSwapWindow:
         self.info.configure(text=self.t('ed_after' if self.showing_after else 'ed_before'))
 
     def refresh_presets(self, pick=None):
-        names = sorted(hair_presets.load())
+        self.shipped, numbers = {}, {}
+        for item in hair_templates.load():
+            numbers[item['kind']] = numbers.get(item['kind'], 0) + 1
+            label = f"{self.t('hair_cat_' + item['kind'])} {numbers[item['kind']]} · {self.t('hs_tpl_shipped')}"
+            self.shipped[label] = item
+        names = sorted(hair_presets.load()) + list(self.shipped)
         self.preset_box.configure(values=names)
         if pick in names:
             self.preset_box.set(pick)
@@ -459,14 +469,54 @@ class HairSwapWindow:
         if not self.ready():
             return
         try:
-            name = hair_presets.save(self.preset_name.get(), self.selected['id'], self.colour_choice(), self.beard.get())
+            options = self.options()
+            name = hair_presets.save(self.preset_name.get(), self.selected['id'], options['colour'], options['keep_beard'],
+                                     mirror=options['mirror'], no_band=options['no_band'],
+                                     beard_part=options['beard_part'])
         except hair_presets.PresetError:
             self.info.configure(text=self.t('hs_preset_bad'))
             return
         self.refresh_presets(name)
         self.info.configure(text=self.t('hs_preset_saved', n=name))
 
+    def load_template(self, template):
+        """The template's hairstyle, or the most similar one of the user's own; searched in the background."""
+        if self.busy:
+            return
+        own = self.face_dir.name
+        records = [r for r in self.records.values()
+                   if r.get('compatible') and 'hair_high.fmdl' in r.get('models', []) and r['id'] != own]
+        self.busy = True
+        self.busy_state(self.t('hs_scanning', a=0, b=max(len(records), 1)), None)
+
+        def work():
+            try:
+                found = hair_templates.find(template, records, self.ref(), self.cache / 'hair-shapes.json',
+                                            lambda done, total: self.queue.put(('template_progress', 0, done, total)))
+            except Exception:  # noqa: BLE001 (shown as "nothing found")
+                found = (None, False)
+            self.queue.put(('template', 0, template, *found))
+        threading.Thread(target=work, daemon=True).start()
+
+    def template_done(self, template, record, exact):
+        self.busy = False
+        self.busy_state('', False)
+        if record is None:
+            self.info.configure(text=self.t('hs_tpl_none'))
+            return
+        if exact or template['colour'] is None:     # the original keeps its own colour
+            self.colour.configure(values=self.colour_values + [self.t('hs_custom')])
+            self.colour.current(0)
+        else:
+            self.set_custom(template['colour'])
+        self.select(record)
+        if not exact:
+            self.info.configure(text=self.t('hs_tpl_similar', id=record['id']))
+
     def load_preset(self):
+        if self.preset_box.get() in self.shipped:
+            self.load_template(self.shipped[self.preset_box.get()])
+            return
         item = hair_presets.load().get(self.preset_box.get())
         if item is None:
             return
@@ -483,6 +533,9 @@ class HairSwapWindow:
             self.colour.configure(values=self.colour_values + [self.t('hs_custom')])
             self.colour.current(keys.index(colour or ''))
         self.beard.set(item['beard'])
+        self.mirror.set(item.get('mirror', False))
+        self.no_band.set(item.get('no_band', False))
+        self.beard_part.current((None, 'moustache', 'chin').index(item.get('beard_part')))
 
     def delete_preset(self):
         name = self.preset_box.get()

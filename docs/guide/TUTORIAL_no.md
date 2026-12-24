@@ -218,6 +218,7 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Koble til et frisyrebibliotek:** Filene blir der de er; ingenting kopieres.
 - **Fjern pannebånd:** Når programmet selv velger frisyren, speilvendes den etter bildet og pannebåndet utelates.
 - **Kun bart:** Når skjegget tas over, kan du også ta bare barten eller bare skjegget på hake og kinn (kun skjegg med egne 3D-deler).
+- **Forhåndsinnstillinger (medfølger):** Medfølgende maler inneholder bare tall, ingen frisyre. Mangler originalen, velges den mest like fra mappene dine, eller ingen hvis ingenting passer. Det første søket kan ta noen minutter.
 - Øyedeler i hårmodellen utelates ved bytte. Ansiktet beholder sine egne øyne.
 - **Før og etter side om side:** I frisyrebiblioteket blar piltastene gjennom frisyrene.
 - **Tapsfri lagring:** Når en tekstur lagres, beregnes bare de endrede 4×4-blokkene på nytt; resten forblir uendret.

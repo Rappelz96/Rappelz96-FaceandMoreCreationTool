@@ -218,6 +218,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Leagă o bibliotecă de coafuri:** Fișierele rămân unde sunt; nu se copiază nimic.
 - **Elimină banderola:** Când programul alege singur coafura, o oglindește după fotografie și omite banderola.
 - **Doar mustața:** La preluarea bărbii puteți lua și doar mustața sau doar barba de pe bărbie și obraji (doar la bărbi cu piese 3D proprii).
+- **Presetări (inclus):** Șabloanele incluse conțin doar numere, nicio coafură. Dacă lipsește originalul, se alege cea mai asemănătoare din dosarele dumneavoastră sau niciuna, dacă nimic nu se potrivește. Prima căutare poate dura câteva minute.
 - Părțile ochilor din modelul de păr sunt omise la schimb. Fața își păstrează propriii ochi.
 - **Înainte și după, alăturat:** În biblioteca de coafuri, tastele săgeți parcurg coafurile.
 - **Salvare fără pierderi:** la salvarea unei texturi se recalculează doar blocurile 4×4 modificate; restul rămâne neschimbat.

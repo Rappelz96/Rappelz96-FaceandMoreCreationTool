@@ -218,6 +218,7 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Saç modeli kitaplığı bağla:** Dosyalar yerinde kalır; hiçbir şey kopyalanmaz.
 - **Saç bandını kaldır:** Saç modelini programın kendisi seçtiğinde fotoğrafa göre aynalar ve saç bandını atlar.
 - **Yalnızca bıyık:** Sakalı alırken yalnızca bıyığı ya da yalnızca çene ve yanak sakalını da alabilirsiniz (yalnızca kendi 3D parçaları olan sakallarda).
+- **Hazır ayarlar (programla gelen):** Programla gelen şablonlar yalnızca sayı içerir, saç modeli içermez. Özgün model yoksa klasörlerinizdeki en benzeri seçilir, uygun yoksa hiçbiri. İlk arama birkaç dakika sürebilir.
 - Saç modelindeki göz parçaları değiştirirken atlanır. Yüz kendi gözlerini korur.
 - **Önce ve sonra yan yana:** Saç modeli kitaplığında ok tuşları modeller arasında gezinir.
 - **Kayıpsız kaydetme:** Bir doku kaydedilirken yalnızca değişen 4×4 bloklar yeniden hesaplanır; gerisi aynı kalır.

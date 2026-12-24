@@ -218,6 +218,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Poveži knjižnico pričesk:** Datoteke ostanejo, kjer so; nič se ne kopira.
 - **Odstrani trak za lase:** Ko program sam izbere pričesko, jo prezrcali glede na fotografijo in izpusti trak za lase.
 - **Samo brki:** Pri prevzemu brade lahko vzamete tudi samo brke ali samo brado na bradi in licih (le pri bradah z lastnimi 3D deli).
+- **Predloge (priložena):** Priložene predloge vsebujejo samo številke, ne pričeske. Če izvirnika ni, se izbere najbolj podobna iz vaših map ali nobena, če nič ne ustreza. Prvo iskanje lahko traja nekaj minut.
 - Deli oči v modelu las se pri zamenjavi izpustijo. Obraz obdrži svoje oči.
 - **Prej in potem drug ob drugem:** V knjižnici pričesk se s puščicami pomikate med pričeskami.
 - **Shranjevanje brez izgub:** pri shranjevanju teksture se znova izračunajo le spremenjeni bloki 4×4; drugo ostane nespremenjeno.

@@ -218,6 +218,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Länka ett frisyrbibliotek:** Filerna ligger kvar; inget kopieras.
 - **Ta bort pannbandet:** När programmet själv väljer frisyren speglas den efter fotot och pannbandet utelämnas.
 - **Endast mustasch:** När skägget tas över kan du även ta enbart mustaschen eller enbart skägget på haka och kinder (bara skägg med egna 3D-delar).
+- **Förinställningar (medföljer):** Medföljande mallar innehåller bara siffror, ingen frisyr. Saknas originalet väljs den mest lika från dina mappar, eller ingen om inget passar. Den första sökningen kan ta några minuter.
 - Ögondelar i hårmodellen utelämnas vid byte. Ansiktet behåller sina egna ögon.
 - **Före och efter bredvid varandra:** I frisyrbiblioteket bläddrar piltangenterna bland frisyrerna.
 - **Förlustfri sparning:** när en textur sparas beräknas bara de ändrade 4×4-blocken om; resten förblir oförändrat.

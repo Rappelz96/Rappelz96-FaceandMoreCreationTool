@@ -218,6 +218,7 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Seo soengute kogu:** Failid jäävad oma kohale; midagi ei kopeerita.
 - **Eemalda peapael:** Kui programm valib soengu ise, peegeldab ta selle foto järgi ja jätab peapaela välja.
 - **Ainult vuntsid:** Habet üle võttes saab võtta ka ainult vuntsid või ainult lõua- ja põsehabeme (ainult oma 3D-osadega habemetel).
+- **Eelseaded (kaasas):** Kaasas olevad mallid sisaldavad ainult arve, mitte soengut. Kui originaal puudub, valitakse sinu kaustadest kõige sarnasem või mitte ühtegi, kui miski ei sobi. Esimene otsing võib võtta paar minutit.
 - Juuksemudelis olevad silmaosad jäetakse vahetamisel välja. Näole jäävad tema enda silmad.
 - **Enne ja pärast kõrvuti:** Soengute kogus saab soenguid sirvida nooleklahvidega.
 - **Kadudeta salvestamine:** Tekstuuri salvestamisel arvutatakse uuesti ainult muudetud 4×4 plokid; ülejäänu jääb muutmata.

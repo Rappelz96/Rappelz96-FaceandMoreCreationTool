@@ -218,6 +218,7 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Piesaistīt frizūru bibliotēku:** Faili paliek savā vietā; nekas netiek kopēts.
 - **Noņemt galvas saiti:** Kad programma pati izvēlas frizūru, tā to spoguļo atbilstoši fotoattēlam un izlaiž galvas saiti.
 - **Tikai ūsas:** Pārņemot bārdu, var paņemt tikai ūsas vai tikai zoda un vaigu bārdu (tikai bārdām ar savām 3D daļām).
+- **Sagataves (iekļauts):** Iekļautajās veidnēs ir tikai skaitļi, nevis frizūra. Ja oriģināla nav, no jūsu mapēm izvēlas līdzīgāko vai nevienu, ja nekas neder. Pirmā meklēšana var aizņemt dažas minūtes.
 - Matu modelī esošās acu daļas nomaiņā tiek izlaistas. Seja saglabā savas acis.
 - **Pirms un pēc blakus:** Frizūru bibliotēkā ar bulttaustiņiem var pārlūkot frizūras.
 - **Saglabāšana bez zudumiem:** saglabājot tekstūru, no jauna tiek aprēķināti tikai mainītie 4×4 bloki; pārējais paliek nemainīgs.

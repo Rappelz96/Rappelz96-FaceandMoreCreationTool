@@ -297,6 +297,7 @@ Please report feedback and bugs as an issue on GitHub.
 - **Link a hairstyle library:** The files stay where they are; nothing is copied.
 - **Remove headband:** When the program chooses the hairstyle itself, it mirrors it to match the photo and leaves out a headband.
 - **Moustache only:** When taking the beard you can also take only the moustache or only the chin and cheek beard (only for beards with their own 3D parts).
+- **Presets (included):** Included templates hold numbers only, no hairstyle. If you lack the original, the most similar one from your folders is chosen, or none if nothing fits. The first search can take a few minutes with many hairstyles.
 - Eye parts inside a hair model are left out when swapping. The face keeps its own eyes.
 - **Before and after side by side:** In the hairstyle library the arrow keys step through the styles.
 - **Lossless saving:** Saving a texture recomputes only the changed 4×4 blocks; the rest stays unchanged.

@@ -68,13 +68,15 @@ def load(path=None):
     for name, item in raw.items():
         try:
             out[str(name)] = _entry(item['donor'], item.get('colour'), item.get('beard', False),
-                                    item.get('beard_colour'), item.get('adjust'), item.get('move'))
+                                    item.get('beard_colour'), item.get('adjust'), item.get('move'),
+                                    item.get('mirror', False), item.get('no_band', False), item.get('beard_part'))
         except (KeyError, TypeError, PresetError, AttributeError):
             continue
     return out
 
 
-def _entry(donor, colour, beard, beard_colour=None, adjust=None, move=None):
+def _entry(donor, colour, beard, beard_colour=None, adjust=None, move=None, mirror=False, no_band=False,
+           beard_part=None):
     """The stored form; the studio's extra choices are only written when they are used."""
     from .hair_studio import clean_adjust, clean_move
     entry = {'donor': str(donor), 'colour': clean_colour(colour), 'beard': bool(beard)}
@@ -84,6 +86,12 @@ def _entry(donor, colour, beard, beard_colour=None, adjust=None, move=None):
         entry['adjust'] = clean_adjust(adjust)
     if clean_move(move) is not None:
         entry['move'] = clean_move(move)
+    if mirror:
+        entry['mirror'] = True
+    if no_band:
+        entry['no_band'] = True
+    if beard_part in ('moustache', 'chin'):
+        entry['beard_part'] = beard_part
     return entry
 
 
@@ -94,7 +102,8 @@ def _write(items, path):
     os.replace(temp, path)
 
 
-def save(name, donor, colour=None, beard=False, path=None, beard_colour=None, adjust=None, move=None):
+def save(name, donor, colour=None, beard=False, path=None, beard_colour=None, adjust=None, move=None,
+         mirror=False, no_band=False, beard_part=None):
     """Store (or replace) a preset.  Returns the cleaned name."""
     name = clean_name(name)
     if not name:
@@ -103,7 +112,7 @@ def save(name, donor, colour=None, beard=False, path=None, beard_colour=None, ad
         raise PresetError('donor')
     path = Path(path or default_path())
     items = load(path)
-    items[name] = _entry(donor, colour, beard, beard_colour, adjust, move)
+    items[name] = _entry(donor, colour, beard, beard_colour, adjust, move, mirror, no_band, beard_part)
     _write(items, path)
     return name
 
