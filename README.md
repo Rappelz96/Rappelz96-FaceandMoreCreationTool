@@ -2,6 +2,11 @@
 
 Version **0.83.1** (Stable Release) · Windows 64-bit · PES 2021 / Football Life
 
+## Neu in V 0.91.0
+
+- Face-Pack aus ZIP importieren, Fotos suchen und mit Strg+V einfügen, „In Blender bearbeiten“
+- Lernende Zeitschätzung, schnelleres Einlesen der Bibliothek, voller Programmname
+
 ## Neu in V 0.90.0
 
 - 1-Klick-Face oben in der linken Leiste, aufgeräumte Fotoleiste, maximierter Start
