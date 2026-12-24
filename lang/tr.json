@@ -942,6 +942,7 @@
   "tex_uv_ok": "Tüm UV alanları dokunun içinde.",
   "tex_uv_out": "Doku dışında: {total} üçgenden {n} tanesi",
   "tex_uv_none": "Bu doku için bilinen bir UV eşlemesi yok.",
+  "lay_missing": "{n} hatırlanan katman eksik: resim dosyası bulunamadı.",
   "tex_note": "Kanallar yorumlanmadan ham R/G/B/A olarak gösterilir. İçe aktarma yalnızca kopyaya ve yalnızca aynı boyutta yazar. Oyunda doğrulanmadı.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

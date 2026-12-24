@@ -25,4 +25,6 @@ models/*.tflite
 /update-backup-*/
 /Data/editor-profiles.json
 /Data/Projects/
+/Data/layer-memory.json
+/Data/layer-text/
 /.faceforge-update/

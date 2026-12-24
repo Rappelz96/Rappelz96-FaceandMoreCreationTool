@@ -942,6 +942,7 @@
   "tex_uv_ok": "Toate zonele UV se află în textură.",
   "tex_uv_out": "În afara texturii: {n} din {total} triunghiuri",
   "tex_uv_none": "Pentru această textură nu se cunoaște nicio mapare UV.",
+  "lay_missing": "Lipsesc {n} straturi memorate: fișierul imagine nu a fost găsit.",
   "tex_note": "Canalele sunt afișate brut ca R/G/B/A, fără interpretare. Importul scrie doar într-o copie și doar la aceeași dimensiune. Neverificat în joc.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

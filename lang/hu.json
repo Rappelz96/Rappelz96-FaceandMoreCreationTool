@@ -942,6 +942,7 @@
   "tex_uv_ok": "Minden UV-terület a textúrán belül van.",
   "tex_uv_out": "A textúrán kívül: {n} háromszög a {total} közül",
   "tex_uv_none": "Ehhez a textúrához nem ismert UV-hozzárendelés.",
+  "lay_missing": "{n} megjegyzett réteg hiányzik: a képfájl nem található.",
   "tex_note": "A csatornák nyersen jelennek meg R/G/B/A-ként, értelmezés nélkül. Az import csak másolatba ír, és csak azonos méretben. Játékban nem ellenőrizve.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

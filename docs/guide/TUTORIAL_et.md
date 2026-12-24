@@ -219,3 +219,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Kadudeta salvestamine:** Tekstuuri salvestamisel arvutatakse uuesti ainult muudetud 4×4 plokid; ülejäänu jääb muutmata.
 - Enne tekstuuri salvestamist näitab programm vormingut, eraldusvõimet, faili suurust ja muudetud ala osakaalu.
 - Tekstuuristuudios näitavad UV-jooned, kus mudelid tekstuuril asuvad ja mitu kolmnurka on väljaspool.
+- Kihistuudio jätab kihid iga näo ja tekstuuri kohta meelde ja näitab neid järgmisel korral uuesti; facepack jääb muutmata.

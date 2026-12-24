@@ -219,3 +219,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Salvare fără pierderi:** la salvarea unei texturi se recalculează doar blocurile 4×4 modificate; restul rămâne neschimbat.
 - Înainte de salvarea unei texturi, programul arată formatul, rezoluția, dimensiunea fișierului și ponderea suprafeței modificate.
 - În Studioul de texturi, liniile UV arată unde se află modelele pe textură și câte triunghiuri sunt în afara ei.
+- Studioul de straturi reține straturile pentru fiecare față și textură și le arată din nou data viitoare; facepack-ul rămâne neschimbat.

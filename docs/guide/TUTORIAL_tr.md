@@ -219,3 +219,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Kayıpsız kaydetme:** Bir doku kaydedilirken yalnızca değişen 4×4 bloklar yeniden hesaplanır; gerisi aynı kalır.
 - Bir doku kaydedilmeden önce program biçimi, çözünürlüğü, dosya boyutunu ve değişen alanın oranını gösterir.
 - Doku Stüdyosunda UV çizgileri, modellerin doku üzerinde nerede olduğunu ve kaç üçgenin dışarıda kaldığını gösterir.
+- Katman Stüdyosu katmanları yüz ve doku başına hatırlar ve bir dahaki sefere yeniden gösterir; facepack değişmeden kalır.

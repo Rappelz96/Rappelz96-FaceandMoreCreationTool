@@ -614,6 +614,8 @@ T = {
         'Outside the texture: {n} of {total} triangles'),
     'tex_uv_none': ('Für diese Textur ist keine UV-Zuordnung bekannt.',
         'No UV mapping is known for this texture.'),
+    'lay_missing': ('{n} gemerkte Ebene(n) fehlen: Bilddatei nicht gefunden.',
+        '{n} remembered layer(s) missing: picture file not found.'),
     'tex_note': ('Kanäle werden roh als R/G/B/A gezeigt, ohne Deutung. Import schreibt nur in eine Kopie und nur in gleicher Größe. Im Spiel nicht geprüft.', 'Channels are shown raw as R/G/B/A, without interpretation. Import writes only into a copy and only at the same size. Not verified in game.'),
     'mini_title': ('Miniface {id}', 'Miniface {id}'),
     'mini_btn': ('Miniface …', 'Miniface …'),

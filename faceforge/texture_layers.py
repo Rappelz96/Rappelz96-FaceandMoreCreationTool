@@ -4,6 +4,7 @@ The layers are composited onto the texture's RGB only; the texture's own alpha c
 because what that channel means (mask, specular, ...) differs per texture and is not interpreted here.
 The result is written through Texture Studio's import into a copy of the face, never into the original."""
 import json
+import os
 import tempfile
 import dataclasses
 from dataclasses import asdict, dataclass
@@ -15,6 +16,8 @@ from PIL import Image
 from . import texture_studio
 
 BLENDS = ('normal', 'multiply')
+DATA = Path(__file__).resolve().parent.parent / 'Data'        # updates leave this folder alone
+MEMORY = DATA / 'layer-memory.json'
 
 
 @dataclass
@@ -160,6 +163,39 @@ def save_layers(layers, path):
 def load_layers(path):
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     return [Layer(**{k: v for k, v in item.items() if k in Layer.__dataclass_fields__}) for item in data]
+
+
+def _memory_key(face_dir, stem):
+    return os.path.normcase(str(Path(face_dir).resolve())) + '|' + stem
+
+
+def _read_memory(path):
+    try:
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def recall_layers(face_dir, stem, path=None):
+    """The layers remembered for this texture of this face folder, or None when nothing is remembered."""
+    items = _read_memory(path or MEMORY).get(_memory_key(face_dir, stem))
+    if not isinstance(items, list):
+        return None
+    fields = Layer.__dataclass_fields__
+    return [Layer(**{k: v for k, v in item.items() if k in fields})
+            for item in items if isinstance(item, dict) and 'path' in item]
+
+
+def remember_layers(face_dir, stem, layers, path=None):
+    """Keep the layers outside the face folder; an empty list is remembered too, so removed layers stay removed."""
+    path = Path(path or MEMORY)
+    data = _read_memory(path)
+    data[_memory_key(face_dir, stem)] = [asdict(layer) for layer in layers]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    scratch = path.with_suffix('.tmp')
+    scratch.write_text(json.dumps(data, indent=1), encoding='utf-8')
+    os.replace(scratch, path)
 
 
 def apply_to_copy(face_dir, stem, layers, destination, alpha_follows=False, confirm=None):

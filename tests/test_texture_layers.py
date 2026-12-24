@@ -58,5 +58,27 @@ class ApplyTests(unittest.TestCase):
             self.assertGreater(image.getpixel((w // 2, h // 2))[0], 200)
 
 
+class LayerMemoryTests(unittest.TestCase):
+    def test_layers_are_kept_per_face_folder_and_texture(self):
+        with tempfile.TemporaryDirectory() as folder:
+            memory, face = Path(folder) / 'Data' / 'memory.json', Path(folder) / 'face'
+            face.mkdir()
+            self.assertIsNone(tl.recall_layers(face, 'face_bsm_alp', memory))
+            layer = tl.Layer('scar.png', x=0.3, scale=2.0, flip=True)
+            tl.remember_layers(face, 'face_bsm_alp', [layer], memory)
+            self.assertEqual(tl.recall_layers(face, 'face_bsm_alp', memory), [layer])
+            self.assertIsNone(tl.recall_layers(face, 'face_nrm', memory))
+            self.assertIsNone(tl.recall_layers(Path(folder) / 'other', 'face_bsm_alp', memory))
+            tl.remember_layers(face, 'face_bsm_alp', [], memory)
+            self.assertEqual(tl.recall_layers(face, 'face_bsm_alp', memory), [])
+            self.assertEqual(list(face.iterdir()), [])
+
+    def test_a_damaged_memory_file_is_ignored(self):
+        with tempfile.TemporaryDirectory() as folder:
+            memory = Path(folder) / 'memory.json'
+            memory.write_text('{broken', encoding='utf-8')
+            self.assertIsNone(tl.recall_layers(folder, 'face_bsm_alp', memory))
+
+
 if __name__ == '__main__':
     unittest.main()

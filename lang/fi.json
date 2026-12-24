@@ -942,6 +942,7 @@
   "tex_uv_ok": "Kaikki UV-alueet ovat tekstuurin sisällä.",
   "tex_uv_out": "Tekstuurin ulkopuolella: {n}/{total} kolmiota",
   "tex_uv_none": "Tälle tekstuurille ei tunneta UV-kohdistusta.",
+  "lay_missing": "{n} muistettua tasoa puuttuu: kuvatiedostoa ei löytynyt.",
   "tex_note": "Kanavat näytetään raakoina R/G/B/A ilman tulkintaa. Tuonti kirjoittaa vain kopioon ja vain samassa koossa. Ei vahvistettu pelissä.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

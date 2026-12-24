@@ -219,3 +219,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Verliesvrij opslaan:** bij het opslaan van een textuur worden alleen de gewijzigde 4×4-blokken opnieuw berekend; de rest blijft ongewijzigd.
 - Voordat een textuur wordt opgeslagen, toont het programma formaat, resolutie, bestandsgrootte en het aandeel gewijzigd gebied.
 - In de Textuurstudio tonen de UV-lijnen waar de modellen op de textuur liggen en hoeveel driehoeken erbuiten vallen.
+- De Lagenstudio onthoudt de lagen per gezicht en textuur en toont ze de volgende keer weer; het facepack blijft ongewijzigd.

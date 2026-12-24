@@ -942,6 +942,7 @@
   "tex_uv_ok": "Všetky UV plochy ležia v textúre.",
   "tex_uv_out": "Mimo textúry: {n} z {total} trojuholníkov",
   "tex_uv_none": "Pre túto textúru nie je známe UV mapovanie.",
+  "lay_missing": "Chýba {n} zapamätaných vrstiev: súbor obrázka sa nenašiel.",
   "tex_note": "Kanály sa zobrazujú surovo ako R/G/B/A, bez výkladu. Import zapisuje len do kópie a len v rovnakej veľkosti. V hre neoverené.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

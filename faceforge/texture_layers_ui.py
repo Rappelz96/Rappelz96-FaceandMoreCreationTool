@@ -1,4 +1,5 @@
 """Layer Studio window: PNG layers (tattoos, scars) over a face texture, live preview, applied into a copy."""
+import dataclasses
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
@@ -23,6 +24,7 @@ class LayerStudio:
         self.textures = [s for s, _p in ts.list_textures(self.face_dir)]
         self.layers, self.images = [], {}
         self.history = tl.History()
+        self.stem, self.kept, self.keep_job = None, [], None      # texture shown, last remembered state
         self.on_preview, self.preview_job, self.head, self.shown_live = on_preview, None, None, False
         from .ui_style import scroll_column
         side = ttk.Frame(scroll_column(self.win, side='left', fill='y'), padding=8)
@@ -31,7 +33,7 @@ class LayerStudio:
         if self.textures:
             self.texture.current(self.textures.index('face_bsm_alp') if 'face_bsm_alp' in self.textures else 0)
         self.texture.pack(fill='x')
-        self.texture.bind('<<ComboboxSelected>>', lambda _e: self.load_base())
+        self.texture.bind('<<ComboboxSelected>>', lambda _e: self.switch_texture())
         self.listbox = tk.Listbox(side, width=30, height=7, exportselection=False)
         self.listbox.pack(fill='x', pady=4)
         self.listbox.bind('<<ListboxSelect>>', lambda _e: self.load_controls())
@@ -114,7 +116,49 @@ class LayerStudio:
         self.info.configure(text=uv_map.texture_info(ftex))
         self.base = self.base_full.copy()
         self.base.thumbnail((self.SIZE, self.SIZE))
+        self.recall(stem)
         self.refresh()
+
+    def switch_texture(self):
+        self.keep()                                      # what was changed on the texture we leave
+        self.load_base()
+
+    def recall(self, stem):
+        """Bring back the layers of this texture. Without a memory the current layers stay, as before, and are
+        only remembered for this texture once they are changed."""
+        self.stem, missing = stem, 0
+        layers = tl.recall_layers(self.face_dir, stem)
+        if layers is not None:
+            found = []
+            for layer in layers:
+                try:
+                    if layer.path not in self.images:
+                        self.images[layer.path] = tl.load_png(layer.path)
+                    found.append(layer)
+                except Exception:  # noqa: BLE001 - the picture was moved or deleted
+                    missing += 1
+            self.layers, self.history = found, tl.History(found)
+            self.listbox.delete(0, 'end')
+            for layer in found:
+                self.listbox.insert('end', Path(layer.path).name)
+            if found:
+                self.listbox.selection_set('end')
+                self.load_controls()
+        self.kept = [dataclasses.replace(layer) for layer in self.layers]
+        if missing:
+            self.info.configure(text=self.info.cget('text') + '\n' + self.t('lay_missing', n=missing))
+
+    def keep(self):
+        if self.keep_job:
+            self.win.after_cancel(self.keep_job)
+            self.keep_job = None
+        if self.stem is None or self.layers == self.kept:
+            return
+        try:
+            tl.remember_layers(self.face_dir, self.stem, self.layers)
+            self.kept = [dataclasses.replace(layer) for layer in self.layers]
+        except OSError as error:
+            self.info.configure(text=str(error))
 
     def selected(self):
         sel = self.listbox.curselection()
@@ -122,7 +166,7 @@ class LayerStudio:
 
     def add_text(self):
         text = simpledialog.askstring(self.t('lay_title'), self.t('lay_text_ask'), parent=self.win)
-        path = tl.text_png(text or '', Path(__file__).resolve().parent.parent / 'cache' / 'text_layers')
+        path = tl.text_png(text or '', tl.DATA / 'layer-text')
         if path:
             self.add(path)
             if self.layers and self.layers[-1].path == path:
@@ -248,6 +292,9 @@ class LayerStudio:
     def refresh(self):
         if not self.base:
             return
+        if self.keep_job:                                # written shortly after the last change, not on every drag step
+            self.win.after_cancel(self.keep_job)
+        self.keep_job = self.win.after(500, self.keep)
         shown = tl.render(self.base, self.layers, self.images)
         self.photo = ImageTk.PhotoImage(ts.channel_image(shown, 'rgba' if self.show_alpha.get() else 'rgb'), master=self.win)
         self.view.configure(width=shown.width, height=shown.height)
@@ -292,6 +339,7 @@ class LayerStudio:
             self.on_preview(self.texture.get(), tl.render(self.base_full, self.layers, images))
 
     def close(self):
+        self.keep()
         if self.preview_job:
             self.win.after_cancel(self.preview_job)
         if self.on_preview and self.shown_live:

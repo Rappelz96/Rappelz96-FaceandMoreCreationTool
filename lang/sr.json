@@ -942,6 +942,7 @@
   "tex_uv_ok": "Све UV површине су унутар текстуре.",
   "tex_uv_out": "Ван текстуре: {n} од {total} троуглова",
   "tex_uv_none": "За ову текстуру UV мапирање није познато.",
+  "lay_missing": "Недостаје {n} запамћених слојева: датотека слике није пронађена.",
   "tex_note": "Kanali se prikazuju sirovo kao R/G/B/A, bez tumačenja. Uvoz piše samo u kopiju i samo iste veličine. Nije provjereno u igri.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

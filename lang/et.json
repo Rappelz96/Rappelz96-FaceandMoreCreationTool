@@ -942,6 +942,7 @@
   "tex_uv_ok": "Kõik UV-alad on tekstuuri sees.",
   "tex_uv_out": "Tekstuurist väljas: {n} kolmnurka {total}-st",
   "tex_uv_none": "Selle tekstuuri UV-seos pole teada.",
+  "lay_missing": "{n} meelde jäetud kihti puudub: pildifaili ei leitud.",
   "tex_note": "Kanaleid näidatakse toorelt kui R/G/B/A, ilma tõlgendamata. Import kirjutab ainult koopiasse ja ainult sama suurusega. Mängus kontrollimata.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -942,6 +942,7 @@
   "tex_uv_ok": "Visi UV apgabali atrodas tekstūrā.",
   "tex_uv_out": "Ārpus tekstūras: {n} no {total} trīsstūriem",
   "tex_uv_none": "Šai tekstūrai UV piesaiste nav zināma.",
+  "lay_missing": "Trūkst {n} atcerēto slāņu: attēla fails nav atrasts.",
   "tex_note": "Kanāli tiek rādīti neapstrādāti kā R/G/B/A, bez skaidrojuma. Imports raksta tikai kopijā un tikai tāda paša izmēra. Spēlē nepārbaudīts.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -219,3 +219,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Tabsfri lagring:** Når en tekstur gemmes, beregnes kun de ændrede 4×4-blokke igen; resten forbliver uændret.
 - Før en tekstur gemmes, viser programmet format, opløsning, filstørrelse og andelen af ændret område.
 - I teksturstudiet viser UV-linjerne, hvor modellerne ligger på teksturen, og hvor mange trekanter der ligger udenfor.
+- Lagstudiet husker lagene pr. ansigt og tekstur og viser dem igen næste gang; facepacken forbliver uændret.

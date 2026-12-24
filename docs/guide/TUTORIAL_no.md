@@ -219,3 +219,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Tapsfri lagring:** Når en tekstur lagres, beregnes bare de endrede 4×4-blokkene på nytt; resten forblir uendret.
 - Før en tekstur lagres, viser programmet format, oppløsning, filstørrelse og andelen endret område.
 - I teksturstudioet viser UV-linjene hvor modellene ligger på teksturen, og hvor mange trekanter som ligger utenfor.
+- Lagstudioet husker lagene per ansikt og tekstur og viser dem igjen neste gang; facepacken forblir uendret.

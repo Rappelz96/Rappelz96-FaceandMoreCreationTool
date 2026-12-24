@@ -219,3 +219,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Įrašymas be nuostolių:** įrašant tekstūrą iš naujo apskaičiuojami tik pakeisti 4×4 blokai; visa kita lieka nepakeista.
 - Prieš įrašant tekstūrą programa parodo formatą, skiriamąją gebą, failo dydį ir pakeisto ploto dalį.
 - Tekstūrų studijoje UV linijos rodo, kur modeliai yra tekstūroje ir kiek trikampių yra už jos ribų.
+- Sluoksnių studija įsimena sluoksnius pagal veidą ir tekstūrą ir kitą kartą juos vėl parodo; facepack lieka nepakeistas.

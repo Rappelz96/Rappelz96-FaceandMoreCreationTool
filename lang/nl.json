@@ -942,6 +942,7 @@
   "tex_uv_ok": "Alle UV-vlakken liggen binnen de textuur.",
   "tex_uv_out": "Buiten de textuur: {n} van {total} driehoeken",
   "tex_uv_none": "Voor deze textuur is geen UV-koppeling bekend.",
+  "lay_missing": "{n} onthouden laag/lagen ontbreken: afbeeldingsbestand niet gevonden.",
   "tex_note": "Kanalen worden ruw getoond als R/G/B/A, zonder interpretatie. Import schrijft alleen naar een kopie en alleen bij dezelfde grootte. Niet in het spel gecontroleerd.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

@@ -942,6 +942,7 @@
   "tex_uv_ok": "Sva UV područja leže unutar teksture.",
   "tex_uv_out": "Izvan teksture: {n} od {total} trokuta",
   "tex_uv_none": "Za ovu teksturu nije poznato UV mapiranje.",
+  "lay_missing": "Nedostaje {n} zapamćenih slojeva: slikovna datoteka nije pronađena.",
   "tex_note": "Kanali se prikazuju sirovo kao R/G/B/A, bez tumačenja. Uvoz piše samo u kopiju i samo iste veličine. Nije provjereno u igri.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

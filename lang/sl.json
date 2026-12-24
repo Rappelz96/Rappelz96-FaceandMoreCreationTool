@@ -942,6 +942,7 @@
   "tex_uv_ok": "Vsa UV območja so znotraj teksture.",
   "tex_uv_out": "Zunaj teksture: {n} od {total} trikotnikov",
   "tex_uv_none": "Za to teksturo UV preslikava ni znana.",
+  "lay_missing": "Manjka {n} zapomnjenih plasti: slikovne datoteke ni mogoče najti.",
   "tex_note": "Kanali so prikazani surovo kot R/G/B/A, brez razlage. Uvoz piše samo v kopijo in samo v enaki velikosti. V igri ni preverjeno.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

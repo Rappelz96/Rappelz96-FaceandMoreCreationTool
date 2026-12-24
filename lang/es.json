@@ -942,6 +942,7 @@
   "tex_uv_ok": "Todas las zonas UV están dentro de la textura.",
   "tex_uv_out": "Fuera de la textura: {n} de {total} triángulos",
   "tex_uv_none": "No se conoce ninguna asignación UV para esta textura.",
+  "lay_missing": "Faltan {n} capa(s) recordadas: no se encontró el archivo de imagen.",
   "tex_note": "Los canales se muestran en bruto como R/G/B/A, sin interpretar. La importación solo escribe en una copia y solo con el mismo tamaño. No verificado en el juego.",
   "mini_title": "Miniface {id}",
   "mini_btn": "Miniface …",

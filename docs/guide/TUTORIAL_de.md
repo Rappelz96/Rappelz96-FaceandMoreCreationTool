@@ -298,3 +298,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Verlustfreies Speichern:** Beim Speichern einer Textur werden nur die geänderten 4×4-Blöcke neu berechnet; der Rest bleibt unverändert.
 - Vor dem Speichern einer Textur zeigt das Programm Format, Auflösung, Dateigröße und den Anteil der geänderten Fläche.
 - Im Textur-Studio zeigen die UV-Linien, wo die Modelle auf der Textur liegen, und wie viele Dreiecke außerhalb liegen.
+- Das Ebenen-Studio merkt sich die Ebenen je Face und Textur und zeigt sie beim nächsten Öffnen wieder; das Facepack bleibt unverändert.

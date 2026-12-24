@@ -219,3 +219,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Gravação sem perdas:** ao guardar uma textura só são recalculados os blocos 4×4 alterados; o resto fica inalterado.
 - Antes de guardar uma textura, o programa mostra o formato, a resolução, o tamanho do ficheiro e a parte da área alterada.
 - No Estúdio de texturas, as linhas UV mostram onde os modelos ficam na textura e quantos triângulos ficam de fora.
+- O Estúdio de camadas memoriza as camadas por face e textura e mostra-as novamente da próxima vez; o facepack fica inalterado.
