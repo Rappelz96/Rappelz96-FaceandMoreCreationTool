@@ -201,3 +201,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Kortsud / vanus** / ka reljeefina (kontrolli mängus)
 - **Peegelda soeng** / Mirror hairstyle
 - **Kustuta eelvaated** / Delete preview pictures
+- **Pipett: nahatoon pildilt …** / Pick skin colour from picture …

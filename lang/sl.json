@@ -427,6 +427,8 @@
   "hair_cat_none": "brez",
   "hair_cat_suggested": "Slog (predlog)",
   "view_photo_beside": "Fotografija ob strani",
+  "sm_pick": "Kapalka: ton kože s slike …",
+  "sm_pick_hint": "Kliknite na kožo",
   "perf_storage": "Predpomnilnik: predogledi {previews} · modeli {models} · kazala {other}",
   "perf_clear_previews": "Izbriši predoglede",
   "hs_mirror": "Zrcali pričesko",

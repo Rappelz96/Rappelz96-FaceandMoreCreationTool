@@ -427,6 +427,8 @@
   "hair_cat_none": "nav",
   "hair_cat_suggested": "Stils (ieteikums)",
   "view_photo_beside": "Foto blakus",
+  "sm_pick": "Pipete: ādas tonis no attēla …",
+  "sm_pick_hint": "Noklikšķiniet uz ādas",
   "perf_storage": "Kešatmiņa: priekšskatījumi {previews} · modeļi {models} · rādītāji {other}",
   "perf_clear_previews": "Dzēst priekšskatījumus",
   "hs_mirror": "Spoguļot frizūru",

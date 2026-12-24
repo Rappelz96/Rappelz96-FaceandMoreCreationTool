@@ -202,3 +202,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Vrásky / stárnutí** / také jako reliéf (ověřit ve hře)
 - **Zrcadlit účes** / Mirror hairstyle
 - **Smazat náhledy** / Delete preview pictures
+- **Kapátko: tón z obrázku …** / Pick skin colour from picture …

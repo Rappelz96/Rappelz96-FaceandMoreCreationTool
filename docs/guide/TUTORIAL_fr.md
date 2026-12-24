@@ -201,3 +201,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Rides / âge** / aussi en relief (à vérifier en jeu)
 - **Inverser la coiffure** / Mirror hairstyle
 - **Supprimer les aperçus** / Delete preview pictures
+- **Pipette : teint depuis une image …** / Pick skin colour from picture …

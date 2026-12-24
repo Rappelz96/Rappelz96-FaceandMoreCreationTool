@@ -201,3 +201,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Arrugas / edad** / también como relieve (comprobar en el juego)
 - **Reflejar peinado** / Mirror hairstyle
 - **Borrar vistas previas** / Delete preview pictures
+- **Cuentagotas: tono de una imagen …** / Pick skin colour from picture …

@@ -201,3 +201,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Bore / starenje** / i kao reljef (provjeriti u igri)
 - **Zrcali frizuru** / Mirror hairstyle
 - **Izbriši preglede** / Delete preview pictures
+- **Kapaljka: ton kože sa slike …** / Pick skin colour from picture …

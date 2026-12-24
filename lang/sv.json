@@ -427,6 +427,8 @@
   "hair_cat_none": "ingen",
   "hair_cat_suggested": "Stil (förslag)",
   "view_photo_beside": "Foto bredvid",
+  "sm_pick": "Pipett: hudton från bild …",
+  "sm_pick_hint": "Klicka på en hudyta",
   "perf_storage": "Cache: förhandsvisningar {previews} · modeller {models} · index {other}",
   "perf_clear_previews": "Radera förhandsvisningar",
   "hs_mirror": "Spegla frisyren",

@@ -201,3 +201,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Rypyt / ikä** / myös kohokuviona (tarkista pelissä)
 - **Peilaa kampaus** / Mirror hairstyle
 - **Poista esikatselut** / Delete preview pictures
+- **Pipetti: ihonsävy kuvasta …** / Pick skin colour from picture …

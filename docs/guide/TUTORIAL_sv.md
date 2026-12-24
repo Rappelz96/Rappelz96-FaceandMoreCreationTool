@@ -201,3 +201,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Rynkor / ålder** / även som relief (kontrollera i spelet)
 - **Spegla frisyren** / Mirror hairstyle
 - **Radera förhandsvisningar** / Delete preview pictures
+- **Pipett: hudton från bild …** / Pick skin colour from picture …

@@ -280,3 +280,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Falten / Alterung** / auch als Relief (im Spiel prüfen)
 - **Frisur spiegeln** / Mirror hairstyle
 - **Vorschaubilder löschen** / Delete preview pictures
+- **Pipette: Hautton aus Bild …** / Pick skin colour from picture …

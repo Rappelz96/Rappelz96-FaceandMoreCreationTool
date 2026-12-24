@@ -97,6 +97,8 @@
   "cam_light_height": "Lyshøjde (°)",
   "cam_photo": "Foto i hjørnet",
   "view_photo_beside": "Foto ved siden af",
+  "sm_pick": "Pipette: hudtone fra billede …",
+  "sm_pick_hint": "Klik på et stykke hud",
   "perf_storage": "Cache: forhåndsvisninger {previews} · modeller {models} · indekser {other}",
   "perf_clear_previews": "Slet forhåndsvisninger",
   "hs_mirror": "Spejlvend frisure",

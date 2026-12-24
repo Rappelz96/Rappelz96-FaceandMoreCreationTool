@@ -427,6 +427,8 @@
   "hair_cat_none": "žiadna",
   "hair_cat_suggested": "Štýl (návrh)",
   "view_photo_beside": "Fotka vedľa",
+  "sm_pick": "Kvapkadlo: tón z obrázka …",
+  "sm_pick_hint": "Kliknite na miesto na koži",
   "perf_storage": "Vyrovnávacia pamäť: náhľady {previews} · modely {models} · indexy {other}",
   "perf_clear_previews": "Vymazať náhľady",
   "hs_mirror": "Zrkadliť účes",

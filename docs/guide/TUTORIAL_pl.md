@@ -201,3 +201,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Zmarszczki / wiek** / także jako relief (sprawdź w grze)
 - **Odbij fryzurę** / Mirror hairstyle
 - **Usuń podglądy** / Delete preview pictures
+- **Pipeta: odcień skóry z obrazu …** / Pick skin colour from picture …

@@ -201,3 +201,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Ráncok / öregedés** / domborzatként is (játékban ellenőrizni)
 - **Frizura tükrözése** / Mirror hairstyle
 - **Előnézetek törlése** / Delete preview pictures
+- **Pipetta: bőrtónus képről …** / Pick skin colour from picture …

@@ -201,3 +201,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Rugas / idade** / também como relevo (verificar no jogo)
 - **Espelhar penteado** / Mirror hairstyle
 - **Apagar pré-visualizações** / Delete preview pictures
+- **Conta-gotas: tom de uma imagem …** / Pick skin colour from picture …

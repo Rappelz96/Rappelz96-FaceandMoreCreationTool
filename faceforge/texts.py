@@ -173,6 +173,8 @@ T = {
     'cam_light_side': ('Licht seitlich (°)', 'Light sideways (°)'),
     'cam_light_height': ('Lichthöhe (°)', 'Light height (°)'),
     'cam_photo': ('Foto in der Ecke', 'Photo in the corner'),
+    'sm_pick': ('Pipette: Hautton aus Bild …', 'Pick skin colour from picture …'),
+    'sm_pick_hint': ('Auf eine Hautstelle klicken', 'Click a patch of skin'),
     'perf_storage': ('Zwischenspeicher: Vorschaubilder {previews} · Modelle {models} · Verzeichnisse {other}', 'Cache: preview pictures {previews} · models {models} · indexes {other}'),
     'perf_clear_previews': ('Vorschaubilder löschen', 'Delete preview pictures'),
     'hs_mirror': ('Frisur spiegeln', 'Mirror hairstyle'),

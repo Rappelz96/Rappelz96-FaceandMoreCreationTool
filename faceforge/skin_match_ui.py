@@ -5,12 +5,21 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+import numpy as np
 from PIL import ImageTk
 
 from . import asset_catalog as catalog
 from . import hairmatch, skin_match
 
 SIZE = 360
+
+
+def colour_at(image, x, y, radius=4):
+    """Median (R, G, B) of the pixels around (x, y): one click is not thrown off by a pore or a highlight."""
+    x, y = min(max(int(x), 0), image.width - 1), min(max(int(y), 0), image.height - 1)
+    box = image.convert('RGB').crop((max(0, x - radius), max(0, y - radius),
+                                     min(image.width, x + radius + 1), min(image.height, y + radius + 1)))
+    return tuple(float(c) for c in np.median(np.asarray(box).reshape(-1, 3), axis=0))
 
 
 class SkinMatchWindow:
@@ -25,9 +34,10 @@ class SkinMatchWindow:
         side = ttk.Frame(self.win, padding=8)
         side.pack(side='left', fill='y')
         self.vars = {}
+        self.photo_check = None
         from . import photo_compare
         self.photo_rgb = None
-        photo = photo_compare.photo_of(self.face_dir)
+        photo = self.photo_path = photo_compare.photo_of(self.face_dir)
         if photo is not None:
             self.photo_rgb = photo_compare.photo_skin(photo)
         for step in skin_match.STEPS:
@@ -35,8 +45,16 @@ class SkinMatchWindow:
             check = ttk.Checkbutton(side, text=self.t('sm_' + step), variable=self.vars[step],
                                     command=self.steps_changed)
             check.pack(anchor='w', pady=2)
-            if step == 'photo' and self.photo_rgb is None:
-                check.configure(state='disabled')
+            if step == 'photo':
+                self.photo_check = check
+                if self.photo_rgb is None:
+                    check.configure(state='disabled')
+        picking = ttk.Frame(side)
+        picking.pack(fill='x', pady=(2, 0))
+        ttk.Button(picking, text=self.t('sm_pick'), command=self.open_picker).pack(side='left')
+        self.swatch = tk.Label(picking, width=4, relief='solid', borderwidth=1)
+        if self.photo_rgb is not None:
+            self.show_swatch()
         heading = ttk.Label(side, text=self.t('sm_wrinkles') + ': 0')
         heading.pack(anchor='w', pady=(8, 0))
         self.age = tk.DoubleVar(value=0)
@@ -58,6 +76,44 @@ class SkinMatchWindow:
         self.view.pack(side='left', padx=8, pady=8)
         from .window_memory import remember
         remember(self.win, 'skin_match', size=False)
+
+    def show_swatch(self):
+        self.swatch.configure(background='#%02x%02x%02x' % tuple(int(round(c)) for c in self.photo_rgb))
+        self.swatch.pack(side='left', padx=8, fill='y')
+
+    def pick(self, image, x, y):
+        """Take the skin colour around pixel (x, y) of `image` as the target of the photo step."""
+        self.photo_rgb = colour_at(image, x, y)
+        self.photo_check.configure(state='normal')
+        self.vars['photo'].set(True)
+        self.show_swatch()
+        self.steps_changed()
+
+    def open_picker(self):
+        from .photo_compare import load_photo
+        path = filedialog.askopenfilename(parent=self.win, title=self.t('sm_pick_hint'),
+                                          initialdir=str(Path(self.photo_path).parent) if self.photo_path else None,
+                                          initialfile=Path(self.photo_path).name if self.photo_path else None,
+                                          filetypes=[('PNG / JPG', '*.png *.jpg *.jpeg *.webp *.bmp')])
+        if not path:
+            return
+        try:
+            image = load_photo(path).convert('RGB')
+        except (OSError, ValueError) as error:
+            self.info.configure(text=self.t('sm_problem', e=str(error)))
+            return
+        image.thumbnail((640, 640))
+        top = tk.Toplevel(self.win)
+        top.title(self.t('sm_pick_hint'))
+        top.transient(self.win)
+        top.picture = ImageTk.PhotoImage(image, master=top)
+        view = tk.Label(top, image=top.picture, borderwidth=0, cursor='crosshair')
+        view.pack()
+
+        def clicked(event):
+            self.pick(image, event.x, event.y)
+            top.destroy()
+        view.bind('<ButtonPress-1>', clicked)
 
     def steps(self):
         return tuple(step for step in skin_match.STEPS if self.vars[step].get())

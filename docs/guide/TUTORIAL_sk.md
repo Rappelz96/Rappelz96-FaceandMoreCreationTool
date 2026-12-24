@@ -201,3 +201,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Vrásky / starnutie** / aj ako reliéf (overiť v hre)
 - **Zrkadliť účes** / Mirror hairstyle
 - **Vymazať náhľady** / Delete preview pictures
+- **Kvapkadlo: tón z obrázka …** / Pick skin colour from picture …

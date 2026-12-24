@@ -201,3 +201,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Kırışıklık / yaş** / kabartma olarak da (oyunda kontrol edin)
 - **Saç modelini aynala** / Mirror hairstyle
 - **Önizlemeleri sil** / Delete preview pictures
+- **Damlalık: görselden ten rengi …** / Pick skin colour from picture …

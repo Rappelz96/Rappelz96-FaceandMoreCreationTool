@@ -280,3 +280,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **Wrinkles / age** / also as relief (check in game)
 - **Mirror hairstyle** / Mirror hairstyle
 - **Delete preview pictures** / Delete preview pictures
+- **Pick skin colour from picture …** / Pick skin colour from picture …

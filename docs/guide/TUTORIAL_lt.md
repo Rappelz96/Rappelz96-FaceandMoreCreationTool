@@ -201,3 +201,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Raukšlės / amžius** / ir kaip reljefas (patikrinti žaidime)
 - **Atspindėti šukuoseną** / Mirror hairstyle
 - **Trinti peržiūras** / Delete preview pictures
+- **Pipetė: odos tonas iš paveikslo …** / Pick skin colour from picture …

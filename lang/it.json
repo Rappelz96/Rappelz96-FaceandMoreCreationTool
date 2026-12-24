@@ -427,6 +427,8 @@
   "hair_cat_none": "nessuna",
   "hair_cat_suggested": "Stile (suggerimento)",
   "view_photo_beside": "Foto accanto",
+  "sm_pick": "Contagocce: tono da immagine …",
+  "sm_pick_hint": "Fai clic su un punto di pelle",
   "perf_storage": "Cache: anteprime {previews} · modelli {models} · indici {other}",
   "perf_clear_previews": "Elimina anteprime",
   "hs_mirror": "Specchia acconciatura",

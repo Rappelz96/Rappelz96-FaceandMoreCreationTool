@@ -201,3 +201,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Rughe / età** / anche come rilievo (controllare in gioco)
 - **Specchia acconciatura** / Mirror hairstyle
 - **Elimina anteprime** / Delete preview pictures
+- **Contagocce: tono da immagine …** / Pick skin colour from picture …

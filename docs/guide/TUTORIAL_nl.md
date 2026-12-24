@@ -201,3 +201,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Rimpels / leeftijd** / ook als reliëf (in het spel controleren)
 - **Kapsel spiegelen** / Mirror hairstyle
 - **Voorbeelden verwijderen** / Delete preview pictures
+- **Pipet: huidtint uit afbeelding …** / Pick skin colour from picture …

@@ -97,6 +97,8 @@
   "cam_light_height": "Výška světla (°)",
   "cam_photo": "Fotka v rohu",
   "view_photo_beside": "Fotka vedle",
+  "sm_pick": "Kapátko: tón z obrázku …",
+  "sm_pick_hint": "Klikněte na místo na kůži",
   "perf_storage": "Mezipaměť: náhledy {previews} · modely {models} · indexy {other}",
   "perf_clear_previews": "Smazat náhledy",
   "hs_mirror": "Zrcadlit účes",

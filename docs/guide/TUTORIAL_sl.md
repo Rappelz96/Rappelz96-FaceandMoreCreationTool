@@ -201,3 +201,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Gube / staranje** / tudi kot relief (preveriti v igri)
 - **Zrcali pričesko** / Mirror hairstyle
 - **Izbriši predoglede** / Delete preview pictures
+- **Kapalka: ton kože s slike …** / Pick skin colour from picture …

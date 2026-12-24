@@ -427,6 +427,8 @@
   "hair_cat_none": "yok",
   "hair_cat_suggested": "Stil (öneri)",
   "view_photo_beside": "Fotoğraf yanda",
+  "sm_pick": "Damlalık: görselden ten rengi …",
+  "sm_pick_hint": "Cildin bir noktasına tıklayın",
   "perf_storage": "Önbellek: önizlemeler {previews} · modeller {models} · dizinler {other}",
   "perf_clear_previews": "Önizlemeleri sil",
   "hs_mirror": "Saç modelini aynala",

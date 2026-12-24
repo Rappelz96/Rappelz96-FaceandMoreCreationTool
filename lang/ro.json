@@ -427,6 +427,8 @@
   "hair_cat_none": "niciuna",
   "hair_cat_suggested": "Stil (sugestie)",
   "view_photo_beside": "Fotografie alături",
+  "sm_pick": "Pipetă: ton din imagine …",
+  "sm_pick_hint": "Faceți clic pe piele",
   "perf_storage": "Cache: previzualizări {previews} · modele {models} · indexuri {other}",
   "perf_clear_previews": "Șterge previzualizările",
   "hs_mirror": "Oglindește coafura",

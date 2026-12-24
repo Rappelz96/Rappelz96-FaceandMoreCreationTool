@@ -201,3 +201,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Grumbas / vecums** / arī kā reljefs (pārbaudīt spēlē)
 - **Spoguļot frizūru** / Mirror hairstyle
 - **Dzēst priekšskatījumus** / Delete preview pictures
+- **Pipete: ādas tonis no attēla …** / Pick skin colour from picture …

@@ -201,3 +201,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Riduri / vârstă** / și ca relief (verificați în joc)
 - **Oglindește coafura** / Mirror hairstyle
 - **Șterge previzualizările** / Delete preview pictures
+- **Pipetă: ton din imagine …** / Pick skin colour from picture …

@@ -427,6 +427,8 @@
   "hair_cat_none": "нет",
   "hair_cat_suggested": "Стиль (предположение)",
   "view_photo_beside": "Фото рядом",
+  "sm_pick": "Пипетка: тон кожи с картинки …",
+  "sm_pick_hint": "Щелкните по участку кожи",
   "perf_storage": "Кэш: миниатюры {previews} · модели {models} · индексы {other}",
   "perf_clear_previews": "Удалить миниатюры",
   "hs_mirror": "Отразить прическу",

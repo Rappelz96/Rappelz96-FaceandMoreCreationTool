@@ -427,6 +427,8 @@
   "hair_cat_none": "brak",
   "hair_cat_suggested": "Styl (propozycja)",
   "view_photo_beside": "Zdjęcie obok",
+  "sm_pick": "Pipeta: odcień skóry z obrazu …",
+  "sm_pick_hint": "Kliknij fragment skóry",
   "perf_storage": "Pamięć podręczna: podglądy {previews} · modele {models} · indeksy {other}",
   "perf_clear_previews": "Usuń podglądy",
   "hs_mirror": "Odbij fryzurę",

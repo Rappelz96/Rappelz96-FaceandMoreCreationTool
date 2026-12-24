@@ -30,6 +30,13 @@ class Wrinkles(unittest.TestCase):
         _rgba, info = skin_match.match_skin(skin, REF, (), wrinkles=0.0)
         self.assertFalse(info['changed'])
 
+    def test_pipette_takes_the_median_around_the_click(self):
+        from faceforge.skin_match_ui import colour_at
+        image = Image.new('RGB', (20, 20), (150, 110, 90))
+        image.putpixel((10, 10), (255, 255, 255))                    # a highlight
+        self.assertEqual(colour_at(image, 10, 10), (150.0, 110.0, 90.0))
+        self.assertEqual(colour_at(image, -5, 99), (150.0, 110.0, 90.0))
+
 
 if __name__ == '__main__':
     unittest.main()

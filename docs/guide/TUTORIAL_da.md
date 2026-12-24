@@ -202,3 +202,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Rynker / alder** / også som relief (tjek i spillet)
 - **Spejlvend frisure** / Mirror hairstyle
 - **Slet forhåndsvisninger** / Delete preview pictures
+- **Pipette: hudtone fra billede …** / Pick skin colour from picture …

@@ -201,3 +201,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Rynker / alder** / også som relieff (sjekk i spillet)
 - **Speilvend frisyre** / Mirror hairstyle
 - **Slett forhåndsvisninger** / Delete preview pictures
+- **Pipette: hudtone fra bilde …** / Pick skin colour from picture …

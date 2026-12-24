@@ -427,6 +427,8 @@
   "hair_cat_none": "нема",
   "hair_cat_suggested": "Стил (предлог)",
   "view_photo_beside": "Фотографија поред",
+  "sm_pick": "Пипета: тон коже са слике …",
+  "sm_pick_hint": "Кликните на кожу",
   "perf_storage": "Кеш: прегледи {previews} · модели {models} · индекси {other}",
   "perf_clear_previews": "Обриши прегледе",
   "hs_mirror": "Пресликај фризуру",

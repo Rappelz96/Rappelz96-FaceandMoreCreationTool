@@ -427,6 +427,8 @@
   "hair_cat_none": "ninguna",
   "hair_cat_suggested": "Estilo (sugerencia)",
   "view_photo_beside": "Foto al lado",
+  "sm_pick": "Cuentagotas: tono de una imagen …",
+  "sm_pick_hint": "Haz clic en una zona de piel",
   "perf_storage": "Caché: vistas previas {previews} · modelos {models} · índices {other}",
   "perf_clear_previews": "Borrar vistas previas",
   "hs_mirror": "Reflejar peinado",
