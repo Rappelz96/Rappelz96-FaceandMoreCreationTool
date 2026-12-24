@@ -53,7 +53,7 @@ def dependencies(roots, ids):
     return [[os.path.join(str(root), pid), signature(os.path.join(str(root), pid))] for pid in ids for root in roots]
 
 
-SCHEMA = 6      # raise when inspect() records something new: the next library scan reads every face again
+SCHEMA = 6      # raise when inspect() records something new or classifies differently: the next scan reads every face again
 
 
 def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False, *, selected=None, merge=False, workers=1):
@@ -92,7 +92,7 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
             old = previous.get(key) or {}
             if (files == old.get('files') and old.get('schema') == SCHEMA
                     and (not old.get('external') or old.get('deps') == dependencies(roots, old.get('refs', ()))) and not old.get('issues')
-                    and (old.get('compatible') or not ref_uv or 'hair_high.fmdl' not in old.get('models', []))):
+                    and (old.get('compatible') or old.get('hair_checked') or not ref_uv or 'hair_high.fmdl' not in old.get('models', []))):
                 record = old.copy()
             else:
                 record = inspect(folder, roots, files, ref_uv)
@@ -132,6 +132,7 @@ def inspect(folder, roots, files, ref_uv):
     models, types, colour = [], [], None
     beard_colour, hair_features, beard_only_textures = None, {}, []
     external, refs = False, []
+    hair_checked = bool(ref_uv)    # a hair that cannot be classified stays so until the files change
     try:
         face = FaceFpk.read(folder / '#Win/face.fpk')
         models = face.model_names()
@@ -153,8 +154,10 @@ def inspect(folder, roots, files, ref_uv):
                 if rgb is not None:
                     colour = tuple(round(float(value)) for value in rgb)
     except Exception as error:
+        if isinstance(error, OSError):
+            hair_checked = False   # a locked or unreadable file is tried again next time
         LOG.debug('Unable to classify %s: %s', folder, error)
-    return dict(models=models, types=types, colour=colour, external=external, refs=refs, deps=dependencies(roots, refs), compatible=bool(types),
+    return dict(models=models, types=types, colour=colour, external=external, refs=refs, deps=dependencies(roots, refs), compatible=bool(types), hair_checked=hair_checked,
                 issues=result['issues'], files=files, beard_colour=beard_colour, hair_features=hair_features, beard_only_textures=beard_only_textures)
 
 

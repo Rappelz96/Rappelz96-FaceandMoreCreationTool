@@ -252,7 +252,7 @@ class AssetBrowser:
             try:
                 selected = [Path(record['path']) for record in self.records.values()] if rebuild else None
                 from .performance import threads
-                workers = min(4, threads(self.app.cfg.get('performance')))
+                workers = threads(self.app.cfg.get('performance'))     # scan() takes at most 8
                 value = catalog.scan(self.last_roots, self.cache, rebuild,
                                      lambda i, n: self.events.put(('progress', (i, n))), self.stop.is_set, selected=selected, workers=workers)
                 self.events.put(('scan', value))

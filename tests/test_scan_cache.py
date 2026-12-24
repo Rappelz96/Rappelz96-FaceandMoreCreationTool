@@ -3,6 +3,7 @@ import tempfile
 import time
 import tkinter as tk
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -21,6 +22,26 @@ def make_face(root, name, data=b'face'):
 
 
 class ScanCacheTests(unittest.TestCase):
+    def test_a_hair_that_cannot_be_classified_is_not_read_again_until_its_files_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, cache = Path(tmp) / 'faces', Path(tmp) / 'cache'
+            folder = make_face(root, '1')
+            read = []
+
+            def inspect(face, roots, files, ref_uv):
+                read.append(face.name)
+                return dict(models=['hair_high.fmdl'], compatible=False, hair_checked=True, issues=[], files=files,
+                            hair_key='', external=False, refs=[], deps=[], types=[], colour=None)
+
+            with patch.object(asset_catalog, 'inspect', inspect), patch.object(asset_catalog, 'read_dict',
+                    lambda path, real=asset_catalog.read_dict: {'ref_uv': [1]} if path == Path(asset_catalog.INDEX) else real(path)):
+                asset_catalog.scan([root], cache)
+                asset_catalog.scan([root], cache)
+                self.assertEqual(read, ['1'])
+                (folder / '#Win/face.fpk').write_bytes(b'changed face')
+                asset_catalog.scan([root], cache)
+                self.assertEqual(read, ['1', '1'])
+
     def test_signature_lists_names_sizes_and_times_in_a_stable_order(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = make_face(Path(tmp), '1')
