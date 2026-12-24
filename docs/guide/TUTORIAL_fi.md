@@ -215,6 +215,9 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **+1:** Sama kampaus myös
 - **Ei kelpaa kampaukseksi:** Tämä Assets-näkymän suodatin näyttää nämä kasvot; napsauta yhtä nähdäksesi syyn.
 - Jotkin päät on rakennettu toisin kuin muut. Jos päänahka ei sovi, kampausta ei tarjota; suodatin kertoo syyn.
+- **Liitä kampauskirjasto:** Tiedostot pysyvät paikoillaan; mitään ei kopioida.
+- **Poista otsapanta:** Kun ohjelma valitsee kampauksen itse, se peilaa sen kuvan mukaiseksi ja jättää otsapannan pois.
+- **Vain viikset:** Partaa siirrettäessä voit ottaa myös vain viikset tai vain leuka- ja poskiparran (vain parroissa, joilla on omat 3D-osat).
 - Hiusmallissa olevat silmäosat jätetään vaihdossa pois. Kasvojen omat silmät säilyvät.
 - **Ennen ja jälkeen vierekkäin:** Kampauskirjastossa nuolinäppäimillä selataan kampauksia.
 - **Häviötön tallennus:** Tekstuuria tallennettaessa lasketaan uudelleen vain muuttuneet 4×4-lohkot; muu pysyy ennallaan.

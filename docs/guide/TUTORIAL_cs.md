@@ -215,6 +215,9 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **+1:** Stejný účes také u
 - **Nelze použít jako účes:** Tento filtr v Assets zobrazí tyto obličeje; po kliknutí se ukáže důvod.
 - Některé hlavy jsou postavené jinak než ostatní. Pokud vlasová pokožka nesedí, účes se nenabízí; filtr uvádí důvod.
+- **Připojit knihovnu účesů:** Soubory zůstávají, kde jsou; nic se nekopíruje.
+- **Odstranit čelenku:** Když program vybírá účes sám, zrcadlí ho podle fotky a vynechá čelenku.
+- **Jen knír:** Při převzetí vousů lze vzít i jen knír nebo jen vousy na bradě a tvářích (jen u vousů s vlastními 3D díly).
 - Části očí v modelu vlasů se při výměně vynechají. Obličeji zůstanou jeho vlastní oči.
 - **Před a po vedle sebe:** V knihovně účesů se mezi účesy pohybujete šipkami.
 - **Bezeztrátové ukládání:** Při uložení textury se přepočítají jen změněné bloky 4×4; zbytek zůstává beze změny.

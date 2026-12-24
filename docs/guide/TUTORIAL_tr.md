@@ -215,6 +215,9 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **+1:** Aynı saç modeli şunlarda da var
 - **Saç modeli olarak kullanılamaz:** Assets içindeki bu filtre bu yüzleri gösterir; nedeni görmek için birine tıklayın.
 - Bazı kafalar diğerlerinden farklı yapılmıştır. Kafa derisi uymazsa saç modeli sunulmaz; nedeni filtrede yazar.
+- **Saç modeli kitaplığı bağla:** Dosyalar yerinde kalır; hiçbir şey kopyalanmaz.
+- **Saç bandını kaldır:** Saç modelini programın kendisi seçtiğinde fotoğrafa göre aynalar ve saç bandını atlar.
+- **Yalnızca bıyık:** Sakalı alırken yalnızca bıyığı ya da yalnızca çene ve yanak sakalını da alabilirsiniz (yalnızca kendi 3D parçaları olan sakallarda).
 - Saç modelindeki göz parçaları değiştirirken atlanır. Yüz kendi gözlerini korur.
 - **Önce ve sonra yan yana:** Saç modeli kitaplığında ok tuşları modeller arasında gezinir.
 - **Kayıpsız kaydetme:** Bir doku kaydedilirken yalnızca değişen 4×4 bloklar yeniden hesaplanır; gerisi aynı kalır.

@@ -215,6 +215,9 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **+1:** Ugyanez a frizura itt is
 - **Frizuraként nem használható:** Az Assets ezen szűrője ezeket az arcokat mutatja; kattintson egyre az ok megtekintéséhez.
 - Egyes fejek másképp épülnek fel, mint a többi. Ha a fejbőr nem illik, a frizura nem választható; a szűrő megadja az okot.
+- **Frizurakönyvtár csatolása:** A fájlok a helyükön maradnak; semmi sem másolódik.
+- **Fejpánt eltávolítása:** Ha a program maga választja a frizurát, a fotóhoz igazítva tükrözi, és elhagyja a fejpántot.
+- **Csak bajusz:** A szakáll átvételekor csak a bajusz vagy csak az állon és arcon lévő szakáll is választható (csak saját 3D-részekkel rendelkező szakállnál).
 - A hajmodellben lévő szemrészek csere közben kimaradnak. Az arc megtartja a saját szemét.
 - **Előtte és utána egymás mellett:** A frizuratárban a nyílbillentyűkkel lehet lapozni a frizurák között.
 - **Veszteségmentes mentés:** Textúra mentésekor csak a módosított 4×4-es blokkok számítódnak újra; a többi változatlan marad.

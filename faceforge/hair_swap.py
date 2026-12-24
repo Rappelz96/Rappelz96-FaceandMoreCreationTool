@@ -107,7 +107,8 @@ def match_scalp_tone(skin, face_dir, donor_dir, ref_uv):
 
 
 def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, ref_uv=None, adjust=None,
-              beard_colour=None, notes=None, mirror=False):
+              beard_colour=None, notes=None, mirror=False, no_band=False,
+              beard_part=None):
     """Write a copy of `face_dir` at `destination` whose hair comes from `donor_dir`.
 
     colour: None keeps the donor's hair colour, otherwise a name of HAIR_COLOURS or (r, g, b).
@@ -115,13 +116,20 @@ def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, r
     adjust: brightness / saturation / hue / contrast for the hair textures (hair_studio.tune).
     beard_colour: colour for a kept beard that has textures of its own; otherwise 'beard_colour' goes into notes.
     mirror: take the donor's hair left-right mirrored (hair_mirror).
+    no_band: leave the donor's headband out (hair_band).
+    beard_part: with keep_beard, take only the 'moustache' or only the 'chin' beard.
     Returns the destination path.  Raises HairSwapError (or hair.HairError for an unusable donor)."""
     face_dir, donor_dir, destination = str(face_dir), str(donor_dir), Path(destination)
+    if no_band:
+        from .hair_band import without_band
+        with tempfile.TemporaryDirectory(prefix='faceforge-band-') as scratch:
+            return swap_hair(face_dir, without_band(donor_dir, scratch), destination, colour, keep_beard, ref_uv,
+                             adjust, beard_colour, notes, mirror, beard_part)
     if mirror:
         from .hair_mirror import mirrored_donor
         with tempfile.TemporaryDirectory(prefix='faceforge-mirror-') as scratch:
             return swap_hair(face_dir, mirrored_donor(donor_dir, scratch), destination, colour, keep_beard, ref_uv,
-                             adjust, beard_colour, notes)
+                             adjust, beard_colour, notes, beard_part=beard_part)
     check_destination(face_dir, destination)
     for folder in (face_dir, donor_dir):
         if not os.path.isfile(os.path.join(folder, '#Win', 'face.fpk')):
@@ -130,7 +138,8 @@ def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, r
     head = Head(face_dir)
     ref_uv = ref_uv or hairmatch.reference_uvs(face_dir)
     info = {}
-    hair.transplant_hair(head, donor_dir, debug=info, ref_uv=ref_uv, no_beard=not keep_beard, connected_beard=True)
+    hair.transplant_hair(head, donor_dir, debug=info, ref_uv=ref_uv, no_beard=not keep_beard, connected_beard=True,
+                         beard_part=beard_part)
     # skin: the face's own texture with the donor's scalp colours and hairline alpha
     skin = hair.donor_skin_texture(donor_dir, face_dir, head.face.model(hair.HAIR_MODEL), ref_uv,
                                    behind=head.face.model(hair.FACE_MODEL) if info.get('shaped_scalp') else None)

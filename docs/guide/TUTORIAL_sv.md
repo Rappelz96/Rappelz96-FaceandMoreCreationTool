@@ -215,6 +215,9 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **+1:** Samma frisyr även hos
 - **Kan inte användas som frisyr:** Det här filtret under Assets visar dessa ansikten; klicka på ett för att se orsaken.
 - Vissa huvuden är uppbyggda annorlunda än övriga. Passar inte hårbotten erbjuds inte frisyren; filtret anger orsaken.
+- **Länka ett frisyrbibliotek:** Filerna ligger kvar; inget kopieras.
+- **Ta bort pannbandet:** När programmet själv väljer frisyren speglas den efter fotot och pannbandet utelämnas.
+- **Endast mustasch:** När skägget tas över kan du även ta enbart mustaschen eller enbart skägget på haka och kinder (bara skägg med egna 3D-delar).
 - Ögondelar i hårmodellen utelämnas vid byte. Ansiktet behåller sina egna ögon.
 - **Före och efter bredvid varandra:** I frisyrbiblioteket bläddrar piltangenterna bland frisyrerna.
 - **Förlustfri sparning:** när en textur sparas beräknas bara de ändrade 4×4-blocken om; resten förblir oförändrat.

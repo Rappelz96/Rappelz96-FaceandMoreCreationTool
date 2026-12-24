@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 
 from .editor import write_json
-from .hair import FACE_MODEL, HAIR_MODEL, skin_pairing, skin_uvs
+from .hair import FACE_MODEL, HAIR_MODEL, drop_eye_parts, missing_textures, skin_pairing, skin_uvs
 from .hairmatch import INDEX, catalog, donor_features, reference_uvs
 from .setupcheck import inspect_face_folder
 from pesfmt import FaceFpk
@@ -57,7 +57,7 @@ def dependencies(roots, ids):
     return [[os.path.join(str(root), pid), signature(os.path.join(str(root), pid))] for pid in ids for root in roots]
 
 
-SCHEMA = 7      # raise when inspect() records something new or classifies differently: the next scan reads every face again
+SCHEMA = 8      # raise when inspect() records something new or classifies differently: the next scan reads every face again
 
 
 def _layout(folder):
@@ -86,15 +86,21 @@ def standard_layout(folders, tries=7):
 
 
 def check_layout(record, folder, usual_layout):
-    """A hair whose skin fits neither way onto the usual head is not offered (record['hair_fit'] False)."""
+    """Do not offer a hair the swap would refuse: no scalp, hair textures missing, or a skin that fits neither
+    way onto the usual head (record['hair_fit'] False)."""
     if not record.get('compatible') or HAIR_MODEL not in record.get('models', []):
-        return
-    ours = usual_layout()
-    if ours is None:
         return
     try:
         face = FaceFpk.read(Path(folder) / '#Win/face.fpk')
-        record['hair_fit'] = skin_pairing(skin_uvs(face.model(FACE_MODEL)), skin_uvs(face.model(HAIR_MODEL)), ours) is not None
+        hair_model = face.model(HAIR_MODEL)
+        drop_eye_parts(hair_model)                      # in memory only, as the swap does
+        if not skin_uvs(hair_model).size or missing_textures(str(folder), hair_model):
+            record['compatible'] = False                # hair_why names which of the two it is
+            return
+        ours = usual_layout()
+        if ours is None:
+            return
+        record['hair_fit'] = skin_pairing(skin_uvs(face.model(FACE_MODEL)), skin_uvs(hair_model), ours) is not None
     except (OSError, ValueError, KeyError, RuntimeError, struct.error):
         return                                         # the swap itself says what is wrong with it
     record['compatible'] = record['hair_fit']

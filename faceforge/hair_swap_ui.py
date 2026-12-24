@@ -113,8 +113,15 @@ class HairSwapWindow:
         self.colour.bind('<<ComboboxSelected>>', self.colour_picked)
         self.beard = tk.BooleanVar(value=False)
         ttk.Checkbutton(side, text=self.t('hs_beard'), variable=self.beard).pack(anchor='w', pady=(6, 0))
+        self.beard_part = ttk.Combobox(side, state='readonly', width=24, values=[
+            self.t(key) for key in ('hs_beard_all', 'hs_beard_moustache', 'hs_beard_chin')])
+        self.beard_part.current(0)
+        self.beard_part.pack(anchor='w', padx=(20, 0))
+        self.beard_part.bind('<<ComboboxSelected>>', lambda _e: self.beard.set(True))     # a part means: take it
         self.mirror = tk.BooleanVar(value=False)
         ttk.Checkbutton(side, text=self.t('hs_mirror'), variable=self.mirror).pack(anchor='w')
+        self.no_band = tk.BooleanVar(value=False)
+        ttk.Checkbutton(side, text=self.t('hs_band'), variable=self.no_band).pack(anchor='w')
         ttk.Button(side, text=self.t('hs_preview'), command=self.preview).pack(fill='x', pady=(8, 2))
         self.toggle = ttk.Button(side, text=self.t('hs_toggle'), command=self.toggle_view, state='disabled')
         self.toggle.pack(fill='x', pady=2)
@@ -417,8 +424,9 @@ class HairSwapWindow:
         return COLOURS[max(0, index)][0] or None
 
     def options(self):
-        return dict(colour=self.colour_choice(), keep_beard=bool(self.beard.get()),
-                    mirror=bool(self.mirror.get()))
+        part = (None, 'moustache', 'chin')[max(0, self.beard_part.current())]
+        return dict(colour=self.colour_choice(), keep_beard=bool(self.beard.get()), beard_part=part,
+                    mirror=bool(self.mirror.get()), no_band=bool(self.no_band.get()))
 
     def toggle_view(self):
         self.showing_after = not self.showing_after

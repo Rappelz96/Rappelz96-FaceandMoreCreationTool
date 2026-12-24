@@ -215,6 +215,9 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **+1:** Sama soeng ka
 - **Ei sobi soenguks:** See filter Assets all näitab neid nägusid; põhjuse nägemiseks klõpsake näol.
 - Mõned pead on üles ehitatud teisiti kui ülejäänud. Kui peanahk ei sobi, soengut ei pakuta; filter nimetab põhjuse.
+- **Seo soengute kogu:** Failid jäävad oma kohale; midagi ei kopeerita.
+- **Eemalda peapael:** Kui programm valib soengu ise, peegeldab ta selle foto järgi ja jätab peapaela välja.
+- **Ainult vuntsid:** Habet üle võttes saab võtta ka ainult vuntsid või ainult lõua- ja põsehabeme (ainult oma 3D-osadega habemetel).
 - Juuksemudelis olevad silmaosad jäetakse vahetamisel välja. Näole jäävad tema enda silmad.
 - **Enne ja pärast kõrvuti:** Soengute kogus saab soenguid sirvida nooleklahvidega.
 - **Kadudeta salvestamine:** Tekstuuri salvestamisel arvutatakse uuesti ainult muudetud 4×4 plokid; ülejäänu jääb muutmata.

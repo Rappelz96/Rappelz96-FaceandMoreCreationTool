@@ -215,6 +215,9 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **+1:** Tāda pati frizūra arī
 - **Nevar izmantot kā frizūru:** Šis filtrs sadaļā Assets parāda šīs sejas; noklikšķiniet uz sejas, lai redzētu iemeslu.
 - Dažas galvas ir veidotas citādi nekā pārējās. Ja galvas āda neder, frizūra netiek piedāvāta; filtrs norāda iemeslu.
+- **Piesaistīt frizūru bibliotēku:** Faili paliek savā vietā; nekas netiek kopēts.
+- **Noņemt galvas saiti:** Kad programma pati izvēlas frizūru, tā to spoguļo atbilstoši fotoattēlam un izlaiž galvas saiti.
+- **Tikai ūsas:** Pārņemot bārdu, var paņemt tikai ūsas vai tikai zoda un vaigu bārdu (tikai bārdām ar savām 3D daļām).
 - Matu modelī esošās acu daļas nomaiņā tiek izlaistas. Seja saglabā savas acis.
 - **Pirms un pēc blakus:** Frizūru bibliotēkā ar bulttaustiņiem var pārlūkot frizūras.
 - **Saglabāšana bez zudumiem:** saglabājot tekstūru, no jauna tiek aprēķināti tikai mainītie 4×4 bloki; pārējais paliek nemainīgs.

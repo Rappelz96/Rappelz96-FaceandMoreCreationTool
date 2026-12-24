@@ -294,6 +294,9 @@ Please report feedback and bugs as an issue on GitHub.
 - **+1:** Same hairstyle also in
 - **Not usable as a hairstyle:** This filter in Assets lists these faces; click one to read the reason.
 - Some heads are built differently from the others. If the scalp does not fit, the hairstyle is not offered; the filter gives the reason.
+- **Link a hairstyle library:** The files stay where they are; nothing is copied.
+- **Remove headband:** When the program chooses the hairstyle itself, it mirrors it to match the photo and leaves out a headband.
+- **Moustache only:** When taking the beard you can also take only the moustache or only the chin and cheek beard (only for beards with their own 3D parts).
 - Eye parts inside a hair model are left out when swapping. The face keeps its own eyes.
 - **Before and after side by side:** In the hairstyle library the arrow keys step through the styles.
 - **Lossless saving:** Saving a texture recomputes only the changed 4×4 blocks; the rest stays unchanged.

@@ -215,6 +215,9 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **+1:** Stessa pettinatura anche in
 - **Non utilizzabile come pettinatura:** Questo filtro in Assets mostra questi visi; fai clic su uno per leggere il motivo.
 - Alcune teste sono costruite diversamente dalle altre. Se il cuoio capelluto non è compatibile, l’acconciatura non viene proposta; il filtro ne indica il motivo.
+- **Collega una libreria di acconciature:** I file restano dove sono; non viene copiato nulla.
+- **Rimuovi la fascia:** Quando è il programma a scegliere l’acconciatura, la specchia in base alla foto e tralascia la fascia.
+- **Solo baffi:** Quando si prende la barba si possono prendere anche solo i baffi o solo la barba di mento e guance (solo per barbe con parti 3D proprie).
 - Le parti degli occhi nel modello dei capelli vengono omesse nello scambio. Il viso conserva i propri occhi.
 - **Prima e dopo affiancati:** Nella libreria delle pettinature le frecce scorrono le pettinature.
 - **Salvataggio senza perdite:** Salvando una texture vengono ricalcolati solo i blocchi 4×4 modificati; il resto resta invariato.

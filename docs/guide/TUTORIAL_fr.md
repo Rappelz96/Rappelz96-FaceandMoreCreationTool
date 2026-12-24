@@ -215,6 +215,9 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **+1:** Même coiffure aussi chez 
 - **Inutilisable comme coiffure:** Ce filtre dans Assets affiche ces visages ; cliquez sur l’un d’eux pour voir la raison.
 - Certaines têtes sont construites autrement que les autres. Si le cuir chevelu ne convient pas, la coiffure n’est pas proposée ; le filtre en donne la raison.
+- **Lier une bibliothèque de coiffures:** Les fichiers restent à leur place ; rien n’est copié.
+- **Retirer le bandeau:** Quand le programme choisit lui-même la coiffure, il la met en miroir selon la photo et laisse de côté le bandeau.
+- **Moustache seule:** En reprenant la barbe, vous pouvez aussi ne prendre que la moustache ou que la barbe du menton et des joues (seulement pour les barbes avec leurs propres pièces 3D).
 - Les parties des yeux dans le modèle de cheveux sont omises lors de l’échange. Le visage garde ses propres yeux.
 - **Avant et après côte à côte:** Dans la bibliothèque de coiffures, les flèches font défiler les coiffures.
 - **Enregistrement sans perte :** À l’enregistrement d’une texture, seuls les blocs 4×4 modifiés sont recalculés ; le reste ne change pas.

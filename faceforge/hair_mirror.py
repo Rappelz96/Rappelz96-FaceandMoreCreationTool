@@ -53,3 +53,47 @@ def mirrored_donor(donor_dir, work):
         source = Ftex.read(texture)
         source.write_with(source.image().transpose(Image.Transpose.FLIP_LEFT_RIGHT), str(texture))
     return target
+
+
+PHOTO_SIDE, DONOR_SIDE = 0.12, 0.08      # only clearly one-sided hair is turned around
+
+
+def hair_side(rgb):
+    """Where the hair above the brows lies in a front picture: -1 all on the picture's left, +1 all on its right;
+    None without a face or with next to no hair there."""
+    from . import hairmatch
+    from .landmarks import detect
+    marks = detect(rgb)
+    if marks is None:
+        return None
+    seg = hairmatch._segment(rgb)
+    height, width = seg.shape
+    top, ex, ey, unit = hairmatch._frame(marks)
+    yy, xx = np.mgrid[0:height, 0:width]
+    rel = np.stack([xx + 0.5 - top[0], yy + 0.5 - top[1]], -1)
+    across, up = (rel @ ex) / unit, (rel @ ey) / unit
+    lm = hairmatch.LM
+    u = ((marks[:, :2] - top) @ ex) / unit
+    v = ((marks[:, :2] - top) @ ey) / unit
+    hair = (seg == hairmatch.HAIR_CLASS) & (up > min(v[lm['brow_r']], v[lm['brow_l']]))
+    right = int((hair & (across > (u[lm['left']] + u[lm['right']]) / 2)).sum())
+    total = int(hair.sum())
+    return (2 * right - total) / total if total > 200 else None
+
+
+def wants_mirror(photo_side, donor_side):
+    return (photo_side is not None and donor_side is not None and abs(photo_side) >= PHOTO_SIDE
+            and abs(donor_side) >= DONOR_SIDE and photo_side * donor_side < 0)
+
+
+def matching_donor(photo, donor_dir, work):
+    """The donor turned around (written below `work`) when the photo wears the hair to the other side,
+    otherwise `donor_dir` unchanged.  Never fails a build."""
+    from .model_viewer import Camera, Scene
+    try:
+        picture = np.asarray(Scene(donor_dir).render(Camera(yaw=0), 768, 'textured').convert('RGB'))
+        if wants_mirror(hair_side(np.asarray(photo)[..., :3]), hair_side(picture)):
+            return str(mirrored_donor(donor_dir, work))
+    except Exception:  # noqa: BLE001 (the hair stays as it is then)
+        pass
+    return donor_dir

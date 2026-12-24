@@ -215,6 +215,9 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **+1:** Zelfde kapsel ook bij
 - **Niet bruikbaar als kapsel:** Dit filter onder Assets toont deze gezichten; klik er een aan om de reden te lezen.
 - Sommige hoofden zijn anders opgebouwd dan de rest. Past de hoofdhuid niet, dan wordt het kapsel niet aangeboden; het filter noemt de reden.
+- **Kapselbibliotheek koppelen:** De bestanden blijven waar ze zijn; er wordt niets gekopieerd.
+- **Haarband verwijderen:** Kiest het programma zelf het kapsel, dan spiegelt het dit passend bij de foto en laat het een haarband weg.
+- **Alleen snor:** Bij het overnemen van de baard kun je ook alleen de snor of alleen de baard op kin en wangen nemen (alleen bij baarden met eigen 3D-delen).
 - Oogdelen in een haarmodel worden bij het wisselen weggelaten. Het gezicht houdt zijn eigen ogen.
 - **Voor en na naast elkaar:** In de kapselbibliotheek blader je met de pijltjestoetsen door de kapsels.
 - **Verliesvrij opslaan:** bij het opslaan van een textuur worden alleen de gewijzigde 4×4-blokken opnieuw berekend; de rest blijft ongewijzigd.

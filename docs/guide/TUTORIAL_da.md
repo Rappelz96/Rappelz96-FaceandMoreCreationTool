@@ -215,6 +215,9 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **+1:** Samme frisure også hos
 - **Kan ikke bruges som frisure:** Dette filter under Assets viser disse ansigter; klik på et for at se årsagen.
 - Nogle hoveder er bygget anderledes end de andre. Passer hovedbunden ikke, tilbydes frisuren ikke; filteret viser årsagen.
+- **Tilknyt et frisurebibliotek:** Filerne bliver, hvor de er; intet kopieres.
+- **Fjern pandebånd:** Når programmet selv vælger frisuren, spejlvendes den, så den passer til billedet, og pandebåndet udelades.
+- **Kun overskæg:** Når skægget overtages, kan du også tage kun overskægget eller kun skægget på hage og kinder (kun skæg med egne 3D-dele).
 - Øjendele i hårmodellen udelades ved skift. Ansigtet beholder sine egne øjne.
 - **Før og efter side om side:** I frisurebiblioteket bladrer piletasterne gennem frisurerne.
 - **Tabsfri lagring:** Når en tekstur gemmes, beregnes kun de ændrede 4×4-blokke igen; resten forbliver uændret.

@@ -17,6 +17,7 @@ import json
 import os
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -529,6 +530,19 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
                              colour=colour, tail=hair_dir == 'tail' and mode != 'undercut',
                              donor_beard=donor_beard, undercut=mode == 'undercut', geometry_light=geometry_light,
                              render_hair=render_hair, own=own_hair and mode == 'auto')
+    hair_source = hair_dir
+    if hair_dir and mode != 'donor' and os.path.abspath(hair_dir) != os.path.abspath(base_dir):
+        # only a hairstyle the program chose itself: wear it to the same side as on the photo
+        from faceforge.hair_mirror import matching_donor
+        mirror_work = tempfile.TemporaryDirectory(prefix='faceforge-mirror-')     # needed until the files are written
+        from faceforge.hair_band import without_band
+        hair_dir = matching_donor(img, hair_dir, mirror_work.name)
+        if hair_dir != hair_source:
+            print(f'{pid}: Frisur passend zum Foto gespiegelt', flush=True)
+        worn = hair_dir
+        hair_dir = without_band(hair_dir, os.path.join(mirror_work.name, 'band'))
+        if hair_dir != worn:
+            print(f'{pid}: Stirnband der Frisur weggelassen', flush=True)
     if hair_dir:
         step(4, 'Haare einsetzen')
         from faceforge.hairmatch import photo_features
@@ -789,7 +803,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'geometry_light': geometry_light,
             'geometry_light_fit': dbg.get('geometry_light_fit'),
             'scalp_painted': dbg.get('scalp_painted', 0.0),
-            'hair': os.path.abspath(hair_dir) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
+            'hair': os.path.abspath(hair_source) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
             'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'), 'hair_note': HAIR_NOTES.get(pid),
             'likeness': likeness_value, 'measures': measures_value,
             'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,

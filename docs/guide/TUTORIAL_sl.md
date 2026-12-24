@@ -215,6 +215,9 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **+1:** Enaka pričeska tudi pri
 - **Ni uporabno kot pričeska:** Ta filter v Assets prikaže te obraze; kliknite enega za prikaz razloga.
 - Nekatere glave so zgrajene drugače kot druge. Če se lasišče ne ujema, pričeska ni na voljo; filter navede razlog.
+- **Poveži knjižnico pričesk:** Datoteke ostanejo, kjer so; nič se ne kopira.
+- **Odstrani trak za lase:** Ko program sam izbere pričesko, jo prezrcali glede na fotografijo in izpusti trak za lase.
+- **Samo brki:** Pri prevzemu brade lahko vzamete tudi samo brke ali samo brado na bradi in licih (le pri bradah z lastnimi 3D deli).
 - Deli oči v modelu las se pri zamenjavi izpustijo. Obraz obdrži svoje oči.
 - **Prej in potem drug ob drugem:** V knjižnici pričesk se s puščicami pomikate med pričeskami.
 - **Shranjevanje brez izgub:** pri shranjevanju teksture se znova izračunajo le spremenjeni bloki 4×4; drugo ostane nespremenjeno.

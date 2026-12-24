@@ -215,6 +215,9 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **+1:** Mesmo penteado também em
 - **Não utilizável como penteado:** Este filtro em Assets mostra esses rostos; clique num para ver o motivo.
 - Algumas cabeças são construídas de forma diferente das outras. Se o couro cabeludo não servir, o penteado não é oferecido; o filtro indica o motivo.
+- **Ligar uma biblioteca de penteados:** Os ficheiros ficam onde estão; nada é copiado.
+- **Remover a fita do cabelo:** Quando o programa escolhe o penteado, espelha-o de acordo com a foto e omite a fita do cabelo.
+- **Só bigode:** Ao usar a barba também pode usar apenas o bigode ou apenas a barba do queixo e das faces (só em barbas com peças 3D próprias).
 - As partes dos olhos no modelo de cabelo são omitidas na troca. O rosto mantém os seus próprios olhos.
 - **Antes e depois lado a lado:** Na biblioteca de penteados, as setas percorrem os penteados.
 - **Gravação sem perdas:** ao guardar uma textura só são recalculados os blocos 4×4 alterados; o resto fica inalterado.

@@ -215,6 +215,9 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **+1:** Ta pati šukuosena ir
 - **Netinka kaip šukuosena:** Šis filtras skiltyje „Assets“ rodo šiuos veidus; spustelėkite veidą, kad pamatytumėte priežastį.
 - Kai kurios galvos sudarytos kitaip nei kitos. Jei galvos oda netinka, šukuosena nesiūloma; filtras nurodo priežastį.
+- **Susieti šukuosenų biblioteką:** Failai lieka savo vietoje; niekas nekopijuojama.
+- **Pašalinti galvajuostę:** Kai šukuoseną parenka pati programa, ji ją apverčia pagal nuotrauką ir praleidžia galvajuostę.
+- **Tik ūsai:** Perimant barzdą galima paimti tik ūsus arba tik smakro ir skruostų barzdą (tik barzdoms su atskiromis 3D dalimis).
 - Plaukų modelyje esančios akių dalys keičiant praleidžiamos. Veidas išlaiko savo akis.
 - **Prieš ir po greta:** Šukuosenų bibliotekoje rodyklių klavišais galima pereiti per šukuosenas.
 - **Įrašymas be nuostolių:** įrašant tekstūrą iš naujo apskaičiuojami tik pakeisti 4×4 blokai; visa kita lieka nepakeista.

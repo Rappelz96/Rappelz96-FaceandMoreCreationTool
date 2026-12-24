@@ -215,6 +215,9 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **+1:** Rovnaký účes aj u
 - **Nedá sa použiť ako účes:** Tento filter v Assets zobrazí tieto tváre; po kliknutí sa ukáže dôvod.
 - Niektoré hlavy sú postavené inak než ostatné. Ak vlasová pokožka nesedí, účes sa neponúka; filter uvádza dôvod.
+- **Pripojiť knižnicu účesov:** Súbory zostávajú, kde sú; nič sa nekopíruje.
+- **Odstrániť čelenku:** Keď program vyberá účes sám, zrkadlí ho podľa fotky a vynechá čelenku.
+- **Len fúzy:** Pri prevzatí brady možno vziať aj len fúzy alebo len bradu na brade a lícach (len pri bradách s vlastnými 3D dielmi).
 - Časti očí v modeli vlasov sa pri výmene vynechajú. Tvári zostanú jej vlastné oči.
 - **Pred a po vedľa seba:** V knižnici účesov sa medzi účesmi pohybujete šípkami.
 - **Bezstratové ukladanie:** pri ukladaní textúry sa prepočítajú iba zmenené bloky 4×4; zvyšok zostáva bez zmeny.

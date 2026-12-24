@@ -70,6 +70,21 @@ def save_inventory(path, rows):
         write_json(path, previous)
 
 
+def library_roots(folder, depth=3):
+    """Folders inside (or equal to) `folder` that directly hold face folders: a downloaded hairstyle library
+    keeps them a few levels down.  Only looks; nothing is copied or changed."""
+    top = Path(folder).resolve()
+    found = []
+    for parent, directories, _ in os.walk(top, followlinks=False):
+        here = Path(parent)
+        faces = {name for name in directories if (here / name / '#Win' / 'face.fpk').is_file()}
+        if faces:
+            found.append(str(here))
+        level = len(here.relative_to(top).parts)
+        directories[:] = [] if level >= depth else [name for name in directories if name not in faces]
+    return found
+
+
 def discover(roots, cancelled=lambda: False):
     found = {}
     for root in dict.fromkeys(Path(p).resolve() for p in roots if p):

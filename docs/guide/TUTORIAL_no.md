@@ -215,6 +215,9 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **+1:** Samme frisyre også hos
 - **Kan ikke brukes som frisyre:** Dette filteret under Assets viser disse ansiktene; klikk på ett for å se årsaken.
 - Noen hoder er bygd opp annerledes enn de andre. Passer ikke hodebunnen, tilbys ikke frisyren; filteret oppgir årsaken.
+- **Koble til et frisyrebibliotek:** Filene blir der de er; ingenting kopieres.
+- **Fjern pannebånd:** Når programmet selv velger frisyren, speilvendes den etter bildet og pannebåndet utelates.
+- **Kun bart:** Når skjegget tas over, kan du også ta bare barten eller bare skjegget på hake og kinn (kun skjegg med egne 3D-deler).
 - Øyedeler i hårmodellen utelates ved bytte. Ansiktet beholder sine egne øyne.
 - **Før og etter side om side:** I frisyrebiblioteket blar piltastene gjennom frisyrene.
 - **Tapsfri lagring:** Når en tekstur lagres, beregnes bare de endrede 4×4-blokkene på nytt; resten forblir uendret.

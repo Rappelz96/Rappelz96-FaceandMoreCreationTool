@@ -215,6 +215,9 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **+1:** Ista frizura i kod
 - **Ne može se koristiti kao frizura:** Ovaj filtar u Assets prikazuje ta lica; kliknite jedno da vidite razlog.
 - Neke su glave građene drukčije od ostalih. Ako vlasište ne odgovara, frizura se ne nudi; filtar navodi razlog.
+- **Poveži biblioteku frizura:** Datoteke ostaju gdje jesu; ništa se ne kopira.
+- **Ukloni traku za kosu:** Kada program sam bira frizuru, zrcali je prema fotografiji i izostavlja traku za kosu.
+- **Samo brkovi:** Pri preuzimanju brade možete uzeti i samo brkove ili samo bradu na podbratku i obrazima (samo kod brada s vlastitim 3D dijelovima).
 - Dijelovi očiju u modelu kose izostavljaju se pri zamjeni. Lice zadržava vlastite oči.
 - **Prije i poslije usporedno:** U biblioteci frizura strelicama se prelazi kroz frizure.
 - **Spremanje bez gubitaka:** Pri spremanju teksture ponovno se izračunavaju samo promijenjeni blokovi 4×4; ostalo ostaje nepromijenjeno.

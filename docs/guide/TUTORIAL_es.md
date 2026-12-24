@@ -215,6 +215,9 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **+1:** Mismo peinado también en
 - **No sirve como peinado:** Este filtro de Assets muestra esas caras; haz clic en una para ver el motivo.
 - Algunas cabezas están construidas de forma distinta a las demás. Si el cuero cabelludo no encaja, el peinado no se ofrece; el filtro indica el motivo.
+- **Vincular una biblioteca de peinados:** Los archivos se quedan donde están; no se copia nada.
+- **Quitar la cinta del pelo:** Cuando el programa elige el peinado, lo invierte para que coincida con la foto y omite la cinta del pelo.
+- **Solo bigote:** Al tomar la barba también puede tomar solo el bigote o solo la barba del mentón y las mejillas (solo en barbas con piezas 3D propias).
 - Las partes de los ojos del modelo de pelo se omiten al cambiar. La cara conserva sus propios ojos.
 - **Antes y después juntos:** En la biblioteca de peinados, las flechas recorren los peinados.
 - **Guardado sin pérdidas:** Al guardar una textura solo se recalculan los bloques de 4×4 modificados; el resto no cambia.

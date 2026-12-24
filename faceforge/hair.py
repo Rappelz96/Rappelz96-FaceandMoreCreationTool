@@ -231,12 +231,24 @@ def beard_triangles(mesh, s_pos, left, right, refine=False):
     return found
 
 
-def trim_beard(model, face_model, ref_uv, connected=False):
+MOUSTACHE_HALF = 0.040     # half width of the moustache area (model units)
+
+
+def mouth_point(face_model, model, ref_uv):
+    """Skin point under the mouth landmark."""
+    skin = [m for mod in (face_model, model) for i, m in enumerate(mod.meshes) if mod.material_of(i)['name'] == SKIN]
+    s_pos = np.concatenate([m.positions() for m in skin]).astype(np.float64)
+    s_uv = np.concatenate([m.uvs(0) for m in skin]).astype(np.float64)
+    return s_pos[np.argmin(((s_uv - ref_uv['mouth']) ** 2).sum(1))]
+
+
+def trim_beard(model, face_model, ref_uv, connected=False, keep=None):
     """Hide connected beard cards while keeping hair that reaches the scalp.
 
     connected=True also hides beards that hang together with sideburns or hair (a full beard of one mesh with
     the hair); checked on 32 donor faces: it changes nothing for the 30 without such a beard.
     Collapse their triangles to one vertex to preserve the FMDL file layout.
+    keep='moustache' hides only the beard outside the moustache area, keep='chin' only the moustache.
     Returns the number of newly hidden triangles.
     """
     left, right, s_pos = ear_points(face_model, model, ref_uv)
@@ -245,6 +257,11 @@ def trim_beard(model, face_model, ref_uv, connected=False):
         if 'hair' not in model.material_of(i)['name'].lower():
             continue
         beard = beard_triangles(mesh, s_pos, left, right, refine=connected)
+        if keep and beard.any():
+            mouth = mouth_point(face_model, model, ref_uv)
+            c = mesh.positions().astype(np.float64)[mesh.triangles.astype(np.int64)].mean(1)
+            moustache = (c[:, 1] > mouth[1]) & (np.abs(c[:, 0] - mouth[0]) < MOUSTACHE_HALF)
+            beard &= ~moustache if keep == 'moustache' else moustache
         if beard.any():
             idx = mesh.indices.reshape(-1, 3).copy()
             idx[beard] = idx[beard][:, :1]
@@ -381,10 +398,12 @@ def skin_uvs(model):
     return np.concatenate(parts).astype(np.float64) if parts else np.zeros((0, 2))
 
 
-def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, connected_beard=False):
+def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, connected_beard=False,
+                    beard_part=None):
     """Put the donor's hair model on the head (in place).  Returns the set of
     texture stems that must come from the donor folder.  no_beard (with
-    ref_uv): leave the donor's beard out; connected_beard: also the one that hangs together with the hair."""
+    ref_uv): leave the donor's beard out; connected_beard: also the one that hangs together with the hair.
+    beard_part 'moustache' or 'chin' (with ref_uv): of a kept beard take only that part."""
     donor = FaceFpk.read(os.path.join(donor_dir, '#Win', 'face.fpk'))
     if HAIR_MODEL not in donor.model_names():
         raise HairError('donor has no hair model')
@@ -392,12 +411,16 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
     drop_eye_parts(dh)
     donor_tex = {s for s in texture_stems(dh) if not s.startswith('face_')}
     textures = os.path.join(donor_dir, 'sourceimages', '#windx11')
-    for stem in sorted(donor_tex | {'face_bsm_alp'}):
+    # hair-only packs carry no skin texture: the face then keeps its own, so there is nothing to read
+    skin = {'face_bsm_alp'} if os.path.exists(os.path.join(textures, 'face_bsm_alp.ftex')) else set()
+    for stem in sorted(donor_tex | skin):
         try:
             Ftex.read(os.path.join(textures, stem + '.ftex')).image()
         except (OSError, ValueError, RuntimeError, IndexError, struct.error, zlib.error) as ex:
             raise HairError(f'{os.path.basename(donor_dir)}: {stem}.ftex: {ex}') from ex
     beard_hidden = trim_beard(dh, df, ref_uv, connected_beard) if no_beard and ref_uv is not None else 0
+    if beard_part and not no_beard and ref_uv is not None:
+        beard_hidden = trim_beard(dh, df, ref_uv, True, keep=beard_part)
     oh, of = head.face.model(HAIR_MODEL), head.face.model(FACE_MODEL)
     if not _skin(dh) or not _skin(oh):
         raise HairError('donor or head has no scalp in its hair model; pick another donor')
@@ -559,6 +582,8 @@ def donor_skin_texture(donor_dir, base_dir=None, hair_model=None, ref_uv=None, b
     def load(d):
         return np.asarray(Ftex.read(os.path.join(d, 'sourceimages', '#windx11', 'face_bsm_alp.ftex')).image(),
                           np.float32)
+    if base_dir is not None and not os.path.exists(os.path.join(donor_dir, 'sourceimages', '#windx11', 'face_bsm_alp.ftex')):
+        return load(base_dir)                      # a hair-only donor: nothing to take over onto the skin
     donor = load(donor_dir)
     if base_dir is None or hair_model is None:
         return donor

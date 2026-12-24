@@ -215,6 +215,9 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **+1:** Aceeași coafură și la
 - **Nu poate fi folosit ca tunsoare:** Acest filtru din Assets arată aceste fețe; faceți clic pe una pentru a vedea motivul.
 - Unele capete sunt construite diferit de celelalte. Dacă scalpul nu se potrivește, coafura nu este oferită; filtrul arată motivul.
+- **Leagă o bibliotecă de coafuri:** Fișierele rămân unde sunt; nu se copiază nimic.
+- **Elimină banderola:** Când programul alege singur coafura, o oglindește după fotografie și omite banderola.
+- **Doar mustața:** La preluarea bărbii puteți lua și doar mustața sau doar barba de pe bărbie și obraji (doar la bărbi cu piese 3D proprii).
 - Părțile ochilor din modelul de păr sunt omise la schimb. Fața își păstrează propriii ochi.
 - **Înainte și după, alăturat:** În biblioteca de coafuri, tastele săgeți parcurg coafurile.
 - **Salvare fără pierderi:** la salvarea unei texturi se recalculează doar blocurile 4×4 modificate; restul rămâne neschimbat.

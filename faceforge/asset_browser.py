@@ -118,6 +118,30 @@ class AssetBrowser:
                 self.events.put(('discovery_error', str(error)))
         self.work.submit(run)
 
+    def link_library(self):
+        """Add a hairstyle library of the user's own as face folders; its files stay where they are."""
+        from tkinter import filedialog, messagebox
+        from .face_packs import library_roots
+        folder = filedialog.askdirectory(title=self.t('ab_link'), parent=self.frame)
+        if not folder:
+            return
+        found = library_roots(folder)
+        if not found:
+            messagebox.showinfo(self.t('ab_link'), self.t('ab_link_none'), parent=self.frame)
+            return
+        current = list(self.roots())
+        known = {os.path.normcase(os.path.abspath(path)) for path in current}
+        added = [path for path in found if os.path.normcase(path) not in known]
+        if added:
+            self.app.faces_box.delete('1.0', 'end')
+            self.app.faces_box.insert('1.0', '\n'.join(current + added))
+            settings = self.app.cfg.get('face_packs', {})
+            if isinstance(settings.get('active_packs'), list):      # a hand-picked list would leave it out
+                settings['active_packs'] = settings['active_packs'] + added
+            self.app.persist_options()
+        messagebox.showinfo(self.t('ab_link'), self.t('ab_link_done', p=', '.join(found)), parent=self.frame)
+        self.refresh()
+
     def open_packs(self):
         from .pack_ui import PackDialog
         if getattr(self, 'pack_dialog', None) and self.pack_dialog.win.winfo_exists():
@@ -160,6 +184,7 @@ class AssetBrowser:
         ttk.Separator(left).pack(fill='x', pady=8)
         ttk.Button(left, text=self.t('pack_title'), command=self.open_packs).pack(fill='x', pady=(4, 0))
         ttk.Button(left, text=self.t('quality_title'), command=self.quality_report).pack(fill='x', pady=(4, 0))
+        ttk.Button(left, text=self.t('ab_link'), command=self.link_library).pack(fill='x', pady=(4, 0))
         ttk.Label(left, text=self.t('pm_search'), style='Panel.TLabel').pack(anchor='w', pady=(10, 0))
         ttk.Entry(left, textvariable=self.query, width=20).pack(fill='x')
         self.query.trace_add('write', self.filter_changed)
