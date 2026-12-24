@@ -361,6 +361,26 @@ def scalp_flap(of, oh, ref_uv):
     return float(np.abs(scalp[below, 0] - (left[0] + right[0]) / 2).max() / (abs(left[0] - right[0]) / 2))
 
 
+def _uv_share(uv, ours):
+    """Share of the points that have a partner within a hair's breadth in our UV layout."""
+    return float((_nearest(uv, ours)[1] < 0.004).mean()) if len(uv) else 0.0
+
+
+def skin_pairing(face_uv, hair_uv, ours):
+    """Which donor skin can be paired with our head through the UV map: 'all'; 'hair' when only the face
+    model is laid out differently and the hair model carries a proper scalp; None when neither works."""
+    if _uv_share(np.concatenate([face_uv, hair_uv]), ours) >= 0.9:
+        return 'all'
+    if len(hair_uv) > 100 and _uv_share(hair_uv, ours) >= 0.9:      # a few stray vertices prove nothing
+        return 'hair'
+    return None
+
+
+def skin_uvs(model):
+    parts = [m.uvs(0) for _, m in _skin(model)]
+    return np.concatenate(parts).astype(np.float64) if parts else np.zeros((0, 2))
+
+
 def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, connected_beard=False):
     """Put the donor's hair model on the head (in place).  Returns the set of
     texture stems that must come from the donor folder.  no_beard (with
@@ -395,7 +415,8 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
     o_tan = np.concatenate([m.vertices['tangent'] for m in ours]) if all('tangent' in m.vertices for m in ours) else None
 
     # donor skin -> partner on our head through the UV map
-    d_meshes = [m for _, m in _skin(df) + _skin(dh)]
+    pairing = skin_pairing(skin_uvs(df), skin_uvs(dh), o_uv)
+    d_meshes = [m for _, m in ([] if pairing == 'hair' else _skin(df)) + _skin(dh)]
     d_uv = np.concatenate([m.uvs(0) for m in d_meshes]).astype(np.float64)
     d_pos = np.concatenate([m.positions() for m in d_meshes]).astype(np.float64)
     idx, dist = _nearest(d_uv, o_uv)
@@ -501,6 +522,29 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
     return donor_tex
 
 
+def _keep_off_the_face(mask, base_dir, ref_uv):
+    """Some donors carry nearly a whole head skin in their hair model: taking their colours there would
+    repaint the face.  Then only the base head's own scalp area takes them."""
+    from .raster import rasterize
+    h, w = mask.shape
+    covers = lambda m: all(m[min(h - 1, int(ref_uv[k][1] * h)), min(w - 1, int(ref_uv[k][0] * w))] > 0
+                           for k in ('brow_r', 'brow_l', 'chin') if k in ref_uv)
+    if not covers(mask):
+        return mask
+    base = FaceFpk.read(os.path.join(base_dir, '#Win', 'face.fpk'))
+    scalp = np.zeros_like(mask)
+    for _, mesh in _skin(base.model(HAIR_MODEL)) if HAIR_MODEL in base.model_names() else []:
+        tid, _, _ = rasterize((mesh.uvs(0).astype(np.float64) * [w, h])[mesh.triangles.astype(np.int64)], w, h)
+        scalp[tid >= 0] = 1.0
+    if covers(scalp):                      # the base is such a head too: spare the area between its face points
+        from PIL import Image, ImageDraw
+        face = Image.new('L', (w, h), 0)
+        ring = [(ref_uv[k][0] * w, ref_uv[k][1] * h) for k in ('brow_r', 'brow_l', 'left', 'chin', 'right')]
+        ImageDraw.Draw(face).polygon(ring, fill=1)
+        scalp[np.asarray(face) > 0] = 0.0
+    return scalp
+
+
 def donor_skin_texture(donor_dir, base_dir=None, hair_model=None, ref_uv=None, behind=None):
     """Skin texture base for the photo (float (H, W, 4)).
 
@@ -539,6 +583,8 @@ def donor_skin_texture(donor_dir, base_dir=None, hair_model=None, ref_uv=None, b
             tri = tri[np.where(centre[:, 1] > level, centre[:, 2] < front + 0.01, centre[:, 2] < front - 0.005)]
             tid, _, _ = rasterize((uv * [w, h])[tri], w, h)
             mask[tid >= 0] = 1.0
+    if ref_uv is not None:
+        mask = _keep_off_the_face(mask, base_dir, ref_uv)
     m = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(max(3, w // 128) | 1))
     m = np.asarray(m.filter(ImageFilter.GaussianBlur(max(1, w // 256))), np.float32)[..., None] / 255.0
     scalp = donor[..., :3]

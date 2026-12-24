@@ -214,6 +214,7 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Modifier dans Blender:** Non repris – le visage reste inchangé : Un objet manque ou a été renommé; Les faces ou l’ordre des points ont changé. Le visage a changé entre-temps. Rouvrez-le dans Blender.
 - **+1:** Même coiffure aussi chez 
 - **Inutilisable comme coiffure:** Ce filtre dans Assets affiche ces visages ; cliquez sur l’un d’eux pour voir la raison.
+- Certaines têtes sont construites autrement que les autres. Si le cuir chevelu ne convient pas, la coiffure n’est pas proposée ; le filtre en donne la raison.
 - Les parties des yeux dans le modèle de cheveux sont omises lors de l’échange. Le visage garde ses propres yeux.
 - **Avant et après côte à côte:** Dans la bibliothèque de coiffures, les flèches font défiler les coiffures.
 - **Enregistrement sans perte :** À l’enregistrement d’une texture, seuls les blocs 4×4 modifiés sont recalculés ; le reste ne change pas.

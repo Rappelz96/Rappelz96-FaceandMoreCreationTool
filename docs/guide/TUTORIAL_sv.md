@@ -214,6 +214,7 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Redigera i Blender:** Inte överfört – ansiktet är oförändrat: Ett objekt saknas eller har bytt namn; Ytor eller punkternas ordning har ändrats. Ansiktet har ändrats under tiden. Öppna det i Blender igen.
 - **+1:** Samma frisyr även hos
 - **Kan inte användas som frisyr:** Det här filtret under Assets visar dessa ansikten; klicka på ett för att se orsaken.
+- Vissa huvuden är uppbyggda annorlunda än övriga. Passar inte hårbotten erbjuds inte frisyren; filtret anger orsaken.
 - Ögondelar i hårmodellen utelämnas vid byte. Ansiktet behåller sina egna ögon.
 - **Före och efter bredvid varandra:** I frisyrbiblioteket bläddrar piltangenterna bland frisyrerna.
 - **Förlustfri sparning:** när en textur sparas beräknas bara de ändrade 4×4-blocken om; resten förblir oförändrat.

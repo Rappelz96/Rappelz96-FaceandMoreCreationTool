@@ -214,6 +214,7 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Muokkaa Blenderissä:** Ei siirretty – kasvot pysyvät ennallaan: Objekti puuttuu tai on nimetty uudelleen; Pintoja tai pisteiden järjestystä on muutettu. Kasvot ovat sillä välin muuttuneet. Avaa ne uudelleen Blenderissä.
 - **+1:** Sama kampaus myös
 - **Ei kelpaa kampaukseksi:** Tämä Assets-näkymän suodatin näyttää nämä kasvot; napsauta yhtä nähdäksesi syyn.
+- Jotkin päät on rakennettu toisin kuin muut. Jos päänahka ei sovi, kampausta ei tarjota; suodatin kertoo syyn.
 - Hiusmallissa olevat silmäosat jätetään vaihdossa pois. Kasvojen omat silmät säilyvät.
 - **Ennen ja jälkeen vierekkäin:** Kampauskirjastossa nuolinäppäimillä selataan kampauksia.
 - **Häviötön tallennus:** Tekstuuria tallennettaessa lasketaan uudelleen vain muuttuneet 4×4-lohkot; muu pysyy ennallaan.

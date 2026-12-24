@@ -12,6 +12,8 @@ def reason(record):
     """(text key, values) for a face that cannot give its hair to another one; None when it can."""
     if usable(record):
         return None
+    if record.get('hair_fit') is False:
+        return 'hair_why_layout', {}
     try:
         face = FaceFpk.read(str(Path(record['path']) / '#Win' / 'face.fpk'))
         if HAIR_MODEL not in face.model_names():

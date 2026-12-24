@@ -214,6 +214,7 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Editează în Blender:** Nepreluat – fața rămâne neschimbată: Lipsește un obiect sau a fost redenumit; S-au schimbat fețele sau ordinea punctelor. Fața s-a modificat între timp. Deschideți-o din nou în Blender.
 - **+1:** Aceeași coafură și la
 - **Nu poate fi folosit ca tunsoare:** Acest filtru din Assets arată aceste fețe; faceți clic pe una pentru a vedea motivul.
+- Unele capete sunt construite diferit de celelalte. Dacă scalpul nu se potrivește, coafura nu este oferită; filtrul arată motivul.
 - Părțile ochilor din modelul de păr sunt omise la schimb. Fața își păstrează propriii ochi.
 - **Înainte și după, alăturat:** În biblioteca de coafuri, tastele săgeți parcurg coafurile.
 - **Salvare fără pierderi:** la salvarea unei texturi se recalculează doar blocurile 4×4 modificate; restul rămâne neschimbat.

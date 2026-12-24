@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Failus nevar nolasīt.",
   "hair_why_other": "Galvu neizdevās izmērīt.",
   "hair_why_texture": "Trūkst matu tekstūru: {parts}",
+  "hair_why_layout": "Galvas āda ir veidota citādi nekā pārējām galvām; maiņa būtu nepilnīga.",
   "hair_why_blotch": "Galvas āda sniedzas sejā; nomaiņa atstātu plankumus.",
   "bb_blocked": "Nav pārņemts – seja paliek nemainīta:",
   "bb_missing": "Trūkst objekta vai tas pārdēvēts",

@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Tiedostoja ei voi lukea.",
   "hair_why_other": "Päätä ei voitu mitata.",
   "hair_why_texture": "Hiustekstuureja puuttuu: {parts}",
+  "hair_why_layout": "Päänahka on rakennettu toisin kuin muissa päissä; vaihto jäisi puutteelliseksi.",
   "hair_why_blotch": "Päänahka ulottuu kasvoihin; vaihto jättäisi läikkiä.",
   "bb_blocked": "Ei siirretty – kasvot pysyvät ennallaan:",
   "bb_missing": "Objekti puuttuu tai on nimetty uudelleen",

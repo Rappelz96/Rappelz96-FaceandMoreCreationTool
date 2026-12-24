@@ -214,6 +214,7 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Uredi v Blenderju:** Ni prevzeto – obraz ostane enak: Predmet manjka ali je preimenovan; Spremenjene so ploskve ali vrstni red točk. Obraz se je medtem spremenil. Znova ga odprite v Blenderju.
 - **+1:** Enaka pričeska tudi pri
 - **Ni uporabno kot pričeska:** Ta filter v Assets prikaže te obraze; kliknite enega za prikaz razloga.
+- Nekatere glave so zgrajene drugače kot druge. Če se lasišče ne ujema, pričeska ni na voljo; filter navede razlog.
 - Deli oči v modelu las se pri zamenjavi izpustijo. Obraz obdrži svoje oči.
 - **Prej in potem drug ob drugem:** V knjižnici pričesk se s puščicami pomikate med pričeskami.
 - **Shranjevanje brez izgub:** pri shranjevanju teksture se znova izračunajo le spremenjeni bloki 4×4; drugo ostane nespremenjeno.

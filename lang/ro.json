@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Fișierele nu pot fi citite.",
   "hair_why_other": "Capul nu a putut fi măsurat.",
   "hair_why_texture": "Lipsesc texturi de păr: {parts}",
+  "hair_why_layout": "Scalpul este organizat diferit față de alte capete; schimbul ar fi incomplet.",
   "hair_why_blotch": "Scalpul ajunge pe față; schimbul ar lăsa pete.",
   "bb_blocked": "Nepreluat – fața rămâne neschimbată:",
   "bb_missing": "Lipsește un obiect sau a fost redenumit",

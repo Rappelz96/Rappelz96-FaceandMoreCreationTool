@@ -293,6 +293,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **In Blender bearbeiten:** Nicht übernommen – das Gesicht bleibt unverändert: Ein Objekt fehlt oder wurde umbenannt; Flächen oder Reihenfolge der Punkte wurden verändert. Das Face wurde inzwischen geändert. Bitte erneut in Blender öffnen.
 - **+1:** Gleiche Frisur auch bei
 - **Nicht als Frisur nutzbar:** Dieser Filter unter Assets zeigt diese Faces; beim Anklicken steht der Grund dabei.
+- Manche Köpfe sind anders aufgebaut als die übrigen. Passt die Kopfhaut nicht, wird die Frisur nicht angeboten; der Filter nennt den Grund.
 - Augenteile, die im Haarmodell stecken, werden beim Tausch weggelassen. Die eigenen Augen des Faces bleiben dabei erhalten.
 - **Vorher und Nachher nebeneinander:** In der Frisurenbibliothek blättern die Pfeiltasten durch die Frisuren.
 - **Verlustfreies Speichern:** Beim Speichern einer Textur werden nur die geänderten 4×4-Blöcke neu berechnet; der Rest bleibt unverändert.

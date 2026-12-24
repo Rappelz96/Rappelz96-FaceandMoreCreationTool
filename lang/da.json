@@ -106,6 +106,7 @@
   "hair_why_unreadable": "Filerne kan ikke læses.",
   "hair_why_other": "Hovedet kunne ikke opmåles.",
   "hair_why_texture": "Der mangler hårteksturer: {parts}",
+  "hair_why_layout": "Hovedbunden er bygget anderledes end på andre hoveder; udskiftningen ville blive ufuldstændig.",
   "hair_why_blotch": "Hovedbunden når ind i ansigtet; et skift ville give pletter.",
   "bb_blocked": "Ikke overført – ansigtet er uændret:",
   "bb_missing": "Et objekt mangler eller er omdøbt",

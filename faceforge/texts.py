@@ -175,6 +175,7 @@ T = {
     'cam_photo': ('Foto in der Ecke', 'Photo in the corner'),
     'hs_side_by_side': ('Vorher und Nachher nebeneinander', 'Before and after side by side'),
     'hair_why_texture': ('Haartexturen fehlen: {parts}', 'Hair textures are missing: {parts}'),
+    'hair_why_layout': ('Die Kopfhaut ist anders aufgebaut als bei den übrigen Köpfen; der Tausch wäre unvollständig.', 'The scalp is laid out differently from other heads; a swap would be incomplete.'),
     'hair_why_blotch': ('Die Kopfhaut reicht ins Gesicht; der Tausch würde Flecken machen.', 'The scalp reaches into the face; swapping would leave blotches.'),
     'hair_unused': ('Nicht als Frisur nutzbar', 'Not usable as a hairstyle'),
     'hair_why_nohair': ('Das Face hat kein eigenes Haarmodell.', 'The face has no hair model of its own.'),

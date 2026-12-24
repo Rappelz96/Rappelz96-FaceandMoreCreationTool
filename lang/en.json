@@ -202,6 +202,7 @@
   "hair_why_unreadable": "The files cannot be read.",
   "hair_why_other": "The head could not be measured.",
   "hair_why_texture": "Hair textures are missing: {parts}",
+  "hair_why_layout": "The scalp is laid out differently from other heads; a swap would be incomplete.",
   "hair_why_blotch": "The scalp reaches into the face; swapping would leave blotches.",
   "bb_blocked": "Not taken over – the face stays as it is:",
   "bb_missing": "An object is missing or was renamed",

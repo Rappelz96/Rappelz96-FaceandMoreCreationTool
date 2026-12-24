@@ -214,6 +214,7 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Taisyti programoje Blender:** Neperkelta – veidas lieka toks pat: Trūksta objekto arba jis pervadintas; Pakeisti paviršiai arba taškų tvarka. Veidas per tą laiką pasikeitė. Atverkite jį Blender iš naujo.
 - **+1:** Ta pati šukuosena ir
 - **Netinka kaip šukuosena:** Šis filtras skiltyje „Assets“ rodo šiuos veidus; spustelėkite veidą, kad pamatytumėte priežastį.
+- Kai kurios galvos sudarytos kitaip nei kitos. Jei galvos oda netinka, šukuosena nesiūloma; filtras nurodo priežastį.
 - Plaukų modelyje esančios akių dalys keičiant praleidžiamos. Veidas išlaiko savo akis.
 - **Prieš ir po greta:** Šukuosenų bibliotekoje rodyklių klavišais galima pereiti per šukuosenas.
 - **Įrašymas be nuostolių:** įrašant tekstūrą iš naujo apskaičiuojami tik pakeisti 4×4 blokai; visa kita lieka nepakeista.

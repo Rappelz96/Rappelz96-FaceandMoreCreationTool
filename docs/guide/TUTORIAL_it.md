@@ -214,6 +214,7 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Modifica in Blender:** Non riportato – il viso resta invariato: Un oggetto manca o è stato rinominato; Sono cambiate le facce o l’ordine dei vertici. Il viso è cambiato nel frattempo. Riaprilo in Blender.
 - **+1:** Stessa pettinatura anche in
 - **Non utilizzabile come pettinatura:** Questo filtro in Assets mostra questi visi; fai clic su uno per leggere il motivo.
+- Alcune teste sono costruite diversamente dalle altre. Se il cuoio capelluto non è compatibile, l’acconciatura non viene proposta; il filtro ne indica il motivo.
 - Le parti degli occhi nel modello dei capelli vengono omesse nello scambio. Il viso conserva i propri occhi.
 - **Prima e dopo affiancati:** Nella libreria delle pettinature le frecce scorrono le pettinature.
 - **Salvataggio senza perdite:** Salvando una texture vengono ricalcolati solo i blocchi 4×4 modificati; il resto resta invariato.

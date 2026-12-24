@@ -214,6 +214,7 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Editar no Blender:** Não aplicado – o rosto fica como está: Falta um objeto ou foi renomeado; As faces ou a ordem dos vértices foram alteradas. O rosto mudou entretanto. Abra-o de novo no Blender.
 - **+1:** Mesmo penteado também em
 - **Não utilizável como penteado:** Este filtro em Assets mostra esses rostos; clique num para ver o motivo.
+- Algumas cabeças são construídas de forma diferente das outras. Se o couro cabeludo não servir, o penteado não é oferecido; o filtro indica o motivo.
 - As partes dos olhos no modelo de cabelo são omitidas na troca. O rosto mantém os seus próprios olhos.
 - **Antes e depois lado a lado:** Na biblioteca de penteados, as setas percorrem os penteados.
 - **Gravação sem perdas:** ao guardar uma textura só são recalculados os blocos 4×4 alterados; o resto fica inalterado.

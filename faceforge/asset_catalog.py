@@ -3,15 +3,19 @@ import hashlib
 import json
 import logging
 import os
+import struct
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from itertools import islice
 from pathlib import Path
+from threading import Lock
 
+import numpy as np
 from PIL import Image
 
 from .editor import write_json
+from .hair import FACE_MODEL, HAIR_MODEL, skin_pairing, skin_uvs
 from .hairmatch import INDEX, catalog, donor_features, reference_uvs
 from .setupcheck import inspect_face_folder
 from pesfmt import FaceFpk
@@ -53,7 +57,47 @@ def dependencies(roots, ids):
     return [[os.path.join(str(root), pid), signature(os.path.join(str(root), pid))] for pid in ids for root in roots]
 
 
-SCHEMA = 6      # raise when inspect() records something new or classifies differently: the next scan reads every face again
+SCHEMA = 7      # raise when inspect() records something new or classifies differently: the next scan reads every face again
+
+
+def _layout(folder):
+    """(face skin UVs, hair model skin UVs) of a face; None when it cannot be read or has no scalp."""
+    try:
+        face = FaceFpk.read(Path(folder) / '#Win/face.fpk')
+        uvs = skin_uvs(face.model(FACE_MODEL)), skin_uvs(face.model(HAIR_MODEL))
+    except (OSError, ValueError, KeyError, RuntimeError, struct.error):   # not a reference then
+        return None
+    return uvs if all(len(uv) > 100 for uv in uvs) else None
+
+
+def standard_layout(folders, tries=7):
+    """Skin UVs most heads of the library share: a hair donor must fit them to be swapped onto the others."""
+    found = []
+    for folder in folders:
+        uvs = _layout(folder)
+        if uvs:
+            found.append(uvs)
+        if len(found) == tries:
+            break
+    if len(found) < 3:
+        return None                                   # too few heads to say which layout is the usual one
+    ours = [np.concatenate(uvs) for uvs in found]
+    return max(ours, key=lambda ref: sum(skin_pairing(face, hair, ref) is not None for face, hair in found))
+
+
+def check_layout(record, folder, usual_layout):
+    """A hair whose skin fits neither way onto the usual head is not offered (record['hair_fit'] False)."""
+    if not record.get('compatible') or HAIR_MODEL not in record.get('models', []):
+        return
+    ours = usual_layout()
+    if ours is None:
+        return
+    try:
+        face = FaceFpk.read(Path(folder) / '#Win/face.fpk')
+        record['hair_fit'] = skin_pairing(skin_uvs(face.model(FACE_MODEL)), skin_uvs(face.model(HAIR_MODEL)), ours) is not None
+    except (OSError, ValueError, KeyError, RuntimeError, struct.error):
+        return                                         # the swap itself says what is wrong with it
+    record['compatible'] = record['hair_fit']
 
 
 def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False, *, selected=None, merge=False, workers=1):
@@ -85,6 +129,15 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
             except Exception:
                 continue
     counts = Counter(folder.name.casefold() for folder in folders.values())
+    known = [Path(record['path']) for record in previous.values() if record.get('hair_fit')]
+    layout_lock, layout = Lock(), []
+
+    def usual_layout():                                # worked out once, and only when a face has to be read
+        with layout_lock:
+            if not layout:
+                layout.append(standard_layout(known + sorted(folders.values())))
+            return layout[0]
+
     def examine(item):
         key, folder = item
         try:
@@ -96,6 +149,7 @@ def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda
                 record = old.copy()
             else:
                 record = inspect(folder, roots, files, ref_uv)
+                check_layout(record, folder, usual_layout)
             if 'hair_key' not in record and 'hair_high.fmdl' in record.get('models', []):
                 from .hair_same import hair_key      # also for entries read by an older version
                 record['hair_key'] = hair_key(folder, roots)
@@ -157,7 +211,8 @@ def inspect(folder, roots, files, ref_uv):
         if isinstance(error, OSError):
             hair_checked = False   # a locked or unreadable file is tried again next time
         LOG.debug('Unable to classify %s: %s', folder, error)
-    return dict(models=models, types=types, colour=colour, external=external, refs=refs, deps=dependencies(roots, refs), compatible=bool(types), hair_checked=hair_checked,
+    return dict(models=models, types=types, colour=colour, external=external, refs=refs, deps=dependencies(roots, refs), compatible=bool(types),
+                hair_checked=hair_checked,
                 issues=result['issues'], files=files, beard_colour=beard_colour, hair_features=hair_features, beard_only_textures=beard_only_textures)
 
 

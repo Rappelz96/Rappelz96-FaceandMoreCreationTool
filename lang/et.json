@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Faile ei saa lugeda.",
   "hair_why_other": "Pead ei õnnestunud mõõta.",
   "hair_why_texture": "Juuksetekstuurid puuduvad: {parts}",
+  "hair_why_layout": "Peanahk on üles ehitatud teisiti kui teistel peadel; vahetus jääks poolikuks.",
   "hair_why_blotch": "Peanahk ulatub näole; vahetus jätaks laike.",
   "bb_blocked": "Üle ei võetud – nägu jääb samaks:",
   "bb_missing": "Objekt puudub või on ümber nimetatud",

@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Dosyalar okunamıyor.",
   "hair_why_other": "Kafa ölçülemedi.",
   "hair_why_texture": "Saç dokuları eksik: {parts}",
+  "hair_why_layout": "Kafa derisi diğer kafalardan farklı düzenlenmiş; değiştirme eksik kalırdı.",
   "hair_why_blotch": "Saç derisi yüze taşıyor; değiştirmek leke bırakır.",
   "bb_blocked": "Aktarılmadı – yüz olduğu gibi kalıyor:",
   "bb_missing": "Bir nesne eksik veya yeniden adlandırılmış",

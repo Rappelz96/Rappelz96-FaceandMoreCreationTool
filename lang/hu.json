@@ -436,6 +436,7 @@
   "hair_why_unreadable": "A fájlok nem olvashatók.",
   "hair_why_other": "A fejet nem sikerült megmérni.",
   "hair_why_texture": "Hiányzó hajtextúrák: {parts}",
+  "hair_why_layout": "A fejbőr felépítése eltér a többi fejétől; a csere hiányos lenne.",
   "hair_why_blotch": "A fejbőr az arcra is kiterjed; a csere foltokat hagyna.",
   "bb_blocked": "Nem került átvételre – az arc változatlan:",
   "bb_missing": "Egy objektum hiányzik vagy átnevezték",

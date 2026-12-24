@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Impossibile leggere i file.",
   "hair_why_other": "Non è stato possibile misurare la testa.",
   "hair_why_texture": "Mancano texture dei capelli: {parts}",
+  "hair_why_layout": "Il cuoio capelluto è disposto diversamente dalle altre teste; lo scambio risulterebbe incompleto.",
   "hair_why_blotch": "Il cuoio capelluto arriva sul viso; lo scambio lascerebbe macchie.",
   "bb_blocked": "Non riportato – il viso resta invariato:",
   "bb_missing": "Un oggetto manca o è stato rinominato",

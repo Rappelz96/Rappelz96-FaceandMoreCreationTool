@@ -436,6 +436,7 @@
   "hair_why_unreadable": "No se pueden leer los archivos.",
   "hair_why_other": "No se pudo medir la cabeza.",
   "hair_why_texture": "Faltan texturas de pelo: {parts}",
+  "hair_why_layout": "El cuero cabelludo tiene una disposición distinta a la de otras cabezas; el cambio quedaría incompleto.",
   "hair_why_blotch": "El cuero cabelludo entra en la cara; el cambio dejaría manchas.",
   "bb_blocked": "No se ha aplicado: la cara queda igual:",
   "bb_missing": "Falta un objeto o se ha renombrado",

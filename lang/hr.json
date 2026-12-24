@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Datoteke se ne mogu pročitati.",
   "hair_why_other": "Glavu nije bilo moguće izmjeriti.",
   "hair_why_texture": "Nedostaju teksture kose: {parts}",
+  "hair_why_layout": "Vlasište je složeno drukčije nego kod drugih glava; zamjena bi bila nepotpuna.",
   "hair_why_blotch": "Vlasište zalazi u lice; zamjena bi ostavila mrlje.",
   "bb_blocked": "Nije preuzeto – lice ostaje isto:",
   "bb_missing": "Objekt nedostaje ili je preimenovan",

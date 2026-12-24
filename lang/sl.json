@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Datotek ni mogoče prebrati.",
   "hair_why_other": "Glave ni bilo mogoče izmeriti.",
   "hair_why_texture": "Manjkajo teksture las: {parts}",
+  "hair_why_layout": "Lasišče je urejeno drugače kot pri drugih glavah; zamenjava bi bila nepopolna.",
   "hair_why_blotch": "Lasišče sega na obraz; zamenjava bi pustila lise.",
   "bb_blocked": "Ni prevzeto – obraz ostane enak:",
   "bb_missing": "Predmet manjka ali je preimenovan",

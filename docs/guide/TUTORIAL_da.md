@@ -214,6 +214,7 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Rediger i Blender:** Ikke overført – ansigtet er uændret: Et objekt mangler eller er omdøbt; Flader eller punkternes rækkefølge er ændret. Ansigtet er ændret i mellemtiden. Åbn det i Blender igen.
 - **+1:** Samme frisure også hos
 - **Kan ikke bruges som frisure:** Dette filter under Assets viser disse ansigter; klik på et for at se årsagen.
+- Nogle hoveder er bygget anderledes end de andre. Passer hovedbunden ikke, tilbydes frisuren ikke; filteret viser årsagen.
 - Øjendele i hårmodellen udelades ved skift. Ansigtet beholder sine egne øjne.
 - **Før og efter side om side:** I frisurebiblioteket bladrer piletasterne gennem frisurerne.
 - **Tabsfri lagring:** Når en tekstur gemmes, beregnes kun de ændrede 4×4-blokke igen; resten forbliver uændret.

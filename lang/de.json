@@ -202,6 +202,7 @@
   "hair_why_unreadable": "Die Dateien lassen sich nicht lesen.",
   "hair_why_other": "Der Kopf konnte nicht vermessen werden.",
   "hair_why_texture": "Haartexturen fehlen: {parts}",
+  "hair_why_layout": "Die Kopfhaut ist anders aufgebaut als bei den übrigen Köpfen; der Tausch wäre unvollständig.",
   "hair_why_blotch": "Die Kopfhaut reicht ins Gesicht; der Tausch würde Flecken machen.",
   "bb_blocked": "Nicht übernommen – das Gesicht bleibt unverändert:",
   "bb_missing": "Ein Objekt fehlt oder wurde umbenannt",

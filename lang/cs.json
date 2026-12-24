@@ -106,6 +106,7 @@
   "hair_why_unreadable": "Soubory nelze přečíst.",
   "hair_why_other": "Hlavu se nepodařilo změřit.",
   "hair_why_texture": "Chybí textury vlasů: {parts}",
+  "hair_why_layout": "Vlasová pokožka je uspořádána jinak než u ostatních hlav; výměna by byla neúplná.",
   "hair_why_blotch": "Pokožka hlavy zasahuje do obličeje; výměna by zanechala skvrny.",
   "bb_blocked": "Nepřevzato – obličej zůstává beze změny:",
   "bb_missing": "Objekt chybí nebo byl přejmenován",

@@ -436,6 +436,7 @@
   "hair_why_unreadable": "Filerna kan inte läsas.",
   "hair_why_other": "Huvudet kunde inte mätas.",
   "hair_why_texture": "Hårtexturer saknas: {parts}",
+  "hair_why_layout": "Hårbotten är uppbyggd annorlunda än på andra huvuden; bytet skulle bli ofullständigt.",
   "hair_why_blotch": "Hårbotten når in i ansiktet; ett byte skulle ge fläckar.",
   "bb_blocked": "Inte överfört – ansiktet är oförändrat:",
   "bb_missing": "Ett objekt saknas eller har bytt namn",
