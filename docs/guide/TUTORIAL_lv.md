@@ -227,3 +227,5 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Slāņu studija atceras slāņus katrai sejai un tekstūrai un nākamreiz tos atkal parāda; facepack paliek nemainīgs.
 - **Ass attēlojums:** Spēkā no nākamās palaišanas. Pie Windows mērogošanas 125 vai 150 % teksts kļūst ass; attēli šķiet samērā mazāki.
 - Ja vienlaikus notiek vairāki uzdevumi, kājenē redzams katrs atsevišķi; apturēt var seju veidošanu.
+- **Pēc tam izslēgt datoru:** izvēles rūtiņa blakus apturēšanas pogai. Pēc izveides dators izslēdzas pēc 60 sekunžu atskaites; „Neizslēgt“ to atceļ. Pēc apturēšanas tas paliek ieslēgts. Katrā palaišanā rūtiņa ir tukša.
+- Pakešu režīms → **Visa komanda**

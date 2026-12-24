@@ -227,3 +227,5 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Studio warstw pamięta warstwy dla każdej twarzy i tekstury i pokazuje je przy następnym otwarciu; facepack pozostaje bez zmian.
 - **Ostry obraz:** Działa od następnego uruchomienia. Przy skalowaniu Windows 125 lub 150 % tekst jest ostry; obrazy wydają się proporcjonalnie mniejsze.
 - Gdy działa kilka zadań naraz, stopka pokazuje każde osobno; tworzenie twarzy można zatrzymać.
+- **Potem wyłącz komputer:** pole wyboru obok przycisku zatrzymania. Po utworzeniu komputer wyłącza się po 60 sekundach odliczania; „Nie wyłączaj” anuluje. Po zatrzymaniu pozostaje włączony. Przy każdym uruchomieniu pole jest odznaczone.
+- Tryb wsadowy → **Cała drużyna**

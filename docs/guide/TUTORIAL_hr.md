@@ -227,3 +227,5 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Studio za slojeve pamti slojeve po licu i teksturi i sljedeći ih put ponovno prikazuje; facepack ostaje nepromijenjen.
 - **Oštar prikaz:** Vrijedi od sljedećeg pokretanja. Uz Windows skaliranje od 125 ili 150 % tekst je oštar; slike se čine razmjerno manjima.
 - Kad više zadataka radi istodobno, podnožje prikazuje svaki zasebno; zaustaviti se može izrada lica.
+- **Zatim ugasi računalo:** kvačica pored gumba za zaustavljanje. Nakon izrade računalo se gasi poslije odbrojavanja od 60 sekundi; „Nemoj ugasiti“ to otkazuje. Nakon zaustavljanja ostaje upaljeno. Pri svakom pokretanju kvačica je isključena.
+- Skupni način → **Cijela momčad**

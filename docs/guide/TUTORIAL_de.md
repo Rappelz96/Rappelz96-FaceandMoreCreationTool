@@ -237,12 +237,12 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 
 ## 32. Neu in Version 0.85
 
-- Batch-Modus: Unterordner sind Teams. Eine Vorschau zeigt, was gebaut wird; du kannst Teams setzen, Fotos ausschließen und Spieler wählen. Die Gesichter landen in Ausgabe/Team/ID; vorhandene werden übersprungen. 3D Workspace: der Reiter „Kamera“ hat Regler und zeigt alle Tasten.
+- Gesamtes Team: Unterordner sind Teams. Eine Vorschau zeigt, was gebaut wird; du kannst Teams setzen, Fotos ausschließen und Spieler wählen. Die Gesichter landen in Ausgabe/Team/ID; vorhandene werden übersprungen. 3D Workspace: der Reiter „Kamera“ hat Regler und zeigt alle Tasten.
 - Im Reiter „Kamera“: Licht frei drehen (Materialvorschau), das Foto in der Ecke zeigen oder in der Ansicht „Vorne“ halbtransparent über den Kopf legen.
 
 ## 33. Neu in Version 0.86
 
-- Die Batch-Vorschau zeigt den Foto-Check jedes Fotos, und nach dem Batch erscheint ein Bericht (auch als Textdatei). Im Reiter „Kamera“ kannst du für eine Seitenansicht ein Seitenfoto wählen und mit vier Reglern ausrichten.
+- Die Vorschau für das gesamte Team zeigt den Foto-Check jedes Fotos, und nach dem Bau erscheint ein Bericht (auch als Textdatei). Im Reiter „Kamera“ kannst du für eine Seitenansicht ein Seitenfoto wählen und mit vier Reglern ausrichten.
 
 ## 34. Neu in Version 0.87
 
@@ -306,3 +306,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - Das Ebenen-Studio merkt sich die Ebenen je Face und Textur und zeigt sie beim nächsten Öffnen wieder; das Facepack bleibt unverändert.
 - **Scharfe Darstellung:** Gilt ab dem nächsten Start. Bei 125 oder 150 % Windows-Skalierung wird der Text scharf; Bilder wirken im Verhältnis kleiner.
 - Laufen mehrere Aufgaben gleichzeitig, zeigt die Fußzeile jede einzeln; Anhalten gibt es beim Bauen der Gesichter.
+- **Danach herunterfahren:** Häkchen neben „Anhalten“. Nach dem Bauen fährt der PC nach 60 Sekunden Bedenkzeit herunter; „Nicht herunterfahren“ bricht ab. Nach „Anhalten“ bleibt der PC an. Das Häkchen ist bei jedem Programmstart aus.

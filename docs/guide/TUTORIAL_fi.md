@@ -227,3 +227,5 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Tasostudio muistaa tasot kasvoittain ja tekstuureittain ja näyttää ne ensi kerralla uudelleen; facepack pysyy ennallaan.
 - **Terävä näyttö:** Voimaan seuraavasta käynnistyksestä. Windowsin 125 tai 150 %:n skaalauksella teksti on terävä; kuvat näyttävät suhteessa pienemmiltä.
 - Kun useita tehtäviä on käynnissä, alatunniste näyttää jokaisen erikseen; kasvojen rakentamisen voi pysäyttää.
+- **Sammuta lopuksi:** valintaruutu pysäytyspainikkeen vieressä. Luonnin jälkeen tietokone sammuu 60 sekunnin laskennan jälkeen; ”Älä sammuta” peruu. Pysäytyksen jälkeen kone jää päälle. Ruutu on tyhjä jokaisella käynnistyksellä.
+- Erätila → **Koko joukkue**

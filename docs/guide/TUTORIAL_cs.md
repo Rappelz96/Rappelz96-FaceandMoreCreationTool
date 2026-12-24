@@ -227,3 +227,5 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Studio vrstev si pamatuje vrstvy pro každý obličej a texturu a příště je znovu zobrazí; facepack zůstává beze změny.
 - **Ostré zobrazení:** Platí od příštího spuštění. Při měřítku Windows 125 nebo 150 % je text ostrý; obrázky působí v poměru menší.
 - Běží-li více úloh najednou, zápatí zobrazí každou zvlášť; zastavit lze vytváření obličejů.
+- **Poté vypnout počítač:** zaškrtávací pole vedle tlačítka pro zastavení. Po vytvoření se počítač po 60 sekundách odpočtu vypne; „Nevypínat“ to zruší. Po zastavení zůstane zapnutý. Po každém spuštění je pole vypnuté.
+- Dávkový režim → **Celý tým**

@@ -227,3 +227,5 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - A rétegstúdió arconként és textúránként megjegyzi a rétegeket, és legközelebb újra megmutatja őket; a facepack változatlan marad.
 - **Éles megjelenítés:** A következő indítástól érvényes. 125 vagy 150 %-os Windows-nagyításnál a szöveg éles lesz; a képek arányaiban kisebbnek hatnak.
 - Ha egyszerre több feladat fut, a lábléc mindegyiket külön mutatja; az arckészítés leállítható.
+- **Utána leállítás:** jelölőnégyzet a leállító gomb mellett. Az elkészítés után a gép 60 másodperces visszaszámlálást követően leáll; a „Ne álljon le” megszakítja. Megállítás után bekapcsolva marad. A négyzet minden indításkor üres.
+- Kötegelt mód → **Teljes csapat**

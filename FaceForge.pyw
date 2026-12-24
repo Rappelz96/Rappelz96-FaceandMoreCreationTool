@@ -878,6 +878,8 @@ class App:
         self.pause_button = ttk.Button(act, text=self.t('pa_pause'), command=self.toggle_pause)
         self.pause_button.pack(side='left', padx=2)
         ttk.Button(act, text=self.t('stop'), style='Danger.TButton', command=self.stop).pack(side='left', padx=2)
+        self.shutdown_var = tk.BooleanVar(value=False)  # never saved: off at every start
+        ttk.Checkbutton(act, text=self.t('shutdown_after'), variable=self.shutdown_var).pack(side='left', padx=4)
         ttk.Button(act, text=self.t('touchup'), style='Accent.TButton',
                    command=self.touch_up).pack(side='left', padx=(14, 2))
         flow(act)
@@ -3983,6 +3985,7 @@ class App:
             self.q.put(('job_finished', jobs, ok, bad, self.stop_flag.is_set(), cfg, done_cb))
 
     def finish_jobs(self, jobs, ok, bad, stopped, cfg, done_cb):
+        from faceforge import shutdown_after
         from faceforge.job_errors import _MESSAGES
         self.run_started = None
         self.gate.open()
@@ -4006,6 +4009,12 @@ class App:
             except Exception as ex:
                 self.log(str(ex))
         plan, self.batch_plan = getattr(self, 'batch_plan', None), None
+        if not stopped and self.shutdown_var.get() and any(
+                str(arg).endswith('photo2face.py') for _, (cmd, _) in jobs for arg in cmd):
+            if plan:
+                self.show_batch_report(plan, cfg)  # also saved in the output folder
+            shutdown_after.Countdown(self)  # no 'finished' box: nobody may be there to close it
+            return
         if plan:
             if ok and not stopped:
                 self.play_jingle()

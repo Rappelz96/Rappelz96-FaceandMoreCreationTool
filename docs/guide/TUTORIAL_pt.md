@@ -227,3 +227,5 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - O Estúdio de camadas memoriza as camadas por face e textura e mostra-as novamente da próxima vez; o facepack fica inalterado.
 - **Apresentação nítida:** Aplica-se a partir do próximo arranque. Com escala do Windows a 125 ou 150 % o texto fica nítido; as imagens parecem proporcionalmente menores.
 - Quando há várias tarefas em simultâneo, o rodapé mostra cada uma; a criação de faces pode ser parada.
+- **Desligar no fim:** caixa junto ao botão de parar. Após a criação o PC desliga depois de uma contagem de 60 segundos; «Não desligar» cancela. Se parar, fica ligado. A caixa está desativada em cada arranque.
+- Modo lote → **Equipa completa**

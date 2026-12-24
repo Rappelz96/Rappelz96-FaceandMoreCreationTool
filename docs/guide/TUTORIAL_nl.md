@@ -227,3 +227,5 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - De Lagenstudio onthoudt de lagen per gezicht en textuur en toont ze de volgende keer weer; het facepack blijft ongewijzigd.
 - **Scherpe weergave:** Geldt vanaf de volgende start. Bij 125 of 150 % Windows-schaling wordt de tekst scherp; afbeeldingen lijken verhoudingsgewijs kleiner.
 - Lopen er meerdere taken tegelijk, dan toont de voettekst elke apart; het bouwen van gezichten kun je stoppen.
+- **Daarna afsluiten:** vakje naast de stopknop. Na het maken sluit de pc af na een aftelling van 60 seconden; “Niet afsluiten” annuleert. Na stoppen blijft de pc aan. Het vakje staat bij elke start uit.
+- Batchmodus → **Heel team**

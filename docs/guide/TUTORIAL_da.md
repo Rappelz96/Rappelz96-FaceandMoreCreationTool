@@ -227,3 +227,5 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Lagstudiet husker lagene pr. ansigt og tekstur og viser dem igen næste gang; facepacken forbliver uændret.
 - **Skarp visning:** Gælder fra næste start. Ved 125 eller 150 % Windows-skalering bliver teksten skarp; billeder virker forholdsvis mindre.
 - Kører flere opgaver samtidig, viser sidefoden hver for sig; der er en stopknap til bygning af ansigter.
+- **Luk computeren bagefter:** afkrydsningsfelt ved siden af stopknappen. Efter bygningen lukker computeren efter 60 sekunders nedtælling; „Luk ikke“ annullerer. Efter stop forbliver den tændt. Feltet er slået fra ved hver programstart.
+- Batch-tilstand → **Hele holdet**

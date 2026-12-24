@@ -227,3 +227,5 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - El Estudio de capas recuerda las capas por cara y textura y las vuelve a mostrar la próxima vez; el facepack no cambia.
 - **Visualización nítida:** Se aplica desde el próximo inicio. Con escala de Windows al 125 o 150 % el texto se ve nítido; las imágenes parecen proporcionalmente más pequeñas.
 - Si hay varias tareas a la vez, el pie muestra cada una; hay botón de parada al crear caras.
+- **Apagar al terminar:** casilla junto al botón de detener. Tras la creación el PC se apaga después de 60 segundos de cuenta atrás; «No apagar» lo cancela. Si detienes, sigue encendido. La casilla está desactivada en cada inicio.
+- Modo lote → **Equipo completo**

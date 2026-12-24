@@ -227,3 +227,5 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Katman Stüdyosu katmanları yüz ve doku başına hatırlar ve bir dahaki sefere yeniden gösterir; facepack değişmeden kalır.
 - **Keskin görüntü:** Sonraki açılıştan itibaren geçerlidir. Windows ölçeklendirmesi %125 veya %150 iken metin keskinleşir; resimler oransal olarak daha küçük görünür.
 - Aynı anda birkaç görev çalışırken alt bilgi her birini ayrı gösterir; yüz oluşturma durdurulabilir.
+- **Bitince bilgisayarı kapat:** durdurma düğmesinin yanındaki onay kutusu. Oluşturmadan sonra bilgisayar 60 saniyelik geri sayımın ardından kapanır; “Kapatma” iptal eder. Durdurursan açık kalır. Kutu her açılışta işaretsizdir.
+- Toplu mod → **Tüm takım**

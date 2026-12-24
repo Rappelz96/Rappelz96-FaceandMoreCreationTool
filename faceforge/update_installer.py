@@ -42,6 +42,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/view_motion.py', 'faceforge/hair_categories.py', 'faceforge/hair_editor.py', 'faceforge/hair_gallery.py',
     'faceforge/hair_suggest.py',
     'faceforge/photo_pane.py',
+    'faceforge/shutdown_after.py',
     'faceforge/wrinkles.py',
     'faceforge/hair_mirror.py',
     'faceforge/storage.py',

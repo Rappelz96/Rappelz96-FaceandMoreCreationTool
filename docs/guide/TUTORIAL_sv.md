@@ -227,3 +227,5 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Lagerstudion kommer ihåg lagren per ansikte och textur och visar dem igen nästa gång; facepacket förblir oförändrat.
 - **Skarp visning:** Gäller från nästa start. Vid 125 eller 150 % Windows-skalning blir texten skarp; bilder ser förhållandevis mindre ut.
 - När flera uppgifter körs samtidigt visar sidfoten var och en; bygget av ansikten kan stoppas.
+- **Stäng av efteråt:** kryssruta bredvid stoppknappen. Efter skapandet stängs datorn av efter 60 sekunders nedräkning; ”Stäng inte av” avbryter. Efter stopp förblir den på. Rutan är avmarkerad vid varje programstart.
+- Batchläge → **Hela laget**

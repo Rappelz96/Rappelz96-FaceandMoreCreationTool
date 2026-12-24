@@ -227,3 +227,5 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Lo Studio livelli ricorda i livelli per volto e texture e li mostra di nuovo la volta successiva; il facepack resta invariato.
 - **Visualizzazione nitida:** Vale dal prossimo avvio. Con il ridimensionamento di Windows al 125 o 150 % il testo diventa nitido; le immagini sembrano in proporzione più piccole.
 - Se più attività sono in corso, il piè di pagina le elenca una per una; la creazione dei volti si può fermare.
+- **Spegni al termine:** casella accanto al pulsante di arresto. Dopo la creazione il PC si spegne dopo un conto alla rovescia di 60 secondi; «Non spegnere» annulla. Se interrompi, resta acceso. La casella è disattivata a ogni avvio.
+- Modalità batch → **Squadra completa**

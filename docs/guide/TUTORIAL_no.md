@@ -227,3 +227,5 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Lagstudioet husker lagene per ansikt og tekstur og viser dem igjen neste gang; facepacken forblir uendret.
 - **Skarp visning:** Gjelder fra neste oppstart. Ved 125 eller 150 % Windows-skalering blir teksten skarp; bilder virker forholdsvis mindre.
 - Kjører flere oppgaver samtidig, viser bunnteksten hver for seg; bygging av ansikter kan stoppes.
+- **Slå av etterpå:** avkryssingsboks ved siden av stoppknappen. Etter byggingen slås PC-en av etter 60 sekunders nedtelling; «Ikke slå av» avbryter. Etter stopp blir den stående på. Boksen er av ved hver programstart.
+- Batchmodus → **Hele laget**

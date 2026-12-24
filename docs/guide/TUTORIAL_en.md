@@ -237,12 +237,12 @@ Please report feedback and bugs as an issue on GitHub.
 
 ## 32. New in version 0.85
 
-- Batch mode: sub-folders are teams. A preview shows what will be built; you can set teams, exclude photos and choose players. Faces go to output/team/ID; existing ones are skipped. 3D workspace: the “Camera” tab has sliders and lists all keys.
+- Whole team: sub-folders are teams. A preview shows what will be built; you can set teams, exclude photos and choose players. Faces go to output/team/ID; existing ones are skipped. 3D workspace: the “Camera” tab has sliders and lists all keys.
 - In the “Camera” tab: turn the light freely (material preview), show the photo in the corner or lay it half-transparent over the head in the “Front” view.
 
 ## 33. New in version 0.86
 
-- The batch preview shows the photo check of every photo, and a report follows the batch (also saved as a text file). In the “Camera” tab you can choose a side photo for a side view and align it with four sliders.
+- The whole-team preview shows the photo check of every photo, and a report follows the build (also saved as a text file). In the “Camera” tab you can choose a side photo for a side view and align it with four sliders.
 
 ## 34. New in version 0.87
 
@@ -306,3 +306,4 @@ Please report feedback and bugs as an issue on GitHub.
 - The Layer Studio remembers the layers per face and texture and shows them again next time; the facepack stays unchanged.
 - **Sharp display:** Applies from the next start. At 125 or 150 % Windows scaling the text becomes sharp; pictures look smaller in comparison.
 - When several tasks run at once, the footer lists each one; a stop button is offered for building faces.
+- **Shut down when done:** tick box next to “Stop”. After building, the PC shuts down after a 60 second countdown; “Do not shut down” cancels. After “Stop” the PC stays on. The box is off at every program start.

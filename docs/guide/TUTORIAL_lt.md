@@ -227,3 +227,5 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Sluoksnių studija įsimena sluoksnius pagal veidą ir tekstūrą ir kitą kartą juos vėl parodo; facepack lieka nepakeistas.
 - **Ryškus vaizdas:** Įsigalioja nuo kito paleidimo. Kai Windows mastelis 125 ar 150 %, tekstas tampa ryškus; paveikslėliai atrodo santykinai mažesni.
 - Kai vienu metu vyksta kelios užduotys, poraštėje rodoma kiekviena; sustabdyti galima veidų kūrimą.
+- **Po to išjungti kompiuterį:** žymimasis langelis šalia stabdymo mygtuko. Sukūrus kompiuteris išsijungia po 60 sekundžių atgalinio skaičiavimo; „Neišjungti“ atšaukia. Sustabdžius lieka įjungtas. Kiekvieno paleidimo metu langelis nepažymėtas.
+- Paketinis režimas → **Visa komanda**

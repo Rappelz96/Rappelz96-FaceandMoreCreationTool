@@ -1,3 +1,11 @@
+# Unreleased
+
+## New
+- "Shut down when done" next to Stop: after building faces the PC shuts down after a 60 second countdown that can be cancelled. Off at every start; nothing happens after Stop.
+
+## Changes
+- "Batch mode" is now called "Whole team".
+
 # v0.96.1 — 2026-12-24
 
 ## Improvements

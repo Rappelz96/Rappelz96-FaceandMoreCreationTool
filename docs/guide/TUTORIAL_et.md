@@ -227,3 +227,5 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Kihistuudio jätab kihid iga näo ja tekstuuri kohta meelde ja näitab neid järgmisel korral uuesti; facepack jääb muutmata.
 - **Terav kuva:** Kehtib alates järgmisest käivitusest. Windowsi 125 või 150 % skaleerimisel on tekst terav; pildid paistavad võrdluses väiksemad.
 - Kui mitu ülesannet töötab korraga, näitab jalus igaüht eraldi; peatada saab nägude loomist.
+- **Pärast lülita arvuti välja:** märkeruut peatamisnupu kõrval. Pärast loomist lülitub arvuti 60-sekundilise loenduse järel välja; „Ära lülita välja“ tühistab. Pärast peatamist jääb arvuti tööle. Igal käivitamisel on ruut märkimata.
+- Pakktöötlus → **Kogu meeskond**

@@ -227,3 +227,5 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Štúdio vrstiev si pamätá vrstvy pre každú tvár a textúru a nabudúce ich znova zobrazí; facepack zostáva bez zmeny.
 - **Ostré zobrazenie:** Platí od ďalšieho spustenia. Pri mierke Windows 125 alebo 150 % je text ostrý; obrázky pôsobia pomerne menšie.
 - Ak beží viac úloh naraz, päta zobrazí každú zvlášť; zastaviť možno vytváranie tvárí.
+- **Potom vypnúť počítač:** začiarkavacie pole vedľa tlačidla na zastavenie. Po vytvorení sa počítač po 60 sekundách odpočtu vypne; „Nevypínať“ to zruší. Po zastavení zostane zapnutý. Po každom spustení je pole vypnuté.
+- Dávkový režim → **Celý tím**
