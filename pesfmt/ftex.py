@@ -11,6 +11,8 @@ in the layout of an existing file.
           (0x80000000) marks a chunk stored without compression, otherwise
           a chunk is zlib-compressed when its stored size differs from its size
 """
+import os
+from concurrent.futures import ThreadPoolExecutor
 import io
 import struct
 import zlib
@@ -78,15 +80,23 @@ class Ftex:
             w, h = max(1, self.width >> i), max(1, self.height >> i)
             # a smaller level changes where the same scaling of the old and the new picture differ (the file's own
             # smaller levels may have been scaled by another tool, so they are no measure for that)
-            before = self.image() if i == 0 else _scaled(old, w, h)
+            before = old if i == 0 else _scaled(old, w, h)
             levels.append(_patched(self.levels[i], before, rgba if i == 0 else _scaled(rgba, w, h), self.format, i))
         if levels == self.levels:
             return self.raw
+        parts = []                                     # per level: its chunks, cut as the file had them
         for i, data in enumerate(levels):
-            tab, dat, pos, p = bytearray(), bytearray(), 8 * len(self.chunk_sizes[i]), 0
-            for s in self.chunk_sizes[i]:
-                part = data[p:p + s]; p += s
-                z = zlib.compress(part, 9)
+            p, cut = 0, []
+            for size in self.chunk_sizes[i]:
+                cut.append(data[p:p + size]); p += size
+            parts.append(cut)
+        # compression is most of the work and releases the interpreter lock: several chunks at once
+        with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+            packed = iter(list(pool.map(lambda part: zlib.compress(part, 9), [c for cut in parts for c in cut])))
+        for i, cut in enumerate(parts):
+            tab, dat, pos = bytearray(), bytearray(), 8 * len(cut)
+            for part in cut:
+                z = next(packed)
                 plain = len(z) >= len(part) and len(part) <= 0xFFFF
                 store = part if plain else z
                 tab += struct.pack('<HHI', len(store), len(part) & 0xFFFF, pos | (RAW_FLAG if plain else 0))
