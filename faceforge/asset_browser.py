@@ -193,7 +193,7 @@ class AssetBrowser:
         self.viewer_button.pack(fill='x', pady=(4, 0))
         self.favorite_button = ttk.Button(right, text=self.t('pm_favorite'), command=self.favorite)
         self.favorite_button.pack(fill='x', pady=(4, 0))
-        ttk.Label(right, text=self.t('pm_category'), style='Panel.TLabel').pack(anchor='w', pady=(4, 0))
+        ttk.Label(right, text=self.t('hair_cat_own'), style='Panel.TLabel').pack(anchor='w', pady=(4, 0))
         entry = ttk.Entry(right, textvariable=self.tag)
         entry.pack(fill='x')
         entry.bind('<Return>', lambda _event: self.save_category())

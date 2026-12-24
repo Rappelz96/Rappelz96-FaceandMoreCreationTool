@@ -5,7 +5,7 @@ German: [TUTORIAL_de.md](TUTORIAL_de.md)
 
 > **Please note**
 > - The program needs **your own PES face folders** (faces and hairstyles). Game files, `Player.bin` and player photos are not included.
-> - FaceForge **never touches your game folder**. You copy finished faces into it yourself. Make a backup first.
+> - Rappelz96 FaceandMore CreationTool **never touches your game folder**. You copy finished faces into it yourself. Make a backup first.
 > - Menu names can differ slightly in your language or version. There are 27 languages (Settings → General).
 
 ---
@@ -20,7 +20,7 @@ German: [TUTORIAL_de.md](TUTORIAL_de.md)
 
 Open **Settings**. The wizard sets everything up step by step. These matter most:
 
-- **Paths:** face folders (the PES faces FaceForge takes heads and hairstyles from), the **output folder** for finished faces, and optionally `Player.bin`. "Check" finds incomplete face folders.
+- **Paths:** face folders (the PES faces Rappelz96 FaceandMore CreationTool takes heads and hairstyles from), the **output folder** for finished faces, and optionally `Player.bin`. "Check" finds incomplete face folders.
 - **Face packs:** the more faces are read in, the better the suggestions for head and hairstyle.
 - **Performance:** CPU or GPU, memory and cache limits.
 - **General:** language and design (including **Cyber Blue**).
@@ -95,7 +95,7 @@ The miniface is the small player picture in the line-up and the player card. In 
 
 - **Assets:** browse existing faces and hairstyles with previews, search, categories, colour filter and favourites. One click takes over a hairstyle.
 - **Projects:** store faces with their sources and editor state, with autosave and versions. Projects can be passed on as an archive.
-- **Assign team …** (right-click): you type team ID and team name yourself, FaceForge does not read teams from the game. On export this can become **one folder per team**.
+- **Assign team …** (right-click): you type team ID and team name yourself, Rappelz96 FaceandMore CreationTool does not read teams from the game. On export this can become **one folder per team**.
 
 ## 10. Export
 
@@ -107,7 +107,7 @@ Open the **Export page**, select the faces and choose:
 
 ## 11. Updates and backups
 
-- **Settings → FaceForge updates:** look for updates, install from the web or from a ZIP. A backup is made before installing, and a backup can be restored.
+- **Settings → Rappelz96 FaceandMore CreationTool updates:** look for updates, install from the web or from a ZIP. A backup is made before installing, and a backup can be restored.
 - **This is a beta.** Back up important faces yourself first.
 
 ## 12. When something goes wrong
@@ -233,7 +233,7 @@ Please report feedback and bugs as an issue on GitHub.
 
 ## 31. New in version 0.84
 
-- Players are recognised better from the file name (spellings, word order, initials). The status column shows uncertain or ambiguous hits; double-click to choose the player and FaceForge remembers it. With “Own hairstyle from the facepack” (hair “automatic”) the hair of that player's face is used when it is usable. It may be older than your photo.
+- Players are recognised better from the file name (spellings, word order, initials). The status column shows uncertain or ambiguous hits; double-click to choose the player and Rappelz96 FaceandMore CreationTool remembers it. With “Own hairstyle from the facepack” (hair “automatic”) the hair of that player's face is used when it is usable. It may be older than your photo.
 
 ## 32. New in version 0.85
 
@@ -289,4 +289,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **Cache** (Settings → Performance): see how much room it takes and delete preview pictures.
 - **Import face pack from ZIP …**
 - **Paste picture from the clipboard (Ctrl+V)**
-- **Edit in Blender:** Blender opens with face and hair. Shape what you like and save with Ctrl+S. FaceForge then offers to take the change over. Do not add or delete vertices.
+- **Edit in Blender:** Blender opens with face and hair. Shape what you like and save with Ctrl+S. Rappelz96 FaceandMore CreationTool then offers to take the change over. Do not add or delete vertices.

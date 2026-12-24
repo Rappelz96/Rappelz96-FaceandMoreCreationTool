@@ -49,7 +49,7 @@ class Workspace:
             self.win.pack(fill='both', expand=True)
         else:
             self.win = tk.Toplevel(parent)
-            self.win.title('FaceForge · 3D')
+            self.win.title('Rappelz96 FaceandMore CreationTool · 3D')
             from .ui_style import apply_window_size
             apply_window_size(self.win, '1280x800', center=True)
             from .window_memory import remember

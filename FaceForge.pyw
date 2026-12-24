@@ -391,7 +391,7 @@ class App:
                 pass
         txt = ttk.Frame(h, style='Head.TFrame')
         txt.pack(side='left')
-        ttk.Label(txt, text='FaceForge', style='Head.TLabel').pack(anchor='w')
+        ttk.Label(txt, text='Rappelz96 FaceandMore CreationTool', style='Head.TLabel').pack(anchor='w')
         subtitle = ttk.Label(txt, text=self.t('title').split('– ')[-1], style='HeadSub.TLabel')
         subtitle.pack(anchor='w')
         right = ttk.Frame(h, style='Head.TFrame')
@@ -502,7 +502,7 @@ class App:
         self.asset_browser.frame.after(1200, lambda browser=self.asset_browser: browser.detect_packs('startup'))
         self.workspace_page = WorkspacePage(self, pages['workspace'])
         from faceforge.shell import Sidebar
-        self.sidebar = Sidebar(self.sidebar_slot, self.t, nb, pages, footer=VERSION,
+        self.sidebar = Sidebar(self.sidebar_slot, self.t, nb, pages,
                                extras=(('\u2753', 'tut_btn', self.open_tutorial),),
                                top=(('one_click', self.one_click),))
         self.sidebar.pack(fill='y', expand=True)
@@ -897,9 +897,8 @@ class App:
         self.export_var = tk.StringVar(value=self.cfg.get('export_dir', ''))
         ttk.Entry(ex, textvariable=self.export_var).grid(row=0, column=1, sticky='ew')
         ttk.Button(ex, text=self.t('browse'), command=lambda: self._pick_dir(self.export_var)).grid(row=0, column=2, padx=2)
-        ttk.Label(ex, text=self.t('export_hint'), style='CardHint.TLabel').grid(row=1, column=1, sticky='w')
-        ttk.Button(ex, text=self.t('help_open'), command=lambda: messagebox.showinfo(
-            APP_NAME, self.t('export_help'), parent=self.root)).grid(row=1, column=2)
+        ttk.Label(ex, text=self.t('export_hint') + '\n' + self.t('export_help'), style='CardHint.TLabel',
+                  wraplength=900, justify='left').grid(row=1, column=1, sticky='w')
         ttk.Label(ex, text=self.t('layout'), style='Panel.TLabel').grid(row=2, column=0, sticky='w', pady=2)
         self.layout_var = tk.StringVar(value=self.t('layout_' + self.cfg.get('layout', 'C')))
         ttk.Combobox(ex, textvariable=self.layout_var, state='readonly', width=60,

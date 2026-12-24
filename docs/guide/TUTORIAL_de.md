@@ -5,7 +5,7 @@ Englisch: [TUTORIAL_en.md](TUTORIAL_en.md)
 
 > **Wichtig vorab**
 > - Das Programm braucht **deine eigenen PES-Face-Ordner** (Gesichter und Frisuren). Spieldateien, `Player.bin` und Spielerfotos gehören nicht zum Paket.
-> - FaceForge **fasst deinen Spielordner nicht an**. Du kopierst fertige Faces selbst hinein. Mach vorher eine Sicherung.
+> - Rappelz96 FaceandMore CreationTool **fasst deinen Spielordner nicht an**. Du kopierst fertige Faces selbst hinein. Mach vorher eine Sicherung.
 > - Die Menünamen können in deiner Sprache oder Version leicht abweichen. Es gibt 27 Sprachen (Einstellungen → Allgemein).
 
 ---
@@ -20,7 +20,7 @@ Englisch: [TUTORIAL_en.md](TUTORIAL_en.md)
 
 Öffne **Einstellungen**. Der Assistent richtet alles Schritt für Schritt ein. Wichtig sind:
 
-- **Pfade:** Face-Ordner (die PES-Gesichter, aus denen FaceForge Köpfe und Frisuren nimmt), der **Ausgabeordner** für fertige Faces und optional `Player.bin`. „Prüfen“ findet unvollständige Face-Ordner.
+- **Pfade:** Face-Ordner (die PES-Gesichter, aus denen Rappelz96 FaceandMore CreationTool Köpfe und Frisuren nimmt), der **Ausgabeordner** für fertige Faces und optional `Player.bin`. „Prüfen“ findet unvollständige Face-Ordner.
 - **Face-Packs:** Je mehr Gesichter eingelesen sind, desto besser die Vorschläge für Kopf und Frisur.
 - **Leistung:** CPU oder GPU, Speicher- und Cache-Grenzen.
 - **Allgemein:** Sprache und Design (u. a. **Cyber Blue**).
@@ -95,7 +95,7 @@ Das Miniface ist das kleine Spielerbild in Aufstellung und Spielerkarte. Im 3D-A
 
 - **Assets:** Durchsuche vorhandene Gesichter und Frisuren mit Vorschau, Suche, Kategorien, Farbfilter und Favoriten. Ein Klick übernimmt eine Frisur.
 - **Projekte:** Hier speicherst du Faces samt Quellen und Editorzustand, mit automatischem Speichern und Versionen. Projekte lassen sich als Archiv weitergeben.
-- **Team zuweisen …** (Rechtsklick): Team-ID und Teamname trägst du selbst ein, FaceForge liest Teams nicht aus dem Spiel. Beim Export kann daraus **ein Ordner pro Team** werden.
+- **Team zuweisen …** (Rechtsklick): Team-ID und Teamname trägst du selbst ein, Rappelz96 FaceandMore CreationTool liest Teams nicht aus dem Spiel. Beim Export kann daraus **ein Ordner pro Team** werden.
 
 ## 10. Export
 
@@ -107,7 +107,7 @@ Das Miniface ist das kleine Spielerbild in Aufstellung und Spielerkarte. Im 3D-A
 
 ## 11. Updates und Sicherungen
 
-- **Einstellungen → FaceForge-Updates:** Updates suchen, aus dem Netz oder aus einer ZIP installieren. Vor der Installation wird gesichert, und eine Sicherung lässt sich wiederherstellen.
+- **Einstellungen → Rappelz96 FaceandMore CreationTool-Updates:** Updates suchen, aus dem Netz oder aus einer ZIP installieren. Vor der Installation wird gesichert, und eine Sicherung lässt sich wiederherstellen.
 - **Dies ist eine Beta.** Sichere wichtige Faces vorher selbst.
 
 ## 12. Wenn etwas nicht klappt
@@ -233,7 +233,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 
 ## 31. Neu in Version 0.84
 
-- Spieler werden aus dem Dateinamen besser erkannt (Schreibweisen, Reihenfolge, Abkürzungen). Die Statusspalte zeigt unsichere oder mehrdeutige Treffer; per Doppelklick wählst du den Spieler, und FaceForge merkt sich das. Mit „Eigene Frisur aus dem Facepack“ (Haare „automatisch“) wird die Frisur aus dem Gesicht dieses Spielers genommen, wenn sie nutzbar ist. Sie kann älter sein als dein Foto.
+- Spieler werden aus dem Dateinamen besser erkannt (Schreibweisen, Reihenfolge, Abkürzungen). Die Statusspalte zeigt unsichere oder mehrdeutige Treffer; per Doppelklick wählst du den Spieler, und Rappelz96 FaceandMore CreationTool merkt sich das. Mit „Eigene Frisur aus dem Facepack“ (Haare „automatisch“) wird die Frisur aus dem Gesicht dieses Spielers genommen, wenn sie nutzbar ist. Sie kann älter sein als dein Foto.
 
 ## 32. Neu in Version 0.85
 
@@ -289,4 +289,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Speicherverwaltung** (Einstellungen → Leistung): Platzverbrauch ansehen und Vorschaubilder löschen.
 - **Face-Pack aus ZIP importieren …**
 - **Bild aus der Zwischenablage einfügen (Strg+V)**
-- **In Blender bearbeiten:** Blender öffnet sich mit Gesicht und Haar. Forme, was du willst, und speichere mit Strg+S. Dann bietet FaceForge an, die Änderung zu übernehmen. Punkte nicht hinzufügen oder löschen.
+- **In Blender bearbeiten:** Blender öffnet sich mit Gesicht und Haar. Forme, was du willst, und speichere mit Strg+S. Dann bietet Rappelz96 FaceandMore CreationTool an, die Änderung zu übernehmen. Punkte nicht hinzufügen oder löschen.

@@ -549,14 +549,14 @@ class ProjectManager:
         if not selection or not self.available():
             return
         path = filedialog.asksaveasfilename(defaultextension='.ffproject', parent=self.app.root,
-                                          filetypes=[('FaceForge', '*.ffproject')])
+                                          filetypes=[('Rappelz96 FaceandMore CreationTool', '*.ffproject')])
         if path:
             self.flush_then(lambda: selection[0].export(path), lambda _: self.set_status('pm_saved'))
 
     def import_project(self):
         if not self.available():
             return
-        file = filedialog.askopenfilename(filetypes=[('FaceForge', '*.ffproject')], parent=self.app.root)
+        file = filedialog.askopenfilename(filetypes=[('Rappelz96 FaceandMore CreationTool', '*.ffproject')], parent=self.app.root)
         if not file:
             return
         self.default.mkdir(parents=True, exist_ok=True)
@@ -576,14 +576,14 @@ class ProjectManager:
         if not name or not name.strip():
             return
         path = filedialog.asksaveasfilename(defaultextension='.ffteam', parent=self.app.root,
-                                          filetypes=[('FaceForge', '*.ffteam')])
+                                          filetypes=[('Rappelz96 FaceandMore CreationTool', '*.ffteam')])
         if path:
             self.flush_then(lambda: export_team(projects, name, path), lambda _: self.set_status('pm_saved'))
 
     def import_team(self):
         if not self.available():
             return
-        file = filedialog.askopenfilename(filetypes=[('FaceForge', '*.ffteam')], parent=self.app.root)
+        file = filedialog.askopenfilename(filetypes=[('Rappelz96 FaceandMore CreationTool', '*.ffteam')], parent=self.app.root)
         if not file:
             return
 

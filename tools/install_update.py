@@ -228,7 +228,7 @@ def main():
             bootstrap(args)
         except Exception as error:
             safe_log(args.root, 'helper_failed', error=str(error))
-            messagebox.showerror('FaceForge Update', str(error))
+            messagebox.showerror('Rappelz96 FaceandMore CreationTool Update', str(error))
         finally:
             cleanup_bootstrap()
     elif args.build:

@@ -96,7 +96,7 @@ class HomePage:
                 ('one_click', app.one_click, 'Accent.TButton'), ('add_files', app.quick_add, 'TButton'),
                 ('pm_new', app.quick_new_project, 'TButton'),
                 ('open_out', app.open_out, 'TButton'), ('help_open', app.open_help, 'TButton'))):
-            ttk.Button(quick, text='+ ' + self.t('ui_stat_projects') if key == 'pm_new' else self.t(key),
+            ttk.Button(quick, text=self.t('quick_new_project' if key == 'pm_new' else key),
                        style=style, command=command).grid(          # the one-click button spans the first row
                 row=(index + 1) // 2, column=(index + 1) % 2 if index else 0, columnspan=1 if index else 2,
                 sticky='ew', padx=3, pady=3)
@@ -230,7 +230,7 @@ class HomePage:
                                                    '\u2713' if entry.get('ok') else '\u2717', entry.get('target', '')))
         here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         facts = diagnostics(here, app.cfg['out'], os.path.join(here, 'models', 'face_landmarker.task'))
-        lines = [f"FaceForge {self.version}  \u00b7  Python {facts['python']}",
+        lines = [f"Rappelz96 FaceandMore CreationTool {self.version}  \u00b7  Python {facts['python']}",
                  f"{self.t('dash_model')}: " + ('\u2713' if facts['model'] else '\u2717'),
                  f"{self.t('dash_disk')}: " + (f"{facts['free_gb']} GB" if facts['free_gb'] is not None else '\u2013')]
         self.diag.configure(text=('  \u00b7  ' if app.compact else '\n').join(lines))
