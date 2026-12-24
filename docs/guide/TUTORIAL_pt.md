@@ -214,3 +214,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Editar no Blender:** Não aplicado – o rosto fica como está: Falta um objeto ou foi renomeado; As faces ou a ordem dos vértices foram alteradas. O rosto mudou entretanto. Abra-o de novo no Blender.
 - **+1:** Mesmo penteado também em
 - **Não utilizável como penteado:** Este filtro em Assets mostra esses rostos; clique num para ver o motivo.
+- As partes dos olhos no modelo de cabelo são omitidas na troca.

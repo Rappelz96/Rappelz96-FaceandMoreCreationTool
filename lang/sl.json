@@ -434,6 +434,8 @@
   "hair_why_foreign": "Model las vsebuje še druge dele poleg las in lasišča (material: {parts}).",
   "hair_why_unreadable": "Datotek ni mogoče prebrati.",
   "hair_why_other": "Glave ni bilo mogoče izmeriti.",
+  "hair_why_texture": "Manjkajo teksture las: {parts}",
+  "hair_why_blotch": "Lasišče sega na obraz; zamenjava bi pustila lise.",
   "bb_blocked": "Ni prevzeto – obraz ostane enak:",
   "bb_missing": "Predmet manjka ali je preimenovan",
   "bb_topology": "Spremenjene so ploskve ali vrstni red točk",

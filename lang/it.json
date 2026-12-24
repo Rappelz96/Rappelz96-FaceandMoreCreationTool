@@ -434,6 +434,8 @@
   "hair_why_foreign": "Il modello dei capelli contiene altre parti oltre a capelli e cuoio capelluto (materiale: {parts}).",
   "hair_why_unreadable": "Impossibile leggere i file.",
   "hair_why_other": "Non è stato possibile misurare la testa.",
+  "hair_why_texture": "Mancano texture dei capelli: {parts}",
+  "hair_why_blotch": "Il cuoio capelluto arriva sul viso; lo scambio lascerebbe macchie.",
   "bb_blocked": "Non riportato – il viso resta invariato:",
   "bb_missing": "Un oggetto manca o è stato rinominato",
   "bb_topology": "Sono cambiate le facce o l’ordine dei vertici",

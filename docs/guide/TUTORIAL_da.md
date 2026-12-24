@@ -214,3 +214,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Rediger i Blender:** Ikke overført – ansigtet er uændret: Et objekt mangler eller er omdøbt; Flader eller punkternes rækkefølge er ændret. Ansigtet er ændret i mellemtiden. Åbn det i Blender igen.
 - **+1:** Samme frisure også hos
 - **Kan ikke bruges som frisure:** Dette filter under Assets viser disse ansigter; klik på et for at se årsagen.
+- Øjendele i hårmodellen udelades ved skift.

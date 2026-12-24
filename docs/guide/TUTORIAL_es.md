@@ -214,3 +214,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Editar en Blender:** No se ha aplicado: la cara queda igual: Falta un objeto o se ha renombrado; Se han cambiado las caras o el orden de los vértices. La cara ha cambiado mientras tanto. Ábrela de nuevo en Blender.
 - **+1:** Mismo peinado también en
 - **No sirve como peinado:** Este filtro de Assets muestra esas caras; haz clic en una para ver el motivo.
+- Las partes de los ojos del modelo de pelo se omiten al cambiar.

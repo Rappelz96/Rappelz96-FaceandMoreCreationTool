@@ -91,6 +91,43 @@ def _nearest(a, b, chunk=2048):
     return idx, dist
 
 
+def _is_eye(material):
+    """Eye ball or eye shadow: every texture of it is an eye texture."""
+    stems = {t.replace('\\', '/').rsplit('/', 1)[-1].split('.')[0].lower() for t in material['textures'].values()}
+    name = material['name'].lower()
+    return name != SKIN and 'hair' not in name and bool(stems) and all(s == 'eye' or s.startswith('eye_') for s in stems)
+
+
+def drop_eye_parts(model):
+    """Some faces keep their eyes in the hair model.  Take them out of a donor's model (in memory only, its files
+    stay as they are), so that only hair and scalp are taken over.  Returns how many meshes were removed."""
+    eyes = [i for i in range(len(model.meshes)) if _is_eye(model.material_of(i))]
+    for i in reversed(eyes):
+        del model.meshes[i]
+        del model.mesh_records[i]
+        for group in model.mesh_group_entries:
+            if group.first_mesh > i:
+                group.first_mesh -= 1
+            elif i < group.first_mesh + group.mesh_count:
+                group.mesh_count -= 1
+    return len(eyes)
+
+
+def scalp_in_face(model, ref_uv):
+    """True when the scalp of a hair model also covers nose, mouth or chin: its skin would blotch another face."""
+    scalp = [mesh.uvs(0) for _, mesh in _skin(model)]
+    if not scalp:
+        return False
+    uv = np.concatenate(scalp).astype(np.float64)
+    return any(((uv - np.array(ref_uv[k])) ** 2).sum(1).min() < 0.02 ** 2 for k in ('nose', 'mouth', 'chin'))
+
+
+def missing_textures(folder, model):
+    """Textures the hair model takes from its face folder that are not there: such hair cannot be taken over."""
+    return sorted(stem for stem in texture_stems(model) if not stem.startswith('face_')
+                  and not os.path.isfile(os.path.join(folder, 'sourceimages', '#windx11', stem + '.ftex')))
+
+
 def texture_stems(model):
     """Stems of the textures the model takes from its own face folder
     (shared game textures such as haircube_cbm are left out)."""
@@ -332,6 +369,7 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
     if HAIR_MODEL not in donor.model_names():
         raise HairError('donor has no hair model')
     dh, df = donor.model(HAIR_MODEL), donor.model(FACE_MODEL)
+    drop_eye_parts(dh)
     donor_tex = {s for s in texture_stems(dh) if not s.startswith('face_')}
     textures = os.path.join(donor_dir, 'sourceimages', '#windx11')
     for stem in sorted(donor_tex | {'face_bsm_alp'}):

@@ -434,6 +434,8 @@
   "hair_why_foreign": "Model włosów zawiera inne części niż włosy i skóra głowy (materiał: {parts}).",
   "hair_why_unreadable": "Nie można odczytać plików.",
   "hair_why_other": "Nie udało się zmierzyć głowy.",
+  "hair_why_texture": "Brakuje tekstur włosów: {parts}",
+  "hair_why_blotch": "Skóra głowy zachodzi na twarz; zamiana zostawiłaby plamy.",
   "bb_blocked": "Nie przeniesiono – twarz pozostaje bez zmian:",
   "bb_missing": "Brakuje obiektu lub zmieniono jego nazwę",
   "bb_topology": "Zmieniono ściany lub kolejność punktów",

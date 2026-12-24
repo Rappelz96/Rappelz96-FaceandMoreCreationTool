@@ -434,6 +434,8 @@
   "hair_why_foreign": "Plaukų modelyje yra ne tik plaukai ir galvos oda (medžiaga: {parts}).",
   "hair_why_unreadable": "Failų nepavyksta perskaityti.",
   "hair_why_other": "Galvos nepavyko išmatuoti.",
+  "hair_why_texture": "Trūksta plaukų tekstūrų: {parts}",
+  "hair_why_blotch": "Galvos oda siekia veidą; keitimas paliktų dėmių.",
   "bb_blocked": "Neperkelta – veidas lieka toks pat:",
   "bb_missing": "Trūksta objekto arba jis pervadintas",
   "bb_topology": "Pakeisti paviršiai arba taškų tvarka",

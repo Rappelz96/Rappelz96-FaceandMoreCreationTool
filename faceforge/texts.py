@@ -173,6 +173,8 @@ T = {
     'cam_light_side': ('Licht seitlich (°)', 'Light sideways (°)'),
     'cam_light_height': ('Lichthöhe (°)', 'Light height (°)'),
     'cam_photo': ('Foto in der Ecke', 'Photo in the corner'),
+    'hair_why_texture': ('Haartexturen fehlen: {parts}', 'Hair textures are missing: {parts}'),
+    'hair_why_blotch': ('Die Kopfhaut reicht ins Gesicht; der Tausch würde Flecken machen.', 'The scalp reaches into the face; swapping would leave blotches.'),
     'hair_unused': ('Nicht als Frisur nutzbar', 'Not usable as a hairstyle'),
     'hair_why_nohair': ('Das Face hat kein eigenes Haarmodell.', 'The face has no hair model of its own.'),
     'hair_why_noscalp': ('Im Haarmodell fehlt die Kopfhaut.', 'The hair model has no scalp.'),

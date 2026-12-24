@@ -53,7 +53,7 @@ def dependencies(roots, ids):
     return [[os.path.join(str(root), pid), signature(os.path.join(str(root), pid))] for pid in ids for root in roots]
 
 
-SCHEMA = 5      # raise when inspect() records something new: the next library scan reads every face again
+SCHEMA = 6      # raise when inspect() records something new: the next library scan reads every face again
 
 
 def scan(roots, cache, rebuild=False, progress=lambda *_: None, cancelled=lambda: False, *, selected=None, merge=False, workers=1):

@@ -434,6 +434,8 @@
   "hair_why_foreign": "Hårmodellen innehåller andra delar än hår och hårbotten (material: {parts}).",
   "hair_why_unreadable": "Filerna kan inte läsas.",
   "hair_why_other": "Huvudet kunde inte mätas.",
+  "hair_why_texture": "Hårtexturer saknas: {parts}",
+  "hair_why_blotch": "Hårbotten når in i ansiktet; ett byte skulle ge fläckar.",
   "bb_blocked": "Inte överfört – ansiktet är oförändrat:",
   "bb_missing": "Ett objekt saknas eller har bytt namn",
   "bb_topology": "Ytor eller punkternas ordning har ändrats",

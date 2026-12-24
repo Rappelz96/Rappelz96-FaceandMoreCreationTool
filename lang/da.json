@@ -104,6 +104,8 @@
   "hair_why_foreign": "Hårmodellen indeholder andet end hår og hovedbund (materiale: {parts}).",
   "hair_why_unreadable": "Filerne kan ikke læses.",
   "hair_why_other": "Hovedet kunne ikke opmåles.",
+  "hair_why_texture": "Der mangler hårteksturer: {parts}",
+  "hair_why_blotch": "Hovedbunden når ind i ansigtet; et skift ville give pletter.",
   "bb_blocked": "Ikke overført – ansigtet er uændret:",
   "bb_missing": "Et objekt mangler eller er omdøbt",
   "bb_topology": "Flader eller punkternes rækkefølge er ændret",

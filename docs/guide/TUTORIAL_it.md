@@ -214,3 +214,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Modifica in Blender:** Non riportato – il viso resta invariato: Un oggetto manca o è stato rinominato; Sono cambiate le facce o l’ordine dei vertici. Il viso è cambiato nel frattempo. Riaprilo in Blender.
 - **+1:** Stessa pettinatura anche in
 - **Non utilizzabile come pettinatura:** Questo filtro in Assets mostra questi visi; fai clic su uno per leggere il motivo.
+- Le parti degli occhi nel modello dei capelli vengono omesse nello scambio.

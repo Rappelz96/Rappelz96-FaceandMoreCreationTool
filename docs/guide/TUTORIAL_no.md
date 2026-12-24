@@ -214,3 +214,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Rediger i Blender:** Ikke overført – ansiktet er uendret: Et objekt mangler eller har fått nytt navn; Flater eller rekkefølgen på punktene er endret. Ansiktet er endret i mellomtiden. Åpne det i Blender på nytt.
 - **+1:** Samme frisyre også hos
 - **Kan ikke brukes som frisyre:** Dette filteret under Assets viser disse ansiktene; klikk på ett for å se årsaken.
+- Øyedeler i hårmodellen utelates ved bytte.

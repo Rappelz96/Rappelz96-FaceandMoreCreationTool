@@ -432,6 +432,10 @@ def donor_features(face_dir, ref_uv):
     if 'hair_high.fmdl' not in f.model_names() or 'face_high.fmdl' not in f.model_names():
         return None
     hm, fm = f.model('hair_high.fmdl'), f.model('face_high.fmdl')
+    from .hair import drop_eye_parts, missing_textures, scalp_in_face
+    eyes = drop_eye_parts(hm)
+    if missing_textures(face_dir, hm) or eyes and scalp_in_face(hm, ref_uv):
+        return None              # textures gone, or (hair with eyes only) a scalp that reaches into the face
     mats = [hm.material_of(i)['name'] for i in range(len(hm.meshes))]
     if SKIN not in mats:
         return None

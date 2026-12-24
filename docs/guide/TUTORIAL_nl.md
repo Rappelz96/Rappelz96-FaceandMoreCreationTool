@@ -214,3 +214,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Bewerken in Blender:** Niet overgenomen – het gezicht blijft zoals het is: Een object ontbreekt of is hernoemd; Vlakken of de volgorde van de punten zijn gewijzigd. Het gezicht is intussen gewijzigd. Open het opnieuw in Blender.
 - **+1:** Zelfde kapsel ook bij
 - **Niet bruikbaar als kapsel:** Dit filter onder Assets toont deze gezichten; klik er een aan om de reden te lezen.
+- Oogdelen in een haarmodel worden bij het wisselen weggelaten.

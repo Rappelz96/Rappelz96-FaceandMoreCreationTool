@@ -434,6 +434,8 @@
   "hair_why_foreign": "Het haarmodel bevat ook andere delen dan haar en hoofdhuid (materiaal: {parts}).",
   "hair_why_unreadable": "De bestanden kunnen niet worden gelezen.",
   "hair_why_other": "Het hoofd kon niet worden opgemeten.",
+  "hair_why_texture": "Haartexturen ontbreken: {parts}",
+  "hair_why_blotch": "De hoofdhuid loopt door in het gezicht; wisselen zou vlekken geven.",
   "bb_blocked": "Niet overgenomen – het gezicht blijft zoals het is:",
   "bb_missing": "Een object ontbreekt of is hernoemd",
   "bb_topology": "Vlakken of de volgorde van de punten zijn gewijzigd",

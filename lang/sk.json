@@ -434,6 +434,8 @@
   "hair_why_foreign": "Model vlasov obsahuje aj iné časti než vlasy a pokožku hlavy (materiál: {parts}).",
   "hair_why_unreadable": "Súbory sa nedajú prečítať.",
   "hair_why_other": "Hlavu sa nepodarilo zmerať.",
+  "hair_why_texture": "Chýbajú textúry vlasov: {parts}",
+  "hair_why_blotch": "Pokožka hlavy zasahuje do tváre; výmena by zanechala škvrny.",
   "bb_blocked": "Neprevzaté – tvár zostáva bez zmeny:",
   "bb_missing": "Objekt chýba alebo bol premenovaný",
   "bb_topology": "Zmenili sa plochy alebo poradie bodov",

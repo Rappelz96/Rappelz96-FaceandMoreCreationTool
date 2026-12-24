@@ -8,6 +8,8 @@ from pathlib import Path
 
 from pesfmt import FaceFpk
 
+from .hair import drop_eye_parts
+
 _OTHER = ('face_', 'eye', 'mouth', 'skin')          # textures of the person, not of the hairstyle
 
 
@@ -16,6 +18,7 @@ def hair_key(folder, roots=()):
     folder = Path(folder)
     try:
         model = FaceFpk.read(str(folder / '#Win' / 'face.fpk')).model('hair_high.fmdl')
+        drop_eye_parts(model)
         digest = hashlib.sha1()
         for mesh in model.meshes:
             digest.update(mesh.positions().tobytes())

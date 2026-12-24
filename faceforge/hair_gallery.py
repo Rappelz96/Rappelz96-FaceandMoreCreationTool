@@ -54,7 +54,8 @@ def neutral_head(folder, ref_uv):
     """The donor as a Head in memory: no beard cards, everything that is not hair in clay colour."""
     head = Head(str(folder))
     model, face = head.face.model(hair.HAIR_MODEL), head.face.model(hair.FACE_MODEL)
-    if hair.trim_beard(model, face, ref_uv, connected=True):
+    eyes = hair.drop_eye_parts(model)
+    if hair.trim_beard(model, face, ref_uv, connected=True) or eyes:
         head.face.fpk.set(hair.HAIR_MODEL, model.to_bytes())
         head.face._models[hair.HAIR_MODEL] = model
         head.refresh()

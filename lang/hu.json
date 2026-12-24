@@ -434,6 +434,8 @@
   "hair_why_foreign": "A hajmodell a hajon és a fejbőrön kívül más részeket is tartalmaz (anyag: {parts}).",
   "hair_why_unreadable": "A fájlok nem olvashatók.",
   "hair_why_other": "A fejet nem sikerült megmérni.",
+  "hair_why_texture": "Hiányzó hajtextúrák: {parts}",
+  "hair_why_blotch": "A fejbőr az arcra is kiterjed; a csere foltokat hagyna.",
   "bb_blocked": "Nem került átvételre – az arc változatlan:",
   "bb_missing": "Egy objektum hiányzik vagy átnevezték",
   "bb_topology": "Megváltoztak a lapok vagy a pontok sorrendje",
