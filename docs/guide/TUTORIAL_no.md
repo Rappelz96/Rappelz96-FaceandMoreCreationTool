@@ -215,3 +215,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **+1:** Samme frisyre også hos
 - **Kan ikke brukes som frisyre:** Dette filteret under Assets viser disse ansiktene; klikk på ett for å se årsaken.
 - Øyedeler i hårmodellen utelates ved bytte. Ansiktet beholder sine egne øyne.
+- **Før og etter side om side:** I frisyrebiblioteket blar piltastene gjennom frisyrene.

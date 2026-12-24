@@ -215,3 +215,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **+1:** Stejný účes také u
 - **Nelze použít jako účes:** Tento filtr v Assets zobrazí tyto obličeje; po kliknutí se ukáže důvod.
 - Části očí v modelu vlasů se při výměně vynechají. Obličeji zůstanou jeho vlastní oči.
+- **Před a po vedle sebe:** V knihovně účesů se mezi účesy pohybujete šipkami.

@@ -98,6 +98,7 @@
   "cam_photo": "Foto i hjørnet",
   "view_photo_beside": "Foto ved siden af",
   "hair_same": "Samme frisure også hos: {ids}",
+  "hs_side_by_side": "Før og efter side om side",
   "hair_unused": "Kan ikke bruges som frisure",
   "hair_why_nohair": "Ansigtet har ingen egen hårmodel.",
   "hair_why_noscalp": "Hårmodellen mangler hovedbunden.",

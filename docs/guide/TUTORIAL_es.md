@@ -215,3 +215,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **+1:** Mismo peinado también en
 - **No sirve como peinado:** Este filtro de Assets muestra esas caras; haz clic en una para ver el motivo.
 - Las partes de los ojos del modelo de pelo se omiten al cambiar. La cara conserva sus propios ojos.
+- **Antes y después juntos:** En la biblioteca de peinados, las flechas recorren los peinados.

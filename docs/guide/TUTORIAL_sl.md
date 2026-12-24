@@ -215,3 +215,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **+1:** Enaka pričeska tudi pri
 - **Ni uporabno kot pričeska:** Ta filter v Assets prikaže te obraze; kliknite enega za prikaz razloga.
 - Deli oči v modelu las se pri zamenjavi izpustijo. Obraz obdrži svoje oči.
+- **Prej in potem drug ob drugem:** V knjižnici pričesk se s puščicami pomikate med pričeskami.

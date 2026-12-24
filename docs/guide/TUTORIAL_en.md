@@ -294,3 +294,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **+1:** Same hairstyle also in
 - **Not usable as a hairstyle:** This filter in Assets lists these faces; click one to read the reason.
 - Eye parts inside a hair model are left out when swapping. The face keeps its own eyes.
+- **Before and after side by side:** In the hairstyle library the arrow keys step through the styles.

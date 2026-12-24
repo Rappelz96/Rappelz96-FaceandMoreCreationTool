@@ -215,3 +215,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **+1:** Sama kampaus myös
 - **Ei kelpaa kampaukseksi:** Tämä Assets-näkymän suodatin näyttää nämä kasvot; napsauta yhtä nähdäksesi syyn.
 - Hiusmallissa olevat silmäosat jätetään vaihdossa pois. Kasvojen omat silmät säilyvät.
+- **Ennen ja jälkeen vierekkäin:** Kampauskirjastossa nuolinäppäimillä selataan kampauksia.

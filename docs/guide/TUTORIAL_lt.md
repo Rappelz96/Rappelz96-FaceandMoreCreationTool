@@ -215,3 +215,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **+1:** Ta pati šukuosena ir
 - **Netinka kaip šukuosena:** Šis filtras skiltyje „Assets“ rodo šiuos veidus; spustelėkite veidą, kad pamatytumėte priežastį.
 - Plaukų modelyje esančios akių dalys keičiant praleidžiamos. Veidas išlaiko savo akis.
+- **Prieš ir po greta:** Šukuosenų bibliotekoje rodyklių klavišais galima pereiti per šukuosenas.

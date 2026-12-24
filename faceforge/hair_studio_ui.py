@@ -10,7 +10,6 @@ from tkinter import colorchooser, filedialog, messagebox, simpledialog, ttk
 
 from PIL import Image, ImageTk
 
-from . import hair_same
 from . import asset_catalog as catalog
 from . import hair_presets, hair_studio, hairmatch
 from .asset_browser import HAIR_TYPES
@@ -23,7 +22,6 @@ PREVIEW_DELAY = 350        # ms without a further change before the face is rebu
 
 
 class HairStudioPanel(ttk.Frame):
-    same = {}          # {record key: ids with the identical hairstyle}, set by the list
     def __init__(self, parent, workspace, root_dir=None):
         super().__init__(parent)
         self.ws, self.t = workspace, workspace.t
@@ -164,20 +162,17 @@ class HairStudioPanel(ttk.Frame):
 
     # ------------------------------------------------------------------ gallery
     def rows(self):
-        found = hair_studio.styles(self.records.values(), self.ws.folder.name, self.query.get().strip(),
-                                   self.category_keys[max(0, self.category.current())],
-                                   self.colour_filter_keys[max(0, self.colour_filter.current())], self.preferences,
-                                   self.only_favourites.get(), hair_studio.SORTS[max(0, self.sort.current())])
-        shown, self.same = hair_same.collapse(found, self.preferences, keep=(self.state.get('donor'),))
-        return shown
+        return hair_studio.styles(self.records.values(), self.ws.folder.name, self.query.get().strip(),
+                                  self.category_keys[max(0, self.category.current())],
+                                  self.colour_filter_keys[max(0, self.colour_filter.current())], self.preferences,
+                                  self.only_favourites.get(), hair_studio.SORTS[max(0, self.sort.current())])
 
     def count_categories(self):
         usable = [r for r in self.records.values() if hair_studio.usable(r, self.ws.folder.name)]
         names = []
         for key in self.category_keys:
             name = self.t('hair_cat_all') if not key else self.t('ab_beard' if key == 'beard' else 'hair_cat_' + key)
-            number = len(hair_same.collapse(usable if not key else
-                                             [r for r in usable if catalog.matches(r, '', 'hair', key, '', {})])[0])
+            number = len(usable) if not key else sum(1 for r in usable if catalog.matches(r, '', 'hair', key, '', {}))
             names.append(f'{name} ({number})')
         index = max(0, self.category.current())
         self.category.configure(values=names)
@@ -206,8 +201,7 @@ class HairStudioPanel(ttk.Frame):
         self.photos, self.cells = [blank], {}
         for index, record in enumerate(shown):
             star = '★ ' if self.preferences.get(record['key'], {}).get('favorite') else ''
-            button = ttk.Button(self.gallery, image=blank, text=star + record['id'] + (f" +{len(self.same[record['key']])}" if record['key'] in self.same else ''),
-                                compound='top',
+            button = ttk.Button(self.gallery, image=blank, text=star + record['id'], compound='top',
                                 command=lambda r=record: self.pick(r))
             button.grid(row=index // COLUMNS, column=index % COLUMNS, padx=1, pady=1)
             self.cells[index] = button
@@ -229,8 +223,6 @@ class HairStudioPanel(ttk.Frame):
                           if k in HAIR_TYPES)
         colour = record.get('colour')
         lines = [f"{record['id']} · {kinds}" if kinds else record['id']]
-        if record['key'] in self.same:
-            lines.append(self.t('hair_same', ids=', '.join(self.same[record['key']])))
         if colour:
             lines.append(f"{self.t('hs_colour')}: {hair_presets.to_hex([round(v) for v in colour])}")
         if record.get('beard_colour'):

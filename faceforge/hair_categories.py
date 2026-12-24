@@ -11,7 +11,7 @@ from . import hair_same
 from . import asset_catalog as catalog
 from . import hair_editor, hair_studio
 from .asset_browser import HAIR_TYPES, STYLE_TYPES
-from .hair_studio_ui import HairStudioPanel
+from .hair_studio_ui import PAGE, HairStudioPanel
 from .hair_suggest import category_of
 
 
@@ -90,7 +90,19 @@ class CategorizedHairStudio(HairStudioPanel):
 
     def rows(self):
         choices = getattr(self, 'choices', {})
-        return [r for r in super().rows() if hair_editor.fits(hair_editor.tags(r, self.preferences), choices)]
+        found = [r for r in super().rows() if hair_editor.fits(hair_editor.tags(r, self.preferences), choices)]
+        shown, self.same = hair_same.collapse(found, self.preferences, keep=(self.state.get('donor'),))
+        return shown
+
+    same = {}          # {record key: ids with the identical hairstyle}, set by rows()
+
+    def draw(self):
+        super().draw()
+        rows = self.rows()[self.page * PAGE:(self.page + 1) * PAGE]
+        for index, record in enumerate(rows):
+            if record['key'] in self.same and index in self.cells:
+                button = self.cells[index]
+                button.configure(text=f"{button.cget('text')} +{len(self.same[record['key']])}")
 
     def label(self, key):
         return self.t('hair_cat_' + key) if key in STYLE_TYPES else key
@@ -153,6 +165,8 @@ class CategorizedHairStudio(HairStudioPanel):
 
     def describe(self, record):
         text, key = super().describe(record), self.own_category(record)
+        if record['key'] in self.same:
+            text += '\n' + self.t('hair_same', ids=', '.join(self.same[record['key']]))
         if not key:
             return text
         title = 'hair_cat_suggested' if category_of(record, self.preferences)[1] else 'hair_cat_own'

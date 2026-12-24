@@ -294,3 +294,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **+1:** Gleiche Frisur auch bei
 - **Nicht als Frisur nutzbar:** Dieser Filter unter Assets zeigt diese Faces; beim Anklicken steht der Grund dabei.
 - Augenteile, die im Haarmodell stecken, werden beim Tausch weggelassen. Die eigenen Augen des Faces bleiben dabei erhalten.
+- **Vorher und Nachher nebeneinander:** In der Frisurenbibliothek blättern die Pfeiltasten durch die Frisuren.

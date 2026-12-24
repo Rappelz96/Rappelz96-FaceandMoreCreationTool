@@ -215,3 +215,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **+1:** Samma frisyr även hos
 - **Kan inte användas som frisyr:** Det här filtret under Assets visar dessa ansikten; klicka på ett för att se orsaken.
 - Ögondelar i hårmodellen utelämnas vid byte. Ansiktet behåller sina egna ögon.
+- **Före och efter bredvid varandra:** I frisyrbiblioteket bläddrar piltangenterna bland frisyrerna.

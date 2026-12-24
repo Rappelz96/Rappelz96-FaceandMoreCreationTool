@@ -96,8 +96,13 @@ class HairSwapWindow:
         self.progress_text = ttk.Label(top, text='', style='Hint.TLabel')
         side = ttk.Frame(scroll_column(self.win, side='left', fill='y'), padding=8)
         side.pack(fill='both', expand=True)
-        self.view = tk.Label(side, width=48, height=22, relief='sunken')
-        self.view.pack()
+        self.picture = 270 if self.win.winfo_screenwidth() >= 1600 else 210      # each of the two pictures
+        ttk.Frame(side, width=2 * self.picture + 16, height=1).pack()      # the column does not grow later on
+        pictures = ttk.Frame(side)
+        pictures.pack()
+        self.view_before = tk.Label(pictures, relief='sunken', compound='top')       # packed when there is a preview
+        self.view = tk.Label(pictures, width=48, height=22, relief='sunken', compound='top')
+        self.view.pack(side='right')
         self.info = ttk.Label(side, text='', wraplength=340, justify='left')
         self.info.pack(fill='x', pady=4)
         ttk.Label(side, text=self.t('hs_colour')).pack(anchor='w')
@@ -113,6 +118,11 @@ class HairSwapWindow:
         ttk.Button(side, text=self.t('hs_preview'), command=self.preview).pack(fill='x', pady=(8, 2))
         self.toggle = ttk.Button(side, text=self.t('hs_toggle'), command=self.toggle_view, state='disabled')
         self.toggle.pack(fill='x', pady=2)
+        self.side_by_side = tk.BooleanVar(value=True)
+        ttk.Checkbutton(side, text=self.t('hs_side_by_side'), variable=self.side_by_side,
+                        command=self.show).pack(anchor='w')
+        for key in ('<Left>', '<Right>', '<Up>', '<Down>'):
+            self.win.bind(key, self.arrow)
         presets = ttk.LabelFrame(side, text=self.t('hs_preset'), padding=4)
         presets.pack(fill='x', pady=(6, 2))
         self.preset_box = ttk.Combobox(presets, state='readonly', width=22)
@@ -351,11 +361,32 @@ class HairSwapWindow:
 
     def pick(self, record):
         """A click in the gallery: the style goes straight onto the open face (nothing is written)."""
+        self.win.focus_set()                    # the arrow keys go on from here
         self.select(record)
         if self.busy:
             self.pending = True
         else:
             self.preview()
+
+    def arrow(self, event):
+        """Left / right: the previous or next style; up / down: one row of the gallery. Pages turn on their own."""
+        if event.widget.winfo_class() in ('Entry', 'TEntry', 'TCombobox'):
+            return None
+        rows = self.donors()
+        if not rows:
+            return 'break'
+        step = {'Left': -1, 'Right': 1, 'Up': -self.columns, 'Down': self.columns}[event.keysym]
+        keys = [record['key'] for record in rows]
+        here = keys.index(self.selected['key']) if self.selected and self.selected['key'] in keys else None
+        index = 0 if here is None else min(max(here + step, 0), len(rows) - 1)
+        if index != here:
+            if index // self.per_page != self.page:
+                self.page = index // self.per_page
+                self.pick(rows[index])
+                self.draw()
+            else:
+                self.pick(rows[index])
+        return 'break'
 
     def ready(self):
         if not self.selected:
@@ -394,10 +425,19 @@ class HairSwapWindow:
         self.show()
 
     def show(self):
-        photo = self.preview_photo if self.showing_after else self.before_photo
-        if photo is not None:
-            self.view.configure(image=photo, width=photo.width(), height=photo.height())
-            self.info.configure(text=self.t('ed_after' if self.showing_after else 'ed_before'))
+        both = self.side_by_side.get() and self.before_photo is not None
+        self.toggle.configure(state='disabled' if both or self.before_photo is None else 'normal')
+        if self.preview_photo is None:
+            return
+        if both:
+            self.view_before.configure(image=self.small[0], text=self.t('ed_before'))
+            self.view.configure(image=self.small[1], text=self.t('ed_after'), width=0, height=0)
+            self.view_before.pack(side='left', padx=(0, 4))
+            return
+        self.view_before.pack_forget()
+        photo = self.preview_photo if self.showing_after or self.before_photo is None else self.before_photo
+        self.view.configure(image=photo, text='', width=0, height=0)
+        self.info.configure(text=self.t('ed_after' if self.showing_after else 'ed_before'))
 
     def refresh_presets(self, pick=None):
         names = sorted(hair_presets.load())
@@ -487,7 +527,9 @@ class HairSwapWindow:
             self.preview_photo = ImageTk.PhotoImage(image.convert('RGBA'), master=self.win)
             self.before_photo = ImageTk.PhotoImage(before.convert('RGBA'), master=self.win) if before is not None else None
             self.showing_after = True
-            self.toggle.configure(state='normal' if self.before_photo is not None else 'disabled')
+            if before is not None:
+                self.small = [ImageTk.PhotoImage(picture.convert('RGBA').resize((self.picture, self.picture), Image.LANCZOS),
+                                                 master=self.win) for picture in (before, image)]
             self.show()
         self.info.configure(text=f"{self.selected['id']} · {self.t('ed_after')}{self.style_note(self.selected)}")
 
