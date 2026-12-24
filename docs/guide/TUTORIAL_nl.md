@@ -193,3 +193,6 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Haar wisselen: sommige hoofden met lang haar houden na een kort kapsel geen lap meer in de nek.
 - Veel kapsels zijn nu al op stijl voorgesorteerd (voorstel op basis van afbeeldingen). Je eigen keuze gaat altijd voor.
 - Lege categorieën worden niet meer getoond.
+- De pakketcontrole op de achtergrond springt niet meer naar pagina 1 als er niets is veranderd.
+- Het inlezen van de bibliotheek is nu ook onderin het hoofdvenster te zien.
+- In een stijlcategorie betekent een ‘?’ onder de afbeelding dat de stijl alleen een voorstel is.

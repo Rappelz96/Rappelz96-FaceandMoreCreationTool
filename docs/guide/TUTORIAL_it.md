@@ -193,3 +193,6 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Cambio capelli: alcune teste con capelli lunghi non conservano più una chiazza sulla nuca dopo un taglio corto.
 - Molte acconciature sono ora preordinate per stile (suggerimento stimato dalle immagini). La tua scelta ha sempre la precedenza.
 - Le categorie vuote non vengono più mostrate.
+- Il controllo dei pacchetti in background non torna più a pagina 1 se non è cambiato nulla.
+- La lettura della libreria ora compare anche in basso nella finestra principale.
+- In una categoria di stile, un «?» sotto l’immagine indica che è solo un suggerimento.

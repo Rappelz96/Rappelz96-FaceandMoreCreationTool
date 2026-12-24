@@ -193,3 +193,6 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - Hajcsere: néhány hosszú hajú fejen rövid frizura után már nem marad folt a tarkón.
 - Sok frizura már stílus szerint elő van válogatva (képek alapján becsült javaslat). A saját választásod mindig elsőbbséget élvez.
 - Az üres kategóriák már nem jelennek meg.
+- A csomagok háttérellenőrzése már nem ugrik az 1. oldalra, ha semmi sem változott.
+- A könyvtár beolvasása már a főablak alsó sorában is látszik.
+- Stíluskategóriában a kép alatti kérdőjel azt jelzi, hogy a besorolás csak javaslat.

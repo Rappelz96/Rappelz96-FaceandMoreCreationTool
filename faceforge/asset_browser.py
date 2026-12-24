@@ -39,6 +39,7 @@ class AssetBrowser:
         self.detecting = False
         self.last_roots = self.roots()
         self.detected_roots = None
+        self.seen_packs = None      # the rows of the last background check that was taken over
         self.checked = None   # (roots, duplicates, time) of the pack dialog's last complete check
         self.stop = Event()
         self.events = SimpleQueue()
@@ -243,6 +244,7 @@ class AssetBrowser:
         self.last_roots = self.roots()
         self.rebuild_button.state(['disabled'])
         self.status.configure(text=self.t('ab_loading'))
+        self.app.background_progress('library', self.t('ab_loading'))
         self.cancel_page()
         def run():
             try:
@@ -265,7 +267,7 @@ class AssetBrowser:
                 if kind == 'discovered':
                     self.detecting = False
                     rows, settings = value
-                    if rows is not None:
+                    if rows is not None and rows != self.seen_packs:   # nothing changed: nothing to redo
                         from .face_packs import save_inventory
                         dialog = getattr(self, 'pack_dialog', None)
                         if not dialog or not dialog.win.winfo_exists():
@@ -275,6 +277,7 @@ class AssetBrowser:
                                 self.status.configure(text=str(error))
                                 continue
                             self.pack_state = catalog.read_dict(self.preferences.with_name('face-packs.json'))
+                            self.seen_packs = rows
                             self.filter_changed()
                             new = False
                             for key, row in rows.items():
@@ -295,6 +298,7 @@ class AssetBrowser:
                     continue
                 if kind in ('scan', 'error'):
                     self.scanning = False
+                    self.app.background_done('library')
                     self.rebuild_button.state(['!disabled'])
                     if kind == 'scan' and value is not None:
                         self.loaded = True
@@ -307,6 +311,7 @@ class AssetBrowser:
                         self.status.configure(text=self.t('ab_error') + ' ' + value)
                 elif kind == 'progress':
                     self.scan_eta.update(value[0], value[1])
+                    self.app.background_progress('library', self.t('ab_loading'), *value)
                     rest = self.scan_eta.text(self.t('remaining'))
                     self.status.configure(text=f"{self.t('ab_loading')} {value[0]}/{value[1]}"
                                                + (f'  ·  {rest}' if rest else ''))

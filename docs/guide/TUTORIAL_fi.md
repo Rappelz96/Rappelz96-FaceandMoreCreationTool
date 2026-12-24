@@ -193,3 +193,6 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Hiusten vaihto: joihinkin pitkätukkaisiin päihin ei lyhyen kampauksen jälkeen enää jää läikkää niskaan.
 - Monet kampaukset on nyt valmiiksi lajiteltu tyylin mukaan (kuvista arvioitu ehdotus). Oma valintasi voittaa aina.
 - Tyhjiä luokkia ei enää näytetä.
+- Pakettien taustatarkistus ei enää hyppää sivulle 1, jos mikään ei ole muuttunut.
+- Kirjaston luku näkyy nyt myös pääikkunan alarivillä.
+- Kysymysmerkki kuvan alla tyyliluokassa tarkoittaa, että tyyli on vain ehdotus.

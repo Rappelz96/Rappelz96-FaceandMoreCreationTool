@@ -193,3 +193,6 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Bytte hår: noen hoder med langt hår får ikke lenger en flekk i nakken etter en kort frisyre.
 - Mange frisyrer er nå forhåndssortert etter stil (forslag vurdert ut fra bilder). Ditt eget valg går alltid foran.
 - Tomme kategorier vises ikke lenger.
+- Bakgrunnssjekken av pakker hopper ikke lenger til side 1 når ingenting er endret.
+- Innlesing av biblioteket vises nå også nederst i hovedvinduet.
+- Et spørsmålstegn under bildet i en stilkategori betyr at stilen bare er et forslag.

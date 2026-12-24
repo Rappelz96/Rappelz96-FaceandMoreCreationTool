@@ -193,3 +193,6 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Byte av hår: vissa huvuden med långt hår får inte längre en fläck i nacken efter en kort frisyr.
 - Många frisyrer är nu försorterade efter stil (förslag bedömt från bilder). Ditt eget val går alltid före.
 - Tomma kategorier visas inte längre.
+- Bakgrundskontrollen av paket hoppar inte längre till sida 1 när inget har ändrats.
+- Inläsningen av biblioteket syns nu även längst ned i huvudfönstret.
+- Ett frågetecken under bilden i en stilkategori betyder att stilen bara är ett förslag.

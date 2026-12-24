@@ -193,3 +193,6 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Plaukų keitimas: kai kuriose ilgaplaukėse galvose po trumpos šukuosenos sprande nebelieka lopo.
 - Daug šukuosenų dabar iš anksto surūšiuota pagal stilių (pasiūlymas pagal paveikslėlius). Jūsų pasirinkimas visada viršesnis.
 - Tuščios kategorijos neberodomos.
+- Fone vykstantis paketų patikrinimas nebegrąžina į 1 puslapį, jei niekas nepasikeitė.
+- Bibliotekos nuskaitymas dabar matomas ir pagrindinio lango apačioje.
+- Klaustukas po paveikslėliu stiliaus kategorijoje reiškia, kad stilius tik pasiūlytas.

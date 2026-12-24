@@ -193,3 +193,6 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Cambio de pelo: algunas cabezas con pelo largo ya no conservan un parche en la nuca tras un peinado corto.
 - Muchos peinados ya están preclasificados por estilo (sugerencia estimada a partir de imágenes). Tu elección siempre tiene prioridad.
 - Las categorías vacías ya no se muestran.
+- La comprobación de paquetes en segundo plano ya no vuelve a la página 1 si nada ha cambiado.
+- La lectura de la biblioteca ahora también se ve en la barra inferior de la ventana principal.
+- Dentro de una categoría de estilo, un «?» bajo la imagen indica que es solo una sugerencia.

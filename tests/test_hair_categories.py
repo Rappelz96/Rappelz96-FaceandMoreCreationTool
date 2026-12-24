@@ -1,15 +1,19 @@
 """Own hairstyle categories: every language names them, the filter and the asset browser use them."""
+import importlib.machinery
+import importlib.util
 import json
 import os
 import tempfile
 import unittest
+from threading import Event
+from queue import SimpleQueue
+from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
 
 from faceforge import asset_catalog as catalog, hair, hair_suggest, hairmatch
-from faceforge.asset_browser import STYLE_TYPES
 from faceforge.asset_browser import HAIR_TYPES, STYLE_TYPES, AssetBrowser
 from faceforge.language import lang_text
 from faceforge.texts import T
@@ -100,6 +104,37 @@ class HairCategoryTest(unittest.TestCase):
         for own in ('', 'mullet'):
             self.assertFalse(catalog.matches(record, '', 'hair', 'fade', '', {'k': dict(category=own)}))
         self.assertTrue(set(hair_suggest.SUGGESTED.values()) <= set(STYLE_TYPES))
+
+    def test_an_unchanged_pack_check_leaves_the_list_alone(self):
+        with tempfile.TemporaryDirectory() as folder:
+            redraws = []
+            browser = AssetBrowser.__new__(AssetBrowser)
+            browser.__dict__.update(
+                stop=Event(), events=SimpleQueue(), seen_packs=None, notified_packs={}, pack_dialog=None,
+                preferences=Path(folder) / 'asset-library.json', filter_changed=lambda: redraws.append(1),
+                frame=SimpleNamespace(after=lambda *_: None))
+            row = dict(path=folder, pack=folder, files=[], status='imported', available=True)
+            for rows in (dict(a=row), dict(a=dict(row)), dict(a=dict(row, status='error'))):
+                browser.events.put(('discovered', (rows, dict(notify=False, auto_import=False))))
+                browser.poll()
+            self.assertEqual(len(redraws), 2)
+
+    def test_background_work_fills_the_footer_without_blocking(self):
+        loader = importlib.machinery.SourceFileLoader('faceforge_app', str(Path(__file__).parents[1] / 'FaceForge.pyw'))
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        module = importlib.util.module_from_spec(spec)
+        loader.exec_module(module)
+        app = module.App.__new__(module.App)
+        app.background, app.timed_tasks, app._progress_spinning, app._outcome = {}, {}, False, None
+        app.progress, app.status_lbl = mock.MagicMock(), mock.MagicMock()
+        app.run_started, app.export_page, app.activity_percent = None, None, {}
+        app.t = lambda key: key
+        app.background_progress('library', 'reading', 5, 20)
+        app.progress.configure.assert_called_with(mode='determinate', maximum=1000, value=250)
+        app.status_lbl.configure.assert_called_with(text='reading 5/20')
+        self.assertFalse(app.timed_tasks)
+        app.background_done('library')
+        app.status_lbl.configure.assert_called_with(text='idle')
 
 
 if __name__ == '__main__':

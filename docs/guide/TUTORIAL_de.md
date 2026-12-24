@@ -272,3 +272,6 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Haare tauschen:** Bei manchen Köpfen mit langen Haaren bleibt nach einer Kurzhaarfrisur kein Lappen mehr im Nacken stehen.
 - Viele Frisuren sind jetzt schon nach Stil vorsortiert (**Vorschlag**, nach Bildern geschätzt). Deine eigene Zuordnung hat immer Vorrang, auch „keine“.
 - Kategorien ohne eine einzige Frisur werden nicht mehr angezeigt.
+- Die Facepack-Prüfung im Hintergrund baut die Asset-Liste nur noch neu auf, wenn sich etwas geändert hat. Sie springt nicht mehr auf Seite 1.
+- Das Einlesen der Bibliothek siehst du jetzt auch unten in der Fortschrittszeile des Hauptfensters, egal in welchem Bereich du bist.
+- In einer Stil-Kategorie zeigt ein **?** unter dem Bild, dass die Zuordnung nur ein Vorschlag ist.

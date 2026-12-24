@@ -193,3 +193,6 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Juuste vahetus: mõnel pikkade juustega peal ei jää lühikese soengu järel enam kuklasse lappi.
 - Paljud soengud on nüüd stiili järgi eelsorditud (soovitus piltide põhjal). Sinu enda valik on alati ülimuslik.
 - Tühje kategooriaid enam ei näidata.
+- Pakettide taustakontroll ei hüppa enam 1. lehele, kui midagi pole muutunud.
+- Teegi lugemine on nüüd näha ka peaakna alumisel real.
+- Küsimärk pildi all stiilikategoorias tähendab, et stiil on vaid soovitus.

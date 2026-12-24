@@ -193,3 +193,6 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Zamjena kose: na nekim glavama s dugom kosom nakon kratke frizure više ne ostaje krpa na zatiljku.
 - Mnoge su frizure sada unaprijed razvrstane po stilu (prijedlog prema slikama). Vaš izbor uvijek ima prednost.
 - Prazne se kategorije više ne prikazuju.
+- Pozadinska provjera paketa više ne vraća popis na 1. stranicu ako se ništa nije promijenilo.
+- Učitavanje knjižnice sada se vidi i u donjem retku glavnog prozora.
+- Upitnik ispod slike u kategoriji stila znači da je stil samo prijedlog.

@@ -193,3 +193,6 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Schimbarea părului: unele capete cu păr lung nu mai rămân cu o pată pe ceafă după o tunsoare scurtă.
 - Multe coafuri sunt acum presortate după stil (sugestie apreciată din imagini). Alegerea ta are mereu prioritate.
 - Categoriile goale nu mai sunt afișate.
+- Verificarea pachetelor în fundal nu mai sare la pagina 1 când nu s-a schimbat nimic.
+- Citirea bibliotecii se vede acum și în partea de jos a ferestrei principale.
+- Într-o categorie de stil, un „?” sub imagine arată că stilul este doar o sugestie.

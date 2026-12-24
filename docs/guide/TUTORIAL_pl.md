@@ -193,3 +193,6 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Zamiana włosów: na niektórych głowach z długimi włosami po krótkiej fryzurze nie zostaje już płat na karku.
 - Wiele fryzur jest teraz wstępnie posortowanych według stylu (propozycja na podstawie obrazów). Twój wybór ma zawsze pierwszeństwo.
 - Puste kategorie nie są już wyświetlane.
+- Sprawdzanie paczek w tle nie wraca już na stronę 1, gdy nic się nie zmieniło.
+- Wczytywanie biblioteki widać teraz także na dole głównego okna.
+- Znak zapytania pod obrazkiem w kategorii stylu oznacza, że to tylko propozycja.

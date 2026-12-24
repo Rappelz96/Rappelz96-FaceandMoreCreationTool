@@ -193,3 +193,6 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Výmena vlasov: pri niektorých dlhovlasých hlavách už po krátkom účese nezostáva škvrna na zátylku.
 - Mnohé účesy sú už vopred zaradené podľa štýlu (návrh odhadnutý z obrázkov). Vaša voľba má vždy prednosť.
 - Prázdne kategórie sa už nezobrazujú.
+- Kontrola balíkov na pozadí už nevracia zoznam na 1. stranu, keď sa nič nezmenilo.
+- Načítanie knižnice vidno teraz aj v dolnom riadku hlavného okna.
+- Otáznik pod obrázkom v kategórii štýlu znamená, že ide len o návrh.

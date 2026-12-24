@@ -193,3 +193,6 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Changement de cheveux : certaines têtes aux cheveux longs ne gardent plus de plaque sur la nuque après une coupe courte.
 - De nombreuses coiffures sont désormais prétriées par style (suggestion estimée d’après des images). Votre choix reste prioritaire.
 - Les catégories vides ne sont plus affichées.
+- La vérification des packs en arrière-plan ne revient plus à la page 1 quand rien n’a changé.
+- La lecture de la bibliothèque s’affiche désormais aussi en bas de la fenêtre principale.
+- Dans une catégorie de style, un « ? » sous l’image indique que ce n’est qu’une suggestion.

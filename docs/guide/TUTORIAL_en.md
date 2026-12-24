@@ -272,3 +272,6 @@ Please report feedback and bugs as an issue on GitHub.
 - **Hair swap:** some long haired heads no longer keep a flap in the nape after a short hairstyle.
 - Many hairstyles are now pre-sorted by style (a **suggestion**, judged from pictures). Your own choice always wins, also "none".
 - Categories without a single hairstyle are no longer shown.
+- The background face pack check rebuilds the asset list only when something changed; it no longer jumps back to page 1.
+- Reading the library now also shows in the progress line at the bottom of the main window, on every page.
+- Inside a style category, a **?** under a picture means the style is only a suggestion.

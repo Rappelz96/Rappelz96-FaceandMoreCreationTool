@@ -193,3 +193,6 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Výměna vlasů: u některých dlouhovlasých hlav už po krátkém účesu nezůstává skvrna na zátylku.
 - Mnoho účesů je už předem zařazeno podle stylu (návrh odhadnutý z obrázků). Vaše volba má vždy přednost.
 - Prázdné kategorie se už nezobrazují.
+- Kontrola balíků na pozadí už nevrací seznam na první stránku, když se nic nezměnilo.
+- Načítání knihovny je nyní vidět i v dolním řádku hlavního okna.
+- Otazník pod účesem v kategorii stylu znamená, že jde jen o návrh.

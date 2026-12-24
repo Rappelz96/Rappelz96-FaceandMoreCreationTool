@@ -272,7 +272,7 @@ class HairSwapWindow:
         blank = ImageTk.PhotoImage(Image.new('RGBA', (self.thumb, self.thumb), (50, 54, 60, 255)), master=self.win)
         self.photos.append(blank)
         for index, record in enumerate(shown):
-            button = ttk.Button(self.grid, image=blank, text=record['id'], compound='top',
+            button = ttk.Button(self.grid, image=blank, text=self.tile_text(record), compound='top',
                                 style=self.tile_style(record), command=lambda r=record: self.pick(r))
             button.grid(row=index // self.columns, column=index % self.columns, padx=2, pady=2)
             button.record_key = record['key']
@@ -312,6 +312,12 @@ class HairSwapWindow:
         self.fit_page()
         self.page = 0
         self.draw()
+
+    def tile_text(self, record):
+        """Inside a style category a question mark tells that the style is only a suggestion."""
+        from .hair_suggest import category_of
+        guessed = self.category.get() in STYLE_TYPES and category_of(record, self.preferences())[1]
+        return record['id'] + ('  ?' if guessed else '')
 
     def tile_style(self, record):
         return 'TileSelected.TButton' if self.selected and self.selected['key'] == record['key'] else 'Tile.TButton'

@@ -193,3 +193,6 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Saç değiştirme: bazı uzun saçlı kafalarda kısa saç modelinden sonra ensede artık leke kalmıyor.
 - Birçok saç modeli artık stile göre önceden sıralı (görsellere bakılarak yapılan öneri). Kendi seçiminiz her zaman önceliklidir.
 - Boş kategoriler artık gösterilmiyor.
+- Arka plandaki paket denetimi, hiçbir şey değişmediyse artık 1. sayfaya atlamıyor.
+- Kitaplığın okunması artık ana pencerenin altında da görünüyor.
+- Stil kategorisinde resmin altındaki «?», stilin yalnızca bir öneri olduğunu gösterir.

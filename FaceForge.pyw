@@ -95,6 +95,7 @@ class App:
         self.root.protocol('WM_DELETE_WINDOW', self.close_app)
         self._img = None
         self.timed_tasks = {}
+        self.background = {}        # shown in the footer only; unlike timed_tasks it blocks nothing
         self.activity_percent = {}           # key -> (done, total) of tasks that know how far they are
         self._outcome = None                 # 'done' / 'failed', shown for a moment after the last task
         self._elapsed_after = None
@@ -274,6 +275,15 @@ class App:
             self.projects.active.release()
         self.root.destroy()
 
+    def background_progress(self, key, text, done=0, total=0):
+        """Work beside the user's own tasks (reading the library): the footer shows it while nothing else runs."""
+        self.background[key] = (text, done, total)
+        self._refresh_activity_state()
+
+    def background_done(self, key):
+        if self.background.pop(key, None):
+            self._refresh_activity_state()
+
     def begin_activity(self, key, task):
         self.timed_tasks[key] = (task, time.monotonic())
         self._outcome = None
@@ -319,6 +329,15 @@ class App:
         if getattr(self, 'run_started', None) is not None:
             return
         keys = list(self.timed_tasks)
+        background = getattr(self, 'background', None)
+        if not keys and background:
+            text, done, total = next(iter(background.values()))
+            if self._progress_spinning:
+                self.progress.stop()
+                self._progress_spinning = False
+            self.progress.configure(mode='determinate', maximum=1000, value=1000 * done / total if total else 0)
+            self.status_lbl.configure(text=f'{text} {done}/{total}' if total else text)
+            return
         counted = self.activity_percent.get(keys[0]) if len(keys) == 1 else None
         if keys and counted is None:
             self.status_lbl.configure(text=self.t('working'))
