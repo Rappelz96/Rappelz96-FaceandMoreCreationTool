@@ -196,3 +196,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Preverjanje paketov v ozadju se ne vrača več na 1. stran, če se ni nič spremenilo.
 - Branje knjižnice je zdaj vidno tudi na dnu glavnega okna.
 - Vprašaj pod sliko v kategoriji sloga pomeni, da je slog le predlog.
+- Urejevalnik las v Hair Studiu: filtrira obstoječe pričeske po dolžini, teksturi, volumnu, preči in straneh.

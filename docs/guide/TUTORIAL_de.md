@@ -275,3 +275,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - Die Facepack-Prüfung im Hintergrund baut die Asset-Liste nur noch neu auf, wenn sich etwas geändert hat. Sie springt nicht mehr auf Seite 1.
 - Das Einlesen der Bibliothek siehst du jetzt auch unten in der Fortschrittszeile des Hauptfensters, egal in welchem Bereich du bist.
 - In einer Stil-Kategorie zeigt ein **?** unter dem Bild, dass die Zuordnung nur ein Vorschlag ist.
+- **Haar-Editor** im Haar-Studio: Länge, Textur, Volumen, Vorne, Scheitel, Seiten/Nacken und Zusammengebunden wählen. Nur Kombinationen mit mindestens einer Frisur sind wählbar. Dazu „Zufallsfrisur“ und „Zurücksetzen“. Er wählt vorhandene Frisuren aus, er formt keine neuen.

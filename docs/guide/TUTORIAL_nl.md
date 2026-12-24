@@ -196,3 +196,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - De pakketcontrole op de achtergrond springt niet meer naar pagina 1 als er niets is veranderd.
 - Het inlezen van de bibliotheek is nu ook onderin het hoofdvenster te zien.
 - In een stijlcategorie betekent een ‘?’ onder de afbeelding dat de stijl alleen een voorstel is.
+- Haareditor in Hair Studio: filtert bestaande kapsels op lengte, textuur, volume, scheiding en zijkanten.

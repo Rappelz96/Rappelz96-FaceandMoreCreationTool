@@ -4,10 +4,11 @@ The category is the one the asset browser already stores per face (Data/asset-li
 face or the game files changes.  An extension of the Hair Studio panel: hair_studio_ui.py itself stays as it is
 (the updaters of 0.87 do not accept a changed one)."""
 import json
+import random
 from tkinter import ttk
 
 from . import asset_catalog as catalog
-from . import hair_studio
+from . import hair_editor, hair_studio
 from .asset_browser import HAIR_TYPES, STYLE_TYPES
 from .hair_studio_ui import HairStudioPanel
 from .hair_suggest import category_of
@@ -23,6 +24,72 @@ class CategorizedHairStudio(HairStudioPanel):
                                     values=[self.t('hair_cat_none')] + [self.label(k) for k in STYLE_TYPES])
         self.own_box.pack(fill='x')
         self.own_box.bind('<<ComboboxSelected>>', lambda _e: self.assign())
+        self.build_editor()
+
+    # ------------------------------------------------------------ hair editor
+    def build_editor(self):
+        """One box per feature above the gallery; impossible combinations cannot be chosen."""
+        self.choices, self.editor_values, self.editor_boxes = {}, {}, {}
+        self.editor_header = ttk.Button(self.gallery.master, command=self.toggle_editor)
+        self.editor_header.pack(fill='x', pady=(4, 2), before=self.gallery)
+        frame = self.editor_frame = ttk.Frame(self.gallery.master, padding=4)     # folded away until opened
+        frame.columnconfigure(1, weight=1)
+        for row, field in enumerate(hair_editor.FIELDS):
+            ttk.Label(frame, text=self.t('hed_' + field)).grid(row=row, column=0, sticky='w', padx=(0, 6))
+            box = ttk.Combobox(frame, state='readonly', width=16)
+            box.grid(row=row, column=1, sticky='ew', pady=1)
+            box.bind('<<ComboboxSelected>>', lambda _e, f=field: self.choose(f))
+            self.editor_boxes[field] = box
+        buttons = ttk.Frame(frame)
+        buttons.grid(row=len(hair_editor.FIELDS), column=0, columnspan=2, sticky='ew', pady=(4, 0))
+        ttk.Button(buttons, text=self.t('hed_random'), command=self.random_style).pack(side='left', fill='x', expand=True)
+        ttk.Button(buttons, text=self.t('hed_reset'), command=self.reset_editor).pack(side='left', fill='x', expand=True)
+        self.title_editor()
+
+    def toggle_editor(self):
+        if self.editor_frame.winfo_manager():
+            self.editor_frame.pack_forget()
+        else:
+            self.editor_frame.pack(fill='x', before=self.gallery)
+        self.title_editor()
+
+    def title_editor(self):
+        """The header also tells how many fields filter while the editor is folded away."""
+        arrow = '\u25be' if self.editor_frame.winfo_manager() else '\u25b8'
+        active = sum(1 for v in self.choices.values() if v)
+        self.editor_header.configure(text=f"{arrow} {self.t('hed_title')}" + (f' ({active})' if active else ''))
+
+    def value_label(self, value):
+        if value in ('normal', 'not_tied'):
+            return self.t('hed_' + value)
+        return self.t('hair_cat_' + value)
+
+    def show_editor(self):
+        usable = [r for r in self.records.values() if hair_studio.usable(r, self.ws.folder.name)]
+        self.choices, offered = hair_editor.options(usable, self.preferences, self.choices)
+        for field, box in self.editor_boxes.items():
+            self.editor_values[field] = ('',) + offered[field]
+            box.configure(values=[self.t('hed_any')] + [self.value_label(v) for v in offered[field]],
+                          state='readonly' if offered[field] else 'disabled')
+            box.current(self.editor_values[field].index(self.choices.get(field, '')))
+        self.title_editor()
+
+    def choose(self, field):
+        self.choices[field] = self.editor_values[field][self.editor_boxes[field].current()]
+        self.filter_changed()
+
+    def reset_editor(self):
+        self.choices = {}
+        self.filter_changed()
+
+    def random_style(self):
+        rows = self.rows()
+        if rows:
+            self.pick(random.choice(rows))
+
+    def rows(self):
+        choices = getattr(self, 'choices', {})
+        return [r for r in super().rows() if hair_editor.fits(hair_editor.tags(r, self.preferences), choices)]
 
     def label(self, key):
         return self.t('hair_cat_' + key) if key in STYLE_TYPES else key
@@ -61,6 +128,8 @@ class CategorizedHairStudio(HairStudioPanel):
 
     def filter_changed(self):
         self.preferences = catalog.read_dict(self.preference_file)      # assignments made in the asset browser
+        if hasattr(self, 'editor_boxes'):
+            self.show_editor()
         super().filter_changed()
         self.show_own()
 

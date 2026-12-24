@@ -196,3 +196,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - A verificação de pacotes em segundo plano já não volta à página 1 quando nada mudou.
 - A leitura da biblioteca aparece agora também no fundo da janela principal.
 - Numa categoria de estilo, um «?» sob a imagem indica que é apenas uma sugestão.
+- Editor de cabelo no Hair Studio: filtra os penteados existentes por comprimento, textura, volume, risca e lados.

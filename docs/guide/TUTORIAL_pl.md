@@ -196,3 +196,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Sprawdzanie paczek w tle nie wraca już na stronę 1, gdy nic się nie zmieniło.
 - Wczytywanie biblioteki widać teraz także na dole głównego okna.
 - Znak zapytania pod obrazkiem w kategorii stylu oznacza, że to tylko propozycja.
+- Edytor włosów w Hair Studio: filtruje istniejące fryzury według długości, faktury, objętości, przedziałka i boków.

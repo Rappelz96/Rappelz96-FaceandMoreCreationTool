@@ -196,3 +196,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Pozadinska provjera paketa više ne vraća popis na 1. stranicu ako se ništa nije promijenilo.
 - Učitavanje knjižnice sada se vidi i u donjem retku glavnog prozora.
 - Upitnik ispod slike u kategoriji stila znači da je stil samo prijedlog.
+- Uređivač kose u Hair Studiju: filtrira postojeće frizure po duljini, teksturi, volumenu, razdjeljku i stranama.

@@ -196,3 +196,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - A csomagok háttérellenőrzése már nem ugrik az 1. oldalra, ha semmi sem változott.
 - A könyvtár beolvasása már a főablak alsó sorában is látszik.
 - Stíluskategóriában a kép alatti kérdőjel azt jelzi, hogy a besorolás csak javaslat.
+- Hajszerkesztő a Hair Studióban: a meglévő frizurákat hossz, textúra, dússág, választék és oldalak szerint szűri.

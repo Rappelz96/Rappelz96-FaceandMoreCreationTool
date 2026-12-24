@@ -275,3 +275,4 @@ Please report feedback and bugs as an issue on GitHub.
 - The background face pack check rebuilds the asset list only when something changed; it no longer jumps back to page 1.
 - Reading the library now also shows in the progress line at the bottom of the main window, on every page.
 - Inside a style category, a **?** under a picture means the style is only a suggestion.
+- **Hair editor** in the Hair Studio: choose length, texture, volume, front, parting, sides/neck and tied back. Only combinations with at least one hairstyle can be chosen; plus "Random style" and "Reset". It picks existing hairstyles, it does not shape new ones.

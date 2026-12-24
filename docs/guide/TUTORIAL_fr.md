@@ -196,3 +196,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - La vérification des packs en arrière-plan ne revient plus à la page 1 quand rien n’a changé.
 - La lecture de la bibliothèque s’affiche désormais aussi en bas de la fenêtre principale.
 - Dans une catégorie de style, un « ? » sous l’image indique que ce n’est qu’une suggestion.
+- Éditeur de cheveux dans le Hair Studio : filtre les coiffures existantes par longueur, texture, volume, raie et côtés.

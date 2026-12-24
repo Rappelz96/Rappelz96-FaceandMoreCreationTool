@@ -196,3 +196,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Bakgrundskontrollen av paket hoppar inte längre till sida 1 när inget har ändrats.
 - Inläsningen av biblioteket syns nu även längst ned i huvudfönstret.
 - Ett frågetecken under bilden i en stilkategori betyder att stilen bara är ett förslag.
+- Hårredigerare i Hair Studio: filtrerar befintliga frisyrer efter längd, textur, volym, bena och sidor.

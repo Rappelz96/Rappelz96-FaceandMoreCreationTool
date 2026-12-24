@@ -13,7 +13,7 @@ from unittest import mock
 
 import numpy as np
 
-from faceforge import asset_catalog as catalog, hair, hair_suggest, hairmatch
+from faceforge import asset_catalog as catalog, hair, hair_editor, hair_suggest, hairmatch
 from faceforge.asset_browser import HAIR_TYPES, STYLE_TYPES, AssetBrowser
 from faceforge.language import lang_text
 from faceforge.texts import T
@@ -135,6 +135,18 @@ class HairCategoryTest(unittest.TestCase):
         self.assertFalse(app.timed_tasks)
         app.background_done('library')
         app.status_lbl.configure.assert_called_with(text='idle')
+
+    def test_hair_editor_offers_only_what_exists_and_follows_the_rules(self):
+        records = [dict(key=k, id=k, types=types) for k, types in (
+            ('a', ['buzz']), ('b', ['long', 'ponytail_bun', 'high_volume']), ('c', ['short']), ('d', ['bald']))]
+        choices, offered = hair_editor.options(records, {}, dict(length='bald', volume='high_volume'))
+        self.assertEqual(choices, dict(length='bald'))
+        self.assertEqual({f for f, v in offered.items() if v}, {'length'})
+        choices, offered = hair_editor.options(records, {}, dict(tied='ponytail_bun'))
+        self.assertEqual(offered['volume'], ('high_volume',))
+        self.assertIn('buzz', offered['length'])                        # choosing it releases the tied choice
+        self.assertEqual(hair_editor.options(records, {}, dict(length='buzz'))[1]['tied'], ())
+        self.assertEqual(hair_editor.options(records, {'c': dict(category='curly')}, {})[1]['texture'], ('curly',))
 
 
 if __name__ == '__main__':

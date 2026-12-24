@@ -196,3 +196,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Pakettien taustatarkistus ei enää hyppää sivulle 1, jos mikään ei ole muuttunut.
 - Kirjaston luku näkyy nyt myös pääikkunan alarivillä.
 - Kysymysmerkki kuvan alla tyyliluokassa tarkoittaa, että tyyli on vain ehdotus.
+- Hiuseditori Hair Studiossa: suodattaa olemassa olevia kampauksia pituuden, rakenteen, tuuheuden, jakauksen ja sivujen mukaan.

@@ -196,3 +196,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Kontrola balíků na pozadí už nevrací seznam na první stránku, když se nic nezměnilo.
 - Načítání knihovny je nyní vidět i v dolním řádku hlavního okna.
 - Otazník pod účesem v kategorii stylu znamená, že jde jen o návrh.
+- Editor vlasů v Hair Studiu: filtruje existující účesy podle délky, textury, objemu, pěšinky a boků.

@@ -196,3 +196,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Pakettide taustakontroll ei hüppa enam 1. lehele, kui midagi pole muutunud.
 - Teegi lugemine on nüüd näha ka peaakna alumisel real.
 - Küsimärk pildi all stiilikategoorias tähendab, et stiil on vaid soovitus.
+- Juukseredaktor Hair Studios: filtreerib olemasolevaid soenguid pikkuse, tekstuuri, kohevuse, lahu ja külgede järgi.

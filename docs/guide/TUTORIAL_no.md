@@ -196,3 +196,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Bakgrunnssjekken av pakker hopper ikke lenger til side 1 når ingenting er endret.
 - Innlesing av biblioteket vises nå også nederst i hovedvinduet.
 - Et spørsmålstegn under bildet i en stilkategori betyr at stilen bare er et forslag.
+- Håreditor i Hair Studio: filtrerer eksisterende frisyrer etter lengde, tekstur, volum, skill og sider.

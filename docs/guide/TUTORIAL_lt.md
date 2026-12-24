@@ -196,3 +196,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Fone vykstantis paketų patikrinimas nebegrąžina į 1 puslapį, jei niekas nepasikeitė.
 - Bibliotekos nuskaitymas dabar matomas ir pagrindinio lango apačioje.
 - Klaustukas po paveikslėliu stiliaus kategorijoje reiškia, kad stilius tik pasiūlytas.
+- Plaukų redaktorius Hair Studio: filtruoja esamas šukuosenas pagal ilgį, tekstūrą, apimtį, sklastymą ir šonus.

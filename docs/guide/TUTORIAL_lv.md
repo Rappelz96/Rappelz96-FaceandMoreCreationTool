@@ -196,3 +196,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Paku pārbaude fonā vairs neatgriež 1. lapā, ja nekas nav mainījies.
 - Bibliotēkas nolasīšana tagad redzama arī galvenā loga apakšā.
 - Jautājuma zīme zem attēla stila kategorijā nozīmē, ka stils ir tikai ieteikums.
+- Matu redaktors Hair Studio: filtrē esošās frizūras pēc garuma, tekstūras, apjoma, celiņa un sāniem.

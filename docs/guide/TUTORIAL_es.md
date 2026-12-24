@@ -196,3 +196,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - La comprobación de paquetes en segundo plano ya no vuelve a la página 1 si nada ha cambiado.
 - La lectura de la biblioteca ahora también se ve en la barra inferior de la ventana principal.
 - Dentro de una categoría de estilo, un «?» bajo la imagen indica que es solo una sugerencia.
+- Editor de pelo en Hair Studio: filtra los peinados existentes por largo, textura, volumen, raya y lados.

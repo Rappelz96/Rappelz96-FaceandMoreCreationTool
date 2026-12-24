@@ -196,3 +196,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Arka plandaki paket denetimi, hiçbir şey değişmediyse artık 1. sayfaya atlamıyor.
 - Kitaplığın okunması artık ana pencerenin altında da görünüyor.
 - Stil kategorisinde resmin altındaki «?», stilin yalnızca bir öneri olduğunu gösterir.
+- Hair Studio’da saç düzenleyici: mevcut saç modellerini uzunluk, doku, hacim, ayrım ve yanlara göre süzer.

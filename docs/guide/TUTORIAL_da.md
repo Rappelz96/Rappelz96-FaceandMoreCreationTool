@@ -196,3 +196,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Baggrundstjekket af pakker hopper ikke længere tilbage til side 1, når intet er ændret.
 - Indlæsning af biblioteket ses nu også nederst i hovedvinduet.
 - Et spørgsmålstegn under en frisure i en stilkategori betyder, at stilen kun er et forslag.
+- Håreditor i Hair Studio: filtrerer eksisterende frisurer efter længde, struktur, volumen, skilning og sider.

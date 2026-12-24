@@ -39,7 +39,7 @@ REQUIRED = {'faceforge.pyw', 'faceforge/__init__.py', 'faceforge/update_installe
 REQUIRED |= {f'lang/{code}.json' for code in (
     'bg cs da el es et fi fr hr hu it lt lv nl no pl pt ro ru sk sl sr sv tr uk'.split())}
 KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
-    'faceforge/view_motion.py', 'faceforge/hair_categories.py', 'faceforge/hair_gallery.py',
+    'faceforge/view_motion.py', 'faceforge/hair_categories.py', 'faceforge/hair_editor.py', 'faceforge/hair_gallery.py',
     'faceforge/hair_suggest.py',
     'faceforge/pause.py', 'faceforge/miniface_check.py', 'faceforge/face_check_ui.py',
     'faceforge/photo_points.py', 'faceforge/photo_tools.py', 'faceforge/photo_tools_ui.py',

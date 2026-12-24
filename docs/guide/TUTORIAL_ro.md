@@ -196,3 +196,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Verificarea pachetelor în fundal nu mai sare la pagina 1 când nu s-a schimbat nimic.
 - Citirea bibliotecii se vede acum și în partea de jos a ferestrei principale.
 - Într-o categorie de stil, un „?” sub imagine arată că stilul este doar o sugestie.
+- Editor de păr în Hair Studio: filtrează coafurile existente după lungime, textură, volum, cărare și laterale.
