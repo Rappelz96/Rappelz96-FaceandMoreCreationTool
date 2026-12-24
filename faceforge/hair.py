@@ -380,7 +380,32 @@ def scalp_flap(of, oh, ref_uv):
 
 def _uv_share(uv, ours):
     """Share of the points that have a partner within a hair's breadth in our UV layout."""
-    return float((_nearest(uv, ours)[1] < 0.004).mean()) if len(uv) else 0.0
+    return float(_has_partner(uv, ours, 0.004).mean()) if len(uv) else 0.0
+
+
+def _has_partner(points, others, reach):
+    """True per 2D point that has a point of `others` closer than `reach`.  Only the neighbouring cells of a grid
+    are compared, which answers the same as comparing every pair, far quicker."""
+    points, others = np.asarray(points, np.float64), np.asarray(others, np.float64)
+    found = np.zeros(len(points), bool)
+    if not len(points) or not len(others):
+        return found
+    home, cells = np.floor(others / reach).astype(np.int64), np.floor(points / reach).astype(np.int64)
+    keys = home[:, 0] * 1000003 + home[:, 1]
+    order = np.argsort(keys, kind='stable')
+    keys, others = keys[order], others[order]
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            wanted = (cells[:, 0] + dx) * 1000003 + cells[:, 1] + dy
+            first = np.searchsorted(keys, wanted, 'left')
+            count = np.where(found, 0, np.searchsorted(keys, wanted, 'right') - first)
+            if not count.any():
+                continue
+            who = np.repeat(np.arange(len(points)), count)
+            which = np.arange(count.sum()) + np.repeat(first - (np.cumsum(count) - count), count)
+            gap = points[who] - others[which]
+            found[who[(gap * gap).sum(1) < reach * reach]] = True
+    return found
 
 
 def skin_pairing(face_uv, hair_uv, ours):
@@ -393,7 +418,7 @@ def skin_pairing(face_uv, hair_uv, ours):
     return None
 
 
-def skin_uvs(model):
+def model_skin_uvs(model):
     parts = [m.uvs(0) for _, m in _skin(model)]
     return np.concatenate(parts).astype(np.float64) if parts else np.zeros((0, 2))
 
@@ -438,7 +463,7 @@ def transplant_hair(head, donor_dir, debug=None, ref_uv=None, no_beard=False, co
     o_tan = np.concatenate([m.vertices['tangent'] for m in ours]) if all('tangent' in m.vertices for m in ours) else None
 
     # donor skin -> partner on our head through the UV map
-    pairing = skin_pairing(skin_uvs(df), skin_uvs(dh), o_uv)
+    pairing = skin_pairing(model_skin_uvs(df), model_skin_uvs(dh), o_uv)
     d_meshes = [m for _, m in ([] if pairing == 'hair' else _skin(df)) + _skin(dh)]
     d_uv = np.concatenate([m.uvs(0) for m in d_meshes]).astype(np.float64)
     d_pos = np.concatenate([m.positions() for m in d_meshes]).astype(np.float64)

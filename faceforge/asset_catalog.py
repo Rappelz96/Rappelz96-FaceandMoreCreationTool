@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 
 from .editor import write_json
-from .hair import FACE_MODEL, HAIR_MODEL, drop_eye_parts, missing_textures, skin_pairing, skin_uvs
+from .hair import FACE_MODEL, HAIR_MODEL, drop_eye_parts, missing_textures, model_skin_uvs, skin_pairing
 from .hairmatch import INDEX, catalog, donor_features, reference_uvs
 from .setupcheck import inspect_face_folder
 from pesfmt import FaceFpk
@@ -64,7 +64,7 @@ def _layout(folder):
     """(face skin UVs, hair model skin UVs) of a face; None when it cannot be read or has no scalp."""
     try:
         face = FaceFpk.read(Path(folder) / '#Win/face.fpk')
-        uvs = skin_uvs(face.model(FACE_MODEL)), skin_uvs(face.model(HAIR_MODEL))
+        uvs = model_skin_uvs(face.model(FACE_MODEL)), model_skin_uvs(face.model(HAIR_MODEL))
     except (OSError, ValueError, KeyError, RuntimeError, struct.error):   # not a reference then
         return None
     return uvs if all(len(uv) > 100 for uv in uvs) else None
@@ -94,13 +94,13 @@ def check_layout(record, folder, usual_layout):
         face = FaceFpk.read(Path(folder) / '#Win/face.fpk')
         hair_model = face.model(HAIR_MODEL)
         drop_eye_parts(hair_model)                      # in memory only, as the swap does
-        if not skin_uvs(hair_model).size or missing_textures(str(folder), hair_model):
+        if not model_skin_uvs(hair_model).size or missing_textures(str(folder), hair_model):
             record['compatible'] = False                # hair_why names which of the two it is
             return
         ours = usual_layout()
         if ours is None:
             return
-        record['hair_fit'] = skin_pairing(skin_uvs(face.model(FACE_MODEL)), skin_uvs(hair_model), ours) is not None
+        record['hair_fit'] = skin_pairing(model_skin_uvs(face.model(FACE_MODEL)), model_skin_uvs(hair_model), ours) is not None
     except (OSError, ValueError, KeyError, RuntimeError, struct.error):
         return                                         # the swap itself says what is wrong with it
     record['compatible'] = record['hair_fit']
