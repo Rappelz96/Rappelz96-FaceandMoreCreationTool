@@ -309,3 +309,5 @@ Please report feedback and bugs as an issue on GitHub.
 - **Sharp display:** Applies from the next start. At 125 or 150 % Windows scaling the text becomes sharp; pictures look smaller in comparison.
 - When several tasks run at once, the footer lists each one; a stop button is offered for building faces.
 - **Shut down when done:** tick box next to “Stop”. After building, the PC shuts down after a 60 second countdown; “Do not shut down” cancels. After “Stop” the PC stays on. The box is off at every program start.
+- **Club folder:** A face with a team (enter team ID/name, “Use”) is built into `output\<team ID>_<team name>`, otherwise straight into the output folder. Faces already built are not moved.
+- **Team pictures:** After “Whole team”, the team’s folder has `Screenshots` with one picture per player and `squad_overview.png` with all of them (needs “Render result”).

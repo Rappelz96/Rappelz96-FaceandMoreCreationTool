@@ -231,3 +231,5 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Modo lote → **Equipo completo**
 - **Varias carpetas:** Tras la primera carpeta, «Equipo completo» pregunta si desea añadir otra. Con varias carpetas, una carpeta sin subcarpetas es un equipo propio con el nombre de la carpeta.
 - **Varias caras a la vez:** Al crear varias caras se hacen hasta 4 al mismo tiempo, si la memoria y el procesador lo permiten. No con «la mejor de 8», ahorro de energía ni en proyectos.
+- **Carpeta del club:** Una cara con equipo (introducir ID/nombre del equipo, «Usar») se crea en `salida\<ID>_<nombre>`; si no, directamente en la salida. Las ya creadas no se mueven.
+- **Imágenes del equipo:** Tras «Equipo completo», la carpeta del equipo tiene `Screenshots` con una imagen por jugador y `squad_overview.png` con todos (requiere renderizar el resultado).

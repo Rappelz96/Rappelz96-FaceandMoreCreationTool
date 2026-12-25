@@ -231,3 +231,5 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Paketni način → **Celotna ekipa**
 - **Več map:** Po prvi mapi »Celotna ekipa« vpraša, ali naj doda še eno. Pri več mapah je mapa brez podmap samostojna ekipa z imenom mape.
 - **Več obrazov hkrati:** Pri izdelavi več obrazov nastajajo do 4 hkrati, če zadoščata pomnilnik in procesor. Ne pri »najboljši od 8«, varčevanju z energijo ali v projektih.
+- **Mapa kluba:** Obraz z ekipo (vnesite ID/ime ekipe, »Uporabi«) se izdela v `izhod\<ID>_<ime>`, sicer neposredno v izhod. Že izdelani se ne premaknejo.
+- **Slike ekipe:** Po »Celotna ekipa« je v mapi ekipe `Screenshots` s sliko vsakega igralca in `squad_overview.png` z vsemi (potreben je izris rezultata).

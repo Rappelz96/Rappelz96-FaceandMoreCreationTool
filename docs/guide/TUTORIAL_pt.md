@@ -231,3 +231,5 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - Modo lote → **Equipa completa**
 - **Várias pastas:** Depois da primeira pasta, «Equipa completa» pergunta se deve juntar outra. Com várias pastas, uma pasta sem subpastas é uma equipa própria com o nome da pasta.
 - **Várias caras ao mesmo tempo:** Ao criar várias caras, são feitas até 4 em simultâneo, se a memória e o processador o permitirem. Não com «a melhor de 8», poupança de energia nem em projetos.
+- **Pasta do clube:** Uma cara com equipa (introduzir ID/nome da equipa, «Usar») é criada em `saída\<ID>_<nome>`; caso contrário, diretamente na saída. As já criadas não são movidas.
+- **Imagens da equipa:** Após «Equipa completa», a pasta da equipa tem `Screenshots` com uma imagem por jogador e `squad_overview.png` com todos (requer renderizar o resultado).

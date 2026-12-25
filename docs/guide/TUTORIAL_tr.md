@@ -231,3 +231,5 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Toplu mod → **Tüm takım**
 - **Birden çok klasör:** İlk klasörden sonra “Tüm takım”, bir klasör daha eklenip eklenmeyeceğini sorar. Birden çok klasörde, alt klasörü olmayan bir klasör kendi adını taşıyan ayrı bir takımdır.
 - **Aynı anda birkaç yüz:** Birden çok yüz oluşturulurken bellek ve işlemci yeterliyse aynı anda en çok 4 tanesi yapılır. “8 içinden en iyi”, enerji tasarrufu ve projelerde geçerli değildir.
+- **Kulüp klasörü:** Takımı olan bir yüz (takım ID/adını girin, “Kullan”) `çıktı\<ID>_<ad>` klasörüne, aksi halde doğrudan çıktıya oluşturulur. Daha önce oluşturulanlar taşınmaz.
+- **Takım görselleri:** “Tüm takım” sonrasında takım klasöründe her oyuncu için bir görsel ve tümünü gösteren `squad_overview.png` içeren `Screenshots` bulunur (sonucun işlenmesi gerekir).

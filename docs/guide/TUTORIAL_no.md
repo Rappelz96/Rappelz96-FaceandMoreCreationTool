@@ -231,3 +231,5 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Batchmodus → **Hele laget**
 - **Flere mapper:** Etter den første mappen spør «Hele laget» om en til skal legges til. Med flere mapper er en mappe uten undermapper et eget lag med mappens navn.
 - **Flere ansikter samtidig:** Når flere ansikter bygges, lages opptil 4 samtidig hvis minne og prosessor strekker til. Ikke med «beste av 8», strømsparing eller i prosjekter.
+- **Klubbmappe:** Et ansikt med lag (skriv inn lag-ID/navn, «Bruk») bygges i `utdata\<ID>_<navn>`, ellers rett i utdatamappen. Allerede bygde flyttes ikke.
+- **Lagbilder:** Etter «Hele laget» har lagets mappe `Screenshots` med ett bilde per spiller og `squad_overview.png` med alle (krever rendering av resultatet).

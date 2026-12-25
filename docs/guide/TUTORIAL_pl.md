@@ -231,3 +231,5 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Tryb wsadowy → **Cała drużyna**
 - **Kilka folderów:** Po pierwszym folderze „Cała drużyna” pyta, czy dodać kolejny. Przy kilku folderach folder bez podfolderów jest osobną drużyną o nazwie folderu.
 - **Kilka twarzy naraz:** Przy tworzeniu wielu twarzy powstają nawet 4 jednocześnie, jeśli pozwalają na to pamięć i procesor. Nie przy „najlepszej z 8”, oszczędzaniu energii ani w projektach.
+- **Folder klubu:** Twarz z drużyną (wpisz ID/nazwę drużyny, „Użyj”) powstaje w `wyjście\<ID>_<nazwa>`, w przeciwnym razie bezpośrednio w wyjściu. Gotowe twarze nie są przenoszone.
+- **Obrazy drużyny:** Po „Cała drużyna” w folderze drużyny jest `Screenshots` z obrazem każdego zawodnika i `squad_overview.png` ze wszystkimi (wymaga renderowania wyniku).

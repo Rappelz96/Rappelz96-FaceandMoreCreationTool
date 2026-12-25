@@ -231,3 +231,5 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Dávkový režim → **Celý tým**
 - **Více složek:** Po první složce se „Celý tým“ zeptá, zda přidat další. Při více složkách je složka bez podsložek samostatný tým pojmenovaný podle složky.
 - **Více obličejů najednou:** Při vytváření více obličejů vznikají až 4 současně, pokud stačí paměť a procesor. Neplatí pro „nejlepší z 8“, úsporu energie a projekty.
+- **Složka klubu:** Obličej s týmem (zadejte ID/název týmu, „Použít“) se vytvoří do `výstup\<ID>_<název>`, jinak přímo do výstupu. Hotové obličeje se nepřesouvají.
+- **Obrázky týmu:** Po „Celý tým“ je ve složce týmu `Screenshots` s obrázkem každého hráče a `squad_overview.png` se všemi (vyžaduje vykreslení výsledku).

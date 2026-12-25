@@ -9,6 +9,7 @@ import json
 import shutil
 import os
 import queue
+import re
 import subprocess
 import sys
 import threading
@@ -28,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.99.0'
+VERSION = '0.100.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -458,8 +459,10 @@ class App:
         self.sidebar_slot.pack(side='left', fill='y')
         self.main_canvas = tk.Canvas(self.root, bg=C_BG, highlightthickness=0, yscrollincrement=24,
                                      xscrollincrement=24)
-        self.main_canvas.pack(side='left', fill='both', expand=True)
+        # the vertical bar is always there, also full screen: it takes its place before the pages do
         self.main_vscroll = ttk.Scrollbar(self.root, orient='vertical', command=self.main_canvas.yview)
+        self.main_vscroll.pack(side='right', fill='y')
+        self.main_canvas.pack(side='left', fill='both', expand=True)
         self.main_hscroll = ttk.Scrollbar(self.root, orient='horizontal', command=self.main_canvas.xview)
         self.main_canvas.configure(yscrollcommand=self.main_vscroll.set, xscrollcommand=self.main_hscroll.set)
         self.main_content = ttk.Frame(self.main_canvas)
@@ -627,10 +630,6 @@ class App:
         show_v = req_h > vis_h + 2
         if show_h != self._main_hscrollbar_visible or show_v != self._main_scrollbar_visible:
             self._main_hscrollbar_visible, self._main_scrollbar_visible = show_h, show_v
-            if show_v:
-                self.main_vscroll.pack(side='right', fill='y')
-            else:
-                self.main_vscroll.pack_forget()
             if show_h:
                 self.main_hscroll.pack(side='bottom', fill='x')
             else:
@@ -1935,6 +1934,18 @@ class App:
             return ''
         return team_folders.folder(self.face_teams().get(str(pid)))
 
+    def team_out(self, row, out):
+        """Output folder of a face: <out>\\<team ID>_<team name> with a team, else <out>."""
+        from faceforge import team_batch, team_folders
+        entry = self.face_teams().get(str(row.get('id')))
+        if not entry:
+            return out
+        team = row.get('team', '')               # league/team from "Whole team": keep the league level
+        if '/' in team and team.rsplit('/', 1)[-1].strip().casefold() == entry['name'].casefold():
+            return team_batch.out_folder(out, team, self.face_teams())
+        name = team_folders.folder(entry)
+        return os.path.join(out, name) if name else out
+
     def open_tutorial(self):
         """Beginner tutorial in the interface language (English if there is none)."""
         from faceforge.tutorial_ui import TutorialWindow
@@ -2654,6 +2665,8 @@ class App:
                 self.rows[i].pop('error', None)
                 self.rows[i]['status_key'] = ''
             folders, done_cb = self.prepare_team_batch(team_plan, todo, cfg)
+        else:                                    # a face with a team is built into its club folder
+            folders = {i: self.team_out(self.rows[i], cfg['out']) for i in todo if not self.rows[i].get('project')}
         jobs = [(i, self.build_cmd(self.rows[i], self.projects.options_for(
             self.rows[i], dict(cfg, out=folders.get(i, cfg['out']))))) for i in todo]
         self.run_started = time.monotonic()
@@ -2682,14 +2695,15 @@ class App:
 
         def overviews():
             for items in groups.values():
-                if folders[items[0]] != cfg['out'] and os.path.isdir(folders[items[0]]):
+                if os.path.isdir(folders[items[0]]):
                     self.make_squad_overview(folders[items[0]], items)
         return folders, overviews if cfg['render_result'] else None
 
     def make_squad_overview(self, out_dir, items):
-        """Create a labelled contact sheet from successful player previews."""
+        """<team folder>\\Screenshots: one picture of every player and one of all of them, from the previews."""
         from PIL import Image, ImageDraw, ImageFont
         cards = []
+        folder = os.path.join(out_dir, 'Screenshots')
         for item in items:
             row = self.rows.get(item, {})
             pid = row.get('id', '')
@@ -2699,7 +2713,11 @@ class App:
             try:
                 im = Image.open(preview).convert('RGB')
                 # photo2face preview strip: base, generated front, side, source
-                face = im.crop((512, 0, 1024, 512)).resize((256, 256), Image.Resampling.LANCZOS)
+                front = im.crop((512, 0, 1024, 512))
+                os.makedirs(folder, exist_ok=True)
+                name = re.sub(r'[^\w .-]+', '_', row.get('name') or '').strip(' ._')[:60]
+                front.save(os.path.join(folder, f'{name}_{pid}.png' if name else f'{pid}.png'))
+                face = front.resize((256, 256), Image.Resampling.LANCZOS)
                 cards.append((face, f"{row.get('name') or pid}  |  {pid}"))
             except Exception:
                 continue
@@ -2714,7 +2732,7 @@ class App:
             x, y = (n % cols) * cw, (n // cols) * ch
             sheet.paste(face, (x + 12, y + 8))
             draw.text((x + 12, y + 270), label[:38], fill=(240, 245, 255))
-        path = os.path.join(out_dir, 'squad_overview.png')
+        path = os.path.join(folder, 'squad_overview.png')
         sheet.save(path)
         self.log(f'Squad overview saved: {path}')
     def python(self):

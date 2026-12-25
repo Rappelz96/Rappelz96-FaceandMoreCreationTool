@@ -231,3 +231,5 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Pakešu režīms → **Visa komanda**
 - **Vairākas mapes:** Pēc pirmās mapes “Visa komanda” jautā, vai pievienot vēl vienu. Ja mapes ir vairākas, mape bez apakšmapēm ir atsevišķa komanda ar mapes nosaukumu.
 - **Vairākas sejas vienlaikus:** Veidojot vairākas sejas, vienlaikus top līdz 4, ja atmiņa un procesors to ļauj. Ne ar “labākā no 8”, enerģijas taupīšanu vai projektos.
+- **Kluba mape:** Seja ar komandu (ievadiet komandas ID/nosaukumu, “Izmantot”) tiek veidota mapē `izvade\<ID>_<nosaukums>`, citādi tieši izvadē. Jau izveidotās netiek pārvietotas.
+- **Komandas attēli:** Pēc “Visa komanda” komandas mapē ir `Screenshots` ar attēlu katram spēlētājam un `squad_overview.png` ar visiem (nepieciešama rezultāta renderēšana).

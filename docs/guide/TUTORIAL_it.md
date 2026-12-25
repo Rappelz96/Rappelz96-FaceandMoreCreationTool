@@ -231,3 +231,5 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Modalità batch → **Squadra completa**
 - **Più cartelle:** Dopo la prima cartella, «Squadra completa» chiede se aggiungerne un’altra. Con più cartelle, una cartella senza sottocartelle è una squadra a sé, con il nome della cartella.
 - **Più volti insieme:** Quando si creano più volti, ne vengono creati fino a 4 contemporaneamente se memoria e processore lo permettono. Non con «la migliore di 8», risparmio energetico o nei progetti.
+- **Cartella del club:** Un volto con squadra (inserire ID/nome squadra, «Usa») viene creato in `output\<ID>_<nome>`, altrimenti direttamente nell’output. Quelli già creati non vengono spostati.
+- **Immagini della squadra:** Dopo «Squadra completa», la cartella della squadra contiene `Screenshots` con un’immagine per giocatore e `squad_overview.png` con tutti (richiede il rendering del risultato).

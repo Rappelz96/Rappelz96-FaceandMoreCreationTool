@@ -231,3 +231,5 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Paketinis režimas → **Visa komanda**
 - **Keli aplankai:** Po pirmojo aplanko „Visa komanda“ paklausia, ar pridėti dar vieną. Kai aplankų keli, aplankas be poaplankių yra atskira komanda aplanko pavadinimu.
 - **Keli veidai vienu metu:** Kuriant kelis veidus, vienu metu sukuriama iki 4, jei leidžia atmintis ir procesorius. Ne su „geriausia iš 8“, energijos taupymu ar projektuose.
+- **Klubo aplankas:** Veidas su komanda (įveskite komandos ID/pavadinimą, „Naudoti“) kuriamas aplanke `išvestis\<ID>_<pavadinimas>`, kitaip tiesiai į išvestį. Jau sukurti neperkeliami.
+- **Komandos paveikslai:** Po „Visa komanda“ komandos aplanke yra `Screenshots` su kiekvieno žaidėjo paveikslu ir `squad_overview.png` su visais (reikia atvaizduoti rezultatą).

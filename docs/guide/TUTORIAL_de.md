@@ -309,3 +309,5 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Scharfe Darstellung:** Gilt ab dem nächsten Start. Bei 125 oder 150 % Windows-Skalierung wird der Text scharf; Bilder wirken im Verhältnis kleiner.
 - Laufen mehrere Aufgaben gleichzeitig, zeigt die Fußzeile jede einzeln; Anhalten gibt es beim Bauen der Gesichter.
 - **Danach herunterfahren:** Häkchen neben „Anhalten“. Nach dem Bauen fährt der PC nach 60 Sekunden Bedenkzeit herunter; „Nicht herunterfahren“ bricht ab. Nach „Anhalten“ bleibt der PC an. Das Häkchen ist bei jedem Programmstart aus.
+- **Vereinsordner:** Hat ein Face ein Team (Team-ID/Teamname eintragen, „Übernehmen“), wird es in `Ausgabe\<Team-ID>_<Teamname>` gebaut, sonst direkt in die Ausgabe. Bereits gebaute Faces werden nicht verschoben.
+- **Bilder zum Team:** Nach „Gesamtes Team“ liegt im Ordner des Teams `Screenshots` mit einem Bild je Spieler und `squad_overview.png` mit allen Spielern (braucht „Ergebnis rendern“).

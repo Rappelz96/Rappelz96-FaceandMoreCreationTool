@@ -231,3 +231,5 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Batchmodus → **Heel team**
 - **Meerdere mappen:** Na de eerste map vraagt „Heel team” of er nog een bij moet. Bij meerdere mappen is een map zonder submappen een eigen team met de mapnaam.
 - **Meerdere gezichten tegelijk:** Bij het bouwen van meerdere gezichten worden er tot 4 tegelijk gemaakt als geheugen en processor dat toelaten. Niet bij „beste van 8”, energiebesparing of in projecten.
+- **Clubmap:** Een gezicht met team (team-ID/naam invullen, „Gebruiken”) wordt gebouwd in `uitvoer\<ID>_<naam>`, anders direct in de uitvoer. Al gebouwde gezichten worden niet verplaatst.
+- **Teamafbeeldingen:** Na „Heel team” bevat de teammap `Screenshots` met een afbeelding per speler en `squad_overview.png` met allemaal (vereist het renderen van het resultaat).

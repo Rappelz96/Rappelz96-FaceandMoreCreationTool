@@ -231,3 +231,5 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Pakktöötlus → **Kogu meeskond**
 - **Mitu kausta:** Pärast esimest kausta küsib „Kogu meeskond“, kas lisada veel üks. Mitme kausta korral on alamkaustadeta kaust omaette meeskond kausta nimega.
 - **Mitu nägu korraga:** Mitme näo ehitamisel tehakse kuni 4 korraga, kui mälu ja protsessor lubavad. Mitte valikuga „parim 8-st“, energiasäästuga ega projektides.
+- **Klubi kaust:** Meeskonnaga nägu (sisestage meeskonna ID/nimi, „Kasuta“) ehitatakse kausta `väljund\<ID>_<nimi>`, muidu otse väljundisse. Juba ehitatuid ei teisaldata.
+- **Meeskonna pildid:** Pärast „Kogu meeskond“ on meeskonna kaustas `Screenshots` ühe pildiga iga mängija kohta ja `squad_overview.png` kõigiga (vajab tulemuse renderdamist).

@@ -231,3 +231,5 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Batch-tilstand → **Hele holdet**
 - **Flere mapper:** Efter den første mappe spørger „Hele holdet“, om der skal tilføjes en til. Med flere mapper er en mappe uden undermapper sit eget hold med mappens navn.
 - **Flere ansigter på én gang:** Når flere ansigter bygges, laves op til 4 samtidig, hvis hukommelse og processor rækker. Ikke med „bedste af 8“, strømbesparelse eller i projekter.
+- **Klubmappe:** Et ansigt med hold (indtast hold-ID/navn, „Brug“) bygges i `output\<ID>_<navn>`, ellers direkte i outputmappen. Allerede byggede flyttes ikke.
+- **Holdbilleder:** Efter „Hele holdet“ har holdets mappe `Screenshots` med et billede pr. spiller og `squad_overview.png` med alle (kræver rendering af resultatet).

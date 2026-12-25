@@ -231,3 +231,5 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Batchläge → **Hela laget**
 - **Flera mappar:** Efter den första mappen frågar ”Hela laget” om en till ska läggas till. Med flera mappar är en mapp utan undermappar ett eget lag med mappens namn.
 - **Flera ansikten samtidigt:** När flera ansikten byggs görs upp till 4 samtidigt om minne och processor räcker. Inte med ”bästa av 8”, energisparläge eller i projekt.
+- **Klubbmapp:** Ett ansikte med lag (ange lag-ID/namn, ”Använd”) byggs i `utdata\<ID>_<namn>`, annars direkt i utdatamappen. Redan byggda flyttas inte.
+- **Lagbilder:** Efter ”Hela laget” har lagets mapp `Screenshots` med en bild per spelare och `squad_overview.png` med alla (kräver rendering av resultatet).

@@ -231,3 +231,5 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Mod lot → **Toată echipa**
 - **Mai multe dosare:** După primul dosar, „Toată echipa” întreabă dacă mai adăugați unul. Cu mai multe dosare, un dosar fără subdosare este o echipă separată, cu numele dosarului.
 - **Mai multe fețe deodată:** La construirea mai multor fețe se fac până la 4 simultan, dacă memoria și procesorul permit. Nu cu „cea mai bună din 8”, economisire de energie sau în proiecte.
+- **Dosarul clubului:** O față cu echipă (introduceți ID/nume echipă, „Folosește”) este construită în `ieșire\<ID>_<nume>`, altfel direct în ieșire. Cele deja construite nu sunt mutate.
+- **Imaginile echipei:** După „Toată echipa”, dosarul echipei conține `Screenshots` cu o imagine pentru fiecare jucător și `squad_overview.png` cu toți (necesită randarea rezultatului).

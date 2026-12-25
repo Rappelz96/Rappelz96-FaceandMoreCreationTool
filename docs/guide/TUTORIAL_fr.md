@@ -231,3 +231,5 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Mode lot → **Équipe entière**
 - **Plusieurs dossiers :** Après le premier dossier, « Équipe entière » demande s’il faut en ajouter un autre. Avec plusieurs dossiers, un dossier sans sous-dossiers est une équipe à part, au nom du dossier.
 - **Plusieurs visages en même temps :** Lors de la création de plusieurs visages, jusqu’à 4 sont créés en parallèle si la mémoire et le processeur le permettent. Pas avec « la meilleure de 8 », en économie d’énergie ni dans les projets.
+- **Dossier du club :** Un visage avec équipe (saisir ID/nom d’équipe, « Utiliser ») est créé dans `sortie\<ID>_<nom>`, sinon directement dans la sortie. Les visages déjà créés ne sont pas déplacés.
+- **Images de l’équipe :** Après « Équipe entière », le dossier de l’équipe contient `Screenshots` avec une image par joueur et `squad_overview.png` avec tous (nécessite le rendu du résultat).

@@ -231,3 +231,5 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Dávkový režim → **Celý tím**
 - **Viac priečinkov:** Po prvom priečinku sa „Celý tím“ spýta, či pridať ďalší. Pri viacerých priečinkoch je priečinok bez podpriečinkov samostatný tím s názvom priečinka.
 - **Viac tvárí naraz:** Pri vytváraní viacerých tvárí vznikajú až 4 súčasne, ak stačí pamäť a procesor. Neplatí pre „najlepší z 8“, úsporu energie a projekty.
+- **Priečinok klubu:** Tvár s tímom (zadajte ID/názov tímu, „Použiť“) sa vytvorí do `výstup\<ID>_<názov>`, inak priamo do výstupu. Hotové tváre sa nepresúvajú.
+- **Obrázky tímu:** Po „Celý tím“ je v priečinku tímu `Screenshots` s obrázkom každého hráča a `squad_overview.png` so všetkými (vyžaduje vykreslenie výsledku).
