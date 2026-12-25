@@ -237,3 +237,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Ögon:** När huvudet anpassas till fotot hålls båda ögonen lika långt från mitten, i samma höjd och djup, så att spelaren inte skelar i spelet. Bygg om tidigare ansikten.
 - **Kvalitetsrapport:** Under ”Export” kontrollerar ”Kvalitetsrapport” valda (annars alla) ansikten: filer, texturer, miniansikten, avvikelser från fotot, lag och exportmål. Bara det du klickar på ändras.
 - **Vad ska vara kvar i lagmappen?** När ”Hela laget” startas väljer du vad som blir kvar i mappen utöver spelarmapparna och ”Screenshots”. Radering sker bara efter ett helt lyckat bygge.
+- ”Kvalitetsrapport” kontrollerar även nät och ögon, ringar in ögon och hår i 3D och rättar ögonen med kopia. Fel visas igen före export.

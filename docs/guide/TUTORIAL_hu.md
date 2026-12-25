@@ -237,3 +237,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Szemek:** A fotóhoz igazításkor mindkét szem ugyanolyan távol marad a középtől, azonos magasságban és mélységben, hogy a játékos ne kancsalítson a játékban. A korábbi arcokat készítsd el újra.
 - **Minőségjelentés:** Az „Exportálás” oldalon a „Minőségjelentés” a kijelölt (egyébként az összes) arcot ellenőrzi: fájlok, textúrák, miniarcok, eltérések a fotótól, csapatok és exportcél. Csak az változik, amire rákattintasz.
 - **Mi maradjon a csapat mappájában?** A „Teljes csapat” indításakor kiválasztod, mi maradjon a mappában a játékosmappákon és a „Screenshots” mappán kívül. Törlés csak teljesen sikeres elkészítés után történik.
+- A „Minőségjelentés” a hálókat és szemeket is ellenőrzi, 3D-ben bekarikázza a szemet és hajat, és mentéssel javítja a szemeket. Exportálás előtt a hibák újra megjelennek.

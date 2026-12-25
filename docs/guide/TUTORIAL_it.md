@@ -237,3 +237,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Occhi:** Adattando la testa alla foto, i due occhi restano alla stessa distanza dal centro, alla stessa altezza e profondità, così il giocatore non appare strabico nel gioco. Ricrea i volti fatti prima.
 - **Rapporto qualità:** In «Esporta», «Rapporto qualità» controlla i volti selezionati (altrimenti tutti): file, texture, miniface, differenze dalla foto, squadre e destinazione. Cambia solo ciò che clicchi tu.
 - **Cosa deve restare nella cartella della squadra?** Avviando «Squadra intera» scegli cosa resta nella cartella oltre alle cartelle dei giocatori e a «Screenshots». Si elimina solo dopo una creazione completamente riuscita.
+- Il «Rapporto qualità» controlla anche mesh e occhi, cerchia occhi e capelli in 3D e corregge gli occhi con copia. Prima dell’esportazione gli errori vengono mostrati di nuovo.

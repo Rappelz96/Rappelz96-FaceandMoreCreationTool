@@ -237,3 +237,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Silmät:** Kun pää sovitetaan kuvaan, molemmat silmät pysyvät yhtä kaukana keskeltä, samalla korkeudella ja syvyydellä, jottei pelaaja näytä kierosilmäiseltä pelissä. Luo aiemmat kasvot uudelleen.
 - **Laaturaportti:** ”Vienti”-sivulla ”Laaturaportti” tarkistaa valitut (muuten kaikki) kasvot: tiedostot, tekstuurit, minikuvat, erot kuvaan, joukkueet ja vientikohteen. Vain napsauttamasi muuttuu.
 - **Mitä joukkueen kansioon jää?** Kun käynnistät ”Koko joukkueen”, valitset, mitä kansioon jää pelaajakansioiden ja ”Screenshots”-kansion lisäksi. Poisto tehdään vain täysin onnistuneen luonnin jälkeen.
+- ”Laaturaportti” tarkistaa myös verkot ja silmät, ympyröi silmät ja hiukset 3D:ssä ja korjaa silmät varmuuskopiolla. Virheet näytetään uudelleen ennen vientiä.

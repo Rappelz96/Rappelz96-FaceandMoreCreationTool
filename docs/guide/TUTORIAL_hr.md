@@ -237,3 +237,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Oči:** Pri prilagodbi fotografiji oba oka ostaju jednako udaljena od sredine, na istoj visini i dubini, da igrač u igri ne škilji. Ranije izrađena lica izradi ponovno.
 - **Izvještaj o kvaliteti:** Na „Izvozu” „Izvještaj o kvaliteti” provjerava odabrana (inače sva) lica: datoteke, teksture, minilica, odstupanja od fotografije, momčadi i cilj izvoza. Mijenja se samo ono što kliknete.
 - **Što treba ostati u mapi momčadi?** Pri pokretanju „Cijela momčad” birate što ostaje u mapi osim mapa igrača i „Screenshots”. Briše se samo nakon potpuno uspješne izrade.
+- „Izvještaj o kvaliteti” provjerava i mreže i oči, zaokružuje oči i kosu u 3D te ispravlja oči s kopijom. Prije izvoza pogreške se ponovno prikazuju.

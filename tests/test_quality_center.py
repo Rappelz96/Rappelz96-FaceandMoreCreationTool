@@ -52,12 +52,12 @@ class QualityCenterTest(unittest.TestCase):
         info = {'measures': {'hair_overlap': 0.1}, 'check': {'hints': ['hair_unsure', 'mouth_open']}}
         self.assertEqual(self.codes([self.face('1', info=info)]), [
             ('1', 'error', 'qc_files', 'rebuild'), ('1', 'warning', 'qc_texture', 'rebuild'),
-            ('1', 'warning', 'issue_hair_shape', 'look'), ('1', 'warning', 'hint_hair_unsure', 'look')])
+            ('1', 'warning', 'issue_hair_shape', 'look'), ('1', 'info', 'hint_hair_unsure', 'look'), ('1', 'info', 'hint_mouth_open', 'look')])
 
     def test_assignments_and_minifaces(self):
         rows = [self.face('1', 'Jo', mini=None), self.face('2', 'jo')]
         found = self.codes(rows, teams={'2': {}})
-        self.assertIn(('1', 'warning', 'mc_missing', 'mini'), found)
+        self.assertIn(('1', 'info', 'mc_missing', 'mini'), found)
         self.assertIn(('1', 'warning', 'qc_noteam', 'team'), found)
         self.assertNotIn(('2', 'warning', 'qc_noteam', 'team'), found)
         self.assertEqual(sum(f[2] == 'qc_samename' for f in found), 2)
@@ -78,6 +78,14 @@ class QualityCenterTest(unittest.TestCase):
         (self.out / '1/#Win/face.fpk').write_bytes(b'changed')
         self.codes(rows)
         self.assertEqual(len(self.calls), 2)
+
+    def test_broken_meshes_are_found(self):
+        import numpy as np
+        from types import SimpleNamespace as S
+        good = S(model='face_high.fmdl', name='a', pos=np.zeros((3, 3)), uv=np.zeros((3, 2)), faces=[[0, 1, 2]])
+        nan = S(model='face_high.fmdl', name='b', pos=np.full((3, 3), np.nan), uv=None, faces=[[0, 1, 2]])
+        out = S(model='hair_high.fmdl', name='c', pos=np.zeros((3, 3)), uv=None, faces=[[0, 1, 3]])
+        self.assertEqual(qc.mesh_problems(S(parts=[good, nan, out])), ['face_high.fmdl: b', 'hair_high.fmdl: c'])
 
     def test_cancel_stops_before_the_next_face(self):
         found, count = qc.run([self.face('1')], cancelled=lambda: True, analyze=self.analyze)

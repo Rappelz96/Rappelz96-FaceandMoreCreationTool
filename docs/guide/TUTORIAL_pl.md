@@ -237,3 +237,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Oczy:** Przy dopasowaniu do zdjęcia oba oczy pozostają w tej samej odległości od środka, na tej samej wysokości i głębokości, aby zawodnik w grze nie zezował. Wcześniejsze twarze utwórz ponownie.
 - **Raport jakości:** W „Eksporcie” „Raport jakości” sprawdza zaznaczone (inaczej wszystkie) twarze: pliki, tekstury, minitwarze, różnice względem zdjęcia, drużyny i cel eksportu. Zmienia się tylko to, co klikniesz.
 - **Co ma zostać w folderze drużyny?** Uruchamiając „Całą drużynę”, wybierasz, co zostaje w folderze oprócz folderów zawodników i „Screenshots”. Usuwanie następuje tylko po w pełni udanym utworzeniu.
+- „Raport jakości” sprawdza też siatki i oczy, zaznacza oczy i włosy w 3D oraz poprawia oczy z kopią. Przed eksportem błędy są pokazywane ponownie.

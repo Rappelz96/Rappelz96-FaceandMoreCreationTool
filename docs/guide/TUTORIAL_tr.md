@@ -237,3 +237,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Gözler:** Kafa fotoğrafa uyarlanırken iki göz de ortadan aynı uzaklıkta, aynı yükseklik ve derinlikte kalır; böylece oyuncu oyunda şaşı görünmez. Daha önce yapılan yüzleri yeniden oluştur.
 - **Kalite raporu:** “Dışa aktar” sayfasında “Kalite raporu” seçili (yoksa tüm) yüzleri kontrol eder: dosyalar, dokular, mini yüzler, fotoğraftan sapmalar, takımlar ve hedef. Yalnızca tıkladığınız değişir.
 - **Takım klasöründe ne kalsın?** “Tüm takım” başlatılırken oyuncu klasörleri ve “Screenshots” dışında klasörde ne kalacağını seçersiniz. Silme yalnızca tamamen başarılı oluşturmadan sonra yapılır.
+- “Kalite raporu” ağları ve gözleri de denetler, 3D'de gözleri ve saçı işaretler ve gözleri yedekle düzeltir. Dışa aktarmadan önce hatalar yeniden gösterilir.

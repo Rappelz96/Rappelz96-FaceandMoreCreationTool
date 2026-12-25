@@ -38,13 +38,23 @@ class TeamFoldersTest(unittest.TestCase):
         Path(self.file).write_text(json.dumps({'5': {'id': 'x1', 'name': 'A'}, '6': 'no'}), encoding='utf-8')
         self.assertEqual(team_folders.load(self.file), {})
 
+    def test_an_old_folder_stays_in_use_until_a_new_one_exists(self):
+        import os, tempfile
+        entry = {'id': '12', 'name': 'Lok Leipzig'}
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(team_folders.place(root, entry), 'Lok Leipzig')
+            os.mkdir(os.path.join(root, '12_Lok_Leipzig'))
+            self.assertEqual(team_folders.place(root, entry), '12_Lok_Leipzig')
+            os.mkdir(os.path.join(root, 'Lok Leipzig'))
+            self.assertEqual(team_folders.place(root, entry), 'Lok Leipzig')
+
     def test_folder_and_label(self):
-        self.assertEqual(team_folders.folder({'id': '101', 'name': 'Kasımpaşa SK'}), '101_Kasımpaşa_SK')
+        self.assertEqual(team_folders.folder({'id': '101', 'name': 'Kasımpaşa SK'}), 'Kasımpaşa SK')
         self.assertEqual(team_folders.folder({'id': '101', 'name': ''}), '101')
-        self.assertEqual(team_folders.folder({'id': '', 'name': 'F.C. Hansa Rostock'}), 'F.C._Hansa_Rostock')
+        self.assertEqual(team_folders.folder({'id': '', 'name': 'F.C. Hansa Rostock'}), 'F.C. Hansa Rostock')
         self.assertEqual(team_folders.folder({'id': '', 'name': '..'}), '')
         self.assertEqual(team_folders.folder(None), '')
-        self.assertEqual(team_folders.folder({'id': '', 'name': 'a/b:c*'}), 'a_b_c')
+        self.assertEqual(team_folders.folder({'id': '', 'name': 'a/b:c*'}), 'a b c')
         self.assertEqual(team_folders.label({'id': '101', 'name': 'Kasımpaşa SK'}), '101 Kasımpaşa SK')
 
     def test_known_sorted_by_team_id(self):

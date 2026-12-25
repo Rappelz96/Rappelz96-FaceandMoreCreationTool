@@ -237,3 +237,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Akys:** Derinant galvą prie nuotraukos abi akys lieka vienodu atstumu nuo vidurio, tame pačiame aukštyje ir gylyje, kad žaidėjas žaidime nežvairuotų. Anksčiau sukurtus veidus sukurk iš naujo.
 - **Kokybės ataskaita:** Skiltyje „Eksportas“ „Kokybės ataskaita“ tikrina pažymėtus (kitaip visus) veidus: failus, tekstūras, miniveidus, neatitikimus nuotraukai, komandas ir eksporto vietą. Keičiama tik tai, ką spustelite.
 - **Kas turi likti komandos aplanke?** Paleisdami „Visa komanda“ pasirenkate, kas lieka aplanke be žaidėjų aplankų ir „Screenshots“. Trinama tik po visiškai sėkmingo sukūrimo.
+- „Kokybės ataskaita“ tikrina ir tinklus bei akis, 3D apibraukia akis ir plaukus ir pataiso akis su kopija. Prieš eksportą klaidos parodomos dar kartą.

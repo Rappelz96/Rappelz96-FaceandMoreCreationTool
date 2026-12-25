@@ -315,3 +315,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **Eyes:** When the head is fitted to the photo, both eyes stay the same distance from the middle, at the same height and depth, so the player does not look cross-eyed in the game. Rebuild faces made earlier.
 - **Quality report:** On "Export", "Quality report" checks the selected (otherwise all) faces: files, textures, minifaces, differences from the photo, teams and export target. Only what you click is changed.
 - **What should stay in the team folder?** When starting "Whole team" you choose what stays in the team folder besides the player folders and "Screenshots". Files are deleted only after a fully successful build.
+- The "Quality report" also checks meshes and eyeballs, rings eyes and hair in 3D and can correct the eyes with a backup. Errors are shown again before exporting.

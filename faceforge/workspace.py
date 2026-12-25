@@ -57,6 +57,7 @@ class Workspace:
         self.camera = Camera()
         self.mode = 'textured'
         self.folder = Path(folder)
+        self.marks = []                # (finding code, text) to ring in the picture
         self.scene = None
         self.scene_factory = None
         self.scene_revision = 0
@@ -718,8 +719,38 @@ class Workspace:
         return sculpt.pick(pos, faces, self.scene.center, self.scene.span, self.camera,
                            side, x - left, y - top)
 
+    def mark_points(self):
+        """World places of the quality findings: both eyes, or the top of the hair.  Others have no single place."""
+        from .eyeballs import lid_centres
+        out = []
+        for code, label in self.marks:
+            if code.startswith('qc_eyes'):
+                out += [(point, label) for point in lid_centres(self.scene.head).values()]
+            elif 'hair' in code:
+                hair = [p.pos for p in self.scene.head.parts if 'hair' in p.material.lower() and len(p.pos)]
+                if hair:
+                    points = np.concatenate(hair)
+                    out.append((points[points[:, 1].argmax()], label))
+        return out
+
+    def draw_marks(self):
+        self.canvas.delete('mark')
+        if not self.marks or self.scene is None or not getattr(self, 'picture_box', None):
+            return
+        found = self.mark_points()
+        if not found:
+            return
+        left, top, side = self.picture_box
+        points = sculpt.to_screen(np.array([p for p, _ in found], np.float64), self.scene.center, self.scene.span,
+                                  self.camera, side) + (left, top)
+        for number, ((x, y), (_, label)) in enumerate(zip(points, found)):
+            self.canvas.create_oval(x - 14, y - 14, x + 14, y + 14, outline='#ffb000', width=2, tags='mark')
+            if number == 0 or label != found[number - 1][1]:
+                self.canvas.create_text(x, y - 24, text=label, fill='#ffb000', tags='mark')
+
     def draw_cursor(self):
         self.canvas.delete('cursor')
+        self.draw_marks()
         self.draw_mask()
         if self.pointer is None:
             return

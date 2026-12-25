@@ -59,9 +59,10 @@ def out_folder(out, team, stored):
     parts = [p.strip() for p in team.split('/') if p.strip()]
     if not parts:
         return out
-    subs = [team_folders.folder({'name': p}) for p in parts[:-1][:1]]          # one league level
-    subs.append(team_folders.folder(entry_for(parts[-1], stored)))
-    return os.path.join(out, *[p for p in subs if p])
+    for entry in [{'name': p} for p in parts[:-1][:1]] + [entry_for(parts[-1], stored)]:    # one league level
+        name = team_folders.place(out, entry)
+        out = os.path.join(out, name) if name else out
+    return out
 
 
 def plan(rows, out, stored, rebuild=False):

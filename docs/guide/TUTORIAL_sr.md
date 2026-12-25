@@ -237,3 +237,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Oči:** Pri prilagođavanju fotografiji oba oka ostaju jednako udaljena od sredine, na istoj visini i dubini, da igrač u igri ne škilji. Ranije napravljena lica napravi ponovo.
 - **Izveštaj o kvalitetu:** Na „Izvozu“ „Izveštaj o kvalitetu“ proverava izabrana (inače sva) lica: datoteke, teksture, mini lica, odstupanja od fotografije, timove i cilj izvoza. Menja se samo ono što kliknete.
 - **Šta treba da ostane u fascikli tima?** Pri pokretanju „Ceo tim“ birate šta ostaje u fascikli osim fascikli igrača i „Screenshots“. Briše se samo posle potpuno uspešne izrade.
+- „Izveštaj o kvalitetu“ proverava i mreže i oči, zaokružuje oči i kosu u 3D i ispravlja oči sa kopijom. Pre izvoza greške se ponovo prikazuju.

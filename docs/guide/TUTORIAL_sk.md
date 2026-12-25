@@ -237,3 +237,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Oči:** Pri prispôsobení fotke zostávajú obe oči rovnako ďaleko od stredu, v rovnakej výške aj hĺbke, aby hráč v hre neškúlil. Skôr vytvorené tváre vytvor znova.
 - **Správa o kvalite:** V časti „Export“ skontroluje „Správa o kvalite“ vybrané (inak všetky) tváre: súbory, textúry, minitváre, rozdiely oproti fotke, tímy a cieľ exportu. Mení sa len to, na čo kliknete.
 - **Čo má zostať v priečinku tímu?** Pri spustení „Celý tím“ vyberiete, čo v priečinku zostane okrem priečinkov hráčov a „Screenshots“. Maže sa len po úplne úspešnom vytvorení.
+- „Správa o kvalite“ kontroluje aj siete a oči, v 3D označí oči a vlasy a opraví oči so zálohou. Pred exportom sa chyby ukážu znova.

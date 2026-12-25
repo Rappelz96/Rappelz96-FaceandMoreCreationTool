@@ -237,3 +237,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Olhos:** Ao ajustar a cabeça à foto, os dois olhos ficam à mesma distância do centro, à mesma altura e profundidade, para o jogador não parecer estrábico no jogo. Volte a criar os rostos anteriores.
 - **Relatório de qualidade:** Em «Exportar», o «Relatório de qualidade» verifica os rostos selecionados (ou todos): ficheiros, texturas, minifaces, diferenças para a foto, equipas e destino. Só muda o que clicar.
 - **O que deve ficar na pasta da equipa?** Ao iniciar «Equipa completa» escolhe o que fica na pasta além das pastas dos jogadores e de «Screenshots». Só se apaga após uma criação totalmente bem-sucedida.
+- O «Relatório de qualidade» também verifica malhas e olhos, assinala olhos e cabelo em 3D e corrige os olhos com cópia. Antes de exportar os erros voltam a ser mostrados.

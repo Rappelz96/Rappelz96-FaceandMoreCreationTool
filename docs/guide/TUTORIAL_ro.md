@@ -237,3 +237,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Ochi:** La potrivirea cu fotografia, ambii ochi rămân la aceeași distanță de mijloc, la aceeași înălțime și adâncime, ca jucătorul să nu pară sașiu în joc. Refaceți fețele create anterior.
 - **Raport de calitate:** La „Export”, „Raport de calitate” verifică fețele selectate (altfel toate): fișiere, texturi, minifețe, diferențe față de fotografie, echipe și destinația exportului. Se schimbă doar ce apăsați.
 - **Ce trebuie să rămână în dosarul echipei?** La pornirea „Echipă întreagă” alegeți ce rămâne în dosar pe lângă dosarele jucătorilor și „Screenshots”. Se șterge doar după o construire complet reușită.
+- „Raport de calitate” verifică și plasele și ochii, încercuiește ochii și părul în 3D și corectează ochii cu copie. Înainte de export erorile apar din nou.

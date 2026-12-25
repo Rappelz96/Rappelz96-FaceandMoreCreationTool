@@ -237,3 +237,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Silmad:** Pea sobitamisel fotoga jäävad mõlemad silmad keskelt sama kaugele, samale kõrgusele ja sügavusele, et mängija mängus ei kõõrdaks. Tee varasemad näod uuesti.
 - **Kvaliteediaruanne:** Jaotises „Eksport“ kontrollib „Kvaliteediaruanne“ valitud (muidu kõiki) nägusid: faile, tekstuure, mininägusid, erinevusi fotost, meeskondi ja ekspordi sihtkohta. Muutub ainult see, millele klõpsad.
 - **Mis peab meeskonna kausta jääma?** „Terve meeskond“ käivitamisel valid, mis jääb kausta lisaks mängijate kaustadele ja „Screenshots“-ile. Kustutatakse ainult täiesti eduka loomise järel.
+- „Kvaliteediaruanne“ kontrollib ka võrke ja silmi, märgib 3D-s silmad ja juuksed ning parandab silmad varukoopiaga. Enne eksporti näidatakse vigu uuesti.

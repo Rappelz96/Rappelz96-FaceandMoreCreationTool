@@ -75,14 +75,26 @@ def label(entry):
 
 
 def folder(entry):
-    """Export folder for a team: <team id>_<name>, <team id> or <name>; '' without team."""
+    """Folder of a team, for builds and exports: its name as in the game ("AC Sparta Praha"), the team ID only
+    without a name; '' without team."""
     if not entry:
         return ''
-    safe = re.sub(r'[^\w.-]+', '_', entry.get('name', '')).strip('._')[:60]
-    tid = entry.get('id', '')
-    if tid and safe:
-        return f'{tid}_{safe}'
-    return tid or safe
+    safe = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', entry.get('name', ''))
+    safe = safe.strip(' .')[:60].strip(' .')
+    return safe or entry.get('id', '')
+
+
+def place(root, entry):
+    """Name of the team's folder inside root.  A folder made before 0.102.0 ("12_Lok_Leipzig") stays in use as long
+    as there is none with the new name, so nothing is built twice or renamed."""
+    name = folder(entry)
+    if not name:
+        return name
+    old = re.sub(r'[^\w.-]+', '_', entry.get('name', '')).strip('._')[:60]
+    old = '_'.join(part for part in (entry.get('id', ''), old) if part)
+    if old != name and not os.path.isdir(os.path.join(root, name)) and os.path.isdir(os.path.join(root, old)):
+        return old
+    return name
 
 
 def join_scans(scans):

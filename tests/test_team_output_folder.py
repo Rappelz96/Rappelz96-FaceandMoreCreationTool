@@ -20,8 +20,8 @@ class TeamOutputFolderTest(unittest.TestCase):
         return os.path.relpath(window.team_out(dict(row, id='7'), 'out'), 'out')
 
     def test_club_folder_from_id_and_name(self):
-        self.assertEqual(self.folder({'id': '12', 'name': 'Lok Leipzig'}), '12_Lok_Leipzig')
-        self.assertEqual(self.folder({'id': '', 'name': 'Lok Leipzig'}), 'Lok_Leipzig')
+        self.assertEqual(self.folder({'id': '12', 'name': 'Lok Leipzig'}), 'Lok Leipzig')
+        self.assertEqual(self.folder({'id': '', 'name': 'Lok Leipzig'}), 'Lok Leipzig')
         self.assertEqual(self.folder({'id': '12', 'name': ''}), '12')
 
     def test_without_team_straight_into_the_output(self):

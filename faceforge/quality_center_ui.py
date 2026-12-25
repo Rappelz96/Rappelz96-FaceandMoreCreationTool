@@ -2,7 +2,7 @@
 import os
 import threading
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 from . import quality_center
 from .ui_style import column_width
@@ -12,6 +12,7 @@ class QualityCenter:
     def __init__(self, app, rows):
         self.app, self.t, self.rows = app, app.t, rows
         self.found, self.stop = [], threading.Event()
+        self.undo = []                                  # (face.fpk, backup) of the repairs made in this window
         self.win = tk.Toplevel(app.root)
         self.win.title(self.t('qc_title'))
         self.win.transient(app.root)
@@ -22,6 +23,8 @@ class QualityCenter:
         self.bar.pack(fill='x', padx=8)
         buttons = ttk.Frame(self.win, padding=8)
         buttons.pack(side='bottom', fill='x')
+        ttk.Label(self.win, text=self.t('qc_scope'), padding=(8, 0), justify='left',
+                  wraplength=1060).pack(side='bottom', fill='x')
         self.hint = ttk.Label(self.win, padding=(8, 4), justify='left', wraplength=1060)
         self.hint.pack(side='bottom', fill='x')
         frame = ttk.Frame(self.win, padding=(8, 8, 8, 0))
@@ -37,7 +40,9 @@ class QualityCenter:
         self.tree.pack(side='left', fill='both', expand=True)
         self.tree.bind('<<TreeviewSelect>>', lambda _: self.picked())
         self.buttons = {}
-        for key, command in (('qc_select', self.select), ('qc_folder', self.open_folder),
+        for key, command in (('qc_show3d', self.show_3d), ('qc_repair', self.repair), ('qc_undo', self.undo_repair),
+                             ('eye_editor', self.eye_editor), ('qc_select', self.select),
+                             ('qc_folder', self.open_folder),
                              ('mc_create', self.minifaces), ('qc_again', self.start)):
             self.buttons[key] = ttk.Button(buttons, text=self.t(key), command=command)
             self.buttons[key].pack(side='left', padx=(0, 6))
@@ -85,8 +90,10 @@ class QualityCenter:
 
     def show(self, found, count):
         self.found = found
-        errors = sum(item[1] == quality_center.ERROR for item in found)
-        text = self.t('qc_summary', faces=count, errors=errors, warnings=len(found) - errors)
+        levels = [item[1] for item in found]
+        text = self.t('qc_summary', faces=count, errors=levels.count(quality_center.ERROR),
+                      warnings=levels.count(quality_center.WARNING))
+        text += '  ' + self.t('qc_infos', n=levels.count(quality_center.INFO))
         self.summary.configure(text=text if found else text + '  ' + self.t('qc_ok'))
         for number, (row, level, code, params, _) in enumerate(found):
             self.tree.insert('', 'end', iid=str(number), values=(
@@ -101,8 +108,11 @@ class QualityCenter:
         chosen = self.chosen()
         fixes = dict.fromkeys(item[4] for item in chosen)
         self.hint.configure(text='\n'.join(self.t('qc_fix_' + fix) for fix in fixes))
-        for key in ('qc_select', 'qc_folder'):
+        for key in ('qc_select', 'qc_folder', 'qc_show3d', 'eye_editor'):
             self.buttons[key].configure(state='normal' if chosen else 'disabled')
+        self.buttons['qc_repair'].configure(
+            state='normal' if any(item[4] == 'eyes' for item in chosen) else 'disabled')
+        self.buttons['qc_undo'].configure(state='normal' if self.undo else 'disabled')
         self.buttons['mc_create'].configure(
             state='normal' if any(item[4] == 'mini' for item in self.found) else 'disabled')
 
@@ -124,6 +134,52 @@ class QualityCenter:
         folder = os.path.join(row['out'], row['id'])
         if os.path.isdir(folder):
             os.startfile(folder)
+
+    def show_3d(self):
+        """The 3D view of the first chosen face, with the places of its findings ringed."""
+        from .workspace import Workspace
+        row = self.chosen()[0][0]
+        folder = os.path.join(row['out'], row['id'])
+        if not os.path.isdir(folder):
+            return
+        view = Workspace(self.win, self.t, folder)
+        view.marks = [(item[2], self.t(item[2], **item[3])) for item in self.found
+                      if item[0]['id'] == row['id'] and item[0]['out'] == row['out']]
+
+    def eye_editor(self):
+        from .eye_editor import EyeEditor
+        row = self.chosen()[0][0]
+        path = os.path.join(row['out'], row['id'], '#Win', 'face.fpk')
+        if os.path.isfile(path):
+            EyeEditor(self.win, self.t, path, on_saved=self.start)
+
+    def repair(self):
+        rows = {(item[0]['out'], item[0]['id']): item[0] for item in self.chosen() if item[4] == 'eyes'}
+        if not rows or not messagebox.askyesno(self.t('qc_title'), self.t('qc_confirm', n=len(rows)),
+                                               parent=self.win):
+            return
+        done, errors = 0, []
+        for row in rows.values():
+            try:
+                made = quality_center.repair_eyes(row)
+            except (OSError, KeyError, ValueError) as error:
+                errors.append(f"{row['id']}: {error}")
+                continue
+            if made:
+                self.undo.append(made)
+                done += 1
+        messagebox.showinfo(self.t('qc_title'), '\n'.join([self.t('qc_repaired', n=done)] + errors), parent=self.win)
+        self.start()
+
+    def undo_repair(self):
+        while self.undo:
+            try:
+                quality_center.undo(*self.undo[-1])
+            except OSError as error:
+                messagebox.showerror(self.t('qc_title'), str(error), parent=self.win)
+                break
+            self.undo.pop()
+        self.start()
 
     def minifaces(self):
         from .face_check_ui import MinifaceCheck

@@ -237,3 +237,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Yeux:** Lors de l’adaptation à la photo, les deux yeux restent à la même distance du milieu, à la même hauteur et profondeur, pour que le joueur ne louche pas dans le jeu. Recréez les visages faits auparavant.
 - **Rapport qualité:** Sur « Export », « Rapport qualité » vérifie les visages sélectionnés (sinon tous) : fichiers, textures, mini-visages, écarts avec la photo, équipes et destination. Seul ce que vous cliquez est modifié.
 - **Que doit-il rester dans le dossier de l’équipe ?** Au lancement de « Équipe complète », vous choisissez ce qui reste dans le dossier en plus des dossiers des joueurs et de « Screenshots ». La suppression n’a lieu qu’après une création entièrement réussie.
+- Le « Rapport qualité » vérifie aussi les maillages et les yeux, entoure yeux et cheveux en 3D et corrige les yeux avec copie. Les erreurs sont rappelées avant l’export.

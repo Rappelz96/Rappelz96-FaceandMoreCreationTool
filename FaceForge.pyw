@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.101.1'
+VERSION = '0.102.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -1951,12 +1951,11 @@ class App:
         ("AC Sparta Praha"), its ID only without a name."""
         if not (cfg or self.cfg).get('team_folders'):
             return ''
-        entry = self.face_teams().get(str(pid)) or {}
-        name = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', entry.get('name', '')).strip(' .')[:60].strip(' .')
-        return name or entry.get('id', '')
+        from faceforge import team_folders
+        return team_folders.folder(self.face_teams().get(str(pid)))
 
     def team_out(self, row, out):
-        """Output folder of a face: <out>\\<team ID>_<team name> with a team, else <out>."""
+        """Output folder of a face: <out>\\<team name> with a team, else <out>."""
         from faceforge import team_batch, team_folders
         entry = self.face_teams().get(str(row.get('id')))
         if not entry:
@@ -1964,7 +1963,7 @@ class App:
         team = row.get('team', '')               # league/team from "Whole team": keep the league level
         if '/' in team and team.rsplit('/', 1)[-1].strip().casefold() == entry['name'].casefold():
             return team_batch.out_folder(out, team, self.face_teams())
-        name = team_folders.folder(entry)
+        name = team_folders.place(out, entry)
         return os.path.join(out, name) if name else out
 
     def open_tutorial(self):
@@ -2425,11 +2424,20 @@ class App:
         self.root.update_idletasks()
         try:
             findings, targets = check_export(checked, target, cfg.get('layout', 'C'), replace, as_zip, roots)
+            try:                                  # the quality report's own checks, before anything is written
+                from faceforge import quality_center
+                own, _ = quality_center.run(
+                    [row for row in checked if os.path.isdir(os.path.join(row['out'], row['id']))], roots)
+                findings = list(findings) + [
+                    (level, code, params) for _row, level, code, params, _fix in own
+                    if code == 'qc_eyes' or (level == ERROR and code in ('qc_mesh', 'qc_texture'))]
+            except Exception as ex:               # noqa: BLE001 (the export check above still applies)
+                self.log(str(ex))
         finally:
             self.root.configure(cursor='')
 
         def line(level, code, params):
-            text = self.t('ec_' + code, **params)
+            text = self.t(code if code.startswith('qc_') else 'ec_' + code, **params)
             return ('\u2717 ' if level == ERROR else '\u26a0 ') + text
         errors = [f for f in findings if f[0] == ERROR]
         shown = errors or findings
