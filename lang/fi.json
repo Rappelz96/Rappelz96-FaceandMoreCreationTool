@@ -12,6 +12,7 @@
   "one_click": "⚡ Face 1 napsautuksella …",
   "one_click_no_face": "{name}: kasvoja ei löytynyt, ei luotu.",
   "batch": "Koko joukkue (kansio) …",
+  "batch_more": "Valittuja kansioita: {n}. Lisätäänkö vielä kansio?",
   "batch_none": "Listassa ei ole kuvia.",
   "batch_log": "Koko joukkue: {n} kuvaa kansiosta {d}",
   "remove": "Poista",

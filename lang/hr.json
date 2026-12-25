@@ -12,6 +12,7 @@
   "one_click": "⚡ Face jednim klikom …",
   "one_click_no_face": "{name}: lice nije pronađeno, nije izrađeno.",
   "batch": "Cijela momčad (mapa) …",
+  "batch_more": "Odabrane mape: {n}. Dodati još jednu mapu?",
   "batch_none": "Nema fotografija na popisu.",
   "batch_log": "Cijela momčad: {n} fotografija iz {d}",
   "remove": "Ukloni",

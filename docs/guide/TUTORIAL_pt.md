@@ -229,3 +229,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - Quando há várias tarefas em simultâneo, o rodapé mostra cada uma; a criação de faces pode ser parada.
 - **Desligar no fim:** caixa junto ao botão de parar. Após a criação o PC desliga depois de uma contagem de 60 segundos; «Não desligar» cancela. Se parar, fica ligado. A caixa está desativada em cada arranque.
 - Modo lote → **Equipa completa**
+- **Várias pastas:** Depois da primeira pasta, «Equipa completa» pergunta se deve juntar outra. Com várias pastas, uma pasta sem subpastas é uma equipa própria com o nome da pasta.

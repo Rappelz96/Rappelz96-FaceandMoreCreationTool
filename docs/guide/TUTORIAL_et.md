@@ -229,3 +229,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Kui mitu ülesannet töötab korraga, näitab jalus igaüht eraldi; peatada saab nägude loomist.
 - **Pärast lülita arvuti välja:** märkeruut peatamisnupu kõrval. Pärast loomist lülitub arvuti 60-sekundilise loenduse järel välja; „Ära lülita välja“ tühistab. Pärast peatamist jääb arvuti tööle. Igal käivitamisel on ruut märkimata.
 - Pakktöötlus → **Kogu meeskond**
+- **Mitu kausta:** Pärast esimest kausta küsib „Kogu meeskond“, kas lisada veel üks. Mitme kausta korral on alamkaustadeta kaust omaette meeskond kausta nimega.

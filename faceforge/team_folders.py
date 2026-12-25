@@ -83,3 +83,14 @@ def folder(entry):
     if tid and safe:
         return f'{tid}_{safe}'
     return tid or safe
+
+
+def join_scans(scans):
+    """[(photo, team)] of several chosen folders; scans: [(folder, [(photo, team)])].  With more than one folder, a
+    folder without team sub-folders is a team itself and gives its photos its name.  A photo found twice counts once."""
+    joined = {}
+    for folder, found in scans:
+        own = os.path.basename(os.path.normpath(folder)) if len(scans) > 1 and not any(t for _, t in found) else ''
+        for path, team in found:
+            joined[path] = joined.get(path) or team or own
+    return list(joined.items())

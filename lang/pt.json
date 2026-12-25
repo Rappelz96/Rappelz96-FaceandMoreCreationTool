@@ -12,6 +12,7 @@
   "one_click": "⚡ Face com 1 clique …",
   "one_click_no_face": "{name}: nenhum rosto encontrado, não criado.",
   "batch": "Equipa completa (pasta) …",
+  "batch_more": "Pastas selecionadas: {n}. Adicionar outra pasta?",
   "batch_none": "Não há fotos na lista.",
   "batch_log": "Equipa completa: {n} fotos de {d}",
   "remove": "Remover",

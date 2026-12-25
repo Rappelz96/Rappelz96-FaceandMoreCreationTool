@@ -12,6 +12,7 @@
   "one_click": "⚡ Face en 1 clic …",
   "one_click_no_face": "{name}: aucun visage trouvé, non créé.",
   "batch": "Équipe entière (dossier) …",
+  "batch_more": "Dossiers sélectionnés : {n}. Ajouter un autre dossier ?",
   "batch_none": "Aucune photo dans la liste.",
   "batch_log": "Équipe entière : {n} photos de {d}",
   "remove": "Retirer",

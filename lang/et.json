@@ -12,6 +12,7 @@
   "one_click": "⚡ Face 1 klikiga …",
   "one_click_no_face": "{name}: nägu ei leitud, ei loodud.",
   "batch": "Kogu meeskond (kaust) …",
+  "batch_more": "Valitud kaustu: {n}. Kas lisada veel üks kaust?",
   "batch_none": "Loendis pole fotosid.",
   "batch_log": "Kogu meeskond: {n} fotot kaustast {d}",
   "remove": "Eemalda",

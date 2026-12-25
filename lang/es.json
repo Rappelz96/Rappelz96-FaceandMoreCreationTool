@@ -12,6 +12,7 @@
   "one_click": "⚡ Face con 1 clic …",
   "one_click_no_face": "{name}: no se encontró ninguna cara, no se ha creado.",
   "batch": "Equipo completo (carpeta) …",
+  "batch_more": "Carpetas seleccionadas: {n}. ¿Añadir otra carpeta?",
   "batch_none": "No hay fotos en la lista.",
   "batch_log": "Equipo completo: {n} fotos de {d}",
   "remove": "Quitar",

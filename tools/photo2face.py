@@ -199,8 +199,14 @@ def shape_order(rgb, ref, idx, candidates, quiet, keep=40):
     return [(dist, d) for _, dist, d in scored] or candidates[:15]
 
 
+_INDEXES = {}       # face folders -> index: one look through them per build is enough
+
+
 def _index(base_dir, quiet):
     from faceforge import hairmatch
+    roots = tuple(GAME_FACES)
+    if roots in _INDEXES:
+        return _INDEXES[roots]
 
     errors = []
 
@@ -211,7 +217,8 @@ def _index(base_dir, quiet):
             print(f'@@INDEX {i}/{total}', flush=True)
             if i == total and errors:
                 print(f'  Haar-Index: {len(errors)} Ordner nicht lesbar und übersprungen', flush=True)
-    return hairmatch.build_index(GAME_FACES, base_dir, progress=progress)
+    _INDEXES[roots] = hairmatch.build_index(GAME_FACES, base_dir, progress=progress)
+    return _INDEXES[roots]
 
 
 def hair_colour(img, hair_dir, skin_tex, idx, colour=None, photo_feats=None, donor_feats=None):
@@ -276,6 +283,74 @@ def loose_hair(head, shot, photo_debug):
     return 'loose hair hangs below the nose, the photo shows none' if share > hairmatch.HANGING_LIMIT else None
 
 
+def _try_donor(job, state):
+    """(preview, reason it clearly does not fit, error) of one donor's hair on our head."""
+    import copy
+    d, f = job
+    h = copy.deepcopy(state['head'])
+    try:
+        transplant_hair(h, d, ref_uv=state['ref_uv'], **beard_options(state['pf'], state['donor_beard']))
+        if state['undercut']:                          # preview as built: sides shaved
+            from faceforge.hair import shave_sides
+            shave_sides(h, state['ref_uv'])
+        texs = {SKIN_TEXTURE: state['skin_tex']}
+        if state['recolour']:
+            texs.update(hair_colour(None, d, state['skin_tex'], state, state['colour'],
+                                    photo_feats=state['pf'], donor_feats=f)[0])
+        shot = h.render(320, hair_layers=8, textures=texs)
+        im = Image.fromarray(shot['image'])
+        if has_hair_band(im, state['pf']):
+            raise ValueError('white band in the hair (hair band / cap) does not match the photo')
+        why = (hair_mismatch(state['pf'], f, state['overlaps'].get(d), state['best_overlap'], state['recolour'])
+               if state['strict'] else None)
+        if state['strict'] and why is None:
+            why = loose_hair(h, shot, state['photo_debug'])
+    except Exception as ex:
+        return None, None, str(ex)
+    return im, why, None
+
+
+_DONOR_STATE = {}
+
+
+def _donor_start(memory_limit, state):
+    _worker_start(memory_limit)
+    _DONOR_STATE.update(state)
+
+
+def _donor_job(job):
+    log = io.StringIO()
+    with contextlib.redirect_stdout(log):
+        result = _try_donor(job, _DONOR_STATE)
+    return log.getvalue(), result
+
+
+def try_donors(jobs, state):
+    """Results of _try_donor in the order of `jobs`, computed ahead on several processor cores when possible."""
+    number = build_processes(len(jobs))
+    done = 0
+    if number > 1:
+        before = {name: os.environ.get(name) for name in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS')}
+        for name in before:
+            os.environ[name] = str(max(1, (os.cpu_count() or 1) // number))
+        ahead = parallel.ordered(_donor_job, jobs, number, initializer=_donor_start,
+                                 initargs=(os.environ.get('FACEFORGE_MEMORY_LIMIT_GB'), state))
+        try:
+            for log, result in ahead:
+                print(log, end='', flush=True)
+                done += 1
+                yield result
+        finally:
+            ahead.close()
+            for name, value in before.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+    for job in jobs[done:]:
+        yield _try_donor(job, state)
+
+
 def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, buzz=False, colour=None,
               tail=False, donor_beard='auto', undercut=False, geometry_light=False, render_hair=False, own=False):
     """Rank up to n compatible donor heads; save a scrollable preview sheet
@@ -314,14 +389,19 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
     strict = not (buzz or tail or undercut)
     best_overlap = max(overlaps.values()) if overlaps else None
     own_why = None      # why the player's own hair was not taken
+    if render_hair:
+        state = dict(head=head, pf=pf, photo_debug=photo_debug, skin_tex=skin_tex, ref_uv=idx['ref_uv'],
+                     recolour=recolour, colour=colour, donor_beard=donor_beard, undercut=undercut, strict=strict,
+                     overlaps=overlaps, best_overlap=best_overlap)
+        results = try_donors([(d, f) for _, d, f in best], state)
     for dist, d, f in best:
-        h = copy.deepcopy(head)
-        try:
-            transplant_hair(h, d, ref_uv=idx['ref_uv'], **beard_options(pf, donor_beard))
-            if undercut:                               # preview as built: sides shaved
-                from faceforge.hair import shave_sides
-                shave_sides(h, idx['ref_uv'])
-            if not render_hair:
+        if not render_hair:
+            h = copy.deepcopy(head)
+            try:
+                transplant_hair(h, d, ref_uv=idx['ref_uv'], **beard_options(pf, donor_beard))
+                if undercut:
+                    from faceforge.hair import shave_sides
+                    shave_sides(h, idx['ref_uv'])
                 why = hair_mismatch(pf, f, recolour=recolour) if mine and d == mine[0][1] else None
                 if why:
                     raise ValueError(why)
@@ -329,21 +409,15 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
                 if mine and d == mine[0][1]:
                     OWN_HAIR[pid] = d
                 return d
-            texs = {SKIN_TEXTURE: skin_tex}
-            if recolour:
-                texs.update(hair_colour(img, d, skin_tex, idx, colour, photo_feats=pf, donor_feats=f)[0])
-            shot = h.render(320, hair_layers=8, textures=texs)
-            im = Image.fromarray(shot['image'])
-            if has_hair_band(im, pf):
-                raise ValueError('white band in the hair (hair band / cap) does not match the photo')
-            why = hair_mismatch(pf, f, overlaps.get(d), best_overlap, recolour) if strict else None
-            if strict and why is None:
-                why = loose_hair(h, shot, photo_debug)
-        except Exception as ex:
+            except Exception as ex:
+                error = str(ex)
+        else:
+            im, why, error = next(results)
+        if error is not None:
             if mine and d == mine[0][1]:
-                own_why = str(ex)
+                own_why = error
             if len(rejected) < 3:
-                rejected.append(f'{os.path.basename(d)}: {ex}')
+                rejected.append(f'{os.path.basename(d)}: {error}')
             continue
         if why:                                         # clearly wrong: keep only as a last resort
             if mine and d == mine[0][1]:
@@ -359,6 +433,8 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
         tiles.append(im)
         if len(usable) == n:
             break
+    if render_hair:
+        results.close()                                 # enough found: drop what was computed ahead
     if not usable and fallback:                         # everything looked wrong: better than none
         for dist, d, im in fallback[:n]:
             usable.append(d)

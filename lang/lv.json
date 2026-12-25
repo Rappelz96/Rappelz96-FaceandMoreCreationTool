@@ -12,6 +12,7 @@
   "one_click": "⚡ Face ar 1 klikšķi …",
   "one_click_no_face": "{name}: seja netika atrasta, netika izveidots.",
   "batch": "Visa komanda (mape) …",
+  "batch_more": "Atlasītās mapes: {n}. Pievienot vēl vienu mapi?",
   "batch_none": "Sarakstā nav foto.",
   "batch_log": "Visa komanda: {n} foto no {d}",
   "remove": "Noņemt",

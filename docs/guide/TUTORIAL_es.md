@@ -229,3 +229,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Si hay varias tareas a la vez, el pie muestra cada una; hay botón de parada al crear caras.
 - **Apagar al terminar:** casilla junto al botón de detener. Tras la creación el PC se apaga después de 60 segundos de cuenta atrás; «No apagar» lo cancela. Si detienes, sigue encendido. La casilla está desactivada en cada inicio.
 - Modo lote → **Equipo completo**
+- **Varias carpetas:** Tras la primera carpeta, «Equipo completo» pregunta si desea añadir otra. Con varias carpetas, una carpeta sin subcarpetas es un equipo propio con el nombre de la carpeta.

@@ -12,6 +12,7 @@
   "one_click": "⚡ Face med 1 klikk …",
   "one_click_no_face": "{name}: fant ikke noe ansikt, ikke laget.",
   "batch": "Hele laget (mappe) …",
+  "batch_more": "Valgte mapper: {n}. Legge til en mappe til?",
   "batch_none": "Ingen bilder i listen.",
   "batch_log": "Hele laget: {n} bilder fra {d}",
   "remove": "Fjern",

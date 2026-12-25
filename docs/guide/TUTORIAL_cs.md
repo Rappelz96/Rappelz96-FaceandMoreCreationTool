@@ -229,3 +229,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Běží-li více úloh najednou, zápatí zobrazí každou zvlášť; zastavit lze vytváření obličejů.
 - **Poté vypnout počítač:** zaškrtávací pole vedle tlačítka pro zastavení. Po vytvoření se počítač po 60 sekundách odpočtu vypne; „Nevypínat“ to zruší. Po zastavení zůstane zapnutý. Po každém spuštění je pole vypnuté.
 - Dávkový režim → **Celý tým**
+- **Více složek:** Po první složce se „Celý tým“ zeptá, zda přidat další. Při více složkách je složka bez podsložek samostatný tým pojmenovaný podle složky.

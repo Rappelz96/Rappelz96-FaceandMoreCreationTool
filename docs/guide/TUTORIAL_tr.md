@@ -229,3 +229,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Aynı anda birkaç görev çalışırken alt bilgi her birini ayrı gösterir; yüz oluşturma durdurulabilir.
 - **Bitince bilgisayarı kapat:** durdurma düğmesinin yanındaki onay kutusu. Oluşturmadan sonra bilgisayar 60 saniyelik geri sayımın ardından kapanır; “Kapatma” iptal eder. Durdurursan açık kalır. Kutu her açılışta işaretsizdir.
 - Toplu mod → **Tüm takım**
+- **Birden çok klasör:** İlk klasörden sonra “Tüm takım”, bir klasör daha eklenip eklenmeyeceğini sorar. Birden çok klasörde, alt klasörü olmayan bir klasör kendi adını taşıyan ayrı bir takımdır.

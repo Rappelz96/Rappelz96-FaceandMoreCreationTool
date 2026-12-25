@@ -12,6 +12,7 @@
   "one_click": "⚡ Face z 1 klikom …",
   "one_click_no_face": "{name}: obraz ni najden, ni izdelano.",
   "batch": "Celotna ekipa (mapa) …",
+  "batch_more": "Izbrane mape: {n}. Dodam še eno mapo?",
   "batch_none": "Na seznamu ni fotografij.",
   "batch_log": "Celotna ekipa: {n} fotografij iz {d}",
   "remove": "Odstrani",

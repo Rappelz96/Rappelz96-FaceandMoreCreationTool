@@ -12,6 +12,7 @@
   "one_click": "⚡ Face con 1 clic …",
   "one_click_no_face": "{name}: nessun volto trovato, non creato.",
   "batch": "Squadra completa (cartella) …",
+  "batch_more": "Cartelle selezionate: {n}. Aggiungere un’altra cartella?",
   "batch_none": "Nessuna foto nell'elenco.",
   "batch_log": "Squadra completa: {n} foto da {d}",
   "remove": "Rimuovi",

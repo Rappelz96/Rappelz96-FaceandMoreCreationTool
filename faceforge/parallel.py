@@ -38,6 +38,26 @@ def _chunk(function, jobs):
     return [function(job) for job in jobs]
 
 
+def ordered(function, jobs, number, initializer=None, initargs=()):
+    """function(job) for every job, in order, computed ahead on `number` processes.  Closing the generator drops what
+    has not started.  Ends early when processes cannot be used: the caller does the rest itself."""
+    pool = None
+    try:
+        pool = ProcessPoolExecutor(max_workers=number, initializer=_start, initargs=(initializer, initargs))
+        ahead = []
+        for job in jobs:
+            ahead.append(pool.submit(function, job))
+            if len(ahead) >= 2 * number:
+                yield ahead.pop(0).result()
+        while ahead:
+            yield ahead.pop(0).result()
+    except (BrokenProcessPool, OSError, RuntimeError):
+        return
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=False, cancel_futures=True)
+
+
 def run(function, jobs, number, initializer=None, initargs=(), progress=None, cancelled=lambda: False, chunk=CHUNK):
     """[function(job)] in the order of `jobs`; None where nothing was done (cancelled or no processes available).
     `function` and `initializer` have to be module-level functions."""

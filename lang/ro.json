@@ -12,6 +12,7 @@
   "one_click": "⚡ Face dintr-un clic …",
   "one_click_no_face": "{name}: nu s-a găsit nicio față, nu a fost creată.",
   "batch": "Toată echipa (dosar) …",
+  "batch_more": "Dosare selectate: {n}. Adăugați încă un dosar?",
   "batch_none": "Nu sunt fotografii în listă.",
   "batch_log": "Toată echipa: {n} fotografii din {d}",
   "remove": "Elimină",

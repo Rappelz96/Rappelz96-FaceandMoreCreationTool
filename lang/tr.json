@@ -12,6 +12,7 @@
   "one_click": "⚡ Tek tıkla Face …",
   "one_click_no_face": "{name}: yüz bulunamadı, oluşturulmadı.",
   "batch": "Tüm takım (klasör) …",
+  "batch_more": "Seçilen klasör: {n}. Bir klasör daha eklensin mi?",
   "batch_none": "Listede fotoğraf yok.",
   "batch_log": "Tüm takım: {d} içinden {n} fotoğraf",
   "remove": "Kaldır",

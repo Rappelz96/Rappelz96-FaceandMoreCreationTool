@@ -12,6 +12,7 @@
   "one_click": "⚡ Face 1 kattintással …",
   "one_click_no_face": "{name}: nem található arc, nem készült el.",
   "batch": "Teljes csapat (mappa) …",
+  "batch_more": "Kiválasztott mappák: {n}. Hozzáad még egy mappát?",
   "batch_none": "Nincs fotó a listában.",
   "batch_log": "Teljes csapat: {n} fotó innen: {d}",
   "remove": "Eltávolítás",

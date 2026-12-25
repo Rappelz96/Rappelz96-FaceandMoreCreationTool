@@ -27,7 +27,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.97.1'
+VERSION = '0.98.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -1758,16 +1758,23 @@ class App:
         self.report_matches(before)
 
     def batch(self):
-        """Pick a folder (sub-folders = teams), add the photos and show what would be built."""
+        """Pick one or more folders (sub-folders = teams), add the photos and show what would be built."""
         if self.projects.busy or (self.worker and self.worker.is_alive()):
             messagebox.showinfo(APP_NAME, self.t('busy'))
             return
         d = filedialog.askdirectory()
         if not d:
             return
-        from faceforge import team_batch
+        from faceforge import team_batch, team_folders
+        chosen = [os.path.normpath(d)]
+        while messagebox.askyesno(APP_NAME, self.t('batch_more', n=len(chosen))):
+            more = filedialog.askdirectory(initialdir=os.path.dirname(chosen[-1]))
+            if not more:
+                break
+            if os.path.normcase(os.path.normpath(more)) not in map(os.path.normcase, chosen):
+                chosen.append(os.path.normpath(more))
         try:
-            found = team_batch.scan(d, PHOTO_TYPES)
+            found = team_folders.join_scans([(f, team_batch.scan(f, PHOTO_TYPES)) for f in chosen])
         except OSError as error:
             messagebox.showerror(APP_NAME, str(error))
             return
@@ -1782,7 +1789,7 @@ class App:
         if not items:
             messagebox.showinfo(APP_NAME, self.t('batch_none'))
             return
-        self.log(self.t('batch_log', n=len(items), d=d))
+        self.log(self.t('batch_log', n=len(items), d=', '.join(chosen)))
         for item in items:
             row = self.rows[item]
             stored = self.face_teams().get(str(row.get('id')), {}).get('name', '')

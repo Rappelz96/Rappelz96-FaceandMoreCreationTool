@@ -12,6 +12,7 @@
   "one_click": "⚡ Face jednym kliknięciem …",
   "one_click_no_face": "{name}: nie znaleziono twarzy, nie utworzono.",
   "batch": "Cała drużyna (folder) …",
+  "batch_more": "Wybrane foldery: {n}. Dodać kolejny folder?",
   "batch_none": "Brak zdjęć na liście.",
   "batch_log": "Cała drużyna: {n} zdjęć z {d}",
   "remove": "Usuń",

@@ -12,6 +12,7 @@
   "one_click": "⚡ Face med 1 klik …",
   "one_click_no_face": "{name}: intet ansigt fundet, ikke bygget.",
   "batch": "Hele holdet (mappe) …",
+  "batch_more": "Valgte mapper: {n}. Tilføj endnu en mappe?",
   "batch_none": "Ingen fotos i listen.",
   "batch_log": "Hele holdet: {n} fotos fra {d}",
   "remove": "Fjern",

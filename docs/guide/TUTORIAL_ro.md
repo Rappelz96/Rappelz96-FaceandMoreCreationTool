@@ -229,3 +229,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Când rulează mai multe sarcini deodată, subsolul le arată pe fiecare; crearea fețelor poate fi oprită.
 - **Oprește PC-ul la final:** căsuță lângă butonul de oprire. După creare, PC-ul se închide după o numărătoare de 60 de secunde; „Nu opri” anulează. După oprirea lucrării rămâne pornit. Căsuța este debifată la fiecare pornire.
 - Mod lot → **Toată echipa**
+- **Mai multe dosare:** După primul dosar, „Toată echipa” întreabă dacă mai adăugați unul. Cu mai multe dosare, un dosar fără subdosare este o echipă separată, cu numele dosarului.

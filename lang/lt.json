@@ -12,6 +12,7 @@
   "one_click": "⚡ Face vienu paspaudimu …",
   "one_click_no_face": "{name}: veidas nerastas, nesukurta.",
   "batch": "Visa komanda (aplankas) …",
+  "batch_more": "Pasirinkta aplankų: {n}. Pridėti dar vieną aplanką?",
   "batch_none": "Sąraše nėra nuotraukų.",
   "batch_log": "Visa komanda: {n} nuotraukos iš {d}",
   "remove": "Pašalinti",

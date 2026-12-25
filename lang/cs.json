@@ -12,6 +12,7 @@
   "one_click": "⚡ Face na 1 klik …",
   "one_click_no_face": "{name}: obličej nenalezen, nevytvořeno.",
   "batch": "Celý tým (složka) …",
+  "batch_more": "Vybrané složky: {n}. Přidat další složku?",
   "batch_none": "V seznamu nejsou žádné fotky.",
   "batch_log": "Celý tým: {n} fotek z {d}",
   "remove": "Odebrat",

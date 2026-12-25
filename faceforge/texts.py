@@ -48,6 +48,8 @@ T = {
     'batch': ('Gesamtes Team (Ordner) …', 'Whole team (folder) …'),
     'batch_none': ('Im Ordner sind keine neuen unterstützten Fotos.',
                    'The folder has no new supported photos.'),
+    'batch_more': ('Ausgewählte Ordner: {n}. Noch einen Ordner dazunehmen?',
+                   'Folders selected: {n}. Add another folder?'),
     'batch_log': ('Gesamtes Team: {n} Fotos aus {d}', 'Whole team: {n} photos from {d}'),
     'remove': ('Entfernen', 'Remove'),
     'clear': ('Liste leeren', 'Clear list'),

@@ -229,3 +229,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Ak beží viac úloh naraz, päta zobrazí každú zvlášť; zastaviť možno vytváranie tvárí.
 - **Potom vypnúť počítač:** začiarkavacie pole vedľa tlačidla na zastavenie. Po vytvorení sa počítač po 60 sekundách odpočtu vypne; „Nevypínať“ to zruší. Po zastavení zostane zapnutý. Po každom spustení je pole vypnuté.
 - Dávkový režim → **Celý tím**
+- **Viac priečinkov:** Po prvom priečinku sa „Celý tím“ spýta, či pridať ďalší. Pri viacerých priečinkoch je priečinok bez podpriečinkov samostatný tím s názvom priečinka.

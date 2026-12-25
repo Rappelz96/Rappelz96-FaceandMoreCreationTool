@@ -12,6 +12,7 @@
   "one_click": "⚡ Face na 1 klik …",
   "one_click_no_face": "{name}: tvár sa nenašla, nevytvorené.",
   "batch": "Celý tím (priečinok) …",
+  "batch_more": "Vybrané priečinky: {n}. Pridať ďalší priečinok?",
   "batch_none": "V zozname nie sú žiadne fotky.",
   "batch_log": "Celý tím: {n} fotiek z {d}",
   "remove": "Odstrániť",

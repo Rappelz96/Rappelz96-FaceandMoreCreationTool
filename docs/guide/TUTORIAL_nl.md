@@ -229,3 +229,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Lopen er meerdere taken tegelijk, dan toont de voettekst elke apart; het bouwen van gezichten kun je stoppen.
 - **Daarna afsluiten:** vakje naast de stopknop. Na het maken sluit de pc af na een aftelling van 60 seconden; “Niet afsluiten” annuleert. Na stoppen blijft de pc aan. Het vakje staat bij elke start uit.
 - Batchmodus → **Heel team**
+- **Meerdere mappen:** Na de eerste map vraagt „Heel team” of er nog een bij moet. Bij meerdere mappen is een map zonder submappen een eigen team met de mapnaam.

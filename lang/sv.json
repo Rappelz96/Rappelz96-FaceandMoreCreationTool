@@ -12,6 +12,7 @@
   "one_click": "⚡ Face med 1 klick …",
   "one_click_no_face": "{name}: inget ansikte hittades, inte byggt.",
   "batch": "Hela laget (mapp) …",
+  "batch_more": "Valda mappar: {n}. Lägga till en mapp till?",
   "batch_none": "Inga foton i listan.",
   "batch_log": "Hela laget: {n} foton från {d}",
   "remove": "Ta bort",

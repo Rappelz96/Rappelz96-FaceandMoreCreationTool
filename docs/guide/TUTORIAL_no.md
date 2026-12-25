@@ -229,3 +229,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Kjører flere oppgaver samtidig, viser bunnteksten hver for seg; bygging av ansikter kan stoppes.
 - **Slå av etterpå:** avkryssingsboks ved siden av stoppknappen. Etter byggingen slås PC-en av etter 60 sekunders nedtelling; «Ikke slå av» avbryter. Etter stopp blir den stående på. Boksen er av ved hver programstart.
 - Batchmodus → **Hele laget**
+- **Flere mapper:** Etter den første mappen spør «Hele laget» om en til skal legges til. Med flere mapper er en mappe uten undermapper et eget lag med mappens navn.

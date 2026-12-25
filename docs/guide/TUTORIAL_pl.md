@@ -229,3 +229,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Gdy działa kilka zadań naraz, stopka pokazuje każde osobno; tworzenie twarzy można zatrzymać.
 - **Potem wyłącz komputer:** pole wyboru obok przycisku zatrzymania. Po utworzeniu komputer wyłącza się po 60 sekundach odliczania; „Nie wyłączaj” anuluje. Po zatrzymaniu pozostaje włączony. Przy każdym uruchomieniu pole jest odznaczone.
 - Tryb wsadowy → **Cała drużyna**
+- **Kilka folderów:** Po pierwszym folderze „Cała drużyna” pyta, czy dodać kolejny. Przy kilku folderach folder bez podfolderów jest osobną drużyną o nazwie folderu.

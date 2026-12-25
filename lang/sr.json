@@ -12,6 +12,7 @@
   "one_click": "⚡ Face једним кликом …",
   "one_click_no_face": "{name}: лице није пронађено, није направљено.",
   "batch": "Цео тим (fascikla) …",
+  "batch_more": "Изабране фасцикле: {n}. Додати још једну фасциклу?",
   "batch_none": "Nema fotografija na listi.",
   "batch_log": "Цео тим: {n} fotografija iz {d}",
   "remove": "Ukloni",

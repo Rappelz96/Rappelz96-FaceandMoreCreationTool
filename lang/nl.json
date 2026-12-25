@@ -12,6 +12,7 @@
   "one_click": "⚡ Face met 1 klik …",
   "one_click_no_face": "{name}: geen gezicht gevonden, niet gemaakt.",
   "batch": "Heel team (map) …",
+  "batch_more": "Geselecteerde mappen: {n}. Nog een map toevoegen?",
   "batch_none": "Geen foto's in de lijst.",
   "batch_log": "Heel team: {n} foto's uit {d}",
   "remove": "Verwijderen",
