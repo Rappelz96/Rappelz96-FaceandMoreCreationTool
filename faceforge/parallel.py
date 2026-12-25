@@ -2,7 +2,9 @@
 
 Only for big amounts: every process has to start first and takes its own memory.  The performance setting limits the
 number (power saving: none), and so does the free memory.  If processes cannot be used, the work is simply done here."""
+import multiprocessing
 import os
+import threading
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from concurrent.futures.process import BrokenProcessPool
 
@@ -51,7 +53,16 @@ def faces(commands, stored=None, free=None, cores=None):
     return max(1, min(FACES_AT_ONCE, len(commands), cores // 4, int(free / 2 // FACE_MEMORY)))
 
 
+def _end_with_parent():
+    """"Stop" ends the build process only; without this its helper processes would wait for ever."""
+    parent = multiprocessing.parent_process()
+    if parent is None:
+        return
+    threading.Thread(target=lambda: (parent.join(), os._exit(1)), daemon=True).start()
+
+
 def _start(initializer, initargs):
+    _end_with_parent()
     # the point comparisons take temporary memory by the gigabyte when they may; several processes must not
     os.environ['FACEFORGE_MEMORY_LIMIT_GB'] = '0.25'
     if initializer:

@@ -19,12 +19,14 @@ date), so only new or changed heads are measured again.
 """
 import json
 import os
+import time
 
 import numpy as np
 
 from pesfmt import FaceFpk
 from pesfmt.ftex import Ftex
 
+from . import parallel
 from .landmarks import detect, FACE_OVAL, yaw_degrees
 from .raster import min_filter
 
@@ -44,6 +46,8 @@ LIGHT_BAND = (40, 85)         # ... but in blond hair the darker part is the roo
 LIGHT_HAIR = (80, 125)        # light hair: luminance of the HAIR_BAND colour and of the LIGHT_BAND colour above these
 NEUTRAL_SKIN = np.array([200.0, 160.0, 135.0])      # reference skin tone for relative hair colour
 RECOLOUR_UNIT = 40.0          # colour matters less when the hair is recoloured to the photo
+SAVE_EVERY = 30               # seconds: how much of a long index build a stop or crash can cost
+MEASURE_PROCESSES = 8         # measured: 32 ms a head with 8, 44 ms with 4, 143 ms in one
 TUFT_DARK = 0.78                      # a moustache or chin pixel darker than this share of the cheek's lightness counts as beard
 TUFT_WEIGHT, STACHE_WEIGHT = 0.4, 0.25   # how much a chin tuft and a moustache count towards the beard share
 WEIGHTS = {'colour': 18.0, 'top': 0.07, 'side': 0.08, 'beard': 0.3}   # one unit of difference
@@ -602,6 +606,30 @@ def _key(face_dir):
     return round(m, 1)
 
 
+def _measure_head(job):
+    """(features, None) of one face folder, or (None, the reason it cannot be read)."""
+    face_dir, ref_uv = job
+    try:
+        return donor_features(face_dir, ref_uv), None
+    except Exception as ex:                   # a broken folder must not stop the index
+        return None, str(ex)
+
+
+def _measure_heads(folders, ref_uv):
+    """_measure_head for every folder, in order; on several processes when there is enough to do."""
+    jobs = [(d, ref_uv) for d in folders]
+    number = parallel.processes(len(jobs), limit=MEASURE_PROCESSES)
+    done = 0
+    if number:
+        for f, error in parallel.ordered(_measure_head, jobs, number):
+            if error:                             # several processes share the memory: once more on its own
+                f, error = _measure_head(jobs[done])
+            yield f, error
+            done += 1
+    for job in jobs[done:]:                       # too few for processes, or they could not be used
+        yield _measure_head(job)
+
+
 def build_index(roots, ref_dir, progress=None, index_path=INDEX):
     """Measure every face folder under roots (cached).  Returns the index dict."""
     idx = {'version': INDEX_VERSION, 'ref_uv': None, 'heads': {}}
@@ -622,6 +650,15 @@ def build_index(roots, ref_dir, progress=None, index_path=INDEX):
             dirs += [os.path.join(r, d) for d in sorted(os.listdir(r))
                      if os.path.exists(os.path.join(r, d, '#Win', 'face.fpk'))]
     seen, changed = set(), idx['ref_uv'] is None or not idx['heads']
+    todo = {}                                     # folder -> key: new or changed heads
+    saved = time.monotonic()
+
+    def save_now_and_then():
+        nonlocal saved
+        if time.monotonic() - saved >= SAVE_EVERY:
+            _save(idx, index_path)
+            saved = time.monotonic()
+
     for n, d in enumerate(dirs):
         seen.add(d)
         try:
@@ -637,21 +674,21 @@ def build_index(roots, ref_dir, progress=None, index_path=INDEX):
                 changed = True
                 if progress and n % 10 == 0:
                     progress(n, len(dirs), d, None)
+                save_now_and_then()
                 continue
             except Exception:  # noqa: BLE001 (measure the whole head again below)
                 pass
-        try:
-            f = donor_features(d, idx['ref_uv'])
-        except Exception as ex:                   # a broken folder must not stop the index
-            f = None
-            if progress:
-                progress(n, len(dirs), d, 'Fehler: %s' % ex)
+        todo[d] = k
+    done = len(dirs) - len(todo)
+    for (d, k), (f, error) in zip(todo.items(), _measure_heads(list(todo), idx['ref_uv'])):
+        if error and progress:
+            progress(done, len(dirs), d, 'Fehler: %s' % error)
         idx['heads'][d] = {'key': k, 'features': f}
         changed = True
-        if progress and n % 10 == 0:
-            progress(n, len(dirs), d, None)
-        if changed and n % 200 == 0:
-            _save(idx, index_path)
+        done += 1
+        if progress and done % 10 == 0:
+            progress(done, len(dirs), d, None)
+        save_now_and_then()
     for d in list(idx['heads']):
         if d not in seen and any(os.path.normcase(os.path.abspath(os.path.dirname(d))) == os.path.normcase(os.path.abspath(r)) for r in roots):
             del idx['heads'][d]
