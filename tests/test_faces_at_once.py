@@ -115,7 +115,7 @@ class RunJobsTest(unittest.TestCase):
         return runner.messages()
 
     def test_several_at_once_and_one_failure(self):
-        messages = self.run_with(3, Runner(self.app), self.jobs([11, 12, 13, 14]))
+        messages = self.run_with(3, Runner(self.app), self.jobs([11, 12, 13, 14], sleep=2.0))   # long enough to overlap on a busy computer
         self.assertEqual(messages[-1][2:5], (3, 1, False))
         starts, ends = zip(*(self.times(n) for n in (12, 13, 14)))
         self.assertLess(max(starts), min(ends))                          # they ran side by side
