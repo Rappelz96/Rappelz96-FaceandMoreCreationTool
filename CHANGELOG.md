@@ -1,3 +1,9 @@
+# Unreleased
+
+## Performance
+- Drawing heads for the hair search and previews is faster (one face with best of 8: 139 s -> 125 s on the test PC), with the same result.
+- "Pick the best of 8 hairstyles" builds the comparison hairstyles on several processor cores (228 s -> 139 s on the test PC), with the same result. Power saving keeps one after another.
+
 # v0.97.0 — 2026-12-25
 
 ## New Features

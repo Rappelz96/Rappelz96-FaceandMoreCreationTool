@@ -38,15 +38,15 @@ def _chunk(function, jobs):
     return [function(job) for job in jobs]
 
 
-def run(function, jobs, number, initializer=None, initargs=(), progress=None, cancelled=lambda: False):
+def run(function, jobs, number, initializer=None, initargs=(), progress=None, cancelled=lambda: False, chunk=CHUNK):
     """[function(job)] in the order of `jobs`; None where nothing was done (cancelled or no processes available).
     `function` and `initializer` have to be module-level functions."""
     results = [None] * len(jobs)
     pool = None
     try:
         pool = ProcessPoolExecutor(max_workers=number, initializer=_start, initargs=(initializer, initargs))
-        waiting = {pool.submit(_chunk, function, jobs[start:start + CHUNK]): start
-                   for start in range(0, len(jobs), CHUNK)}
+        waiting = {pool.submit(_chunk, function, jobs[start:start + chunk]): start
+                   for start in range(0, len(jobs), chunk)}
         done = 0
         while waiting and not cancelled():
             finished, _ = wait(waiting, timeout=0.2, return_when=FIRST_COMPLETED)

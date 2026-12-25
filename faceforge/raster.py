@@ -23,7 +23,7 @@ def rasterize(tri, width, height, depth=None, min_depth=None):
             continue
         xs = np.arange(x0[t], x1[t]) + 0.5
         ys = np.arange(y0[t], y1[t]) + 0.5
-        X, Y = np.meshgrid(xs, ys)
+        X, Y = xs[None, :], ys[:, None]         # broadcast: no grid per triangle
         l0 = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / den
         l1 = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / den
         l2 = 1.0 - l0 - l1
@@ -37,10 +37,11 @@ def rasterize(tri, width, height, depth=None, min_depth=None):
             inside &= z < zbuf[sl]
             if min_depth is not None:
                 inside &= z > min_depth[sl] + 1e-5
-            zbuf[sl] = np.where(inside, z, zbuf[sl])
-        tri_id[sl] = np.where(inside, t, tri_id[sl])
-        b = np.stack([l0, l1, l2], -1).astype(np.float32)
-        bary[sl] = np.where(inside[..., None], b, bary[sl])
+            np.copyto(zbuf[sl], z, where=inside)
+        np.copyto(tri_id[sl], t, casting='unsafe', where=inside)
+        target = bary[sl]
+        for corner, weight in enumerate((l0, l1, l2)):
+            np.copyto(target[..., corner], weight, casting='same_kind', where=inside)
     return tri_id, bary, zbuf
 
 

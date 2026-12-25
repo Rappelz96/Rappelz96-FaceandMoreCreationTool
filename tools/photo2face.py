@@ -12,12 +12,16 @@ sourceimages\\#windx11\\*.ftex) plus a preview <out>\\<id>_vorschau.png.
 Nothing is written to the game folder.
 """
 import argparse
+import contextlib
 import hashlib
+import io
 import json
+import multiprocessing
 import os
 import shutil
 import sys
 import tempfile
+import threading
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -27,7 +31,7 @@ from PIL import Image, ImageOps
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pesfmt import FaceFpk  # noqa: E402
 from pesfmt.ftex import Ftex  # noqa: E402
-from faceforge import photo_points
+from faceforge import parallel, performance, photo_points
 from faceforge.head import Head  # noqa: E402
 from faceforge.phototex import photo_texture, soften_features, SKIN_TEXTURE  # noqa: E402
 from faceforge.reshape import reshape_to_photo  # noqa: E402
@@ -919,7 +923,72 @@ def variant(info, out_root, pid, variants_dir):
             'likeness': info.get('likeness'), 'measures': info.get('measures')}
 
 
-def keep_best(a, run):
+BUILD_MEMORY = 1536 * 1024**2   # memory one process building a whole face is allowed for
+
+
+def build_processes(count):
+    """How many of the best-of builds may run at the same time; 1 = one after another."""
+    cfg = performance.current_options()
+    if cfg['energy_saving']:
+        return 1
+    number = min(count, performance.threads(cfg))
+    used, total = performance.physical_memory()
+    if total:
+        number = min(number, int((total - used) / 2 // BUILD_MEMORY))
+    return max(1, number)
+
+
+def _worker_start(memory_limit):
+    if memory_limit is None:                # parallel.run lowers it for reading; a build keeps the user's
+        os.environ.pop('FACEFORGE_MEMORY_LIMIT_GB', None)
+    else:
+        os.environ['FACEFORGE_MEMORY_LIMIT_GB'] = memory_limit
+    parent = multiprocessing.parent_process()
+
+    def follow():                           # "Stop" ends only the build itself: go with it
+        parent.join()
+        os._exit(1)
+    threading.Thread(target=follow, daemon=True).start()
+
+
+def _alternative(job, capture=True):
+    """(printed text, error or None) of one more build; also runs in a process of its own."""
+    global LIGHT_FIX
+    options, state = job
+    if state:
+        LIGHT_FIX, stores = state
+        for store, values in zip((SUGGESTED, OWN_HAIR, HAIR_NOTES, BASES), stores):
+            store.clear()
+            store.update(values)
+        photo_points.use(options['photo'])
+    log, error = io.StringIO(), None
+    with contextlib.redirect_stdout(log) if capture else contextlib.nullcontext():
+        try:
+            build(**options)
+        except (Exception, SystemExit) as problem:
+            error = str(problem)
+    # the steps were not seen live, replaying them would confuse the progress bar
+    text = ''.join(line for line in log.getvalue().splitlines(True) if not line.startswith('@@'))
+    return text, error
+
+
+def build_all(jobs):
+    """Results of _alternative in the order of `jobs`, on several processor cores when possible."""
+    number = build_processes(len(jobs))
+    done = [None] * len(jobs)
+    if number > 1:
+        state = (LIGHT_FIX, [dict(s) for s in (SUGGESTED, OWN_HAIR, HAIR_NOTES, BASES)])
+        for name in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):
+            os.environ[name] = str(max(1, (os.cpu_count() or 1) // number))
+        done = parallel.run(
+            _alternative, [(options, state) for options in jobs], number, chunk=1,
+            initializer=_worker_start, initargs=(os.environ.get('FACEFORGE_MEMORY_LIMIT_GB'),),
+            progress=lambda n, of: print(f'@@STEP {STEPS}/{STEPS} Frisuren vergleichen {n}/{of}', flush=True))
+    for options, result in zip(jobs, done):
+        yield result if result is not None else _alternative((options, None), capture=False)
+
+
+def keep_best(a, options):
     """--best-of: build the other top hair suggestions into a scratch folder each; the one with the highest likeness
     to the photo replaces the result in a.out (nothing is replaced when the number cannot be computed)."""
     import shutil
@@ -955,10 +1024,18 @@ def keep_best(a, run):
     variants = [variant(info, a.out, a.id, variants_dir)]
     if best is not None:
         print(f'Beste Frisur: erste Wahl {os.path.basename(best_dir)}, Bewertung {best:.3f}', flush=True)
-    for donor in others[:max(0, a.best_of - (0 if getattr(a, 'beard_search', False) else 1))]:
-        with tempfile.TemporaryDirectory(prefix='faceforge-best-') as tmp:
+    donors = others[:max(0, a.best_of - (0 if getattr(a, 'beard_search', False) else 1))]
+    beard = 'yes' if getattr(a, 'beard_search', False) else None
+    with tempfile.TemporaryDirectory(prefix='faceforge-best-') as scratch:
+        jobs = [options(os.path.join(scratch, str(n)), donor, True, beard) for n, donor in enumerate(donors)]
+        for job in jobs:
+            os.makedirs(job['out_root'])
+        for donor, job, (log, error) in zip(donors, jobs, build_all(jobs)):
+            tmp = job['out_root']
+            print(log, end='', flush=True)
             try:
-                run(tmp, donor, True, 'yes' if getattr(a, 'beard_search', False) else None)
+                if error is not None:
+                    raise RuntimeError(error)
                 built = json.load(open(os.path.join(tmp, a.id + '_info.json'), encoding='utf-8'))
                 value = choice_score(built)
                 variants.append(variant(built, tmp, a.id, variants_dir))
@@ -1038,17 +1115,17 @@ def main():
     base = auto_base(a.photo, a.id, match=a.base_match) if a.base == 'auto' else find_base(a.base)
     best_of = a.best_of if hair == 'auto' else 1
 
-    def run(out_root, hair_dir, render_result, beard=None):
-        build(a.photo, base, a.id, out_root, reshape=not a.no_reshape, hair_dir=hair_dir,
+    def options(out_root, hair_dir, render_result, beard=None):
+        return dict(photo=a.photo, base_dir=base, pid=a.id, out_root=out_root, reshape=not a.no_reshape, hair_dir=hair_dir,
               recolour=not a.keep_hair_colour, colour=a.hair_colour or None, donor_beard=beard or a.donor_beard,
               sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
               scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
               render_result=render_result, render_hair=a.render_hair or best_of > 1, beard_colour=a.beard_colour,
               skin_even=not a.no_skin_even, skin_smooth=a.skin_smooth, eye_rings=a.eye_rings, skin_fit=not a.no_skin_fit, brow_soften=a.brow_soften, own_hair=a.own_hair)
 
-    run(a.out, hair, a.render_result or best_of > 1)
+    build(**options(a.out, hair, a.render_result or best_of > 1))
     if best_of > 1 and a.id not in OWN_HAIR:     # the own hairstyle is not up for comparison
-        keep_best(a, run)
+        keep_best(a, options)
     if not a.no_check:
         from tools.fix_faces import post_check
         res = post_check(a.out, a.id, render=a.render_result)
