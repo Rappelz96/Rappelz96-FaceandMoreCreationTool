@@ -1,3 +1,8 @@
+# v0.100.1 — 2026-12-25
+
+## Bug Fixes
+- Full screen: when a preview picture made a page taller than the window, its bottom (build buttons, log) was cut off and could not be scrolled to.
+
 # v0.100.0 — 2026-12-25
 
 ## New Features

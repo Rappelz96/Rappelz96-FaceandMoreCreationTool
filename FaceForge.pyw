@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.100.0'
+VERSION = '0.100.1'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -603,6 +603,16 @@ class App:
             self.home_page.refresh()
         self._active_dimensions = None
         self._schedule_main_scroll()
+
+    def _watch_page_size(self):
+        """A page can grow while its place stays the same (a preview picture appears); full screen nothing else
+        would notice, and the bottom of the page could not be scrolled to."""
+        notebook = getattr(self, 'project_notebook', None)
+        if notebook is None or not notebook.select():
+            return
+        page = notebook.nametowidget(notebook.select())
+        if (page.winfo_reqwidth(), page.winfo_reqheight()) != getattr(self, '_active_dimensions', None):
+            self._schedule_main_scroll()
 
     def _schedule_main_scroll(self, event=None):
         if getattr(self, '_main_scroll_pending', False) or not hasattr(self, 'main_canvas'):
@@ -4345,6 +4355,7 @@ class App:
         except Exception as ex:
             # Keep draining future completion events even if a preview callback fails.
             self.log(str(ex))
+        self._watch_page_size()
         self.root.after(150, self.poll)
 
 
