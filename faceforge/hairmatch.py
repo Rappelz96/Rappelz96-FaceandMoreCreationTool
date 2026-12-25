@@ -863,6 +863,76 @@ def suggest(photo_feats, index, n=6, exclude=(), recolour=False, buzz=False, tai
     return picked
 
 
+CLOSED_EDGES = 0.15       # a piece of the hair model with fewer open edges than this is a closed body, not a hair card
+STRANDS = 30              # this many closed long pieces: dreadlocks, twists or braids
+GEAR_PIECES = 8           # ... and this many in a long, closed model: head guard or hair band
+
+
+def hair_style(face_dir, features=None):
+    """'strands' (dreadlocks, twists, braids), 'gear' (head guard, hair band) or '' for ordinary hair.
+
+    Hair is made of flat cards with open edges all round; strands and padding are closed tubes.  Measured on 4000
+    heads: the rule for strands found only such styles, the one for gear only head guards and hair bands."""
+    model = FaceFpk.read(os.path.join(face_dir, '#Win', 'face.fpk')).model('hair_high.fmdl')
+    total = closed = strands = 0
+    for i, mesh in enumerate(model.meshes):
+        name = model.material_of(i)['name']
+        if name == SKIN or 'shell' in name:
+            continue
+        pos = mesh.positions()
+        corners = mesh.triangles.astype(np.int64)
+        _, welded = np.unique(np.round(pos, 4), axis=0, return_inverse=True)
+        tri = welded.ravel()[corners]
+        parent = list(range(int(tri.max()) + 1)) if len(tri) else []
+
+        def root(a):
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        for x, y, z in tri.tolist():
+            r = root(x)
+            parent[root(y)] = r
+            parent[root(z)] = r
+        piece_of = np.array([root(x) for x in tri[:, 0].tolist()])
+        for piece in np.unique(piece_of):
+            own = piece_of == piece
+            t = tri[own]
+            total += len(t)
+            if len(t) < 12:
+                continue
+            edges = np.sort(np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]), axis=1)
+            _, count = np.unique(edges, axis=0, return_counts=True)
+            if (count == 1).sum() >= CLOSED_EDGES * len(count):
+                continue
+            closed += len(t)
+            spread = np.sort(np.maximum(np.linalg.eigvalsh(np.cov(pos[np.unique(corners[own])].T)), 1e-14))
+            strands += bool(spread[2] > 4.0 * spread[1])            # more than twice as long as wide
+    if not total:
+        return ''
+    if strands >= STRANDS and closed >= 0.5 * total:
+        return 'strands'
+    if strands >= GEAR_PIECES and closed >= 0.8 * total and (features or {}).get('drop', 0.0) >= 0.6:
+        return 'gear'
+    return ''
+
+
+def plain_hair_first(candidates, own=()):
+    """The suggestions for the automatic choice: head guards and hair bands are left out, dreadlocks and braids go
+    to the end, because nothing tells that the player in the photo wears them.  The player's own head (`own`) stays."""
+    plain, strands = [], []
+    for candidate in candidates:
+        _, folder, features = candidate
+        try:
+            style = '' if folder in own else hair_style(folder, features)
+        except Exception:  # noqa: BLE001 (an unreadable donor is sorted out by the compatibility check)
+            style = ''
+        if style != 'gear':
+            (strands if style == 'strands' else plain).append(candidate)
+    return plain + strands
+
+
 def rank_by_silhouette(candidates, photo_debug, ref_uv, size=96):
     """Compare visible donor hair with a frontal photo in face-height units."""
     from .head import Head

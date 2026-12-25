@@ -233,3 +233,5 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Více obličejů najednou:** Při vytváření více obličejů vznikají až 4 současně, pokud stačí paměť a procesor. Neplatí pro „nejlepší z 8“, úsporu energie a projekty.
 - **Složka klubu:** Obličej s týmem (zadejte ID/název týmu, „Použít“) se vytvoří do `výstup\<ID>_<název>`, jinak přímo do výstupu. Hotové obličeje se nepřesouvají.
 - **Obrázky týmu:** Po „Celý tým“ je ve složce týmu `Screenshots` s obrázkem každého hráče a `squad_overview.png` se všemi (vyžaduje vykreslení výsledku).
+- **Výběr účesu:** Chrániče hlavy a čelenky se už nevybírají automaticky; dredy a copánky jen když nic jiného nesedí nebo je má vlastní hlava hráče. V okně účesů si můžeš vybrat kterýkoli.
+- **Oči:** Při přizpůsobení fotce zůstávají obě oči stejně daleko od středu, ve stejné výšce i hloubce, aby hráč ve hře nešilhal. Dříve vytvořené obličeje vytvoř znovu.

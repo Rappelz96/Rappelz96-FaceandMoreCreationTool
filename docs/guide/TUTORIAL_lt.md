@@ -233,3 +233,5 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Keli veidai vienu metu:** Kuriant kelis veidus, vienu metu sukuriama iki 4, jei leidžia atmintis ir procesorius. Ne su „geriausia iš 8“, energijos taupymu ar projektuose.
 - **Klubo aplankas:** Veidas su komanda (įveskite komandos ID/pavadinimą, „Naudoti“) kuriamas aplanke `išvestis\<ID>_<pavadinimas>`, kitaip tiesiai į išvestį. Jau sukurti neperkeliami.
 - **Komandos paveikslai:** Po „Visa komanda“ komandos aplanke yra `Screenshots` su kiekvieno žaidėjo paveikslu ir `squad_overview.png` su visais (reikia atvaizduoti rezultatą).
+- **Šukuosenos parinkimas:** Galvos apsaugos ir plaukų juostos nebeparenkamos automatiškai; dredai ir kasytės – tik kai niekas kitas netinka arba juos turi paties žaidėjo galva. Šukuosenų lange gali pasirinkti bet kurią.
+- **Akys:** Derinant galvą prie nuotraukos abi akys lieka vienodu atstumu nuo vidurio, tame pačiame aukštyje ir gylyje, kad žaidėjas žaidime nežvairuotų. Anksčiau sukurtus veidus sukurk iš naujo.

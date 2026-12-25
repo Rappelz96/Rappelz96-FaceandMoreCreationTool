@@ -233,3 +233,5 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Mai multe fețe deodată:** La construirea mai multor fețe se fac până la 4 simultan, dacă memoria și procesorul permit. Nu cu „cea mai bună din 8”, economisire de energie sau în proiecte.
 - **Dosarul clubului:** O față cu echipă (introduceți ID/nume echipă, „Folosește”) este construită în `ieșire\<ID>_<nume>`, altfel direct în ieșire. Cele deja construite nu sunt mutate.
 - **Imaginile echipei:** După „Toată echipa”, dosarul echipei conține `Screenshots` cu o imagine pentru fiecare jucător și `squad_overview.png` cu toți (necesită randarea rezultatului).
+- **Alegerea coafurii:** Protecțiile de cap și bentițele nu mai sunt alese automat; dreadlockurile și codițele doar când nimic altceva nu se potrivește sau capul propriu al jucătorului le are. În fereastra de coafuri poți alege oricare.
+- **Ochi:** La potrivirea cu fotografia, ambii ochi rămân la aceeași distanță de mijloc, la aceeași înălțime și adâncime, ca jucătorul să nu pară sașiu în joc. Refaceți fețele create anterior.

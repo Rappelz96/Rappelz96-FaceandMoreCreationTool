@@ -233,3 +233,5 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Kilka twarzy naraz:** Przy tworzeniu wielu twarzy powstają nawet 4 jednocześnie, jeśli pozwalają na to pamięć i procesor. Nie przy „najlepszej z 8”, oszczędzaniu energii ani w projektach.
 - **Folder klubu:** Twarz z drużyną (wpisz ID/nazwę drużyny, „Użyj”) powstaje w `wyjście\<ID>_<nazwa>`, w przeciwnym razie bezpośrednio w wyjściu. Gotowe twarze nie są przenoszone.
 - **Obrazy drużyny:** Po „Cała drużyna” w folderze drużyny jest `Screenshots` z obrazem każdego zawodnika i `squad_overview.png` ze wszystkimi (wymaga renderowania wyniku).
+- **Wybór fryzury:** Ochraniacze głowy i opaski nie są już wybierane automatycznie; dredy i warkoczyki tylko wtedy, gdy nic innego nie pasuje albo ma je własna głowa zawodnika. W oknie fryzur możesz wybrać dowolną.
+- **Oczy:** Przy dopasowaniu do zdjęcia oba oczy pozostają w tej samej odległości od środka, na tej samej wysokości i głębokości, aby zawodnik w grze nie zezował. Wcześniejsze twarze utwórz ponownie.

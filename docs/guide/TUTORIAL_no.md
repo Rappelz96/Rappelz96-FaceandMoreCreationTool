@@ -233,3 +233,5 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Flere ansikter samtidig:** Når flere ansikter bygges, lages opptil 4 samtidig hvis minne og prosessor strekker til. Ikke med «beste av 8», strømsparing eller i prosjekter.
 - **Klubbmappe:** Et ansikt med lag (skriv inn lag-ID/navn, «Bruk») bygges i `utdata\<ID>_<navn>`, ellers rett i utdatamappen. Allerede bygde flyttes ikke.
 - **Lagbilder:** Etter «Hele laget» har lagets mappe `Screenshots` med ett bilde per spiller og `squad_overview.png` med alle (krever rendering av resultatet).
+- **Valg av frisyre:** Hodebeskyttelse og hårbånd velges ikke lenger automatisk; dreadlocks og fletter bare når ingenting annet passer eller spillerens eget hode har dem. I frisyrevinduet kan du velge hvilken som helst.
+- **Øyne:** Når hodet tilpasses bildet, holdes begge øynene like langt fra midten, i samme høyde og dybde, så spilleren ikke skjeler i spillet. Lag tidligere ansikter på nytt.

@@ -233,3 +233,5 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Várias caras ao mesmo tempo:** Ao criar várias caras, são feitas até 4 em simultâneo, se a memória e o processador o permitirem. Não com «a melhor de 8», poupança de energia nem em projetos.
 - **Pasta do clube:** Uma cara com equipa (introduzir ID/nome da equipa, «Usar») é criada em `saída\<ID>_<nome>`; caso contrário, diretamente na saída. As já criadas não são movidas.
 - **Imagens da equipa:** Após «Equipa completa», a pasta da equipa tem `Screenshots` com uma imagem por jogador e `squad_overview.png` com todos (requer renderizar o resultado).
+- **Escolha do penteado:** Protetores de cabeça e fitas já não são escolhidos automaticamente; rastas e tranças só quando nada mais serve ou a própria cabeça do jogador as tem. Na janela de penteados pode escolher qualquer um.
+- **Olhos:** Ao ajustar a cabeça à foto, os dois olhos ficam à mesma distância do centro, à mesma altura e profundidade, para o jogador não parecer estrábico no jogo. Volte a criar os rostos anteriores.

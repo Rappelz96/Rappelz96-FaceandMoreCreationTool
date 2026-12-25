@@ -382,6 +382,7 @@ def pick_hair(head, img, pid, out_root, idx, recolour=True, quiet=False, n=24, b
             print(f'{pid}: Haarumrisse der besten Spender vergleichen', flush=True)
         best, overlaps = hairmatch.rank_by_silhouette(best, photo_debug, idx['ref_uv'])
         best = sorted(best, key=lambda t: t[1] not in [m[1] for m in mine])
+    best = hairmatch.plain_hair_first(best, own=[m[1] for m in mine])
     # the photo as skin once (on the base hair), so the tiles look like the result
     skin_tex = np.asarray(photo_texture(head, img, geometry_light=geometry_light), np.float32) if render_hair else None
     tiles, usable = [], []

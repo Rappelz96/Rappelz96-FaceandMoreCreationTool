@@ -233,3 +233,5 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Több arc egyszerre:** Több arc készítésekor akár 4 is készülhet egyszerre, ha a memória és a processzor engedi. A „8-ból a legjobb”, az energiatakarékos mód és a projektek esetén nem.
 - **Klubmappa:** A csapattal rendelkező arc (csapat-ID/név megadása, „Használat”) a `kimenet\<ID>_<név>` mappába készül, különben közvetlenül a kimenetbe. A már elkészültek nem kerülnek át.
 - **Csapatképek:** A „Teljes csapat” után a csapat mappájában a `Screenshots` játékosonként egy képet és a `squad_overview.png` mindenkit tartalmaz (az eredmény renderelése kell hozzá).
+- **Frizuraválasztás:** A fejvédőt és a hajpántot a program már nem választja automatikusan; raszta és fonat csak akkor, ha semmi más nem illik, vagy a játékos saját fején is van. A frizuraablakban bármelyiket kiválaszthatod.
+- **Szemek:** A fotóhoz igazításkor mindkét szem ugyanolyan távol marad a középtől, azonos magasságban és mélységben, hogy a játékos ne kancsalítson a játékban. A korábbi arcokat készítsd el újra.

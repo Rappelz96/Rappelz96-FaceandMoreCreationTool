@@ -27,7 +27,7 @@ CHIN = 152
 TOP = 10
 
 
-RESHAPE_VERSION = 4       # part of the fit cache key: 2 = expression damping and total-movement cap
+RESHAPE_VERSION = 5       # part of the fit cache key: 2 = expression damping and total-movement cap
 DEPTH_MIX = 0.6          # share of Depth Anything in the landmark depth (rest: MediaPipe)
 
 # Expression: a wide smile or an open mouth pulls cheeks, nose wings and the jaw line of the
@@ -354,6 +354,39 @@ def _shape_model_constraints(head, points, moves, X, Y, anchors, debug=None):
             np.concatenate([front_move, shape_delta[extra], rest_y, np.zeros_like(anchors)]))
 
 
+EYE_FULL, EYE_NONE = 0.022, 0.045    # m from an eye's centre: moved evenly up to here, freely from there on
+EYE_HALF = 0.0305                    # m from the middle to an eye: typical for the game's own faces (measured on 190)
+EYE_APART = 0.5                      # share of a different eye distance that is taken over
+
+
+def calm_eyes(field, centres):
+    """The field with the eyes left on both sides at the same place.  The game draws the eyeballs itself; lids that
+    follow a slightly turned head in the photo make the player look cross-eyed."""
+    if len(centres) < 2:
+        return field
+    eyes = np.array([centres['right'], centres['left']], np.float64)
+    mirror = np.array([-1.0, 1.0, 1.0])
+
+    def even(points):
+        return (field(points) + field(points * mirror) * mirror) / 2
+
+    there = eyes + even(eyes)                                   # where the two eye openings would end up
+    half = EYE_HALF + EYE_APART * ((there[1, 0] - there[0, 0]) / 2 - EYE_HALF)
+    height, depth = there[:, 1].mean(), there[:, 2].mean()
+    wanted = np.array([[-half, height, depth], [half, height, depth]])
+
+    def calmed(points):
+        move = field(points)
+        distance = np.linalg.norm(points[:, None] - eyes[None], axis=2)
+        t = np.clip((EYE_NONE - distance) / (EYE_NONE - EYE_FULL), 0.0, 1.0)
+        weight = t * t * (3 - 2 * t)
+        move = move + weight.max(1)[:, None] * (even(points) - move)
+        # each eye region as a whole to its place; where both reach, they share
+        return move + (weight / np.maximum(weight.sum(1), 1.0)[:, None]) @ (wanted - there)
+
+    return calmed
+
+
 def apply_field(head, field):
     """Move every vertex, face bone, normal and tangent of all models of the head."""
     for mname in head.face.model_names():
@@ -388,6 +421,7 @@ def reshape_to_photo(head, photo, side_photos=(), debug=None, passes=3, **kw):
     """Fit the head's shape to the photo in place, in a few passes (each one
     measures again on the reshaped head, so large differences are reached
     without one big, rough step).  Returns the field of the last pass."""
+    from .eyeballs import lid_centres
     first = None
     skin0 = np.concatenate([p.pos for p in head.parts if p.material == 'fox_skin_mat']).copy()
     base_cap = kw.pop('cap', 0.025)
@@ -400,6 +434,7 @@ def reshape_to_photo(head, photo, side_photos=(), debug=None, passes=3, **kw):
         field = shape_field(head, photo, side_photos=side_photos, debug=dk, cap=cap, **kw)
         if first is None:
             first = dk
+        field = calm_eyes(field, lid_centres(head))
         apply_field(head, field)
         if dk.get('rigid_error_px', 0) < 0.6:
             break

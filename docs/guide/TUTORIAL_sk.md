@@ -233,3 +233,5 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Viac tvárí naraz:** Pri vytváraní viacerých tvárí vznikajú až 4 súčasne, ak stačí pamäť a procesor. Neplatí pre „najlepší z 8“, úsporu energie a projekty.
 - **Priečinok klubu:** Tvár s tímom (zadajte ID/názov tímu, „Použiť“) sa vytvorí do `výstup\<ID>_<názov>`, inak priamo do výstupu. Hotové tváre sa nepresúvajú.
 - **Obrázky tímu:** Po „Celý tím“ je v priečinku tímu `Screenshots` s obrázkom každého hráča a `squad_overview.png` so všetkými (vyžaduje vykreslenie výsledku).
+- **Výber účesu:** Chrániče hlavy a čelenky sa už nevyberajú automaticky; dredy a vrkôčiky len keď nič iné nesedí alebo ich má vlastná hlava hráča. V okne účesov si môžeš vybrať ktorýkoľvek.
+- **Oči:** Pri prispôsobení fotke zostávajú obe oči rovnako ďaleko od stredu, v rovnakej výške aj hĺbke, aby hráč v hre neškúlil. Skôr vytvorené tváre vytvor znova.

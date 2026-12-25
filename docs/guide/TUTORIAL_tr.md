@@ -233,3 +233,5 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Aynı anda birkaç yüz:** Birden çok yüz oluşturulurken bellek ve işlemci yeterliyse aynı anda en çok 4 tanesi yapılır. “8 içinden en iyi”, enerji tasarrufu ve projelerde geçerli değildir.
 - **Kulüp klasörü:** Takımı olan bir yüz (takım ID/adını girin, “Kullan”) `çıktı\<ID>_<ad>` klasörüne, aksi halde doğrudan çıktıya oluşturulur. Daha önce oluşturulanlar taşınmaz.
 - **Takım görselleri:** “Tüm takım” sonrasında takım klasöründe her oyuncu için bir görsel ve tümünü gösteren `squad_overview.png` içeren `Screenshots` bulunur (sonucun işlenmesi gerekir).
+- **Saç seçimi:** Kafa koruyucular ve saç bantları artık otomatik seçilmiyor; rasta ve örgüler yalnızca başka hiçbir şey uymadığında veya oyuncunun kendi kafasında varsa. Saç penceresinde istediğin modeli seçebilirsin.
+- **Gözler:** Kafa fotoğrafa uyarlanırken iki göz de ortadan aynı uzaklıkta, aynı yükseklik ve derinlikte kalır; böylece oyuncu oyunda şaşı görünmez. Daha önce yapılan yüzleri yeniden oluştur.

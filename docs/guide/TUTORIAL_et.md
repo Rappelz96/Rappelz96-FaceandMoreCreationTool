@@ -233,3 +233,5 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Mitu nägu korraga:** Mitme näo ehitamisel tehakse kuni 4 korraga, kui mälu ja protsessor lubavad. Mitte valikuga „parim 8-st“, energiasäästuga ega projektides.
 - **Klubi kaust:** Meeskonnaga nägu (sisestage meeskonna ID/nimi, „Kasuta“) ehitatakse kausta `väljund\<ID>_<nimi>`, muidu otse väljundisse. Juba ehitatuid ei teisaldata.
 - **Meeskonna pildid:** Pärast „Kogu meeskond“ on meeskonna kaustas `Screenshots` ühe pildiga iga mängija kohta ja `squad_overview.png` kõigiga (vajab tulemuse renderdamist).
+- **Soengu valik:** Peakaitset ja juuksepaela enam automaatselt ei valita; rastapatse ja patse ainult siis, kui miski muu ei sobi või mängija enda peal on need olemas. Soengute aknas saad valida ükskõik millise.
+- **Silmad:** Pea sobitamisel fotoga jäävad mõlemad silmad keskelt sama kaugele, samale kõrgusele ja sügavusele, et mängija mängus ei kõõrdaks. Tee varasemad näod uuesti.

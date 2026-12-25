@@ -233,3 +233,5 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Varias caras a la vez:** Al crear varias caras se hacen hasta 4 al mismo tiempo, si la memoria y el procesador lo permiten. No con «la mejor de 8», ahorro de energía ni en proyectos.
 - **Carpeta del club:** Una cara con equipo (introducir ID/nombre del equipo, «Usar») se crea en `salida\<ID>_<nombre>`; si no, directamente en la salida. Las ya creadas no se mueven.
 - **Imágenes del equipo:** Tras «Equipo completo», la carpeta del equipo tiene `Screenshots` con una imagen por jugador y `squad_overview.png` con todos (requiere renderizar el resultado).
+- **Elección del peinado:** Los protectores de cabeza y las cintas ya no se eligen automáticamente; las rastas y trenzas solo si nada más encaja o la propia cabeza del jugador las tiene. En la ventana de peinados puedes elegir cualquiera.
+- **Ojos:** Al adaptar la cabeza a la foto, ambos ojos quedan a la misma distancia del centro, a la misma altura y profundidad, para que el jugador no bizquee en el juego. Vuelve a crear las caras anteriores.

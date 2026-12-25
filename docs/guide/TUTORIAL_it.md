@@ -233,3 +233,5 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Più volti insieme:** Quando si creano più volti, ne vengono creati fino a 4 contemporaneamente se memoria e processore lo permettono. Non con «la migliore di 8», risparmio energetico o nei progetti.
 - **Cartella del club:** Un volto con squadra (inserire ID/nome squadra, «Usa») viene creato in `output\<ID>_<nome>`, altrimenti direttamente nell’output. Quelli già creati non vengono spostati.
 - **Immagini della squadra:** Dopo «Squadra completa», la cartella della squadra contiene `Screenshots` con un’immagine per giocatore e `squad_overview.png` con tutti (richiede il rendering del risultato).
+- **Scelta dell’acconciatura:** Caschetti protettivi e fasce non vengono più scelti automaticamente; dreadlock e treccine solo se non va bene altro o se li ha la testa del giocatore stesso. Nella finestra delle acconciature puoi scegliere qualsiasi.
+- **Occhi:** Adattando la testa alla foto, i due occhi restano alla stessa distanza dal centro, alla stessa altezza e profondità, così il giocatore non appare strabico nel gioco. Ricrea i volti fatti prima.

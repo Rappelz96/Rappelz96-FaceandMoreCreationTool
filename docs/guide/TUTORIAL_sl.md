@@ -233,3 +233,5 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Več obrazov hkrati:** Pri izdelavi več obrazov nastajajo do 4 hkrati, če zadoščata pomnilnik in procesor. Ne pri »najboljši od 8«, varčevanju z energijo ali v projektih.
 - **Mapa kluba:** Obraz z ekipo (vnesite ID/ime ekipe, »Uporabi«) se izdela v `izhod\<ID>_<ime>`, sicer neposredno v izhod. Že izdelani se ne premaknejo.
 - **Slike ekipe:** Po »Celotna ekipa« je v mapi ekipe `Screenshots` s sliko vsakega igralca in `squad_overview.png` z vsemi (potreben je izris rezultata).
+- **Izbira pričeske:** Ščitniki za glavo in trakovi se ne izbirajo več samodejno; dredi in kitke le, če nič drugega ne ustreza ali jih ima igralčeva lastna glava. V oknu pričesk lahko izbereš katero koli.
+- **Oči:** Pri prilagajanju fotografiji ostaneta očesi enako oddaljeni od sredine, na isti višini in globini, da igralec v igri ne škili. Prej narejene obraze naredi znova.

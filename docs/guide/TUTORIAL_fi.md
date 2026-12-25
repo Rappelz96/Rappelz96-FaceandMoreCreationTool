@@ -233,3 +233,5 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Useita kasvoja kerralla:** Kun rakennetaan useita kasvoja, jopa 4 valmistuu samanaikaisesti, jos muisti ja suoritin riittävät. Ei toiminnossa ”paras 8:sta”, virransäästössä eikä projekteissa.
 - **Seuran kansio:** Kasvot, joilla on joukkue (anna joukkueen ID/nimi, ”Käytä”), rakennetaan kansioon `tuloste\<ID>_<nimi>`, muuten suoraan tulostekansioon. Jo rakennettuja ei siirretä.
 - **Joukkueen kuvat:** ”Koko joukkue” jälkeen joukkueen kansiossa on `Screenshots`, jossa kuva jokaisesta pelaajasta ja `squad_overview.png` kaikista (vaatii tuloksen renderöinnin).
+- **Kampauksen valinta:** Päänsuojia ja hiuspantoja ei enää valita automaattisesti; rastat ja letit vain, jos mikään muu ei sovi tai pelaajan omassa päässä on ne. Kampausikkunassa voit valita minkä tahansa.
+- **Silmät:** Kun pää sovitetaan kuvaan, molemmat silmät pysyvät yhtä kaukana keskeltä, samalla korkeudella ja syvyydellä, jottei pelaaja näytä kierosilmäiseltä pelissä. Luo aiemmat kasvot uudelleen.

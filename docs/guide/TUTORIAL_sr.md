@@ -233,3 +233,5 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Више лица одједном:** При изради више лица до 4 настају истовремено ако меморија и процесор то дозвољавају. Не уз „најбоља од 8“, уштеду енергије ни у пројектима.
 - **Фасцикла клуба:** Лице са тимом (унесите ID/назив тима, „Koristi“) прави се у `излаз\<ID>_<назив>`, иначе директно у излаз. Већ направљена се не премештају.
 - **Слике тима:** После „Цео тим“ фасцикла тима садржи `Screenshots` са по једном сликом по играчу и `squad_overview.png` са свима (потребно је приказивање резултата).
+- **Izbor frizure:** Štitnici za glavu i trake više se ne biraju automatski; dredovi i pletenice samo ako ništa drugo ne odgovara ili ih ima sopstvena glava igrača. U prozoru frizura možeš da izabereš bilo koju.
+- **Oči:** Pri prilagođavanju fotografiji oba oka ostaju jednako udaljena od sredine, na istoj visini i dubini, da igrač u igri ne škilji. Ranije napravljena lica napravi ponovo.

@@ -233,3 +233,5 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Flera ansikten samtidigt:** När flera ansikten byggs görs upp till 4 samtidigt om minne och processor räcker. Inte med ”bästa av 8”, energisparläge eller i projekt.
 - **Klubbmapp:** Ett ansikte med lag (ange lag-ID/namn, ”Använd”) byggs i `utdata\<ID>_<namn>`, annars direkt i utdatamappen. Redan byggda flyttas inte.
 - **Lagbilder:** Efter ”Hela laget” har lagets mapp `Screenshots` med en bild per spelare och `squad_overview.png` med alla (kräver rendering av resultatet).
+- **Val av frisyr:** Huvudskydd och hårband väljs inte längre automatiskt; dreadlocks och flätor bara när inget annat passar eller spelarens eget huvud har dem. I frisyrfönstret kan du välja vilken som helst.
+- **Ögon:** När huvudet anpassas till fotot hålls båda ögonen lika långt från mitten, i samma höjd och djup, så att spelaren inte skelar i spelet. Bygg om tidigare ansikten.

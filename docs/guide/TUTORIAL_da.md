@@ -233,3 +233,5 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Flere ansigter på én gang:** Når flere ansigter bygges, laves op til 4 samtidig, hvis hukommelse og processor rækker. Ikke med „bedste af 8“, strømbesparelse eller i projekter.
 - **Klubmappe:** Et ansigt med hold (indtast hold-ID/navn, „Brug“) bygges i `output\<ID>_<navn>`, ellers direkte i outputmappen. Allerede byggede flyttes ikke.
 - **Holdbilleder:** Efter „Hele holdet“ har holdets mappe `Screenshots` med et billede pr. spiller og `squad_overview.png` med alle (kræver rendering af resultatet).
+- **Valg af frisure:** Hovedbeskyttelse og hårbånd vælges ikke længere automatisk; dreadlocks og fletninger kun, når intet andet passer, eller spillerens eget hoved har dem. I frisurevinduet kan du stadig vælge enhver frisure.
+- **Øjne:** Når hovedet tilpasses fotoet, holdes begge øjne lige langt fra midten, i samme højde og dybde, så spilleren ikke skeler i spillet. Byg tidligere ansigter igen.

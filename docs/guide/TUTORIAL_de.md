@@ -311,3 +311,5 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Danach herunterfahren:** Häkchen neben „Anhalten“. Nach dem Bauen fährt der PC nach 60 Sekunden Bedenkzeit herunter; „Nicht herunterfahren“ bricht ab. Nach „Anhalten“ bleibt der PC an. Das Häkchen ist bei jedem Programmstart aus.
 - **Vereinsordner:** Hat ein Face ein Team (Team-ID/Teamname eintragen, „Übernehmen“), wird es in `Ausgabe\<Team-ID>_<Teamname>` gebaut, sonst direkt in die Ausgabe. Bereits gebaute Faces werden nicht verschoben.
 - **Bilder zum Team:** Nach „Gesamtes Team“ liegt im Ordner des Teams `Screenshots` mit einem Bild je Spieler und `squad_overview.png` mit allen Spielern (braucht „Ergebnis rendern“).
+- **Frisurenwahl:** Kopfschutz und Haarbänder werden nicht mehr automatisch gewählt; Dreadlocks, Twists und Zöpfe nur, wenn nichts anderes passt oder der eigene Kopf des Spielers sie hat. Im Frisuren-Fenster kannst du jede Frisur selbst wählen.
+- **Augen:** Beim Anpassen an das Foto bleiben beide Augen gleich weit von der Mitte, gleich hoch und gleich tief, damit die Figur im Spiel nicht schielt. Bereits gebaute Faces dafür neu erstellen.

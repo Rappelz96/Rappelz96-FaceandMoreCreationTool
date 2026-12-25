@@ -233,3 +233,5 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Više lica odjednom:** Pri izradi više lica do 4 nastaju istodobno ako memorija i procesor to dopuštaju. Ne uz „najbolja od 8”, štednju energije ni u projektima.
 - **Mapa kluba:** Lice s momčadi (unesite ID/naziv momčadi, „Koristi”) izrađuje se u `izlaz\<ID>_<naziv>`, inače izravno u izlaz. Već izrađena lica ne premještaju se.
 - **Slike momčadi:** Nakon „Cijela momčad” mapa momčadi sadrži `Screenshots` s po jednom slikom po igraču i `squad_overview.png` sa svima (potreban je prikaz rezultata).
+- **Izbor frizure:** Štitnici za glavu i trake više se ne biraju automatski; dredi i pletenice samo ako ništa drugo ne odgovara ili ih ima vlastita glava igrača. U prozoru frizura možeš odabrati bilo koju.
+- **Oči:** Pri prilagodbi fotografiji oba oka ostaju jednako udaljena od sredine, na istoj visini i dubini, da igrač u igri ne škilji. Ranije izrađena lica izradi ponovno.
