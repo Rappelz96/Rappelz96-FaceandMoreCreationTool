@@ -238,4 +238,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Informe de calidad:** En «Exportar», «Informe de calidad» revisa las caras seleccionadas (si no, todas): archivos, texturas, minicaras, diferencias con la foto, equipos y destino. Solo cambia lo que tú pulses.
 - **¿Qué debe quedar en la carpeta del equipo?** Al iniciar «Equipo completo» eliges qué queda en la carpeta además de las carpetas de jugadores y «Screenshots». Solo se borra tras crear todo con éxito.
 - El «Informe de calidad» también revisa mallas y ojos, marca ojos y pelo en 3D y corrige los ojos con copia. Antes de exportar se muestran de nuevo los errores.
-- Barba de otro donante (ID, vacío = ninguna) („Elegir barba por imagen“)
+- Barba de otro donante (ID, vacío = ninguna) („Elegir barba por imagen“) Bigote · Perilla · Barba completa: „Buscar en todo“.

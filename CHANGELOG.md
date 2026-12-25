@@ -1,3 +1,8 @@
+# v0.104.0 — 2026-12-26
+
+## New Features
+- Beard picker: moustache, chin beard and full beard from the whole face stock, which is searched once.
+
 # v0.103.0 — 2026-12-26
 
 ## New Features

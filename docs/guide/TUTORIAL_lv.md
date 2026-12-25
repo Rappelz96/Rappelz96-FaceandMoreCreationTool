@@ -238,4 +238,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Kvalitātes atskaite:** Sadaļā „Eksports“ „Kvalitātes atskaite“ pārbauda atlasītās (citādi visas) sejas: failus, tekstūras, minisejas, atšķirības no foto, komandas un eksporta mērķi. Mainās tikai tas, uz kā noklikšķināt.
 - **Kam jāpaliek komandas mapē?** Palaižot „Visa komanda“, izvēlaties, kas paliek mapē bez spēlētāju mapēm un „Screenshots“. Dzēš tikai pēc pilnībā veiksmīgas izveides.
 - „Kvalitātes atskaite“ pārbauda arī tīklus un acis, 3D apvelk acis un matus un labo acis ar kopiju. Pirms eksporta kļūdas parāda vēlreiz.
-- Bārda no cita donora (ID, tukšs = nav) („Izvēlēties bārdu pēc attēla“)
+- Bārda no cita donora (ID, tukšs = nav) („Izvēlēties bārdu pēc attēla“) Ūsas · Kazbārdiņa · Pilna bārda: „Meklēt visā“.

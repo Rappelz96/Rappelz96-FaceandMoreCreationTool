@@ -238,4 +238,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Kalite raporu:** “Dışa aktar” sayfasında “Kalite raporu” seçili (yoksa tüm) yüzleri kontrol eder: dosyalar, dokular, mini yüzler, fotoğraftan sapmalar, takımlar ve hedef. Yalnızca tıkladığınız değişir.
 - **Takım klasöründe ne kalsın?** “Tüm takım” başlatılırken oyuncu klasörleri ve “Screenshots” dışında klasörde ne kalacağını seçersiniz. Silme yalnızca tamamen başarılı oluşturmadan sonra yapılır.
 - “Kalite raporu” ağları ve gözleri de denetler, 3D'de gözleri ve saçı işaretler ve gözleri yedekle düzeltir. Dışa aktarmadan önce hatalar yeniden gösterilir.
-- Başka vericiden sakal (ID, boş = yok) („Sakalı resimden seç“)
+- Başka vericiden sakal (ID, boş = yok) („Sakalı resimden seç“) Bıyık · Çene sakalı · Tam sakal: „Tümünde ara“.

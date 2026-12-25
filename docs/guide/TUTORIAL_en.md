@@ -316,4 +316,4 @@ Please report feedback and bugs as an issue on GitHub.
 - **Quality report:** On "Export", "Quality report" checks the selected (otherwise all) faces: files, textures, minifaces, differences from the photo, teams and export target. Only what you click is changed.
 - **What should stay in the team folder?** When starting "Whole team" you choose what stays in the team folder besides the player folders and "Screenshots". Files are deleted only after a fully successful build.
 - The "Quality report" also checks meshes and eyeballs, rings eyes and hair in 3D and can correct the eyes with a backup. Errors are shown again before exporting.
-- **Beard from a second donor:** In the rebuild window enter an ID at "Beard from another donor". The hairstyle stays, only the beard comes from that donor. („Pick a beard by picture“)
+- **Beard from a second donor:** In the rebuild window enter an ID at "Beard from another donor". The hairstyle stays, only the beard comes from that donor. („Pick a beard by picture“) Moustache · Chin beard · Full beard: „Search the whole stock“.

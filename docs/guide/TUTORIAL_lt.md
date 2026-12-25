@@ -238,4 +238,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Kokybės ataskaita:** Skiltyje „Eksportas“ „Kokybės ataskaita“ tikrina pažymėtus (kitaip visus) veidus: failus, tekstūras, miniveidus, neatitikimus nuotraukai, komandas ir eksporto vietą. Keičiama tik tai, ką spustelite.
 - **Kas turi likti komandos aplanke?** Paleisdami „Visa komanda“ pasirenkate, kas lieka aplanke be žaidėjų aplankų ir „Screenshots“. Trinama tik po visiškai sėkmingo sukūrimo.
 - „Kokybės ataskaita“ tikrina ir tinklus bei akis, 3D apibraukia akis ir plaukus ir pataiso akis su kopija. Prieš eksportą klaidos parodomos dar kartą.
-- Barzda iš kito donoro (ID, tuščia = nėra) („Pasirinkti barzdą pagal paveikslą“)
+- Barzda iš kito donoro (ID, tuščia = nėra) („Pasirinkti barzdą pagal paveikslą“) Ūsai · Barzdelė · Pilna barzda: „Ieškoti visur“.

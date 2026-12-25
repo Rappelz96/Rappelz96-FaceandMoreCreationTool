@@ -238,4 +238,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Raport jakości:** W „Eksporcie” „Raport jakości” sprawdza zaznaczone (inaczej wszystkie) twarze: pliki, tekstury, minitwarze, różnice względem zdjęcia, drużyny i cel eksportu. Zmienia się tylko to, co klikniesz.
 - **Co ma zostać w folderze drużyny?** Uruchamiając „Całą drużynę”, wybierasz, co zostaje w folderze oprócz folderów zawodników i „Screenshots”. Usuwanie następuje tylko po w pełni udanym utworzeniu.
 - „Raport jakości” sprawdza też siatki i oczy, zaznacza oczy i włosy w 3D oraz poprawia oczy z kopią. Przed eksportem błędy są pokazywane ponownie.
-- Broda od innego dawcy (ID, puste = brak) („Wybierz brodę z obrazka“)
+- Broda od innego dawcy (ID, puste = brak) („Wybierz brodę z obrazka“) Wąsy · Bródka · Pełna broda: „Przeszukaj wszystko“.

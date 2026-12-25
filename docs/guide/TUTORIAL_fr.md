@@ -238,4 +238,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Rapport qualité:** Sur « Export », « Rapport qualité » vérifie les visages sélectionnés (sinon tous) : fichiers, textures, mini-visages, écarts avec la photo, équipes et destination. Seul ce que vous cliquez est modifié.
 - **Que doit-il rester dans le dossier de l’équipe ?** Au lancement de « Équipe complète », vous choisissez ce qui reste dans le dossier en plus des dossiers des joueurs et de « Screenshots ». La suppression n’a lieu qu’après une création entièrement réussie.
 - Le « Rapport qualité » vérifie aussi les maillages et les yeux, entoure yeux et cheveux en 3D et corrige les yeux avec copie. Les erreurs sont rappelées avant l’export.
-- Barbe d'un autre donneur (ID, vide = aucune) („Choisir la barbe en image“)
+- Barbe d'un autre donneur (ID, vide = aucune) („Choisir la barbe en image“) Moustache · Bouc · Barbe complète: „Chercher dans tout“.

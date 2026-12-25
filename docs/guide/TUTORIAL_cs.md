@@ -238,4 +238,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Zpráva o kvalitě:** V části „Export“ zkontroluje „Zpráva o kvalitě“ vybrané (jinak všechny) obličeje: soubory, textury, miniobličeje, rozdíly oproti fotce, týmy a cíl exportu. Mění se jen to, na co kliknete.
 - **Co má zůstat ve složce týmu?** Při spuštění „Celý tým“ vybereš, co ve složce zůstane kromě složek hráčů a „Screenshots“. Maže se jen po zcela úspěšném vytvoření.
 - „Zpráva o kvalitě“ kontroluje i sítě a oční bulvy, ve 3D označí oči a vlasy a umí oči opravit se zálohou. Před exportem se chyby ukážou znovu.
-- Vousy od jiného dárce (ID, prázdné = žádné) („Vybrat vousy podle obrázku“)
+- Vousy od jiného dárce (ID, prázdné = žádné) („Vybrat vousy podle obrázku“) Knír · Bradka · Plnovous: „Prohledat vše“.

@@ -238,4 +238,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Relatório de qualidade:** Em «Exportar», o «Relatório de qualidade» verifica os rostos selecionados (ou todos): ficheiros, texturas, minifaces, diferenças para a foto, equipas e destino. Só muda o que clicar.
 - **O que deve ficar na pasta da equipa?** Ao iniciar «Equipa completa» escolhe o que fica na pasta além das pastas dos jogadores e de «Screenshots». Só se apaga após uma criação totalmente bem-sucedida.
 - O «Relatório de qualidade» também verifica malhas e olhos, assinala olhos e cabelo em 3D e corrige os olhos com cópia. Antes de exportar os erros voltam a ser mostrados.
-- Barba de outro doador (ID, vazio = nenhuma) („Escolher a barba por imagem“)
+- Barba de outro doador (ID, vazio = nenhuma) („Escolher a barba por imagem“) Bigode · Pera · Barba cheia: „Procurar em tudo“.

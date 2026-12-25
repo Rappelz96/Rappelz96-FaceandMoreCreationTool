@@ -316,4 +316,4 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Qualitätsbericht:** Unter „Export“ prüft „Qualitätsbericht“ die ausgewählten (sonst alle) Faces: Dateien, Texturen, Minifaces, Abweichungen vom Foto, Teams und Export-Ziel. Geändert wird nur, was du selbst anklickst.
 - **Was soll im Teamordner bleiben?** Beim Start von „Ganzes Team“ wählst du, was außer den Spieler-Ordnern und „Screenshots“ im Teamordner bleibt. Gelöscht wird nur nach vollständig erfolgreichem Bau.
 - Der „Qualitätsbericht“ prüft auch Meshes und Augäpfel, markiert Augen und Haare in 3D und kann die Augen mit Sicherung korrigieren. Vor dem Export werden Fehler erneut gezeigt.
-- **Bart von zweitem Spender:** Im Fenster zum Neubauen trägst du bei „Bart von anderem Spender“ eine ID ein. Die Frisur bleibt, nur der Bart kommt von diesem Spender. („Bart per Bild wählen“)
+- **Bart von zweitem Spender:** Im Fenster zum Neubauen trägst du bei „Bart von anderem Spender“ eine ID ein. Die Frisur bleibt, nur der Bart kommt von diesem Spender. („Bart per Bild wählen“) Schnurrbart · Kinnbart · Vollbart: „Ganzen Bestand durchsuchen“.

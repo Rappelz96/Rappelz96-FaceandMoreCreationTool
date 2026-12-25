@@ -238,4 +238,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Kwaliteitsrapport:** Op ‘Exporteren’ controleert ‘Kwaliteitsrapport’ de geselecteerde (anders alle) gezichten: bestanden, texturen, minifaces, afwijkingen van de foto, teams en exportdoel. Alleen wat jij aanklikt verandert.
 - **Wat moet in de teammap blijven?** Bij het starten van ‘Heel team’ kies je wat naast de spelersmappen en ‘Screenshots’ in de map blijft. Verwijderd wordt alleen na een volledig geslaagde bouw.
 - Het ‘Kwaliteitsrapport’ controleert ook meshes en ogen, omcirkelt ogen en haar in 3D en corrigeert ogen met back-up. Voor het exporteren worden fouten opnieuw getoond.
-- Baard van een andere donor (ID, leeg = geen) („Baard op beeld kiezen“)
+- Baard van een andere donor (ID, leeg = geen) („Baard op beeld kiezen“) Snor · Kinbaard · Volle baard: „Alles doorzoeken“.

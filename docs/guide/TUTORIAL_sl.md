@@ -238,4 +238,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Poročilo o kakovosti:** Na strani »Izvoz« »Poročilo o kakovosti« preveri izbrane (sicer vse) obraze: datoteke, teksture, miniobraze, odstopanja od fotografije, ekipe in cilj izvoza. Spremeni se le, kar kliknete.
 - **Kaj naj ostane v mapi ekipe?** Ob zagonu »Cela ekipa« izberete, kaj ostane v mapi poleg map igralcev in »Screenshots«. Briše se le po povsem uspešni izdelavi.
 - »Poročilo o kakovosti« preveri tudi mreže in oči, v 3D obkroži oči in lase ter popravi oči s kopijo. Pred izvozom se napake znova pokažejo.
-- Brada drugega darovalca (ID, prazno = brez) („Izberi brado po sliki“)
+- Brada drugega darovalca (ID, prazno = brez) („Izberi brado po sliki“) Brki · Kozja bradica · Polna brada: „Preišči vse“.

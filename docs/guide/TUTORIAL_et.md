@@ -238,4 +238,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Kvaliteediaruanne:** Jaotises „Eksport“ kontrollib „Kvaliteediaruanne“ valitud (muidu kõiki) nägusid: faile, tekstuure, mininägusid, erinevusi fotost, meeskondi ja ekspordi sihtkohta. Muutub ainult see, millele klõpsad.
 - **Mis peab meeskonna kausta jääma?** „Terve meeskond“ käivitamisel valid, mis jääb kausta lisaks mängijate kaustadele ja „Screenshots“-ile. Kustutatakse ainult täiesti eduka loomise järel.
 - „Kvaliteediaruanne“ kontrollib ka võrke ja silmi, märgib 3D-s silmad ja juuksed ning parandab silmad varukoopiaga. Enne eksporti näidatakse vigu uuesti.
-- Habe teiselt doonorilt (ID, tühi = puudub) („Vali habe pildi järgi“)
+- Habe teiselt doonorilt (ID, tühi = puudub) („Vali habe pildi järgi“) Vuntsid · Lõuahabe · Täishabe: „Otsi kõigist“.

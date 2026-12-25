@@ -3,13 +3,16 @@
 The beard cards of the second donor are fitted to the head like a hairstyle, everything else of that donor is left
 out, and they are appended to the hair model in use (only records of known kinds are copied).  Their textures get
 their own names, so hair and beard can come from two donors."""
+import json
 import os
 import shutil
 
+import numpy as np
+
 from pesfmt.face import FaceFpk
 
-from .hair import (FACE_MODEL, HAIR_MODEL, HairError, beard_triangles, ear_points, texture_stems, transplant_hair,
-                   trim_beard)
+from .hair import (FACE_MODEL, HAIR_MODEL, MOUSTACHE_HALF, HairError, beard_triangles, ear_points, model_skin_uvs,
+                   mouth_point, skin_pairing, texture_stems, transplant_hair, trim_beard)
 from .hair_eyes import _string, append_meshes
 
 PREFIX = 'beard_'
@@ -18,16 +21,116 @@ PREFIX = 'beard_'
 MINIMUM = 40     # fewer triangles are a few stray strands, not a beard
 
 
-def beard_size(donor_dir, ref_uv):
-    """Triangles of the donor's hair model that belong to a beard (0 without one or when it cannot be read)."""
+def beard_areas(donor_dir, ref_uv):
+    """[moustache, chin, cheeks]: beard triangles of the donor's hair model per area."""
+    fpk = FaceFpk.read(os.path.join(donor_dir, '#Win', 'face.fpk'))
+    areas = [0, 0, 0]
+    if HAIR_MODEL not in fpk.model_names():
+        return areas
+    model, face = fpk.model(HAIR_MODEL), fpk.model(FACE_MODEL)
+    left, right, skin = ear_points(face, model, ref_uv)
+    mouth = mouth_point(face, model, ref_uv)
+    for i, mesh in enumerate(model.meshes):
+        if 'hair' not in model.material_of(i)['name'].lower():
+            continue
+        beard = beard_triangles(mesh, skin, left, right, refine=True)
+        if beard.any():
+            c = mesh.positions().astype(np.float64)[mesh.triangles.astype(np.int64)].mean(1)[beard]
+            middle, above = np.abs(c[:, 0] - mouth[0]) < MOUSTACHE_HALF, c[:, 1] > mouth[1]
+            areas[0] += int((middle & above).sum())
+            areas[1] += int((middle & ~above).sum())
+            areas[2] += int((~middle & ~above).sum())
+    return areas
+
+
+def skin_layout(head_dir):
+    """Skin UVs of a head, to test donors against."""
+    fpk = FaceFpk.read(os.path.join(head_dir, '#Win', 'face.fpk'))
+    return np.concatenate([model_skin_uvs(fpk.model(m)) for m in (FACE_MODEL, HAIR_MODEL)])
+
+
+def fits(donor_dir, layout):
+    """Can this donor be put on a head with that skin layout?  Heads of another layout cannot."""
     try:
         fpk = FaceFpk.read(os.path.join(donor_dir, '#Win', 'face.fpk'))
-        model, face = fpk.model(HAIR_MODEL), fpk.model(FACE_MODEL)
-        left, right, skin = ear_points(face, model, ref_uv)
-        return sum(int(beard_triangles(mesh, skin, left, right, refine=True).sum())
-                   for i, mesh in enumerate(model.meshes) if 'hair' in model.material_of(i)['name'].lower())
+        return skin_pairing(model_skin_uvs(fpk.model(FACE_MODEL)), model_skin_uvs(fpk.model(HAIR_MODEL)),
+                            layout) is not None
+    except Exception:                                                  # noqa: BLE001 (unreadable: does not fit)
+        return False
+
+
+def beard_size(donor_dir, ref_uv):
+    """Beard triangles of the donor (0 without a beard or when it cannot be read)."""
+    try:
+        return sum(beard_areas(donor_dir, ref_uv))
     except Exception:                                                  # noqa: BLE001 (donor unreadable: no beard)
         return 0
+
+
+KINDS = {'moustache': lambda m, c, s: m >= MINIMUM and s < MINIMUM,          # with or without a chin beard
+         'chin': lambda m, c, s: c >= MINIMUM and m < MINIMUM and s < MINIMUM,
+         'full': lambda m, c, s: s >= MINIMUM and c >= MINIMUM}
+INDEX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'cache', 'beard_scan.json')
+
+
+def load_index(path=INDEX):
+    """{head folder: areas, or a text when it cannot be read}."""
+    try:
+        with open(path, encoding='utf-8') as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_index(data, path=INDEX):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + '.tmp', 'w', encoding='utf-8') as handle:
+        json.dump(data, handle)
+    os.replace(path + '.tmp', path)
+
+
+def head_folders(roots):
+    """Every head folder below the face folders."""
+    for root in roots:
+        for folder, dirs, _ in os.walk(root):
+            if any(d.lower() == '#win' for d in dirs):
+                dirs[:] = []
+                if os.path.isfile(os.path.join(folder, '#Win', 'face.fpk')):
+                    yield os.path.abspath(folder)
+
+
+def update_index(roots, ref_uv, path=INDEX, progress=lambda *_: None, cancelled=lambda: False):
+    """Read the heads that are not in the index yet (saved every 250, so an interrupted search goes on later)."""
+    data = load_index(path)
+    known = {os.path.normcase(f) for f in data}
+    todo = [f for f in head_folders(roots) if os.path.normcase(f) not in known]
+    for number, folder in enumerate(todo, 1):
+        if cancelled():
+            break
+        try:
+            data[folder] = beard_areas(folder, ref_uv)
+        except Exception as error:                                     # noqa: BLE001 (remembered, not read again)
+            data[folder] = str(error)[:80]
+        if number % 250 == 0:
+            save_index(data, path)
+            progress(number, len(todo))
+    if todo:
+        save_index(data, path)
+    return data
+
+
+def select(data, kind, roots):
+    """[(player ID, folders)] with that kind of beard inside the face folders, once per ID, usual sizes first
+    (the very large ones are often long hair that hangs down)."""
+    inside = tuple(os.path.normcase(os.path.abspath(r)).rstrip(os.sep) + os.sep for r in roots)
+    found = {}
+    for folder, areas in data.items():
+        if isinstance(areas, list) and KINDS[kind](*areas) and os.path.normcase(folder).startswith(inside):
+            found.setdefault(os.path.basename(folder), (sum(areas), []))[1].append(folder)
+    sizes = sorted(size for size, _ in found.values())
+    usual = sizes[len(sizes) // 2] if sizes else 0
+    return [(pid, folders) for pid, (_, folders) in sorted(found.items(), key=lambda i: (abs(i[1][0] - usual), i[0]))]
 
 
 def add_beard(head, donor_dir, ref_uv, work):

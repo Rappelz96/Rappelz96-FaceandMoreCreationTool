@@ -1,39 +1,55 @@
-"""Pick the second beard donor by picture: the donors that carry a beard of their own, as small front views."""
+"""Pick the second beard donor by picture: the donors that carry a beard of their own, as small front views.
+
+"Suggestions" looks through the hair suggestions; moustache, chin beard and full beard come from the whole face stock,
+which is searched once (only new heads are read later)."""
 import threading
 import tkinter as tk
 from tkinter import ttk
 
-SHOWN = 30          # pictures at most
-LOOKED_AT = 400     # donors read at most
+SHOWN = 30          # pictures per page
+LOOKED_AT = 400     # suggestions read at most
 COLUMNS = 5
 SIZE = 320          # render size; the middle with chin and cheeks is shown
+KINDS = ('suggested', 'moustache', 'chin', 'full')
 
 
 class BeardPicker:
-    def __init__(self, app, parent, donors, folder_of, reference, chosen):
-        """donors: IDs in the order to look at them; folder_of(id) -> head folder or None; reference: a head folder
-        the landmarks are taken from; chosen(id) is called with the pick ('' for no second beard)."""
-        self.app, self.chosen, self.found, self.stopped = app, chosen, 0, False
+    def __init__(self, app, parent, donors, folder_of, reference, chosen, roots=()):
+        """donors: suggested IDs in order; folder_of(id) -> head folder or None; reference: a head folder the
+        landmarks are taken from; chosen(id) is called with the pick ('' for no second beard); roots: face folders."""
+        self.app, self.chosen, self.roots, self.reference = app, chosen, list(roots), reference
+        self.donors, self.folder_of = list(donors)[:LOOKED_AT], folder_of
+        self.found, self.job, self.stopped, self.scanning, self.rest = 0, 0, False, False, []
         t = app.t
         self.win = win = tk.Toplevel(parent)
         win.title(t('beard_pick'))
         win.transient(parent)
-        self.status = ttk.Label(win, text=t('pv_wait'), padding=6)
+        top = ttk.Frame(win, padding=(6, 6, 6, 0))
+        top.pack(fill='x')
+        self.kind = tk.StringVar(value=KINDS[0])
+        for kind in KINDS:
+            ttk.Radiobutton(top, text=t('beard_kind_' + kind), variable=self.kind, value=kind,
+                            command=self.show).pack(side='left', padx=(0, 10))
+        self.scan_button = ttk.Button(top, text=t('beard_search'), command=self.search)
+        self.scan_button.pack(side='right')
+        self.status = ttk.Label(win, padding=6)
         self.status.pack(anchor='w')
-        canvas = tk.Canvas(win, width=COLUMNS * 174, height=520, highlightthickness=0)
+        self.canvas = canvas = tk.Canvas(win, width=COLUMNS * 174, height=520, highlightthickness=0)
         bar = ttk.Scrollbar(win, orient='vertical', command=canvas.yview)
         self.grid = ttk.Frame(canvas)
         canvas.create_window(0, 0, window=self.grid, anchor='nw')
         self.grid.bind('<Configure>', lambda _: canvas.configure(scrollregion=canvas.bbox('all')))
         canvas.configure(yscrollcommand=bar.set)
         win.bind('<MouseWheel>', lambda e: canvas.yview_scroll(-e.delta // 120, 'units'))
-        ttk.Button(win, text=t('beard_pick_clear'), command=lambda: self.pick('')).pack(side='bottom', anchor='w',
-                                                                                       padx=6, pady=6)
+        bottom = ttk.Frame(win, padding=6)
+        bottom.pack(side='bottom', fill='x')
+        ttk.Button(bottom, text=t('beard_pick_clear'), command=lambda: self.pick('')).pack(side='left')
+        self.more = ttk.Button(bottom, text=t('beard_more'), command=self.page)
+        self.more.pack(side='right')
         bar.pack(side='right', fill='y')
         canvas.pack(side='left', fill='both', expand=True)
         win.bind('<Destroy>', self.close)
-        threading.Thread(target=self.scan, args=(list(donors)[:LOOKED_AT], folder_of, reference),
-                         daemon=True).start()
+        self.show()
 
     def close(self, event):
         if event.widget is self.win:
@@ -43,43 +59,110 @@ class BeardPicker:
         self.chosen(donor)
         self.win.destroy()
 
-    def scan(self, donors, folder_of, reference):
+    def alive(self, job):
+        return not self.stopped and job == self.job and self.win.winfo_exists()
+
+    def show(self):
+        """Start the chosen list from the top."""
+        self.job += 1
+        self.found = 0
+        for child in self.grid.winfo_children():
+            child.destroy()
+        self.canvas.yview_moveto(0)
+        kind = self.kind.get()
+        self.scan_button.state(['disabled' if self.scanning or kind == 'suggested' or not self.roots else '!disabled'])
+        if kind == 'suggested':
+            self.rest = [(donor, None) for donor in self.donors]
+        else:
+            from faceforge.hair_beard import load_index, select
+            self.rest = select(load_index(), kind, self.roots)
+        if not self.rest and kind != 'suggested':
+            self.more.state(['disabled'])
+            self.status.configure(text=self.app.t('beard_need_search'))
+            return
+        self.page()
+
+    def page(self):
+        self.more.state(['disabled'])
+        if not self.scanning:
+            self.status.configure(text=self.app.t('pv_wait'))
+        threading.Thread(target=self.render, args=(self.job, self.kind.get() == 'suggested'), daemon=True).start()
+
+    def render(self, job, check):
         try:
-            from faceforge.hair_beard import MINIMUM, beard_size
-            from faceforge.hairmatch import reference_uvs
+            from faceforge.hair_beard import MINIMUM, beard_size, fits, skin_layout
             from faceforge.head import Head
-            ref_uv = reference_uvs(reference)
-            found = 0
-            for donor in donors:
-                if self.stopped or found >= SHOWN:
-                    break
-                folder = folder_of(donor)
-                if folder is None or beard_size(folder, ref_uv) < MINIMUM:
+            layout = skin_layout(self.reference)
+            if check:
+                from faceforge.hairmatch import reference_uvs
+                ref_uv = reference_uvs(self.reference)
+            shown = 0
+            while self.rest and shown < SHOWN and job == self.job and not self.stopped:
+                donor, folders = self.rest.pop(0)
+                folders = folders or [f for f in [self.folder_of(donor)] if f]
+                folder = next((f for f in folders if fits(f, layout)), None)      # other layouts cannot be used
+                if folder is None or check and beard_size(folder, ref_uv) < MINIMUM:
                     continue
                 try:
                     image = Head(folder).render(SIZE, hair_layers=6)['image']
                 except Exception:                                      # noqa: BLE001 (no picture: skip the donor)
                     continue
-                found += 1
-                self.app.q.put(('call', lambda d=donor, i=image: self.add(d, i)))
+                shown += 1
+                self.app.q.put(('call', lambda d=donor, f=folder, i=image: self.add(job, d, f, i)))
         except Exception as error:                                     # noqa: BLE001 (shown in the window)
-            self.app.q.put(('call', lambda text=str(error): self.done(text)))
+            self.app.q.put(('call', lambda text=str(error): self.done(job, text)))
         else:
-            self.app.q.put(('call', lambda: self.done()))
+            self.app.q.put(('call', lambda: self.done(job)))
 
-    def add(self, donor, image):
-        if self.stopped or not self.win.winfo_exists():
+    def add(self, job, donor, folder, image):
+        if not self.alive(job):
             return
         from PIL import Image, ImageTk
         picture = Image.fromarray(image).crop((SIZE // 4, SIZE // 4, SIZE * 3 // 4, SIZE * 3 // 4))
         photo = ImageTk.PhotoImage(picture.resize((160, 160), Image.LANCZOS))
-        button = ttk.Button(self.grid, image=photo, text=donor, compound='top', command=lambda: self.pick(donor))
+        # a head from the whole stock is passed on as its folder: its ID alone may name another pack's head
+        value = donor if self.kind.get() == 'suggested' else folder
+        button = ttk.Button(self.grid, image=photo, text=donor, compound='top', command=lambda: self.pick(value))
         button.image = photo
         button.grid(row=self.found // COLUMNS, column=self.found % COLUMNS, padx=2, pady=2)
         self.found += 1
 
-    def done(self, error=None):
-        if self.stopped or not self.win.winfo_exists():
+    def done(self, job, error=None):
+        if not self.alive(job):
             return
         t = self.app.t
-        self.status.configure(text=error or (t('beard_pick_hint') if self.found else t('beard_pick_none')))
+        self.more.state(['!disabled' if self.rest else 'disabled'])
+        if not self.scanning:
+            self.status.configure(text=error or t('beard_pick_hint' if self.found else 'beard_pick_none'))
+
+    def search(self):
+        """Read the heads of the face folders that are not known yet."""
+        self.scanning = True
+        self.scan_button.state(['disabled'])
+        self.status.configure(text=self.app.t('pv_wait'))
+        threading.Thread(target=self.index, daemon=True).start()
+
+    def index(self):
+        def progress(number, total):
+            self.app.q.put(('call', lambda: self.progress(number, total)))
+        try:
+            from faceforge.hair_beard import update_index
+            from faceforge.hairmatch import reference_uvs
+            update_index(self.roots, reference_uvs(self.reference), progress=progress,
+                         cancelled=lambda: self.stopped)
+        except Exception as error:                                     # noqa: BLE001 (shown in the window)
+            self.app.q.put(('call', lambda text=str(error): self.searched(text)))
+        else:
+            self.app.q.put(('call', self.searched))
+
+    def progress(self, number, total):
+        if not self.stopped and self.win.winfo_exists():
+            self.status.configure(text=self.app.t('beard_searching', n=number, total=total))
+
+    def searched(self, error=None):
+        self.scanning = False
+        if self.stopped or not self.win.winfo_exists():
+            return
+        self.show()
+        if error:
+            self.status.configure(text=error)
