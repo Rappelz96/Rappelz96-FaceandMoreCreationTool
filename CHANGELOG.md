@@ -1,4 +1,4 @@
-# Unreleased
+# v0.97.1 — 2026-12-25
 
 ## Performance
 - Drawing heads for the hair search and previews is faster (one face with best of 8: 139 s -> 125 s on the test PC), with the same result.
