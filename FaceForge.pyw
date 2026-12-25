@@ -1776,6 +1776,7 @@ class App:
         if not d:
             return
         from faceforge import team_batch, team_folders
+        team_folders.keep_old_folders(team_batch)
         chosen = [os.path.normpath(d)]
         while messagebox.askyesno(APP_NAME, self.t('batch_more', n=len(chosen))):
             more = filedialog.askdirectory(initialdir=os.path.dirname(chosen[-1]))
@@ -1957,6 +1958,7 @@ class App:
     def team_out(self, row, out):
         """Output folder of a face: <out>\\<team name> with a team, else <out>."""
         from faceforge import team_batch, team_folders
+        team_folders.keep_old_folders(team_batch)
         entry = self.face_teams().get(str(row.get('id')))
         if not entry:
             return out
@@ -2706,6 +2708,7 @@ class App:
     def prepare_team_batch(self, plan, todo, cfg):
         """Remember the teams and give each face its team folder; returns ({item: folder}, after-build)."""
         from faceforge import team_batch, team_folders
+        team_folders.keep_old_folders(team_batch)
         groups, folders = {}, {}
         for item, row, _state, build, _folder in plan:
             if item in self.rows and (build or _state == team_batch.BUILT) and str(row.get('id', '')).isdigit():

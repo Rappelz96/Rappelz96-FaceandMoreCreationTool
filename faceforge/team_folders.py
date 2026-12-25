@@ -97,6 +97,20 @@ def place(root, entry):
     return name
 
 
+def keep_old_folders(team_batch):
+    """Let "Whole team" find folders made before 0.102.0.  Set from outside: team_batch.py has to stay as released,
+    or the updater of older installations refuses the new version."""
+    def out_folder(out, label, stored):
+        parts = [p.strip() for p in str(label).split('/') if p.strip()]
+        if not parts:
+            return out
+        for entry in [{'name': p} for p in parts[:-1][:1]] + [team_batch.entry_for(parts[-1], stored)]:
+            name = place(out, entry)
+            out = os.path.join(out, name) if name else out
+        return out
+    team_batch.out_folder = out_folder
+
+
 def join_scans(scans):
     """[(photo, team)] of several chosen folders; scans: [(folder, [(photo, team)])].  With more than one folder, a
     folder without team sub-folders is a team itself and gives its photos its name.  A photo found twice counts once."""

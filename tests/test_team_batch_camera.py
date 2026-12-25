@@ -39,6 +39,9 @@ class TeamBatchTest(unittest.TestCase):
             self.assertEqual(tb.used_ids(d), {'900000', '900001'})
 
     def test_states_and_team_folders(self):
+        from faceforge import team_folders
+        self.addCleanup(setattr, tb, 'out_folder', tb.out_folder)
+        team_folders.keep_old_folders(tb)
         stored = {'1': {'id': '12', 'name': 'Bayern'}}
         with tempfile.TemporaryDirectory() as d:
             touch(os.path.join(d, '12_Bayern', '7', '#Win', 'face.fpk'))
