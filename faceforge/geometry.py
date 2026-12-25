@@ -59,8 +59,8 @@ def rotation_matrix(rx=0.0, ry=0.0, rz=0.0, degrees=True):
 
 
 # Eye offsets of face_diff.bin -> world direction. Observed on face 125831 (+0.01 per axis,
-# one face, game screenshots): +Y moved both eyes backwards (confirmed), +Z moved the right
-# eye towards the nose and, with a negative sign, the left one as well; +X was read from
+# one face, game screenshots): +Y moved both eyes backwards (confirmed).  A later test (face 9027) showed +Z
+# moving the right eye away from the nose and -Z the left one (see eye_model.follow_lids); +X was read from
 # the image as "up" (UNCONFIRMED). World: X lateral (left eye +x), Y up, Z front.
 FALLBACK_EYE_WORLD = {'right': (-0.028, 1.6968, 0.1380), 'left': (0.028, 1.6968, 0.1380)}
 

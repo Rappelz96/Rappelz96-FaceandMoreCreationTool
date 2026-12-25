@@ -1,3 +1,8 @@
+# v0.101.1 — 2026-12-25
+
+## Bug Fixes
+- Players no longer look cross-eyed after the face was fitted to the photo: the eyeballs now move along with the reshaped eyelids. This applies to faces built from now on; donor faces without usable eyelid lines stay as before.
+
 # v0.101.0 — 2026-12-25
 
 ## New Features

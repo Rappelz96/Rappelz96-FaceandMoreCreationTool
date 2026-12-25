@@ -8,6 +8,10 @@ in game). Which world direction a positive Z offset means is UNVERIFIED, so
 """
 from dataclasses import dataclass, replace
 
+import numpy as np
+
+from pesfmt.face_diff import FaceDiff, FaceDiffError
+
 from . import geometry
 
 SCALE_RANGE = (0.50, 1.50)       # limits of the existing editor, not anatomical limits
@@ -98,3 +102,42 @@ def diagnose(state):
     for key, axis, value, limits in state.out_of_range():
         out.append(('out_of_range', {'field': key, 'axis': axis, 'value': value, 'limits': limits}))
     return out
+
+
+# The game places the eyeballs from face_diff.bin, so they must move with reshaped lids or the player looks
+# cross-eyed.  Checked in game on one face: the right eye's z moves it away from the nose when raised, the left
+# eye's when lowered; 0.8 of the lid movement centres the iris.
+FOLLOW = 0.8
+FOLLOW_LIMIT = 0.008      # m: never follow further than this
+
+
+def lid_points(head):
+    """Copies of the eyelid line positions, to compare before and after a reshape."""
+    return [np.array(p.pos) for p in head.parts if 'eyeline' in p.material.lower() and len(p.pos)]
+
+
+def lid_shift(before, after):
+    """{'right': dx, 'left': dx}: mean sideways movement of each eye's lid points in m; {} if not comparable."""
+    if not before or [len(p) for p in before] != [len(p) for p in after]:
+        return {}
+    a, b = np.concatenate(before), np.concatenate(after)
+    out = {}
+    for side, sign in (('right', -1), ('left', 1)):
+        near = (a[:, 0] * sign > 0.012) & (a[:, 0] * sign < 0.050)
+        if near.sum() >= 8:
+            out[side] = float((b[near, 0] - a[near, 0]).mean())
+    return out
+
+
+def follow_lids(data, shift):
+    """face_diff.bin bytes with the eyeballs moved along with the lids; data must hold the values that fit the
+    lids before the reshape.  Unsupported data and an unmoved eye stay as they are."""
+    try:
+        diff = FaceDiff(data)
+        for side, dx in shift.items():
+            x, y, z = getattr(diff, side + '_eye_position')
+            dx = max(-FOLLOW_LIMIT, min(FOLLOW_LIMIT, dx))
+            setattr(diff, side + '_eye_position', (x, y, z - FOLLOW * dx))
+    except FaceDiffError:
+        return bytes(data)
+    return diff.to_bytes()

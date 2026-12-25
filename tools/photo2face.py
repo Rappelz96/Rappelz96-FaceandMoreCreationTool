@@ -554,6 +554,8 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         from faceforge.flame_prior import load_prior
         load_prior()
     head = Head(base_dir)
+    from faceforge.eye_model import follow_lids, lid_points, lid_shift
+    lids_before = lid_points(head)
     base_head = Head(base_dir) if render_result else None
     step(1, 'Foto lesen')
     img = np.asarray(load_photo(photo))
@@ -588,6 +590,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             head.refresh()
         if use_flame:
             print(f"{pid}: FLAME-Kopfform: {shp.get('flame_landmarks', 0)} angepasste Punkte", flush=True)
+    lids_moved = lid_shift(lids_before, lid_points(head)) if reshape else {}
     skin_base = None
     mode = hair_dir if hair_dir in ('auto', 'buzz', 'tail', 'bald', 'undercut') else 'donor'
     idx = _index(base_dir, quiet or mode == 'donor')
@@ -784,6 +787,8 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     # models: the base head (reshaped), texture folder renamed to the player's id
     face = head.face
     face.set_face_id(pid)
+    if lids_moved and 'face_diff.bin' in face.fpk.names():
+        face.fpk.set('face_diff.bin', follow_lids(face.fpk.get('face_diff.bin'), lids_moved))
     face.write(os.path.join(dst, '#Win', 'face.fpk'))
     src_fpkd = os.path.join(base_dir, '#Win', 'face.fpkd')
     if os.path.exists(src_fpkd):
