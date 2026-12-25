@@ -19,7 +19,7 @@ Avaa **Asetukset**; ohjattu toiminto opastaa: kasvokansiot, **tulostekansio**, `
 2. Kirjoita **pelaajan ID** (kansion nimi) ja nimi.
 3. Hyvä kuva: edestä, tasainen valo, iso kasvo, suu kiinni. Profiilikuvat auttavat.
 4. **Apuviivat** kuvan päällä: soikio, silmälinja, keskiakseli, kolmannekset; kallistus näytetään.
-5. Käynnistä **Luo** tai **Luo kaikki**; eteneminen ja jäljellä oleva aika näkyvät.
+5. Käynnistä **Luo** tai **Luo kaikki**; eteneminen ja jäljellä oleva aika näkyvät. Ensimmäisen valmiin kasvon jälkeen jäljellä oleva aika tarkentuu; ohjelma muistaa keston kasvoa kohti.
 6. Lopuksi **huomautusten** luettelo (suu auki, epävarma kampaus …) kertoo, mikä ei vielä vastaa kuvaa.
 Kasvot ovat tulostekansiossa (yksi kansio per ID). **Lue tulostekansio …** tuo ne takaisin luetteloon.
 

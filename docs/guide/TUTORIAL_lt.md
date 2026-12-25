@@ -19,7 +19,7 @@ Atidarykite **Nustatymai**; vedlys veda žingsnis po žingsnio: veidų aplankai,
 2. Įveskite **žaidėjo ID** (aplanko pavadinimas) ir vardą.
 3. Gera nuotrauka: iš priekio, tolygus apšvietimas, didelis veidas, uždara burna. Padeda ir profilio nuotraukos.
 4. **Pagalbinės linijos** ant nuotraukos: ovalas, akių linija, centrinė ašis, trečdaliai; rodomas pasvirimas.
-5. Paleiskite **Sukurti** arba **Sukurti viską**; matoma eiga ir likęs laikas.
+5. Paleiskite **Sukurti** arba **Sukurti viską**; matoma eiga ir likęs laikas. Po pirmo baigto veido likęs laikas tampa tikslesnis; programa įsimena vieno veido trukmę.
 6. Pabaigoje **pastabų** sąrašas (atvira burna, neaiški šukuosena …) parodo, kas dar neatitinka nuotraukos.
 Veidai yra išvesties aplanke (vienas aplankas kiekvienam ID). **Nuskaityti išvesties aplanką …** grąžina juos į sąrašą.
 

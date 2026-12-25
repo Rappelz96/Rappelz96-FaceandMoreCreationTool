@@ -19,7 +19,7 @@ Otwórz **Ustawienia**; kreator prowadzi krok po kroku: foldery twarzy, **folder
 2. Wpisz **ID zawodnika** (nazwa folderu) i nazwisko.
 3. Dobre zdjęcie: z przodu, równe światło, duża twarz, zamknięte usta. Zdjęcia z profilu pomagają.
 4. **Linie pomocnicze** na zdjęciu: owal, linia oczu, oś środkowa, trzecie części; pokazywane jest przechylenie.
-5. Uruchom **Utwórz** lub **Utwórz wszystko**; postęp i szacowany czas widać na dole.
+5. Uruchom **Utwórz** lub **Utwórz wszystko**; postęp i szacowany czas widać na dole. Po pierwszej gotowej twarzy pozostały czas jest dokładniejszy; program zapamiętuje czas na jedną twarz.
 6. Na końcu lista **uwag** (usta otwarte, fryzura niepewna…) pokazuje, co jeszcze nie pasuje do zdjęcia.
 Twarze trafiają do folderu wyjściowego (jeden folder na ID). **Wczytaj folder wyjściowy …** przywraca je na listę.
 

@@ -33,7 +33,7 @@ Auf der **Startseite (Dashboard)** siehst du danach zuletzt bearbeitete Faces un
 2. Trage je Foto die **Spieler-ID** und den Namen ein. Die ID bestimmt den Ordnernamen des Faces.
 3. Wähle ein **gutes Foto**: frontal, gleichmäßig beleuchtet, Gesicht groß im Bild, Mund geschlossen. Seitenfotos helfen zusätzlich.
 4. Mit **„Hilfslinien“** über dem Foto siehst du, ob das Gesicht gerade sitzt (Oval, Augenlinie, Mittellinie, Drittel-Linien). Neigt sich das Foto, sagt dir das die angezeigte Neigung.
-5. Starte **Erstellen** für die markierten Faces oder **Alle erstellen**. Fortschritt und geschätzte Restzeit stehen unten.
+5. Starte **Erstellen** für die markierten Faces oder **Alle erstellen**. Fortschritt und geschätzte Restzeit stehen unten. Nach dem ersten fertigen Face wird die Restzeit genauer; die Dauer pro Face merkt sich das Programm.
 6. Am Ende zeigt ein Fenster **Hinweise**: zum Beispiel „Mund im Foto offen“ oder „Frisur unsicher“. Nimm sie ernst. Sie sagen, wo das Face noch nicht zum Foto passt.
 
 Fertige Faces liegen im **Ausgabeordner**, je ein Ordner pro ID. Mit **„Output-Ordner einlesen …“** holst du sie später wieder in die Liste.

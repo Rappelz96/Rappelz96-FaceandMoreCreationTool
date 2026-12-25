@@ -1,3 +1,8 @@
+# v0.100.3 — 2026-12-25
+
+## Improvements
+- The remaining time of a build run is much closer: it uses the time whole faces take instead of their very unequal steps, also with several faces side by side, and remembers the time per face for the next run.
+
 # v0.100.2 — 2026-12-25
 
 ## Performance

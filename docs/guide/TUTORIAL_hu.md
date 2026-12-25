@@ -19,7 +19,7 @@ Nyisd meg a **Beállításokat**; a varázsló végigvezet: arcmappák, **kimene
 2. Add meg a **játékos azonosítóját** (mappanév) és a nevet.
 3. Jó kép: szemből, egyenletes fény, nagy arc, csukott száj. Profilképek is segítenek.
 4. **Segédvonalak** a képen: ovális, szemvonal, középtengely, harmadok; a dőlés is látszik.
-5. Indítsd a **Létrehozás** vagy az **Összes létrehozása** gombot; a haladás és a hátralévő idő látszik.
+5. Indítsd a **Létrehozás** vagy az **Összes létrehozása** gombot; a haladás és a hátralévő idő látszik. Az első elkészült arc után a hátralévő idő pontosabb; a program megjegyzi az arconkénti időt.
 6. A végén a **figyelmeztetések** listája (nyitott száj, bizonytalan frizura …) megmutatja, mi nem egyezik még a fényképpel.
 Az arcok a kimeneti mappában vannak (azonosítónként egy mappa). A **Kimeneti mappa beolvasása …** visszahozza őket a listába.
 

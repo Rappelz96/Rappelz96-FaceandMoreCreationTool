@@ -19,7 +19,7 @@ Otvorite **Postavke**; čarobnjak vodi korak po korak: mape s licima, **izlazna 
 2. Unesite **ID igrača** (naziv mape) i ime.
 3. Dobra fotografija: ravno sprijeda, ravnomjerno svjetlo, veliko lice, zatvorena usta. Profilne fotografije pomažu.
 4. **Pomoćne linije** preko fotografije: oval, linija očiju, središnja os, trećine; prikazuje se nagib.
-5. Pokrenite **Izradi** ili **Izradi sve**; vidljivi su napredak i preostalo vrijeme.
+5. Pokrenite **Izradi** ili **Izradi sve**; vidljivi su napredak i preostalo vrijeme. Nakon prvog gotovog lica preostalo vrijeme postaje točnije; program pamti trajanje po licu.
 6. Na kraju popis **napomena** (otvorena usta, nesigurna frizura …) pokazuje što se još ne podudara s fotografijom.
 Lica su u izlaznoj mapi (jedna mapa po ID-u). **Učitaj izlaznu mapu …** vraća ih na popis.
 

@@ -19,7 +19,7 @@ Abre **Ajustes**; el asistente te guía: carpetas de caras, **carpeta de salida*
 2. Escribe el **ID del jugador** (nombre de la carpeta) y el nombre.
 3. Buena foto: de frente, luz uniforme, cara grande, boca cerrada. Fotos de perfil ayudan.
 4. **Guías** sobre la foto: óvalo, línea de los ojos, eje central, tercios; se muestra la inclinación.
-5. Pulsa **Crear** o **Crear todo**; se ven el progreso y el tiempo restante.
+5. Pulsa **Crear** o **Crear todo**; se ven el progreso y el tiempo restante. Tras la primera cara terminada, el tiempo restante es más preciso; el programa recuerda la duración por cara.
 6. Al final, la lista de **avisos** (boca abierta, peinado incierto…) indica qué aún no coincide con la foto.
 Las caras quedan en la carpeta de salida (una carpeta por ID). **Cargar carpeta de salida …** las devuelve a la lista.
 

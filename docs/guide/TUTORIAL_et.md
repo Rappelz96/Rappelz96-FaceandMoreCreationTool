@@ -19,7 +19,7 @@ Ava **Seaded**; viisard juhatab samm-sammult: näokaustad, **väljundkaust**, `P
 2. Sisesta **mängija ID** (kausta nimi) ja nimi.
 3. Hea foto: eestvaates, ühtlane valgus, suur nägu, suu kinni. Abiks on ka profiilifotod.
 4. **Abijooned** foto peal: ovaal, silmajoon, keskjoon, kolmandikud; kaldenurk kuvatakse.
-5. Käivita **Loo** või **Loo kõik**; näha on edenemine ja järelejäänud aeg.
+5. Käivita **Loo** või **Loo kõik**; näha on edenemine ja järelejäänud aeg. Pärast esimest valmis nägu muutub järelejäänud aeg täpsemaks; programm jätab näo kohta kuluva aja meelde.
 6. Lõpus näitab **märkuste** loend (suu lahti, ebakindel soeng …), mis fotoga veel ei sobi.
 Näod asuvad väljundkaustas (üks kaust ID kohta). **Loe väljundkaust …** toob need loendisse tagasi.
 

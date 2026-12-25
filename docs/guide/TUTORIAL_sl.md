@@ -19,7 +19,7 @@ Odprite **Nastavitve**; čarovnik vodi korak za korakom: mape z obrazi, **izhodn
 2. Vnesite **ID igralca** (ime mape) in ime.
 3. Dobra fotografija: naravnost spredaj, enakomerna svetloba, velik obraz, zaprta usta. Pomagajo tudi profilne fotografije.
 4. **Pomožne črte** čez fotografijo: oval, črta oči, srednja os, tretjine; prikazan je nagib.
-5. Zaženite **Ustvari** ali **Ustvari vse**; vidna sta napredek in preostali čas.
+5. Zaženite **Ustvari** ali **Ustvari vse**; vidna sta napredek in preostali čas. Po prvem končanem obrazu je preostali čas natančnejši; program si zapomni čas na obraz.
 6. Na koncu seznam **opozoril** (odprta usta, negotova pričeska …) pokaže, kaj se še ne ujema s fotografijo.
 Obrazi so v izhodni mapi (ena mapa na ID). **Preberi izhodno mapo …** jih vrne na seznam.
 

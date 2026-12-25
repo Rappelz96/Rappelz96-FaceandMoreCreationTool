@@ -19,7 +19,7 @@ Abra **Definições**; o assistente guia-o: pastas de rostos, **pasta de saída*
 2. Introduza o **ID do jogador** (nome da pasta) e o nome.
 3. Boa foto: de frente, luz uniforme, rosto grande, boca fechada. Fotos de perfil ajudam.
 4. **Guias** sobre a foto: oval, linha dos olhos, eixo central, terços; a inclinação é mostrada.
-5. Inicie **Criar** ou **Criar tudo**; vê o progresso e o tempo restante.
+5. Inicie **Criar** ou **Criar tudo**; vê o progresso e o tempo restante. Após o primeiro rosto concluído, o tempo restante fica mais preciso; o programa memoriza o tempo por rosto.
 6. No fim, a lista de **avisos** (boca aberta, penteado incerto…) mostra o que ainda não corresponde à foto.
 Os rostos ficam na pasta de saída (uma pasta por ID). **Carregar pasta de saída …** devolve-os à lista.
 

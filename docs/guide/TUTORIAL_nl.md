@@ -19,7 +19,7 @@ Open **Instellingen**; de assistent helpt stap voor stap: gezichtsmappen, **uitv
 2. Vul de **speler-ID** (mapnaam) en de naam in.
 3. Goede foto: van voren, gelijkmatig licht, gezicht groot, mond dicht. Zijfoto's helpen.
 4. **Hulplijnen** over de foto: ovaal, ooglijn, middenlijn, derden; de scheefstand wordt getoond.
-5. Start **Maken** of **Alles maken**; voortgang en resterende tijd staan onderaan.
+5. Start **Maken** of **Alles maken**; voortgang en resterende tijd staan onderaan. Na het eerste voltooide gezicht wordt de resterende tijd nauwkeuriger; het programma onthoudt de tijd per gezicht.
 6. Aan het eind toont de lijst met **meldingen** (mond open, kapsel onzeker…) wat nog niet bij de foto past.
 Gezichten staan in de uitvoermap (één map per ID). **Uitvoermap inlezen …** haalt ze terug in de lijst.
 

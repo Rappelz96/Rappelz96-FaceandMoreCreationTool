@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.100.2'
+VERSION = '0.100.3'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -3942,6 +3942,8 @@ class App:
             if any(self.rows.get(item, {}).get('project') for item, _ in jobs):
                 number = 1
             lock, ready, shares, finished = threading.Lock(), threading.Event(), {}, []
+            run = self.run_clock_for([cmd for _, (cmd, _) in jobs], number)
+            self.q.put(('run_clock', run))
 
             def report(n, kind, a, b, label, cmd):
                 if number == 1:
@@ -3954,6 +3956,8 @@ class App:
                         self.q.put((kind, n, len(jobs), a, b, label))
                     return
                 if kind == 'index':                  # only the first face, which runs alone, may have to build it
+                    if run:
+                        run.spoil(n)
                     if not ready.is_set():
                         self.q.put((kind, n, len(jobs), a, b, label))
                     return
@@ -3975,6 +3979,8 @@ class App:
                         if self.stop_flag.is_set():
                             break
                         n, (item, (cmd, title)) = waiting.pop(0)
+                        if run:
+                            run.start(n)
                         running[pool.submit(self.run_job, n, item, cmd, title, cfg, env,
                                             partial(report, n))] = n
                     if not running:
@@ -3983,6 +3989,8 @@ class App:
                     for future in done:
                         n = running.pop(future)
                         result = future.result()
+                        if run:
+                            run.finish(n, result)
                         if result is None:
                             continue
                         ok, bad = ok + result, bad + (not result)
@@ -4188,6 +4196,14 @@ class App:
             self._build_times = BuildClock(os.path.join(HERE, 'Data', 'build_times.json'))
         return self._build_times
 
+    def run_clock_for(self, commands, workers):
+        """The estimate for a run of face builds; None for other jobs."""
+        from faceforge.build_clock import RunClock, kind
+        kinds = [kind(cmd) for cmd in commands]
+        if not kinds or None in kinds:
+            return None
+        return RunClock(kinds[0], len(kinds), workers, self.build_times().face(kinds[0], workers))
+
     def build_progress(self, n, total, k, K):
         """The bar value (0..1000) at step k of face n; the remaining time comes from the learned step times."""
         known = self.build_times().step(k)
@@ -4228,7 +4244,13 @@ class App:
         elapsed = f'{hours:02d}:{minutes:02d}:{seconds:02d}' if hours else f'{minutes:02d}:{seconds:02d}'
         text = self.t('elapsed', time=elapsed)
         eta = self._etas.get(self._eta_key)
-        remaining = eta.text(self.t('remaining')) if eta else ''
+        run = getattr(self, 'run_clock', None)
+        if run is not None and self._eta_key != 'index':        # whole faces tell more than their steps
+            from faceforge.eta import format_duration
+            left = run.remaining()
+            remaining = '' if left is None else self.t('remaining', time=format_duration(left))
+        else:
+            remaining = eta.text(self.t('remaining')) if eta else ''
         self.elapsed_lbl.configure(text=f'{text}   ·   {remaining}' if remaining else text)
         if dlg_eta is not None and dlg_eta.winfo_exists():
             dlg_eta.configure(text=f'{text}   ·   {remaining}' if remaining else text)
@@ -4263,7 +4285,12 @@ class App:
                 elif m[0] == 'job_error':
                     if m[1] in self.rows:
                         self.rows[m[1]]['error'] = m[2]
+                elif m[0] == 'run_clock':
+                    self.run_clock = m[1]
                 elif m[0] == 'job_finished':
+                    run, self.run_clock = getattr(self, 'run_clock', None), None
+                    if run is not None and run.mean():
+                        self.build_times().learn(run.name, run.workers, run.mean())
                     self.finish_jobs(*m[1:])
                 elif m[0] == 'project_export':
                     self.projects.record_export(m[1], m[2], 'pes')

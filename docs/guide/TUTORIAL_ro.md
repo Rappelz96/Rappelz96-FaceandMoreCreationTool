@@ -19,7 +19,7 @@ Deschide **Setări**; asistentul te ghidează: foldere de fețe, **folder de ie�
 2. Introdu **ID-ul jucătorului** (numele folderului) și numele.
 3. Fotografie bună: din față, lumină uniformă, față mare, gura închisă. Ajută și fotografiile de profil.
 4. **Linii de ghidaj** peste fotografie: oval, linia ochilor, axa mediană, treimi; se afișează înclinarea.
-5. Pornește **Creează** sau **Creează tot**; se văd progresul și timpul rămas.
+5. Pornește **Creează** sau **Creează tot**; se văd progresul și timpul rămas. După prima față terminată, timpul rămas devine mai precis; programul reține durata pe față.
 6. La final, lista de **avertismente** (gură deschisă, coafură nesigură …) arată ce nu se potrivește încă cu fotografia.
 Fețele se află în folderul de ieșire (un folder pe ID). **Citește folderul de ieșire …** le readuce în listă.
 

@@ -33,7 +33,7 @@ The **home page (dashboard)** then shows recently edited faces and projects, lat
 2. Enter the **player ID** and name for each photo. The ID becomes the face's folder name.
 3. Pick a **good photo**: frontal, evenly lit, face large in the picture, mouth closed. Side photos help additionally.
 4. **"Guides"** over the photo show whether the face sits straight (oval, eye line, centre line, thirds lines). If the photo is tilted, the tilt is shown.
-5. Start **Build** for the selected faces or **Build all**. Progress and estimated time left are shown at the bottom.
+5. Start **Build** for the selected faces or **Build all**. Progress and estimated time left are shown at the bottom. The remaining time gets more accurate after the first finished face; the program remembers the time per face.
 6. At the end a window lists **hints**, for example "mouth open in the photo" or "hairstyle unsure". Take them seriously: they tell you where the face does not match the photo yet.
 
 Finished faces are in the **output folder**, one folder per ID. **"Load output folder …"** brings them back into the list later.

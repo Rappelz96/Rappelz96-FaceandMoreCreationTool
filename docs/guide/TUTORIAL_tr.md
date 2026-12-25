@@ -19,7 +19,7 @@ Program, fotoğraflardan PES 2021 / Football Life (Windows) için yüzler oluşt
 2. **Oyuncu kimliğini** (klasör adı) ve adı girin.
 3. İyi fotoğraf: karşıdan, eşit ışık, büyük yüz, ağız kapalı. Profil fotoğrafları yardımcı olur.
 4. Fotoğraf üzerinde **kılavuz çizgiler**: oval, göz hattı, orta eksen, üçlü bölmeler; eğim gösterilir.
-5. **Oluştur** veya **Tümünü oluştur**'u başlatın; ilerleme ve kalan süre görünür.
+5. **Oluştur** veya **Tümünü oluştur**'u başlatın; ilerleme ve kalan süre görünür. İlk yüz tamamlandıktan sonra kalan süre daha doğru olur; program yüz başına süreyi hatırlar.
 6. Sonunda **uyarılar** listesi (ağız açık, saç stili belirsiz …) fotoğrafla neyin henüz uyuşmadığını gösterir.
 Yüzler çıktı klasöründedir (kimlik başına bir klasör). **Çıktı klasörünü oku …** onları listeye geri getirir.
 

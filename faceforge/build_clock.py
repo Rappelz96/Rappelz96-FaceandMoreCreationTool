@@ -48,6 +48,34 @@ class BuildClock:
             or DEFAULTS.get((self.name or '').split('+')[0])
         return best if best else ({}, 0.0)
 
+    def face(self, name, workers):
+        """Seconds one face of this kind takes when `workers` are built side by side; 0 = unknown."""
+        for key in ('face:%s:%d' % (name, workers), name):
+            try:
+                return float(self.times[key]['total'])
+            except (TypeError, KeyError, ValueError):
+                pass
+        previous, self.name = self.name, name
+        total = self._known()[1]
+        self.name = previous
+        return total
+
+    def learn(self, name, workers, seconds):
+        """Remember how long a face of this run took (half old, half new)."""
+        key = 'face:%s:%d' % (name, workers)
+        before = (self.times.get(key) or {}).get('total')
+        self.times[key] = {'total': seconds if before is None else (before + seconds) / 2}
+        self._save()
+
+    def _save(self):
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = self.path.with_suffix('.tmp')
+            temporary.write_text(json.dumps(self.times), 'utf-8')
+            os.replace(temporary, self.path)
+        except OSError:
+            pass
+
     def start(self, cmd):
         self.name, self.started = kind(cmd), self.clock()
         self.seen, self.usable = {}, True
@@ -88,10 +116,43 @@ class BuildClock:
         at = {str(k): mix((old.get('at') or {}).get(str(k)), v) for k, v in self.seen.items() if k > 0}
         self.times[self.name] = {'at': at, 'total': mix(old.get('total'), total)}
         self.name = None
-        try:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            temporary = self.path.with_suffix('.tmp')
-            temporary.write_text(json.dumps(self.times), 'utf-8')
-            os.replace(temporary, self.path)
-        except OSError:
-            pass
+        self._save()
+
+
+class RunClock:
+    """Remaining time of a whole run from the time whole faces take: the steps inside a face are too unequal, and
+    with several faces side by side they say little.  The faces finished in this run count, before the first one
+    what was learned earlier."""
+
+    def __init__(self, name, faces, workers, expected, clock=time.monotonic):
+        self.name, self.faces, self.workers, self.expected, self.clock = name, faces, workers, expected, clock
+        self.running, self.spoiled, self.seconds, self.started = {}, set(), [], 0
+
+    def start(self, face):
+        self.running[face] = self.clock()
+        self.started += 1
+
+    def spoil(self, face):
+        """This face also builds the face index: its duration says nothing about the others."""
+        self.spoiled.add(face)
+
+    def finish(self, face, success):
+        began = self.running.pop(face, None)
+        if success and began is not None and face not in self.spoiled:
+            self.seconds.append(self.clock() - began)
+
+    def mean(self):
+        return sum(self.seconds) / len(self.seconds) if self.seconds else 0.0
+
+    def remaining(self):
+        """Seconds until the last face is done; None when nothing is known."""
+        usual = self.mean() or self.expected
+        if usual <= 0:
+            return None
+        now = self.clock()
+        busy = [max(usual - (now - began), usual / 10) for began in list(self.running.values())]
+        busy += [0.0] * max(0, self.workers - len(busy))
+        for _ in range(self.faces - self.started):          # each waiting face takes the next free place
+            first = busy.index(min(busy))
+            busy[first] += usual
+        return max(busy)

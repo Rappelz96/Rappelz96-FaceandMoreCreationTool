@@ -19,7 +19,7 @@ Otvorite **Podešavanja**; čarobnjak vodi korak po korak: fascikle sa licima, *
 2. Unesite **ID igrača** (naziv fascikle) i ime.
 3. Dobra fotografija: pravo spreda, ravnomerno svetlo, veliko lice, zatvorena usta. Profilne fotografije pomažu.
 4. **Pomoćne linije** preko fotografije: oval, linija očiju, središnja osa, trećine; prikazuje se nagib.
-5. Pokrenite **Napravi** ili **Napravi sve**; vide se napredak i preostalo vreme.
+5. Pokrenite **Napravi** ili **Napravi sve**; vide se napredak i preostalo vreme. Posle prvog gotovog lica preostalo vreme postaje tačnije; program pamti trajanje po licu.
 6. Na kraju spisak **napomena** (otvorena usta, nesigurna frizura …) pokazuje šta se još ne poklapa sa fotografijom.
 Lica su u izlaznoj fascikli (jedna fascikla po ID-u). **Učitaj izlaznu fasciklu …** ih vraća na spisak.
 

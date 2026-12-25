@@ -19,7 +19,7 @@ Atveriet **Iestatījumi**; vednis vada soli pa solim: seju mapes, **izvades mape
 2. Ievadiet **spēlētāja ID** (mapes nosaukums) un vārdu.
 3. Labs foto: no priekšpuses, vienmērīgs apgaismojums, liela seja, aizvērta mute. Palīdz arī profila foto.
 4. **Palīglīnijas** virs foto: ovāls, acu līnija, centrālā ass, trešdaļas; tiek rādīta slīpums.
-5. Palaidiet **Izveidot** vai **Izveidot visu**; redzams progress un atlikušais laiks.
+5. Palaidiet **Izveidot** vai **Izveidot visu**; redzams progress un atlikušais laiks. Pēc pirmās pabeigtās sejas atlikušais laiks kļūst precīzāks; programma atceras vienas sejas ilgumu.
 6. Beigās **piezīmju** saraksts (atvērta mute, nedroša frizūra …) parāda, kas vēl neatbilst foto.
 Sejas atrodas izvades mapē (viena mape uz ID). **Nolasīt izvades mapi …** tās atgriež sarakstā.
 

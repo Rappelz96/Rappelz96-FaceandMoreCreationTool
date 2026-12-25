@@ -19,7 +19,7 @@ Apri **Impostazioni**; la procedura guidata imposta tutto: cartelle dei volti, *
 2. Inserisci l'**ID giocatore** (nome della cartella) e il nome.
 3. Foto buona: frontale, luce uniforme, volto grande, bocca chiusa. Aiutano anche foto di profilo.
 4. **Guide** sulla foto: ovale, linea degli occhi, asse centrale, terzi; viene mostrata l'inclinazione.
-5. Avvia **Crea** o **Crea tutto**; si vedono avanzamento e tempo residuo.
+5. Avvia **Crea** o **Crea tutto**; si vedono avanzamento e tempo residuo. Dopo il primo volto completato il tempo rimanente diventa più preciso; il programma ricorda la durata per volto.
 6. Alla fine l'elenco degli **avvisi** (bocca aperta, acconciatura incerta…) mostra cosa non corrisponde ancora alla foto.
 I volti sono nella cartella di output (una cartella per ID). **Carica cartella di output …** li riporta nell'elenco.
 

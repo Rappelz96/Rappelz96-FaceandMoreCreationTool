@@ -19,7 +19,7 @@ Programmet laver ansigter til PES 2021 / Football Life (Windows) ud fra fotos.
 2. Skriv **spiller-ID** (mappenavn) og navn.
 3. Godt foto: forfra, jævnt lys, stort ansigt, lukket mund. Profilfotos hjælper.
 4. **Hjælpelinjer** over fotoet: oval, øjenlinje, midterakse, tredjedele; hældningen vises.
-5. Start **Opret** eller **Opret alle**; forløb og resterende tid vises.
+5. Start **Opret** eller **Opret alle**; forløb og resterende tid vises. Efter det første færdige ansigt bliver resttiden mere præcis; programmet husker tiden pr. ansigt.
 6. Til sidst viser listen over **bemærkninger** (åben mund, usikker frisure …), hvad der endnu ikke passer til fotoet.
 Ansigterne ligger i outputmappen (en mappe pr. ID). **Indlæs outputmappe …** henter dem tilbage.
 

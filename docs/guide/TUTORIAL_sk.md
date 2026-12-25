@@ -19,7 +19,7 @@ Otvorte **Nastavenia**; sprievodca vás prevedie: priečinky s tvárami, **výst
 2. Zadajte **ID hráča** (názov priečinka) a meno.
 3. Dobrá fotka: spredu, rovnomerné svetlo, veľká tvár, zavreté ústa. Pomáhajú aj profilové fotky.
 4. **Pomocné čiary** cez fotku: ovál, línia očí, stredová os, tretiny; zobrazí sa náklon.
-5. Spustite **Vytvoriť** alebo **Vytvoriť všetko**; vidno priebeh a zostávajúci čas.
+5. Spustite **Vytvoriť** alebo **Vytvoriť všetko**; vidno priebeh a zostávajúci čas. Po prvej hotovej tvári je zostávajúci čas presnejší; program si pamätá čas na jednu tvár.
 6. Na konci zoznam **upozornení** (otvorené ústa, neistý účes …) ukáže, čo ešte nezodpovedá fotke.
 Tváre sú vo výstupnom priečinku (jeden priečinok na ID). **Načítať výstupný priečinok …** ich vráti do zoznamu.
 

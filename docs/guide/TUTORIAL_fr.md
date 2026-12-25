@@ -19,7 +19,7 @@ Ouvrez **Paramètres** ; l'assistant guide pas à pas : dossiers de visages, **d
 2. Saisissez l'**ID du joueur** (nom du dossier) et le nom.
 3. Bonne photo : de face, éclairage uniforme, visage grand, bouche fermée. Des photos de profil aident.
 4. **Guides** sur la photo : ovale, ligne des yeux, axe central, tiers ; l'inclinaison est affichée.
-5. Lancez **Créer** ou **Tout créer** ; progression et temps restant sont affichés.
+5. Lancez **Créer** ou **Tout créer** ; progression et temps restant sont affichés. Après le premier visage terminé, le temps restant devient plus précis ; le programme retient la durée par visage.
 6. À la fin, la liste d'**avertissements** (bouche ouverte, coiffure incertaine…) indique ce qui ne correspond pas encore à la photo.
 Les visages sont dans le dossier de sortie (un dossier par ID). **Relire le dossier de sortie …** les remet dans la liste.
 

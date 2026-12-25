@@ -19,7 +19,7 @@ Otevřete **Nastavení**; průvodce vás provede: složky s obličeji, **výstup
 2. Zadejte **ID hráče** (název složky) a jméno.
 3. Dobrá fotka: zepředu, rovnoměrné světlo, velký obličej, zavřená ústa. Pomáhají i profilové fotky.
 4. **Pomocné čáry** přes fotku: ovál, linie očí, střední osa, třetiny; zobrazí se náklon.
-5. Spusťte **Vytvořit** nebo **Vytvořit vše**; je vidět průběh a zbývající čas.
+5. Spusťte **Vytvořit** nebo **Vytvořit vše**; je vidět průběh a zbývající čas. Po prvním hotovém obličeji je zbývající čas přesnější; program si pamatuje dobu na jeden obličej.
 6. Na konci seznam **upozornění** (otevřená ústa, nejistý účes …) ukáže, co ještě neodpovídá fotce.
 Obličeje jsou ve výstupní složce (jedna složka na ID). **Načíst výstupní složku …** je vrátí do seznamu.
 

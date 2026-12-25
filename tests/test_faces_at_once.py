@@ -9,6 +9,7 @@ import time
 import unittest
 from unittest import mock
 
+from faceforge.build_clock import BuildClock
 from faceforge import parallel
 from faceforge.pause import Gate
 
@@ -62,7 +63,7 @@ class Runner:
     """The parts of the window that running jobs needs."""
 
     def __init__(self, app):
-        for name in ('run_jobs', 'run_job', 'stop'):
+        for name in ('run_jobs', 'run_job', 'stop', 'run_clock_for'):
             setattr(self, name, getattr(app, name).__get__(self))
         self.q, self.gate, self.stop_flag = queue.Queue(), Gate(), threading.Event()
         self.procs, self.proc_lock = set(), threading.Lock()
@@ -70,6 +71,9 @@ class Runner:
 
     def t(self, key, **_kw):
         return key
+
+    def build_times(self):
+        return BuildClock(os.path.join(tempfile.gettempdir(), 'no-learned-build-times.json'))
 
     def task_environment(self, _cfg):
         return dict(os.environ)
