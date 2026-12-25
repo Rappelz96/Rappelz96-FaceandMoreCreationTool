@@ -177,7 +177,7 @@ class UpdateTests(unittest.TestCase):
             self.assertEqual(error.exception.code, code)
         (self.root / 'FaceForge.pyw').write_text("VERSION = '0.44'")
         with self.assertRaises(installer.InstallerError):
-            installer.prepare(self.root, self.package, '0.99')
+            installer.prepare(self.root, self.package, '999.0')
 
     def test_path_traversal_and_protected_entries(self):
         for path in ('../outside', 'C:/Windows/system.ini', 'tools/CON', 'tools/../settings.json',
