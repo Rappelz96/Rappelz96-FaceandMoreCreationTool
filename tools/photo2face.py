@@ -549,7 +549,8 @@ def load_head_fit(path, key, head):
 def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=True, quiet=False,
           colour=None, donor_beard='auto', sides=(), name='', extras=False, hair_previews=24, scalp_mode='auto',
           use_flame=False, geometry_light=False, render_result=False, render_hair=False, beard_colour=None,
-          skin_even=True, skin_smooth=0.0, eye_rings=0.0, skin_fit=False, brow_soften=0.0, own_hair=False):
+          skin_even=True, skin_smooth=0.0, eye_rings=0.0, skin_fit=False, brow_soften=0.0, own_hair=False,
+          beard_from=None):
     if reshape and use_flame:
         from faceforge.flame_prior import load_prior
         load_prior()
@@ -636,6 +637,15 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         except HairError as ex:
             raise SystemExit(f'Haar-Spender nicht verwendbar: {ex}') from ex
         skin_base = donor_skin_texture(hair_dir, base_dir, head.face.model('hair_high.fmdl'), ref_uv)
+    beard_stems = []
+    if beard_from and donor_beard != 'no':
+        from faceforge.hair_beard import add_beard
+        beard_work = tempfile.TemporaryDirectory(prefix='faceforge-beard-')    # needed until the files are written
+        try:
+            beard_stems = add_beard(head, beard_from, ref_uv, beard_work.name)
+        except HairError as ex:
+            raise SystemExit(f'Bart-Spender nicht verwendbar: {ex}') from ex
+        print(f'{pid}: Bart von {os.path.basename(beard_from)} übernommen', flush=True)
     step(5, 'Foto-Textur')
     tex = photo_texture(head, img, base=skin_base, debug=dbg, geometry_light=geometry_light)
     if geometry_light and not quiet:
@@ -712,7 +722,11 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     hair_tex, colours = {}, None
     if hair_dir and recolour:
         hair_tex, colours = hair_colour(img, hair_dir, np.asarray(tex, np.float32), idx, colour)
-    if hair_dir and donor_beard != 'no' and (beard_colour or recolour):
+    if beard_stems and (recolour or beard_colour):       # the second donor's beard gets its colour by itself
+        from faceforge.hair_beard import PREFIX
+        beard_tex, _ = hair_colour(img, beard_from, np.asarray(tex, np.float32), idx, beard_colour or colour)
+        hair_tex.update({PREFIX + s: t for s, t in beard_tex.items() if PREFIX + s in beard_stems})
+    if hair_dir and not beard_stems and donor_beard != 'no' and (beard_colour or recolour):
         from faceforge import hairmatch
         features = hairmatch.donor_features(hair_dir, idx['ref_uv'])
         target = hairmatch.HAIR_COLOURS[beard_colour] if beard_colour else None
@@ -890,7 +904,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'geometry_light_fit': dbg.get('geometry_light_fit'),
             'scalp_painted': dbg.get('scalp_painted', 0.0),
             'hair': os.path.abspath(hair_source) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
-            'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'), 'hair_note': HAIR_NOTES.get(pid),
+            'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'beard_from': beard_from or '', 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'), 'hair_note': HAIR_NOTES.get(pid),
             'likeness': likeness_value, 'measures': measures_value,
             'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
             'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
@@ -1182,6 +1196,7 @@ def main():
     ap.add_argument('--beard-colour', choices=tuple(HAIR_COLOURS), help='Independent beard-only texture colour')
     ap.add_argument('--donor-beard', choices=('auto', 'no', 'yes'), default='auto',
                     help='Bart des Haar-Spenders: auto (nur wenn das Foto Vollbart zeigt), no, yes')
+    ap.add_argument('--beard-from', help='Bart von einem zweiten Spender (Kopfordner oder ID)')
     ap.add_argument('--no-check', action='store_true', help='Fertiges Face nicht automatisch nachprüfen')
     ap.add_argument('--beard-search', action='store_true',
                     help='Mit --hair auto --best-of N: nur Spender mit eigenem Bart (Frisur und Bart zusammen) bewerten')
@@ -1203,6 +1218,7 @@ def main():
               sides=a.side, name=a.name, extras=not a.no_miniface, hair_previews=a.hair_previews,
               scalp_mode=a.scalp_mode, use_flame=a.flame, geometry_light=a.geometry_light,
               render_result=render_result, render_hair=a.render_hair or best_of > 1, beard_colour=a.beard_colour,
+              beard_from=find_base(a.beard_from) if a.beard_from else None,
               skin_even=not a.no_skin_even, skin_smooth=a.skin_smooth, eye_rings=a.eye_rings, skin_fit=not a.no_skin_fit, brow_soften=a.brow_soften, own_hair=a.own_hair)
 
     build(**options(a.out, hair, a.render_result or best_of > 1))

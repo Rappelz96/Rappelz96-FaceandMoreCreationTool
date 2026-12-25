@@ -309,10 +309,11 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Scharfe Darstellung:** Gilt ab dem nächsten Start. Bei 125 oder 150 % Windows-Skalierung wird der Text scharf; Bilder wirken im Verhältnis kleiner.
 - Laufen mehrere Aufgaben gleichzeitig, zeigt die Fußzeile jede einzeln; Anhalten gibt es beim Bauen der Gesichter.
 - **Danach herunterfahren:** Häkchen neben „Anhalten“. Nach dem Bauen fährt der PC nach 60 Sekunden Bedenkzeit herunter; „Nicht herunterfahren“ bricht ab. Nach „Anhalten“ bleibt der PC an. Das Häkchen ist bei jedem Programmstart aus.
-- **Vereinsordner:** Hat ein Face ein Team (Team-ID/Teamname eintragen, „Übernehmen“), wird es in `Ausgabe\<Team-ID>_<Teamname>` gebaut, sonst direkt in die Ausgabe. Bereits gebaute Faces werden nicht verschoben.
+- **Vereinsordner:** Hat ein Face ein Team (Team-ID/Teamname eintragen, „Übernehmen“), wird es in `Ausgabe\<Teamname>` gebaut, sonst direkt in die Ausgabe. Bereits gebaute Faces werden nicht verschoben.
 - **Bilder zum Team:** Nach „Gesamtes Team“ liegt im Ordner des Teams `Screenshots` mit einem Bild je Spieler und `squad_overview.png` mit allen Spielern (braucht „Ergebnis rendern“).
 - **Frisurenwahl:** Kopfschutz und Haarbänder werden nicht mehr automatisch gewählt; Dreadlocks, Twists und Zöpfe nur, wenn nichts anderes passt oder der eigene Kopf des Spielers sie hat. Im Frisuren-Fenster kannst du jede Frisur selbst wählen.
 - **Augen:** Beim Anpassen an das Foto bleiben beide Augen gleich weit von der Mitte, gleich hoch und gleich tief, damit die Figur im Spiel nicht schielt. Bereits gebaute Faces dafür neu erstellen.
 - **Qualitätsbericht:** Unter „Export“ prüft „Qualitätsbericht“ die ausgewählten (sonst alle) Faces: Dateien, Texturen, Minifaces, Abweichungen vom Foto, Teams und Export-Ziel. Geändert wird nur, was du selbst anklickst.
 - **Was soll im Teamordner bleiben?** Beim Start von „Ganzes Team“ wählst du, was außer den Spieler-Ordnern und „Screenshots“ im Teamordner bleibt. Gelöscht wird nur nach vollständig erfolgreichem Bau.
 - Der „Qualitätsbericht“ prüft auch Meshes und Augäpfel, markiert Augen und Haare in 3D und kann die Augen mit Sicherung korrigieren. Vor dem Export werden Fehler erneut gezeigt.
+- **Bart von zweitem Spender:** Im Fenster zum Neubauen trägst du bei „Bart von anderem Spender“ eine ID ein. Die Frisur bleibt, nur der Bart kommt von diesem Spender. („Bart per Bild wählen“)

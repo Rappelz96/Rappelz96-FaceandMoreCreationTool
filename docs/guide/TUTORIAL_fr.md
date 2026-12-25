@@ -231,10 +231,11 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Mode lot → **Équipe entière**
 - **Plusieurs dossiers :** Après le premier dossier, « Équipe entière » demande s’il faut en ajouter un autre. Avec plusieurs dossiers, un dossier sans sous-dossiers est une équipe à part, au nom du dossier.
 - **Plusieurs visages en même temps :** Lors de la création de plusieurs visages, jusqu’à 4 sont créés en parallèle si la mémoire et le processeur le permettent. Pas avec « la meilleure de 8 », en économie d’énergie ni dans les projets.
-- **Dossier du club :** Un visage avec équipe (saisir ID/nom d’équipe, « Utiliser ») est créé dans `sortie\<ID>_<nom>`, sinon directement dans la sortie. Les visages déjà créés ne sont pas déplacés.
+- **Dossier du club :** Un visage avec équipe (saisir ID/nom d’équipe, « Utiliser ») est créé dans `sortie\<nom>`, sinon directement dans la sortie. Les visages déjà créés ne sont pas déplacés.
 - **Images de l’équipe :** Après « Équipe entière », le dossier de l’équipe contient `Screenshots` avec une image par joueur et `squad_overview.png` avec tous (nécessite le rendu du résultat).
 - **Choix de la coiffure:** Les casques de protection et les bandeaux ne sont plus choisis automatiquement ; les dreadlocks et tresses seulement si rien d’autre ne convient ou si la tête du joueur en a. La fenêtre des coiffures permet toujours de choisir n’importe laquelle.
 - **Yeux:** Lors de l’adaptation à la photo, les deux yeux restent à la même distance du milieu, à la même hauteur et profondeur, pour que le joueur ne louche pas dans le jeu. Recréez les visages faits auparavant.
 - **Rapport qualité:** Sur « Export », « Rapport qualité » vérifie les visages sélectionnés (sinon tous) : fichiers, textures, mini-visages, écarts avec la photo, équipes et destination. Seul ce que vous cliquez est modifié.
 - **Que doit-il rester dans le dossier de l’équipe ?** Au lancement de « Équipe complète », vous choisissez ce qui reste dans le dossier en plus des dossiers des joueurs et de « Screenshots ». La suppression n’a lieu qu’après une création entièrement réussie.
 - Le « Rapport qualité » vérifie aussi les maillages et les yeux, entoure yeux et cheveux en 3D et corrige les yeux avec copie. Les erreurs sont rappelées avant l’export.
+- Barbe d'un autre donneur (ID, vide = aucune) („Choisir la barbe en image“)

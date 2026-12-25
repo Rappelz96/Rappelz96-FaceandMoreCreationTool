@@ -231,10 +231,11 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Skupni način → **Cijela momčad**
 - **Više mapa:** Nakon prve mape „Cijela momčad” pita treba li dodati još jednu. Kod više mapa, mapa bez podmapa zasebna je momčad s imenom mape.
 - **Više lica odjednom:** Pri izradi više lica do 4 nastaju istodobno ako memorija i procesor to dopuštaju. Ne uz „najbolja od 8”, štednju energije ni u projektima.
-- **Mapa kluba:** Lice s momčadi (unesite ID/naziv momčadi, „Koristi”) izrađuje se u `izlaz\<ID>_<naziv>`, inače izravno u izlaz. Već izrađena lica ne premještaju se.
+- **Mapa kluba:** Lice s momčadi (unesite ID/naziv momčadi, „Koristi”) izrađuje se u `izlaz\<naziv>`, inače izravno u izlaz. Već izrađena lica ne premještaju se.
 - **Slike momčadi:** Nakon „Cijela momčad” mapa momčadi sadrži `Screenshots` s po jednom slikom po igraču i `squad_overview.png` sa svima (potreban je prikaz rezultata).
 - **Izbor frizure:** Štitnici za glavu i trake više se ne biraju automatski; dredi i pletenice samo ako ništa drugo ne odgovara ili ih ima vlastita glava igrača. U prozoru frizura možeš odabrati bilo koju.
 - **Oči:** Pri prilagodbi fotografiji oba oka ostaju jednako udaljena od sredine, na istoj visini i dubini, da igrač u igri ne škilji. Ranije izrađena lica izradi ponovno.
 - **Izvještaj o kvaliteti:** Na „Izvozu” „Izvještaj o kvaliteti” provjerava odabrana (inače sva) lica: datoteke, teksture, minilica, odstupanja od fotografije, momčadi i cilj izvoza. Mijenja se samo ono što kliknete.
 - **Što treba ostati u mapi momčadi?** Pri pokretanju „Cijela momčad” birate što ostaje u mapi osim mapa igrača i „Screenshots”. Briše se samo nakon potpuno uspješne izrade.
 - „Izvještaj o kvaliteti” provjerava i mreže i oči, zaokružuje oči i kosu u 3D te ispravlja oči s kopijom. Prije izvoza pogreške se ponovno prikazuju.
+- Brada od drugog donora (ID, prazno = nema) („Odaberi bradu po slici“)

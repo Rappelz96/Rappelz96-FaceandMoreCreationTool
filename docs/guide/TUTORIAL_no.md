@@ -231,10 +231,11 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Batchmodus → **Hele laget**
 - **Flere mapper:** Etter den første mappen spør «Hele laget» om en til skal legges til. Med flere mapper er en mappe uten undermapper et eget lag med mappens navn.
 - **Flere ansikter samtidig:** Når flere ansikter bygges, lages opptil 4 samtidig hvis minne og prosessor strekker til. Ikke med «beste av 8», strømsparing eller i prosjekter.
-- **Klubbmappe:** Et ansikt med lag (skriv inn lag-ID/navn, «Bruk») bygges i `utdata\<ID>_<navn>`, ellers rett i utdatamappen. Allerede bygde flyttes ikke.
+- **Klubbmappe:** Et ansikt med lag (skriv inn lag-ID/navn, «Bruk») bygges i `utdata\<navn>`, ellers rett i utdatamappen. Allerede bygde flyttes ikke.
 - **Lagbilder:** Etter «Hele laget» har lagets mappe `Screenshots` med ett bilde per spiller og `squad_overview.png` med alle (krever rendering av resultatet).
 - **Valg av frisyre:** Hodebeskyttelse og hårbånd velges ikke lenger automatisk; dreadlocks og fletter bare når ingenting annet passer eller spillerens eget hode har dem. I frisyrevinduet kan du velge hvilken som helst.
 - **Øyne:** Når hodet tilpasses bildet, holdes begge øynene like langt fra midten, i samme høyde og dybde, så spilleren ikke skjeler i spillet. Lag tidligere ansikter på nytt.
 - **Kvalitetsrapport:** Under «Eksport» sjekker «Kvalitetsrapport» valgte (ellers alle) ansikter: filer, teksturer, miniansikter, avvik fra bildet, lag og eksportmål. Bare det du klikker på, endres.
 - **Hva skal bli i lagmappen?** Når du starter «Hele laget», velger du hva som blir i mappen i tillegg til spillermappene og «Screenshots». Det slettes bare etter en helt vellykket bygging.
 - «Kvalitetsrapport» sjekker også mesh og øyne, ringer inn øyne og hår i 3D og retter øynene med sikkerhetskopi. Feil vises igjen før eksport.
+- Skjegg fra en annen donor (ID, tom = ingen) („Velg skjegg etter bilde“)

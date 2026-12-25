@@ -231,10 +231,11 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Batch-tilstand → **Hele holdet**
 - **Flere mapper:** Efter den første mappe spørger „Hele holdet“, om der skal tilføjes en til. Med flere mapper er en mappe uden undermapper sit eget hold med mappens navn.
 - **Flere ansigter på én gang:** Når flere ansigter bygges, laves op til 4 samtidig, hvis hukommelse og processor rækker. Ikke med „bedste af 8“, strømbesparelse eller i projekter.
-- **Klubmappe:** Et ansigt med hold (indtast hold-ID/navn, „Brug“) bygges i `output\<ID>_<navn>`, ellers direkte i outputmappen. Allerede byggede flyttes ikke.
+- **Klubmappe:** Et ansigt med hold (indtast hold-ID/navn, „Brug“) bygges i `output\<navn>`, ellers direkte i outputmappen. Allerede byggede flyttes ikke.
 - **Holdbilleder:** Efter „Hele holdet“ har holdets mappe `Screenshots` med et billede pr. spiller og `squad_overview.png` med alle (kræver rendering af resultatet).
 - **Valg af frisure:** Hovedbeskyttelse og hårbånd vælges ikke længere automatisk; dreadlocks og fletninger kun, når intet andet passer, eller spillerens eget hoved har dem. I frisurevinduet kan du stadig vælge enhver frisure.
 - **Øjne:** Når hovedet tilpasses fotoet, holdes begge øjne lige langt fra midten, i samme højde og dybde, så spilleren ikke skeler i spillet. Byg tidligere ansigter igen.
 - **Kvalitetsrapport:** Under "Eksport" tjekker "Kvalitetsrapport" de valgte (ellers alle) ansigter: filer, teksturer, miniansigter, afvigelser fra fotoet, hold og eksportmål. Kun det, du klikker på, ændres.
 - **Hvad skal blive i holdmappen?** Når "Hele holdet" startes, vælger du, hvad der bliver i holdmappen ud over spillermapperne og "Screenshots". Der slettes kun efter en helt vellykket bygning.
 - "Kvalitetsrapport" tjekker også mesh og øjne, markerer øjne og hår i 3D og kan rette øjnene med sikkerhedskopi. Fejl vises igen før eksport.
+- Skæg fra en anden donor (ID, tom = intet) („Vælg skæg efter billede“)

@@ -231,10 +231,11 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Pakešu režīms → **Visa komanda**
 - **Vairākas mapes:** Pēc pirmās mapes “Visa komanda” jautā, vai pievienot vēl vienu. Ja mapes ir vairākas, mape bez apakšmapēm ir atsevišķa komanda ar mapes nosaukumu.
 - **Vairākas sejas vienlaikus:** Veidojot vairākas sejas, vienlaikus top līdz 4, ja atmiņa un procesors to ļauj. Ne ar “labākā no 8”, enerģijas taupīšanu vai projektos.
-- **Kluba mape:** Seja ar komandu (ievadiet komandas ID/nosaukumu, “Izmantot”) tiek veidota mapē `izvade\<ID>_<nosaukums>`, citādi tieši izvadē. Jau izveidotās netiek pārvietotas.
+- **Kluba mape:** Seja ar komandu (ievadiet komandas ID/nosaukumu, “Izmantot”) tiek veidota mapē `izvade\<nosaukums>`, citādi tieši izvadē. Jau izveidotās netiek pārvietotas.
 - **Komandas attēli:** Pēc “Visa komanda” komandas mapē ir `Screenshots` ar attēlu katram spēlētājam un `squad_overview.png` ar visiem (nepieciešama rezultāta renderēšana).
 - **Frizūras izvēle:** Galvas aizsargus un matu lentes vairs neizvēlas automātiski; dredus un bizītes tikai tad, ja nekas cits neder vai tie ir spēlētāja paša galvai. Frizūru logā vari izvēlēties jebkuru.
 - **Acis:** Pielāgojot galvu fotoattēlam, abas acis paliek vienādā attālumā no vidus, vienā augstumā un dziļumā, lai spēlētājs spēlē nešķielētu. Agrāk veidotās sejas izveido no jauna.
 - **Kvalitātes atskaite:** Sadaļā „Eksports“ „Kvalitātes atskaite“ pārbauda atlasītās (citādi visas) sejas: failus, tekstūras, minisejas, atšķirības no foto, komandas un eksporta mērķi. Mainās tikai tas, uz kā noklikšķināt.
 - **Kam jāpaliek komandas mapē?** Palaižot „Visa komanda“, izvēlaties, kas paliek mapē bez spēlētāju mapēm un „Screenshots“. Dzēš tikai pēc pilnībā veiksmīgas izveides.
 - „Kvalitātes atskaite“ pārbauda arī tīklus un acis, 3D apvelk acis un matus un labo acis ar kopiju. Pirms eksporta kļūdas parāda vēlreiz.
+- Bārda no cita donora (ID, tukšs = nav) („Izvēlēties bārdu pēc attēla“)

@@ -231,10 +231,11 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - Grupni režim → **Цео тим**
 - **Више фасцикли:** После прве фасцикле „Цео тим“ пита да ли да дода још једну. Код више фасцикли, фасцикла без потфасцикли је посебан тим са именом фасцикле.
 - **Више лица одједном:** При изради више лица до 4 настају истовремено ако меморија и процесор то дозвољавају. Не уз „најбоља од 8“, уштеду енергије ни у пројектима.
-- **Фасцикла клуба:** Лице са тимом (унесите ID/назив тима, „Koristi“) прави се у `излаз\<ID>_<назив>`, иначе директно у излаз. Већ направљена се не премештају.
+- **Фасцикла клуба:** Лице са тимом (унесите ID/назив тима, „Koristi“) прави се у `излаз\<назив>`, иначе директно у излаз. Већ направљена се не премештају.
 - **Слике тима:** После „Цео тим“ фасцикла тима садржи `Screenshots` са по једном сликом по играчу и `squad_overview.png` са свима (потребно је приказивање резултата).
 - **Izbor frizure:** Štitnici za glavu i trake više se ne biraju automatski; dredovi i pletenice samo ako ništa drugo ne odgovara ili ih ima sopstvena glava igrača. U prozoru frizura možeš da izabereš bilo koju.
 - **Oči:** Pri prilagođavanju fotografiji oba oka ostaju jednako udaljena od sredine, na istoj visini i dubini, da igrač u igri ne škilji. Ranije napravljena lica napravi ponovo.
 - **Izveštaj o kvalitetu:** Na „Izvozu“ „Izveštaj o kvalitetu“ proverava izabrana (inače sva) lica: datoteke, teksture, mini lica, odstupanja od fotografije, timove i cilj izvoza. Menja se samo ono što kliknete.
 - **Šta treba da ostane u fascikli tima?** Pri pokretanju „Ceo tim“ birate šta ostaje u fascikli osim fascikli igrača i „Screenshots“. Briše se samo posle potpuno uspešne izrade.
 - „Izveštaj o kvalitetu“ proverava i mreže i oči, zaokružuje oči i kosu u 3D i ispravlja oči sa kopijom. Pre izvoza greške se ponovo prikazuju.
+- Брада од другог донора (ID, празно = нема) („Изабери браду по слици“)

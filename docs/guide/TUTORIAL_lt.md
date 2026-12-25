@@ -231,10 +231,11 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Paketinis režimas → **Visa komanda**
 - **Keli aplankai:** Po pirmojo aplanko „Visa komanda“ paklausia, ar pridėti dar vieną. Kai aplankų keli, aplankas be poaplankių yra atskira komanda aplanko pavadinimu.
 - **Keli veidai vienu metu:** Kuriant kelis veidus, vienu metu sukuriama iki 4, jei leidžia atmintis ir procesorius. Ne su „geriausia iš 8“, energijos taupymu ar projektuose.
-- **Klubo aplankas:** Veidas su komanda (įveskite komandos ID/pavadinimą, „Naudoti“) kuriamas aplanke `išvestis\<ID>_<pavadinimas>`, kitaip tiesiai į išvestį. Jau sukurti neperkeliami.
+- **Klubo aplankas:** Veidas su komanda (įveskite komandos ID/pavadinimą, „Naudoti“) kuriamas aplanke `išvestis\<pavadinimas>`, kitaip tiesiai į išvestį. Jau sukurti neperkeliami.
 - **Komandos paveikslai:** Po „Visa komanda“ komandos aplanke yra `Screenshots` su kiekvieno žaidėjo paveikslu ir `squad_overview.png` su visais (reikia atvaizduoti rezultatą).
 - **Šukuosenos parinkimas:** Galvos apsaugos ir plaukų juostos nebeparenkamos automatiškai; dredai ir kasytės – tik kai niekas kitas netinka arba juos turi paties žaidėjo galva. Šukuosenų lange gali pasirinkti bet kurią.
 - **Akys:** Derinant galvą prie nuotraukos abi akys lieka vienodu atstumu nuo vidurio, tame pačiame aukštyje ir gylyje, kad žaidėjas žaidime nežvairuotų. Anksčiau sukurtus veidus sukurk iš naujo.
 - **Kokybės ataskaita:** Skiltyje „Eksportas“ „Kokybės ataskaita“ tikrina pažymėtus (kitaip visus) veidus: failus, tekstūras, miniveidus, neatitikimus nuotraukai, komandas ir eksporto vietą. Keičiama tik tai, ką spustelite.
 - **Kas turi likti komandos aplanke?** Paleisdami „Visa komanda“ pasirenkate, kas lieka aplanke be žaidėjų aplankų ir „Screenshots“. Trinama tik po visiškai sėkmingo sukūrimo.
 - „Kokybės ataskaita“ tikrina ir tinklus bei akis, 3D apibraukia akis ir plaukus ir pataiso akis su kopija. Prieš eksportą klaidos parodomos dar kartą.
+- Barzda iš kito donoro (ID, tuščia = nėra) („Pasirinkti barzdą pagal paveikslą“)

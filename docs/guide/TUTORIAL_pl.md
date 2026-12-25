@@ -231,10 +231,11 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Tryb wsadowy → **Cała drużyna**
 - **Kilka folderów:** Po pierwszym folderze „Cała drużyna” pyta, czy dodać kolejny. Przy kilku folderach folder bez podfolderów jest osobną drużyną o nazwie folderu.
 - **Kilka twarzy naraz:** Przy tworzeniu wielu twarzy powstają nawet 4 jednocześnie, jeśli pozwalają na to pamięć i procesor. Nie przy „najlepszej z 8”, oszczędzaniu energii ani w projektach.
-- **Folder klubu:** Twarz z drużyną (wpisz ID/nazwę drużyny, „Użyj”) powstaje w `wyjście\<ID>_<nazwa>`, w przeciwnym razie bezpośrednio w wyjściu. Gotowe twarze nie są przenoszone.
+- **Folder klubu:** Twarz z drużyną (wpisz ID/nazwę drużyny, „Użyj”) powstaje w `wyjście\<nazwa>`, w przeciwnym razie bezpośrednio w wyjściu. Gotowe twarze nie są przenoszone.
 - **Obrazy drużyny:** Po „Cała drużyna” w folderze drużyny jest `Screenshots` z obrazem każdego zawodnika i `squad_overview.png` ze wszystkimi (wymaga renderowania wyniku).
 - **Wybór fryzury:** Ochraniacze głowy i opaski nie są już wybierane automatycznie; dredy i warkoczyki tylko wtedy, gdy nic innego nie pasuje albo ma je własna głowa zawodnika. W oknie fryzur możesz wybrać dowolną.
 - **Oczy:** Przy dopasowaniu do zdjęcia oba oczy pozostają w tej samej odległości od środka, na tej samej wysokości i głębokości, aby zawodnik w grze nie zezował. Wcześniejsze twarze utwórz ponownie.
 - **Raport jakości:** W „Eksporcie” „Raport jakości” sprawdza zaznaczone (inaczej wszystkie) twarze: pliki, tekstury, minitwarze, różnice względem zdjęcia, drużyny i cel eksportu. Zmienia się tylko to, co klikniesz.
 - **Co ma zostać w folderze drużyny?** Uruchamiając „Całą drużynę”, wybierasz, co zostaje w folderze oprócz folderów zawodników i „Screenshots”. Usuwanie następuje tylko po w pełni udanym utworzeniu.
 - „Raport jakości” sprawdza też siatki i oczy, zaznacza oczy i włosy w 3D oraz poprawia oczy z kopią. Przed eksportem błędy są pokazywane ponownie.
+- Broda od innego dawcy (ID, puste = brak) („Wybierz brodę z obrazka“)

@@ -231,10 +231,11 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Batchmodus → **Heel team**
 - **Meerdere mappen:** Na de eerste map vraagt „Heel team” of er nog een bij moet. Bij meerdere mappen is een map zonder submappen een eigen team met de mapnaam.
 - **Meerdere gezichten tegelijk:** Bij het bouwen van meerdere gezichten worden er tot 4 tegelijk gemaakt als geheugen en processor dat toelaten. Niet bij „beste van 8”, energiebesparing of in projecten.
-- **Clubmap:** Een gezicht met team (team-ID/naam invullen, „Gebruiken”) wordt gebouwd in `uitvoer\<ID>_<naam>`, anders direct in de uitvoer. Al gebouwde gezichten worden niet verplaatst.
+- **Clubmap:** Een gezicht met team (team-ID/naam invullen, „Gebruiken”) wordt gebouwd in `uitvoer\<naam>`, anders direct in de uitvoer. Al gebouwde gezichten worden niet verplaatst.
 - **Teamafbeeldingen:** Na „Heel team” bevat de teammap `Screenshots` met een afbeelding per speler en `squad_overview.png` met allemaal (vereist het renderen van het resultaat).
 - **Kapselkeuze:** Hoofdbeschermers en haarbanden worden niet meer automatisch gekozen; dreadlocks en vlechten alleen als niets anders past of het eigen hoofd van de speler ze heeft. In het kapselvenster kun je elk kapsel kiezen.
 - **Ogen:** Bij het aanpassen aan de foto blijven beide ogen even ver van het midden, op dezelfde hoogte en diepte, zodat de speler in het spel niet scheel kijkt. Maak eerder gemaakte gezichten opnieuw.
 - **Kwaliteitsrapport:** Op ‘Exporteren’ controleert ‘Kwaliteitsrapport’ de geselecteerde (anders alle) gezichten: bestanden, texturen, minifaces, afwijkingen van de foto, teams en exportdoel. Alleen wat jij aanklikt verandert.
 - **Wat moet in de teammap blijven?** Bij het starten van ‘Heel team’ kies je wat naast de spelersmappen en ‘Screenshots’ in de map blijft. Verwijderd wordt alleen na een volledig geslaagde bouw.
 - Het ‘Kwaliteitsrapport’ controleert ook meshes en ogen, omcirkelt ogen en haar in 3D en corrigeert ogen met back-up. Voor het exporteren worden fouten opnieuw getoond.
+- Baard van een andere donor (ID, leeg = geen) („Baard op beeld kiezen“)

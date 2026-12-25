@@ -1,3 +1,8 @@
+# v0.103.0 — 2026-12-26
+
+## New Features
+- Beard from a second donor: in the rebuild window (or with --beard-from) the hairstyle stays and only the beard comes from another face. The donors with a beard of their own can be picked by picture.
+
 # v0.102.0 — 2026-12-25
 
 ## New Features

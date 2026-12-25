@@ -231,10 +231,11 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - Modo lote → **Equipa completa**
 - **Várias pastas:** Depois da primeira pasta, «Equipa completa» pergunta se deve juntar outra. Com várias pastas, uma pasta sem subpastas é uma equipa própria com o nome da pasta.
 - **Várias caras ao mesmo tempo:** Ao criar várias caras, são feitas até 4 em simultâneo, se a memória e o processador o permitirem. Não com «a melhor de 8», poupança de energia nem em projetos.
-- **Pasta do clube:** Uma cara com equipa (introduzir ID/nome da equipa, «Usar») é criada em `saída\<ID>_<nome>`; caso contrário, diretamente na saída. As já criadas não são movidas.
+- **Pasta do clube:** Uma cara com equipa (introduzir ID/nome da equipa, «Usar») é criada em `saída\<nome>`; caso contrário, diretamente na saída. As já criadas não são movidas.
 - **Imagens da equipa:** Após «Equipa completa», a pasta da equipa tem `Screenshots` com uma imagem por jogador e `squad_overview.png` com todos (requer renderizar o resultado).
 - **Escolha do penteado:** Protetores de cabeça e fitas já não são escolhidos automaticamente; rastas e tranças só quando nada mais serve ou a própria cabeça do jogador as tem. Na janela de penteados pode escolher qualquer um.
 - **Olhos:** Ao ajustar a cabeça à foto, os dois olhos ficam à mesma distância do centro, à mesma altura e profundidade, para o jogador não parecer estrábico no jogo. Volte a criar os rostos anteriores.
 - **Relatório de qualidade:** Em «Exportar», o «Relatório de qualidade» verifica os rostos selecionados (ou todos): ficheiros, texturas, minifaces, diferenças para a foto, equipas e destino. Só muda o que clicar.
 - **O que deve ficar na pasta da equipa?** Ao iniciar «Equipa completa» escolhe o que fica na pasta além das pastas dos jogadores e de «Screenshots». Só se apaga após uma criação totalmente bem-sucedida.
 - O «Relatório de qualidade» também verifica malhas e olhos, assinala olhos e cabelo em 3D e corrige os olhos com cópia. Antes de exportar os erros voltam a ser mostrados.
+- Barba de outro doador (ID, vazio = nenhuma) („Escolher a barba por imagem“)

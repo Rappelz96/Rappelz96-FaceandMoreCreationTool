@@ -81,8 +81,12 @@ def _layout(model, source, index):
 
 def keep_eyes(own, new):
     """Append the eye meshes of the face's `own` hair model to the `new` one.  Returns how many."""
-    eyes = [i for i in range(len(own.meshes)) if _is_eye(own.material_of(i))]
-    for i in eyes:
+    return append_meshes(own, new, [i for i in range(len(own.meshes)) if _is_eye(own.material_of(i))])
+
+
+def append_meshes(own, new, picked):
+    """Append the meshes `picked` of the `own` hair model to the `new` one.  Returns how many."""
+    for i in picked:
         mesh = own.meshes[i]
         record = copy.copy(mesh.record)
         record.material_instance = _material(new, own, record.material_instance)
@@ -107,4 +111,4 @@ def keep_eyes(own, new):
         new.mesh_group_entries.append(added)
         new.mesh_records.append(record)
         new.meshes.append(type(mesh)(record, {k: v.copy() for k, v in mesh.vertices.items()}, mesh.indices.copy()))
-    return len(eyes)
+    return len(picked)

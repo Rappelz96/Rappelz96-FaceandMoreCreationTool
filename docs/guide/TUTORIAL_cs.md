@@ -231,10 +231,11 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Dávkový režim → **Celý tým**
 - **Více složek:** Po první složce se „Celý tým“ zeptá, zda přidat další. Při více složkách je složka bez podsložek samostatný tým pojmenovaný podle složky.
 - **Více obličejů najednou:** Při vytváření více obličejů vznikají až 4 současně, pokud stačí paměť a procesor. Neplatí pro „nejlepší z 8“, úsporu energie a projekty.
-- **Složka klubu:** Obličej s týmem (zadejte ID/název týmu, „Použít“) se vytvoří do `výstup\<ID>_<název>`, jinak přímo do výstupu. Hotové obličeje se nepřesouvají.
+- **Složka klubu:** Obličej s týmem (zadejte ID/název týmu, „Použít“) se vytvoří do `výstup\<název>`, jinak přímo do výstupu. Hotové obličeje se nepřesouvají.
 - **Obrázky týmu:** Po „Celý tým“ je ve složce týmu `Screenshots` s obrázkem každého hráče a `squad_overview.png` se všemi (vyžaduje vykreslení výsledku).
 - **Výběr účesu:** Chrániče hlavy a čelenky se už nevybírají automaticky; dredy a copánky jen když nic jiného nesedí nebo je má vlastní hlava hráče. V okně účesů si můžeš vybrat kterýkoli.
 - **Oči:** Při přizpůsobení fotce zůstávají obě oči stejně daleko od středu, ve stejné výšce i hloubce, aby hráč ve hře nešilhal. Dříve vytvořené obličeje vytvoř znovu.
 - **Zpráva o kvalitě:** V části „Export“ zkontroluje „Zpráva o kvalitě“ vybrané (jinak všechny) obličeje: soubory, textury, miniobličeje, rozdíly oproti fotce, týmy a cíl exportu. Mění se jen to, na co kliknete.
 - **Co má zůstat ve složce týmu?** Při spuštění „Celý tým“ vybereš, co ve složce zůstane kromě složek hráčů a „Screenshots“. Maže se jen po zcela úspěšném vytvoření.
 - „Zpráva o kvalitě“ kontroluje i sítě a oční bulvy, ve 3D označí oči a vlasy a umí oči opravit se zálohou. Před exportem se chyby ukážou znovu.
+- Vousy od jiného dárce (ID, prázdné = žádné) („Vybrat vousy podle obrázku“)

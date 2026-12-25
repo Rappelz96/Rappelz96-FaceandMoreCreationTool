@@ -231,10 +231,11 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Erätila → **Koko joukkue**
 - **Useita kansioita:** Ensimmäisen kansion jälkeen ”Koko joukkue” kysyy, lisätäänkö vielä toinen. Kun kansioita on useita, alikansioton kansio on oma joukkueensa, jonka nimi on kansion nimi.
 - **Useita kasvoja kerralla:** Kun rakennetaan useita kasvoja, jopa 4 valmistuu samanaikaisesti, jos muisti ja suoritin riittävät. Ei toiminnossa ”paras 8:sta”, virransäästössä eikä projekteissa.
-- **Seuran kansio:** Kasvot, joilla on joukkue (anna joukkueen ID/nimi, ”Käytä”), rakennetaan kansioon `tuloste\<ID>_<nimi>`, muuten suoraan tulostekansioon. Jo rakennettuja ei siirretä.
+- **Seuran kansio:** Kasvot, joilla on joukkue (anna joukkueen ID/nimi, ”Käytä”), rakennetaan kansioon `tuloste\<nimi>`, muuten suoraan tulostekansioon. Jo rakennettuja ei siirretä.
 - **Joukkueen kuvat:** ”Koko joukkue” jälkeen joukkueen kansiossa on `Screenshots`, jossa kuva jokaisesta pelaajasta ja `squad_overview.png` kaikista (vaatii tuloksen renderöinnin).
 - **Kampauksen valinta:** Päänsuojia ja hiuspantoja ei enää valita automaattisesti; rastat ja letit vain, jos mikään muu ei sovi tai pelaajan omassa päässä on ne. Kampausikkunassa voit valita minkä tahansa.
 - **Silmät:** Kun pää sovitetaan kuvaan, molemmat silmät pysyvät yhtä kaukana keskeltä, samalla korkeudella ja syvyydellä, jottei pelaaja näytä kierosilmäiseltä pelissä. Luo aiemmat kasvot uudelleen.
 - **Laaturaportti:** ”Vienti”-sivulla ”Laaturaportti” tarkistaa valitut (muuten kaikki) kasvot: tiedostot, tekstuurit, minikuvat, erot kuvaan, joukkueet ja vientikohteen. Vain napsauttamasi muuttuu.
 - **Mitä joukkueen kansioon jää?** Kun käynnistät ”Koko joukkueen”, valitset, mitä kansioon jää pelaajakansioiden ja ”Screenshots”-kansion lisäksi. Poisto tehdään vain täysin onnistuneen luonnin jälkeen.
 - ”Laaturaportti” tarkistaa myös verkot ja silmät, ympyröi silmät ja hiukset 3D:ssä ja korjaa silmät varmuuskopiolla. Virheet näytetään uudelleen ennen vientiä.
+- Parta toiselta luovuttajalta (ID, tyhjä = ei) („Valitse parta kuvasta“)

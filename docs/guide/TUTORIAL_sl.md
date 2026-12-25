@@ -231,10 +231,11 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Paketni način → **Celotna ekipa**
 - **Več map:** Po prvi mapi »Celotna ekipa« vpraša, ali naj doda še eno. Pri več mapah je mapa brez podmap samostojna ekipa z imenom mape.
 - **Več obrazov hkrati:** Pri izdelavi več obrazov nastajajo do 4 hkrati, če zadoščata pomnilnik in procesor. Ne pri »najboljši od 8«, varčevanju z energijo ali v projektih.
-- **Mapa kluba:** Obraz z ekipo (vnesite ID/ime ekipe, »Uporabi«) se izdela v `izhod\<ID>_<ime>`, sicer neposredno v izhod. Že izdelani se ne premaknejo.
+- **Mapa kluba:** Obraz z ekipo (vnesite ID/ime ekipe, »Uporabi«) se izdela v `izhod\<ime>`, sicer neposredno v izhod. Že izdelani se ne premaknejo.
 - **Slike ekipe:** Po »Celotna ekipa« je v mapi ekipe `Screenshots` s sliko vsakega igralca in `squad_overview.png` z vsemi (potreben je izris rezultata).
 - **Izbira pričeske:** Ščitniki za glavo in trakovi se ne izbirajo več samodejno; dredi in kitke le, če nič drugega ne ustreza ali jih ima igralčeva lastna glava. V oknu pričesk lahko izbereš katero koli.
 - **Oči:** Pri prilagajanju fotografiji ostaneta očesi enako oddaljeni od sredine, na isti višini in globini, da igralec v igri ne škili. Prej narejene obraze naredi znova.
 - **Poročilo o kakovosti:** Na strani »Izvoz« »Poročilo o kakovosti« preveri izbrane (sicer vse) obraze: datoteke, teksture, miniobraze, odstopanja od fotografije, ekipe in cilj izvoza. Spremeni se le, kar kliknete.
 - **Kaj naj ostane v mapi ekipe?** Ob zagonu »Cela ekipa« izberete, kaj ostane v mapi poleg map igralcev in »Screenshots«. Briše se le po povsem uspešni izdelavi.
 - »Poročilo o kakovosti« preveri tudi mreže in oči, v 3D obkroži oči in lase ter popravi oči s kopijo. Pred izvozom se napake znova pokažejo.
+- Brada drugega darovalca (ID, prazno = brez) („Izberi brado po sliki“)

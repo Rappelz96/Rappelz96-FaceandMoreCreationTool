@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.102.0'
+VERSION = '0.103.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -2795,6 +2795,8 @@ class App:
             cmd += ['--beard-colour', cfg['beard_colour']]
         if cfg.get('donor_beard', 'auto') != 'auto':
             cmd += ['--donor-beard', cfg['donor_beard']]
+        if cfg.get('beard_from'):
+            cmd += ['--beard-from', cfg['beard_from']]
         if not cfg['reshape']:
             cmd.append('--no-reshape')
         elif cfg.get('use_flame'):
@@ -3379,6 +3381,14 @@ class App:
                 return cached
             return None
 
+        def pick_beard():
+            from faceforge.hair_beard_ui import BeardPicker
+            reference = donor_folder(info.get('base', '')) or donor_folder(info.get('hair', ''))
+            if reference is None:
+                messagebox.showinfo(APP_NAME, self.t('hair_donor_pick'), parent=dlg)
+                return
+            BeardPicker(self, dlg, all_ids, donor_folder, reference, beard_from_v.set)
+
         def preview_path(donor):
             category = cat_display.get(hair_cat_v.get(), 'all')
             exact = catalog_dirs.get(donor) if category != 'all' else None
@@ -3454,6 +3464,10 @@ class App:
         ttk.Label(rb, text=self.t('pack_beard_colour')).pack(anchor='w', pady=(4, 0))
         beard_col_v = tk.StringVar(value=colour_label(info.get('beard_colour', ''), self.cfg['lang']))
         ttk.Combobox(rb, textvariable=beard_col_v, width=18, state='readonly', values=colour_labels(self.cfg['lang'])).pack(anchor='w')
+        ttk.Label(rb, text=self.t('beard_from'), wraplength=260).pack(anchor='w', pady=(4, 0))
+        beard_from_v = tk.StringVar(value=info.get('beard_from', ''))
+        ttk.Entry(rb, textvariable=beard_from_v, width=20).pack(anchor='w')
+        ttk.Button(rb, text=self.t('beard_pick'), command=lambda: pick_beard()).pack(anchor='w')
         rec_v = tk.BooleanVar(value=info.get('recolour', True))
         ttk.Checkbutton(rb, text=self.t('recolour'), variable=rec_v).pack(anchor='w')
         ttk.Label(rb, text=self.t('scalp_mode')).pack(anchor='w', pady=(4, 0))
@@ -3521,29 +3535,32 @@ class App:
 
         def rebuild_settings():
             return (base_v.get(), hair_v.get(), rec_v.get(), shp_v.get(), flame_v.get(),
-                    geometry_light_v.get(), scalp_v.get(), col_v.get(), db_v.get(), beard_col_v.get())
+                    geometry_light_v.get(), scalp_v.get(), col_v.get(), db_v.get(), beard_col_v.get(),
+                    beard_from_v.get())
 
         saved_settings = rebuild_settings()
-        build_variables = (base_v, hair_v, rec_v, shp_v, flame_v, geometry_light_v, scalp_v, col_v, db_v, beard_col_v)
+        build_variables = (base_v, hair_v, rec_v, shp_v, flame_v, geometry_light_v, scalp_v, col_v, db_v, beard_col_v, beard_from_v)
         if project:
             stored_build = stored_draft.get('build', ())
-            if len(stored_build) == len(build_variables) - 1:
+            if len(stored_build) == len(build_variables) - 2:        # draft from before the beard colour
                 stored_build = (*stored_build, '' if stored_draft.get('build_codes') else colour_label('', self.cfg['lang']))
+            if len(stored_build) == len(build_variables) - 1:        # draft from before the second beard donor
+                stored_build = (*stored_build, '')
             if len(stored_build) == len(build_variables):
                 if stored_draft.get('build_codes'):
-                    b, h, rec, shp, flame, light, scalp, colour, beard, beard_colour = stored_build
+                    b, h, rec, shp, flame, light, scalp, colour, beard, beard_colour, beard_from = stored_build
                     hair_codes = {code: label for label, code in modes.items()}
                     stored_build = (self.t('base_auto') if b == 'auto' else b, hair_codes.get(h, h),
                                     rec, shp, flame and flame_available, light, self.t('scalp_' + scalp),
                                     colour_label(colour, self.cfg['lang']), beard_label(beard, self.cfg['lang']),
-                                    colour_label(beard_colour, self.cfg['lang']))
+                                    colour_label(beard_colour, self.cfg['lang']), beard_from)
                 for variable, value in zip(build_variables, stored_build):
                     variable.set(value)
 
             def build_codes():
-                b, h, rec, shp, flame, light, scalp, colour, beard, beard_colour = rebuild_settings()
+                b, h, rec, shp, flame, light, scalp, colour, beard, beard_colour, beard_from = rebuild_settings()
                 return (base_key(b), modes.get(h, h), rec, shp, flame, light,
-                        self.scalp_labels.get(scalp, 'auto'), colour_key(colour), beard_key(beard), colour_key(beard_colour))
+                        self.scalp_labels.get(scalp, 'auto'), colour_key(colour), beard_key(beard), colour_key(beard_colour), beard_from)
 
             rebuild_capture['draft_selection'] = build_codes
             for variable in build_variables:
@@ -3561,6 +3578,8 @@ class App:
                        geometry_light=geometry_light_v.get(),
                        scalp_mode=self.scalp_labels.get(scalp_v.get(), 'auto'),
                        hair_colour=colour_key(col_v.get()), beard_colour=colour_key(beard_col_v.get()), donor_beard=beard_key(db_v.get()))
+            donor = beard_from_v.get().strip()
+            cfg['beard_from'] = donor_folder(donor) or donor
             cfg['render_result'] = True
             cfg['render_hair'] = cfg['render_hair'] or os.path.isfile(
                 os.path.join(player_out, r['id'] + '_haar_vorschlaege.png'))

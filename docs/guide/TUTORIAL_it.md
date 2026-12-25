@@ -231,10 +231,11 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Modalità batch → **Squadra completa**
 - **Più cartelle:** Dopo la prima cartella, «Squadra completa» chiede se aggiungerne un’altra. Con più cartelle, una cartella senza sottocartelle è una squadra a sé, con il nome della cartella.
 - **Più volti insieme:** Quando si creano più volti, ne vengono creati fino a 4 contemporaneamente se memoria e processore lo permettono. Non con «la migliore di 8», risparmio energetico o nei progetti.
-- **Cartella del club:** Un volto con squadra (inserire ID/nome squadra, «Usa») viene creato in `output\<ID>_<nome>`, altrimenti direttamente nell’output. Quelli già creati non vengono spostati.
+- **Cartella del club:** Un volto con squadra (inserire ID/nome squadra, «Usa») viene creato in `output\<nome>`, altrimenti direttamente nell’output. Quelli già creati non vengono spostati.
 - **Immagini della squadra:** Dopo «Squadra completa», la cartella della squadra contiene `Screenshots` con un’immagine per giocatore e `squad_overview.png` con tutti (richiede il rendering del risultato).
 - **Scelta dell’acconciatura:** Caschetti protettivi e fasce non vengono più scelti automaticamente; dreadlock e treccine solo se non va bene altro o se li ha la testa del giocatore stesso. Nella finestra delle acconciature puoi scegliere qualsiasi.
 - **Occhi:** Adattando la testa alla foto, i due occhi restano alla stessa distanza dal centro, alla stessa altezza e profondità, così il giocatore non appare strabico nel gioco. Ricrea i volti fatti prima.
 - **Rapporto qualità:** In «Esporta», «Rapporto qualità» controlla i volti selezionati (altrimenti tutti): file, texture, miniface, differenze dalla foto, squadre e destinazione. Cambia solo ciò che clicchi tu.
 - **Cosa deve restare nella cartella della squadra?** Avviando «Squadra intera» scegli cosa resta nella cartella oltre alle cartelle dei giocatori e a «Screenshots». Si elimina solo dopo una creazione completamente riuscita.
 - Il «Rapporto qualità» controlla anche mesh e occhi, cerchia occhi e capelli in 3D e corregge gli occhi con copia. Prima dell’esportazione gli errori vengono mostrati di nuovo.
+- Barba di un altro donatore (ID, vuoto = nessuna) („Scegli la barba da immagine“)

@@ -231,10 +231,11 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Modo lote → **Equipo completo**
 - **Varias carpetas:** Tras la primera carpeta, «Equipo completo» pregunta si desea añadir otra. Con varias carpetas, una carpeta sin subcarpetas es un equipo propio con el nombre de la carpeta.
 - **Varias caras a la vez:** Al crear varias caras se hacen hasta 4 al mismo tiempo, si la memoria y el procesador lo permiten. No con «la mejor de 8», ahorro de energía ni en proyectos.
-- **Carpeta del club:** Una cara con equipo (introducir ID/nombre del equipo, «Usar») se crea en `salida\<ID>_<nombre>`; si no, directamente en la salida. Las ya creadas no se mueven.
+- **Carpeta del club:** Una cara con equipo (introducir ID/nombre del equipo, «Usar») se crea en `salida\<nombre>`; si no, directamente en la salida. Las ya creadas no se mueven.
 - **Imágenes del equipo:** Tras «Equipo completo», la carpeta del equipo tiene `Screenshots` con una imagen por jugador y `squad_overview.png` con todos (requiere renderizar el resultado).
 - **Elección del peinado:** Los protectores de cabeza y las cintas ya no se eligen automáticamente; las rastas y trenzas solo si nada más encaja o la propia cabeza del jugador las tiene. En la ventana de peinados puedes elegir cualquiera.
 - **Ojos:** Al adaptar la cabeza a la foto, ambos ojos quedan a la misma distancia del centro, a la misma altura y profundidad, para que el jugador no bizquee en el juego. Vuelve a crear las caras anteriores.
 - **Informe de calidad:** En «Exportar», «Informe de calidad» revisa las caras seleccionadas (si no, todas): archivos, texturas, minicaras, diferencias con la foto, equipos y destino. Solo cambia lo que tú pulses.
 - **¿Qué debe quedar en la carpeta del equipo?** Al iniciar «Equipo completo» eliges qué queda en la carpeta además de las carpetas de jugadores y «Screenshots». Solo se borra tras crear todo con éxito.
 - El «Informe de calidad» también revisa mallas y ojos, marca ojos y pelo en 3D y corrige los ojos con copia. Antes de exportar se muestran de nuevo los errores.
+- Barba de otro donante (ID, vacío = ninguna) („Elegir barba por imagen“)
