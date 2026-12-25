@@ -161,7 +161,7 @@
   "fteam_clear": "Remover equipa",
   "fteam_set": "Equipa para {n} rostos: {team}",
   "fteam_removed": "Equipa removida de {n} rostos",
-  "fteam_folders": "Exportar: uma pasta por equipa (<ID da equipa>_<nome>)",
+  "fteam_folders": "Exportar: uma pasta por equipa (<nome>)",
   "exported": "Exportado para {p}",
   "sider_dir": "Pasta do Sider (com sider.ini):",
   "install": "Instalar no FL27 / Sider",

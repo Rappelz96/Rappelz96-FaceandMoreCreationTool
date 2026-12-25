@@ -161,7 +161,7 @@
   "fteam_clear": "Odstrani ekipo",
   "fteam_set": "Ekipa za {n} obrazov: {team}",
   "fteam_removed": "Ekipa odstranjena pri {n} obrazih",
-  "fteam_folders": "Izvoz: ena mapa na ekipo (<ID ekipe>_<ime>)",
+  "fteam_folders": "Izvoz: ena mapa na ekipo (<ime>)",
   "exported": "Izvoženo v {p}",
   "sider_dir": "Mapa Siderja (s sider.ini):",
   "install": "Namesti v FL27 / Sider",

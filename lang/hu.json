@@ -161,7 +161,7 @@
   "fteam_clear": "Csapat eltávolítása",
   "fteam_set": "Csapat {n} archoz: {team}",
   "fteam_removed": "Csapat eltávolítva {n} arcról",
-  "fteam_folders": "Exportálás: csapatonként egy mappa (<csapatazonosító>_<név>)",
+  "fteam_folders": "Exportálás: csapatonként egy mappa (<név>)",
   "exported": "Exportálva ide: {p}",
   "sider_dir": "Sider-mappa (sider.ini-vel):",
   "install": "Telepítés az FL27 / Siderbe",

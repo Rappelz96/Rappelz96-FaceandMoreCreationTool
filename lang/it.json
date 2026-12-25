@@ -161,7 +161,7 @@
   "fteam_clear": "Rimuovi squadra",
   "fteam_set": "Squadra per {n} volti: {team}",
   "fteam_removed": "Squadra rimossa da {n} volti",
-  "fteam_folders": "Esporta: una cartella per squadra (<ID squadra>_<nome>)",
+  "fteam_folders": "Esporta: una cartella per squadra (<nome>)",
   "exported": "Esportato in {p}",
   "sider_dir": "Cartella Sider (con sider.ini):",
   "install": "Installa in FL27 / Sider",

@@ -231,7 +231,7 @@
   "fteam_clear": "Fjern hold",
   "fteam_set": "Hold for {n} ansigter: {team}",
   "fteam_removed": "Hold fjernet fra {n} ansigter",
-  "fteam_folders": "Eksport: én mappe pr. hold (<hold-ID>_<holdnavn>)",
+  "fteam_folders": "Eksport: én mappe pr. hold (<holdnavn>)",
   "exported": "Eksporteret til {p}",
   "sider_dir": "Sider-mappe (med sider.ini):",
   "install": "Installer i FL27 / Sider",

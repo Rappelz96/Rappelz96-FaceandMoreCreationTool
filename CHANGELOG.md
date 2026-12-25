@@ -1,3 +1,8 @@
+# v0.100.5 — 2026-12-25
+
+## Improvements
+- "One folder per team" exports now name the folder like the team in the game ("1. FC Lokomotive Leipzig"), without the team ID and underscores. Without a team name the ID is used.
+
 # v0.100.4 — 2026-12-25
 
 ## Improvements

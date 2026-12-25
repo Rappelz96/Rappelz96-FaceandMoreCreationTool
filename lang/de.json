@@ -333,7 +333,7 @@
   "fteam_clear": "Team entfernen",
   "fteam_set": "Team für {n} Faces: {team}",
   "fteam_removed": "Team bei {n} Faces entfernt",
-  "fteam_folders": "Beim Export ein Ordner pro Team (<Team-ID>_<Teamname>)",
+  "fteam_folders": "Beim Export ein Ordner pro Team (<Teamname>)",
   "lip_projection_mm": "Lippen vor / zurück (mm)",
   "memory_2": "2 GB",
   "memory_4": "4 GB",

@@ -231,7 +231,7 @@
   "fteam_clear": "Odebrat tým",
   "fteam_set": "Tým pro {n} obličejů: {team}",
   "fteam_removed": "Tým odebrán u {n} obličejů",
-  "fteam_folders": "Export: jedna složka na tým (<ID týmu>_<název>)",
+  "fteam_folders": "Export: jedna složka na tým (<název>)",
   "exported": "Exportováno do {p}",
   "sider_dir": "Složka Sideru (se sider.ini):",
   "install": "Instalovat do FL27 / Sider",

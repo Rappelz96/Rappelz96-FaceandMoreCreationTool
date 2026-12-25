@@ -161,7 +161,7 @@
   "fteam_clear": "Ta bort lag",
   "fteam_set": "Lag för {n} ansikten: {team}",
   "fteam_removed": "Lag borttaget från {n} ansikten",
-  "fteam_folders": "Export: en mapp per lag (<lag-ID>_<lagnamn>)",
+  "fteam_folders": "Export: en mapp per lag (<lagnamn>)",
   "exported": "Exporterat till {p}",
   "sider_dir": "Sider-mapp (med sider.ini):",
   "install": "Installera i FL27 / Sider",

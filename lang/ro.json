@@ -161,7 +161,7 @@
   "fteam_clear": "Elimină echipa",
   "fteam_set": "Echipa pentru {n} fețe: {team}",
   "fteam_removed": "Echipa a fost eliminată de la {n} fețe",
-  "fteam_folders": "Export: un dosar pentru fiecare echipă (<ID echipă>_<nume>)",
+  "fteam_folders": "Export: un dosar pentru fiecare echipă (<nume>)",
   "exported": "Exportat în {p}",
   "sider_dir": "Dosar Sider (cu sider.ini):",
   "install": "Instalează în FL27 / Sider",

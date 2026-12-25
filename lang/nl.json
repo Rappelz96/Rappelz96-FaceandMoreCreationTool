@@ -161,7 +161,7 @@
   "fteam_clear": "Team verwijderen",
   "fteam_set": "Team voor {n} faces: {team}",
   "fteam_removed": "Team verwijderd bij {n} faces",
-  "fteam_folders": "Export: één map per team (<team-ID>_<teamnaam>)",
+  "fteam_folders": "Export: één map per team (<teamnaam>)",
   "exported": "Geëxporteerd naar {p}",
   "sider_dir": "Sider-map (met sider.ini):",
   "install": "Installeren in FL27 / Sider",

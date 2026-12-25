@@ -161,7 +161,7 @@
   "fteam_clear": "Eemalda meeskond",
   "fteam_set": "Meeskond {n} näole: {team}",
   "fteam_removed": "Meeskond eemaldati {n} näolt",
-  "fteam_folders": "Eksport: üks kaust meeskonna kohta (<meeskonna ID>_<nimi>)",
+  "fteam_folders": "Eksport: üks kaust meeskonna kohta (<nimi>)",
   "exported": "Eksporditud asukohta {p}",
   "sider_dir": "Sideri kaust (koos sider.ini-ga):",
   "install": "Paigalda FL27 / Siderisse",

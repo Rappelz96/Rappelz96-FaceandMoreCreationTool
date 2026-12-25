@@ -161,7 +161,7 @@
   "fteam_clear": "Pašalinti komandą",
   "fteam_set": "Komanda {n} veidams: {team}",
   "fteam_removed": "Komanda pašalinta iš {n} veidų",
-  "fteam_folders": "Eksportas: po aplanką kiekvienai komandai (<komandos ID>_<pavadinimas>)",
+  "fteam_folders": "Eksportas: po aplanką kiekvienai komandai (<pavadinimas>)",
   "exported": "Eksportuota į {p}",
   "sider_dir": "Sider aplankas (su sider.ini):",
   "install": "Įdiegti į FL27 / Sider",

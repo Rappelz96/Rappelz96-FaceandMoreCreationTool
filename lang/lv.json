@@ -161,7 +161,7 @@
   "fteam_clear": "Noņemt komandu",
   "fteam_set": "Komanda {n} sejām: {team}",
   "fteam_removed": "Komanda noņemta {n} sejām",
-  "fteam_folders": "Eksports: viena mape katrai komandai (<komandas ID>_<nosaukums>)",
+  "fteam_folders": "Eksports: viena mape katrai komandai (<nosaukums>)",
   "exported": "Eksportēts uz {p}",
   "sider_dir": "Sider mape (ar sider.ini):",
   "install": "Instalēt FL27 / Sider",

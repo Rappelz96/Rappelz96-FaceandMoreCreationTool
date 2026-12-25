@@ -161,7 +161,7 @@
   "fteam_clear": "Ukloni tim",
   "fteam_set": "Tim za {n} lica: {team}",
   "fteam_removed": "Tim uklonjen sa {n} lica",
-  "fteam_folders": "Izvoz: jedna fascikla po timu (<ID tima>_<naziv>)",
+  "fteam_folders": "Izvoz: jedna fascikla po timu (<naziv>)",
   "exported": "Izvezeno u {p}",
   "sider_dir": "Fascikla Sidera (sa sider.ini):",
   "install": "Instaliraj u FL27 / Sider",

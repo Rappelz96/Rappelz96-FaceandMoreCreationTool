@@ -161,7 +161,7 @@
   "fteam_clear": "Poista joukkue",
   "fteam_set": "Joukkue {n} kasvolle: {team}",
   "fteam_removed": "Joukkue poistettu {n} kasvolta",
-  "fteam_folders": "Vienti: yksi kansio joukkuetta kohden (<joukkueen ID>_<nimi>)",
+  "fteam_folders": "Vienti: yksi kansio joukkuetta kohden (<nimi>)",
   "exported": "Viety kohteeseen {p}",
   "sider_dir": "Sider-kansio (jossa sider.ini):",
   "install": "Asenna FL27 / Sideriin",

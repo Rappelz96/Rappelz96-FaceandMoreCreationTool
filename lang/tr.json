@@ -161,7 +161,7 @@
   "fteam_clear": "Takımı kaldır",
   "fteam_set": "{n} yüz için takım: {team}",
   "fteam_removed": "{n} yüzden takım kaldırıldı",
-  "fteam_folders": "Dışa aktarma: her takım için bir klasör (<takım kimliği>_<ad>)",
+  "fteam_folders": "Dışa aktarma: her takım için bir klasör (<ad>)",
   "exported": "{p} konumuna aktarıldı",
   "sider_dir": "Sider klasörü (sider.ini ile):",
   "install": "FL27 / Sider'a kur",

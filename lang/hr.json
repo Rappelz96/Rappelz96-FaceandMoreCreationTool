@@ -161,7 +161,7 @@
   "fteam_clear": "Ukloni momčad",
   "fteam_set": "Momčad za {n} lica: {team}",
   "fteam_removed": "Momčad uklonjena s {n} lica",
-  "fteam_folders": "Izvoz: jedna mapa po momčadi (<ID momčadi>_<naziv>)",
+  "fteam_folders": "Izvoz: jedna mapa po momčadi (<naziv>)",
   "exported": "Izvezeno u {p}",
   "sider_dir": "Mapa Sidera (sa sider.ini):",
   "install": "Instaliraj u FL27 / Sider",

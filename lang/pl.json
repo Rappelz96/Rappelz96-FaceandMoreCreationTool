@@ -161,7 +161,7 @@
   "fteam_clear": "Usuń drużynę",
   "fteam_set": "Drużyna dla {n} twarzy: {team}",
   "fteam_removed": "Usunięto drużynę z {n} twarzy",
-  "fteam_folders": "Eksport: jeden folder na drużynę (<ID drużyny>_<nazwa>)",
+  "fteam_folders": "Eksport: jeden folder na drużynę (<nazwa>)",
   "exported": "Wyeksportowano do {p}",
   "sider_dir": "Folder Sidera (z sider.ini):",
   "install": "Zainstaluj w FL27 / Sider",

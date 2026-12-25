@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.100.4'
+VERSION = '0.100.5'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -1938,11 +1938,13 @@ class App:
         return team_folders.label(self.face_teams().get(str(pid)))
 
     def team_folder(self, pid, cfg=None):
-        """Sub-folder for exports, only when "one folder per team" is switched on."""
-        from faceforge import team_folders
+        """Sub-folder for exports, only when "one folder per team" is switched on: the team's name as in the game
+        ("AC Sparta Praha"), its ID only without a name."""
         if not (cfg or self.cfg).get('team_folders'):
             return ''
-        return team_folders.folder(self.face_teams().get(str(pid)))
+        entry = self.face_teams().get(str(pid)) or {}
+        name = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', entry.get('name', '')).strip(' .')[:60].strip(' .')
+        return name or entry.get('id', '')
 
     def team_out(self, row, out):
         """Output folder of a face: <out>\\<team ID>_<team name> with a team, else <out>."""
