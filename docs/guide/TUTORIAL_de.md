@@ -313,3 +313,5 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 - **Bilder zum Team:** Nach „Gesamtes Team“ liegt im Ordner des Teams `Screenshots` mit einem Bild je Spieler und `squad_overview.png` mit allen Spielern (braucht „Ergebnis rendern“).
 - **Frisurenwahl:** Kopfschutz und Haarbänder werden nicht mehr automatisch gewählt; Dreadlocks, Twists und Zöpfe nur, wenn nichts anderes passt oder der eigene Kopf des Spielers sie hat. Im Frisuren-Fenster kannst du jede Frisur selbst wählen.
 - **Augen:** Beim Anpassen an das Foto bleiben beide Augen gleich weit von der Mitte, gleich hoch und gleich tief, damit die Figur im Spiel nicht schielt. Bereits gebaute Faces dafür neu erstellen.
+- **Qualitätsbericht:** Unter „Export“ prüft „Qualitätsbericht“ die ausgewählten (sonst alle) Faces: Dateien, Texturen, Minifaces, Abweichungen vom Foto, Teams und Export-Ziel. Geändert wird nur, was du selbst anklickst.
+- **Was soll im Teamordner bleiben?** Beim Start von „Ganzes Team“ wählst du, was außer den Spieler-Ordnern und „Screenshots“ im Teamordner bleibt. Gelöscht wird nur nach vollständig erfolgreichem Bau.

@@ -235,3 +235,5 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Holdbilleder:** Efter „Hele holdet“ har holdets mappe `Screenshots` med et billede pr. spiller og `squad_overview.png` med alle (kræver rendering af resultatet).
 - **Valg af frisure:** Hovedbeskyttelse og hårbånd vælges ikke længere automatisk; dreadlocks og fletninger kun, når intet andet passer, eller spillerens eget hoved har dem. I frisurevinduet kan du stadig vælge enhver frisure.
 - **Øjne:** Når hovedet tilpasses fotoet, holdes begge øjne lige langt fra midten, i samme højde og dybde, så spilleren ikke skeler i spillet. Byg tidligere ansigter igen.
+- **Kvalitetsrapport:** Under "Eksport" tjekker "Kvalitetsrapport" de valgte (ellers alle) ansigter: filer, teksturer, miniansigter, afvigelser fra fotoet, hold og eksportmål. Kun det, du klikker på, ændres.
+- **Hvad skal blive i holdmappen?** Når "Hele holdet" startes, vælger du, hvad der bliver i holdmappen ud over spillermapperne og "Screenshots". Der slettes kun efter en helt vellykket bygning.

@@ -478,7 +478,8 @@ class ExportPage:
             ttk.Button(bar, text=self.t(key), style=style, command=command).pack(side='left', padx=(0, 6))
         checks = ttk.Frame(body, style='Panel.TFrame')           # a second row: one would not fit the window
         checks.pack(fill='x', pady=(6, 0))
-        for key, command in (('mc_title', self.check_minifaces), ('cp_btn', self.compare_faces)):
+        for key, command in (('qc_title', self.check_quality), ('mc_title', self.check_minifaces),
+                             ('cp_btn', self.compare_faces)):
             ttk.Button(checks, text=self.t(key), command=command).pack(side='left', padx=(0, 6))
         self.progress = ttk.Progressbar(body, mode='determinate', style='Glow.Horizontal.TProgressbar')
         self.progress.pack(fill='x', pady=(8, 0))
@@ -504,6 +505,11 @@ class ExportPage:
         from .face_check_ui import MinifaceCheck
         chosen = self.faces.selected() or list(self.faces.rows.values())
         MinifaceCheck(self.app, chosen)
+
+    def check_quality(self):
+        from .quality_center_ui import QualityCenter
+        chosen = self.faces.selected() or list(self.faces.rows.values())
+        QualityCenter(self.app, chosen)
 
     def compare_faces(self):
         from .face_check_ui import compare

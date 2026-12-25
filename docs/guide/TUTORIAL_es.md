@@ -235,3 +235,5 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Imágenes del equipo:** Tras «Equipo completo», la carpeta del equipo tiene `Screenshots` con una imagen por jugador y `squad_overview.png` con todos (requiere renderizar el resultado).
 - **Elección del peinado:** Los protectores de cabeza y las cintas ya no se eligen automáticamente; las rastas y trenzas solo si nada más encaja o la propia cabeza del jugador las tiene. En la ventana de peinados puedes elegir cualquiera.
 - **Ojos:** Al adaptar la cabeza a la foto, ambos ojos quedan a la misma distancia del centro, a la misma altura y profundidad, para que el jugador no bizquee en el juego. Vuelve a crear las caras anteriores.
+- **Informe de calidad:** En «Exportar», «Informe de calidad» revisa las caras seleccionadas (si no, todas): archivos, texturas, minicaras, diferencias con la foto, equipos y destino. Solo cambia lo que tú pulses.
+- **¿Qué debe quedar en la carpeta del equipo?** Al iniciar «Equipo completo» eliges qué queda en la carpeta además de las carpetas de jugadores y «Screenshots». Solo se borra tras crear todo con éxito.

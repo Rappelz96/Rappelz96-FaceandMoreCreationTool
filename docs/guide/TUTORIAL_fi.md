@@ -235,3 +235,5 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Joukkueen kuvat:** ”Koko joukkue” jälkeen joukkueen kansiossa on `Screenshots`, jossa kuva jokaisesta pelaajasta ja `squad_overview.png` kaikista (vaatii tuloksen renderöinnin).
 - **Kampauksen valinta:** Päänsuojia ja hiuspantoja ei enää valita automaattisesti; rastat ja letit vain, jos mikään muu ei sovi tai pelaajan omassa päässä on ne. Kampausikkunassa voit valita minkä tahansa.
 - **Silmät:** Kun pää sovitetaan kuvaan, molemmat silmät pysyvät yhtä kaukana keskeltä, samalla korkeudella ja syvyydellä, jottei pelaaja näytä kierosilmäiseltä pelissä. Luo aiemmat kasvot uudelleen.
+- **Laaturaportti:** ”Vienti”-sivulla ”Laaturaportti” tarkistaa valitut (muuten kaikki) kasvot: tiedostot, tekstuurit, minikuvat, erot kuvaan, joukkueet ja vientikohteen. Vain napsauttamasi muuttuu.
+- **Mitä joukkueen kansioon jää?** Kun käynnistät ”Koko joukkueen”, valitset, mitä kansioon jää pelaajakansioiden ja ”Screenshots”-kansion lisäksi. Poisto tehdään vain täysin onnistuneen luonnin jälkeen.

@@ -235,3 +235,5 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Lagbilder:** Efter ”Hela laget” har lagets mapp `Screenshots` med en bild per spelare och `squad_overview.png` med alla (kräver rendering av resultatet).
 - **Val av frisyr:** Huvudskydd och hårband väljs inte längre automatiskt; dreadlocks och flätor bara när inget annat passar eller spelarens eget huvud har dem. I frisyrfönstret kan du välja vilken som helst.
 - **Ögon:** När huvudet anpassas till fotot hålls båda ögonen lika långt från mitten, i samma höjd och djup, så att spelaren inte skelar i spelet. Bygg om tidigare ansikten.
+- **Kvalitetsrapport:** Under ”Export” kontrollerar ”Kvalitetsrapport” valda (annars alla) ansikten: filer, texturer, miniansikten, avvikelser från fotot, lag och exportmål. Bara det du klickar på ändras.
+- **Vad ska vara kvar i lagmappen?** När ”Hela laget” startas väljer du vad som blir kvar i mappen utöver spelarmapparna och ”Screenshots”. Radering sker bara efter ett helt lyckat bygge.

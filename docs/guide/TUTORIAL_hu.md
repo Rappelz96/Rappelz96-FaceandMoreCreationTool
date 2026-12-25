@@ -235,3 +235,5 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Csapatképek:** A „Teljes csapat” után a csapat mappájában a `Screenshots` játékosonként egy képet és a `squad_overview.png` mindenkit tartalmaz (az eredmény renderelése kell hozzá).
 - **Frizuraválasztás:** A fejvédőt és a hajpántot a program már nem választja automatikusan; raszta és fonat csak akkor, ha semmi más nem illik, vagy a játékos saját fején is van. A frizuraablakban bármelyiket kiválaszthatod.
 - **Szemek:** A fotóhoz igazításkor mindkét szem ugyanolyan távol marad a középtől, azonos magasságban és mélységben, hogy a játékos ne kancsalítson a játékban. A korábbi arcokat készítsd el újra.
+- **Minőségjelentés:** Az „Exportálás” oldalon a „Minőségjelentés” a kijelölt (egyébként az összes) arcot ellenőrzi: fájlok, textúrák, miniarcok, eltérések a fotótól, csapatok és exportcél. Csak az változik, amire rákattintasz.
+- **Mi maradjon a csapat mappájában?** A „Teljes csapat” indításakor kiválasztod, mi maradjon a mappában a játékosmappákon és a „Screenshots” mappán kívül. Törlés csak teljesen sikeres elkészítés után történik.

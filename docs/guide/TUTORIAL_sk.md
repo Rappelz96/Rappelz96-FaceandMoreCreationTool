@@ -235,3 +235,5 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Obrázky tímu:** Po „Celý tím“ je v priečinku tímu `Screenshots` s obrázkom každého hráča a `squad_overview.png` so všetkými (vyžaduje vykreslenie výsledku).
 - **Výber účesu:** Chrániče hlavy a čelenky sa už nevyberajú automaticky; dredy a vrkôčiky len keď nič iné nesedí alebo ich má vlastná hlava hráča. V okne účesov si môžeš vybrať ktorýkoľvek.
 - **Oči:** Pri prispôsobení fotke zostávajú obe oči rovnako ďaleko od stredu, v rovnakej výške aj hĺbke, aby hráč v hre neškúlil. Skôr vytvorené tváre vytvor znova.
+- **Správa o kvalite:** V časti „Export“ skontroluje „Správa o kvalite“ vybrané (inak všetky) tváre: súbory, textúry, minitváre, rozdiely oproti fotke, tímy a cieľ exportu. Mení sa len to, na čo kliknete.
+- **Čo má zostať v priečinku tímu?** Pri spustení „Celý tím“ vyberiete, čo v priečinku zostane okrem priečinkov hráčov a „Screenshots“. Maže sa len po úplne úspešnom vytvorení.

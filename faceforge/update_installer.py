@@ -240,7 +240,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/project_faces.py',
     'faceforge/project_ui.py',
     'faceforge/projects.py',
-    'faceforge/quality.py',
+    'faceforge/quality.py', 'faceforge/quality_center.py', 'faceforge/quality_center_ui.py', 'faceforge/team_keep.py',
     'faceforge/raster.py',
     'faceforge/repair.py',
     'faceforge/reshape.py',

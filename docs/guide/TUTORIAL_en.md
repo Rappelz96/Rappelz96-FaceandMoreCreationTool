@@ -313,3 +313,5 @@ Please report feedback and bugs as an issue on GitHub.
 - **Team pictures:** After “Whole team”, the team’s folder has `Screenshots` with one picture per player and `squad_overview.png` with all of them (needs “Render result”).
 - **Choice of hair:** Head guards and hair bands are no longer chosen automatically; dreadlocks, twists and braids only when nothing else fits or the player’s own head has them. In the hair window you can still choose any hairstyle.
 - **Eyes:** When the head is fitted to the photo, both eyes stay the same distance from the middle, at the same height and depth, so the player does not look cross-eyed in the game. Rebuild faces made earlier.
+- **Quality report:** On "Export", "Quality report" checks the selected (otherwise all) faces: files, textures, minifaces, differences from the photo, teams and export target. Only what you click is changed.
+- **What should stay in the team folder?** When starting "Whole team" you choose what stays in the team folder besides the player folders and "Screenshots". Files are deleted only after a fully successful build.

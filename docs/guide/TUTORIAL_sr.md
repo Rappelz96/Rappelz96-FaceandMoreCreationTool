@@ -235,3 +235,5 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Слике тима:** После „Цео тим“ фасцикла тима садржи `Screenshots` са по једном сликом по играчу и `squad_overview.png` са свима (потребно је приказивање резултата).
 - **Izbor frizure:** Štitnici za glavu i trake više se ne biraju automatski; dredovi i pletenice samo ako ništa drugo ne odgovara ili ih ima sopstvena glava igrača. U prozoru frizura možeš da izabereš bilo koju.
 - **Oči:** Pri prilagođavanju fotografiji oba oka ostaju jednako udaljena od sredine, na istoj visini i dubini, da igrač u igri ne škilji. Ranije napravljena lica napravi ponovo.
+- **Izveštaj o kvalitetu:** Na „Izvozu“ „Izveštaj o kvalitetu“ proverava izabrana (inače sva) lica: datoteke, teksture, mini lica, odstupanja od fotografije, timove i cilj izvoza. Menja se samo ono što kliknete.
+- **Šta treba da ostane u fascikli tima?** Pri pokretanju „Ceo tim“ birate šta ostaje u fascikli osim fascikli igrača i „Screenshots“. Briše se samo posle potpuno uspešne izrade.

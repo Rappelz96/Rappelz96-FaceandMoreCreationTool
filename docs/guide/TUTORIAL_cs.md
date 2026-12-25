@@ -235,3 +235,5 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Obrázky týmu:** Po „Celý tým“ je ve složce týmu `Screenshots` s obrázkem každého hráče a `squad_overview.png` se všemi (vyžaduje vykreslení výsledku).
 - **Výběr účesu:** Chrániče hlavy a čelenky se už nevybírají automaticky; dredy a copánky jen když nic jiného nesedí nebo je má vlastní hlava hráče. V okně účesů si můžeš vybrat kterýkoli.
 - **Oči:** Při přizpůsobení fotce zůstávají obě oči stejně daleko od středu, ve stejné výšce i hloubce, aby hráč ve hře nešilhal. Dříve vytvořené obličeje vytvoř znovu.
+- **Zpráva o kvalitě:** V části „Export“ zkontroluje „Zpráva o kvalitě“ vybrané (jinak všechny) obličeje: soubory, textury, miniobličeje, rozdíly oproti fotce, týmy a cíl exportu. Mění se jen to, na co kliknete.
+- **Co má zůstat ve složce týmu?** Při spuštění „Celý tým“ vybereš, co ve složce zůstane kromě složek hráčů a „Screenshots“. Maže se jen po zcela úspěšném vytvoření.

@@ -235,3 +235,5 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Takım görselleri:** “Tüm takım” sonrasında takım klasöründe her oyuncu için bir görsel ve tümünü gösteren `squad_overview.png` içeren `Screenshots` bulunur (sonucun işlenmesi gerekir).
 - **Saç seçimi:** Kafa koruyucular ve saç bantları artık otomatik seçilmiyor; rasta ve örgüler yalnızca başka hiçbir şey uymadığında veya oyuncunun kendi kafasında varsa. Saç penceresinde istediğin modeli seçebilirsin.
 - **Gözler:** Kafa fotoğrafa uyarlanırken iki göz de ortadan aynı uzaklıkta, aynı yükseklik ve derinlikte kalır; böylece oyuncu oyunda şaşı görünmez. Daha önce yapılan yüzleri yeniden oluştur.
+- **Kalite raporu:** “Dışa aktar” sayfasında “Kalite raporu” seçili (yoksa tüm) yüzleri kontrol eder: dosyalar, dokular, mini yüzler, fotoğraftan sapmalar, takımlar ve hedef. Yalnızca tıkladığınız değişir.
+- **Takım klasöründe ne kalsın?** “Tüm takım” başlatılırken oyuncu klasörleri ve “Screenshots” dışında klasörde ne kalacağını seçersiniz. Silme yalnızca tamamen başarılı oluşturmadan sonra yapılır.

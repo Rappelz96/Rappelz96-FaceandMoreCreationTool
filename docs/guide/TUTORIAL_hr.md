@@ -235,3 +235,5 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Slike momčadi:** Nakon „Cijela momčad” mapa momčadi sadrži `Screenshots` s po jednom slikom po igraču i `squad_overview.png` sa svima (potreban je prikaz rezultata).
 - **Izbor frizure:** Štitnici za glavu i trake više se ne biraju automatski; dredi i pletenice samo ako ništa drugo ne odgovara ili ih ima vlastita glava igrača. U prozoru frizura možeš odabrati bilo koju.
 - **Oči:** Pri prilagodbi fotografiji oba oka ostaju jednako udaljena od sredine, na istoj visini i dubini, da igrač u igri ne škilji. Ranije izrađena lica izradi ponovno.
+- **Izvještaj o kvaliteti:** Na „Izvozu” „Izvještaj o kvaliteti” provjerava odabrana (inače sva) lica: datoteke, teksture, minilica, odstupanja od fotografije, momčadi i cilj izvoza. Mijenja se samo ono što kliknete.
+- **Što treba ostati u mapi momčadi?** Pri pokretanju „Cijela momčad” birate što ostaje u mapi osim mapa igrača i „Screenshots”. Briše se samo nakon potpuno uspješne izrade.

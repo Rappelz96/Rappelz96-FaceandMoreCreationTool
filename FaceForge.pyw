@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.100.5'
+VERSION = '0.101.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -1812,7 +1812,7 @@ class App:
             return
         from faceforge.team_batch_ui import TeamBatchPreview
         self.persist_options()
-        TeamBatchPreview(self, items, self.cfg['out'], self.start_team_batch, C_BG)
+        TeamBatchPreview(self, items, self.cfg['out'], self.ask_team_batch, C_BG)
 
     def start_team_batch(self, plan):
         chosen = [line for line in plan if line[3] and line[0] in self.rows]
@@ -1820,6 +1820,15 @@ class App:
             return
         self.tree.selection_set([line[0] for line in chosen])
         self.start(True, team_plan=plan)
+
+    def ask_team_batch(self, plan):
+        """"Whole team": ask first what should stay in the team folders afterwards."""
+        from faceforge import team_keep
+        remove = team_keep.ask(self, self.cfg.get('team_remove') or [])
+        if remove is None:
+            return
+        self.cfg['team_remove'] = remove
+        self.start_team_batch(plan)
 
     def build_when_checked(self, items, **options):
         """Build the rows `items` as soon as their photo check has finished; photos without a face are left out."""
@@ -2671,6 +2680,7 @@ class App:
         self.stop_flag.clear()
         cfg = {**self.cfg, **(overrides or {})}
         done_cb, folders = None, {}
+        self.team_cleanup = None
         self.batch_plan = team_plan
         if team_plan:
             for i in todo:
@@ -2704,6 +2714,9 @@ class App:
             folders.update((i, folder) for i in items)
             for item in items:
                 self.set_row(item)
+
+        self.team_cleanup = [(folders[items[0]], [self.rows[i]['id'] for i in items], items)
+                             for items in groups.values()]
 
         def overviews():
             for items in groups.values():
@@ -4121,12 +4134,14 @@ class App:
                 str(arg).endswith('photo2face.py') for _, (cmd, _) in jobs for arg in cmd):
             if plan:
                 self.show_batch_report(plan, cfg)  # also saved in the output folder
+                self.clean_team_folders(stopped, cfg)
             shutdown_after.Countdown(self)  # no 'finished' box: nobody may be there to close it
             return
         if plan:
             if ok and not stopped:
                 self.play_jingle()
             self.show_batch_report(plan, cfg)
+            self.clean_team_folders(stopped, cfg)
             return
         messages = _MESSAGES.get(self.cfg['lang'], _MESSAGES['en'])
         if done_cb and len(jobs) == 1 and not any(str(arg).endswith('photo2face.py') for arg in jobs[0][1][0]):
@@ -4146,6 +4161,21 @@ class App:
                     self.touch_up()
         elif not (single and done_cb):
             messagebox.showinfo(messages['finished'], self.t('stopped_log') if stopped else text, parent=self.root)
+
+    def clean_team_folders(self, stopped, cfg):
+        """After a team run: remove what the user did not want to keep, team by team, only without failures."""
+        from faceforge import team_keep
+        teams, self.team_cleanup = getattr(self, 'team_cleanup', None), None
+        remove = self.cfg.get('team_remove')
+        if stopped or not remove or not teams:
+            return
+        removed = 0
+        for folder, ids, items in teams:
+            if any(self.rows.get(i, {}).get('status_key') == 'failed' for i in items):
+                continue
+            removed += team_keep.clean(folder, ids, remove, cfg['out'], screenshots=bool(cfg.get('render_result')))
+        if removed:
+            self.log(self.t('tk_done', n=removed))
 
     def show_batch_report(self, plan, cfg):
         from faceforge import batch_report

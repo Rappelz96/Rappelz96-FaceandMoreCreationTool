@@ -235,3 +235,5 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Komandos paveikslai:** Po „Visa komanda“ komandos aplanke yra `Screenshots` su kiekvieno žaidėjo paveikslu ir `squad_overview.png` su visais (reikia atvaizduoti rezultatą).
 - **Šukuosenos parinkimas:** Galvos apsaugos ir plaukų juostos nebeparenkamos automatiškai; dredai ir kasytės – tik kai niekas kitas netinka arba juos turi paties žaidėjo galva. Šukuosenų lange gali pasirinkti bet kurią.
 - **Akys:** Derinant galvą prie nuotraukos abi akys lieka vienodu atstumu nuo vidurio, tame pačiame aukštyje ir gylyje, kad žaidėjas žaidime nežvairuotų. Anksčiau sukurtus veidus sukurk iš naujo.
+- **Kokybės ataskaita:** Skiltyje „Eksportas“ „Kokybės ataskaita“ tikrina pažymėtus (kitaip visus) veidus: failus, tekstūras, miniveidus, neatitikimus nuotraukai, komandas ir eksporto vietą. Keičiama tik tai, ką spustelite.
+- **Kas turi likti komandos aplanke?** Paleisdami „Visa komanda“ pasirenkate, kas lieka aplanke be žaidėjų aplankų ir „Screenshots“. Trinama tik po visiškai sėkmingo sukūrimo.

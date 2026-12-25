@@ -235,3 +235,5 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Komandas attēli:** Pēc “Visa komanda” komandas mapē ir `Screenshots` ar attēlu katram spēlētājam un `squad_overview.png` ar visiem (nepieciešama rezultāta renderēšana).
 - **Frizūras izvēle:** Galvas aizsargus un matu lentes vairs neizvēlas automātiski; dredus un bizītes tikai tad, ja nekas cits neder vai tie ir spēlētāja paša galvai. Frizūru logā vari izvēlēties jebkuru.
 - **Acis:** Pielāgojot galvu fotoattēlam, abas acis paliek vienādā attālumā no vidus, vienā augstumā un dziļumā, lai spēlētājs spēlē nešķielētu. Agrāk veidotās sejas izveido no jauna.
+- **Kvalitātes atskaite:** Sadaļā „Eksports“ „Kvalitātes atskaite“ pārbauda atlasītās (citādi visas) sejas: failus, tekstūras, minisejas, atšķirības no foto, komandas un eksporta mērķi. Mainās tikai tas, uz kā noklikšķināt.
+- **Kam jāpaliek komandas mapē?** Palaižot „Visa komanda“, izvēlaties, kas paliek mapē bez spēlētāju mapēm un „Screenshots“. Dzēš tikai pēc pilnībā veiksmīgas izveides.

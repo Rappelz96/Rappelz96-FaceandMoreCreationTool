@@ -235,3 +235,5 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - **Teamafbeeldingen:** Na „Heel team” bevat de teammap `Screenshots` met een afbeelding per speler en `squad_overview.png` met allemaal (vereist het renderen van het resultaat).
 - **Kapselkeuze:** Hoofdbeschermers en haarbanden worden niet meer automatisch gekozen; dreadlocks en vlechten alleen als niets anders past of het eigen hoofd van de speler ze heeft. In het kapselvenster kun je elk kapsel kiezen.
 - **Ogen:** Bij het aanpassen aan de foto blijven beide ogen even ver van het midden, op dezelfde hoogte en diepte, zodat de speler in het spel niet scheel kijkt. Maak eerder gemaakte gezichten opnieuw.
+- **Kwaliteitsrapport:** Op ‘Exporteren’ controleert ‘Kwaliteitsrapport’ de geselecteerde (anders alle) gezichten: bestanden, texturen, minifaces, afwijkingen van de foto, teams en exportdoel. Alleen wat jij aanklikt verandert.
+- **Wat moet in de teammap blijven?** Bij het starten van ‘Heel team’ kies je wat naast de spelersmappen en ‘Screenshots’ in de map blijft. Verwijderd wordt alleen na een volledig geslaagde bouw.

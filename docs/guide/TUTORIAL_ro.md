@@ -235,3 +235,5 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Imaginile echipei:** După „Toată echipa”, dosarul echipei conține `Screenshots` cu o imagine pentru fiecare jucător și `squad_overview.png` cu toți (necesită randarea rezultatului).
 - **Alegerea coafurii:** Protecțiile de cap și bentițele nu mai sunt alese automat; dreadlockurile și codițele doar când nimic altceva nu se potrivește sau capul propriu al jucătorului le are. În fereastra de coafuri poți alege oricare.
 - **Ochi:** La potrivirea cu fotografia, ambii ochi rămân la aceeași distanță de mijloc, la aceeași înălțime și adâncime, ca jucătorul să nu pară sașiu în joc. Refaceți fețele create anterior.
+- **Raport de calitate:** La „Export”, „Raport de calitate” verifică fețele selectate (altfel toate): fișiere, texturi, minifețe, diferențe față de fotografie, echipe și destinația exportului. Se schimbă doar ce apăsați.
+- **Ce trebuie să rămână în dosarul echipei?** La pornirea „Echipă întreagă” alegeți ce rămâne în dosar pe lângă dosarele jucătorilor și „Screenshots”. Se șterge doar după o construire complet reușită.

@@ -235,3 +235,5 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Slike ekipe:** Po »Celotna ekipa« je v mapi ekipe `Screenshots` s sliko vsakega igralca in `squad_overview.png` z vsemi (potreben je izris rezultata).
 - **Izbira pričeske:** Ščitniki za glavo in trakovi se ne izbirajo več samodejno; dredi in kitke le, če nič drugega ne ustreza ali jih ima igralčeva lastna glava. V oknu pričesk lahko izbereš katero koli.
 - **Oči:** Pri prilagajanju fotografiji ostaneta očesi enako oddaljeni od sredine, na isti višini in globini, da igralec v igri ne škili. Prej narejene obraze naredi znova.
+- **Poročilo o kakovosti:** Na strani »Izvoz« »Poročilo o kakovosti« preveri izbrane (sicer vse) obraze: datoteke, teksture, miniobraze, odstopanja od fotografije, ekipe in cilj izvoza. Spremeni se le, kar kliknete.
+- **Kaj naj ostane v mapi ekipe?** Ob zagonu »Cela ekipa« izberete, kaj ostane v mapi poleg map igralcev in »Screenshots«. Briše se le po povsem uspešni izdelavi.

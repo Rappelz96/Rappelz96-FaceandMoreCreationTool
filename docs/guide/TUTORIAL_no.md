@@ -235,3 +235,5 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Lagbilder:** Etter «Hele laget» har lagets mappe `Screenshots` med ett bilde per spiller og `squad_overview.png` med alle (krever rendering av resultatet).
 - **Valg av frisyre:** Hodebeskyttelse og hårbånd velges ikke lenger automatisk; dreadlocks og fletter bare når ingenting annet passer eller spillerens eget hode har dem. I frisyrevinduet kan du velge hvilken som helst.
 - **Øyne:** Når hodet tilpasses bildet, holdes begge øynene like langt fra midten, i samme høyde og dybde, så spilleren ikke skjeler i spillet. Lag tidligere ansikter på nytt.
+- **Kvalitetsrapport:** Under «Eksport» sjekker «Kvalitetsrapport» valgte (ellers alle) ansikter: filer, teksturer, miniansikter, avvik fra bildet, lag og eksportmål. Bare det du klikker på, endres.
+- **Hva skal bli i lagmappen?** Når du starter «Hele laget», velger du hva som blir i mappen i tillegg til spillermappene og «Screenshots». Det slettes bare etter en helt vellykket bygging.
