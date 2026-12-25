@@ -230,3 +230,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Utána leállítás:** jelölőnégyzet a leállító gomb mellett. Az elkészítés után a gép 60 másodperces visszaszámlálást követően leáll; a „Ne álljon le” megszakítja. Megállítás után bekapcsolva marad. A négyzet minden indításkor üres.
 - Kötegelt mód → **Teljes csapat**
 - **Több mappa:** Az első mappa után a „Teljes csapat” megkérdezi, hozzáad-e még egyet. Több mappa esetén az almappák nélküli mappa önálló csapat a mappa nevével.
+- **Több arc egyszerre:** Több arc készítésekor akár 4 is készülhet egyszerre, ha a memória és a processzor engedi. A „8-ból a legjobb”, az energiatakarékos mód és a projektek esetén nem.

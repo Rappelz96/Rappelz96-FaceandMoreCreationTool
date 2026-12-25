@@ -27,6 +27,30 @@ def processes(count, limit=None, free=None):
     return number if number >= 3 else 0
 
 
+FACES_AT_ONCE = 4
+FACE_MEMORY = 2 * 1024**3       # measured: about this much more for every face built at the same time
+
+
+def faces(commands, stored=None, free=None, cores=None):
+    """How many of these build commands may run at the same time; 1 = one after another.
+
+    Only plain face builds with their own folder or ID: "best of 8" already fills the cores and the memory itself."""
+    cfg = performance.options(stored)
+    targets = set()
+    for cmd in commands:
+        args = [str(arg) for arg in cmd]
+        if not any(arg.endswith('photo2face.py') for arg in args) or '--best-of' in args:
+            return 1
+        targets.add((os.path.normcase(args[args.index('--out') + 1]), args[args.index('--id') + 1]))
+    if cfg['energy_saving'] or len(targets) < len(commands):
+        return 1
+    if free is None:
+        used, total = performance.physical_memory()
+        free = total - used
+    cores = cfg['cpu_threads'] or cores or os.cpu_count() or 1
+    return max(1, min(FACES_AT_ONCE, len(commands), cores // 4, int(free / 2 // FACE_MEMORY)))
+
+
 def _start(initializer, initargs):
     # the point comparisons take temporary memory by the gigabyte when they may; several processes must not
     os.environ['FACEFORGE_MEMORY_LIMIT_GB'] = '0.25'

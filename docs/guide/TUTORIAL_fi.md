@@ -230,3 +230,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Sammuta lopuksi:** valintaruutu pysäytyspainikkeen vieressä. Luonnin jälkeen tietokone sammuu 60 sekunnin laskennan jälkeen; ”Älä sammuta” peruu. Pysäytyksen jälkeen kone jää päälle. Ruutu on tyhjä jokaisella käynnistyksellä.
 - Erätila → **Koko joukkue**
 - **Useita kansioita:** Ensimmäisen kansion jälkeen ”Koko joukkue” kysyy, lisätäänkö vielä toinen. Kun kansioita on useita, alikansioton kansio on oma joukkueensa, jonka nimi on kansion nimi.
+- **Useita kasvoja kerralla:** Kun rakennetaan useita kasvoja, jopa 4 valmistuu samanaikaisesti, jos muisti ja suoritin riittävät. Ei toiminnossa ”paras 8:sta”, virransäästössä eikä projekteissa.

@@ -239,6 +239,7 @@ Rückmeldungen und Fehler bitte als Issue auf GitHub melden.
 
 - Gesamtes Team: Unterordner sind Teams. Eine Vorschau zeigt, was gebaut wird; du kannst Teams setzen, Fotos ausschließen und Spieler wählen. Die Gesichter landen in Ausgabe/Team/ID; vorhandene werden übersprungen. 3D Workspace: der Reiter „Kamera“ hat Regler und zeigt alle Tasten.
 - **Mehrere Ordner:** Nach dem ersten Ordner fragt „Gesamtes Team“, ob noch einer dazukommen soll. Bei mehreren Ordnern ist ein Ordner ohne Unterordner selbst ein Team mit seinem Ordnernamen.
+- **Mehrere Faces gleichzeitig:** Beim Bauen mehrerer Faces entstehen bis zu 4 gleichzeitig, wenn Arbeitsspeicher und Prozessor reichen. Nicht bei „Beste aus 8“, beim Energiesparen und in Projekten.
 - Im Reiter „Kamera“: Licht frei drehen (Materialvorschau), das Foto in der Ecke zeigen oder in der Ansicht „Vorne“ halbtransparent über den Kopf legen.
 
 ## 33. Neu in Version 0.86

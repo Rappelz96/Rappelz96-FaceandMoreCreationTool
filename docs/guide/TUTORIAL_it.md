@@ -230,3 +230,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Spegni al termine:** casella accanto al pulsante di arresto. Dopo la creazione il PC si spegne dopo un conto alla rovescia di 60 secondi; «Non spegnere» annulla. Se interrompi, resta acceso. La casella è disattivata a ogni avvio.
 - Modalità batch → **Squadra completa**
 - **Più cartelle:** Dopo la prima cartella, «Squadra completa» chiede se aggiungerne un’altra. Con più cartelle, una cartella senza sottocartelle è una squadra a sé, con il nome della cartella.
+- **Più volti insieme:** Quando si creano più volti, ne vengono creati fino a 4 contemporaneamente se memoria e processore lo permettono. Non con «la migliore di 8», risparmio energetico o nei progetti.

@@ -230,3 +230,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Desligar no fim:** caixa junto ao botão de parar. Após a criação o PC desliga depois de uma contagem de 60 segundos; «Não desligar» cancela. Se parar, fica ligado. A caixa está desativada em cada arranque.
 - Modo lote → **Equipa completa**
 - **Várias pastas:** Depois da primeira pasta, «Equipa completa» pergunta se deve juntar outra. Com várias pastas, uma pasta sem subpastas é uma equipa própria com o nome da pasta.
+- **Várias caras ao mesmo tempo:** Ao criar várias caras, são feitas até 4 em simultâneo, se a memória e o processador o permitirem. Não com «a melhor de 8», poupança de energia nem em projetos.

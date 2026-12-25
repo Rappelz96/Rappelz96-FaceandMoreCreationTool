@@ -12,6 +12,7 @@ import queue
 import subprocess
 import sys
 import threading
+from functools import partial
 import time
 import tkinter as tk
 import webbrowser
@@ -27,7 +28,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.98.0'
+VERSION = '0.99.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -87,7 +88,7 @@ class App:
         threading.Thread(target=self.check_worker, daemon=True).start()
         self.worker = None
         self.stop_flag = threading.Event()
-        self.proc = None
+        self.procs, self.proc_lock = set(), threading.Lock()
         self.run_started = None
         self._update_check_running = False
         self.update_notice_version = None
@@ -3892,14 +3893,16 @@ class App:
 
     def stop(self):
         self.stop_flag.set()
-        if self.proc and self.proc.poll() is None:
-            self.proc.terminate()
+        with self.proc_lock:
+            running = list(self.procs)
+        for proc in running:
+            if proc.poll() is None:
+                proc.terminate()
 
     def run_jobs(self, jobs, cfg, done_cb=None):
-        from pathlib import Path
-        from faceforge.job_errors import describe_error
-        import traceback
-        import uuid
+        """Run the jobs; several faces at the same time when the computer has room for it."""
+        from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+        from faceforge import parallel
 
         # Only the main thread owns displayed state. Queue order keeps completion
         # after all row updates, including subprocess startup and export failures.
@@ -3907,89 +3910,149 @@ class App:
         self.q.put(('job_started',))
         try:
             env = self.task_environment(cfg)
-            for n, (item, (cmd, title)) in enumerate(jobs, 1):
-                self.gate.wait(self.stop_flag, lambda: self.q.put(('log', self.t('pa_waiting'))))
-                if self.stop_flag.is_set():
-                    break
-                job_cfg = dict(cfg, out=cmd[cmd.index('--out') + 1]) if '--out' in cmd else cfg
-                label = self.rows.get(item, {}).get('name') or self.rows.get(item, {}).get('id', '')
-                self.q.put(('job_row', item, 'running', job_cfg['out']))
-                self.q.put(('log', title))
-                self.q.put(('build_start', cmd))
-                self.q.put(('step', n, len(jobs), 0, 8, label))
-                details = []
-                logfile = ''
-                code = -1
-                try:
-                    project_path = self.rows.get(item, {}).get('project')
-                    if project_path and any(str(arg).endswith(('photo2face.py', 'touchup.py')) for arg in cmd):
-                        project = self.projects.active
-                        if project and str(project.path) == project_path:
-                            project.checkpoint('backup', 'before build' if any(
-                                str(arg).endswith('photo2face.py') for arg in cmd) else 'before editing')
-                    folder = Path(job_cfg['out']) / 'logs'
-                    folder.mkdir(parents=True, exist_ok=True)
-                    logfile = str(folder / (time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:8] + '.log'))
-                    with open(logfile, 'w', encoding='utf-8') as diagnostic:
-                        self.proc = subprocess.Popen(
-                            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
-                            cwd=HERE, encoding='utf-8', errors='replace',
-                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            number = parallel.faces([cmd for _, (cmd, _) in jobs], cfg.get('performance'))
+            if any(self.rows.get(item, {}).get('project') for item, _ in jobs):
+                number = 1
+            lock, ready, shares, finished = threading.Lock(), threading.Event(), {}, []
+
+            def report(n, kind, a, b, label, cmd):
+                if number == 1:
+                    if kind == 'start':
+                        self.q.put(('build_start', cmd))
+                        self.q.put(('step', n, len(jobs), a, b, label))
+                    elif kind == 'timed':
+                        self.q.put(('build_timed',))
+                    else:
+                        self.q.put((kind, n, len(jobs), a, b, label))
+                    return
+                if kind == 'index':                  # only the first face, which runs alone, may have to build it
+                    if not ready.is_set():
+                        self.q.put((kind, n, len(jobs), a, b, label))
+                    return
+                if kind == 'step' and a >= 3:        # the face folders have been looked through: start the others
+                    ready.set()
+                with lock:
+                    shares[n] = 1 if kind == 'timed' else a / b
+                    self.q.put(('step_all', len(finished) + sum(shares.values()), len(jobs),
+                                min(shares), a, b, label if n == min(shares) else None))
+
+            waiting = list(enumerate(jobs, 1))
+            running = {}
+            with ThreadPoolExecutor(max_workers=number) as pool:
+                while waiting or running:
+                    while waiting and len(running) < (number if ready.is_set() else 1):
+                        if self.gate.paused.is_set() and running:
+                            break                    # the faces being built are finished first
+                        self.gate.wait(self.stop_flag, lambda: self.q.put(('log', self.t('pa_waiting'))))
                         if self.stop_flag.is_set():
-                            self.proc.terminate()
-                        for line in self.proc.stdout:
-                            diagnostic.write(line)
-                            details.append(line)
-                            details = details[-30:]
-                            if line.startswith(('@@STEP ', '@@INDEX ')):
-                                try:
-                                    a, b = map(int, line.split()[1].split('/'))
-                                    if b > 0:
-                                        self.q.put(('index' if line.startswith('@@INDEX ') else 'step',
-                                                    n, len(jobs), a, b, label))
-                                except (ValueError, IndexError):
-                                    pass
-                        code = self.proc.wait()
-                    if self.stop_flag.is_set():
-                        self.q.put(('job_row', item, 'stopped', job_cfg['out']))
+                            break
+                        n, (item, (cmd, title)) = waiting.pop(0)
+                        running[pool.submit(self.run_job, n, item, cmd, title, cfg, env,
+                                            partial(report, n))] = n
+                    if not running:
                         break
-                    if code != 0:
-                        raise RuntimeError('Worker exit code ' + str(code))
-                    self.q.put(('build_timed',))
-                    row = dict(self.rows.get(item, {}))
-                    if row and not any(str(arg).endswith('hair_gallery.py') for arg in cmd):
-                        dst = self.export_face(row, job_cfg)
-                        if dst:
-                            self.q.put(('log', self.t('exported', p=dst)))
-                            self.q.put(('project_export', row, dst))
-                    ok += 1
-                    self.q.put(('job_row', item, 'done', job_cfg['out']))
-                except Exception:
-                    bad += 1
-                    if code == 0:
-                        code = 'EXPORT'
-                    details.append(traceback.format_exc())
-                    self.q.put(('job_error', item, describe_error(cfg.get('lang', 'en'), ''.join(details),
-                                                                  code, logfile or job_cfg['out'])))
-                    if logfile:
-                        try:
-                            with open(logfile, 'a', encoding='utf-8') as diagnostic:
-                                diagnostic.write(details[-1])
-                        except OSError:
-                            pass
-                    self.q.put(('log', describe_error(cfg.get('lang', 'en'), ''.join(details),
-                                                      code, logfile or job_cfg['out'])))
-                    self.q.put(('job_row', item, 'failed', job_cfg['out']))
-                finally:
-                    if self.proc is not None and self.proc.poll() is None:
-                        self.proc.terminate()
-                        self.proc.wait()
-                    if self.proc is not None and self.proc.stdout:
-                        self.proc.stdout.close()
-                    self.proc = None
-                self.q.put(('build_progress', n, len(jobs)))
+                    done, _ = wait(running, timeout=0.2, return_when=FIRST_COMPLETED)
+                    for future in done:
+                        n = running.pop(future)
+                        result = future.result()
+                        if result is None:
+                            continue
+                        ok, bad = ok + result, bad + (not result)
+                        ready.set()
+                        with lock:
+                            shares.pop(n, None)
+                            finished.append(n)
+                        self.q.put(('build_progress', len(finished), len(jobs)))
         finally:
             self.q.put(('job_finished', jobs, ok, bad, self.stop_flag.is_set(), cfg, done_cb))
+
+    def run_job(self, n, item, cmd, title, cfg, env, report):
+        """Build one face: True = done, False = failed, None = stopped."""
+        from pathlib import Path
+        from faceforge.job_errors import describe_error
+        import traceback
+        import uuid
+
+        job_cfg = dict(cfg, out=cmd[cmd.index('--out') + 1]) if '--out' in cmd else cfg
+        label = self.rows.get(item, {}).get('name') or self.rows.get(item, {}).get('id', '')
+        self.q.put(('job_row', item, 'running', job_cfg['out']))
+        self.q.put(('log', title))
+        report('start', 0, 8, label, cmd)
+        details = []
+        proc = None
+        logfile = ''
+        code = -1
+        try:
+            project_path = self.rows.get(item, {}).get('project')
+            if project_path and any(str(arg).endswith(('photo2face.py', 'touchup.py')) for arg in cmd):
+                project = self.projects.active
+                if project and str(project.path) == project_path:
+                    project.checkpoint('backup', 'before build' if any(
+                        str(arg).endswith('photo2face.py') for arg in cmd) else 'before editing')
+            folder = Path(job_cfg['out']) / 'logs'
+            folder.mkdir(parents=True, exist_ok=True)
+            logfile = str(folder / (time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:8] + '.log'))
+            with open(logfile, 'w', encoding='utf-8') as diagnostic:
+                proc = subprocess.Popen(
+                    cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
+                    cwd=HERE, encoding='utf-8', errors='replace',
+                    creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                with self.proc_lock:
+                    self.procs.add(proc)
+                if self.stop_flag.is_set():
+                    proc.terminate()
+                for line in proc.stdout:
+                    diagnostic.write(line)
+                    details.append(line)
+                    details = details[-30:]
+                    if line.startswith(('@@STEP ', '@@INDEX ')):
+                        try:
+                            a, b = map(int, line.split()[1].split('/'))
+                            if b > 0:
+                                report('index' if line.startswith('@@INDEX ') else 'step', a, b, label, cmd)
+                        except (ValueError, IndexError):
+                            pass
+                code = proc.wait()
+            if self.stop_flag.is_set():
+                self.q.put(('job_row', item, 'stopped', job_cfg['out']))
+                return None
+            if code != 0:
+                raise RuntimeError('Worker exit code ' + str(code))
+            report('timed', 8, 8, label, cmd)
+            row = dict(self.rows.get(item, {}))
+            if row and not any(str(arg).endswith('hair_gallery.py') for arg in cmd):
+                with self.proc_lock:                 # one export at a time into the shared folder
+                    dst = self.export_face(row, job_cfg)
+                if dst:
+                    self.q.put(('log', self.t('exported', p=dst)))
+                    self.q.put(('project_export', row, dst))
+            self.q.put(('job_row', item, 'done', job_cfg['out']))
+            return True
+        except Exception:
+            if code == 0:
+                code = 'EXPORT'
+            details.append(traceback.format_exc())
+            self.q.put(('job_error', item, describe_error(cfg.get('lang', 'en'), ''.join(details),
+                                                          code, logfile or job_cfg['out'])))
+            if logfile:
+                try:
+                    with open(logfile, 'a', encoding='utf-8') as diagnostic:
+                        diagnostic.write(details[-1])
+                except OSError:
+                    pass
+            self.q.put(('log', describe_error(cfg.get('lang', 'en'), ''.join(details),
+                                              code, logfile or job_cfg['out'])))
+            self.q.put(('job_row', item, 'failed', job_cfg['out']))
+            return False
+        finally:
+            if proc is not None:
+                if proc.poll() is None:
+                    proc.terminate()
+                    proc.wait()
+                if proc.stdout:
+                    proc.stdout.close()
+                with self.proc_lock:
+                    self.procs.discard(proc)
 
     def finish_jobs(self, jobs, ok, bad, stopped, cfg, done_cb):
         from faceforge import shutdown_after
@@ -4194,6 +4257,16 @@ class App:
                         bar.configure(mode='determinate', value=v)
                     self.status_lbl.configure(text=self.t('prog', n=n, total=total, name=name, k=max(k, 1), K=K,
                                                           step=self.t('step%d' % min(8, max(k, 1)))))
+                elif m[0] == 'step_all':             # several faces at the same time
+                    _, done, total, n, k, K, name = m
+                    self.clear_eta('index')
+                    self.build_times().spoil()       # times of faces built side by side are not learned
+                    self.track_eta('build', done, total)
+                    for bar in self.bars():
+                        bar.configure(mode='determinate', value=1000 * done / total)
+                    if name is not None:
+                        self.status_lbl.configure(text=self.t('prog', n=n, total=total, name=name, k=max(k, 1), K=K,
+                                                              step=self.t('step%d' % min(8, max(k, 1)))))
                 elif m[0] == 'build_start':
                     self.build_times().start(m[1])
                 elif m[0] == 'build_timed':

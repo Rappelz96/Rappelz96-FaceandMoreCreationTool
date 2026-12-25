@@ -230,3 +230,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - **Zatim ugasi računalo:** kvačica pored gumba za zaustavljanje. Nakon izrade računalo se gasi poslije odbrojavanja od 60 sekundi; „Nemoj ugasiti“ to otkazuje. Nakon zaustavljanja ostaje upaljeno. Pri svakom pokretanju kvačica je isključena.
 - Skupni način → **Cijela momčad**
 - **Više mapa:** Nakon prve mape „Cijela momčad” pita treba li dodati još jednu. Kod više mapa, mapa bez podmapa zasebna je momčad s imenom mape.
+- **Više lica odjednom:** Pri izradi više lica do 4 nastaju istodobno ako memorija i procesor to dopuštaju. Ne uz „najbolja od 8”, štednju energije ni u projektima.

@@ -230,3 +230,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Stäng av efteråt:** kryssruta bredvid stoppknappen. Efter skapandet stängs datorn av efter 60 sekunders nedräkning; ”Stäng inte av” avbryter. Efter stopp förblir den på. Rutan är avmarkerad vid varje programstart.
 - Batchläge → **Hela laget**
 - **Flera mappar:** Efter den första mappen frågar ”Hela laget” om en till ska läggas till. Med flera mappar är en mapp utan undermappar ett eget lag med mappens namn.
+- **Flera ansikten samtidigt:** När flera ansikten byggs görs upp till 4 samtidigt om minne och processor räcker. Inte med ”bästa av 8”, energisparläge eller i projekt.

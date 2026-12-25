@@ -230,3 +230,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Potem wyłącz komputer:** pole wyboru obok przycisku zatrzymania. Po utworzeniu komputer wyłącza się po 60 sekundach odliczania; „Nie wyłączaj” anuluje. Po zatrzymaniu pozostaje włączony. Przy każdym uruchomieniu pole jest odznaczone.
 - Tryb wsadowy → **Cała drużyna**
 - **Kilka folderów:** Po pierwszym folderze „Cała drużyna” pyta, czy dodać kolejny. Przy kilku folderach folder bez podfolderów jest osobną drużyną o nazwie folderu.
+- **Kilka twarzy naraz:** Przy tworzeniu wielu twarzy powstają nawet 4 jednocześnie, jeśli pozwalają na to pamięć i procesor. Nie przy „najlepszej z 8”, oszczędzaniu energii ani w projektach.

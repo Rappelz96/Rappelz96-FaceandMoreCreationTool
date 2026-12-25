@@ -230,3 +230,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Po to išjungti kompiuterį:** žymimasis langelis šalia stabdymo mygtuko. Sukūrus kompiuteris išsijungia po 60 sekundžių atgalinio skaičiavimo; „Neišjungti“ atšaukia. Sustabdžius lieka įjungtas. Kiekvieno paleidimo metu langelis nepažymėtas.
 - Paketinis režimas → **Visa komanda**
 - **Keli aplankai:** Po pirmojo aplanko „Visa komanda“ paklausia, ar pridėti dar vieną. Kai aplankų keli, aplankas be poaplankių yra atskira komanda aplanko pavadinimu.
+- **Keli veidai vienu metu:** Kuriant kelis veidus, vienu metu sukuriama iki 4, jei leidžia atmintis ir procesorius. Ne su „geriausia iš 8“, energijos taupymu ar projektuose.

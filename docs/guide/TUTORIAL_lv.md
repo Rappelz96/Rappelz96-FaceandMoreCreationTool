@@ -230,3 +230,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Pēc tam izslēgt datoru:** izvēles rūtiņa blakus apturēšanas pogai. Pēc izveides dators izslēdzas pēc 60 sekunžu atskaites; „Neizslēgt“ to atceļ. Pēc apturēšanas tas paliek ieslēgts. Katrā palaišanā rūtiņa ir tukša.
 - Pakešu režīms → **Visa komanda**
 - **Vairākas mapes:** Pēc pirmās mapes “Visa komanda” jautā, vai pievienot vēl vienu. Ja mapes ir vairākas, mape bez apakšmapēm ir atsevišķa komanda ar mapes nosaukumu.
+- **Vairākas sejas vienlaikus:** Veidojot vairākas sejas, vienlaikus top līdz 4, ja atmiņa un procesors to ļauj. Ne ar “labākā no 8”, enerģijas taupīšanu vai projektos.

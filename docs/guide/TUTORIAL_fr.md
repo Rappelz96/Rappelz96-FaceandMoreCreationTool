@@ -230,3 +230,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Éteindre ensuite :** case à côté du bouton d’arrêt. Après la création, le PC s’éteint au bout d’un compte à rebours de 60 secondes ; « Ne pas éteindre » annule. Après un arrêt, il reste allumé. La case est décochée à chaque démarrage.
 - Mode lot → **Équipe entière**
 - **Plusieurs dossiers :** Après le premier dossier, « Équipe entière » demande s’il faut en ajouter un autre. Avec plusieurs dossiers, un dossier sans sous-dossiers est une équipe à part, au nom du dossier.
+- **Plusieurs visages en même temps :** Lors de la création de plusieurs visages, jusqu’à 4 sont créés en parallèle si la mémoire et le processeur le permettent. Pas avec « la meilleure de 8 », en économie d’énergie ni dans les projets.

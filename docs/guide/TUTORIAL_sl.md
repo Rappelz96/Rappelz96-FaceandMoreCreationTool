@@ -230,3 +230,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Nato ugasni računalnik:** potrditveno polje ob gumbu za ustavitev. Po izdelavi se računalnik ugasne po 60-sekundnem odštevanju; »Ne ugasni« prekliče. Po ustavitvi ostane prižgan. Ob vsakem zagonu je polje prazno.
 - Paketni način → **Celotna ekipa**
 - **Več map:** Po prvi mapi »Celotna ekipa« vpraša, ali naj doda še eno. Pri več mapah je mapa brez podmap samostojna ekipa z imenom mape.
+- **Več obrazov hkrati:** Pri izdelavi več obrazov nastajajo do 4 hkrati, če zadoščata pomnilnik in procesor. Ne pri »najboljši od 8«, varčevanju z energijo ali v projektih.

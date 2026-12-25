@@ -239,6 +239,7 @@ Please report feedback and bugs as an issue on GitHub.
 
 - Whole team: sub-folders are teams. A preview shows what will be built; you can set teams, exclude photos and choose players. Faces go to output/team/ID; existing ones are skipped. 3D workspace: the “Camera” tab has sliders and lists all keys.
 - **Several folders:** After the first folder, “Whole team” asks whether to add another. With several folders, a folder without sub-folders is a team of its own, named after the folder.
+- **Several faces at once:** When several faces are built, up to 4 are built at the same time if memory and processor allow it. Not with “best of 8”, power saving or in projects.
 - In the “Camera” tab: turn the light freely (material preview), show the photo in the corner or lay it half-transparent over the head in the “Front” view.
 
 ## 33. New in version 0.86
