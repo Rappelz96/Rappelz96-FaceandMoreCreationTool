@@ -148,7 +148,8 @@ class UpdateUI:
             text = tk.Text(frame, height=9, width=62, wrap='word', **text_colours(win))
             for key in ('changed', 'added', 'unchanged', 'protected'):
                 names = comparison.get(key, [])
-                text.insert('end', f'{key.upper()} ({len(names)})\n' + '\n'.join(names) + '\n\n')
+                label = self.t('cmp_' + key).upper()
+                text.insert('end', f'{label} ({len(names)})\n' + '\n'.join(names) + '\n\n')
             text.configure(state='disabled')
             text.pack(fill='both', expand=True, pady=8)
         notes = data.get('notes') or ((self.release or {}).get('notes', '') if expected else '')
