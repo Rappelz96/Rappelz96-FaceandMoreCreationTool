@@ -241,3 +241,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Barba di un altro donatore (ID, vuoto = nessuna) („Scegli la barba da immagine“) Baffi · Pizzetto · Barba piena: „Cerca in tutto“. „Adatta alla foto“. Barba intera / Solo baffi / Solo mento e guance.
 - Corrispondenza con la foto: 0–100 su 100.
 - Migliora automaticamente (alcuni min).
+- **Panoramica rosa:** Clic su un volto per aprire l’editor. Prima quelli da migliorare.

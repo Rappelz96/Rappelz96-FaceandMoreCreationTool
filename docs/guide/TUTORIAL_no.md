@@ -241,3 +241,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Skjegg fra en annen donor (ID, tom = ingen) („Velg skjegg etter bilde“) Bart · Hakeskjegg · Helskjegg: „Søk i alt“. „Passer til bildet“. Hele skjegget / Kun bart / Kun hake og kinn.
 - Samsvar med bildet: 0–100 av 100.
 - Forbedre automatisk (flere min).
+- **Troppsoversikt:** Klikk på et ansikt for å åpne editoren. Det som trenger arbeid, står først.

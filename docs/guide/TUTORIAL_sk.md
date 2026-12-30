@@ -241,3 +241,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Brada od iného darcu (ID, prázdne = žiadna) („Vybrať bradu podľa obrázka“) Fúzy · Briadka · Plnofúz: „Prehľadať všetko“. „Podľa fotky“. Celá brada / Len fúzy / Len brada a líca.
 - Zhoda s fotkou: 0–100 zo 100.
 - Automaticky vylepšiť (niekoľko min).
+- **Prehľad kádra:** Kliknutím na tvár otvoríte editor. Čo potrebuje prácu, je prvé.

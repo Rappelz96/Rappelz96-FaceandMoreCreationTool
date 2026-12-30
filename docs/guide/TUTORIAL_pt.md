@@ -241,3 +241,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - Barba de outro doador (ID, vazio = nenhuma) („Escolher a barba por imagem“) Bigode · Pera · Barba cheia: „Procurar em tudo“. „De acordo com a foto“. Barba inteira / Só bigode / Só queixo e faces.
 - Correspondência com a foto: 0–100 de 100.
 - Melhorar automaticamente (vários min).
+- **Visão do plantel:** Clique num rosto para abrir o editor. Primeiro os que precisam de trabalho.

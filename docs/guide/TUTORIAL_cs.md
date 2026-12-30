@@ -241,3 +241,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Vousy od jiného dárce (ID, prázdné = žádné) („Vybrat vousy podle obrázku“) Knír · Bradka · Plnovous: „Prohledat vše“. „Podle fotky“. Celé vousy / Jen knír / Jen brada a tváře.
 - Shoda s fotkou: 0–100 ze 100.
 - Automaticky vylepšit (několik min).
+- **Přehled kádru:** Kliknutím na obličej otevřete editor. Co potřebuje práci, je první.

@@ -332,10 +332,10 @@ class FaceList:
             return cached[1]
         try:
             from PIL import Image, ImageTk
+            from .squad import front_view
             with Image.open(path) as image:
                 image = image.convert('RGB')
-                if image.width > image.height * 2:         # the preview is a strip of views: first one
-                    image = image.crop((0, 0, image.width // 4, image.height))
+                image = front_view(image)                  # the preview is a strip of views
                 image.thumbnail((self.TILE[0] - 16, self.TILE[0] - 16))
                 photo = ImageTk.PhotoImage(image)
         except (OSError, ValueError):
@@ -478,7 +478,7 @@ class ExportPage:
             ttk.Button(bar, text=self.t(key), style=style, command=command).pack(side='left', padx=(0, 6))
         checks = ttk.Frame(body, style='Panel.TFrame')           # a second row: one would not fit the window
         checks.pack(fill='x', pady=(6, 0))
-        for key, command in (('qc_title', self.check_quality), ('mc_title', self.check_minifaces),
+        for key, command in (('sq_btn', self.show_squad), ('qc_title', self.check_quality), ('mc_title', self.check_minifaces),
                              ('cp_btn', self.compare_faces)):
             ttk.Button(checks, text=self.t(key), command=command).pack(side='left', padx=(0, 6))
         self.progress = ttk.Progressbar(body, mode='determinate', style='Glow.Horizontal.TProgressbar')
@@ -505,6 +505,10 @@ class ExportPage:
         from .face_check_ui import MinifaceCheck
         chosen = self.faces.selected() or list(self.faces.rows.values())
         MinifaceCheck(self.app, chosen)
+
+    def show_squad(self):
+        from .squad_ui import SquadOverview
+        SquadOverview(self.app, self.faces.selected() or list(self.faces.rows.values()))
 
     def check_quality(self):
         from .quality_center_ui import QualityCenter

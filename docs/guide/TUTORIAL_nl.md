@@ -241,3 +241,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Baard van een andere donor (ID, leeg = geen) („Baard op beeld kiezen“) Snor · Kinbaard · Volle baard: „Alles doorzoeken“. „Passend bij de foto“. Hele baard / Alleen snor / Alleen kin en wangen.
 - Overeenkomst met de foto: 0–100 van 100.
 - Automatisch verbeteren (enkele min.).
+- **Selectie-overzicht:** Klik op een gezicht om de editor te openen. Wat werk nodig heeft, staat vooraan.

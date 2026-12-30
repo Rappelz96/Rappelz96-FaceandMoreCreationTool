@@ -7,6 +7,7 @@ from tkinter import messagebox, ttk
 from PIL import Image, ImageOps, ImageTk
 
 from . import miniface_batch, miniface_check
+from .squad import front_view
 
 COMPARE_MOST = 4
 
@@ -69,13 +70,10 @@ class MinifaceCheck:
 
 
 def preview(row, size):
-    """Front view of a finished face (first picture of the preview strip), None without one."""
+    """Front view of a finished face (from the preview strip), None without one."""
     try:
         with Image.open(os.path.join(row['out'], row['id'] + '_vorschau.png')) as image:
-            image = image.convert('RGB')
-            if image.width > image.height * 2:
-                image = image.crop((0, 0, image.width // 4, image.height))
-            return ImageOps.contain(image, size)
+            return ImageOps.contain(front_view(image.convert('RGB')), size)
     except (OSError, ValueError):
         return None
 

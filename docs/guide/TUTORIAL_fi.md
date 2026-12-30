@@ -241,3 +241,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Parta toiselta luovuttajalta (ID, tyhjä = ei) („Valitse parta kuvasta“) Viikset · Leukaparta · Täysparta: „Hae kaikista“. „Kuvaan sopivat“. Koko parta / Vain viikset / Vain leuka ja posket.
 - Vastaavuus kuvaan: 0–100 / 100.
 - Paranna automaattisesti (useita min).
+- **Joukkueen yleiskuva:** Napsauta kasvoja avataksesi editorin. Työtä vaativat ovat ensin.

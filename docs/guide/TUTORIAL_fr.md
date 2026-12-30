@@ -241,3 +241,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Barbe d'un autre donneur (ID, vide = aucune) („Choisir la barbe en image“) Moustache · Bouc · Barbe complète: „Chercher dans tout“. „Selon la photo“. Barbe entière / Moustache seule / Menton et joues seuls.
 - Correspondance avec la photo : 0–100 sur 100.
 - Améliorer automatiquement (plusieurs min).
+- **Aperçu de l’effectif:** Cliquez sur un visage pour ouvrir l’éditeur. Ceux à retravailler sont en premier.

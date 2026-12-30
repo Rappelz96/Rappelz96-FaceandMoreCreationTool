@@ -241,3 +241,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Habe teiselt doonorilt (ID, tühi = puudub) („Vali habe pildi järgi“) Vuntsid · Lõuahabe · Täishabe: „Otsi kõigist“. „Foto järgi“. Kogu habe / Ainult vuntsid / Ainult lõug ja põsed.
 - Vastavus fotoga: 0–100 / 100.
 - Paranda automaatselt (mitu min).
+- **Koosseisu ülevaade:** Klõps näol avab redaktori. Tööd vajavad näod on eespool.

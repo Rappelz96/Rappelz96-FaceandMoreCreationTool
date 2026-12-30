@@ -241,3 +241,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Broda od innego dawcy (ID, puste = brak) („Wybierz brodę z obrazka“) Wąsy · Bródka · Pełna broda: „Przeszukaj wszystko“. „Według zdjęcia“. Cała broda / Tylko wąsy / Tylko podbródek i policzki.
 - Zgodność ze zdjęciem: 0–100 na 100.
 - Popraw automatycznie (kilka min).
+- **Przegląd kadry:** Kliknij twarz, aby otworzyć edytor. Najpierw te, które wymagają pracy.

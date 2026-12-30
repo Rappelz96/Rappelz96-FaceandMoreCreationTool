@@ -241,3 +241,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Barzda iš kito donoro (ID, tuščia = nėra) („Pasirinkti barzdą pagal paveikslą“) Ūsai · Barzdelė · Pilna barzda: „Ieškoti visur“. „Pagal nuotrauką“. Visa barzda / Tik ūsai / Tik smakras ir skruostai.
 - Atitikimas nuotraukai: 0–100 iš 100.
 - Pagerinti automatiškai (kelios min.).
+- **Sudėties apžvalga:** Spustelėkite veidą, kad atvertumėte rengyklę. Taisytini rodomi pirmi.

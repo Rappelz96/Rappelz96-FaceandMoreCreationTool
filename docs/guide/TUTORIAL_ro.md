@@ -241,3 +241,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Barbă de la alt donator (ID, gol = niciuna) („Alege barba după imagine“) Mustață · Cioc · Barbă plină: „Caută în tot“. „Potrivit cu fotografia“. Toată barba / Doar mustața / Doar bărbia și obrajii.
 - Potrivire cu fotografia: 0–100 din 100.
 - Îmbunătățire automată (câteva min).
+- **Privire asupra lotului:** Clic pe o față pentru a deschide editorul. Întâi cele care necesită lucru.

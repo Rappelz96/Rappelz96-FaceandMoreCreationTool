@@ -241,3 +241,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Skägg från en annan donator (ID, tomt = inget) („Välj skägg efter bild“) Mustasch · Hakskägg · Helskägg: „Sök i allt“. „Passar fotot“. Hela skägget / Endast mustasch / Endast haka och kinder.
 - Överensstämmelse med fotot: 0–100 av 100.
 - Förbättra automatiskt (flera min).
+- **Truppöversikt:** Klicka på ett ansikte för att öppna redigeraren. Det som behöver arbete kommer först.

@@ -241,3 +241,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Başka vericiden sakal (ID, boş = yok) („Sakalı resimden seç“) Bıyık · Çene sakalı · Tam sakal: „Tümünde ara“. „Fotoğrafa uygun“. Tüm sakal / Yalnızca bıyık / Yalnızca çene ve yanak.
 - Fotoğrafla uyum: 100 üzerinden 0–100.
 - Otomatik iyileştir (birkaç dk).
+- **Kadro özeti:** Düzenleyiciyi açmak için bir yüze tıklayın. Düzeltilmesi gerekenler başta.

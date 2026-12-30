@@ -241,3 +241,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Barba de otro donante (ID, vacío = ninguna) („Elegir barba por imagen“) Bigote · Perilla · Barba completa: „Buscar en todo“. „Según la foto“. Barba completa / Solo bigote / Solo mentón y mejillas.
 - Coincidencia con la foto: 0–100 de 100.
 - Mejorar automáticamente (varios min).
+- **Resumen de plantilla:** Haz clic en una cara para abrir el editor. Primero lo que necesita trabajo.

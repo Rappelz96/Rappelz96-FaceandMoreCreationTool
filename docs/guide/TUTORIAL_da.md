@@ -241,3 +241,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Skæg fra en anden donor (ID, tom = intet) („Vælg skæg efter billede“) Overskæg · Hageskæg · Fuldskæg: „Søg i det hele“. „Passer til fotoet“. Hele skægget / Kun overskæg / Kun hage og kinder.
 - Overensstemmelse med fotoet: 0–100 af 100.
 - Forbedr automatisk (flere min.).
+- **Trupoversigt:** Klik på et ansigt for at åbne editoren. Det, der kræver arbejde, står først.

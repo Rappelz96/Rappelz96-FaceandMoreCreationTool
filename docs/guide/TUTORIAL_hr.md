@@ -241,3 +241,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Brada od drugog donora (ID, prazno = nema) („Odaberi bradu po slici“) Brkovi · Bradica · Puna brada: „Pretraži sve“. „Prema fotografiji“. Cijela brada / Samo brkovi / Samo brada i obrazi.
 - Podudaranje s fotografijom: 0–100 od 100.
 - Automatski poboljšaj (nekoliko min).
+- **Pregled momčadi:** Klik na lice otvara uređivač. Najprije ono što treba popraviti.

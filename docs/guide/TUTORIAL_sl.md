@@ -241,3 +241,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Brada drugega darovalca (ID, prazno = brez) („Izberi brado po sliki“) Brki · Kozja bradica · Polna brada: „Preišči vse“. „Glede na fotografijo“. Cela brada / Samo brki / Samo brada in lica.
 - Ujemanje s fotografijo: 0–100 od 100.
 - Samodejno izboljšaj (nekaj min).
+- **Pregled moštva:** Klik na obraz odpre urejevalnik. Najprej tisti, ki potrebujejo popravek.
