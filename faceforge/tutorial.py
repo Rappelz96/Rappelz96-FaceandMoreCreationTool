@@ -3,15 +3,19 @@ import re
 from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parent.parent / 'docs' / 'guide'
+ZH_TUTORIAL = Path(__file__).resolve().parent.parent / 'docs' / 'zh' / 'TUTORIAL_zh.md'
 FALLBACK = 'en'
 
 
 def tutorial_path(lang, folder=FOLDER):
     """docs/guide/TUTORIAL_<lang>.md, else the English one, else None."""
     folder = Path(folder)
-    for code in (lang, FALLBACK):
-        path = folder / f'TUTORIAL_{code}.md'
-        if code and path.is_file():
+    choices = [folder / f'TUTORIAL_{lang}.md']
+    if lang == 'zh':
+        choices.append(ZH_TUTORIAL)
+    choices.append(folder / f'TUTORIAL_{FALLBACK}.md')
+    for path in choices:
+        if path.is_file():
             return path
     return None
 

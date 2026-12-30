@@ -179,7 +179,7 @@ class TranslationTests(unittest.TestCase):
         loader = importlib.machinery.SourceFileLoader('desktop', str(root / 'FaceForge.pyw'))
         app = importlib.util.module_from_spec(importlib.util.spec_from_loader('desktop', loader))
         loader.exec_module(app)
-        self.assertEqual(len(app.LANGS), 27)
+        self.assertEqual(len(app.LANGS), 28)
         keys = [key for key in app.T if key.startswith('ed_')]
         keys += ['skin_contrast', 'skin_sat', 'skin_hue', 'skin_sharp']
         self.assertEqual(len(keys), 18)

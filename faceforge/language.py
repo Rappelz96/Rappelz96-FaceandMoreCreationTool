@@ -43,7 +43,11 @@ class LanguagePicker(ttk.Frame):
     def flag(self, code):
         if code not in _FLAG_IMAGES:
             path = os.path.join(ROOT, 'assets', 'flags', code + '.png')
-            _FLAG_IMAGES[code] = tk.PhotoImage(master=self, file=path)
+            if os.path.exists(path):
+                _FLAG_IMAGES[code] = tk.PhotoImage(master=self, file=path)
+            else:
+                from . import flag_images
+                _FLAG_IMAGES[code] = tk.PhotoImage(master=self, data=flag_images.data(code))
         return _FLAG_IMAGES[code]
 
     def update_selection(self):

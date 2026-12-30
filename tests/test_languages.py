@@ -34,8 +34,8 @@ def extra_languages():
 
 
 class LanguageFiles(unittest.TestCase):
-    def test_25_extra_languages(self):
-        self.assertEqual(len(extra_languages()), 25)
+    def test_26_extra_languages(self):
+        self.assertEqual(len(extra_languages()), 26)
 
     def test_same_keys_everywhere(self):
         langs = extra_languages()
