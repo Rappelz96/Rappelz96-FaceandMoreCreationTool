@@ -245,3 +245,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - **Iskalnik vrzeli:** Seznam CSV z imenom ali ID-jem, ekipo in po želji oceno. Brez ID-ja se ime išče v Player.bin. Dvoklik odpre iskanje slik.
 - **Ustvari paket obrazov:** ZIP vsebuje datoteke igre, miniobraze, sliko, seznam igralcev ter navodila v nemščini in angleščini. Fotografij ni.
 - **Prevzemi ekipe**
+- **Več fotografij:** Dve do štiri fotografije od spredaj izboljšajo obliko glave. Vse morajo prikazovati istega igralca.

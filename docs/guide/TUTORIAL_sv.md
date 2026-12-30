@@ -245,3 +245,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Hitta luckor:** CSV-lista med namn eller ID, lag och eventuellt styrka. Utan ID söks namnet i Player.bin. Dubbelklick öppnar bildsökningen.
 - **Skapa facepack:** ZIP-filen innehåller spelfilerna, miniansikten, en bild, spelarlistan och anvisningar på tyska och engelska. Foton ingår inte.
 - **Överta lag**
+- **Fler foton:** Två till fyra foton framifrån förbättrar huvudets form. Alla måste visa samma spelare.

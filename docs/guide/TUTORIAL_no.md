@@ -245,3 +245,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Finn manglende:** CSV-liste med navn eller ID, lag og eventuelt styrke. Uten ID søkes navnet i Player.bin. Dobbeltklikk åpner bildesøket.
 - **Lag facepack:** ZIP-filen inneholder spillfilene, miniansikter, et bilde, spillerlisten og veiledning på tysk og engelsk. Bilder av spillerne følger ikke med.
 - **Overta lag**
+- **Flere bilder:** To til fire bilder forfra forbedrer hodeformen. Alle må vise samme spiller.

@@ -245,3 +245,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Find manglende:** CSV-liste med navn eller ID, hold og evt. styrke. Uden ID søges navnet i Player.bin. Dobbeltklik åbner billedsøgningen.
 - **Opret facepack:** ZIP-filen indeholder spilfiler, miniansigter, et billede, spillerlisten og vejledning på tysk og engelsk. Fotos er ikke med.
 - **Overtag hold**
+- **Flere fotos:** To til fire fotos forfra forbedrer hovedets form. Alle skal vise samme spiller.

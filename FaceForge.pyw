@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.111.0'
+VERSION = '0.112.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -1596,10 +1596,13 @@ class App:
 
     def side_owner(self, photo):
         """A row whose photo has the same name words as this file without its
-        side word ('atik seite.jpg' -> 'baris atik.png'), or None."""
+        side word ('atik seite.jpg' -> 'baris atik.png') or its number, or None."""
         words = self._name_words(photo)
         if not any(w in self.SIDE_WORDS for w in words):
-            return None
+            from faceforge.multi_photo import same_player       # 'max müller 2.jpg' -> 'max müller.jpg'
+            items = list(self.rows)
+            hit = same_player(photo, [self.rows[i].get('source_photo', self.rows[i]['photo']) for i in items])
+            return None if hit is None else items[hit]
         rest = {w for w in words if w not in self.SIDE_WORDS}
         if not rest:
             return None

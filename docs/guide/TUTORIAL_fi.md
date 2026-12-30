@@ -245,3 +245,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Puuttuvien haku:** CSV-luettelo, jossa nimi tai ID, joukkue ja halutessa arvio. Ilman ID:tä nimi haetaan Player.binistä. Kaksoisnapsautus avaa kuvahaun.
 - **Luo kasvopaketti:** ZIP sisältää pelitiedostot, minikasvot, kuvan, pelaajaluettelon ja ohjeet saksaksi ja englanniksi. Valokuvia ei ole mukana.
 - **Ota joukkueet käyttöön**
+- **Lisää kuvia:** Kahdesta neljään etukuvaa parantaa pään muotoa. Kaikissa on oltava sama pelaaja.

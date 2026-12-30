@@ -245,3 +245,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Hiánykereső:** CSV-lista névvel vagy ID-vel, csapattal és igény szerint értékeléssel. ID nélkül a nevet a Player.bin-ben keresi. Dupla kattintás: képkeresés.
 - **Arccsomag készítése:** A ZIP a játékfájlokat, miniarcokat, egy képet, a játékoslistát és német és angol útmutatót tartalmaz. Fotók nincsenek benne.
 - **Csapatok átvétele**
+- **További fotók:** Két–négy szemből készült fotó javítja a fej alakját. Mindegyiken ugyanaz a játékos legyen.

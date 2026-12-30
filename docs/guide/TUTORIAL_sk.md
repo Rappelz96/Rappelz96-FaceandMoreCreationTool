@@ -245,3 +245,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - **Hľadač medzier:** CSV zoznam s menom alebo ID, tímom a prípadne hodnotením. Bez ID sa meno hľadá v Player.bin. Dvojklik otvorí hľadanie obrázkov.
 - **Vytvoriť balík tvárí:** ZIP obsahuje herné súbory, minitváre, náhľad, zoznam hráčov a návod v nemčine a angličtine. Fotky v ňom nie sú.
 - **Prevziať tímy**
+- **Ďalšie fotky:** Dve až štyri fotky spredu zlepšia tvar hlavy. Všetky musia ukazovať toho istého hráča.

@@ -505,7 +505,7 @@ def beard_options(photo_feats, donor_beard):
     return {'no_beard': drop, 'connected_beard': drop}
 
 
-def fit_key(base_dir, img, fit_sides, use_flame=False):
+def fit_key(base_dir, img, fit_sides, use_flame=False, fronts=()):
     """Fingerprint the geometry, textures, models and photos used in the fit."""
     root = Path(__file__).resolve().parents[1]
     base = Path(base_dir).resolve()
@@ -521,7 +521,11 @@ def fit_key(base_dir, img, fit_sides, use_flame=False):
     for rgb in (img, *(rgb for _, rgb in fit_sides)):
         inputs.append((rgb.shape, hashlib.sha256(rgb.tobytes()).hexdigest()))
     from faceforge.reshape import RESHAPE_VERSION
-    return hashlib.sha256(json.dumps([4 if use_flame else 1, RESHAPE_VERSION, inputs]).encode()).hexdigest()
+    parts = [4 if use_flame else 1, RESHAPE_VERSION, inputs]
+    if fronts:                               # without extra front photos the key stays as it was
+        from faceforge import multi_photo
+        parts.append([multi_photo.VERSION, [hashlib.sha256(rgb.tobytes()).hexdigest() for _, rgb in fronts]])
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
 def load_head_fit(path, key, head):
@@ -567,16 +571,20 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
     # Validate once up front. Accepted oblique photos now help both the
     # geometry fit and the later UV texture fill.
     from faceforge.sidephoto import check as side_check, SidePhotoError
-    fit_sides = []
+    from faceforge.multi_photo import is_front
+    fit_sides, fronts = [], []               # turned head: cheeks and texture; from the front: helps with the shape
     for sp in sides or ():
         try:
             side_img = np.asarray(load_photo(sp))
+            if is_front(side_img):
+                fronts.append((sp, side_img))
+                continue
             side_check(side_img)
             fit_sides.append((sp, side_img))
         except (SidePhotoError, OSError) as e:
             print('Seitenfoto %s übersprungen: %s' % (os.path.basename(sp), e), flush=True)
     if reshape:
-        key = fit_key(base_dir, img, fit_sides, use_flame=use_flame)
+        key = fit_key(base_dir, img, fit_sides, use_flame=use_flame, fronts=fronts)
         saved = load_head_fit(fit_cache, key, head)
         if saved is not None:
             fitted_fpk, shp = saved
@@ -584,11 +592,19 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             print(f'{pid}: Vorhandene Kopfform verwendet', flush=True)
         else:
             step(2, 'Kopfform anpassen')
-            reshape_to_photo(head, img, side_photos=[im for _, im in fit_sides], debug=shp, use_flame=use_flame)
+            reshape_to_photo(head, img, side_photos=[im for _, im in fit_sides], debug=shp, use_flame=use_flame,
+                             front_photos=[im for _, im in fronts])
             fitted_fpk = head.face.to_bytes()
             # Run both paths on the same FMDL precision before transferring hair.
             head.face = FaceFpk.from_bytes(fitted_fpk)
             head.refresh()
+        if fronts:
+            print(f"{pid}: Kopfform aus {shp.get('front_photos', 1)} Fotos von vorn", flush=True)
+            why = {'no_face': 'kein Gesicht gefunden', 'small': 'Gesicht zu klein', 'turned': 'Kopf zu weit gedreht',
+                   'different': 'passt nicht zum Hauptfoto', 'many': 'mehr Fotos als nötig'}
+            for (sp, _), reason in zip(fronts, shp.get('front_left_out', ())):
+                if reason:
+                    print(f'{pid}: {os.path.basename(sp)} nicht für die Kopfform verwendet: {why[reason]}', flush=True)
         if use_flame:
             print(f"{pid}: FLAME-Kopfform: {shp.get('flame_landmarks', 0)} angepasste Punkte", flush=True)
     lids_moved = lid_shift(lids_before, lid_points(head)) if reshape else {}
@@ -909,7 +925,7 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
             'hair': os.path.abspath(hair_source) if hair_dir else '', 'recolour': recolour, 'reshape': reshape,
             'hair_colour': colour or '', 'beard_colour': beard_colour or '', 'donor_beard': donor_beard, 'beard_from': beard_from or '', 'beard_part': (beard_part or '') if beard_from else '', 'skin_stage': dbg.get('skin_stage'), 'skin_even': dbg.get('skin_even'), 'hair_note': HAIR_NOTES.get(pid),
             'likeness': likeness_value, 'measures': measures_value,
-            'sides': [os.path.abspath(x) for x in used_sides], 'shape_fit': shp,
+            'sides': [os.path.abspath(x) for x in [*used_sides, *(sp for sp, _ in fronts)]], 'shape_fit': shp,
             'suggestions': [os.path.basename(d) for d in dirs], 'suggestion_dirs': dirs,
             'base_suggestions': [os.path.basename(d) for d in bases], 'base_dirs': bases, 'adjust': {}}
     if os.path.exists(info_p):                      # a rebuild keeps the variants of the same photo

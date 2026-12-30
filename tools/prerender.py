@@ -9,6 +9,7 @@ from faceforge.head import Head
 from faceforge.reshape import reshape_to_photo, _yaw
 from faceforge.phototex import photo_texture, SKIN_TEXTURE
 from faceforge.sidephoto import check
+from faceforge.multi_photo import is_front
 
 def main():
     ap=argparse.ArgumentParser()
@@ -20,13 +21,15 @@ def main():
     a=ap.parse_args()
     photo_points.use(a.photo)                      # eyes and mouth corrected by hand
     photo=np.asarray(load_photo(a.photo)); base=auto_base(a.photo,'preview',quiet=True) if a.base=='auto' else find_base(a.base)
-    sides=[]
+    sides=[]; fronts=[]
     for p in a.side:
         im=np.asarray(load_photo(p))
-        try: check(im); sides.append(im)
+        try:
+            if is_front(im): fronts.append(im); continue
+            check(im); sides.append(im)
         except Exception as e: print(f'Skipped {p}: {e}')
     head=Head(base)
-    reshape_to_photo(head,photo,side_photos=sides,use_flame=a.flame)
+    reshape_to_photo(head,photo,side_photos=sides,use_flame=a.flame,front_photos=fronts)
     if a.no_hair:
         # Match the actual face-creation "bald" path: remove the hair meshes
         # and repaint the scalp with skin tone before rendering the preview.

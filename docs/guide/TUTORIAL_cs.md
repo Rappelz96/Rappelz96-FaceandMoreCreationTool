@@ -245,3 +245,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - **Hledač mezer:** CSV seznam se jménem nebo ID, týmem a případně hodnocením. Bez ID se jméno hledá v Player.bin. Dvojklik otevře hledání obrázků.
 - **Vytvořit balíček:** ZIP obsahuje herní soubory, miniobličeje, náhled, seznam hráčů a návod v němčině a angličtině. Fotky v něm nejsou.
 - **Převzít týmy**
+- **Další fotky:** Dvě až čtyři fotky zepředu zlepší tvar hlavy. Všechny musí ukazovat stejného hráče.

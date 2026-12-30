@@ -55,7 +55,8 @@ def expression_strength(L):
     return float(max(parts))
 
 
-def _fit(head, L, photo=None, P3=None, min_points=100):
+def _fit(head, L, photo=None, P3=None, min_points=100, depth_at=None):
+    """depth_at: where these landmarks are in `photo`, when L itself is an average of several photos."""
     if P3 is None:
         P3, _ = head_landmarks(head)
     use = ~np.isnan(P3[:, 0])
@@ -67,7 +68,7 @@ def _fit(head, L, photo=None, P3=None, min_points=100):
     _fit.depth_r = None
     if photo is not None:
         from .depth import landmark_depth
-        zd, r = landmark_depth(photo, L)
+        zd, r = landmark_depth(photo, L if depth_at is None else depth_at)
         _fit.depth_r = r
         if zd is not None:
             Q[:, 2] = (1 - DEPTH_MIX) * Q[:, 2] + DEPTH_MIX * zd
@@ -105,9 +106,9 @@ def _vertex_normals(pos, tris):
     return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
 
 
-def _view_constraints(head, photo, L, P3, depth=0.5, strength=0.9, cap=0.025, offsets=None):
+def _view_constraints(head, photo, L, P3, depth=0.5, strength=0.9, cap=0.025, offsets=None, depth_at=None):
     """Return local 3D displacement constraints for one camera view."""
-    P3, use, s, R, t, resid, rz = _fit(head, L, photo, P3)
+    P3, use, s, R, t, resid, rz = _fit(head, L, photo, P3, depth_at=depth_at)
     if offsets is not None:                  # the part of the difference that is only the facial expression
         ids, pixels = offsets
         resid[ids] -= pixels
@@ -203,13 +204,18 @@ def _side_constraint(head, photo, strength, cap):
 
 
 def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002, depth=0.5,
-                debug=None, use_flame=False):
-    """The displacement field (callable: points (n,3) -> offsets (n,3), metres)."""
+                debug=None, use_flame=False, view=None):
+    """The displacement field (callable: points (n,3) -> offsets (n,3), metres).
+    view: from multi_photo.shape_view, when several front photos decide the shape."""
+    own = None
+    if view is not None:
+        photo, own, L = view
     photo = np.asarray(photo)[..., :3]
-    L = detect(np.ascontiguousarray(photo, np.uint8))
+    if view is None:
+        L = detect(np.ascontiguousarray(photo, np.uint8))
     if L is None:
         raise PhotoTextureError('no face found in the photo')
-    P3, use, s, R, t, resid, _ = _fit(head, L, photo)
+    P3, use, s, R, t, resid, _ = _fit(head, L, photo, depth_at=own)
     if debug is not None:
         debug['depth_model_r'] = _fit.depth_r
         debug['expression'] = round(expression_strength(L), 2)
@@ -223,7 +229,7 @@ def shape_field(head, photo, side_photos=(), strength=0.9, cap=0.025, lam=0.002,
         if debug is not None:
             debug['flame_expression'] = offsets is not None
     front_P, front_d, front_error, front_ids = _view_constraints(
-        head, photo, L, P3, depth=depth, strength=strength, cap=cap, offsets=offsets)
+        head, photo, L, P3, depth=depth, strength=strength, cap=cap, offsets=offsets, depth_at=own)
     if use_flame:
         from .flame_prior import regularize
         front_d, count = regularize(front_P, front_d, front_ids)
@@ -417,12 +423,17 @@ def apply_field(head, field):
     head.refresh()
 
 
-def reshape_to_photo(head, photo, side_photos=(), debug=None, passes=3, **kw):
+def reshape_to_photo(head, photo, side_photos=(), debug=None, passes=3, front_photos=(), **kw):
     """Fit the head's shape to the photo in place, in a few passes (each one
     measures again on the reshaped head, so large differences are reached
     without one big, rough step).  Returns the field of the last pass."""
     from .eyeballs import lid_centres
-    first = None
+    first, view, seen = None, None, {}
+    if len(front_photos):                    # other front photos of the same player help with the shape
+        from .multi_photo import shape_view
+        view = shape_view(photo, front_photos, seen)
+    if view is not None:
+        kw['view'] = view
     skin0 = np.concatenate([p.pos for p in head.parts if p.material == 'fox_skin_mat']).copy()
     base_cap = kw.pop('cap', 0.025)
     for k in range(passes):
@@ -440,12 +451,13 @@ def reshape_to_photo(head, photo, side_photos=(), debug=None, passes=3, **kw):
             break
     if debug is not None:
         debug.update(first)
+        debug.update(seen)
         skin1 = np.concatenate([p.pos for p in head.parts if p.material == 'fox_skin_mat'])
         debug['max_move_mm'] = float(np.linalg.norm(skin1 - skin0, axis=1).max() * 1000) \
             if skin1.shape == skin0.shape else first.get('max_move_mm', 0.0)
         debug['passes'] = k + 1
     if debug is not None:
-        L = detect(np.ascontiguousarray(np.asarray(photo)[..., :3], np.uint8))
+        L = view[2] if view is not None else detect(np.ascontiguousarray(np.asarray(photo)[..., :3], np.uint8))
         _, use, _, _, _, resid, _ = _fit(head, L)
         debug['rigid_error_after_px'] = float(np.linalg.norm(resid[use], axis=1).mean())
     return field

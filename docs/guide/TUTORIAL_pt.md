@@ -245,3 +245,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - **Procurar lacunas:** Lista CSV com nome ou ID, equipa e, se quiser, avaliação. Sem ID, o nome é procurado no Player.bin. Duplo clique abre a pesquisa de imagens.
 - **Criar pack de rostos:** O ZIP contém os ficheiros do jogo, minirrostos, uma imagem, a lista de jogadores e instruções em alemão e inglês. Sem fotos.
 - **Adotar equipas**
+- **Mais fotos:** Duas a quatro fotos de frente melhoram a forma da cabeça. Todas devem mostrar o mesmo jogador.

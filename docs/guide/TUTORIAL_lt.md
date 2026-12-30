@@ -245,3 +245,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - **Spragų paieška:** CSV sąrašas su vardu arba ID, komanda ir, jei norite, įvertinimu. Be ID vardo ieškoma Player.bin. Dukart spustelėjus atveriama vaizdų paieška.
 - **Kurti veidų paketą:** ZIP faile yra žaidimo failai, mini veidai, paveikslėlis, žaidėjų sąrašas ir instrukcija vokiečių bei anglų kalbomis. Nuotraukų nėra.
 - **Perimti komandas**
+- **Daugiau nuotraukų:** Dvi–keturios nuotraukos iš priekio pagerina galvos formą. Visose turi būti tas pats žaidėjas.

@@ -245,3 +245,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - **Buscar huecos:** Lista CSV con nombre o ID, equipo y, si quieres, valoración. Sin ID se busca el nombre en Player.bin. Doble clic abre la búsqueda de imágenes.
 - **Crear pack de caras:** El ZIP contiene los archivos del juego, minicaras, una imagen, la lista de jugadores e instrucciones en alemán e inglés. No incluye fotos.
 - **Adoptar equipos**
+- **Más fotos:** De dos a cuatro fotos de frente mejoran la forma de la cabeza. Todas deben mostrar al mismo jugador.

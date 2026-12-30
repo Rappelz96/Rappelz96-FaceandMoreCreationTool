@@ -245,3 +245,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - **Eksik bulucu:** Ad veya ID, takım ve istenirse güç içeren CSV listesi. ID yoksa ad Player.bin içinde aranır. Çift tıklama görsel aramayı açar.
 - **Yüz paketi oluştur:** ZIP; oyun dosyalarını, mini yüzleri, bir önizleme resmini, oyuncu listesini ve Almanca ile İngilizce kılavuzu içerir. Fotoğraflar dahil değildir.
 - **Takımları al**
+- **Daha fazla fotoğraf:** Önden iki ila dört fotoğraf baş şeklini iyileştirir. Hepsi aynı oyuncuyu göstermelidir.

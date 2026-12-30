@@ -245,3 +245,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - **Lünkade otsija:** CSV-nimekiri nime või ID-ga, meeskonna ja soovi korral hinnanguga. ID puudumisel otsitakse nime Player.bin-ist. Topeltklõps avab pildiotsingu.
 - **Loo näopakk:** ZIP sisaldab mängufaile, mininägusid, pilti, mängijate nimekirja ning juhendit saksa ja inglise keeles. Fotosid ei lisata.
 - **Võta meeskonnad üle**
+- **Veel fotosid:** Kaks kuni neli eestvaates fotot parandavad pea kuju. Kõigil peab olema sama mängija.

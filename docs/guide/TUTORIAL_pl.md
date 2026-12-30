@@ -245,3 +245,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - **Wyszukiwarka braków:** Lista CSV z nazwiskiem lub ID, drużyną i opcjonalnie oceną. Bez ID nazwisko jest szukane w Player.bin. Dwuklik otwiera wyszukiwanie obrazów.
 - **Utwórz paczkę twarzy:** ZIP zawiera pliki gry, minitwarze, obraz, listę graczy i instrukcję po niemiecku i angielsku. Zdjęć w niej nie ma.
 - **Przejmij drużyny**
+- **Więcej zdjęć:** Dwa do czterech zdjęć z przodu poprawiają kształt głowy. Wszystkie muszą pokazywać tego samego gracza.

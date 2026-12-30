@@ -245,3 +245,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Căutare lipsuri:** Listă CSV cu nume sau ID, echipă și, opțional, evaluare. Fără ID, numele este căutat în Player.bin. Dublu clic deschide căutarea de imagini.
 - **Creează pachet de fețe:** ZIP-ul conține fișierele jocului, minifețe, o imagine, lista jucătorilor și instrucțiuni în germană și engleză. Fără fotografii.
 - **Preia echipele**
+- **Mai multe fotografii:** Două până la patru fotografii din față îmbunătățesc forma capului. Toate trebuie să arate același jucător.

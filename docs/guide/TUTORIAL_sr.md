@@ -245,3 +245,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - **Тражилац празнина:** CSV списак са именом или ID-ом, тимом и по жељи оценом. Без ID-а име се тражи у Player.bin. Двоклик отвара претрагу слика.
 - **Направи пакет лица:** ZIP садржи датотеке игре, минилица, слику, списак играча и упутство на немачком и енглеском. Фотографије нису укључене.
 - **Преузми тимове**
+- **Još fotografija:** Dve do četiri fotografije spreda poboljšavaju oblik glave. Sve moraju prikazivati istog igrača.
