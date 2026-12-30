@@ -21,6 +21,11 @@ PREFIX = 'beard_'
 MINIMUM = 40     # fewer triangles are a few stray strands, not a beard
 
 
+def moustache_area(centres, mouth):
+    """Which triangle centres lie on the upper lip (the same area as hair.trim_beard)."""
+    return (np.abs(centres[:, 0] - mouth[0]) < MOUSTACHE_HALF) & (centres[:, 1] > mouth[1])
+
+
 def beard_areas(donor_dir, ref_uv):
     """[moustache, chin, cheeks]: beard triangles of the donor's hair model per area."""
     fpk = FaceFpk.read(os.path.join(donor_dir, '#Win', 'face.fpk'))
@@ -161,9 +166,9 @@ def select_for_photo(data, features, roots):
     return kind, sorted(select(data, kind, roots), key=differs)          # stable: keeps the order inside a group
 
 
-def add_beard(head, donor_dir, ref_uv, work):
+def add_beard(head, donor_dir, ref_uv, work, part=None):
     """Put the donor's beard on the head (in place); the beard of the hairstyle goes.  `work`: an empty folder that
-    must stay until the face is written.  Returns the new texture stems."""
+    must stay until the face is written.  part: only the donor's 'moustache' or only its 'chin' (with cheeks).  Returns the new texture stems."""
     model = head.face.model(HAIR_MODEL)
     data, folders = head.face.fpk.get(HAIR_MODEL), dict(head.texture_dirs)
     try:
@@ -176,11 +181,15 @@ def add_beard(head, donor_dir, ref_uv, work):
         head._tex.clear()
     face = head.face.model(FACE_MODEL)
     left, right, skin = ear_points(face, donor, ref_uv)
+    mouth = mouth_point(face, donor, ref_uv) if part else None
     picked = []
     for i, mesh in enumerate(donor.meshes):
         if 'hair' not in donor.material_of(i)['name'].lower():
             continue
         beard = beard_triangles(mesh, skin, left, right, refine=True)
+        if part and beard.any():
+            lip = moustache_area(mesh.positions().astype(np.float64)[mesh.triangles.astype(np.int64)].mean(1), mouth)
+            beard &= lip if part == 'moustache' else ~lip
         if beard.any():
             index = mesh.indices.reshape(-1, 3).copy()
             index[~beard] = index[~beard][:, :1]
@@ -188,7 +197,8 @@ def add_beard(head, donor_dir, ref_uv, work):
             picked.append(i)
     if not picked:
         head.refresh()
-        raise HairError('%s has no beard' % os.path.basename(donor_dir))
+        raise HairError('%s has no %s' % (os.path.basename(donor_dir),
+                                         {'moustache': 'moustache', 'chin': 'chin beard'}.get(part, 'beard')))
     stems = sorted(s for s in texture_stems(donor) if not s.startswith('face_'))
     textures = os.path.join(work, 'sourceimages', '#windx11')
     os.makedirs(textures, exist_ok=True)
