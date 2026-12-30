@@ -243,3 +243,5 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Automaticky vylepšiť (niekoľko min).
 - **Prehľad kádra:** Kliknutím na tvár otvoríte editor. Čo potrebuje prácu, je prvé.
 - **Hľadač medzier:** CSV zoznam s menom alebo ID, tímom a prípadne hodnotením. Bez ID sa meno hľadá v Player.bin. Dvojklik otvorí hľadanie obrázkov.
+- **Vytvoriť balík tvárí:** ZIP obsahuje herné súbory, minitváre, náhľad, zoznam hráčov a návod v nemčine a angličtine. Fotky v ňom nie sú.
+- **Prevziať tímy**

@@ -41,7 +41,8 @@ class GapFinder:
         self.search_button = ttk.Button(bottom, text=self.t('ps_front'), command=self.search)
         self.paste_button = ttk.Button(bottom, text=self.t('ps_paste'), command=self.paste)
         self.save_button = ttk.Button(bottom, text=self.t('sg_save'), command=self.save)
-        for button in (self.search_button, self.paste_button, self.save_button):
+        self.teams_button = ttk.Button(bottom, text=self.t('sg_teams'), command=self.adopt)
+        for button in (self.search_button, self.paste_button, self.save_button, self.teams_button):
             button.pack(side='left', padx=(0, 6))
         ttk.Button(bottom, text=self.t('mc_close'), command=win.destroy).pack(side='right')
         self.hint = ttk.Label(win, text=self.t('sg_hint'), padding=(8, 4), wraplength=940, justify='left')
@@ -127,6 +128,34 @@ class GapFinder:
                                if whole else '')
         self.save_button.state(['!disabled' if self.shown else 'disabled'])
         self.picked()
+
+    def adopt(self):
+        """Give the players of the chosen team (or of the whole list) their teams in the program, after asking."""
+        import shutil
+        from . import team_folders
+        team = self.teams[max(0, self.team.current())]
+        path = self.app.TEAMS_FILE
+        teams, new, changed = squad_list.adopt_teams(
+            team_folders.load(path), [p for p in self.found if team is None or p['team'] == team])
+        if not new and not changed:
+            self.hint.configure(text=self.t('sg_teams_same'))
+            return
+        if not messagebox.askyesno(self.t('sg_btn'), self.t('sg_teams_ask', new=len(new), changed=len(changed)),
+                                   parent=self.win):
+            return
+        try:
+            if os.path.isfile(path):
+                shutil.copy2(path, path + '.bak')
+            team_folders.save(path, teams)
+        except OSError as error:
+            messagebox.showerror(self.t('sg_btn'), str(error), parent=self.win)
+            return
+        self.app._face_teams = None                      # read again by face_teams()
+        touched = {*new, *changed}
+        for item, row in self.app.rows.items():
+            if str(row.get('id', '')) in touched:
+                self.app.set_row(item)
+        self.hint.configure(text=self.t('sg_teams_done', n=len(touched)))
 
     # ------------------------------------------------------------ one player
     def chosen(self):

@@ -243,3 +243,5 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Samodejno izboljšaj (nekaj min).
 - **Pregled moštva:** Klik na obraz odpre urejevalnik. Najprej tisti, ki potrebujejo popravek.
 - **Iskalnik vrzeli:** Seznam CSV z imenom ali ID-jem, ekipo in po želji oceno. Brez ID-ja se ime išče v Player.bin. Dvoklik odpre iskanje slik.
+- **Ustvari paket obrazov:** ZIP vsebuje datoteke igre, miniobraze, sliko, seznam igralcev ter navodila v nemščini in angleščini. Fotografij ni.
+- **Prevzemi ekipe**

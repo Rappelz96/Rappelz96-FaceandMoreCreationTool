@@ -243,3 +243,5 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - Automaticky vylepšit (několik min).
 - **Přehled kádru:** Kliknutím na obličej otevřete editor. Co potřebuje práci, je první.
 - **Hledač mezer:** CSV seznam se jménem nebo ID, týmem a případně hodnocením. Bez ID se jméno hledá v Player.bin. Dvojklik otevře hledání obrázků.
+- **Vytvořit balíček:** ZIP obsahuje herní soubory, miniobličeje, náhled, seznam hráčů a návod v němčině a angličtině. Fotky v něm nejsou.
+- **Převzít týmy**

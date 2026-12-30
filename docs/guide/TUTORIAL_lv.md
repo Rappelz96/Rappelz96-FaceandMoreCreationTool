@@ -243,3 +243,5 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Uzlabot automātiski (vairākas min.).
 - **Sastāva pārskats:** Klikšķis uz sejas atver redaktoru. Vispirms tās, kas jāuzlabo.
 - **Trūkstošo meklētājs:** CSV saraksts ar vārdu vai ID, komandu un, ja vēlaties, vērtējumu. Bez ID vārdu meklē Player.bin. Dubultklikšķis atver attēlu meklēšanu.
+- **Izveidot seju paku:** ZIP satur spēles failus, minisejas, attēlu, spēlētāju sarakstu un instrukciju vācu un angļu valodā. Fotoattēlu nav.
+- **Pārņemt komandas**

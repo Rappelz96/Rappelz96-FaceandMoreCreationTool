@@ -243,3 +243,5 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Otomatik iyileştir (birkaç dk).
 - **Kadro özeti:** Düzenleyiciyi açmak için bir yüze tıklayın. Düzeltilmesi gerekenler başta.
 - **Eksik bulucu:** Ad veya ID, takım ve istenirse güç içeren CSV listesi. ID yoksa ad Player.bin içinde aranır. Çift tıklama görsel aramayı açar.
+- **Yüz paketi oluştur:** ZIP; oyun dosyalarını, mini yüzleri, bir önizleme resmini, oyuncu listesini ve Almanca ile İngilizce kılavuzu içerir. Fotoğraflar dahil değildir.
+- **Takımları al**

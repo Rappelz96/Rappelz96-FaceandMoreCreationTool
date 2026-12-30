@@ -473,6 +473,7 @@ class ExportPage:
         for key, command, style in (
                 ('export_selected', app.export_selected, 'Accent.TButton'),
                 ('export_zip', lambda: app.export_selected(as_zip=True), 'TButton'),
+                ('fp_btn', self.make_pack, 'TButton'),
                 ('gc_btn', app.open_game_center, 'TButton'), ('mb_btn', app.open_miniface_batch, 'TButton'),
                 ('open_out', app.open_out, 'TButton'), ):
             ttk.Button(bar, text=self.t(key), style=style, command=command).pack(side='left', padx=(0, 6))
@@ -505,6 +506,9 @@ class ExportPage:
         from .face_check_ui import MinifaceCheck
         chosen = self.faces.selected() or list(self.faces.rows.values())
         MinifaceCheck(self.app, chosen)
+
+    def make_pack(self):
+        self.app.open_facepack(self.faces.selected() or list(self.faces.rows.values()))
 
     def find_gaps(self):
         from .squad_list_ui import GapFinder

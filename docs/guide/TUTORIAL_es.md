@@ -243,3 +243,5 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Mejorar automáticamente (varios min).
 - **Resumen de plantilla:** Haz clic en una cara para abrir el editor. Primero lo que necesita trabajo.
 - **Buscar huecos:** Lista CSV con nombre o ID, equipo y, si quieres, valoración. Sin ID se busca el nombre en Player.bin. Doble clic abre la búsqueda de imágenes.
+- **Crear pack de caras:** El ZIP contiene los archivos del juego, minicaras, una imagen, la lista de jugadores e instrucciones en alemán e inglés. No incluye fotos.
+- **Adoptar equipos**

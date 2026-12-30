@@ -243,3 +243,5 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - Îmbunătățire automată (câteva min).
 - **Privire asupra lotului:** Clic pe o față pentru a deschide editorul. Întâi cele care necesită lucru.
 - **Căutare lipsuri:** Listă CSV cu nume sau ID, echipă și, opțional, evaluare. Fără ID, numele este căutat în Player.bin. Dublu clic deschide căutarea de imagini.
+- **Creează pachet de fețe:** ZIP-ul conține fișierele jocului, minifețe, o imagine, lista jucătorilor și instrucțiuni în germană și engleză. Fără fotografii.
+- **Preia echipele**

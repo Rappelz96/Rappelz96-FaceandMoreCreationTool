@@ -137,7 +137,7 @@ KNOWN_PROGRAM = ROOT_FILES | ASSETS | {
     'faceforge/skin_color_ui.py',
     'faceforge/hair_band.py',
     'faceforge/face_score.py', 'faceforge/refine.py', 'faceforge/squad.py', 'faceforge/squad_ui.py', 'faceforge/squad_list.py',
-    'faceforge/squad_list_ui.py',
+    'faceforge/squad_list_ui.py', 'faceforge/facepack.py', 'faceforge/facepack_ui.py',
     'faceforge/hair_beard.py',
     'faceforge/hair_beard_ui.py',
     'faceforge/hair_swap.py',

@@ -243,3 +243,5 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Pagerinti automatiškai (kelios min.).
 - **Sudėties apžvalga:** Spustelėkite veidą, kad atvertumėte rengyklę. Taisytini rodomi pirmi.
 - **Spragų paieška:** CSV sąrašas su vardu arba ID, komanda ir, jei norite, įvertinimu. Be ID vardo ieškoma Player.bin. Dukart spustelėjus atveriama vaizdų paieška.
+- **Kurti veidų paketą:** ZIP faile yra žaidimo failai, mini veidai, paveikslėlis, žaidėjų sąrašas ir instrukcija vokiečių bei anglų kalbomis. Nuotraukų nėra.
+- **Perimti komandas**

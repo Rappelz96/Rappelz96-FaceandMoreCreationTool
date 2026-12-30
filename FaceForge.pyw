@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.110.0'
+VERSION = '0.111.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -2357,6 +2357,18 @@ class App:
             return [dict(row) for row in faces.selected()]
         return [dict(self.rows[item], out=self.rows[item].get('out', self.cfg['out']))
                 for item in self.tree.selection() if self.rows[item]['id'].isdigit()]
+
+    def open_facepack(self, rows):
+        """Window for a face pack ready to share (ZIP with picture, list and instructions)."""
+        from faceforge.facepack_ui import FacepackWindow
+        if not rows:
+            messagebox.showinfo(APP_NAME, self.t('edit_hint'))
+            return
+        if self.worker and self.worker.is_alive():
+            messagebox.showinfo(APP_NAME, self.t('busy'))
+            return
+        FacepackWindow(self, rows, VERSION, os.path.join(HERE, 'Data'),
+                       lambda target, ok: self.record_history('export_zip', target, ok))
 
     def record_history(self, kind, target, ok=True):
         from faceforge.pages import add_history

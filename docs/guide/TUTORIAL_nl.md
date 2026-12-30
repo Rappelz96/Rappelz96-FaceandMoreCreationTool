@@ -243,3 +243,5 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Automatisch verbeteren (enkele min.).
 - **Selectie-overzicht:** Klik op een gezicht om de editor te openen. Wat werk nodig heeft, staat vooraan.
 - **Gatenzoeker:** CSV-lijst met naam of ID, team en eventueel sterkte. Zonder ID wordt de naam in Player.bin gezocht. Dubbelklik opent de afbeeldingenzoeker.
+- **Facepack maken:** De ZIP bevat de spelbestanden, minigezichten, een afbeelding, de spelerslijst en uitleg in het Duits en Engels. Foto’s zitten er niet in.
+- **Teams overnemen**

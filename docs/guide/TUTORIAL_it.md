@@ -243,3 +243,5 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Migliora automaticamente (alcuni min).
 - **Panoramica rosa:** Clic su un volto per aprire l’editor. Prima quelli da migliorare.
 - **Trova mancanti:** Elenco CSV con nome o ID, squadra e, se vuoi, valutazione. Senza ID il nome viene cercato in Player.bin. Il doppio clic apre la ricerca immagini.
+- **Crea pacchetto volti:** Lo ZIP contiene i file di gioco, i minivolti, un’immagine, l’elenco dei giocatori e istruzioni in tedesco e inglese. Senza foto.
+- **Adotta squadre**

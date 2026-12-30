@@ -125,6 +125,26 @@ def from_teams(teams, names=None):
             for pid, entry in teams.items()]
 
 
+def adopt_teams(existing, players):
+    """The teams of the list for the program's own team file: (all teams, IDs that are new, IDs that change).
+    A team already in use keeps its team ID; of a player listed in several teams the first counts, unless he is
+    already in one of them."""
+    ids = {entry['name'].casefold(): entry for entry in existing.values() if entry['name'] and entry['id']}
+    wanted = {}
+    for player in players:
+        if player['id'] and player['team'].strip():
+            wanted.setdefault(player['id'], []).append(player['team'].strip())
+    out, new, changed = dict(existing), [], []
+    for pid, names in wanted.items():
+        old = existing.get(pid)
+        if old and old['name'].casefold() in (name.casefold() for name in names):
+            continue
+        known = ids.get(names[0].casefold())
+        out[pid] = dict(known) if known else {'id': '', 'name': names[0]}
+        (changed if old else new).append(pid)
+    return out, new, changed
+
+
 def face_ids(folder, depth=0):
     """IDs of the face folders <id>/#Win/face.fpk in a folder, and up to `depth` levels of sub-folders (teams)."""
     found = set()

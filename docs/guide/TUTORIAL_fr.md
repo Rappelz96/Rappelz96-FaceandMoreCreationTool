@@ -243,3 +243,5 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Améliorer automatiquement (plusieurs min).
 - **Aperçu de l’effectif:** Cliquez sur un visage pour ouvrir l’éditeur. Ceux à retravailler sont en premier.
 - **Visages manquants:** Liste CSV avec nom ou ID, équipe et, si souhaité, note. Sans ID, le nom est cherché dans Player.bin. Un double-clic ouvre la recherche d’images.
+- **Créer un pack de visages:** Le ZIP contient les fichiers du jeu, les mini-visages, une image, la liste des joueurs et un mode d’emploi en allemand et en anglais. Sans photos.
+- **Reprendre les équipes**
