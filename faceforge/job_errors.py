@@ -4,6 +4,9 @@ from pathlib import Path
 
 
 _MESSAGES = json.loads((Path(__file__).with_name('job_messages.json')).read_text(encoding='utf-8'))
+_ZH_MESSAGES = Path(__file__).with_name('job_messages_zh.json')
+if _ZH_MESSAGES.exists():
+    _MESSAGES['zh'] = json.loads(_ZH_MESSAGES.read_text(encoding='utf-8'))
 
 
 def describe_error(language, details, code, logfile):
