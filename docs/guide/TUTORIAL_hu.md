@@ -242,3 +242,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - Egyezés a fotóval: 0–100 / 100.
 - Automatikus javítás (több perc).
 - **Keretáttekintés:** Kattints egy arcra a szerkesztő megnyitásához. A javítandók vannak elöl.
+- **Hiánykereső:** CSV-lista névvel vagy ID-vel, csapattal és igény szerint értékeléssel. ID nélkül a nevet a Player.bin-ben keresi. Dupla kattintás: képkeresés.

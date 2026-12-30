@@ -242,3 +242,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - Vastaavuus kuvaan: 0–100 / 100.
 - Paranna automaattisesti (useita min).
 - **Joukkueen yleiskuva:** Napsauta kasvoja avataksesi editorin. Työtä vaativat ovat ensin.
+- **Puuttuvien haku:** CSV-luettelo, jossa nimi tai ID, joukkue ja halutessa arvio. Ilman ID:tä nimi haetaan Player.binistä. Kaksoisnapsautus avaa kuvahaun.

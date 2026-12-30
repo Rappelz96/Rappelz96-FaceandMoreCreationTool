@@ -242,3 +242,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - Atitikimas nuotraukai: 0–100 iš 100.
 - Pagerinti automatiškai (kelios min.).
 - **Sudėties apžvalga:** Spustelėkite veidą, kad atvertumėte rengyklę. Taisytini rodomi pirmi.
+- **Spragų paieška:** CSV sąrašas su vardu arba ID, komanda ir, jei norite, įvertinimu. Be ID vardo ieškoma Player.bin. Dukart spustelėjus atveriama vaizdų paieška.

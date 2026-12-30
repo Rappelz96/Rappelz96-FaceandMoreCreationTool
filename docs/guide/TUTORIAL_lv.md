@@ -242,3 +242,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - Atbilstība fotoattēlam: 0–100 no 100.
 - Uzlabot automātiski (vairākas min.).
 - **Sastāva pārskats:** Klikšķis uz sejas atver redaktoru. Vispirms tās, kas jāuzlabo.
+- **Trūkstošo meklētājs:** CSV saraksts ar vārdu vai ID, komandu un, ja vēlaties, vērtējumu. Bez ID vārdu meklē Player.bin. Dubultklikšķis atver attēlu meklēšanu.

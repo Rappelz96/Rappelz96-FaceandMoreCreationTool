@@ -242,3 +242,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - Samsvar med bildet: 0–100 av 100.
 - Forbedre automatisk (flere min).
 - **Troppsoversikt:** Klikk på et ansikt for å åpne editoren. Det som trenger arbeid, står først.
+- **Finn manglende:** CSV-liste med navn eller ID, lag og eventuelt styrke. Uten ID søkes navnet i Player.bin. Dobbeltklikk åpner bildesøket.

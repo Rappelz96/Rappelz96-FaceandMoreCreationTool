@@ -242,3 +242,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - Fotoğrafla uyum: 100 üzerinden 0–100.
 - Otomatik iyileştir (birkaç dk).
 - **Kadro özeti:** Düzenleyiciyi açmak için bir yüze tıklayın. Düzeltilmesi gerekenler başta.
+- **Eksik bulucu:** Ad veya ID, takım ve istenirse güç içeren CSV listesi. ID yoksa ad Player.bin içinde aranır. Çift tıklama görsel aramayı açar.

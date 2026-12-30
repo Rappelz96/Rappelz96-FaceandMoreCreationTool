@@ -478,7 +478,7 @@ class ExportPage:
             ttk.Button(bar, text=self.t(key), style=style, command=command).pack(side='left', padx=(0, 6))
         checks = ttk.Frame(body, style='Panel.TFrame')           # a second row: one would not fit the window
         checks.pack(fill='x', pady=(6, 0))
-        for key, command in (('sq_btn', self.show_squad), ('qc_title', self.check_quality), ('mc_title', self.check_minifaces),
+        for key, command in (('sg_btn', self.find_gaps), ('sq_btn', self.show_squad), ('qc_title', self.check_quality), ('mc_title', self.check_minifaces),
                              ('cp_btn', self.compare_faces)):
             ttk.Button(checks, text=self.t(key), command=command).pack(side='left', padx=(0, 6))
         self.progress = ttk.Progressbar(body, mode='determinate', style='Glow.Horizontal.TProgressbar')
@@ -505,6 +505,11 @@ class ExportPage:
         from .face_check_ui import MinifaceCheck
         chosen = self.faces.selected() or list(self.faces.rows.values())
         MinifaceCheck(self.app, chosen)
+
+    def find_gaps(self):
+        from .squad_list_ui import GapFinder
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        GapFinder(self.app, os.path.join(here, 'Data'))
 
     def show_squad(self):
         from .squad_ui import SquadOverview

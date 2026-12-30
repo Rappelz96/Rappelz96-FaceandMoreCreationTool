@@ -242,3 +242,4 @@ Twarz ≠ zdjęcie: przeczytaj uwagi, lepsze zdjęcie, popraw w edytorze. Plamy:
 - Zgodność ze zdjęciem: 0–100 na 100.
 - Popraw automatycznie (kilka min).
 - **Przegląd kadry:** Kliknij twarz, aby otworzyć edytor. Najpierw te, które wymagają pracy.
+- **Wyszukiwarka braków:** Lista CSV z nazwiskiem lub ID, drużyną i opcjonalnie oceną. Bez ID nazwisko jest szukane w Player.bin. Dwuklik otwiera wyszukiwanie obrazów.

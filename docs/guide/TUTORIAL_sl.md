@@ -242,3 +242,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - Ujemanje s fotografijo: 0–100 od 100.
 - Samodejno izboljšaj (nekaj min).
 - **Pregled moštva:** Klik na obraz odpre urejevalnik. Najprej tisti, ki potrebujejo popravek.
+- **Iskalnik vrzeli:** Seznam CSV z imenom ali ID-jem, ekipo in po želji oceno. Brez ID-ja se ime išče v Player.bin. Dvoklik odpre iskanje slik.

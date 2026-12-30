@@ -242,3 +242,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - Correspondência com a foto: 0–100 de 100.
 - Melhorar automaticamente (vários min).
 - **Visão do plantel:** Clique num rosto para abrir o editor. Primeiro os que precisam de trabalho.
+- **Procurar lacunas:** Lista CSV com nome ou ID, equipa e, se quiser, avaliação. Sem ID, o nome é procurado no Player.bin. Duplo clique abre a pesquisa de imagens.

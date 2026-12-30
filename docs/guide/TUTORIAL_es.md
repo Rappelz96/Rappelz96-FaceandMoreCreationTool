@@ -242,3 +242,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - Coincidencia con la foto: 0–100 de 100.
 - Mejorar automáticamente (varios min).
 - **Resumen de plantilla:** Haz clic en una cara para abrir el editor. Primero lo que necesita trabajo.
+- **Buscar huecos:** Lista CSV con nombre o ID, equipo y, si quieres, valoración. Sin ID se busca el nombre en Player.bin. Doble clic abre la búsqueda de imágenes.

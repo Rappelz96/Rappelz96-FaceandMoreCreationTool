@@ -242,3 +242,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - Vastavus fotoga: 0–100 / 100.
 - Paranda automaatselt (mitu min).
 - **Koosseisu ülevaade:** Klõps näol avab redaktori. Tööd vajavad näod on eespool.
+- **Lünkade otsija:** CSV-nimekiri nime või ID-ga, meeskonna ja soovi korral hinnanguga. ID puudumisel otsitakse nime Player.bin-ist. Topeltklõps avab pildiotsingu.

@@ -242,3 +242,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - Zhoda s fotkou: 0–100 zo 100.
 - Automaticky vylepšiť (niekoľko min).
 - **Prehľad kádra:** Kliknutím na tvár otvoríte editor. Čo potrebuje prácu, je prvé.
+- **Hľadač medzier:** CSV zoznam s menom alebo ID, tímom a prípadne hodnotením. Bez ID sa meno hľadá v Player.bin. Dvojklik otvorí hľadanie obrázkov.

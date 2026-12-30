@@ -242,3 +242,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - Corrispondenza con la foto: 0–100 su 100.
 - Migliora automaticamente (alcuni min).
 - **Panoramica rosa:** Clic su un volto per aprire l’editor. Prima quelli da migliorare.
+- **Trova mancanti:** Elenco CSV con nome o ID, squadra e, se vuoi, valutazione. Senza ID il nome viene cercato in Player.bin. Il doppio clic apre la ricerca immagini.

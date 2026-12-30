@@ -242,3 +242,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravak u uređi
 - Podudaranje s fotografijom: 0–100 od 100.
 - Automatski poboljšaj (nekoliko min).
 - **Pregled momčadi:** Klik na lice otvara uređivač. Najprije ono što treba popraviti.
+- **Tražilica praznina:** CSV popis s imenom ili ID-om, momčadi i po želji ocjenom. Bez ID-a ime se traži u Player.bin. Dvoklik otvara pretragu slika.

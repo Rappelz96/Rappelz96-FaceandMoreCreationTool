@@ -242,3 +242,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - Correspondance avec la photo : 0–100 sur 100.
 - Améliorer automatiquement (plusieurs min).
 - **Aperçu de l’effectif:** Cliquez sur un visage pour ouvrir l’éditeur. Ceux à retravailler sont en premier.
+- **Visages manquants:** Liste CSV avec nom ou ID, équipe et, si souhaité, note. Sans ID, le nom est cherché dans Player.bin. Un double-clic ouvre la recherche d’images.

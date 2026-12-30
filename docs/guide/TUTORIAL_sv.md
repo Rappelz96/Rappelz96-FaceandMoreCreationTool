@@ -242,3 +242,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - Överensstämmelse med fotot: 0–100 av 100.
 - Förbättra automatiskt (flera min).
 - **Truppöversikt:** Klicka på ett ansikte för att öppna redigeraren. Det som behöver arbete kommer först.
+- **Hitta luckor:** CSV-lista med namn eller ID, lag och eventuellt styrka. Utan ID söks namnet i Player.bin. Dubbelklick öppnar bildsökningen.

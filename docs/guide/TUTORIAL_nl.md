@@ -242,3 +242,4 @@ Gezicht ≠ foto: lees de meldingen, betere foto, corrigeer in de editor. Vlekke
 - Overeenkomst met de foto: 0–100 van 100.
 - Automatisch verbeteren (enkele min.).
 - **Selectie-overzicht:** Klik op een gezicht om de editor te openen. Wat werk nodig heeft, staat vooraan.
+- **Gatenzoeker:** CSV-lijst met naam of ID, team en eventueel sterkte. Zonder ID wordt de naam in Player.bin gezocht. Dubbelklik opent de afbeeldingenzoeker.

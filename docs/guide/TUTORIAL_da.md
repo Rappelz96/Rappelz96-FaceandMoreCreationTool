@@ -242,3 +242,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - Overensstemmelse med fotoet: 0–100 af 100.
 - Forbedr automatisk (flere min.).
 - **Trupoversigt:** Klik på et ansigt for at åbne editoren. Det, der kræver arbejde, står først.
+- **Find manglende:** CSV-liste med navn eller ID, hold og evt. styrke. Uden ID søges navnet i Player.bin. Dobbeltklik åbner billedsøgningen.
