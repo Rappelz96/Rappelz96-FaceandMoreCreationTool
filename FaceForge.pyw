@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.104.0'
+VERSION = '0.105.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -3388,7 +3388,7 @@ class App:
                 messagebox.showinfo(APP_NAME, self.t('hair_donor_pick'), parent=dlg)
                 return
             BeardPicker(self, dlg, all_ids, donor_folder, reference, beard_from_v.set,
-                        self.active_face_roots(self.cfg))
+                        self.active_face_roots(self.cfg), r.get('photo') or '')
 
         def preview_path(donor):
             category = cat_display.get(hair_cat_v.get(), 'all')

@@ -11,8 +11,8 @@ import numpy as np
 
 from pesfmt.face import FaceFpk
 
-from .hair import (FACE_MODEL, HAIR_MODEL, MOUSTACHE_HALF, HairError, beard_triangles, ear_points, model_skin_uvs,
-                   mouth_point, skin_pairing, texture_stems, transplant_hair, trim_beard)
+from .hair import (BEARD_PHOTO_MAX, FACE_MODEL, HAIR_MODEL, MOUSTACHE_HALF, HairError, beard_triangles, ear_points,
+                   model_skin_uvs, mouth_point, skin_pairing, texture_stems, transplant_hair, trim_beard)
 from .hair_eyes import _string, append_meshes
 
 PREFIX = 'beard_'
@@ -131,6 +131,34 @@ def select(data, kind, roots):
     sizes = sorted(size for size, _ in found.values())
     usual = sizes[len(sizes) // 2] if sizes else 0
     return [(pid, folders) for pid, (_, folders) in sorted(found.items(), key=lambda i: (abs(i[1][0] - usual), i[0]))]
+
+
+PART_SHARE = 0.5     # a moustache or chin counts as bearded when at least this share of its area is dark or hair
+
+
+def photo_beard(features):
+    """(kind, wants) of the beard in the photo, from hairmatch.photo_features; (None, {}) without a beard.
+    wants: which of moustache and chin the donor should have."""
+    if features.get('full_beard'):
+        return 'full', {'moustache': True, 'chin': True}
+    if features.get('beard', 0.0) < BEARD_PHOTO_MAX:       # the same limit the build uses
+        return None, {}
+    lip, chin = features.get('stache', 0.0), features.get('tuft', 0.0)
+    if lip >= PART_SHARE or lip > chin:
+        return 'moustache', {'moustache': True, 'chin': chin >= PART_SHARE}
+    return 'chin', {'moustache': False, 'chin': True}
+
+
+def select_for_photo(data, features, roots):
+    """(kind, donors as in `select`) for the photo's beard; donors with the same parts come first."""
+    kind, wants = photo_beard(features)
+    if kind is None:
+        return None, []
+
+    def differs(item):
+        areas = data[item[1][0]]
+        return sum((areas[i] >= MINIMUM) != wants[part] for i, part in enumerate(('moustache', 'chin')))
+    return kind, sorted(select(data, kind, roots), key=differs)          # stable: keeps the order inside a group
 
 
 def add_beard(head, donor_dir, ref_uv, work):

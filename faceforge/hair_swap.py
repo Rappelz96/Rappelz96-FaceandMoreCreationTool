@@ -124,7 +124,7 @@ def swap_hair(face_dir, donor_dir, destination, colour=None, keep_beard=False, r
         from .hair_band import without_band
         with tempfile.TemporaryDirectory(prefix='faceforge-band-') as scratch:
             return swap_hair(face_dir, without_band(donor_dir, scratch), destination, colour, keep_beard, ref_uv,
-                             adjust, beard_colour, notes, mirror, beard_part)
+                             adjust, beard_colour, notes, mirror, beard_part=beard_part)
     if mirror:
         from .hair_mirror import mirrored_donor
         with tempfile.TemporaryDirectory(prefix='faceforge-mirror-') as scratch:

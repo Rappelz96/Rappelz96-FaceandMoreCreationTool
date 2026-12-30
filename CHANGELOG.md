@@ -1,3 +1,11 @@
+# v0.105.0 — 2026-12-30
+
+## New Features
+- Beard picker: "Matches the photo" recognises moustache, chin beard or full beard on the player's photo and lists such donors from the searched face stock, those with the same parts first.
+
+## Bug Fixes
+- Hair swap: with "Remove headband" ticked, "Moustache only" and "Chin and cheeks only" were ignored and the whole beard was taken.
+
 # v0.104.0 — 2026-12-26
 
 ## New Features
