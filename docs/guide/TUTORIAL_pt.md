@@ -240,3 +240,4 @@ Rosto ≠ foto: leia os avisos, melhor foto, corrija no editor. Manchas: correç
 - O «Relatório de qualidade» também verifica malhas e olhos, assinala olhos e cabelo em 3D e corrige os olhos com cópia. Antes de exportar os erros voltam a ser mostrados.
 - Barba de outro doador (ID, vazio = nenhuma) („Escolher a barba por imagem“) Bigode · Pera · Barba cheia: „Procurar em tudo“. „De acordo com a foto“. Barba inteira / Só bigode / Só queixo e faces.
 - Correspondência com a foto: 0–100 de 100.
+- Melhorar automaticamente (vários min).

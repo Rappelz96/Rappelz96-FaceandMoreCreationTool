@@ -240,3 +240,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - ”Laaturaportti” tarkistaa myös verkot ja silmät, ympyröi silmät ja hiukset 3D:ssä ja korjaa silmät varmuuskopiolla. Virheet näytetään uudelleen ennen vientiä.
 - Parta toiselta luovuttajalta (ID, tyhjä = ei) („Valitse parta kuvasta“) Viikset · Leukaparta · Täysparta: „Hae kaikista“. „Kuvaan sopivat“. Koko parta / Vain viikset / Vain leuka ja posket.
 - Vastaavuus kuvaan: 0–100 / 100.
+- Paranna automaattisesti (useita min).

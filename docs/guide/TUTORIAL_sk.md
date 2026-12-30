@@ -240,3 +240,4 @@ Tvár ≠ fotka: prečítajte upozornenia, lepšia fotka, oprava v editore. Škv
 - „Správa o kvalite“ kontroluje aj siete a oči, v 3D označí oči a vlasy a opraví oči so zálohou. Pred exportom sa chyby ukážu znova.
 - Brada od iného darcu (ID, prázdne = žiadna) („Vybrať bradu podľa obrázka“) Fúzy · Briadka · Plnofúz: „Prehľadať všetko“. „Podľa fotky“. Celá brada / Len fúzy / Len brada a líca.
 - Zhoda s fotkou: 0–100 zo 100.
+- Automaticky vylepšiť (niekoľko min).

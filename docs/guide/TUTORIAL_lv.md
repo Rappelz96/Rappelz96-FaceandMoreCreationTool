@@ -240,3 +240,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - „Kvalitātes atskaite“ pārbauda arī tīklus un acis, 3D apvelk acis un matus un labo acis ar kopiju. Pirms eksporta kļūdas parāda vēlreiz.
 - Bārda no cita donora (ID, tukšs = nav) („Izvēlēties bārdu pēc attēla“) Ūsas · Kazbārdiņa · Pilna bārda: „Meklēt visā“. „Atbilstoši foto“. Visa bārda / Tikai ūsas / Tikai zods un vaigi.
 - Atbilstība fotoattēlam: 0–100 no 100.
+- Uzlabot automātiski (vairākas min.).

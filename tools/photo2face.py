@@ -1154,6 +1154,77 @@ def keep_best(a, options):
         print(f'Beste Frisur: gewählt {os.path.basename(best_dir)} ({best:.3f})', flush=True)
 
 
+def refine_face(a, options, hair):
+    """--refine: try better settings beside the finished face and note what came closer to the photo in
+    <id>_info.json ('refined').  The face itself stays as it is."""
+    from faceforge import face_score, hair_beard, refine
+    from faceforge.hairmatch import photo_features
+    info_p = os.path.join(a.out, a.id + '_info.json')
+    if not os.path.isfile(info_p):
+        raise SystemExit('Dieses Face muss zuerst gebaut werden.')
+    current = dict(options(a.out, hair, True), extras=False, render_hair=False)
+    pictures = os.path.join(a.out, '_varianten', a.id + '_refine')
+    shutil.rmtree(pictures, ignore_errors=True)
+    os.makedirs(pictures)
+    features = photo_features(np.asarray(load_photo(a.photo)))
+    kind, found = hair_beard.select_for_photo(hair_beard.load_index(), features, GAME_FACES)
+    donors, layout = [], hair_beard.skin_layout(current['base_dir']) if found else None
+    for _, folders in found[:60]:
+        folder = next((f for f in folders if hair_beard.fits(f, layout)), None)
+        if folder:
+            donors.append(folder)
+        if len(donors) > refine.BEARDS:                     # one more: the beard in use is left out
+            break
+    if kind and not donors:
+        print('Kein Bart-Spender im durchsuchten Bestand: im Fenster „Bart per Bild wählen“ einmal alles durchsuchen',
+              flush=True)
+    fit = os.path.join(a.out, '_original', a.id, 'head-fit.zip')
+    count = 0
+    with tempfile.TemporaryDirectory(prefix='faceforge-refine-') as scratch:
+        def build_these(settings):
+            nonlocal count
+            jobs = []
+            for one in settings:
+                count += 1
+                root = os.path.join(scratch, str(count))
+                keep = os.path.join(root, '_original', a.id)
+                os.makedirs(keep)
+                if os.path.isfile(fit):                     # the head shape does not change
+                    shutil.copy2(fit, keep)
+                jobs.append(dict(one, out_root=root))
+            out = []
+            for job, (log, error) in zip(jobs, build_all(jobs)):
+                print(log, end='', flush=True)
+                root = job['out_root']
+                try:
+                    if error is not None:
+                        raise RuntimeError(error)
+                    with open(os.path.join(root, a.id + '_info.json'), encoding='utf-8') as stream:
+                        built = json.load(stream)
+                    picture = os.path.join(pictures, os.path.basename(root) + '.png')
+                    shutil.copy2(os.path.join(root, a.id + '_vorschau.png'), picture)
+                    out.append({'hair': built.get('hair', ''), 'preview': os.path.abspath(picture),
+                                'likeness': built.get('likeness'), 'measures': built.get('measures')})
+                except (OSError, ValueError, RuntimeError) as problem:
+                    print(f'Verbessern: ein Versuch übersprungen ({problem})', flush=True)
+                    out.append(None)
+            return out
+        first, good = refine.run(current, build_these, features, donors,
+                                 log=lambda text: print('Verbessern: ' + text, flush=True))
+    with open(info_p, encoding='utf-8') as stream:
+        info = json.load(stream)
+    info['refined'] = [] if first is None else [dict(first, change={})] + [dict(r, change=c) for c, r in good]
+    with open(info_p + '.tmp', 'w', encoding='utf-8') as stream:
+        json.dump(info, stream, indent=1)
+    os.replace(info_p + '.tmp', info_p)
+    if first is None:
+        print('Verbessern: das Face konnte nicht mit dem Foto verglichen werden', flush=True)
+        return
+    best = face_score.score(good[0][1]['measures']) if good else None
+    print(f"Verbessern: jetzt {face_score.score(first['measures'])} von 100, "
+          + (f'bester Vorschlag {best} von 100' if good else 'kein besserer Vorschlag'), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--photo', required=True)
@@ -1206,6 +1277,8 @@ def main():
     ap.add_argument('--no-check', action='store_true', help='Fertiges Face nicht automatisch nachprüfen')
     ap.add_argument('--beard-search', action='store_true',
                     help='Mit --hair auto --best-of N: nur Spender mit eigenem Bart (Frisur und Bart zusammen) bewerten')
+    ap.add_argument('--refine', action='store_true',
+                    help='Fertiges Face: bessere Einstellungen für Bart, Haarfarbe und Licht ausprobieren und vorschlagen')
     ap.add_argument('--best-of', type=int, default=1, metavar='N',
                     help='Mit --hair auto: die N besten Frisuren bauen und die mit der höchsten DINOv2-Ähnlichkeit zum Foto behalten')
     a = ap.parse_args()
@@ -1227,6 +1300,9 @@ def main():
               beard_from=find_base(a.beard_from) if a.beard_from else None, beard_part=a.beard_part,
               skin_even=not a.no_skin_even, skin_smooth=a.skin_smooth, eye_rings=a.eye_rings, skin_fit=not a.no_skin_fit, brow_soften=a.brow_soften, own_hair=a.own_hair)
 
+    if a.refine:
+        refine_face(a, options, hair)
+        return
     build(**options(a.out, hair, a.render_result or best_of > 1))
     if best_of > 1 and a.id not in OWN_HAIR:     # the own hairstyle is not up for comparison
         keep_best(a, options)

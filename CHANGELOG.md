@@ -1,3 +1,8 @@
+# v0.108.0 — 2026-12-30
+
+## New Features
+- "Improve automatically" in the rebuild window: tries other settings for beard, hair colour and light beside the finished face, measures each result against the photo and shows only what is better, next to the face as it is. Nothing is replaced before you click "Use this one". Takes several minutes (also as --refine). Hairstyle and head are not changed; the comparison uses the program's own picture, not the game.
+
 # v0.107.0 — 2026-12-30
 
 ## New Features

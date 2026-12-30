@@ -240,3 +240,4 @@ Yüz ≠ fotoğraf: uyarıları okuyun, daha iyi fotoğraf, düzenleyicide düze
 - “Kalite raporu” ağları ve gözleri de denetler, 3D'de gözleri ve saçı işaretler ve gözleri yedekle düzeltir. Dışa aktarmadan önce hatalar yeniden gösterilir.
 - Başka vericiden sakal (ID, boş = yok) („Sakalı resimden seç“) Bıyık · Çene sakalı · Tam sakal: „Tümünde ara“. „Fotoğrafa uygun“. Tüm sakal / Yalnızca bıyık / Yalnızca çene ve yanak.
 - Fotoğrafla uyum: 100 üzerinden 0–100.
+- Otomatik iyileştir (birkaç dk).

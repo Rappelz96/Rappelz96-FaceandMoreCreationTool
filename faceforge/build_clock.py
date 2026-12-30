@@ -21,7 +21,7 @@ def kind(cmd):
     if not any(arg.endswith('photo2face.py') for arg in args):
         return None
     name = 'hair' if '--hair' in args else 'plain'
-    for flag, part in (('--render-hair', 'render'), ('--render-result', 'result'), ('--best-of', 'best'),
+    for flag, part in (('--render-hair', 'render'), ('--render-result', 'result'), ('--best-of', 'best'), ('--refine', 'refine'),
                        ('--flame', 'flame')):
         if flag in args:
             name += '+' + part

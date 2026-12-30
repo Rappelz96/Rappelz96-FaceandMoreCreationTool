@@ -240,3 +240,4 @@ Nägu ≠ foto: loe märkused, parem foto, paranda redaktoris. Laigud: automaatn
 - „Kvaliteediaruanne“ kontrollib ka võrke ja silmi, märgib 3D-s silmad ja juuksed ning parandab silmad varukoopiaga. Enne eksporti näidatakse vigu uuesti.
 - Habe teiselt doonorilt (ID, tühi = puudub) („Vali habe pildi järgi“) Vuntsid · Lõuahabe · Täishabe: „Otsi kõigist“. „Foto järgi“. Kogu habe / Ainult vuntsid / Ainult lõug ja põsed.
 - Vastavus fotoga: 0–100 / 100.
+- Paranda automaatselt (mitu min).

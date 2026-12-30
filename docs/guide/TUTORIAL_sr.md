@@ -240,3 +240,4 @@ Lice ≠ fotografija: pročitajte napomene, bolja fotografija, ispravka u uređi
 - „Izveštaj o kvalitetu“ proverava i mreže i oči, zaokružuje oči i kosu u 3D i ispravlja oči sa kopijom. Pre izvoza greške se ponovo prikazuju.
 - Брада од другог донора (ID, празно = нема) („Изабери браду по слици“) Бркови · Брадица · Пуна брада: „Претражи све“. „Према фотографији“. Цела брада / Само бркови / Само брада и образи.
 - Подударање са фотографијом: 0–100 од 100.
+- Аутоматски побољшај (неколико мин).

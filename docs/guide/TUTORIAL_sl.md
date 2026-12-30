@@ -240,3 +240,4 @@ Obraz ≠ fotografija: preberite opozorila, boljša fotografija, popravek v urej
 - »Poročilo o kakovosti« preveri tudi mreže in oči, v 3D obkroži oči in lase ter popravi oči s kopijo. Pred izvozom se napake znova pokažejo.
 - Brada drugega darovalca (ID, prazno = brez) („Izberi brado po sliki“) Brki · Kozja bradica · Polna brada: „Preišči vse“. „Glede na fotografijo“. Cela brada / Samo brki / Samo brada in lica.
 - Ujemanje s fotografijo: 0–100 od 100.
+- Samodejno izboljšaj (nekaj min).

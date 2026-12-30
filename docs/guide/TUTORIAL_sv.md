@@ -240,3 +240,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - ”Kvalitetsrapport” kontrollerar även nät och ögon, ringar in ögon och hår i 3D och rättar ögonen med kopia. Fel visas igen före export.
 - Skägg från en annan donator (ID, tomt = inget) („Välj skägg efter bild“) Mustasch · Hakskägg · Helskägg: „Sök i allt“. „Passar fotot“. Hela skägget / Endast mustasch / Endast haka och kinder.
 - Överensstämmelse med fotot: 0–100 av 100.
+- Förbättra automatiskt (flera min).

@@ -240,3 +240,4 @@ Veidas ≠ nuotrauka: perskaitykite pastabas, geresnė nuotrauka, taisykite reda
 - „Kokybės ataskaita“ tikrina ir tinklus bei akis, 3D apibraukia akis ir plaukus ir pataiso akis su kopija. Prieš eksportą klaidos parodomos dar kartą.
 - Barzda iš kito donoro (ID, tuščia = nėra) („Pasirinkti barzdą pagal paveikslą“) Ūsai · Barzdelė · Pilna barzda: „Ieškoti visur“. „Pagal nuotrauką“. Visa barzda / Tik ūsai / Tik smakras ir skruostai.
 - Atitikimas nuotraukai: 0–100 iš 100.
+- Pagerinti automatiškai (kelios min.).

@@ -240,3 +240,4 @@ Obličej ≠ fotka: přečtěte upozornění, lepší fotka, oprava v editoru. S
 - „Zpráva o kvalitě“ kontroluje i sítě a oční bulvy, ve 3D označí oči a vlasy a umí oči opravit se zálohou. Před exportem se chyby ukážou znovu.
 - Vousy od jiného dárce (ID, prázdné = žádné) („Vybrat vousy podle obrázku“) Knír · Bradka · Plnovous: „Prohledat vše“. „Podle fotky“. Celé vousy / Jen knír / Jen brada a tváře.
 - Shoda s fotkou: 0–100 ze 100.
+- Automaticky vylepšit (několik min).

@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.107.0'
+VERSION = '0.108.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -3579,8 +3579,7 @@ class App:
             for variable in build_variables:
                 variable.trace_add('write', lambda *_: capture_project_draft())
 
-        def rebuild():
-            nonlocal saved_settings
+        def rebuild_command():
             value = hair_v.get().strip()
             h = modes[value] if value in modes else donor_folder(value) or value
             b = base_key(base_v.get())
@@ -3597,8 +3596,11 @@ class App:
             cfg['render_result'] = True
             cfg['render_hair'] = cfg['render_hair'] or os.path.isfile(
                 os.path.join(player_out, r['id'] + '_haar_vorschlaege.png'))
+            return self.build_cmd(r, cfg)
+
+        def rebuild():
             options = rebuild_settings()
-            cmd, title = self.build_cmd(r, cfg)
+            cmd, title = rebuild_command()
 
             def restore_adjustments():
                 nonlocal saved_settings
@@ -3647,6 +3649,49 @@ class App:
             self.show_variants(dlg, variants, take_variant)
         ttk.Button(side, text=self.t('variants'), command=show_variants).pack(anchor='w', pady=(4, 0))
 
+        def take_change(entry):
+            change = entry['change']
+            if 'donor_beard' in change:
+                db_v.set(beard_label(change['donor_beard'], self.cfg['lang']))
+            if 'beard_from' in change:
+                beard_from_v.set(change['beard_from'] or '')
+                beard_part_v.set(beard_parts[''])
+            if 'recolour' in change:
+                rec_v.set(change['recolour'])
+                col_v.set(colour_label(change['colour'] or '', self.cfg['lang']))
+            if 'geometry_light' in change:
+                geometry_light_v.set(change['geometry_light'])
+            rebuild()
+
+        def change_text(entry):
+            change = entry['change']
+            lines = []
+            if change.get('beard_from'):
+                lines.append(self.t('ab_beard') + ': ' + os.path.basename(change['beard_from']))
+            elif 'donor_beard' in change:
+                lines.append(self.t('dbeard') + ' ' + beard_label(change['donor_beard'], self.cfg['lang']))
+            if 'recolour' in change:
+                lines.append(self.t('colour') + ' ' + colour_label(change['colour'] or '', self.cfg['lang']))
+            if 'geometry_light' in change:
+                lines.append(self.t('geometry_light') + (' ✓' if change['geometry_light'] else ' ✗'))
+            return '\n'.join(lines) or self.t('refine_now')
+
+        def show_refined():
+            try:
+                with open(info_p, encoding='utf-8') as stream:
+                    found = json.load(stream).get('refined') or []
+            except (OSError, ValueError):
+                found = []
+            if len(found) < 2:
+                messagebox.showinfo(APP_NAME, self.t('refine_none' if found else 'quality_unmeasured'), parent=dlg)
+                return
+            self.show_variants(dlg, found, take_change, change_text)
+
+        def improve():
+            cmd, title = rebuild_command()
+            run([*cmd, '--refine'], title, after=show_refined)
+        ttk.Button(side, text=self.t('refine'), command=improve).pack(anchor='w', pady=(4, 0))
+
         def check_quality():
             from faceforge.quality import face_check
             try:
@@ -3666,8 +3711,9 @@ class App:
         self.dlg_eta.pack(anchor='w')
         refresh_live()
 
-    def show_variants(self, parent, variants, take):
-        """The built hair variants side by side, each with what does not match the photo."""
+    def show_variants(self, parent, variants, take, describe=None):
+        """The built hair variants side by side, each with what does not match the photo.  describe(variant): text of
+        a suggestion of --refine; the first of those is the face as it is, take() then gets the whole entry."""
         from faceforge.face_score import issues, score
         from PIL import Image, ImageTk
         variants = [v for v in variants if os.path.isfile(v.get('preview', ''))]
@@ -3694,8 +3740,8 @@ class App:
                 face = strip.convert('RGB').crop((622, 10, 914, 302)).resize((220, 220), Image.Resampling.LANCZOS)
             win.images.append(ImageTk.PhotoImage(face))
             ttk.Label(cell, image=win.images[-1]).pack()
-            text = os.path.basename(v.get('hair', ''))
-            if v.get('likeness') is not None:
+            text = describe(v) if describe else os.path.basename(v.get('hair', ''))
+            if not describe and v.get('likeness') is not None:
                 text += '  ·  ' + self.t('variants_likeness').replace('{v}', f"{v['likeness']:.2f}")
             ttk.Label(cell, text=text).pack()
             found = [self.t(k) for k in issues(v.get('measures')) or ['issue_none']]
@@ -3703,8 +3749,9 @@ class App:
             if total is not None:
                 found.insert(0, self.t('qc_score', n=total))
             ttk.Label(cell, text='\n'.join(found), wraplength=220, style='Hint.TLabel').pack()
-            ttk.Button(cell, text=self.t('variants_take'),
-                       command=lambda folder=v['hair']: (win.destroy(), take(folder))).pack(pady=(2, 0))
+            if not describe or v['change']:
+                ttk.Button(cell, text=self.t('variants_take'),
+                           command=lambda chosen=v if describe else v['hair']: (win.destroy(), take(chosen))).pack(pady=(2, 0))
         return win
 
     # ------------------------------------------------------------ retouch brushes

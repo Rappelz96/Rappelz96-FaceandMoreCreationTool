@@ -240,3 +240,4 @@ Cara ≠ foto: lee los avisos, mejor foto, corrige en el editor. Manchas: correc
 - El «Informe de calidad» también revisa mallas y ojos, marca ojos y pelo en 3D y corrige los ojos con copia. Antes de exportar se muestran de nuevo los errores.
 - Barba de otro donante (ID, vacío = ninguna) („Elegir barba por imagen“) Bigote · Perilla · Barba completa: „Buscar en todo“. „Según la foto“. Barba completa / Solo bigote / Solo mentón y mejillas.
 - Coincidencia con la foto: 0–100 de 100.
+- Mejorar automáticamente (varios min).
