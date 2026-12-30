@@ -239,3 +239,4 @@ Seja ≠ foto: izlasiet piezīmes, labāks foto, labojiet redaktorā. Plankumi: 
 - **Kam jāpaliek komandas mapē?** Palaižot „Visa komanda“, izvēlaties, kas paliek mapē bez spēlētāju mapēm un „Screenshots“. Dzēš tikai pēc pilnībā veiksmīgas izveides.
 - „Kvalitātes atskaite“ pārbauda arī tīklus un acis, 3D apvelk acis un matus un labo acis ar kopiju. Pirms eksporta kļūdas parāda vēlreiz.
 - Bārda no cita donora (ID, tukšs = nav) („Izvēlēties bārdu pēc attēla“) Ūsas · Kazbārdiņa · Pilna bārda: „Meklēt visā“. „Atbilstoši foto“. Visa bārda / Tikai ūsas / Tikai zods un vaigi.
+- Atbilstība fotoattēlam: 0–100 no 100.

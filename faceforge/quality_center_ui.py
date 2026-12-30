@@ -90,11 +90,11 @@ class QualityCenter:
 
     def show(self, found, count):
         self.found = found
-        levels = [item[1] for item in found]
+        levels = [item[1] for item in found if item[2] != 'qc_score']          # the score is no finding
         text = self.t('qc_summary', faces=count, errors=levels.count(quality_center.ERROR),
                       warnings=levels.count(quality_center.WARNING))
         text += '  ' + self.t('qc_infos', n=levels.count(quality_center.INFO))
-        self.summary.configure(text=text if found else text + '  ' + self.t('qc_ok'))
+        self.summary.configure(text=text if levels else text + '  ' + self.t('qc_ok'))
         for number, (row, level, code, params, _) in enumerate(found):
             self.tree.insert('', 'end', iid=str(number), values=(
                 self.t('qc_' + level), f"{row['id']}  {row.get('name') or ''}", self.t(code, **params)))
@@ -144,7 +144,7 @@ class QualityCenter:
             return
         view = Workspace(self.win, self.t, folder)
         view.marks = [(item[2], self.t(item[2], **item[3])) for item in self.found
-                      if item[0]['id'] == row['id'] and item[0]['out'] == row['out']]
+                      if item[2] != 'qc_score' and item[0]['id'] == row['id'] and item[0]['out'] == row['out']]
 
     def eye_editor(self):
         from .eye_editor import EyeEditor

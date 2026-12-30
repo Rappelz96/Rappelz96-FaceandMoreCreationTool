@@ -239,3 +239,4 @@ Ansigt ≠ foto: læs bemærkningerne, bedre foto, ret i editoren. Pletter: auto
 - **Hvad skal blive i holdmappen?** Når "Hele holdet" startes, vælger du, hvad der bliver i holdmappen ud over spillermapperne og "Screenshots". Der slettes kun efter en helt vellykket bygning.
 - "Kvalitetsrapport" tjekker også mesh og øjne, markerer øjne og hår i 3D og kan rette øjnene med sikkerhedskopi. Fejl vises igen før eksport.
 - Skæg fra en anden donor (ID, tom = intet) („Vælg skæg efter billede“) Overskæg · Hageskæg · Fuldskæg: „Søg i det hele“. „Passer til fotoet“. Hele skægget / Kun overskæg / Kun hage og kinder.
+- Overensstemmelse med fotoet: 0–100 af 100.

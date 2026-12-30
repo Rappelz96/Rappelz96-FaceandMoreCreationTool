@@ -239,3 +239,4 @@ Ansikte ≠ foto: läs anmärkningarna, bättre foto, rätta i redigeraren. Flä
 - **Vad ska vara kvar i lagmappen?** När ”Hela laget” startas väljer du vad som blir kvar i mappen utöver spelarmapparna och ”Screenshots”. Radering sker bara efter ett helt lyckat bygge.
 - ”Kvalitetsrapport” kontrollerar även nät och ögon, ringar in ögon och hår i 3D och rättar ögonen med kopia. Fel visas igen före export.
 - Skägg från en annan donator (ID, tomt = inget) („Välj skägg efter bild“) Mustasch · Hakskägg · Helskägg: „Sök i allt“. „Passar fotot“. Hela skägget / Endast mustasch / Endast haka och kinder.
+- Överensstämmelse med fotot: 0–100 av 100.

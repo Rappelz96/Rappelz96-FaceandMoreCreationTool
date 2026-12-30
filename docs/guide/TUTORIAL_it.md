@@ -239,3 +239,4 @@ Volto ≠ foto: leggi gli avvisi, foto migliore, correggi nell'editor. Macchie: 
 - **Cosa deve restare nella cartella della squadra?** Avviando «Squadra intera» scegli cosa resta nella cartella oltre alle cartelle dei giocatori e a «Screenshots». Si elimina solo dopo una creazione completamente riuscita.
 - Il «Rapporto qualità» controlla anche mesh e occhi, cerchia occhi e capelli in 3D e corregge gli occhi con copia. Prima dell’esportazione gli errori vengono mostrati di nuovo.
 - Barba di un altro donatore (ID, vuoto = nessuna) („Scegli la barba da immagine“) Baffi · Pizzetto · Barba piena: „Cerca in tutto“. „Adatta alla foto“. Barba intera / Solo baffi / Solo mento e guance.
+- Corrispondenza con la foto: 0–100 su 100.

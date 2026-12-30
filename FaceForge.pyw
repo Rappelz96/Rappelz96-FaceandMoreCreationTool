@@ -29,7 +29,7 @@ from faceforge.pause import Gate
 from faceforge.ui_style import PALETTES as THEME_PALETTES
 
 DONATE_URL = 'https://www.paypal.com/paypalme/RobinWiedemann'
-VERSION = '0.106.0'
+VERSION = '0.107.0'
 FLAME_MODEL = os.path.join(HERE, 'models', 'flame2023_open.npz')
 PHOTO_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.dds', '.jng')
 HAIR_PREVIEW_COUNTS = ('6', '24', '100')
@@ -3656,7 +3656,8 @@ class App:
                 saved = {}
             roots = [os.path.dirname(saved[k]) for k in ('base', 'hair') if saved.get(k)]
             rows = face_check(os.path.join(player_out, r['id']), saved.get('measures'), [player_out, *roots])
-            text = '\n\n'.join(self.t(key) + (': ' + detail if detail else '') for key, detail in rows)
+            text = '\n\n'.join(self.t(key, **detail) if isinstance(detail, dict) else
+                               self.t(key) + (': ' + detail if detail else '') for key, detail in rows)
             messagebox.showinfo(APP_NAME, text, parent=dlg)
         ttk.Button(side, text=self.t('quality_check'), command=check_quality).pack(anchor='w', pady=(4, 0))
         dlg_bar.pack(anchor='w', pady=(14, 2))
@@ -3667,7 +3668,7 @@ class App:
 
     def show_variants(self, parent, variants, take):
         """The built hair variants side by side, each with what does not match the photo."""
-        from faceforge.measures import issues
+        from faceforge.face_score import issues, score
         from PIL import Image, ImageTk
         variants = [v for v in variants if os.path.isfile(v.get('preview', ''))]
         if not variants:
@@ -3697,8 +3698,11 @@ class App:
             if v.get('likeness') is not None:
                 text += '  ·  ' + self.t('variants_likeness').replace('{v}', f"{v['likeness']:.2f}")
             ttk.Label(cell, text=text).pack()
-            found = issues(v.get('measures')) or ['issue_none']
-            ttk.Label(cell, text='\n'.join(self.t(k) for k in found), wraplength=220, style='Hint.TLabel').pack()
+            found = [self.t(k) for k in issues(v.get('measures')) or ['issue_none']]
+            total = score(v.get('measures'))
+            if total is not None:
+                found.insert(0, self.t('qc_score', n=total))
+            ttk.Label(cell, text='\n'.join(found), wraplength=220, style='Hint.TLabel').pack()
             ttk.Button(cell, text=self.t('variants_take'),
                        command=lambda folder=v['hair']: (win.destroy(), take(folder))).pack(pady=(2, 0))
         return win

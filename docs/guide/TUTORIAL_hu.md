@@ -239,3 +239,4 @@ Arc ≠ kép: olvasd el a megjegyzéseket, jobb kép, javítás a szerkesztőben
 - **Mi maradjon a csapat mappájában?** A „Teljes csapat” indításakor kiválasztod, mi maradjon a mappában a játékosmappákon és a „Screenshots” mappán kívül. Törlés csak teljesen sikeres elkészítés után történik.
 - A „Minőségjelentés” a hálókat és szemeket is ellenőrzi, 3D-ben bekarikázza a szemet és hajat, és mentéssel javítja a szemeket. Exportálás előtt a hibák újra megjelennek.
 - Szakáll másik donortól (ID, üres = nincs) („Szakáll választása kép alapján“) Bajusz · Kecskeszakáll · Teljes szakáll: „Keresés mindenben“. „A fotóhoz illő“. Teljes szakáll / Csak bajusz / Csak áll és arc.
+- Egyezés a fotóval: 0–100 / 100.

@@ -239,3 +239,4 @@ Kasvot ≠ kuva: lue huomautukset, parempi kuva, korjaa editorissa. Läikät: au
 - **Mitä joukkueen kansioon jää?** Kun käynnistät ”Koko joukkueen”, valitset, mitä kansioon jää pelaajakansioiden ja ”Screenshots”-kansion lisäksi. Poisto tehdään vain täysin onnistuneen luonnin jälkeen.
 - ”Laaturaportti” tarkistaa myös verkot ja silmät, ympyröi silmät ja hiukset 3D:ssä ja korjaa silmät varmuuskopiolla. Virheet näytetään uudelleen ennen vientiä.
 - Parta toiselta luovuttajalta (ID, tyhjä = ei) („Valitse parta kuvasta“) Viikset · Leukaparta · Täysparta: „Hae kaikista“. „Kuvaan sopivat“. Koko parta / Vain viikset / Vain leuka ja posket.
+- Vastaavuus kuvaan: 0–100 / 100.

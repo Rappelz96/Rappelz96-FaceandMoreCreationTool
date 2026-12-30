@@ -239,3 +239,4 @@ Față ≠ fotografie: citește avertismentele, o fotografie mai bună, corectea
 - **Ce trebuie să rămână în dosarul echipei?** La pornirea „Echipă întreagă” alegeți ce rămâne în dosar pe lângă dosarele jucătorilor și „Screenshots”. Se șterge doar după o construire complet reușită.
 - „Raport de calitate” verifică și plasele și ochii, încercuiește ochii și părul în 3D și corectează ochii cu copie. Înainte de export erorile apar din nou.
 - Barbă de la alt donator (ID, gol = niciuna) („Alege barba după imagine“) Mustață · Cioc · Barbă plină: „Caută în tot“. „Potrivit cu fotografia“. Toată barba / Doar mustața / Doar bărbia și obrajii.
+- Potrivire cu fotografia: 0–100 din 100.

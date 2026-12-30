@@ -857,8 +857,10 @@ def build(photo, base_dir, pid, out_root, reshape=True, hair_dir=None, recolour=
         likeness_value, measures_value = save_preview(base_head, dst, photo, out_root, pid,
                                                       photo_landmarks=dbg.get('photo_landmarks'))
         if likeness_value is not None or measures_value:
-            from faceforge import measures
-            print(f'{pid}: Vergleich mit dem Foto: ' + measures.summary(measures_value or {}, likeness_value), flush=True)
+            from faceforge import face_score, measures
+            total = face_score.score(measures_value)
+            print(f'{pid}: Vergleich mit dem Foto: ' + ('' if total is None else f'{total} von 100 · ')
+                  + measures.summary(measures_value or {}, likeness_value), flush=True)
     elif os.path.isfile(preview):
         os.remove(preview)
     hair_sheet = os.path.join(out_root, pid + '_haar_vorschlaege.png')
@@ -973,7 +975,7 @@ def likeness_of(photo_rgb, photo_landmarks, face_rgb):
     """(DINOv2 look-alike number, {skin, hair, iris} Delta E) of the photo and the front render; each None when
     it cannot be measured (DINOv2 model missing, no face found)."""
     try:
-        from faceforge import landmarks, likeness, measures
+        from faceforge import face_score, landmarks, likeness, measures
         if photo_landmarks is None:
             return None, None
         marks = landmarks.detect(np.ascontiguousarray(face_rgb))
@@ -984,7 +986,8 @@ def likeness_of(photo_rgb, photo_landmarks, face_rgb):
         if likeness.available():
             value = round(likeness.likeness(likeness.vector(photo_rgb, photo_landmarks),
                                             likeness.vector(face_rgb, marks)), 3)
-        return value, measures.compare(photo_rgb, photo_landmarks, face_rgb, marks)
+        return value, {**measures.compare(photo_rgb, photo_landmarks, face_rgb, marks),
+                       **face_score.beards(photo_rgb, np.asarray(face_rgb))}
     except Exception:
         return None, None
 

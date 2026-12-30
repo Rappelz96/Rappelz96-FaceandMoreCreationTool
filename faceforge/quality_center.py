@@ -15,13 +15,13 @@ import numpy as np
 from pesfmt.face_diff import FaceDiff
 from pesfmt.fpk import Fpk
 
-from . import export_check, eye_model, local_cache, measures, miniface_check, quality
+from . import export_check, eye_model, face_score, local_cache, miniface_check, quality
 from .head import Head
 from .miniface_studio import miniface_path
 
 ERROR, WARNING, INFO = 'error', 'warning', 'info'
 ORDER = {ERROR: 0, WARNING: 1, INFO: 2}
-CACHE, VERSION = 'quality_center', 2          # raise VERSION when a face check changes
+CACHE, VERSION = 'quality_center', 3          # raise VERSION when a face check changes
 HINTS = ('hair_unsure', 'head_shape', 'skin_patchy', 'mouth_open')      # build hints worth a second look
 EYES_APART = 0.0015      # m of lid movement the eyeballs did not follow before it is reported
 
@@ -146,11 +146,15 @@ def check_files(row, roots=(), analyze=quality.analyze_face):
         with open(_info_path(row), encoding='utf-8') as stream:
             info = json.load(stream)
         base = info.get('base') or ''
-        compared = measures.issues(info.get('measures'))
+        compared = face_score.issues(info.get('measures'))
+        total = face_score.score(info.get('measures'))
         hints = (info.get('check') or {}).get('hints') or []
     except (OSError, ValueError, TypeError, AttributeError):
         return result                          # imported faces have no build data: nothing to compare
-    result += [[WARNING, key, {}, 'look'] for key in compared]
+    # the beard limits are new and not yet proven on many photos: a note, not a warning
+    result += [[INFO if key.startswith('issue_beard') else WARNING, key, {}, 'look'] for key in compared]
+    if total is not None:
+        result.append([INFO, 'qc_score', {'n': total}, 'look'])
     result += [[INFO, 'hint_' + code, {}, 'look'] for code in hints if code in HINTS]
     if head is not None and base:
         state, millimetres, _ = eye_state(head, folder, base)
@@ -218,5 +222,6 @@ def run(rows, roots=(), teams=None, export=None, progress=lambda *_: None, cance
     context = check_context(checked, teams, export) if checked else {}
     result = [(row, *finding) for row, found in zip(checked, per_face)
               for finding in found + context[(row['out'], row['id'])]]
-    result.sort(key=lambda item: ORDER[item[1]])
+    # the scores close the list, the worst face first
+    result.sort(key=lambda item: (ORDER[item[1]], item[2] == 'qc_score', item[3]['n'] if item[2] == 'qc_score' else 0))
     return result, len(checked)

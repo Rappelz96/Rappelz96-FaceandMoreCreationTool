@@ -239,3 +239,4 @@ Visage ≠ photo : lisez les avertissements, meilleure photo, corrigez dans l'é
 - **Que doit-il rester dans le dossier de l’équipe ?** Au lancement de « Équipe complète », vous choisissez ce qui reste dans le dossier en plus des dossiers des joueurs et de « Screenshots ». La suppression n’a lieu qu’après une création entièrement réussie.
 - Le « Rapport qualité » vérifie aussi les maillages et les yeux, entoure yeux et cheveux en 3D et corrige les yeux avec copie. Les erreurs sont rappelées avant l’export.
 - Barbe d'un autre donneur (ID, vide = aucune) („Choisir la barbe en image“) Moustache · Bouc · Barbe complète: „Chercher dans tout“. „Selon la photo“. Barbe entière / Moustache seule / Menton et joues seuls.
+- Correspondance avec la photo : 0–100 sur 100.

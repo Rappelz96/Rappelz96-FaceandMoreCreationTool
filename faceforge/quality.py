@@ -106,9 +106,10 @@ def analyze_face(folder, roots=(), record=None):
 
 
 def face_check(folder, measures, roots=(), inspect=inspect_face_folder):
-    """Quality check of one built face for the editor: [(text key, detail)].  folder: the player's face folder,
+    """Quality check of one built face for the editor: [(text key, detail)]
+    (detail of 'qc_score': the values of its text).  folder: the player's face folder,
     measures: the photo comparison of the last build (None or partly None: said so, never counted as passed)."""
-    from .measures import issues
+    from .face_score import issues, score
     broken = inspect(str(folder), tuple(roots))['issues']
     rows = [('quality_files_bad', '; '.join(broken[:5]))] if broken else [('quality_files_ok', '')]
     found = issues(measures)
@@ -121,6 +122,9 @@ def face_check(folder, measures, roots=(), inspect=inspect_face_folder):
         rows.append(('quality_unmeasured', ''))
     elif not found:
         rows.append(('issue_none', ''))
+    total = score(measures)
+    if total is not None:
+        rows.insert(0, ('qc_score', {'n': total}))
     rows.append(('quality_scope', ''))
     return rows
 

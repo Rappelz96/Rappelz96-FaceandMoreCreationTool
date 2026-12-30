@@ -239,3 +239,4 @@ Ansikt ≠ bilde: les merknadene, bedre bilde, rett i editoren. Flekker: automat
 - **Hva skal bli i lagmappen?** Når du starter «Hele laget», velger du hva som blir i mappen i tillegg til spillermappene og «Screenshots». Det slettes bare etter en helt vellykket bygging.
 - «Kvalitetsrapport» sjekker også mesh og øyne, ringer inn øyne og hår i 3D og retter øynene med sikkerhetskopi. Feil vises igjen før eksport.
 - Skjegg fra en annen donor (ID, tom = ingen) („Velg skjegg etter bilde“) Bart · Hakeskjegg · Helskjegg: „Søk i alt“. „Passer til bildet“. Hele skjegget / Kun bart / Kun hake og kinn.
+- Samsvar med bildet: 0–100 av 100.
